@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:59:53.382183+00:00",
+  "generated_at": "2026-11-28T22:10:29.725718+00:00",
   "gaps": [
     {
       "category": "case",
@@ -4092,6 +4092,26 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "יבואן",
+      "count": 3,
+      "products": [
+        "model:cooler_air:4ur22-5-am4-cs-t",
+        "model:cooler_air:b-cl-cooler-cpu-etian-m67",
+        "model:cooler_air:b40s-bk-cooler-cpu-dig-v2"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "יבואן",
+      "count": 3,
+      "products": [
+        "model:cpu:14600kf-tray",
+        "model:cpu:3200g-tray",
+        "sku:cpu:100000000109-tray"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "כללי",
       "count": 3,
@@ -5356,15 +5376,6 @@
       "products": [
         "model:cpu:10100-tray",
         "model:cpu:11400f-tray"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "יבואן",
-      "count": 2,
-      "products": [
-        "model:cpu:14600kf-tray",
-        "model:cpu:3200g-tray"
       ]
     },
     {

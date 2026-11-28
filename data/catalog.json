@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T21:59:53.382183+00:00",
+  "generated_at": "2026-11-28T22:10:29.725718+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -306232,7 +306232,7 @@
       "in_stock": true,
       "tile_parser": 2,
       "category_guess": "cpu:bundle-only",
-      "image_url": "https://tms.co.il/image/cache/catalog/products/100-000000109/TQBr8A4rGM-228x228.jpg",
+      "image_url": "https://tms.co.il/image/catalog/products/100-000000109/TQBr8A4rGM.jpg",
       "scraped_at": "2026-11-28T21:52:14.706366+00:00",
       "last_seen": "2026-11-29",
       "seen_day": "2026-11-28",
@@ -306251,12 +306251,54 @@
         "brand": "AMD",
         "maker": "AMD",
         "vendor_brand": "AMD",
+        "series": "EPYC",
+        "family": "EPYC",
+        "socket": "SP3",
+        "cpu_socket": "SP3",
+        "sockets": "SP3",
+        "socket_compat": "SP3",
+        "socket_type": "SP3",
+        "hardware_socket": "SP3",
+        "processor_socket": "SP3",
+        "socket_support": "SP3",
         "core_count": 48,
         "cores": 48,
         "number_of_cores": 48,
+        "thread_count": 96,
+        "threads": 96,
+        "base_clock_ghz": 2.6,
+        "core_clock": 2.6,
+        "boost_clock_ghz": 3.3,
+        "boost_clock": 3.3,
+        "turbo_clock_ghz": 3.3,
+        "l3_cache_mb": 192.0,
+        "l3_cache": "192MB",
+        "tdp_w": 240,
+        "tdp": "240W",
+        "power_consumption": 240,
+        "max_power": 240,
+        "rated_power": 240,
+        "total_power": 240,
+        "watt": 240,
         "packaging": "Tray",
         "box_type": "tray",
         "pack": "tray"
+      },
+      "eilat_price_ils": 2998,
+      "eilat_in_stock": false,
+      "eilat_stale": false,
+      "vendor_meta": {
+        "detail_specs": {
+          "סדרת מעבד (CPU)": "AMD EPYC",
+          "תושבת מעבד": "SP3",
+          "כמות ליבות מעבד": "48 ליבות",
+          "Threads #": "96",
+          "מהירות מעבד": "Base 2.6GHz | Max Boost 3.3GHz",
+          "זכרון מטמון במעבד": "L3 192Mb",
+          "צריכת חשמל - מעבד": "240W",
+          "יבואן": "סי.די.לוג בע\"מ",
+          "אחריות": "3 שנים"
+        }
       },
       "product_id": "sku:cpu:100000000109-tray"
     },
@@ -318739,9 +318781,6 @@
         "colour": "Gold",
         "memory": "64GB"
       },
-      "eilat_price_ils": 6148,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -318822,9 +318861,6 @@
         "colour": "Silver",
         "memory": "64GB"
       },
-      "eilat_price_ils": 6222,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -319480,6 +319516,9 @@
         "colour": "Black",
         "memory": "32GB"
       },
+      "eilat_price_ils": 2478,
+      "eilat_in_stock": true,
+      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -354605,9 +354644,6 @@
         "tier": "ULTRA5",
         "cpu_tier": "ULTRA5"
       },
-      "eilat_price_ils": 535,
-      "eilat_in_stock": true,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סדרת מעבד (CPU)": "Intel Core Ultra 5",
@@ -354698,9 +354734,6 @@
         "tier": "ULTRA5",
         "cpu_tier": "ULTRA5"
       },
-      "eilat_price_ils": 657,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סדרת מעבד (CPU)": "Intel Core Ultra 5",
@@ -354888,9 +354921,6 @@
         "tier": "ULTRA5",
         "cpu_tier": "ULTRA5"
       },
-      "eilat_price_ils": 664,
-      "eilat_in_stock": true,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סדרת מעבד (CPU)": "Intel Core Ultra 5",
@@ -354987,9 +355017,6 @@
         "tier": "ULTRA5",
         "cpu_tier": "ULTRA5"
       },
-      "eilat_price_ils": 701,
-      "eilat_in_stock": true,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סדרת מעבד (CPU)": "Intel Core Ultra 5",
@@ -355082,9 +355109,6 @@
         "tier": "ULTRA5",
         "cpu_tier": "ULTRA5"
       },
-      "eilat_price_ils": 1071,
-      "eilat_in_stock": true,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סדרת מעבד (CPU)": "Intel Core Ultra 5",
@@ -362940,7 +362964,7 @@
       "in_stock": true,
       "tile_parser": 2,
       "category_guess": "cpu cooler",
-      "image_url": "https://tms.co.il/image/cache/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7-228x228.jpg",
+      "image_url": "https://tms.co.il/image/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7.jpg",
       "scraped_at": "2026-11-28T21:49:56.495553+00:00",
       "last_seen": "2026-11-29",
       "seen_day": "2026-11-28",
@@ -362949,7 +362973,7 @@
       "price_ils_raw": 110,
       "category_normalized": "cooler_air",
       "match_text": "CL-B40S-DIG-BKV2-ARGB Coolleo B40S DIG BK V2 ARGB CPU Cooler",
-      "brand": null,
+      "brand": "Coolleo",
       "mpn": "CL-B40S-DIG-BKV2-ARGB",
       "bundle_only": false,
       "new_pc_deal": false,
@@ -362962,7 +362986,16 @@
         "lighting": "ARGB",
         "led": "ARGB"
       },
-      "product_id": "model:cooler_air:b40s-bk-cooler-coolleo-cpu-dig-v2"
+      "eilat_price_ils": 93,
+      "eilat_in_stock": false,
+      "eilat_stale": false,
+      "vendor_meta": {
+        "detail_specs": {
+          "יבואן": "סי.די.לוג בע\"מ",
+          "אחריות": "3 שנים"
+        }
+      },
+      "product_id": "model:cooler_air:b40s-bk-cooler-cpu-dig-v2"
     },
     {
       "vendor_id": "tms",
@@ -363235,7 +363268,7 @@
       "in_stock": true,
       "tile_parser": 2,
       "category_guess": "cpu cooler",
-      "image_url": "https://tms.co.il/image/cache/catalog/products/CL-M67-B/15auh1h30i-228x228.jpg",
+      "image_url": "https://tms.co.il/image/catalog/products/CL-M67-B/15auh1h30i.jpg",
       "scraped_at": "2026-11-28T21:50:38.444010+00:00",
       "last_seen": "2026-11-29",
       "seen_day": "2026-11-28",
@@ -363244,7 +363277,7 @@
       "price_ils_raw": 175,
       "category_normalized": "cooler_air",
       "match_text": "CL-M67-B Coolleo Etian CL-M67-B CPU Cooler",
-      "brand": null,
+      "brand": "Coolleo",
       "mpn": "CL-M67-B",
       "bundle_only": false,
       "new_pc_deal": false,
@@ -363255,7 +363288,16 @@
         "part_number": "CL-M67-B",
         "mpn": "CL-M67-B"
       },
-      "product_id": "model:cooler_air:b-cl-cooler-coolleo-cpu-etian-m67"
+      "eilat_price_ils": 148,
+      "eilat_in_stock": false,
+      "eilat_stale": false,
+      "vendor_meta": {
+        "detail_specs": {
+          "יבואן": "סי.די.לוג בע\"מ",
+          "אחריות": "3 שנים"
+        }
+      },
+      "product_id": "model:cooler_air:b-cl-cooler-cpu-etian-m67"
     },
     {
       "vendor_id": "tms",
@@ -364053,9 +364095,6 @@
         "colour": "Black",
         "memory": "16GB"
       },
-      "eilat_price_ils": 995,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -367630,9 +367669,6 @@
         "colour": "Black",
         "memory": "64GB"
       },
-      "eilat_price_ils": 4546,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -375233,7 +375269,7 @@
       "in_stock": true,
       "tile_parser": 2,
       "category_guess": "cpu cooler:bundle-only",
-      "image_url": "https://tms.co.il/image/cache/catalog/products/CS-AM45-4UR22-T/iucrpMk728-228x228.jpg",
+      "image_url": "https://tms.co.il/image/catalog/products/CS-AM45-4UR22-T/iucrpMk728.jpg",
       "scraped_at": "2026-11-28T21:52:43.788721+00:00",
       "last_seen": "2026-11-29",
       "seen_day": "2026-11-28",
@@ -375242,7 +375278,7 @@
       "price_ils_raw": 425,
       "category_normalized": "cooler_air",
       "match_text": "CS-AM45-4UR22-T Coolserver CS-AM4/5-4UR22-T",
-      "brand": null,
+      "brand": "COOLSERVER",
       "mpn": "CS-AM45-4UR22-T",
       "bundle_only": true,
       "new_pc_deal": false,
@@ -375256,7 +375292,17 @@
         "socket_compat": "AM4",
         "socket": "AM4"
       },
-      "product_id": "model:cooler_air:4ur22-5-am4-coolserver-cs-t"
+      "eilat_price_ils": 360,
+      "eilat_in_stock": false,
+      "eilat_stale": false,
+      "vendor_meta": {
+        "detail_specs": {
+          "סוג קירור": "קירור אוויר",
+          "יבואן": "סי.די.לוג בע\"מ",
+          "אחריות": "שנה אחת"
+        }
+      },
+      "product_id": "model:cooler_air:4ur22-5-am4-cs-t"
     },
     {
       "vendor_id": "tms",
@@ -392422,7 +392468,7 @@
         "colour": "Gray",
         "memory": "32GB"
       },
-      "eilat_price_ils": 1787,
+      "eilat_price_ils": 1783,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -393058,7 +393104,7 @@
         "colour": "Gray",
         "memory": "32GB"
       },
-      "eilat_price_ils": 1822,
+      "eilat_price_ils": 1844,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -393218,7 +393264,7 @@
         "colour": "Gray",
         "memory": "32GB"
       },
-      "eilat_price_ils": 1863,
+      "eilat_price_ils": 1878,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -393385,7 +393431,7 @@
         "colour": "Gray",
         "memory": "32GB"
       },
-      "eilat_price_ils": 1772,
+      "eilat_price_ils": 1801,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -404894,14 +404940,14 @@
       "tile_parser": 2,
       "category_guess": "motherboard",
       "image_url": "https://tms.co.il/image/catalog/products/GB860DS3H/iRv6dfGFx0.jpg",
-      "scraped_at": "2026-11-27T21:51:52.816898+00:00",
+      "scraped_at": "2026-11-28T22:00:32.349976+00:00",
       "_eilat_stale": false,
       "eilat_price_ils": 596,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "eilat_only": true,
-      "last_seen": "2026-11-28",
-      "seen_day": "2026-11-27",
+      "last_seen": "2026-11-29",
+      "seen_day": "2026-11-29",
       "stale": false,
       "listing_key": "tms:GB860DS3H",
       "price_ils_raw": null,
@@ -422421,7 +422467,7 @@
         "colour": "Gray",
         "memory": "32GB"
       },
-      "eilat_price_ils": 2087,
+      "eilat_price_ils": 2124,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -422502,7 +422548,7 @@
         "colour": "White",
         "memory": "32GB"
       },
-      "eilat_price_ils": 2198,
+      "eilat_price_ils": 2236,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -422987,9 +423033,6 @@
         "colour": "Black",
         "memory": "16GB"
       },
-      "eilat_price_ils": 1282,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -424903,9 +424946,6 @@
         "memory_voltage": 1.1,
         "memory": "32GB"
       },
-      "eilat_price_ils": 1677,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "סוג זכרון": "DDR5",
@@ -448607,7 +448647,7 @@
         "color": "Black",
         "colour": "Black"
       },
-      "eilat_price_ils": 194,
+      "eilat_price_ils": 205,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -448776,7 +448816,7 @@
         "color": "Black / Brown",
         "colour": "Black / Brown"
       },
-      "eilat_price_ils": 113,
+      "eilat_price_ils": 121,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -448832,7 +448872,7 @@
         "color": "Black",
         "colour": "Black"
       },
-      "eilat_price_ils": 119,
+      "eilat_price_ils": 121,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -448891,7 +448931,7 @@
         "color": "Black / Brown",
         "colour": "Black / Brown"
       },
-      "eilat_price_ils": 109,
+      "eilat_price_ils": 113,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449004,7 +449044,7 @@
         "led": "No",
         "lighting": "No"
       },
-      "eilat_price_ils": 123,
+      "eilat_price_ils": 134,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449180,7 +449220,7 @@
         "led": "No",
         "lighting": "No"
       },
-      "eilat_price_ils": 125,
+      "eilat_price_ils": 137,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449356,7 +449396,7 @@
         "color": "Black",
         "colour": "Black"
       },
-      "eilat_price_ils": 125,
+      "eilat_price_ils": 133,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449413,7 +449453,7 @@
         "led": "No",
         "lighting": "No"
       },
-      "eilat_price_ils": 61,
+      "eilat_price_ils": 65,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449874,7 +449914,7 @@
         "color": "Gray",
         "colour": "Gray"
       },
-      "eilat_price_ils": 60,
+      "eilat_price_ils": 64,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449933,7 +449973,7 @@
         "color": "Gray",
         "colour": "Gray"
       },
-      "eilat_price_ils": 70,
+      "eilat_price_ils": 75,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -449992,7 +450032,7 @@
         "color": "Gray",
         "colour": "Gray"
       },
-      "eilat_price_ils": 64,
+      "eilat_price_ils": 68,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -450051,7 +450091,7 @@
         "color": "Gray",
         "colour": "Gray"
       },
-      "eilat_price_ils": 64,
+      "eilat_price_ils": 68,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -450688,7 +450728,7 @@
         "lighting": "No",
         "led": "No"
       },
-      "eilat_price_ils": 353,
+      "eilat_price_ils": 357,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -450925,7 +450965,7 @@
         "lighting": "No",
         "led": "No"
       },
-      "eilat_price_ils": 524,
+      "eilat_price_ils": 528,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -450983,7 +451023,7 @@
         "lighting": "No",
         "led": "No"
       },
-      "eilat_price_ils": 524,
+      "eilat_price_ils": 528,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -451164,7 +451204,7 @@
         "lighting": "No",
         "led": "No"
       },
-      "eilat_price_ils": 218,
+      "eilat_price_ils": 221,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "vendor_meta": {
@@ -451223,7 +451263,7 @@
         "lighting": "No",
         "led": "No"
       },
-      "eilat_price_ils": 285,
+      "eilat_price_ils": 281,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -451954,7 +451994,7 @@
         "lighting": "No",
         "led": "No"
       },
-      "eilat_price_ils": 179,
+      "eilat_price_ils": 183,
       "eilat_in_stock": true,
       "eilat_stale": false,
       "vendor_meta": {
@@ -456534,87 +456574,6 @@
     },
     {
       "vendor_id": "tms",
-      "vendor_sku": "PC-LAN216RX",
-      "url": "https://tms.co.il/desktop-pc-cases/lancool-pc-lan216rx",
-      "title_raw": "מארז מחשב Lian-Li Lancool 216 RGB Black",
-      "price_ils": null,
-      "in_stock": false,
-      "tile_parser": 2,
-      "category_guess": "case",
-      "image_url": "https://tms.co.il/image/catalog/products/PC-LAN216RX/zBg8nGPdQq.jpg",
-      "scraped_at": "2026-11-27T21:51:30.930983+00:00",
-      "_eilat_stale": false,
-      "eilat_price_ils": 384,
-      "eilat_in_stock": false,
-      "eilat_stale": false,
-      "eilat_only": true,
-      "last_seen": "2026-11-28",
-      "seen_day": "2026-11-27",
-      "stale": false,
-      "listing_key": "tms:PC-LAN216RX",
-      "price_ils_raw": null,
-      "category_normalized": "case",
-      "match_text": "PC-LAN216RX Lian-Li Lancool 216 RGB Black",
-      "brand": "Lian Li",
-      "mpn": "PC-LAN216RX",
-      "bundle_only": false,
-      "new_pc_deal": false,
-      "attributes": {
-        "manufacturer": "Lian Li",
-        "brand": "Lian Li",
-        "maker": "Lian Li",
-        "vendor_brand": "Lian Li",
-        "model": "Lian-Li Lancool 216",
-        "model_name": "Lian-Li Lancool 216",
-        "part_numbers": "PC-LAN216RX",
-        "part_number": "PC-LAN216RX",
-        "mpn": "PC-LAN216RX",
-        "type": "Mid Tower",
-        "form_factor": "Mid Tower",
-        "case_type": "Mid Tower",
-        "mb_form_factors": "ATX, Micro ATX, Mini ITX",
-        "supported_mb_form_factors": "ATX, Micro ATX, Mini ITX",
-        "motherboard_support": "ATX, Micro ATX, Mini ITX",
-        "max_gpu_length_mm": 392,
-        "maximum_video_card_length": "392mm",
-        "gpu_max_length_mm": 392,
-        "max_cooler_height_mm": 180,
-        "cooler_max_height_mm": 180,
-        "drive_bays_35": 2,
-        "internal_35_bays": 2,
-        "drive_bays_25": 8,
-        "internal_25_bays": 8,
-        "front_usb": "USB 3.0, Earphone/Mic, USB Type-C",
-        "front_io": "USB 3.0, Earphone/Mic, USB Type-C",
-        "front_panel_usb": "USB 3.0, Earphone/Mic, USB Type-C",
-        "dimensions_mm": "W=235 H=492 D=481mm",
-        "dimensions": "W=235 H=492 D=481mm",
-        "volume_l": 55.6,
-        "external_volume_l": 55.6,
-        "external_volume": "55.6L",
-        "lighting": "ARGB",
-        "rgb_lighting": "ARGB",
-        "color": "Black",
-        "colour": "Black"
-      },
-      "vendor_meta": {
-        "detail_specs": {
-          "סוג מארז": "Mid Tower",
-          "תאימות ללוח אם": "ATX | Micro ATX | Mini ITX",
-          "סוג תאורה": "ARGB",
-          "Hard Drive 3.5": "2",
-          "Hard Drive 2.5": "6+2",
-          "גובה מקסימלי קירור למעבד (ממ)": "180",
-          "יציאות קדמיות": "USB 3.0 | Earphone/Mic | USB Type-C",
-          "מידות": "W=235 H=492 D=481mm",
-          "צבע": "שחור",
-          "הערות": "Max GPU Length 392mm"
-        }
-      },
-      "product_id": "model:case:216-lancool-black"
-    },
-    {
-      "vendor_id": "tms",
       "vendor_sku": "PC-LAN216X",
       "url": "https://tms.co.il/desktop-pc-cases/lancool-216-black-case",
       "title_raw": "מארז מחשב Lian-Li Lancool 216 שחור",
@@ -456684,7 +456643,7 @@
           "צבע": "שחור"
         }
       },
-      "product_id": "model:case:216-lancool-black-2"
+      "product_id": "model:case:216-case-mesh-mid-tower-black"
     },
     {
       "vendor_id": "tms",
@@ -459719,6 +459678,9 @@
         "power_connectors": "2x8-pin",
         "length": "132 mm"
       },
+      "eilat_price_ils": 2750,
+      "eilat_in_stock": true,
+      "eilat_stale": false,
       "vendor_meta": {
         "detail_specs": {
           "מעבד גרפי": "AMD Radeon RX 9070",
@@ -529320,7 +529282,7 @@
           "גודל מארז": "Mid Tower"
         }
       },
-      "product_id": "model:case:216-lancool-black"
+      "product_id": "model:case:216r-case-mesh-mid-tower-black"
     },
     {
       "vendor_id": "yahav",
@@ -533648,7 +533610,7 @@
           "משך אחריות": "12 חודשים"
         }
       },
-      "product_id": "model:case:216-lancool-black-2"
+      "product_id": "model:case:216-case-mesh-mid-tower-black"
     },
     {
       "vendor_id": "yahav",
@@ -644118,296 +644080,7 @@
       }
     },
     {
-      "product_id": "model:case:216-lancool-black",
-      "canonical_name": "Lancool 216R RGB Black",
-      "description": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
-      "category": "case",
-      "brand": "Lian Li",
-      "model": "Lian-Li Lancool 216",
-      "attributes": {
-        "manufacturer": "Lancool",
-        "brand": "Lancool",
-        "maker": "Lancool",
-        "vendor_brand": "Lancool",
-        "model": "Lian-Li Lancool 216",
-        "model_name": "Lian-Li Lancool 216",
-        "part_numbers": "PC-LAN216RX",
-        "part_number": "PC-LAN216RX",
-        "mpn": "PC-LAN216RX",
-        "type": "Mid Tower",
-        "form_factor": "Mid Tower",
-        "case_type": "Mid Tower",
-        "side_panel": "Windowed",
-        "psu_included": "Not included",
-        "power_supply": "Not included",
-        "psu": "Not included",
-        "mb_form_factors": "ATX, Micro ATX, Mini ITX",
-        "supported_mb_form_factors": "ATX, Micro ATX, Mini ITX",
-        "motherboard_support": "ATX, Micro ATX, Mini ITX",
-        "max_gpu_length_mm": 392,
-        "maximum_video_card_length": "392mm",
-        "gpu_max_length_mm": 392,
-        "max_cooler_height_mm": 180,
-        "cooler_max_height_mm": 180,
-        "drive_bays_35": 2,
-        "internal_35_bays": 2,
-        "drive_bays_25": 8,
-        "internal_25_bays": 8,
-        "front_usb": "USB 3.0, Earphone/Mic, USB Type-C",
-        "front_io": "USB 3.0, Earphone/Mic, USB Type-C",
-        "front_panel_usb": "USB 3.0, Earphone/Mic, USB Type-C",
-        "dimensions_mm": "W=235 H=492 D=481mm",
-        "dimensions": "W=235 H=492 D=481mm",
-        "volume_l": 55.6,
-        "external_volume_l": 55.6,
-        "external_volume": "55.6L",
-        "lighting": "ARGB",
-        "rgb_lighting": "ARGB",
-        "rackmount": "No",
-        "color": "Black",
-        "colour": "Black"
-      },
-      "matched_by": "identity",
-      "vendor_count": 2,
-      "offers": [
-        {
-          "vendor_id": "tms",
-          "vendor_sku": "PC-LAN216RX",
-          "listing_key": "tms:PC-LAN216RX",
-          "url": "https://tms.co.il/desktop-pc-cases/lancool-pc-lan216rx",
-          "price_ils": null,
-          "in_stock": false,
-          "last_seen": "2026-11-28",
-          "seen_day": "2026-11-27",
-          "stale": false,
-          "title_raw": "מארז מחשב Lian-Li Lancool 216 RGB Black",
-          "category_guess": "case",
-          "category_normalized": "case",
-          "brand": "Lian Li",
-          "mpn": "PC-LAN216RX",
-          "image_url": "https://tms.co.il/image/catalog/products/PC-LAN216RX/zBg8nGPdQq.jpg",
-          "bundle_only": false,
-          "attributes": {
-            "manufacturer": "Lian Li",
-            "brand": "Lian Li",
-            "maker": "Lian Li",
-            "vendor_brand": "Lian Li",
-            "model": "Lian-Li Lancool 216",
-            "model_name": "Lian-Li Lancool 216",
-            "part_numbers": "PC-LAN216RX",
-            "part_number": "PC-LAN216RX",
-            "mpn": "PC-LAN216RX",
-            "type": "Mid Tower",
-            "form_factor": "Mid Tower",
-            "case_type": "Mid Tower",
-            "mb_form_factors": "ATX, Micro ATX, Mini ITX",
-            "supported_mb_form_factors": "ATX, Micro ATX, Mini ITX",
-            "motherboard_support": "ATX, Micro ATX, Mini ITX",
-            "max_gpu_length_mm": 392,
-            "maximum_video_card_length": "392mm",
-            "gpu_max_length_mm": 392,
-            "max_cooler_height_mm": 180,
-            "cooler_max_height_mm": 180,
-            "drive_bays_35": 2,
-            "internal_35_bays": 2,
-            "drive_bays_25": 8,
-            "internal_25_bays": 8,
-            "front_usb": "USB 3.0, Earphone/Mic, USB Type-C",
-            "front_io": "USB 3.0, Earphone/Mic, USB Type-C",
-            "front_panel_usb": "USB 3.0, Earphone/Mic, USB Type-C",
-            "dimensions_mm": "W=235 H=492 D=481mm",
-            "dimensions": "W=235 H=492 D=481mm",
-            "volume_l": 55.6,
-            "external_volume_l": 55.6,
-            "external_volume": "55.6L",
-            "lighting": "ARGB",
-            "rgb_lighting": "ARGB",
-            "color": "Black",
-            "colour": "Black"
-          },
-          "model_code": null,
-          "eilat_price_ils": 384,
-          "eilat_in_stock": false,
-          "eilat_stale": false,
-          "eilat_only": true
-        },
-        {
-          "vendor_id": "yahav",
-          "vendor_sku": "PC-LAN216RX",
-          "listing_key": "yahav:8749",
-          "url": "https://www.yahavpc.co.il/product/8749",
-          "price_ils": 490,
-          "in_stock": true,
-          "last_seen": "2026-11-28",
-          "seen_day": "2026-11-28",
-          "stale": false,
-          "title_raw": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
-          "category_guess": "case",
-          "category_normalized": "case",
-          "brand": "Lancool",
-          "mpn": "PC-LAN216RX",
-          "image_url": "https://www.yahavpc.co.il/img/p/8749/g1.png",
-          "bundle_only": false,
-          "attributes": {
-            "manufacturer": "Lancool",
-            "brand": "Lancool",
-            "maker": "Lancool",
-            "vendor_brand": "Lancool",
-            "model": "Lancool Lancool 216R Mesh Mid Tower Case",
-            "model_name": "Lancool Lancool 216R Mesh Mid Tower Case",
-            "part_numbers": "PC-LAN216RX",
-            "part_number": "PC-LAN216RX",
-            "mpn": "PC-LAN216RX",
-            "type": "Mid Tower",
-            "form_factor": "Mid Tower",
-            "case_type": "Mid Tower",
-            "side_panel": "Windowed",
-            "psu_included": "Not included",
-            "power_supply": "Not included",
-            "psu": "Not included",
-            "lighting": "RGB",
-            "rgb_lighting": "RGB",
-            "color": "Black",
-            "colour": "Black"
-          },
-          "model_code": null
-        }
-      ],
-      "image_url": "https://tms.co.il/image/catalog/products/PC-LAN216RX/zBg8nGPdQq.jpg",
-      "attribute_conflicts": {
-        "manufacturer": [
-          "Lian Li",
-          "Lancool"
-        ],
-        "brand": [
-          "Lian Li",
-          "Lancool"
-        ],
-        "maker": [
-          "Lian Li",
-          "Lancool"
-        ],
-        "vendor_brand": [
-          "Lian Li",
-          "Lancool"
-        ],
-        "model": [
-          "Lian-Li Lancool 216",
-          "Lancool Lancool 216R Mesh Mid Tower Case"
-        ],
-        "model_name": [
-          "Lian-Li Lancool 216",
-          "Lancool Lancool 216R Mesh Mid Tower Case"
-        ],
-        "lighting": [
-          "ARGB",
-          "RGB"
-        ],
-        "rgb_lighting": [
-          "ARGB",
-          "RGB"
-        ]
-      },
-      "best_offer": {
-        "vendor_id": "yahav",
-        "vendor_sku": "PC-LAN216RX",
-        "listing_key": "yahav:8749",
-        "url": "https://www.yahavpc.co.il/product/8749",
-        "price_ils": 490,
-        "in_stock": true,
-        "last_seen": "2026-11-28",
-        "seen_day": "2026-11-28",
-        "stale": false,
-        "title_raw": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
-        "category_guess": "case",
-        "category_normalized": "case",
-        "brand": "Lancool",
-        "mpn": "PC-LAN216RX",
-        "image_url": "https://www.yahavpc.co.il/img/p/8749/g1.png",
-        "bundle_only": false,
-        "attributes": {
-          "manufacturer": "Lancool",
-          "brand": "Lancool",
-          "maker": "Lancool",
-          "vendor_brand": "Lancool",
-          "model": "Lancool Lancool 216R Mesh Mid Tower Case",
-          "model_name": "Lancool Lancool 216R Mesh Mid Tower Case",
-          "part_numbers": "PC-LAN216RX",
-          "part_number": "PC-LAN216RX",
-          "mpn": "PC-LAN216RX",
-          "type": "Mid Tower",
-          "form_factor": "Mid Tower",
-          "case_type": "Mid Tower",
-          "side_panel": "Windowed",
-          "psu_included": "Not included",
-          "power_supply": "Not included",
-          "psu": "Not included",
-          "lighting": "RGB",
-          "rgb_lighting": "RGB",
-          "color": "Black",
-          "colour": "Black"
-        },
-        "model_code": null
-      },
-      "specs": {
-        "manufacturer": "Lancool",
-        "model": "Lian-Li Lancool 216",
-        "part_numbers": [
-          "PC-LAN216RX"
-        ],
-        "type": "Mid Tower",
-        "side_panel": "Windowed",
-        "psu_included": "Not included",
-        "mb_form_factors": [
-          "ATX",
-          "Micro ATX",
-          "Mini ITX"
-        ],
-        "max_gpu_length_mm": 392,
-        "max_cooler_height_mm": 180,
-        "drive_bays_35": 2,
-        "drive_bays_25": 8,
-        "expansion_slots": null,
-        "front_usb": [
-          "USB 3.0",
-          "Earphone/Mic",
-          "USB Type-C"
-        ],
-        "radiator_support": null,
-        "dimensions_mm": "W=235 H=492 D=481mm",
-        "volume_l": 55.6,
-        "weight_kg": null,
-        "fan_front": null,
-        "fan_top": null,
-        "fan_rear": null,
-        "fan_side": null,
-        "fan_bottom": null,
-        "lighting": "ARGB",
-        "rackmount": false,
-        "color": "Black"
-      },
-      "spec_sources": {
-        "type": "vendor",
-        "mb_form_factors": "vendor",
-        "lighting": "vendor",
-        "drive_bays_35": "vendor",
-        "drive_bays_25": "vendor",
-        "max_cooler_height_mm": "vendor",
-        "front_usb": "vendor",
-        "dimensions_mm": "vendor",
-        "color": "vendor",
-        "max_gpu_length_mm": "vendor",
-        "volume_l": "vendor",
-        "model": "vendor",
-        "part_numbers": "vendor",
-        "manufacturer": "vendor",
-        "psu_included": "vendor",
-        "side_panel": "vendor",
-        "rackmount": "derived:case.type_rack"
-      }
-    },
-    {
-      "product_id": "model:case:216-lancool-black-2",
+      "product_id": "model:case:216-case-mesh-mid-tower-black",
       "canonical_name": "Lian Li LAN216X Lancool Black",
       "description": "מארז חברת Lancool דגם Lancool 216 Mesh Black Mid Tower Case צבע שחור",
       "category": "case",
@@ -644688,6 +644361,164 @@
         "lighting": "vendor",
         "psu_included": "vendor",
         "side_panel": "vendor",
+        "rackmount": "derived:case.type_rack"
+      }
+    },
+    {
+      "product_id": "model:case:216r-case-mesh-mid-tower-black",
+      "canonical_name": "Lancool 216R RGB Black",
+      "description": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
+      "category": "case",
+      "brand": "Lancool",
+      "model": "Lancool Lancool 216R Mesh Mid Tower Case",
+      "attributes": {
+        "manufacturer": "Lancool",
+        "brand": "Lancool",
+        "maker": "Lancool",
+        "vendor_brand": "Lancool",
+        "model": "Lancool Lancool 216R Mesh Mid Tower Case",
+        "model_name": "Lancool Lancool 216R Mesh Mid Tower Case",
+        "part_numbers": "PC-LAN216RX",
+        "part_number": "PC-LAN216RX",
+        "mpn": "PC-LAN216RX",
+        "type": "Mid Tower",
+        "form_factor": "Mid Tower",
+        "case_type": "Mid Tower",
+        "side_panel": "Windowed",
+        "psu_included": "Not included",
+        "power_supply": "Not included",
+        "psu": "Not included",
+        "lighting": "RGB",
+        "rgb_lighting": "RGB",
+        "rackmount": "No",
+        "color": "Black",
+        "colour": "Black"
+      },
+      "matched_by": "identity",
+      "vendor_count": 1,
+      "offers": [
+        {
+          "vendor_id": "yahav",
+          "vendor_sku": "PC-LAN216RX",
+          "listing_key": "yahav:8749",
+          "url": "https://www.yahavpc.co.il/product/8749",
+          "price_ils": 490,
+          "in_stock": true,
+          "last_seen": "2026-11-28",
+          "seen_day": "2026-11-28",
+          "stale": false,
+          "title_raw": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
+          "category_guess": "case",
+          "category_normalized": "case",
+          "brand": "Lancool",
+          "mpn": "PC-LAN216RX",
+          "image_url": "https://www.yahavpc.co.il/img/p/8749/g1.png",
+          "bundle_only": false,
+          "attributes": {
+            "manufacturer": "Lancool",
+            "brand": "Lancool",
+            "maker": "Lancool",
+            "vendor_brand": "Lancool",
+            "model": "Lancool Lancool 216R Mesh Mid Tower Case",
+            "model_name": "Lancool Lancool 216R Mesh Mid Tower Case",
+            "part_numbers": "PC-LAN216RX",
+            "part_number": "PC-LAN216RX",
+            "mpn": "PC-LAN216RX",
+            "type": "Mid Tower",
+            "form_factor": "Mid Tower",
+            "case_type": "Mid Tower",
+            "side_panel": "Windowed",
+            "psu_included": "Not included",
+            "power_supply": "Not included",
+            "psu": "Not included",
+            "lighting": "RGB",
+            "rgb_lighting": "RGB",
+            "color": "Black",
+            "colour": "Black"
+          },
+          "model_code": null
+        }
+      ],
+      "image_url": "https://www.yahavpc.co.il/img/p/8749/g1.png",
+      "best_offer": {
+        "vendor_id": "yahav",
+        "vendor_sku": "PC-LAN216RX",
+        "listing_key": "yahav:8749",
+        "url": "https://www.yahavpc.co.il/product/8749",
+        "price_ils": 490,
+        "in_stock": true,
+        "last_seen": "2026-11-28",
+        "seen_day": "2026-11-28",
+        "stale": false,
+        "title_raw": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
+        "category_guess": "case",
+        "category_normalized": "case",
+        "brand": "Lancool",
+        "mpn": "PC-LAN216RX",
+        "image_url": "https://www.yahavpc.co.il/img/p/8749/g1.png",
+        "bundle_only": false,
+        "attributes": {
+          "manufacturer": "Lancool",
+          "brand": "Lancool",
+          "maker": "Lancool",
+          "vendor_brand": "Lancool",
+          "model": "Lancool Lancool 216R Mesh Mid Tower Case",
+          "model_name": "Lancool Lancool 216R Mesh Mid Tower Case",
+          "part_numbers": "PC-LAN216RX",
+          "part_number": "PC-LAN216RX",
+          "mpn": "PC-LAN216RX",
+          "type": "Mid Tower",
+          "form_factor": "Mid Tower",
+          "case_type": "Mid Tower",
+          "side_panel": "Windowed",
+          "psu_included": "Not included",
+          "power_supply": "Not included",
+          "psu": "Not included",
+          "lighting": "RGB",
+          "rgb_lighting": "RGB",
+          "color": "Black",
+          "colour": "Black"
+        },
+        "model_code": null
+      },
+      "specs": {
+        "manufacturer": "Lancool",
+        "model": "Lancool Lancool 216R Mesh Mid Tower Case",
+        "part_numbers": [
+          "PC-LAN216RX"
+        ],
+        "type": "Mid Tower",
+        "side_panel": "Windowed",
+        "psu_included": "Not included",
+        "mb_form_factors": null,
+        "max_gpu_length_mm": null,
+        "max_cooler_height_mm": null,
+        "drive_bays_35": null,
+        "drive_bays_25": null,
+        "expansion_slots": null,
+        "front_usb": null,
+        "radiator_support": null,
+        "dimensions_mm": null,
+        "volume_l": null,
+        "weight_kg": null,
+        "fan_front": null,
+        "fan_top": null,
+        "fan_rear": null,
+        "fan_side": null,
+        "fan_bottom": null,
+        "lighting": "RGB",
+        "rackmount": false,
+        "color": "Black"
+      },
+      "spec_sources": {
+        "manufacturer": "vendor",
+        "lighting": "vendor",
+        "psu_included": "vendor",
+        "side_panel": "vendor",
+        "type": "vendor",
+        "color": "vendor",
+        "model": "vendor",
+        "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -797875,7 +797706,7 @@
             "colour": "Gray"
           },
           "model_code": null,
-          "eilat_price_ils": 64,
+          "eilat_price_ils": 68,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -797922,7 +797753,7 @@
           "colour": "Gray"
         },
         "model_code": null,
-        "eilat_price_ils": 64,
+        "eilat_price_ils": 68,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -800961,7 +800792,7 @@
             "colour": "Gray"
           },
           "model_code": null,
-          "eilat_price_ils": 60,
+          "eilat_price_ils": 64,
           "eilat_in_stock": true,
           "eilat_stale": false
         }
@@ -801008,7 +800839,7 @@
           "colour": "Gray"
         },
         "model_code": null,
-        "eilat_price_ils": 60,
+        "eilat_price_ils": 64,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -805231,7 +805062,7 @@
             "colour": "Black"
           },
           "model_code": null,
-          "eilat_price_ils": 194,
+          "eilat_price_ils": 205,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -805276,7 +805107,7 @@
           "colour": "Black"
         },
         "model_code": null,
-        "eilat_price_ils": 194,
+        "eilat_price_ils": 205,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -822870,7 +822701,7 @@
             "colour": "Gray"
           },
           "model_code": null,
-          "eilat_price_ils": 64,
+          "eilat_price_ils": 68,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -822927,7 +822758,7 @@
           "colour": "Gray"
         },
         "model_code": null,
-        "eilat_price_ils": 64,
+        "eilat_price_ils": 68,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -823074,7 +822905,7 @@
             "colour": "Gray"
           },
           "model_code": null,
-          "eilat_price_ils": 70,
+          "eilat_price_ils": 75,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -823131,7 +822962,7 @@
           "colour": "Gray"
         },
         "model_code": null,
-        "eilat_price_ils": 70,
+        "eilat_price_ils": 75,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -827386,7 +827217,7 @@
             "colour": "Black"
           },
           "model_code": null,
-          "eilat_price_ils": 125,
+          "eilat_price_ils": 133,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -827443,7 +827274,7 @@
           "colour": "Black"
         },
         "model_code": null,
-        "eilat_price_ils": 125,
+        "eilat_price_ils": 133,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -827584,7 +827415,7 @@
             "colour": "Black"
           },
           "model_code": null,
-          "eilat_price_ils": 119,
+          "eilat_price_ils": 121,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -827638,7 +827469,7 @@
           "colour": "Black"
         },
         "model_code": null,
-        "eilat_price_ils": 119,
+        "eilat_price_ils": 121,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -827777,7 +827608,7 @@
             "colour": "Black / Brown"
           },
           "model_code": null,
-          "eilat_price_ils": 113,
+          "eilat_price_ils": 121,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -827831,7 +827662,7 @@
           "colour": "Black / Brown"
         },
         "model_code": null,
-        "eilat_price_ils": 113,
+        "eilat_price_ils": 121,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -827976,7 +827807,7 @@
             "colour": "Black / Brown"
           },
           "model_code": null,
-          "eilat_price_ils": 109,
+          "eilat_price_ils": 113,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -828033,7 +827864,7 @@
           "colour": "Black / Brown"
         },
         "model_code": null,
-        "eilat_price_ils": 109,
+        "eilat_price_ils": 113,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -856712,7 +856543,7 @@
             "lighting": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 123,
+          "eilat_price_ils": 134,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -856757,7 +856588,7 @@
           "lighting": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 123,
+        "eilat_price_ils": 134,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -857097,7 +856928,7 @@
             "lighting": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 125,
+          "eilat_price_ils": 137,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -857418,7 +857249,7 @@
             "lighting": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 61,
+          "eilat_price_ils": 65,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -857473,7 +857304,7 @@
           "lighting": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 61,
+        "eilat_price_ils": 65,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -903196,13 +903027,17 @@
       }
     },
     {
-      "product_id": "model:cooler_air:4ur22-5-am4-coolserver-cs-t",
-      "canonical_name": "Coolserver CS-AM4 5-4UR22-T",
+      "product_id": "model:cooler_air:4ur22-5-am4-cs-t",
+      "canonical_name": "COOLSERVER CS-AM4 5-4UR22-T",
       "description": null,
       "category": "cooler_air",
-      "brand": null,
+      "brand": "COOLSERVER",
       "model": "Coolserver CS-AM4 5-4UR22-T",
       "attributes": {
+        "manufacturer": "COOLSERVER",
+        "brand": "COOLSERVER",
+        "maker": "COOLSERVER",
+        "vendor_brand": "COOLSERVER",
         "model": "Coolserver CS-AM4 5-4UR22-T",
         "model_name": "Coolserver CS-AM4 5-4UR22-T",
         "part_numbers": "CS-AM45-4UR22-T",
@@ -903229,9 +903064,9 @@
           "title_raw": "Coolserver CS-AM4/5-4UR22-T קירור למעבד",
           "category_guess": "cpu cooler:bundle-only",
           "category_normalized": "cooler_air",
-          "brand": null,
+          "brand": "COOLSERVER",
           "mpn": "CS-AM45-4UR22-T",
-          "image_url": "https://tms.co.il/image/cache/catalog/products/CS-AM45-4UR22-T/iucrpMk728-228x228.jpg",
+          "image_url": "https://tms.co.il/image/catalog/products/CS-AM45-4UR22-T/iucrpMk728.jpg",
           "bundle_only": true,
           "attributes": {
             "model": "Coolserver CS-AM4 5-4UR22-T",
@@ -903243,7 +903078,10 @@
             "socket_compat": "AM4",
             "socket": "AM4"
           },
-          "model_code": null
+          "model_code": null,
+          "eilat_price_ils": 360,
+          "eilat_in_stock": false,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/CS-AM45-4UR22-T/iucrpMk728.jpg",
@@ -903260,9 +903098,9 @@
         "title_raw": "Coolserver CS-AM4/5-4UR22-T קירור למעבד",
         "category_guess": "cpu cooler:bundle-only",
         "category_normalized": "cooler_air",
-        "brand": null,
+        "brand": "COOLSERVER",
         "mpn": "CS-AM45-4UR22-T",
-        "image_url": "https://tms.co.il/image/cache/catalog/products/CS-AM45-4UR22-T/iucrpMk728-228x228.jpg",
+        "image_url": "https://tms.co.il/image/catalog/products/CS-AM45-4UR22-T/iucrpMk728.jpg",
         "bundle_only": true,
         "attributes": {
           "model": "Coolserver CS-AM4 5-4UR22-T",
@@ -903274,10 +903112,13 @@
           "socket_compat": "AM4",
           "socket": "AM4"
         },
-        "model_code": null
+        "model_code": null,
+        "eilat_price_ils": 360,
+        "eilat_in_stock": false,
+        "eilat_stale": false
       },
       "specs": {
-        "manufacturer": null,
+        "manufacturer": "COOLSERVER",
         "model": "Coolserver CS-AM4 5-4UR22-T",
         "part_numbers": [
           "CS-AM45-4UR22-T"
@@ -903299,7 +903140,8 @@
       "spec_sources": {
         "sockets": "vendor",
         "model": "vendor",
-        "part_numbers": "vendor"
+        "part_numbers": "vendor",
+        "manufacturer": "vendor"
       }
     },
     {
@@ -911744,13 +911586,17 @@
       }
     },
     {
-      "product_id": "model:cooler_air:b-cl-cooler-coolleo-cpu-etian-m67",
+      "product_id": "model:cooler_air:b-cl-cooler-cpu-etian-m67",
       "canonical_name": "Coolleo Etian CL-M67-B",
       "description": null,
       "category": "cooler_air",
       "brand": "Coolleo",
       "model": "Coolleo Etian CL-M67-B CPU Cooler",
       "attributes": {
+        "manufacturer": "Coolleo",
+        "brand": "Coolleo",
+        "maker": "Coolleo",
+        "vendor_brand": "Coolleo",
         "model": "Coolleo Etian CL-M67-B CPU Cooler",
         "model_name": "Coolleo Etian CL-M67-B CPU Cooler",
         "part_numbers": "CL-M67-B",
@@ -911773,9 +911619,9 @@
           "title_raw": "Coolleo Etian CL-M67-B CPU Cooler",
           "category_guess": "cpu cooler",
           "category_normalized": "cooler_air",
-          "brand": null,
+          "brand": "Coolleo",
           "mpn": "CL-M67-B",
-          "image_url": "https://tms.co.il/image/cache/catalog/products/CL-M67-B/15auh1h30i-228x228.jpg",
+          "image_url": "https://tms.co.il/image/catalog/products/CL-M67-B/15auh1h30i.jpg",
           "bundle_only": false,
           "attributes": {
             "model": "Coolleo Etian CL-M67-B CPU Cooler",
@@ -911784,7 +911630,10 @@
             "part_number": "CL-M67-B",
             "mpn": "CL-M67-B"
           },
-          "model_code": null
+          "model_code": null,
+          "eilat_price_ils": 148,
+          "eilat_in_stock": false,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/CL-M67-B/15auh1h30i.jpg",
@@ -911801,9 +911650,9 @@
         "title_raw": "Coolleo Etian CL-M67-B CPU Cooler",
         "category_guess": "cpu cooler",
         "category_normalized": "cooler_air",
-        "brand": null,
+        "brand": "Coolleo",
         "mpn": "CL-M67-B",
-        "image_url": "https://tms.co.il/image/cache/catalog/products/CL-M67-B/15auh1h30i-228x228.jpg",
+        "image_url": "https://tms.co.il/image/catalog/products/CL-M67-B/15auh1h30i.jpg",
         "bundle_only": false,
         "attributes": {
           "model": "Coolleo Etian CL-M67-B CPU Cooler",
@@ -911812,10 +911661,13 @@
           "part_number": "CL-M67-B",
           "mpn": "CL-M67-B"
         },
-        "model_code": null
+        "model_code": null,
+        "eilat_price_ils": 148,
+        "eilat_in_stock": false,
+        "eilat_stale": false
       },
       "specs": {
-        "manufacturer": null,
+        "manufacturer": "Coolleo",
         "model": "Coolleo Etian CL-M67-B CPU Cooler",
         "part_numbers": [
           "CL-M67-B"
@@ -911834,7 +911686,8 @@
       },
       "spec_sources": {
         "model": "vendor",
-        "part_numbers": "vendor"
+        "part_numbers": "vendor",
+        "manufacturer": "vendor"
       }
     },
     {
@@ -912430,13 +912283,17 @@
       }
     },
     {
-      "product_id": "model:cooler_air:b40s-bk-cooler-coolleo-cpu-dig-v2",
+      "product_id": "model:cooler_air:b40s-bk-cooler-cpu-dig-v2",
       "canonical_name": "Coolleo B40S DIG BK V2 ARGB",
       "description": null,
       "category": "cooler_air",
       "brand": "Coolleo",
       "model": "Coolleo B40S DIG BK V2 CPU Cooler",
       "attributes": {
+        "manufacturer": "Coolleo",
+        "brand": "Coolleo",
+        "maker": "Coolleo",
+        "vendor_brand": "Coolleo",
         "model": "Coolleo B40S DIG BK V2 CPU Cooler",
         "model_name": "Coolleo B40S DIG BK V2 CPU Cooler",
         "part_numbers": "CL-B40S-DIG-BKV2-ARGB",
@@ -912461,9 +912318,9 @@
           "title_raw": "Coolleo B40S DIG BK V2 ARGB CPU Cooler",
           "category_guess": "cpu cooler",
           "category_normalized": "cooler_air",
-          "brand": null,
+          "brand": "Coolleo",
           "mpn": "CL-B40S-DIG-BKV2-ARGB",
-          "image_url": "https://tms.co.il/image/cache/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7-228x228.jpg",
+          "image_url": "https://tms.co.il/image/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7.jpg",
           "bundle_only": false,
           "attributes": {
             "model": "Coolleo B40S DIG BK V2 CPU Cooler",
@@ -912474,7 +912331,10 @@
             "lighting": "ARGB",
             "led": "ARGB"
           },
-          "model_code": null
+          "model_code": null,
+          "eilat_price_ils": 93,
+          "eilat_in_stock": false,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7.jpg",
@@ -912491,9 +912351,9 @@
         "title_raw": "Coolleo B40S DIG BK V2 ARGB CPU Cooler",
         "category_guess": "cpu cooler",
         "category_normalized": "cooler_air",
-        "brand": null,
+        "brand": "Coolleo",
         "mpn": "CL-B40S-DIG-BKV2-ARGB",
-        "image_url": "https://tms.co.il/image/cache/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7-228x228.jpg",
+        "image_url": "https://tms.co.il/image/catalog/products/CL-B40S-DIG-BKV2-ARGB/779FfEOid7.jpg",
         "bundle_only": false,
         "attributes": {
           "model": "Coolleo B40S DIG BK V2 CPU Cooler",
@@ -912504,10 +912364,13 @@
           "lighting": "ARGB",
           "led": "ARGB"
         },
-        "model_code": null
+        "model_code": null,
+        "eilat_price_ils": 93,
+        "eilat_in_stock": false,
+        "eilat_stale": false
       },
       "specs": {
-        "manufacturer": null,
+        "manufacturer": "Coolleo",
         "model": "Coolleo B40S DIG BK V2 CPU Cooler",
         "part_numbers": [
           "CL-B40S-DIG-BKV2-ARGB"
@@ -912527,7 +912390,8 @@
       "spec_sources": {
         "lighting": "vendor",
         "model": "vendor",
-        "part_numbers": "vendor"
+        "part_numbers": "vendor",
+        "manufacturer": "vendor"
       }
     },
     {
@@ -920238,7 +920102,7 @@
             "led": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 179,
+          "eilat_price_ils": 183,
           "eilat_in_stock": true,
           "eilat_stale": false
         }
@@ -920295,7 +920159,7 @@
           "led": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 179,
+        "eilat_price_ils": 183,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -923115,7 +922979,7 @@
             "led": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 524,
+          "eilat_price_ils": 528,
           "eilat_in_stock": false,
           "eilat_stale": false
         },
@@ -923201,7 +923065,7 @@
           "led": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 524,
+        "eilat_price_ils": 528,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -923366,7 +923230,7 @@
             "led": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 524,
+          "eilat_price_ils": 528,
           "eilat_in_stock": true,
           "eilat_stale": false
         },
@@ -923452,7 +923316,7 @@
           "led": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 524,
+        "eilat_price_ils": 528,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -923952,7 +923816,7 @@
             "led": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 353,
+          "eilat_price_ils": 357,
           "eilat_in_stock": true,
           "eilat_stale": false
         },
@@ -924050,7 +923914,7 @@
           "led": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 353,
+        "eilat_price_ils": 357,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -926123,7 +925987,7 @@
             "led": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 218,
+          "eilat_price_ils": 221,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -926170,7 +926034,7 @@
           "led": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 218,
+        "eilat_price_ils": 221,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -926285,7 +926149,7 @@
             "led": "No"
           },
           "model_code": null,
-          "eilat_price_ils": 285,
+          "eilat_price_ils": 281,
           "eilat_in_stock": true,
           "eilat_stale": false
         }
@@ -926329,7 +926193,7 @@
           "led": "No"
         },
         "model_code": null,
-        "eilat_price_ils": 285,
+        "eilat_price_ils": 281,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -945126,10 +944990,7 @@
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-10% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
           "new_pc_deal": true,
-          "packaging_basis": "title",
-          "eilat_price_ils": 657,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "packaging_basis": "title"
         },
         {
           "vendor_id": "yahav",
@@ -946075,10 +945936,7 @@
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-10% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
           "new_pc_deal": true,
-          "packaging_basis": "title",
-          "eilat_price_ils": 535,
-          "eilat_in_stock": true,
-          "eilat_stale": false
+          "packaging_basis": "title"
         },
         {
           "vendor_id": "yahav",
@@ -947131,10 +946989,7 @@
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-15% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
           "new_pc_deal": true,
-          "packaging_basis": "title",
-          "eilat_price_ils": 1071,
-          "eilat_in_stock": true,
-          "eilat_stale": false
+          "packaging_basis": "title"
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/C245T/qN6L88Zlap.jpg",
@@ -947862,10 +947717,7 @@
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-7% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
           "new_pc_deal": true,
-          "packaging_basis": "title",
-          "eilat_price_ils": 701,
-          "eilat_in_stock": true,
-          "eilat_stale": false
+          "packaging_basis": "title"
         },
         {
           "vendor_id": "yahav",
@@ -948717,10 +948569,7 @@
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-7% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
           "new_pc_deal": true,
-          "packaging_basis": "title",
-          "eilat_price_ils": 664,
-          "eilat_in_stock": true,
-          "eilat_stale": false
+          "packaging_basis": "title"
         },
         {
           "vendor_id": "yahav",
@@ -1002433,7 +1002282,10 @@
             "power_connectors": "2x8-pin",
             "length": "132 mm"
           },
-          "model_code": "GV-R907GREGAMING OC-12GD"
+          "model_code": "GV-R907GREGAMING OC-12GD",
+          "eilat_price_ils": 2750,
+          "eilat_in_stock": true,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/R907GREGAMINGOC12GD/RU5bi04Gwn.jpg",
@@ -1093278,10 +1093130,7 @@
             "colour": "Gold",
             "memory": "64GB"
           },
-          "model_code": null,
-          "eilat_price_ils": 6148,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "model_code": null
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/6000J2836G32GX2-TR5G/tzTFjbgjcH.jpg",
@@ -1093451,10 +1093300,7 @@
           "model_code": null,
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-7% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
-          "new_pc_deal": true,
-          "eilat_price_ils": 6222,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "new_pc_deal": true
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/6000J2836G32GX2-TR5S/Q6k5jdVDym.jpg",
@@ -1100151,10 +1099997,7 @@
           "model_code": null,
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-6% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
-          "new_pc_deal": true,
-          "eilat_price_ils": 4546,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "new_pc_deal": true
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/CMK64GX5M4B6400C32/Q7AT9uBjpI.jpg",
@@ -1100608,10 +1100451,7 @@
           "model_code": null,
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-12% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
-          "new_pc_deal": true,
-          "eilat_price_ils": 1282,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "new_pc_deal": true
         },
         {
           "vendor_id": "yahav",
@@ -1122753,7 +1122593,7 @@
             "memory": "32GB"
           },
           "model_code": null,
-          "eilat_price_ils": 1787,
+          "eilat_price_ils": 1783,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -1122820,7 +1122660,7 @@
           "memory": "32GB"
         },
         "model_code": null,
-        "eilat_price_ils": 1787,
+        "eilat_price_ils": 1783,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -1123651,7 +1123491,7 @@
             "memory": "32GB"
           },
           "model_code": null,
-          "eilat_price_ils": 1863,
+          "eilat_price_ils": 1878,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -1123713,7 +1123553,7 @@
           "memory": "32GB"
         },
         "model_code": null,
-        "eilat_price_ils": 1863,
+        "eilat_price_ils": 1878,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -1124159,7 +1123999,7 @@
             "memory": "32GB"
           },
           "model_code": null,
-          "eilat_price_ils": 2087,
+          "eilat_price_ils": 2124,
           "eilat_in_stock": true,
           "eilat_stale": false
         }
@@ -1124222,7 +1124062,7 @@
           "memory": "32GB"
         },
         "model_code": null,
-        "eilat_price_ils": 2087,
+        "eilat_price_ils": 2124,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -1127061,7 +1126901,7 @@
             "memory": "32GB"
           },
           "model_code": null,
-          "eilat_price_ils": 2198,
+          "eilat_price_ils": 2236,
           "eilat_in_stock": true,
           "eilat_stale": false
         }
@@ -1129267,7 +1129107,10 @@
             "colour": "Black",
             "memory": "32GB"
           },
-          "model_code": null
+          "model_code": null,
+          "eilat_price_ils": 2478,
+          "eilat_in_stock": true,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/6000J3038F16GX2-TZ5N/0kMHSKfYqR.jpg",
@@ -1129339,7 +1129182,10 @@
           "colour": "Black",
           "memory": "32GB"
         },
-        "model_code": null
+        "model_code": null,
+        "eilat_price_ils": 2478,
+        "eilat_in_stock": true,
+        "eilat_stale": false
       },
       "specs": {
         "manufacturer": "G.Skill",
@@ -1130527,7 +1130373,7 @@
             "memory": "32GB"
           },
           "model_code": null,
-          "eilat_price_ils": 1822,
+          "eilat_price_ils": 1844,
           "eilat_in_stock": true,
           "eilat_stale": false
         }
@@ -1130589,7 +1130435,7 @@
           "memory": "32GB"
         },
         "model_code": null,
-        "eilat_price_ils": 1822,
+        "eilat_price_ils": 1844,
         "eilat_in_stock": true,
         "eilat_stale": false
       },
@@ -1159269,10 +1159115,7 @@
           "model_code": null,
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-12% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
-          "new_pc_deal": true,
-          "eilat_price_ils": 995,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "new_pc_deal": true
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/CMH16GX5M1B5600C40/1PXEL6qRrh.jpg",
@@ -1159836,10 +1159679,7 @@
           "model_code": null,
           "promo_kind": "tms-new-pc",
           "promo_text_raw": "-12% \n                                                 \n                                             \n                                                                                             \n                                                    הנחת New PC",
-          "new_pc_deal": true,
-          "eilat_price_ils": 1677,
-          "eilat_in_stock": false,
-          "eilat_stale": false
+          "new_pc_deal": true
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/M323R4GA3PB0-CWM/mZOoeoebv0.jpg",
@@ -1184262,7 +1184102,7 @@
             "memory": "32GB"
           },
           "model_code": null,
-          "eilat_price_ils": 1772,
+          "eilat_price_ils": 1801,
           "eilat_in_stock": false,
           "eilat_stale": false
         }
@@ -1184325,7 +1184165,7 @@
           "memory": "32GB"
         },
         "model_code": null,
-        "eilat_price_ils": 1772,
+        "eilat_price_ils": 1801,
         "eilat_in_stock": false,
         "eilat_stale": false
       },
@@ -1379893,8 +1379733,8 @@
           "url": "https://tms.co.il/computer-hardware-components/motherboards/gigabyte-b860-ds3h",
           "price_ils": null,
           "in_stock": false,
-          "last_seen": "2026-11-28",
-          "seen_day": "2026-11-27",
+          "last_seen": "2026-11-29",
+          "seen_day": "2026-11-29",
           "stale": false,
           "title_raw": "Gigabyte B860 DS3H",
           "category_guess": "motherboard",
@@ -1603365,15 +1603205,43 @@
         "brand": "AMD",
         "maker": "AMD",
         "vendor_brand": "AMD",
+        "series": "EPYC",
+        "family": "EPYC",
+        "socket": "SP3",
+        "cpu_socket": "SP3",
+        "sockets": "SP3",
+        "socket_compat": "SP3",
+        "socket_type": "SP3",
+        "hardware_socket": "SP3",
+        "processor_socket": "SP3",
+        "socket_support": "SP3",
         "core_count": 48,
         "cores": 48,
         "number_of_cores": 48,
+        "thread_count": 96,
+        "threads": 96,
+        "base_clock_ghz": 2.6,
+        "core_clock": 2.6,
+        "boost_clock_ghz": 3.3,
+        "boost_clock": 3.3,
+        "turbo_clock_ghz": 3.3,
+        "l3_cache_mb": 192.0,
+        "l3_cache": "192MB",
+        "tdp_w": 240,
+        "tdp": "240W",
+        "power_consumption": 240,
+        "max_power": 240,
+        "rated_power": 240,
+        "total_power": 240,
+        "watt": 240,
         "includes_cooler": "No",
         "cooler_included": "No",
         "cooler": "No",
         "packaging": "Tray",
         "box_type": "tray",
         "pack": "tray",
+        "smt": "Yes",
+        "hyperthreading": "Yes",
         "bundle_only": true
       },
       "matched_by": "sku",
@@ -1603394,22 +1603262,51 @@
           "category_normalized": "cpu",
           "brand": "AMD",
           "mpn": null,
-          "image_url": "https://tms.co.il/image/cache/catalog/products/100-000000109/TQBr8A4rGM-228x228.jpg",
+          "image_url": "https://tms.co.il/image/catalog/products/100-000000109/TQBr8A4rGM.jpg",
           "bundle_only": true,
           "attributes": {
             "manufacturer": "AMD",
             "brand": "AMD",
             "maker": "AMD",
             "vendor_brand": "AMD",
+            "series": "EPYC",
+            "family": "EPYC",
+            "socket": "SP3",
+            "cpu_socket": "SP3",
+            "sockets": "SP3",
+            "socket_compat": "SP3",
+            "socket_type": "SP3",
+            "hardware_socket": "SP3",
+            "processor_socket": "SP3",
+            "socket_support": "SP3",
             "core_count": 48,
             "cores": 48,
             "number_of_cores": 48,
+            "thread_count": 96,
+            "threads": 96,
+            "base_clock_ghz": 2.6,
+            "core_clock": 2.6,
+            "boost_clock_ghz": 3.3,
+            "boost_clock": 3.3,
+            "turbo_clock_ghz": 3.3,
+            "l3_cache_mb": 192.0,
+            "l3_cache": "192MB",
+            "tdp_w": 240,
+            "tdp": "240W",
+            "power_consumption": 240,
+            "max_power": 240,
+            "rated_power": 240,
+            "total_power": 240,
+            "watt": 240,
             "packaging": "Tray",
             "box_type": "tray",
             "pack": "tray"
           },
           "model_code": null,
-          "packaging_basis": "part_number"
+          "packaging_basis": "part_number",
+          "eilat_price_ils": 2998,
+          "eilat_in_stock": false,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/100-000000109/TQBr8A4rGM.jpg",
@@ -1603428,53 +1603325,90 @@
         "category_normalized": "cpu",
         "brand": "AMD",
         "mpn": null,
-        "image_url": "https://tms.co.il/image/cache/catalog/products/100-000000109/TQBr8A4rGM-228x228.jpg",
+        "image_url": "https://tms.co.il/image/catalog/products/100-000000109/TQBr8A4rGM.jpg",
         "bundle_only": true,
         "attributes": {
           "manufacturer": "AMD",
           "brand": "AMD",
           "maker": "AMD",
           "vendor_brand": "AMD",
+          "series": "EPYC",
+          "family": "EPYC",
+          "socket": "SP3",
+          "cpu_socket": "SP3",
+          "sockets": "SP3",
+          "socket_compat": "SP3",
+          "socket_type": "SP3",
+          "hardware_socket": "SP3",
+          "processor_socket": "SP3",
+          "socket_support": "SP3",
           "core_count": 48,
           "cores": 48,
           "number_of_cores": 48,
+          "thread_count": 96,
+          "threads": 96,
+          "base_clock_ghz": 2.6,
+          "core_clock": 2.6,
+          "boost_clock_ghz": 3.3,
+          "boost_clock": 3.3,
+          "turbo_clock_ghz": 3.3,
+          "l3_cache_mb": 192.0,
+          "l3_cache": "192MB",
+          "tdp_w": 240,
+          "tdp": "240W",
+          "power_consumption": 240,
+          "max_power": 240,
+          "rated_power": 240,
+          "total_power": 240,
+          "watt": 240,
           "packaging": "Tray",
           "box_type": "tray",
           "pack": "tray"
         },
         "model_code": null,
-        "packaging_basis": "part_number"
+        "packaging_basis": "part_number",
+        "eilat_price_ils": 2998,
+        "eilat_in_stock": false,
+        "eilat_stale": false
       },
       "specs": {
         "manufacturer": "AMD",
         "model": null,
         "part_numbers": null,
-        "series": null,
+        "series": "EPYC",
         "generation": null,
         "chipset_support": null,
         "microarchitecture": null,
         "core_family": null,
-        "socket": null,
+        "socket": "SP3",
         "core_count": 48,
-        "thread_count": null,
-        "base_clock_ghz": null,
-        "boost_clock_ghz": null,
+        "thread_count": 96,
+        "base_clock_ghz": 2.6,
+        "boost_clock_ghz": 3.3,
         "l2_cache_mb": null,
-        "l3_cache_mb": null,
-        "tdp_w": null,
+        "l3_cache_mb": 192.0,
+        "tdp_w": 240,
         "integrated_graphics": null,
         "max_memory_gb": null,
         "ecc_support": null,
         "includes_cooler": false,
         "packaging": "tray",
         "lithography_nm": null,
-        "smt": null,
+        "smt": true,
         "unlocked": null
       },
       "spec_sources": {
+        "series": "vendor",
+        "socket": "vendor",
         "core_count": "vendor",
+        "thread_count": "vendor",
+        "base_clock_ghz": "vendor",
+        "boost_clock_ghz": "vendor",
+        "l3_cache_mb": "vendor",
+        "tdp_w": "vendor",
         "manufacturer": "vendor",
         "packaging": "vendor",
+        "smt": "derived:cpu.thread_math_smt",
         "includes_cooler": "derived:cpu.tray_packaging"
       }
     },
@@ -1604368,6 +1604302,8 @@
     "model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
     "model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-black": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
     "model:cooler_air:controller-coolermaster-ma620p-masterair-rgb-170mm-120mm-black": "model:cooler_air:coolermaster-ma620p-masterair-170mm-120mm-black",
+    "model:case:216-lancool-black-2": "model:case:216-case-mesh-mid-tower-black",
+    "model:case:216-lancool-black": "model:case:216r-case-mesh-mid-tower-black",
     "model:motherboard:7-am5-amd-mag-tomahawk-wifi-x870e-atx": "model:motherboard:mag-tomahawk-wifi-x870e-atx",
     "model:motherboard:b850-gaming-plus-tuf-wifi-atx": "model:motherboard:am5-b850-gaming-tuf-wifi-atx",
     "model:memory:16g21-es-psh-16gb-3200mhz-cl22-dimm": "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
@@ -1604437,7 +1604373,7 @@
     "model:motherboard:aorus-ultra-z590-atx": "model:motherboard:aorus-gz590aorusu-ultra-z590-atx",
     "model:gpu:5060-8gd-gv-n506teaglemax-oc-rtx-ti-8gb": "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb",
     "model:case_fan:120-f120rgb-120mm-3-rgb-white": "model:case_fan:f120rgb-fans-triple-120mm-3-rgb-white",
-    "model:case:216-case-lan216x-lancool-pc-black": "model:case:216-lancool-black-2",
+    "model:case:216-case-lan216x-lancool-pc-black": "model:case:216-case-mesh-mid-tower-black",
     "model:motherboard:aorus-ice-pro-x870e-atx": "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
     "model:case_fan:120-fan-neon-pwm-120mm-rgb-black": "model:case_fan:120-neon-pwm-120mm-rgb-black",
     "model:case_fan:120-3xfans-controller-neon-pwm-120mm-3-rgb-black": "model:case_fan:120-3-neon-pwm-120mm-rgb-black",
@@ -1604706,7 +1604642,6 @@
     "model:motherboard:aero-d-trx50-eatx": "model:motherboard:aero-amd-d-dp-e-str5-trx50-trx50-eatx",
     "model:motherboard:ai-top-trx50-eatx": "model:motherboard:ai-amd-dp-e-str5-top-trx50-trx50-eatx",
     "model:gpu:000-2250-32gb-4500-5g147-900-blackwell-pro-rtx-workstation-32gb": "model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb",
-    "model:case:216-case-mesh-mid-tower-black": "model:case:216-lancool-black-2",
     "model:cpu:7980x-tray": "model:cpu:threadripper7980x-tray",
     "model:cpu:4564p-tray": "sku:cpu:100000001476-tray",
     "model:cpu:9655p-tray": "model:cpu:epyc9655p-tray",
@@ -1605735,7 +1605670,7 @@
     "model:storage:legend-710-aleg-710-1tcs-1000gb-pciegen3x4": "model:storage:1tcs-710-710-aleg-legend-1000gb-pciegen3x4",
     "model:motherboard:pro-z790-p-wifi-atx": "model:motherboard:p-pro-wifi-z790-atx",
     "model:memory:vengeance-32g-16gx2-7000-cl34-7000mhz-cl34-rgb-black": "model:memory:16gx2-32g-7000-cl34-vengeance-32gb-7000mhz-cl34-rgb-black",
-    "model:case:lancool-216-black": "model:case:216-lancool-black",
+    "model:case:lancool-216-black": "model:case:216r-case-mesh-mid-tower-black",
     "model:psu:atom-v550-12": "model:psu:12-atom-v550",
     "model:memory:u-dimm-ad5u480032g-s-32gb-4800mhz-dimm": "model:memory:ad5u480032g-dimm-s-u-32gb-x1-4800mhz-cl46-dimm",
     "model:memory:so-dimm-ad5s480032g-s-32gb-4800mhz-cl40-sodimm": "model:memory:ad5s480032g-dimm-s-so-32gb-4800mhz-cl40-sodimm",
@@ -1608819,7 +1608754,7 @@
     "model:gpu:dual-radeon-rx-9060-xt-gddr6-16gb-2": "model:gpu:9060-dual-gddr6-radeon-rx-xt-16gb-white",
     "model:case_fan:icue-ml140-elite-premium-pwm-140mm-rgb-white-2": "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white",
     "model:cooler_air:shadow-rock-3-165mm-120mm": "model:cooler_air:3-rock-shadow-165mm-120mm-white",
-    "model:case:lancool-216-black-2": "model:case:216-lancool-black",
+    "model:case:lancool-216-black-2": "model:case:216r-case-mesh-mid-tower-black",
     "model:cooler_air:nh-d15-g2-hbc-170mm-140mm": "model:cooler_air:d15-g2-hbc-nh-170mm-140mm",
     "model:cooler_air:nh-d15-g2-170mm-140mm": "model:cooler_air:d15-g2-nh-170mm-140mm-brown",
     "model:motherboard:b550m-k-microatx-2": "model:motherboard:b550m-k-microatx",
@@ -1609012,7 +1608947,7 @@
     "memory:1pc:1pc-129571": "model:memory:16gx2-32g-7000-cl34-vengeance-32gb-7000mhz-cl34-rgb-black",
     "mpn:storage:mzv9p2t0bw": "model:storage:990-pro-2000gb-m2pcie-m22280",
     "mpn:storage:mzv9p1t0bw": "model:storage:990-pro-1000gb-nvme-m2",
-    "mpn:case:pclan216rx": "model:case:216-lancool-black",
+    "mpn:case:pclan216rx": "model:case:216r-case-mesh-mid-tower-black",
     "mpn:psu:atomv550": "model:psu:12-atom-v550",
     "model:cpu:ryzen75700x-tray": "model:cpu:5700x-tray",
     "mpn:memory:ad5u480032gs": "model:memory:ad5u480032g-dimm-s-u-32gb-x1-4800mhz-cl46-dimm",
@@ -1609179,7 +1609114,7 @@
     "mpn:motherboard:gb650iax": "model:motherboard:ax-b650i-miniitx",
     "mpn:storage:mzv9p4t0cw": "model:storage:990-heatsink-pro-4000gb-m2pcie-m22280",
     "mpn:cooler_air:mamd8pn318pkr1": "model:cooler_air:ma824-masterair-stealth-120mm",
-    "mpn:case:pclan216x": "model:case:216-lancool-black",
+    "mpn:case:pclan216x": "model:case:216r-case-mesh-mid-tower-black",
     "psu:1pc:1pc-160188": "model:psu:hx1000i-1000w-full-black",
     "mpn:storage:49374": "model:storage:2-m-nvme-pcie-vi3000-512gb-nvme-m2",
     "model:cpu:corei914900ks-tray": "model:cpu:14900ks-tray",
@@ -1613356,58 +1613291,6 @@
         }
       ],
       "model_code": "21-3l-b4-case-compact-mesh"
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "case",
-      "product_id": "model:case:216-lancool-black",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "tms:PC-LAN216RX",
-          "vendor": "tms",
-          "vendor_sku": "PC-LAN216RX",
-          "title": "מארז מחשב Lian-Li Lancool 216 RGB Black",
-          "price": null
-        },
-        {
-          "listing_key": "yahav:8749",
-          "vendor": "yahav",
-          "vendor_sku": "PC-LAN216RX",
-          "title": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
-          "price": 490
-        }
-      ],
-      "model_code": "216-lancool",
-      "manufacturer_pn": [
-        "PCLAN216RX"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "case",
-      "product_id": "model:case:216-lancool-black-2",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "tms:PC-LAN216X",
-          "vendor": "tms",
-          "vendor_sku": "PC-LAN216X",
-          "title": "מארז מחשב Lian-Li Lancool 216 שחור",
-          "price": 412
-        },
-        {
-          "listing_key": "yahav:9371",
-          "vendor": "yahav",
-          "vendor_sku": "PC-LAN216X",
-          "title": "מארז חברת Lancool דגם Lancool 216 Mesh Black Mid Tower Case צבע שחור",
-          "price": 465
-        }
-      ],
-      "model_code": "216-lancool",
-      "manufacturer_pn": [
-        "PCLAN216X"
-      ]
     },
     {
       "kind": "variant_conflict",
@@ -1629913,7 +1629796,7 @@
       },
       "tms": {
         "state": "fresh",
-        "last_seen": "2026-11-27"
+        "last_seen": "2026-11-29"
       },
       "1pc": {
         "state": "no_store",

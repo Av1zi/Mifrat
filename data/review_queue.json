@@ -2829,58 +2829,6 @@
   {
     "kind": "variant_conflict",
     "category": "case",
-    "product_id": "model:case:216-lancool-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:PC-LAN216RX",
-        "vendor": "tms",
-        "vendor_sku": "PC-LAN216RX",
-        "title": "מארז מחשב Lian-Li Lancool 216 RGB Black",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:8749",
-        "vendor": "yahav",
-        "vendor_sku": "PC-LAN216RX",
-        "title": "מארז חברת Lancool דגם Lancool 216R RGB Mesh Black Mid Tower Case צבע שחור",
-        "price": 490
-      }
-    ],
-    "model_code": "216-lancool",
-    "manufacturer_pn": [
-      "PCLAN216RX"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:216-lancool-black-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:PC-LAN216X",
-        "vendor": "tms",
-        "vendor_sku": "PC-LAN216X",
-        "title": "מארז מחשב Lian-Li Lancool 216 שחור",
-        "price": 412
-      },
-      {
-        "listing_key": "yahav:9371",
-        "vendor": "yahav",
-        "vendor_sku": "PC-LAN216X",
-        "title": "מארז חברת Lancool דגם Lancool 216 Mesh Black Mid Tower Case צבע שחור",
-        "price": 465
-      }
-    ],
-    "model_code": "216-lancool",
-    "manufacturer_pn": [
-      "PCLAN216X"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
     "product_id": "model:case:2500x-white",
     "vendor": "",
     "offers": [

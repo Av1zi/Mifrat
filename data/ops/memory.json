@@ -197,7 +197,7 @@
 "1pc:129782":"model:storage:990-pro-2000gb-m2pcie-m22280",
 "1pc:129783":"model:storage:990-pro-1000gb-nvme-m2",
 "1pc:129785":"model:cpu:corei710700kf-tray",
-"1pc:130381":"model:case:216-lancool-black",
+"1pc:130381":"model:case:216r-case-mesh-mid-tower-black",
 "1pc:130665":"model:psu:12-atom-v550",
 "1pc:130714":"model:cpu:5700x-tray",
 "1pc:130793":"model:memory:ad5u480032g-dimm-s-u-32gb-x1-4800mhz-cl46-dimm",
@@ -489,7 +489,7 @@
 "1pc:159859":"model:cooler_air:ma824-masterair-stealth-120mm",
 "1pc:159860":"model:cooler_air:2x120mm-a115-af-dual-elite-fan-to-up-170mm-140mm-black",
 "1pc:159861":"model:cooler_air:b1-cooler-cpu-rc-t120-tr120-160mm-120mm-black",
-"1pc:160175":"model:case:216-lancool-black-2",
+"1pc:160175":"model:case:216-case-mesh-mid-tower-black",
 "1pc:160188":"model:psu:hx1000i-1000w-full-black",
 "1pc:160241":"model:memory:0-2x48gb-3-5600-96gb-black-cl46-ddr5-expo-pro-xmp-96gb-x2-5600mhz-cl46-black",
 "1pc:160266":"model:storage:2-m-nvme-pcie-vi3000-512gb-nvme-m2",
@@ -7891,13 +7891,13 @@
 "tms:CL-B25-B11A":"model:case_fan:120mm-argb-pwm-120mm-rgb-black",
 "tms:CL-B25-W11A":"model:case_fan:120mm-argb-pwm-120mm-rgb-white",
 "tms:CL-B40S-DIG-BKV2":"mpn:cooler_air:clb40sdigbkv2",
-"tms:CL-B40S-DIG-BKV2-ARGB":"model:cooler_air:b40s-bk-cooler-coolleo-cpu-dig-v2",
+"tms:CL-B40S-DIG-BKV2-ARGB":"model:cooler_air:b40s-bk-cooler-cpu-dig-v2",
 "tms:CL-B50-ARGB":"model:cooler_air:5-b50-cooler-cpu-heat-pipes-150mm-120mm",
 "tms:CL-B60-DIG-BK":"model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm-black",
 "tms:CL-B60-DIG-BKV2-ARGB":"model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm",
 "tms:CL-C25":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-black",
 "tms:CL-C25-W":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-white",
-"tms:CL-M67-B":"model:cooler_air:b-cl-cooler-coolleo-cpu-etian-m67",
+"tms:CL-M67-B":"model:cooler_air:b-cl-cooler-cpu-etian-m67",
 "tms:CL-N28-B15":"model:case_fan:b15-fan-n28-pwm-120mm-black",
 "tms:CL-P60T-DIG-BK":"model:cooler_air:bk-cooler-cpu-dig-p60t-160mm-120mm",
 "tms:CL-P60TP-BK-V2":"model:cooler_air:275w-bk-cooler-cpu-p60t-performance-v2-160mm-120mm",
@@ -8103,7 +8103,7 @@
 "tms:CP32G56C46U5":"model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
 "tms:CP32G64C40U5WT":"model:memory:6400-cl40-tray-32gb-x1-6400mhz-cl40-white-dimm",
 "tms:CP48G56C46U5":"model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm",
-"tms:CS-AM45-4UR22-T":"model:cooler_air:4ur22-5-am4-coolserver-cs-t",
+"tms:CS-AM45-4UR22-T":"model:cooler_air:4ur22-5-am4-cs-t",
 "tms:CS-W43":"model:case:4x3-5-case-e-hot-industrial-swap-black",
 "tms:CSE-745TQ-R1200B":"model:case:4u-8-hot-redundant-swap-tower",
 "tms:CSE-846BE1C-R1K23B":"model:case:24-4u-case-hot-redundant-swap",
@@ -9159,8 +9159,8 @@
 "tms:PC-A4H2OA4":"case:lian-li:a4-h2o-pcie4",
 "tms:PC-A4H2OX4":"model:case:0-4-a4-case-h2o-x4-black",
 "tms:PC-A76X":"model:case:a76x-black",
-"tms:PC-LAN216RX":"model:case:216-lancool-black",
-"tms:PC-LAN216X":"model:case:216-lancool-black-2",
+"tms:PC-LAN216RX":"model:case:216r-case-mesh-mid-tower-black",
+"tms:PC-LAN216X":"model:case:216-case-mesh-mid-tower-black",
 "tms:PC-TR01A":"model:case:01a-odyssey-tr-x-silver",
 "tms:PC-TU150":"model:case:aluminum-itx-mini-pc-solid-tu150-windowless",
 "tms:PC-TU150WA":"model:case:aluminum-case-pc-tg-tu150-silver",
@@ -10428,7 +10428,7 @@
 "yahav:8692":"model:case:0-4-case-q58-black",
 "yahav:87":"model:cooler_air:am4-l9a-nh-92mm",
 "yahav:8732":"model:psu:active-full-modular-ne850gm-neoeco-pfc-850w-full-white",
-"yahav:8749":"model:case:216-lancool-black",
+"yahav:8749":"model:case:216r-case-mesh-mid-tower-black",
 "yahav:8753":"model:cpu:corei514600k-tray",
 "yahav:8754":"model:cpu:14600k",
 "yahav:8755":"model:cpu:14600kf-tray",
@@ -10513,7 +10513,7 @@
 "yahav:9364":"model:motherboard:atx-ax-b760m-ddr5-displayport-gaming-hdmi-lga1700-micro-x-microatx",
 "yahav:9368":"model:motherboard:ax-b650-gaming-v2-x-atx",
 "yahav:9370":"model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-black",
-"yahav:9371":"model:case:216-lancool-black-2",
+"yahav:9371":"model:case:216-case-mesh-mid-tower-black",
 "yahav:9372":"model:cpu:14100",
 "yahav:9373":"model:cpu:14100-tray",
 "yahav:9374":"model:cpu:14100f",
@@ -12859,12 +12859,12 @@
 "Lian Li Lancool 215 Black",
 "case"
 ],
-"model:case:216-lancool-black":[
-"Lancool 216R RGB Black",
+"model:case:216-case-mesh-mid-tower-black":[
+"Lian Li LAN216X Lancool Black",
 "case"
 ],
-"model:case:216-lancool-black-2":[
-"Lian Li LAN216X Lancool Black",
+"model:case:216r-case-mesh-mid-tower-black":[
+"Lancool 216R RGB Black",
 "case"
 ],
 "model:case:217-case-mid-tower-black":[
@@ -17995,8 +17995,8 @@
 "SilverStone XED120 WS 4U 450W",
 "cooler_air"
 ],
-"model:cooler_air:4ur22-5-am4-coolserver-cs-t":[
-"Coolserver CS-AM4 5-4UR22-T",
+"model:cooler_air:4ur22-5-am4-cs-t":[
+"COOLSERVER CS-AM4 5-4UR22-T",
 "cooler_air"
 ],
 "model:cooler_air:5-b50-cooler-cpu-heat-pipes-150mm-120mm":[
@@ -18191,7 +18191,7 @@
 "Ivory Gaming X220 ARGB White",
 "cooler_air"
 ],
-"model:cooler_air:b-cl-cooler-coolleo-cpu-etian-m67":[
+"model:cooler_air:b-cl-cooler-cpu-etian-m67":[
 "Coolleo Etian CL-M67-B",
 "cooler_air"
 ],
@@ -18207,7 +18207,7 @@
 "NZXT T120 Black RC-TR120-B1 ARGB",
 "cooler_air"
 ],
-"model:cooler_air:b40s-bk-cooler-coolleo-cpu-dig-v2":[
+"model:cooler_air:b40s-bk-cooler-cpu-dig-v2":[
 "Coolleo B40S DIG BK V2 ARGB",
 "cooler_air"
 ],
