@@ -2837,7 +2837,7 @@
         "vendor": "tms",
         "vendor_sku": "PC-LAN216RX",
         "title": "מארז מחשב Lian-Li Lancool 216 RGB Black",
-        "price": 453
+        "price": null
       },
       {
         "listing_key": "yahav:8749",
@@ -5783,7 +5783,7 @@
         "vendor": "tms",
         "vendor_sku": "NF-A14IPPC2000",
         "title": "Noctua NF-A14IPPC-2000 140mm Industrial 2000 RPM Fan",
-        "price": 133
+        "price": 143
       }
     ],
     "model_code": "2000-a14ippc-nf",
@@ -5809,7 +5809,7 @@
         "vendor": "tms",
         "vendor_sku": "NF-A14IPPC2000PWM",
         "title": "Noctua NF-A14IPPC-2000 140mm Industrial 2000 RPM PWM Fan",
-        "price": 129
+        "price": 133
       }
     ],
     "model_code": "2000-a14ippc-nf",
@@ -6679,7 +6679,7 @@
         "vendor": "tms",
         "vendor_sku": "NH-D15",
         "title": "Noctua NH-D15 CPU Cooler",
-        "price": 417
+        "price": 422
       },
       {
         "listing_key": "yahav:105",
@@ -7427,7 +7427,7 @@
         "vendor": "tms",
         "vendor_sku": "C245T",
         "title": "Intel Core Ultra 5 245 / 1851 Tray",
-        "price": 1263
+        "price": null
       }
     ],
     "model_code": "245"
@@ -9063,7 +9063,7 @@
         "vendor": "tms",
         "vendor_sku": "CMK64GX5M4B6400C32",
         "title": "Corsair Vengeance DDR5 64GB (4x16GB) 6400 CL32 XMP 3.0",
-        "price": 5364
+        "price": null
       }
     ],
     "model_code": "0-3-4x16gb-6400-cl32-vengeance-xmp",
@@ -9146,7 +9146,7 @@
         "vendor": "tms",
         "vendor_sku": "GAVG532GB6000C36CDC",
         "title": "זיכרון GEIL DDR5 32GB (2x16GB) 6000 CL36 ORION V מהדורת AMD בצבע אפור",
-        "price": 2198
+        "price": 2216
       }
     ],
     "model_code": "2x16gb-6000-amd-cl36-orion-v",
@@ -9165,7 +9165,7 @@
         "vendor": "tms",
         "vendor_sku": "KD5AGUA80-60A300H",
         "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2462
+        "price": 2506
       },
       {
         "listing_key": "1pc:221534",
@@ -9176,6 +9176,49 @@
       }
     ],
     "model_code": "2x16gb-6000-bolt-cl30-v"
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:6000J3038F16GX2-TZ5NR",
+        "vendor": "tms",
+        "vendor_sku": "6000J3038F16GX2-TZ5NR",
+        "title": "G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000 CL30 EXPO",
+        "price": null
+      }
+    ],
+    "model_code": "2x16gb-6000-cl30-expo-neo-trident-z5",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:201770",
+        "vendor": "1pc",
+        "vendor_sku": "6000J3038F16GX2-TZ5N",
+        "title": "זיכרון G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000 CL30 בצבע שחור",
+        "price": 2993
+      },
+      {
+        "listing_key": "tms:6000J3038F16GX2-TZ5N",
+        "vendor": "tms",
+        "vendor_sku": "6000J3038F16GX2-TZ5N",
+        "title": "G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000 CL30 EXPO",
+        "price": 2924
+      }
+    ],
+    "model_code": "2x16gb-6000-cl30-expo-neo-trident-z5",
+    "manufacturer_pn": [
+      "6000J3038F16GX2TZ5N"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -13416,7 +13459,7 @@
         "vendor": "tms",
         "vendor_sku": "C225FT",
         "title": "Intel Core Ultra 5 225F / 1851 Tray",
-        "price": 632
+        "price": null
       }
     ],
     "model_code": "225f",

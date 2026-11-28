@@ -1268,7 +1268,7 @@
 "1pc:200265":"model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-black",
 "1pc:200266":"model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-blackwhite",
 "1pc:200268":"model:memory:0-2x32gb-3-6000-cl32-m5-ripjaws-xmp-64gb-x2-6000mhz-cl32-rgb-black",
-"1pc:200269":"model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
+"1pc:200269":"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
 "1pc:200270":"model:memory:2x16gb-32gb-6000-cl28-ddr5-expo-g-neo-royal-silver-trident-z5-32gb-x2-6000mhz-cl28-rgb-silver",
 "1pc:200271":"model:memory:2x32gb-6000-64gb-cl30-ddr5-expo-g-neo-royal-silver-trident-z5-64gb-x2-6000mhz-cl30-rgb-silver",
 "1pc:200274":"model:memory:2x16gb-32gb-6400-cl30-ddr5-expo-g-gold-neo-royal-trident-z5-32gb-x2-6400mhz-cl30-rgb-gold",
@@ -1283,7 +1283,7 @@
 "1pc:201726":"model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-g-gold-royal-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-gold",
 "1pc:201727":"model:memory:0-2x16gb-3-32gb-6000-cl28-ddr5-g-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl28-rgb-silver",
 "1pc:201728":"model:memory:0-2x16gb-3-32gb-6400-cl32-ddr5-g-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl32-rgb-silver",
-"1pc:201770":"model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
+"1pc:201770":"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
 "1pc:201805":"mpn:psu:90ye00v2b0na00",
 "1pc:201855":"model:memory:5-elite-pver516g56c38w-viper-16gb-5600mhz-rgb",
 "1pc:201945":"model:gpu:12gb-1xhdmi-3xdp-5070-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-12gb",
@@ -2746,7 +2746,7 @@
 "1pc:94240":"model:case_fan:coolermaster-masterfan-mf120-prismatic-120mm-rgb-black",
 "1pc:94247":"model:cooler_air:218pc-ma610p-map-masterair-r1-t6pn-170mm-120mm",
 "1pc:94248":"model:aio:coolermaster-liquid-mirror-ml360-tr4-360mm-black",
-"1pc:94249":"model:cooler_air:controller-coolermaster-ma620p-masterair-rgb-170mm-120mm-black",
+"1pc:94249":"model:cooler_air:coolermaster-ma620p-masterair-170mm-120mm-black",
 "1pc:94252":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black",
 "1pc:94260":"model:psu:750v-afbag-coolermaster-mpy-750w-full",
 "1pc:94263":"mpn:psu:mpe8501afaagwo",
@@ -7126,6 +7126,7 @@
 "tms:0F63126":"model:storage:dc-hc695-ultrastar-26000gb-sata-35",
 "tms:0N604775":"model:case_fan:140mm-1600rpm-ball-bearing-case-double-fan-140mm-black",
 "tms:100-000000050":"model:cpu:3500-tray",
+"tms:100-000000109":"sku:cpu:100000000109-tray",
 "tms:100-000000158":"model:cpu:3500x-tray",
 "tms:100-000000159":"model:cpu:3300x-tray",
 "tms:100-000000453":"model:cpu:threadripperpro7975wx-tray",
@@ -7318,13 +7319,13 @@
 "tms:6000J2836G32GX2-TR5G":"model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-g-gold-royal-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-gold",
 "tms:6000J2836G32GX2-TR5S":"model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-g-royal-silver-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-silver",
 "tms:6000J3036F16GX2-RS5K":"model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black",
-"tms:6000J3036F16GX2-TZ5NRW":"model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
+"tms:6000J3036F16GX2-TZ5NRW":"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
 "tms:6000J3036F16GX2-TZ5RK":"model:memory:0-2x16gb-3-6000-cl30-trident-xmp-z5-32gb-x2-6000mhz-cl30-rgb-black",
 "tms:6000J3036G32GX2-TR5NS":"model:memory:2x32gb-6000-64gb-cl30-ddr5-expo-g-neo-royal-silver-trident-z5-64gb-x2-6000mhz-cl30-rgb-silver",
 "tms:6000J3038F16GX2-FX5":"model:memory:2x16gb-6000-cl30-expo-flare-x5-32gb-x2-6000mhz-cl30-black",
 "tms:6000J3038F16GX2-RM5NRK":"model:memory:2x16gb-6000-cl30-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl30-rgb-black",
 "tms:6000J3038F16GX2-RM5NRW":"model:memory:2x16gb-6000-cl30-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl30-rgb-white",
-"tms:6000J3038F16GX2-TZ5N":"model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
+"tms:6000J3038F16GX2-TZ5N":"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
 "tms:6000J3038F16GX2-TZ5NR":"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-black",
 "tms:6000J3040F16GX2-RS5K":"model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black-2",
 "tms:6000J3040F16GX2-RS5W":"model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-white",
@@ -7890,11 +7891,13 @@
 "tms:CL-B25-B11A":"model:case_fan:120mm-argb-pwm-120mm-rgb-black",
 "tms:CL-B25-W11A":"model:case_fan:120mm-argb-pwm-120mm-rgb-white",
 "tms:CL-B40S-DIG-BKV2":"mpn:cooler_air:clb40sdigbkv2",
+"tms:CL-B40S-DIG-BKV2-ARGB":"model:cooler_air:b40s-bk-cooler-coolleo-cpu-dig-v2",
 "tms:CL-B50-ARGB":"model:cooler_air:5-b50-cooler-cpu-heat-pipes-150mm-120mm",
 "tms:CL-B60-DIG-BK":"model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm-black",
 "tms:CL-B60-DIG-BKV2-ARGB":"model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm",
 "tms:CL-C25":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-black",
 "tms:CL-C25-W":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-white",
+"tms:CL-M67-B":"model:cooler_air:b-cl-cooler-coolleo-cpu-etian-m67",
 "tms:CL-N28-B15":"model:case_fan:b15-fan-n28-pwm-120mm-black",
 "tms:CL-P60T-DIG-BK":"model:cooler_air:bk-cooler-cpu-dig-p60t-160mm-120mm",
 "tms:CL-P60TP-BK-V2":"model:cooler_air:275w-bk-cooler-cpu-p60t-performance-v2-160mm-120mm",
@@ -8100,6 +8103,7 @@
 "tms:CP32G56C46U5":"model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
 "tms:CP32G64C40U5WT":"model:memory:6400-cl40-tray-32gb-x1-6400mhz-cl40-white-dimm",
 "tms:CP48G56C46U5":"model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm",
+"tms:CS-AM45-4UR22-T":"model:cooler_air:4ur22-5-am4-coolserver-cs-t",
 "tms:CS-W43":"model:case:4x3-5-case-e-hot-industrial-swap-black",
 "tms:CSE-745TQ-R1200B":"model:case:4u-8-hot-redundant-swap-tower",
 "tms:CSE-846BE1C-R1K23B":"model:case:24-4u-case-hot-redundant-swap",
@@ -8749,7 +8753,7 @@
 "tms:M393AAG40M32-CAE":"model:memory:3200-3ds-cl26-ecc-reg-128gb-x1-3200mhz-cl26",
 "tms:MAM-D8PN-318PK-R1":"model:cooler_air:ma824-masterair-stealth-120mm",
 "tms:MAM-T4PN-218PC-R1":"model:cooler_air:ma410m-masterair-170mm-120mm-black",
-"tms:MAP-D6PN-218PC-R1":"model:cooler_air:controller-coolermaster-ma620p-masterair-rgb-170mm-120mm-black",
+"tms:MAP-D6PN-218PC-R1":"model:cooler_air:coolermaster-ma620p-masterair-170mm-120mm-black",
 "tms:MAP-G2PN-126PC-R1":"model:cooler_air:coolermaster-g200p-masterair-40mm-92mm-black",
 "tms:MAP-T4PN-220PC-R1":"model:cooler_air:220pc-air-ma410p-map-r1-t4pn-160mm-120mm",
 "tms:MAP-T6PN-218PA-R1":"model:cooler_air:coolermaster-ma610p-masterair-170mm-120mm-black",
@@ -17991,6 +17995,10 @@
 "SilverStone XED120 WS 4U 450W",
 "cooler_air"
 ],
+"model:cooler_air:4ur22-5-am4-coolserver-cs-t":[
+"Coolserver CS-AM4 5-4UR22-T",
+"cooler_air"
+],
 "model:cooler_air:5-b50-cooler-cpu-heat-pipes-150mm-120mm":[
 "Coolleo B50 5 Heat Pipes ARGB",
 "cooler_air"
@@ -18183,6 +18191,10 @@
 "Ivory Gaming X220 ARGB White",
 "cooler_air"
 ],
+"model:cooler_air:b-cl-cooler-coolleo-cpu-etian-m67":[
+"Coolleo Etian CL-M67-B",
+"cooler_air"
+],
 "model:cooler_air:b-ivg-x150-154mm-120mm-black":[
 "Ivory Gaming X150 RGB Black",
 "cooler_air"
@@ -18193,6 +18205,10 @@
 ],
 "model:cooler_air:b1-cooler-cpu-rc-t120-tr120-160mm-120mm-black":[
 "NZXT T120 Black RC-TR120-B1 ARGB",
+"cooler_air"
+],
+"model:cooler_air:b40s-bk-cooler-coolleo-cpu-dig-v2":[
+"Coolleo B40S DIG BK V2 ARGB",
 "cooler_air"
 ],
 "model:cooler_air:b60-b60-cl-dig-dig-v2-160mm-120mm":[
@@ -18343,10 +18359,6 @@
 "Zalman CNPS14X DUO Black 120mm",
 "cooler_air"
 ],
-"model:cooler_air:controller-coolermaster-ma620p-masterair-rgb-170mm-120mm-black":[
-"Cooler Master Masterair MA620P RGB Black",
-"cooler_air"
-],
 "model:cooler_air:cooldex-cpu-st4-155mm-120mm-white":[
 "Super Flower Cooldex ST4 ARGB White",
 "cooler_air"
@@ -18393,6 +18405,10 @@
 ],
 "model:cooler_air:coolermaster-ma610p-masterair-170mm-120mm-black":[
 "Cooler Master Masterair MA610P RGB Black",
+"cooler_air"
+],
+"model:cooler_air:coolermaster-ma620p-masterair-170mm-120mm-black":[
+"CoolerMaster MasterAir MA620P RGB",
 "cooler_air"
 ],
 "model:cooler_air:cpu-d15s-nh-160mm-140mm":[
@@ -21643,20 +21659,20 @@
 "V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30",
 "memory"
 ],
+"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black":[
+"G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5N)",
+"memory"
+],
 "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-black":[
 "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5NR)",
 "memory"
 ],
+"model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite":[
+"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3036F16GX2-TZ5NRW)",
+"memory"
+],
 "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white":[
 "Klevv 32GB DDR5 (2x16GB) 6000MHz CL30",
-"memory"
-],
-"model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-black":[
-"G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5N)",
-"memory"
-],
-"model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3036F16GX2-TZ5NRW)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm":[
@@ -37050,6 +37066,10 @@
 "sku:cooling_other:royalpretor130ultrawhite":[
 "Royal Pretor 130 Ultra White",
 "cooling_other"
+],
+"sku:cpu:100000000109-tray":[
+"AMD EPYC 7K62 48 Core",
+"cpu"
 ],
 "sku:cpu:100000000255-tray":[
 "AMD Ryzen 5 5650G Tray",
