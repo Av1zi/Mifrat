@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T00:23:46.525331+00:00",
+  "generated_at": "2026-11-29T03:09:08.744081+00:00",
   "gaps": [
     {
       "category": "case",
@@ -172,16 +172,6 @@
       ]
     },
     {
-      "category": "aio",
-      "label": "מידות משאבה",
-      "count": 32,
-      "products": [
-        "model:aio:240-a-freezer-iii-liquid-240mm-white",
-        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
-        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white"
-      ]
-    },
-    {
       "category": "psu",
       "label": "P/N",
       "count": 32,
@@ -189,6 +179,16 @@
         "model:psu:1000g-gaming-gaming-tuf-tuf-1000w-black",
         "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
         "model:psu:1000p-gaming-rog-strix-1000w-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מידות משאבה",
+      "count": 31,
+      "products": [
+        "model:aio:240-a-freezer-iii-liquid-240mm-white",
+        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
+        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white"
       ]
     },
     {
@@ -442,16 +442,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 18,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:5500-tray",
-        "model:cpu:5800x3d"
-      ]
-    },
-    {
       "category": "memory",
       "label": "מתח SPD",
       "count": 18,
@@ -539,6 +529,16 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 17,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "model:cpu:5500-tray",
+        "model:cpu:5800x3d"
       ]
     },
     {

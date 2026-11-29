@@ -8405,13 +8405,6 @@
         "vendor_sku": "100-000001277",
         "title": "AMD Ryzen 9 9950X AM5 Tray",
         "price": 2113
-      },
-      {
-        "listing_key": "ivory:150286",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001277",
-        "title": "מעבד AMD Ryzen 9 9950X Tray",
-        "price": 1960
       }
     ],
     "model_code": "9950x"
@@ -13116,31 +13109,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:9950x",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:105808",
-        "vendor": "ivory",
-        "vendor_sku": "100-100001277WOF",
-        "title": "מעבד AMD Ryzen 9 9950X Box",
-        "price": 2356
-      },
-      {
-        "listing_key": "ivory:150286",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001277",
-        "title": "מעבד AMD Ryzen 9 9950X Tray",
-        "price": 1960
-      }
-    ],
-    "model_code": "9950x",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:14700kf",
     "vendor": "ksp",
     "offers": [
@@ -15012,40 +14980,6 @@
     "manufacturer_pn": [
       "CW9060094WW"
     ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:135498",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00184A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | תאורת A-RGB | רדיאטור 360 מ\"מ | צבע שחור",
-        "price": 445
-      }
-    ],
-    "model_code": "360-a-freezer-iii-liquid-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-a-freezer-iii-liquid-pro-360mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:398991",
-        "vendor": "ksp",
-        "vendor_sku": "398991",
-        "title": "קירור נוזלי למעבד Liquid Freezer III Pro 360 A-RGB מבית Arctic - צבע לבן",
-        "price": 479
-      }
-    ],
-    "model_code": "360-a-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
