@@ -1257,9 +1257,9 @@
 "1pc:200254":"model:memory:0-2x16gb-3-6000-cl30-trident-xmp-z5-32gb-x2-6000mhz-cl30-rgb-blacksilver",
 "1pc:200255":"model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black-2",
 "1pc:200256":"model:memory:0-2x32gb-3-6000-cl32-m5-ripjaws-xmp-64gb-x2-6000mhz-cl32-rgb-white",
-"1pc:200257":"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver",
-"1pc:200258":"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-black",
-"1pc:200259":"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite",
+"1pc:200257":"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver",
+"1pc:200258":"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-black",
+"1pc:200259":"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite",
 "1pc:200260":"model:memory:0-2x16gb-3-6400-cl30-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-black",
 "1pc:200261":"model:memory:0-2x16gb-3-cl34-trident-xmp-z5-32gb-x2-7200mhz-cl34-rgb-blacksilver",
 "1pc:200262":"model:memory:0-2x16gb-3-cl34-trident-xmp-z5-32gb-x2-7200mhz-cl34-rgb-black",
@@ -1716,7 +1716,7 @@
 "1pc:210592":"model:storage:elite-gen5x4-mp700-4000gb-m2pcie-m22280",
 "1pc:210593":"model:storage:0-2242-5-mp700-2000gb-m2pcie-m22242",
 "1pc:210594":"model:storage:0-5-elite-gen5x4-mp700-4000gb-pcie5-m2",
-"1pc:210599":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
+"1pc:210599":"model:memory:16gbx2-beast-cl30-fury-32gb-x2-6000mhz-cl30-rgb-white",
 "1pc:210668":"model:motherboard:b760m-gaming-x-microatx",
 "1pc:210669":"model:motherboard:aorus-stealth-x870-atx",
 "1pc:210670":"model:motherboard:aero-wood-x3d-x870e-atx",
@@ -6056,7 +6056,7 @@
 "plonter:KF560C30BBEK2-16":"mpn:memory:kf560c30bbek216",
 "plonter:KF560C30BBEK2-32":"mpn:memory:kf560c30bbek232",
 "plonter:KF560C30BBEK2-64":"model:memory:32x2-amd-beast-c30-expo-fury-retail-64gb-6000mhz-black",
-"plonter:KF560C30BWEAK2-32":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
+"plonter:KF560C30BWEAK2-32":"model:memory:16gbx2-beast-cl30-fury-32gb-x2-6000mhz-cl30-rgb-white",
 "plonter:KF560C30BWEAK2-64":"mpn:memory:kf560c30bweak264",
 "plonter:KF560C30BWEK2-32":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white",
 "plonter:KF560C30BWEK2-64":"mpn:memory:kf560c30bwek264",
@@ -7355,9 +7355,9 @@
 "tms:6400J3039G16GX2-TZ5RW":"model:memory:0-2x16gb-3-6400-cl30-trident-xmp-z5-32gb-x2-6400mhz-cl30-rgb-blackwhite",
 "tms:6400J3239G16GX2-RS5K":"model:memory:0-2x16gb-3-6400-cl32-ripjaws-s5-xmp-32gb-x2-6400mhz-cl32-black",
 "tms:6400J3239G16GX2-TR5S":"model:memory:0-2x16gb-3-32gb-6400-cl32-ddr5-g-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl32-rgb-silver",
-"tms:6400J3239G16GX2-TZ5RK":"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-black",
-"tms:6400J3239G16GX2-TZ5RS":"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver",
-"tms:6400J3239G16GX2-TZ5RW":"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite",
+"tms:6400J3239G16GX2-TZ5RK":"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-black",
+"tms:6400J3239G16GX2-TZ5RS":"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver",
+"tms:6400J3239G16GX2-TZ5RW":"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite",
 "tms:6400J3239G32GX2-RM5RK":"model:memory:0-2x32gb-3-6400-cl32-m5-ripjaws-xmp-64gb-x2-6400mhz-cl32-rgb-black",
 "tms:6400J3239G32GX2-RM5RW":"model:memory:0-2x32gb-3-6400-cl32-m5-ripjaws-xmp-64gb-x2-6400mhz-cl32-rgb-white",
 "tms:6400J3239G32GX2-TR5S":"model:memory:0-2x32gb-3-6400-64gb-cl32-ddr5-g-royal-silver-trident-xmp-z5-64gb-x2-6400mhz-cl32-rgb-silver",
@@ -8712,7 +8712,7 @@
 "tms:KD5BGUA80-64A320G":"model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
 "tms:KF556C40BBK2-32":"mpn:memory:kf556c40bbk232",
 "tms:KF560C30BBE-16":"model:memory:0-3-6000-beast-cl30-expo-fury-xmp-16gb-x1-6000mhz-cl30-black-dimm",
-"tms:KF560C30BWEAK2-32":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
+"tms:KF560C30BWEAK2-32":"model:memory:16gbx2-beast-cl30-fury-32gb-x2-6000mhz-cl30-rgb-white",
 "tms:KF560C30BWEK2-32":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white",
 "tms:KF560C36BWE-32":"model:memory:6000-beast-cl36-fury-32gb-x1-6000mhz-cl36-white",
 "tms:KF560C36BWE2-16":"model:memory:6000-beast-cl36-fury-16gb-x1-6000mhz-cl36-white",
@@ -9596,7 +9596,7 @@
 "yahav:10205":"model:psu:1-1-3-5-750-active-full-gsk-modular-pfc-750w-full-black",
 "yahav:10206":"model:psu:1-atx3-csk-pro-1000w-semi-black",
 "yahav:10207":"model:psu:1-1-3-5-850-active-full-gsk-modular-pfc-850w-full-black",
-"yahav:10209":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
+"yahav:10209":"model:memory:16gbx2-beast-cl30-fury-32gb-x2-6000mhz-cl30-rgb-white",
 "yahav:10220":"model:motherboard:gaming-x-z890m-microatx",
 "yahav:10222":"model:motherboard:1700-2xtype-atx-c-ddr5-displayport-fi-hdmi-lga-pro-s-white-wi-z890-atx",
 "yahav:10226":"model:case_fan:3-3x120mm-c120-connect-pwm-120mm-3-rgb-white",
@@ -20815,10 +20815,6 @@
 "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 5600MHz CL40",
 "memory"
 ],
-"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white":[
-"Kingston Fury Beast ARGB DDR5 32GB (2x16GB) 6000MHz CL30",
-"memory"
-],
 "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white":[
 "Kingston Fury Beast DDR5 32GB (2x16GB) 6000MHz CL30 (KF560C30BWEK2-32)",
 "memory"
@@ -20897,18 +20893,6 @@
 ],
 "model:memory:0-2x16gb-3-6400-cl32-ripjaws-s5-xmp-32gb-x2-6400mhz-cl32-black":[
 "G.Skill Ripjaws S5 DDR5 32GB (2x16GB) 6400MHz CL32",
-"memory"
-],
-"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-black":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TZ5RK)",
-"memory"
-],
-"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TZ5RS)",
-"memory"
-],
-"model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TZ5RW)",
 "memory"
 ],
 "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm":[
@@ -21355,6 +21339,10 @@
 "Kingston Fury Beast RGB DDR5 32GB (2x16GB) 6000MHz CL30 (KF560C30BBEAK2-32)",
 "memory"
 ],
+"model:memory:16gbx2-beast-cl30-fury-32gb-x2-6000mhz-cl30-rgb-white":[
+"Kingston Fury Beast RGB DDR5 32GB (2x16GB) 6000MHz CL30 (KF560C30BWEAK2-32)",
+"memory"
+],
 "model:memory:16gbx2-cl16-lpx-vengeance-32gb-3200mhz-cl16-white":[
 "Corsair Vengeance LPX DDR4 32GB (2x16GB) 3200MHz CL16",
 "memory"
@@ -21721,6 +21709,18 @@
 ],
 "model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black":[
 "V-Color ARGB 32GB DDR5 (2x16GB) 6400MHz CL32",
+"memory"
+],
+"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-black":[
+"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TZ5RK)",
+"memory"
+],
+"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver":[
+"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TZ5RS)",
+"memory"
+],
+"model:memory:2x16gb-6400-cl32-trident-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite":[
+"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TZ5RW)",
 "memory"
 ],
 "model:memory:2x16gb-6800mt-cl34-m5-ripjaws-s-32gb-x2-6800mhz-cl34-rgb-white-dimm":[
