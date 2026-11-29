@@ -12,8 +12,9 @@ where a dead entry is certainly dead:
     warn    an override reached only through an alias or that fallback (it
             applies; rekey it to the live pid when convenient)
     budget  curated manual products none of whose listings is in the
-            catalog, blocked pairs naming a key no crawl of the last 14 days
-            carries, `qa_dismissed` keys whose case is gone (after following
+            catalog, blocked pairs naming a key absent from the catalog and
+            recent snapshots with a confirmed gone lifecycle state,
+            `qa_dismissed` keys whose case is gone (after following
             pid aliases), image blocklist entries
             that match no listing image, cover files no listing uses
 
@@ -27,11 +28,15 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scraper.ops.lifecycle import replay  # noqa: E402
+from scraper.ops.report import WINDOW_DAYS  # noqa: E402
+from scraper.ops.snapshots import DAY_RE, load_crawls  # noqa: E402
 from scraper.site_data import _image_vendor_key, _safe_image_stem, follow_aliases  # noqa: E402
 from scraper.specs.resolvers import reference  # noqa: E402
 
@@ -183,8 +188,10 @@ def self_test() -> int:
 
 
 def _self_test_churn() -> int:
-    """A key seen in the last 14 days is not gone; a dismissal follows a pid alias."""
+    """Recent sightings and unconfirmed absences preserve pairs; dismissals follow aliases."""
     import tempfile
+
+    from scraper.ops.registry import VENDORS
 
     fails = 0
     with tempfile.TemporaryDirectory() as tmp:
@@ -196,10 +203,31 @@ def _self_test_churn() -> int:
             (raw / day / "ksp.jsonl").write_text(
                 "".join(json.dumps({"vendor_id": "ksp", "vendor_sku": k.split(":")[1]}) + "\n"
                         for k in rows), encoding="utf-8")
-        got = _seen_recently({"ksp:old", "ksp:edge", "ksp:recent", "ksp:never"}, raw)
+        got = _seen_recently({"ksp:old", "ksp:edge", "ksp:recent", "ksp:never"},
+                             sorted(raw.iterdir()))
         ok = got == {"ksp:edge", "ksp:recent"}
         fails += not ok
         print(f"  [{'ok' if ok else 'FAIL'}] seen in the last {ABSENT_DAYS} days only: {sorted(got)}")
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp)
+        floor = VENDORS["ksp"].min_rows
+        for day, skus in (
+            ("2026-11-14", [*range(floor), "missing", "gone"]),
+            ("2026-11-15", [*range(floor), "missing"]),
+            ("2026-11-16", range(floor)),
+            ("2026-11-17", range(floor)),
+            ("2026-11-18", [0]),
+        ):
+            (raw / day).mkdir()
+            (raw / day / "ksp.jsonl").write_text(
+                "".join(json.dumps({"vendor_id": "ksp", "vendor_sku": str(sku)}) + "\n"
+                        for sku in skus), encoding="utf-8")
+        # A newer folder from another vendor advances the catalog's freshness window.
+        (raw / "2026-12-03").mkdir()
+        got = _gone_blocked_keys({"ksp:missing", "ksp:gone", "ksp:unseen"}, raw)
+        ok = got == {"ksp:gone"}
+        fails += not ok
+        print(f"  [{'ok' if ok else 'FAIL'}] only confirmed absences count past the freshness window: {sorted(got)}")
     keys = follow_aliases(frozenset({"variant_conflict|model:a|", "spec_conflict|model:b|color"}),
                           {"model:a": "model:a2"})
     ok = keys == {"variant_conflict|model:a|", "variant_conflict|model:a2|",
@@ -248,18 +276,13 @@ def _entry_of(product: dict):
 ABSENT_DAYS = 14
 
 
-def _seen_recently(keys: set[str], raw: Path | None = None) -> set[str]:
+def _seen_recently(keys: set[str], days: list[Path]) -> set[str]:
     """The `keys` some crawl in the last ABSENT_DAYS day folders carried.
 
     A listing absent for under 14 days can come back (the stale-forward
     window, `decisions.md`), so a blocked pair naming one is not dead yet.
     Days count back from the newest folder, not the clock, so the verdict is
     the same on any machine for the same data."""
-    from datetime import date, timedelta
-
-    raw = RAW if raw is None else raw
-    days = sorted(p for p in raw.glob("*") if p.is_dir() and p.name[:4].isdigit()
-                  and len(p.name) == 10)
     if not days or not keys:
         return set()
     newest = date.fromisoformat(days[-1].name)
@@ -278,6 +301,19 @@ def _seen_recently(keys: set[str], raw: Path | None = None) -> set[str]:
                 if key in keys:
                     seen.add(key)
     return seen
+
+
+def _gone_blocked_keys(absent: set[str], raw: Path) -> set[str]:
+    """Find expired keys the vendor lifecycle also confirms are gone."""
+    if not absent or not raw.is_dir():
+        return set()
+    days = sorted(p for p in raw.iterdir() if p.is_dir() and DAY_RE.fullmatch(p.name))
+    candidates = absent - _seen_recently(absent, days)
+    if not days or not candidates:
+        return set()
+    newest = datetime.fromisoformat(days[-1].name).replace(tzinfo=timezone.utc)
+    states = replay(load_crawls(raw, newest, WINDOW_DAYS), {}, None, set()).listings
+    return {key for key in candidates if key in states and states[key].state == "gone"}
 
 
 def stale_dismissals(ledger: dict, cases: list[dict], aliases: dict | None) -> list[str]:
@@ -299,9 +335,9 @@ def check_budgets(catalog: dict) -> dict[str, list[str]]:
         str(p.get("product_id")) for p in manual.get("products") or []
         if not any(k in listing_keys for k in p.get("listing_keys") or [])
     ]
-    gone = {k for pair in manual.get("blocked_pairs") or [] for k in pair
-            if k not in listing_keys}
-    dead = gone - _seen_recently(gone)
+    absent = {k for pair in manual.get("blocked_pairs") or [] for k in pair
+              if k not in listing_keys}
+    dead = _gone_blocked_keys(absent, RAW)
     out["blocked pairs naming a gone key"] = [
         " / ".join(pair) for pair in manual.get("blocked_pairs") or []
         if any(k in dead for k in pair)
