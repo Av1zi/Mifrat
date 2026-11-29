@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T22:10:29.725718+00:00",
+  "generated_at": "2026-11-29T00:23:46.525331+00:00",
   "gaps": [
     {
       "category": "case",
@@ -526,9 +526,9 @@
       "label": "גובה",
       "count": 18,
       "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
         "model:memory:2-60a300g-kd5agua80-32gb-cl30",
-        "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black"
+        "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
+        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm"
       ]
     },
     {
@@ -1963,16 +1963,6 @@
     },
     {
       "category": "memory",
-      "label": "רוחב",
-      "count": 9,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
-        "model:memory:2-60a300g-kd5agua80-32gb-cl30",
-        "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "דירוג מהירות",
       "count": 9,
       "products": [
@@ -1999,6 +1989,16 @@
         "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
         "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "רוחב",
+      "count": 9,
+      "products": [
+        "model:memory:2-60a300g-kd5agua80-32gb-cl30",
+        "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey"
       ]
     },
     {
@@ -3363,16 +3363,6 @@
     },
     {
       "category": "memory",
-      "label": "זיכרון פנימי",
-      "count": 4,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
-        "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "מפרט סוג האחריות",
       "count": 4,
       "products": [
@@ -3449,6 +3439,16 @@
         "model:memory:2x16gb-cl30-neo-trident-z5-32gb-x2-6400mhz-cl30-rgb-black-dimm",
         "model:memory:2x16gb-cl30-neo-trident-z5-32gb-x2-6400mhz-cl30-rgb-white-dimm",
         "model:memory:2x16gb-cl38-neo-trident-z5-32gb-x2-8000mhz-cl38-rgb-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "זיכרון פנימי",
+      "count": 4,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
+        "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm"
       ]
     },
     {
@@ -4301,16 +4301,6 @@
     },
     {
       "category": "memory",
-      "label": "Module configuration",
-      "count": 3,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
-        "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
-        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "סוג הזיכרון",
       "count": 3,
       "products": [
@@ -4377,6 +4367,16 @@
         "model:memory:3200-3rd-party-16gb-3200mhz-black",
         "model:memory:b3200gsst-ld4as032g-32gb-3200mhz-sodimm",
         "model:memory:ct32g4dfd832a-dimm-32gb-3200mhz-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "Module configuration",
+      "count": 3,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
+        "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
+        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm"
       ]
     },
     {
@@ -5713,33 +5713,6 @@
     },
     {
       "category": "memory",
-      "label": "מתח הזיכרון",
-      "count": 2,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "רכיב עבור",
-      "count": 2,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "סוג הזיכרון הפנימי",
-      "count": 2,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "קצב העברת נתונים שנבדק",
       "count": 2,
       "products": [
@@ -5835,6 +5808,33 @@
       "products": [
         "model:memory:32g-jm3200hle-udimm-32gb-3200mhz-cl22-dimm",
         "model:memory:32g-jm5600ale-udimm-32gb-5600mhz-cl46-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מתח הזיכרון",
+      "count": 2,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "רכיב עבור",
+      "count": 2,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "סוג הזיכרון הפנימי",
+      "count": 2,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
       ]
     },
     {
@@ -8705,46 +8705,6 @@
     },
     {
       "category": "memory",
-      "label": "פריסת זיכרון (מודולים x גודל)",
-      "count": 1,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מהירות שעון הזיכרון",
-      "count": 1,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תצורת הזיכרון",
-      "count": 1,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "דירוג הזיכרון",
-      "count": 1,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "סוג זיכרון מאוחסן",
-      "count": 1,
-      "products": [
-        "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "Spec / Specifications / RAM",
       "count": 1,
       "products": [
@@ -8869,6 +8829,46 @@
       "count": 1,
       "products": [
         "model:memory:32gb-4800mhz-4x77a77030-rdimm-thinksystem-truddr5-32gb-4800mhz-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "פריסת זיכרון (מודולים x גודל)",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מהירות שעון הזיכרון",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תצורת הזיכרון",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "דירוג הזיכרון",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "סוג זיכרון מאוחסן",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46"
       ]
     },
     {
@@ -11581,6 +11581,14 @@
       "count": 1,
       "products": [
         "mpn:accessories:mgzndsgn15mr2"
+      ]
+    },
+    {
+      "category": "other",
+      "label": "תושבת מעבד (Socket)",
+      "count": 1,
+      "products": [
+        "other:1pc:1pc-205348"
       ]
     },
     {

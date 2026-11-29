@@ -879,6 +879,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:cpu:285k-tray",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:189660",
+        "vendor_sku": "C285KT",
+        "title": "מעבד Intel Core Ultra 9 285K לתושבת LGA1851, Tray",
+        "price": 2199
+      },
+      {
+        "listing_key": "1pc:171970",
+        "vendor_sku": "AT8076806419",
+        "title": "מעבד Intel Core Ultra 9 285K 5.7GHz 36MB Cache S1851 - Tray",
+        "price": 2417,
+        "alias_of": "1pc:189660"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:cpu:9850x3d-tray",
     "category": "cpu",
     "vendor": "yahav",
@@ -2920,6 +2942,29 @@
   {
     "kind": "identity_merge",
     "category": "case",
+    "product_id": "model:case:3-4-500-base-bgw83-light-pure-wings-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:218658",
+        "vendor": "1pc",
+        "vendor_sku": "BGW83",
+        "title": "מארז מחשב be quiet! Light Base 500 BGW83, שחור, 4 מאווררי Pure Wings 3",
+        "price": 529
+      },
+      {
+        "listing_key": "tms:BGW83",
+        "vendor": "tms",
+        "vendor_sku": "BGW83",
+        "title": "be quiet! LIGHT BASE 500 Black",
+        "price": null
+      }
+    ],
+    "model_code": "3-4-500-base-bgw83-light-pure-wings"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case",
     "product_id": "model:case:3-bifrost-rainbow-black",
     "vendor": "",
     "offers": [
@@ -3178,29 +3223,6 @@
       }
     ],
     "model_code": "500-base-bgw35-case-pure-window"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
-    "product_id": "model:case:500-base-light-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:218658",
-        "vendor": "1pc",
-        "vendor_sku": "BGW83",
-        "title": "מארז PC be quiet! LIGHT BASE 500",
-        "price": 529
-      },
-      {
-        "listing_key": "tms:BGW83",
-        "vendor": "tms",
-        "vendor_sku": "BGW83",
-        "title": "be quiet! LIGHT BASE 500 Black",
-        "price": null
-      }
-    ],
-    "model_code": "500-base-light"
   },
   {
     "kind": "identity_merge",
@@ -5724,7 +5746,7 @@
         "vendor": "1pc",
         "vendor_sku": "NF-A14iPPC2000",
         "title": "מאוורר תעשייתי Noctua NF-A14IPPC-2000 140MM צבע חום",
-        "price": 187
+        "price": 200
       },
       {
         "listing_key": "tms:NF-A14IPPC2000",
@@ -5750,7 +5772,7 @@
         "vendor": "1pc",
         "vendor_sku": "NF-A14IPPC2000PWM",
         "title": "מאוורר תעשייתי Noctua NF-A14IPPC-2000 140MM בצבע שחור",
-        "price": 185
+        "price": 189
       },
       {
         "listing_key": "tms:NF-A14IPPC2000PWM",
@@ -6620,7 +6642,7 @@
         "vendor": "1pc",
         "vendor_sku": "NH-D15",
         "title": "מקרר מעבד NOCTUA NH-D15 בצבע חום",
-        "price": 494
+        "price": 500
       },
       {
         "listing_key": "tms:NH-D15",
@@ -7448,29 +7470,6 @@
       }
     ],
     "model_code": "285"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:285k",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189660",
-        "vendor": "1pc",
-        "vendor_sku": "C285KT",
-        "title": "מעבד Intel Core Ultra 9 285K בתושבת 1851",
-        "price": 2199
-      },
-      {
-        "listing_key": "ivory:113311",
-        "vendor": "ivory",
-        "vendor_sku": "ULTRA-9-285KB",
-        "title": "מעבד אינטל Intel Core Ultra 9 285K | תדר עד 5.70GHz | זיכרון מטמון 36MB | אריזת Box",
-        "price": 2220
-      }
-    ],
-    "model_code": "285k"
   },
   {
     "kind": "identity_merge",
@@ -9120,7 +9119,7 @@
         "vendor": "1pc",
         "vendor_sku": "221534",
         "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2523
+        "price": 2570
       }
     ],
     "model_code": "2x16gb-6000-bolt-cl30-v"
@@ -10699,7 +10698,7 @@
         "listing_key": "1pc:171773",
         "vendor": "1pc",
         "vendor_sku": "GSK850",
-        "title": "ספק כח Antec GSK 850W ATX3.1 80+ Gold Full Modular GSK850",
+        "title": "ספק כוח מודולרי Antec GSK850 850W, 80 PLUS Gold",
         "price": 469
       },
       {
@@ -12692,31 +12691,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:285k-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:171970",
-        "vendor": "1pc",
-        "vendor_sku": "AT8076806419",
-        "title": "מעבד Intel Core Ultra 9 285K 5.7GHz 36MB Cache S1851 - Tray",
-        "price": 2417
-      },
-      {
-        "listing_key": "1pc:189660",
-        "vendor": "1pc",
-        "vendor_sku": "C285KT",
-        "title": "מעבד Intel Core Ultra 9 285K בתושבת 1851",
-        "price": 2199
-      }
-    ],
-    "model_code": "285k",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:ryzen75800x3d-tray",
     "vendor": "1pc",
     "offers": [
@@ -14399,27 +14373,6 @@
     "reason": "1pc:189658: no packaging stated: Box by default (retailer code C265KFT not read as packaging)",
     "packaging_basis": {
       "1pc:189658": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:285k",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189660",
-        "vendor": "1pc",
-        "vendor_sku": "C285KT",
-        "title": "מעבד Intel Core Ultra 9 285K בתושבת 1851",
-        "price": 2199
-      }
-    ],
-    "model_code": "285k",
-    "resolved": false,
-    "reason": "1pc:189660: no packaging stated: Box by default (retailer code C285KT not read as packaging)",
-    "packaging_basis": {
-      "1pc:189660": "default"
     }
   },
   {

@@ -1062,7 +1062,7 @@
 "1pc:18495":"model:case:25-2x120mm-5-case-drive-fans-mid-optional-tower-u3-vsk4000b-black",
 "1pc:18520":"model:case:600-base-case-pure-window-black",
 "1pc:187818":"model:storage:0-2280-4-e100-1000gb-nvme-m22280",
-"1pc:187945":"model:cooler_air:b60-b60-cl-dig-dig-v2-160mm-120mm",
+"1pc:187945":"model:cooler_air:b60-dig-v2-160mm-120mm-black",
 "1pc:187948":"model:cooler_air:bk-cooler-cpu-lcd-p70-160mm-120mm-black",
 "1pc:187970":"cpu:amd:ryzen-9-9950x3d-tray",
 "1pc:187991":"model:storage:790-gen4x4-lnm-lnm790x008t-rnnng-8000gb-pcie4-m22280",
@@ -1127,7 +1127,7 @@
 "1pc:189657":"manual:cpu:1pc-189657-tms-c265kt",
 "1pc:189658":"model:cpu:265kf",
 "1pc:189659":"model:cpu:285-tray",
-"1pc:189660":"model:cpu:285k",
+"1pc:189660":"model:cpu:285k-tray",
 "1pc:189994":"model:cpu:245k",
 "1pc:190001":"model:psu:1-1-1000w-140mm-3-5-active-atx-gold-pcie-pfc-ready-rm1000x-rmx-series-1000w-black",
 "1pc:190004":"mpn:gpu:n5070212d7195064n",
@@ -1390,7 +1390,7 @@
 "1pc:205332":"model:motherboard:a-b850m-csm-prime-microatx",
 "1pc:205343":"mpn:psu:90ye00v3b0na00",
 "1pc:205344":"model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb",
-"1pc:205348":"model:cooler_air:1700-cooler-lga-socket-stock",
+"1pc:205348":"other:1pc:1pc-205348",
 "1pc:205439":"model:memory:cwm-m425r1gb4pb0-sodimm-8gb-5600mhz-sodimm",
 "1pc:205652":"model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb",
 "1pc:205715":"mpn:memory:6400j3648f16gx2rs5w",
@@ -1631,7 +1631,7 @@
 "1pc:208502":"model:psu:1-atx3-modular-pg5-v2-850w",
 "1pc:208504":"model:gpu:1xhdmi-3xdp-5060-8gb-dual-fan-gddr7-geforce-oc-rtx-8gb",
 "1pc:208583":"model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25",
-"1pc:208711":"model:psu:1-5-p650g-pg5-650w-no-black",
+"1pc:208711":"model:psu:1-1-3-5-p650g-650w-no-black",
 "1pc:208713":"model:psu:1000rz-extreme-1000w-full",
 "1pc:208733":"model:case_fan:fan-h14-140mm-white",
 "1pc:208764":"model:gpu:2x-5050-8g-geforce-oc-rtx-shadow-8gb",
@@ -2151,7 +2151,7 @@
 "1pc:218655":"model:cooler_air:6-bk048-dark-pro-rock-165mm-120mm",
 "1pc:218656":"model:aio:3-loop-pure-360mm",
 "1pc:218657":"model:aio:360mm-io-lcd-light-loop-360mm-white",
-"1pc:218658":"model:case:500-base-light-black",
+"1pc:218658":"model:case:3-4-500-base-bgw83-light-pure-wings-black",
 "1pc:218659":"model:aio:360mm-io-lcd-light-loop-360mm",
 "1pc:218660":"model:case:500-base-light-lx-white",
 "1pc:218661":"model:case:500-base-light-lx-black",
@@ -2385,7 +2385,7 @@
 "1pc:222751":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt",
 "1pc:222752":"model:gpu:5060-dual-fan-oc-rtx-ti-16gb",
 "1pc:222754":"model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey",
-"1pc:222765":"model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm",
+"1pc:222765":"model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
 "1pc:222778":"model:memory:line-psd532g56002-signature-32gb-dimm",
 "1pc:222788":"memory:1pc:1pc-222788",
 "1pc:222802":"model:motherboard:0-2-h610m-k-microatx",
@@ -5779,7 +5779,7 @@
 "plonter:GP-GIGABYTE-GME-360":"model:aio:360-gaming-360mm-black",
 "plonter:GP-GIGABYTE-GME-360I":"model:aio:360-gaming-ice-360mm",
 "plonter:GP-GSTFS31480GNTD":"model:storage:2-480gb-5-sata3-ssd-480gb-sata-25",
-"plonter:GP-P650G-PG5":"model:psu:1-5-p650g-pg5-650w-no-black",
+"plonter:GP-P650G-PG5":"model:psu:1-1-3-5-p650g-650w-no-black",
 "plonter:GP-UD1000GM-PG5-V2":"model:psu:1-5-pg5-ud1000gm-v2-1000w",
 "plonter:GP-UD850GM-PG5":"model:psu:0-atx3-modular-850w",
 "plonter:GPUH-L100-PRSM-BK":"mpn:accessories:gpuhl100prsmbk",
@@ -7655,7 +7655,7 @@
 "tms:BGW77":"model:case:501-base-dx-pure-white",
 "tms:BGW78":"model:case:501-base-lx-pure-black",
 "tms:BGW79":"model:case:501-base-lx-pure-white",
-"tms:BGW83":"model:case:500-base-light-black",
+"tms:BGW83":"model:case:3-4-500-base-bgw83-light-pure-wings-black",
 "tms:BGW85":"model:case:500-base-light-lx-black",
 "tms:BGW86":"model:case:500-base-light-lx-white",
 "tms:BIFROST":"model:case:3-bifrost-rainbow-black",
@@ -8556,7 +8556,7 @@
 "tms:GP-GME850GMPG5":"model:psu:1-850gm-atx3-gaming-pg5-850w",
 "tms:GP-P1000GM":"model:psu:1000w-80-gold-modular-pfc-psu-1000w",
 "tms:GP-P650G":"model:psu:gp-p650g-p650g-650w",
-"tms:GP-P650G-PG5":"model:psu:1-5-p650g-pg5-650w-no-black",
+"tms:GP-P650G-PG5":"model:psu:1-1-3-5-p650g-650w-no-black",
 "tms:GP-P650SS-ICE":"model:psu:ice-p650ss-650w-white",
 "tms:GP-P750GM":"mpn:psu:gpp750gm",
 "tms:GP-P850GM":"model:psu:80-850w-fully-gold-modular-pfc-psu-850w-full",
@@ -10142,7 +10142,7 @@
 "yahav:11748":"model:gpu:1xhdmi-3xdp-5080-gddr7-oc-prime-rtx-16gb",
 "yahav:11749":"mpn:gpu:tufrtx5090o32ggaming",
 "yahav:11750":"model:memory:0-3-6000-beast-cl30-expo-fury-xmp-16gb-x1-6000mhz-cl30-black-dimm",
-"yahav:11753":"model:psu:1-5-p650g-pg5-650w-no-black",
+"yahav:11753":"model:psu:1-1-3-5-p650g-650w-no-black",
 "yahav:11754":"model:psu:1-1-120mm-3-5-80-850w-aorus-atx-elite-full-ice-modular-p850w-pcie-platinum-plus-support-white-850w-full-white",
 "yahav:11755":"model:motherboard:aorus-elite-wifi7-x870m-microatx-2",
 "yahav:11756":"model:motherboard:aorus-elite-wifi7-x870m-microatx",
@@ -13019,6 +13019,10 @@
 "Fractal Design C MES3A 07 Meshify White",
 "case"
 ],
+"model:case:3-4-500-base-bgw83-light-pure-wings-black":[
+"be quiet! Light Base 500 BGW83 Black",
+"case"
+],
 "model:case:3-ambience-clear-meshify-pro-tg-tint-white":[
 "Fractal Design C MES3A 05 Meshify White",
 "case"
@@ -13549,10 +13553,6 @@
 ],
 "model:case:500-base-bgw35-case-pure-window-white":[
 "be quiet! Pure Base 500 BGW35 White",
-"case"
-],
-"model:case:500-base-light-black":[
-"be quiet! Light Base 500 Black",
 "case"
 ],
 "model:case:500-base-light-lx-black":[
@@ -17751,10 +17751,6 @@
 "ivory hardware A4 Black",
 "cooler_air"
 ],
-"model:cooler_air:1700-cooler-lga-socket-stock":[
-"Intel Stock LGA",
-"cooler_air"
-],
 "model:cooler_air:1700-coolermaster-i70c-lga-70mm-120mm":[
 "Cooler Master I70C LGA ARGB",
 "cooler_air"
@@ -18211,16 +18207,16 @@
 "Coolleo B40S DIG BK V2 ARGB",
 "cooler_air"
 ],
-"model:cooler_air:b60-b60-cl-dig-dig-v2-160mm-120mm":[
-"Coolleo B60 DIG V2 CL-B60-DIG-ARGB",
-"cooler_air"
-],
 "model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm":[
 "Coolleo B60 DIG BK V2 CL-B60-DIG-BKV2-ARGB",
 "cooler_air"
 ],
 "model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm-black":[
 "Coolleo B60 DIK BK Digital Temp 245W ARGB",
+"cooler_air"
+],
+"model:cooler_air:b60-dig-v2-160mm-120mm-black":[
+"Coolleo B60 DIG V2 ARGB Black",
 "cooler_air"
 ],
 "model:cooler_air:bk-black-chromax-cooler-cpu-d15s-d15sch-nh-nh-160mm-140mm-black":[
@@ -21143,10 +21139,6 @@
 "Lexar 8GB DDR5 (1x8GB) 5600MHz CL46 (LD5S08G56C46ST-BGS)",
 "memory"
 ],
-"model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm":[
-"Samsung 32GB DDR5 (1x32GB) 5600MHz CL46 (K4RAH086VR-U32GB56)",
-"memory"
-],
 "model:memory:1-3200-mt-s-technology-valueram-x-32gb-x1-3200mhz-cl22-sodimm":[
 "Kingston 32GB DDR4 (1x32GB) 3200MT/s CL22",
 "memory"
@@ -22179,6 +22171,10 @@
 "Crucial 32GB DDR5 (1x32GB) 5600MT/s CL46",
 "memory"
 ],
+"model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46":[
+"Integral DDR5 32GB 5600MT/s CL46, K4RAH086VR U32GB56",
+"memory"
+],
 "model:memory:32gb-6000mhz-cl38-ddr5-delta-force-rgb-t-32gb-6000mhz-cl38-rgb-black":[
 "TeamGroup T-Force Delta RGB DDR5 32GB (1x32GB) 6000MHz CL38 (FF3D532G6000HC38A01)",
 "memory"
@@ -22232,7 +22228,7 @@
 "memory"
 ],
 "model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46":[
-"Samsung 32GB DDR5 (1x32GB) 5600MHz CL46 (D532G5600SA3RD)",
+"Samsung 32GB DDR5 (1x32GB) 5600MHz CL46",
 "memory"
 ],
 "model:memory:3rd-5600-cl46-party-16gb-x1-5600mhz-cl46":[
@@ -25859,6 +25855,10 @@
 "Gigabyte UD750GM 3.1 Pcie 5.1 750W 80 PLUS Gold White",
 "psu"
 ],
+"model:psu:1-1-3-5-p650g-650w-no-black":[
+"Gigabyte P650G PG5 650W Gold 80+ PCIe 5.1",
+"psu"
+],
 "model:psu:1-1-3-active-modular-pcie5-pfc-sx1200p-1200w-black":[
 "Lian Li SX 1200W Platinum Black",
 "psu"
@@ -26005,10 +26005,6 @@
 ],
 "model:psu:1-5-ice-pg5-ud750gm-v2-750w":[
 "Gigabyte UD750GM PG5 V2 ICE 750W 80 PLUS Gold",
-"psu"
-],
-"model:psu:1-5-p650g-pg5-650w-no-black":[
-"Gigabyte P650G PG5 650W Gold 80+ PCIe 5.1",
 "psu"
 ],
 "model:psu:1-5-pg5-ud1000gm-v2-1000w":[
@@ -36641,6 +36637,10 @@
 ],
 "other:1pc:1pc-192555":[
 "MinisForum 795S7 32G1T",
+"other"
+],
+"other:1pc:1pc-205348":[
+"Intel LGA1700",
 "other"
 ],
 "other:1pc:1pc-206084":[
