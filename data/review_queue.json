@@ -1045,27 +1045,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:motherboard:ak-eg-h110m-microatx",
-    "category": "motherboard",
-    "vendor": "tms",
-    "collapsed": false,
-    "offers": [
-      {
-        "listing_key": "tms:AKH110MEG",
-        "vendor_sku": "AKH110MEG",
-        "title": "ARKTEK H110M EG",
-        "price": 291
-      },
-      {
-        "listing_key": "tms:AK-H110MEG",
-        "vendor_sku": "AK-H110MEG",
-        "title": "ARKTEK AK-H110M EG",
-        "price": null
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:motherboard:am5-atx-b650e-ddr5-displayport-e-gaming-gaming-hdmi-tuf-wifi-atx",
     "category": "motherboard",
     "vendor": "yahav",
@@ -7960,19 +7939,10 @@
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע כסוף",
         "price": 2993
-      },
-      {
-        "listing_key": "tms:6000J3040F16GX2-TZ5RS",
-        "vendor": "tms",
-        "vendor_sku": "6000J3040F16GX2-TZ5RS",
-        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
-        "price": null
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
-    "manufacturer_pn": [
-      "6000J3040F16GX2TZ5RS"
-    ]
+    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -11722,31 +11692,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:225f",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C225FB",
-        "vendor": "tms",
-        "vendor_sku": "C225FB",
-        "title": "Intel Core Ultra 5 225F / 1851 Box",
-        "price": null
-      },
-      {
-        "listing_key": "tms:C225FT",
-        "vendor": "tms",
-        "vendor_sku": "C225FT",
-        "title": "Intel Core Ultra 5 225F / 1851 Tray",
-        "price": null
-      }
-    ],
-    "model_code": "225f",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:270k",
     "vendor": "tms",
     "offers": [
@@ -14325,7 +14270,7 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:fans-reverse-sl-uni-wireless-x3-120mm-3-rgb-white",
+    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless-120mm-3-rgb-white",
     "vendor": "",
     "offers": [
       {
