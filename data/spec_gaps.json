@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T00:25:16.609196+00:00",
+  "generated_at": "2026-11-30T03:39:29.547514+00:00",
   "gaps": [
     {
       "category": "case",
       "label": "ממשק",
-      "count": 102,
+      "count": 103,
       "products": [
         "case:lian-li:a4-h2o-silver",
         "model:case:0-4-mitx-ridge-white",
@@ -24,7 +24,7 @@
     {
       "category": "gpu",
       "label": "רזולוציה",
-      "count": 72,
+      "count": 73,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
         "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
@@ -113,22 +113,22 @@
     },
     {
       "category": "case",
+      "label": "מפרט",
+      "count": 39,
+      "products": [
+        "manual:case:1pc-157901-tms-c8",
+        "model:case:0-3-761345-80100-flux-p10",
+        "model:case:01-7-c-compact-def7c-define-fd-black"
+      ]
+    },
+    {
+      "category": "case",
       "label": "תכונות",
       "count": 39,
       "products": [
         "model:case:100r-mag-pano-pz-black",
         "model:case:1m-performance-black",
         "model:case:1m-performance-green"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מפרט",
-      "count": 38,
-      "products": [
-        "manual:case:1pc-157901-tms-c8",
-        "model:case:0-3-761345-80100-flux-p10",
-        "model:case:01-7-c-compact-def7c-define-fd-black"
       ]
     },
     {
@@ -382,16 +382,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "מהירות זכרון נתמכת",
-      "count": 20,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:225",
-        "model:cpu:225-tray"
-      ]
-    },
-    {
       "category": "memory",
       "label": "תאימות",
       "count": 20,
@@ -409,6 +399,16 @@
         "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
         "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "מהירות זכרון נתמכת",
+      "count": 19,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "model:cpu:225",
+        "model:cpu:225-tray"
       ]
     },
     {
@@ -493,6 +493,16 @@
     },
     {
       "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 18,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
+        "model:gpu:2gd3h-4hdmi-710-gt-2gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "תכונות",
       "count": 18,
       "products": [
@@ -529,16 +539,6 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 17,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:5500-tray",
-        "model:cpu:5800x3d"
       ]
     },
     {
@@ -582,16 +582,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 17,
-      "products": [
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
-        "model:gpu:2gd3h-4hdmi-710-gt-2gb",
-        "model:gpu:2x-5060-8g-geforce-plus-rtx-ti-ventus-8gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "ממשק",
       "count": 17,
@@ -629,6 +619,16 @@
         "model:motherboard:7945hx-9-bd790i-itx-mini-minisforum-motherboard-ryzen-miniitx",
         "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx",
         "model:motherboard:a-a520m-prime-microatx"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 16,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "model:cpu:5800x3d",
+        "model:cpu:8400f-tray"
       ]
     },
     {
@@ -872,6 +872,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 14,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
+        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "נפח זיכרון מודול",
       "count": 14,
@@ -1073,12 +1083,12 @@
     },
     {
       "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
+      "label": "תושבת מעבד (Socket)",
       "count": 13,
       "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
-        "model:gpu:2xdp-2xhdmi-5050-8gb-gaming-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
       ]
     },
     {
@@ -1309,16 +1319,6 @@
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
         "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
         "model:gpu:16gb-1xhdmi-3xdp-5060ti-dual-fan-gddr7-geforce-rtx-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תושבת מעבד (Socket)",
-      "count": 12,
-      "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb",
-        "model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb"
       ]
     },
     {

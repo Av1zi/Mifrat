@@ -708,8 +708,8 @@
 "1pc:171772":"model:psu:1-atx3-csk-pro-850w-semi-black",
 "1pc:171773":"model:psu:1-1-3-5-850-active-full-gsk-modular-pfc-850w-full-black",
 "1pc:171775":"model:case_fan:fan-p12r-pwm-reverse-120mm-rgb-black",
-"1pc:171779":"model:case:900-base-fx-light-white",
-"1pc:171780":"model:case:900-base-fx-light-black",
+"1pc:171779":"model:case:4x120mm-900-base-fans-fx-light-white",
+"1pc:171780":"model:case:4x120mm-900-base-fans-fx-light-black",
 "1pc:171782":"model:case:600-base-light-lx-white",
 "1pc:171783":"model:case:600-base-light-lx-black",
 "1pc:171784":"model:case:600-base-dx-light-white",
@@ -915,7 +915,7 @@
 "1pc:177646":"model:motherboard:aorus-b850-elite-ice-wifi7-atx",
 "1pc:177647":"model:motherboard:aorus-b850-elite-wifi7-atx",
 "1pc:177648":"model:motherboard:b850-eagle-wifi6e-atx",
-"1pc:177649":"model:motherboard:b850-gaming-wifi6-atx",
+"1pc:177649":"model:motherboard:6-am5-b850-dp-gaming-hdmi-wifi-atx",
 "1pc:177650":"model:motherboard:b850-gaming-wifi6e-x-atx",
 "1pc:177651":"model:motherboard:aorus-b850i-pro-miniitx",
 "1pc:177652":"model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx",
@@ -1088,7 +1088,7 @@
 "1pc:188425":"model:case:3500x-white",
 "1pc:188426":"model:case:4000d-frame-modular-rs-white",
 "1pc:188427":"model:case:5000t-high-icue-link-lx-performance-black",
-"1pc:188431":"model:case:4000d-frame-white",
+"1pc:188431":"model:case:4000d-frame-mid-tower-white",
 "1pc:188432":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
 "1pc:188433":"model:psu:rm750e-750w-full-black",
 "1pc:188434":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
@@ -1216,11 +1216,11 @@
 "1pc:199757":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n5060eagle-oc-oc-rtx-8gb",
 "1pc:199758":"model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb",
 "1pc:199770":"mpn:storage:ct1000x10ssd9",
-"1pc:200047":"model:case:217-lancool-black",
+"1pc:200047":"model:case:217-case-mid-tower-black",
 "1pc:200048":"model:case:a3-wood-black-2",
 "1pc:200049":"model:case:207-digital-lancool-black",
 "1pc:200050":"model:case:a3-wood-white-midtower",
-"1pc:200051":"model:case:217-lancool-white",
+"1pc:200051":"model:case:217-white",
 "1pc:200053":"mpn:aio:ghslcd36sb",
 "1pc:200056":"model:memory:2x32gb-6000-cl30-vengeance-64gb-x2-6000mhz-cl30-black",
 "1pc:200212":"model:gpu:5070-gamingpro-geforce-rtx-s-ti-16gb",
@@ -2358,7 +2358,7 @@
 "1pc:222408":"model:case:4000d-frame-lcd-premium-rs-white",
 "1pc:222411":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
 "1pc:222414":"case:1pc:1pc-222414",
-"1pc:222415":"model:case:4000d-frame-white",
+"1pc:222415":"model:case:4000d-frame-mid-tower-white",
 "1pc:222416":"model:psu:650w-rm650e-rme-series-650w",
 "1pc:222418":"model:case:4000d-frame-modular-rs-black-2",
 "1pc:222419":"model:case:4000d-frame-modular-rs-white",
@@ -2911,6 +2911,7 @@
 "ivory:125196":"model:motherboard:b850m-gaming-wifi6e-x-microatx",
 "ivory:125199":"model:motherboard:7-ai-am5-b850-hdmi-top-wifi-atx",
 "ivory:125205":"model:motherboard:b860-csm-prime-atx",
+"ivory:125214":"model:motherboard:aorus-b860-elite-ice-wifi7-atx",
 "ivory:125229":"model:motherboard:a-b840m-csm-prime-microatx",
 "ivory:125550":"model:case:501-airflow-base-bg074-pure-black",
 "ivory:125556":"model:case:600-base-dx-light-black",
@@ -2919,7 +2920,7 @@
 "ivory:125565":"model:case:600-base-light-lx-white",
 "ivory:125568":"model:case:900-base-dx-light-black",
 "ivory:125571":"model:case:900-base-dx-light-white",
-"ivory:125577":"model:case:900-base-fx-light-white",
+"ivory:125577":"model:case:4x120mm-900-base-fans-fx-light-white",
 "ivory:126060":"model:cpu:ryzen57500f-tray",
 "ivory:126186":"model:cpu:225f-tray",
 "ivory:126192":"model:cpu:225-tray",
@@ -2996,8 +2997,8 @@
 "ivory:130830":"model:gpu:5070-fan-geforce-overclocked-rtx-triple-12gb",
 "ivory:130938":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
 "ivory:130941":"mpn:memory:ff3d564g5600hc36bdc01",
-"ivory:130944":"model:case:4000d-frame-black",
-"ivory:130947":"model:case:4000d-frame-white",
+"ivory:130944":"model:case:4000d-frame-mid-tower-black",
+"ivory:130947":"model:case:4000d-frame-mid-tower-white",
 "ivory:130950":"manual:aio:1pc-172762-1pc-222383",
 "ivory:130953":"manual:aio:1pc-172761-1pc-222385",
 "ivory:130968":"mpn:storage:tm8ffe001t0c129",
@@ -3020,7 +3021,7 @@
 "ivory:133320":"model:gpu:3-5060-geforce-infinity-rtx-ti-16gb",
 "ivory:133386":"model:motherboard:a-b760m-csm-d4-prime-microatx",
 "ivory:133389":"model:motherboard:a-b760m-csm-prime-microatx-2",
-"ivory:133407":"model:motherboard:am5-b850-gaming-tuf-wifi-atx",
+"ivory:133407":"model:motherboard:b850-gaming-plus-tuf-wifi-atx",
 "ivory:133410":"model:motherboard:b850-e-gaming-tuf-wifi-atx",
 "ivory:133413":"model:motherboard:am5-b850-prime-wifi-atx",
 "ivory:133494":"model:motherboard:a-b550m-csm-prime-microatx",
@@ -3045,7 +3046,7 @@
 "ivory:134946":"model:cooler_air:120-argb-assassin-peerless-se-155mm-120mm-black",
 "ivory:134952":"model:cooler_air:120-evo-phantom-spirit-157mm-120mm-black",
 "ivory:134958":"model:cooler_air:120-knight-royal-se-155mm-120mm-blacksilver",
-"ivory:134970":"model:motherboard:b850-gaming-wifi6-atx",
+"ivory:134970":"model:motherboard:6-am5-b850-dp-gaming-hdmi-wifi-atx",
 "ivory:134976":"model:motherboard:b850-edge-mpg-ti-wifi-atx",
 "ivory:135057":"mpn:gpu:4711377308175",
 "ivory:135084":"model:motherboard:b850-gaming-max-w-wifi-atx",
@@ -3366,6 +3367,7 @@
 "ivory:161527":"model:cpu:9950x3d2-tray",
 "ivory:161530":"model:cpu:9950x3d2",
 "ivory:162061":"model:motherboard:evo-pro-s-wifi-x870e-atx",
+"ivory:162082":"model:motherboard:am5-amd-b850-gaming-wifi6e-atx",
 "ivory:162085":"model:motherboard:b-b840m-pro-microatx",
 "ivory:162139":"model:case:m-o11-vision-black",
 "ivory:162142":"model:case:m-o11-vision-white-midtower",
@@ -4080,7 +4082,7 @@
 "ksp:355825":"model:motherboard:b860-f-gaming-rog-strix-wifi-atx",
 "ksp:355844":"model:motherboard:b860-gaming-plus-tuf-atx",
 "ksp:355862":"model:motherboard:b860m-k-prime-microatx",
-"ksp:355875":"model:motherboard:b860m-gaming-tuf-wifi-microatx",
+"ksp:355875":"model:motherboard:b860-b860m-gaming-lga1851-tuf-wifi-microatx",
 "ksp:355887":"model:motherboard:b860-b860m-gaming-lga1851-tuf-microatx",
 "ksp:355897":"model:motherboard:a-b860m-csm-prime-atx",
 "ksp:359920":"model:cpu:225f",
@@ -4127,7 +4129,7 @@
 "ksp:369854":"model:aio:360-nautilus-rs-360mm-white",
 "ksp:370265":"model:motherboard:a-h810m-prime-wifi-microatx",
 "ksp:370282":"model:motherboard:aorus-b860m-elite-ice-wifi6e-microatx",
-"ksp:370285":"model:motherboard:aorus-b860-elite-ice-wifi7-atx",
+"ksp:370285":"model:motherboard:1851-7-aorus-b860-elite-ice-lga-wifi-atx",
 "ksp:370296":"model:motherboard:aorus-b860i-ice-pro-miniitx",
 "ksp:370315":"model:motherboard:b860-eagle-wifi6e-atx",
 "ksp:370317":"model:motherboard:b860-ds3h-wifi6e-atx",
@@ -4154,7 +4156,7 @@
 "ksp:376634":"model:motherboard:a-am5-b840m-prime-wifi-microatx",
 "ksp:376649":"model:motherboard:am5-b850-prime-wifi-atx",
 "ksp:376663":"model:motherboard:a-b840m-csm-prime-microatx",
-"ksp:376671":"model:motherboard:am5-b850-gaming-tuf-wifi-atx",
+"ksp:376671":"model:motherboard:b850-gaming-plus-tuf-wifi-atx",
 "ksp:376700":"model:motherboard:am5-b840-prime-wifi-atx",
 "ksp:378814":"model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
 "ksp:378818":"model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb",
@@ -7650,8 +7652,8 @@
 "tms:BGW67":"model:case:600-base-light-lx-black",
 "tms:BGW68":"model:case:600-base-light-lx-white",
 "tms:BGW69":"model:case:900-base-dx-light-black",
-"tms:BGW71":"model:case:900-base-fx-light-black",
-"tms:BGW72":"model:case:900-base-fx-light-white",
+"tms:BGW71":"model:case:4x120mm-900-base-fans-fx-light-black",
+"tms:BGW72":"model:case:4x120mm-900-base-fans-fx-light-white",
 "tms:BGW74":"mpn:case:bgw74",
 "tms:BGW75":"model:case:501-airflow-base-bgw75-pure-white",
 "tms:BGW76":"model:case:501-base-dx-pure-black",
@@ -7861,7 +7863,7 @@
 "tms:CC-9011272-WW":"model:case:480t-black",
 "tms:CC-9011276-WW":"model:case:3500x-black",
 "tms:CC-9011277-WW":"model:case:3500x-white",
-"tms:CC-9011291-WW":"model:case:4000d-frame-white",
+"tms:CC-9011291-WW":"model:case:4000d-frame-mid-tower-white",
 "tms:CC-9011296-WW":"model:case:4000d-frame-modular-rs-black",
 "tms:CC-9011297-WW":"model:case:4000d-frame-modular-rs-white",
 "tms:CC-9011298-WW":"model:case:5000t-high-icue-link-lx-performance-black",
@@ -8474,7 +8476,7 @@
 "tms:GB850EAGLEICE":"model:motherboard:b850-eagle-ice-atx",
 "tms:GB850EAGLEWIFI6E":"model:motherboard:b850-eagle-wifi6e-atx",
 "tms:GB850EAGLEWIFI7ICE":"model:motherboard:b850-eagle-ice-wifi7-atx",
-"tms:GB850GAMINGWIFI6":"model:motherboard:b850-gaming-wifi6-atx",
+"tms:GB850GAMINGWIFI6":"model:motherboard:6-am5-b850-dp-gaming-hdmi-wifi-atx",
 "tms:GB850GAMINGXWIFI6E":"model:motherboard:b850-gaming-wifi6e-x-atx",
 "tms:GB850IAORUSPRO":"model:motherboard:aorus-b850i-pro-miniitx",
 "tms:GB850MAORUSELTWF6E":"model:motherboard:aorus-b850m-elite-wifi6e-microatx",
@@ -8731,7 +8733,7 @@
 "tms:LAN207RX":"mpn:case:lan207rx",
 "tms:LAN217INFW":"model:case:217-infinity-lancool-white",
 "tms:LAN217INFX":"model:case:217-infinity-lancool-black",
-"tms:LAN217X":"model:case:217-lancool-black",
+"tms:LAN217X":"model:case:217-case-mid-tower-black",
 "tms:LUNA360ARGB":"model:aio:360-luna-360mm-black",
 "tms:LUNA360ARGB-W":"model:aio:360-luna-360mm-white",
 "tms:M12SWA-TF":"model:motherboard:m12swa-mb-tf-eatx",
@@ -9625,7 +9627,7 @@
 "yahav:10282":"model:motherboard:b860-gaming-wifi6e-x-atx",
 "yahav:10283":"model:motherboard:b850m-gaming-wifi6e-x-microatx",
 "yahav:10284":"model:motherboard:b850-gaming-wifi6e-x-atx",
-"yahav:10285":"model:motherboard:b850-gaming-wifi6-atx",
+"yahav:10285":"model:motherboard:6-am5-b850-dp-gaming-hdmi-wifi-atx",
 "yahav:10286":"model:motherboard:aorus-b860-elite-ice-wifi7-atx",
 "yahav:10287":"model:motherboard:aorus-b850i-pro-miniitx",
 "yahav:10288":"model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx",
@@ -9722,9 +9724,9 @@
 "yahav:10520":"mpn:accessories:mgyadsbn03gr1",
 "yahav:10527":"model:gpu:12g-12gd-5070-geforce-gv-n5070wf3oc-oc-rtx-sff-windforce-12gb",
 "yahav:10538":"model:case:3500x-white",
-"yahav:10542":"model:case:4000d-frame-black",
+"yahav:10542":"model:case:4000d-frame-mid-tower-black",
 "yahav:10543":"model:case:4000d-frame-modular-rs-black",
-"yahav:10544":"model:case:4000d-frame-white",
+"yahav:10544":"model:case:4000d-frame-mid-tower-white",
 "yahav:10545":"model:case:4000d-frame-modular-rs-white",
 "yahav:10552":"model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb",
 "yahav:10554":"model:gpu:16g-16gd-5060-aero-geforce-gv-n506taero-oc-oc-rtx-ti-16gb",
@@ -9769,7 +9771,7 @@
 "yahav:10643":"model:case:420-hs-mid-tower-vgpu-window-black",
 "yahav:10644":"model:case_fan:fan-link-pwm-qx140-series-single-140mm-1-rgb",
 "yahav:10645":"model:case:a3-wood-black-2",
-"yahav:10647":"model:case:217-lancool-black",
+"yahav:10647":"model:case:217-case-mid-tower-black",
 "yahav:10649":"model:case:207-digital-lancool-black",
 "yahav:10652":"model:case_fan:1500rpm-23-2dba-3-47-4pin-6cfm-argb-halo-pack-pwm-s-s12-tl-triple-120mm-3-rgb",
 "yahav:10653":"model:case_fan:1500rpm-23-2dba-3-47-4pin-6cfm-argb-halo-pack-pwm-s-s12w-tl-triple-white-120mm-3-rgb-white",
@@ -9952,7 +9954,7 @@
 "yahav:11324":"model:case:case-fan-st10m-tower-black",
 "yahav:11325":"model:case:case-fan-st10m-tg-tower-black",
 "yahav:11329":"model:psu:sx1000p-1000w-white",
-"yahav:11330":"model:memory:2x16gb-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+"yahav:11330":"model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
 "yahav:11333":"model:psu:1-1-3-5-650-core-gx-gx-v2-650w-black",
 "yahav:11334":"model:psu:1-1-3-5-750-core-gx-gx-v2-750w-black",
 "yahav:11335":"model:psu:1-1-3-5-850-core-gx-gx-v2-850w-full-black",
@@ -10644,8 +10646,8 @@
 "yahav:9951":"model:case:600-base-light-lx-black",
 "yahav:9952":"model:case:900-base-dx-light-black",
 "yahav:9953":"model:case:600-base-light-lx-white",
-"yahav:9954":"model:case:900-base-fx-light-black",
-"yahav:9955":"model:case:900-base-fx-light-white",
+"yahav:9954":"model:case:4x120mm-900-base-fans-fx-light-black",
+"yahav:9955":"model:case:4x120mm-900-base-fans-fx-light-white",
 "yahav:9956":"model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
 "yahav:9957":"model:motherboard:aorus-pro-x870e-atx",
 "yahav:9960":"model:case:3x120mm-uv5-black",
@@ -12870,6 +12872,10 @@
 "Lancool 216R RGB Black",
 "case"
 ],
+"model:case:217-case-mid-tower-black":[
+"Lancool LAN217X Black",
+"case"
+],
 "model:case:217-infinity-lancool-black":[
 "Lian Li Lancool Infinity 2X170MM Black",
 "case"
@@ -12878,12 +12884,8 @@
 "Lancool Infinity 2X170MM White",
 "case"
 ],
-"model:case:217-lancool-black":[
-"Lancool LAN217X Black",
-"case"
-],
-"model:case:217-lancool-white":[
-"Lancool 217 White",
+"model:case:217-white":[
+"LanCool LAN217W White",
 "case"
 ],
 "model:case:24-4u-case-hot-redundant-swap":[
@@ -13302,16 +13304,20 @@
 "Jonsbo TK-4 Wood Black",
 "case"
 ],
-"model:case:4000d-frame-black":[
-"Corsair Frame 4000D Black",
-"case"
-],
 "model:case:4000d-frame-lcd-premium-rs-black":[
 "Corsair Frame 4000D LCD RS Black",
 "case"
 ],
 "model:case:4000d-frame-lcd-premium-rs-white":[
 "Corsair Frame 4000D LCD RS White",
+"case"
+],
+"model:case:4000d-frame-mid-tower-black":[
+"Corsair Frame 4000D Black",
+"case"
+],
+"model:case:4000d-frame-mid-tower-white":[
+"Corsair Frame 4000D White",
 "case"
 ],
 "model:case:4000d-frame-modular-rs-black":[
@@ -13332,10 +13338,6 @@
 ],
 "model:case:4000d-frame-modular-rs-white-2":[
 "Corsair Frame 4000D RS Modular White",
-"case"
-],
-"model:case:4000d-frame-white":[
-"Corsair Frame 4000D White",
 "case"
 ],
 "model:case:4000x-icue-mid-series-tower-black":[
@@ -13436,6 +13438,14 @@
 ],
 "model:case:4x-gm7-white":[
 "1StPlayer GM7 4x ARGB White",
+"case"
+],
+"model:case:4x120mm-900-base-fans-fx-light-black":[
+"be quiet! Light Base 900 FX Black",
+"case"
+],
+"model:case:4x120mm-900-base-fans-fx-light-white":[
+"be quiet! Light Base 900 FX White",
 "case"
 ],
 "model:case:4x120mm-argb-argb-c3-constellation-fans-included-mid-series-tower-black":[
@@ -13824,14 +13834,6 @@
 ],
 "model:case:900-base-dx-light-white":[
 "be quiet! Light Base 900 DX White",
-"case"
-],
-"model:case:900-base-fx-light-black":[
-"be quiet! Light Base 900 FX Black",
-"case"
-],
-"model:case:900-base-fx-light-white":[
-"be quiet! Light Base 900 FX White",
 "case"
 ],
 "model:case:900-case-black":[
@@ -21615,11 +21617,11 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL28 (KD5AGUA80-60B280V)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL28",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL28 (KD5AGUA80-60B280M)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white":[
@@ -21752,10 +21754,6 @@
 ],
 "model:memory:2x16gb-cl16-lpx-vengeance-32gb-x2-3200mhz-cl16-black-dimm":[
 "Corsair Vengeance 32GB DDR4 (2x16GB) 3200MHz CL16",
-"memory"
-],
-"model:memory:2x16gb-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white":[
-"V-Color RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
 "memory"
 ],
 "model:memory:2x16gb-cl30-flare-x5-32gb-x2-6000mhz-cl30-black-dimm":[
@@ -22007,7 +22005,7 @@
 "memory"
 ],
 "model:memory:32-kf556c36bbe2a-32gb-5600mhz-cl36-rgb-black-dimm":[
-"Kingston Fury Beast RGB 5600MT DDR5 32GB (1x32GB) 5600MT/s CL36",
+"Kingston Fury Beast RGB DDR5 32GB 5600MHz CL36",
 "memory"
 ],
 "model:memory:32-kf556c40bb2a-32gb-5600mhz-cl40-rgb-black-dimm":[
@@ -23090,6 +23088,10 @@
 "Gigabyte Z890 Aorus Elite WIFI7",
 "motherboard"
 ],
+"model:motherboard:1851-7-aorus-b860-elite-ice-lga-wifi-atx":[
+"Gigabyte B860 Aorus Elite ICE LGA WIFI7",
+"motherboard"
+],
 "model:motherboard:1851-a-atx-b860m-csm-ddr5-displayport-hdmi-lga-micro-prime-microatx":[
 "ASUS Prime B860M-A CSM LGA",
 "motherboard"
@@ -23276,6 +23278,10 @@
 ],
 "model:motherboard:6-666-h610m-wifi-microatx":[
 "Maxsun MS H610M666WIFI6",
+"motherboard"
+],
+"model:motherboard:6-am5-b850-dp-gaming-hdmi-wifi-atx":[
+"Gigabyte B850 Gaming WIFI6",
 "motherboard"
 ],
 "model:motherboard:666-h610m-wifi6-microatx":[
@@ -23686,6 +23692,10 @@
 "Gigabyte B550M DS3H DVI",
 "motherboard"
 ],
+"model:motherboard:am5-amd-b850-gaming-wifi6e-atx":[
+"MSI B850 Gaming Plus WIFI6E",
+"motherboard"
+],
 "model:motherboard:am5-atx-b650e-ddr5-displayport-e-gaming-gaming-hdmi-tuf-wifi-atx":[
 "ASUS TUF Gaming B650E-E Displayport WIFI6E",
 "motherboard"
@@ -23740,10 +23750,6 @@
 ],
 "model:motherboard:am5-b850-gaming-neo-pro-tuf-wifi-atx":[
 "ASUS TUF Gaming B850-PRO W WIFI7",
-"motherboard"
-],
-"model:motherboard:am5-b850-gaming-tuf-wifi-atx":[
-"ASUS TUF Gaming B850-Plus WiFi",
 "motherboard"
 ],
 "model:motherboard:am5-b850-hdmi-ii-mag-max-tomahawk-wifi-atx":[
@@ -24758,12 +24764,12 @@
 "ASUS TUF Gaming B850-PRO W WIFI7 (90MB1NW0-M0EAY0)",
 "motherboard"
 ],
-"model:motherboard:b850-gaming-tuf-wifi-atx":[
+"model:motherboard:b850-gaming-plus-tuf-wifi-atx":[
 "ASUS TUF Gaming B850-Plus WIFI7",
 "motherboard"
 ],
-"model:motherboard:b850-gaming-wifi6-atx":[
-"Gigabyte B850 Gaming WIFI6",
+"model:motherboard:b850-gaming-tuf-wifi-atx":[
+"ASUS TUF Gaming B850-Plus WIFI7",
 "motherboard"
 ],
 "model:motherboard:b850-gaming-wifi6e-x-atx":[
@@ -24924,6 +24930,10 @@
 ],
 "model:motherboard:b860-b860m-gaming-lga1851-tuf-microatx":[
 "ASUS TUF Gaming B860M-Plus",
+"motherboard"
+],
+"model:motherboard:b860-b860m-gaming-lga1851-tuf-wifi-microatx":[
+"ASUS TUF Gaming B860M-Plus WiFi",
 "motherboard"
 ],
 "model:motherboard:b860-core-ds3h-intel-ultra-atx":[

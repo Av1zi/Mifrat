@@ -66,17 +66,6 @@
     "match_text_b": "100-000000050 AMD Ryzen 5 3500 AM4 Tray"
   },
   {
-    "score": 93,
-    "category": "storage",
-    "brand": "Kingston",
-    "listing_a": "1pc:174979",
-    "listing_b": "ivory:107888",
-    "title_a": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
-    "title_b": "כונן Kingston 2TB NV3 PCIe 4.0 NVMe SSD M.2",
-    "match_text_a": "SNV3S-2000G SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
-    "match_text_b": "SNV3S/2000G Kingston 2TB NV3 PCIe 4.0 NVMe SSD M.2"
-  },
-  {
     "score": 92,
     "category": "cpu",
     "brand": "AMD",
@@ -196,17 +185,6 @@
     "title_b": "מציאון ועודפים - מארז ללא ספק Asus A23 PLUS ARGB Micro ATX - צבע שחור",
     "match_text_a": "392918 Asus A23 PLUS ARGB Micro ATX -",
     "match_text_b": "511473 - Asus A23 PLUS ARGB Micro ATX -"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "ivory:178270",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "מעבד AMD Ryzen 5 5500 | תושבת AM4 | בעל 6 ליבות | אריזת Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000000457 AMD Ryzen 5 5500 AM4 6 Tray"
   },
   {
     "score": 88,
@@ -791,6 +769,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:case:4000d-frame-mid-tower-white",
+    "category": "case",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222415",
+        "vendor_sku": "222415",
+        "title": "מארז מחשב Corsair FRAME 4000D - Mid-Tower לבן",
+        "price": 439
+      },
+      {
+        "listing_key": "1pc:188431",
+        "vendor_sku": "CC-9011291-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D מודולרי בצבע לבן",
+        "price": 520,
+        "alias_of": "1pc:222415"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:case:4000d-frame-modular-rs-white",
     "category": "case",
     "vendor": "1pc",
@@ -808,28 +808,6 @@
         "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
         "price": 562,
         "alias_of": "1pc:222419"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:case:4000d-frame-white",
-    "category": "case",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:222415",
-        "vendor_sku": "222415",
-        "title": "מארז מחשב Corsair FRAME 4000D - Mid-Tower לבן",
-        "price": 439
-      },
-      {
-        "listing_key": "1pc:188431",
-        "vendor_sku": "CC-9011291-WW",
-        "title": "מארז מחשב Corsair FRAME 4000D מודולרי בצבע לבן",
-        "price": 520,
-        "alias_of": "1pc:222415"
       }
     ]
   },
@@ -1409,28 +1387,6 @@
         "vendor_sku": "348248",
         "title": "ספק כוח מודולרי Corsair SF850 850W 80 PLUS Platinum 10cm Fan Fully Modular SFX",
         "price": 899
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:storage:2-4096gb-4tb-7000mb-cache-dram-gen4-heatsink-m-nvme-series-ssd-vi7000g-4000gb-m2pcie-m2",
-    "category": "storage",
-    "vendor": "yahav",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "yahav:11546",
-        "vendor_sku": "49369-PC",
-        "title": "כונן SSD חברת Verbatim דגם Vi7000G Series with Heatsink and DRAM Cache Gen4 4TB 4096GB 7000MB M.2 NVMe - מבצע ברכישת מחשב שלם בלבד",
-        "price": 2450,
-        "alias_of": "yahav:11118"
-      },
-      {
-        "listing_key": "yahav:11118",
-        "vendor_sku": "11118",
-        "title": "כונן SSD חברת Verbatim דגם Vi7000G Series with Heatsink and DRAM Cache Gen4 4TB 4096GB 7000MB M.2 NVMe",
-        "price": 2550
       }
     ]
   },
@@ -3255,6 +3211,52 @@
   {
     "kind": "identity_merge",
     "category": "case",
+    "product_id": "model:case:4x120mm-900-base-fans-fx-light-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:BGW71",
+        "vendor": "tms",
+        "vendor_sku": "BGW71",
+        "title": "מארז מחשב be quiet! LIGHT BASE 900 FX",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:9954",
+        "vendor": "yahav",
+        "vendor_sku": "BGW71",
+        "title": "מארז חברת Be Quiet דגם be quiet! LIGHT BASE 900 FX 4x120mm Fans ARGB צבע שחור",
+        "price": 1030
+      }
+    ],
+    "model_code": "4x120mm-900-base-fans-fx-light"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case",
+    "product_id": "model:case:4x120mm-900-base-fans-fx-light-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:BGW72",
+        "vendor": "tms",
+        "vendor_sku": "BGW72",
+        "title": "מארז מחשב be quiet! LIGHT BASE 900 FX White",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:9955",
+        "vendor": "yahav",
+        "vendor_sku": "BGW72",
+        "title": "מארז חברת Be Quiet דגם be quiet! LIGHT BASE 900 FX 4x120mm Fans ARGB צבע לבן",
+        "price": 1115
+      }
+    ],
+    "model_code": "4x120mm-900-base-fans-fx-light"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case",
     "product_id": "model:case:4x120mm-fans-mid-p7-pwm-s-tower-tower-black",
     "vendor": "",
     "offers": [
@@ -3958,59 +3960,6 @@
       }
     ],
     "model_code": "900-base-dx-light"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
-    "product_id": "model:case:900-base-fx-light-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:BGW71",
-        "vendor": "tms",
-        "vendor_sku": "BGW71",
-        "title": "מארז מחשב be quiet! LIGHT BASE 900 FX",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:9954",
-        "vendor": "yahav",
-        "vendor_sku": "BGW71",
-        "title": "מארז חברת Be Quiet דגם be quiet! LIGHT BASE 900 FX 4x120mm Fans ARGB צבע שחור",
-        "price": 1030
-      }
-    ],
-    "model_code": "900-base-fx-light"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
-    "product_id": "model:case:900-base-fx-light-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:125577",
-        "vendor": "ivory",
-        "vendor_sku": "BGW72",
-        "title": "מארז מחשב Be Quiet! LIGHT BASE 900 FX בצבע לבן עם מאווררים ותאורת RGB",
-        "price": 1090
-      },
-      {
-        "listing_key": "tms:BGW72",
-        "vendor": "tms",
-        "vendor_sku": "BGW72",
-        "title": "מארז מחשב be quiet! LIGHT BASE 900 FX White",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:9955",
-        "vendor": "yahav",
-        "vendor_sku": "BGW72",
-        "title": "מארז חברת Be Quiet דגם be quiet! LIGHT BASE 900 FX 4x120mm Fans ARGB צבע לבן",
-        "price": 1115
-      }
-    ],
-    "model_code": "900-base-fx-light"
   },
   {
     "kind": "identity_merge",
@@ -6075,40 +6024,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:145145",
-        "vendor": "ivory",
-        "vendor_sku": "ACFAN00318A",
-        "title": "מאוורר למארז 14 ס''מ ARCTIC P14 Pro A-RGB – צבע לבן",
-        "price": 69
-      }
-    ],
-    "model_code": "a-p14-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:179269",
-        "vendor": "ivory",
-        "vendor_sku": "ACFAN00318AP",
-        "title": "מציאון - מאוורר למארז 14 ס''מ ARCTIC P14 Pro A-RGB – צבע לבן - מוחדש",
-        "price": 55
-      }
-    ],
-    "model_code": "a-p14-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white",
     "vendor": "",
     "offers": [
@@ -7586,13 +7501,6 @@
         "vendor_sku": "100-000000457",
         "title": "מעבד חברת AMD דגם Ryzen 5 5500 3.6Ghz 4.2Ghz 16MB Cache AM4 Tray without Fan",
         "price": 350
-      },
-      {
-        "listing_key": "ivory:178270",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000457",
-        "title": "מעבד AMD Ryzen 5 5500 | תושבת AM4 | בעל 6 ליבות | אריזת Tray",
-        "price": 385
       },
       {
         "listing_key": "tms:100-000000457",
@@ -10343,25 +10251,11 @@
         "price": 1160
       },
       {
-        "listing_key": "ivory:130785",
-        "vendor": "ivory",
-        "vendor_sku": "90MB1JV0-M0EAY0",
-        "title": "לוח אם ASUS TUF GAMING B860M-PLUS WIFI 1851 DDR5 mATX",
-        "price": 899
-      },
-      {
         "listing_key": "tms:90MB1JV0-M0EAY0",
         "vendor": "tms",
         "vendor_sku": "90MB1JV0-M0EAY0",
         "title": "Asus TUF GAMING B860M-PLUS WIFI",
         "price": null
-      },
-      {
-        "listing_key": "ksp:355875",
-        "vendor": "ksp",
-        "vendor_sku": "355875",
-        "title": "לוח אם Asus TUF Gaming B860M-Plus WiFi LGA1851 B860",
-        "price": 899
       }
     ],
     "model_code": "b860m-gaming-tuf-wifi",
@@ -12004,13 +11898,6 @@
         "vendor_sku": "SNV3S-2000G",
         "title": "Kingston 2TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
         "price": 1345
-      },
-      {
-        "listing_key": "ivory:107888",
-        "vendor": "ivory",
-        "vendor_sku": "SNV3S/2000G",
-        "title": "כונן Kingston 2TB NV3 PCIe 4.0 NVMe SSD M.2",
-        "price": 1240
       },
       {
         "listing_key": "yahav:9747",
@@ -15319,13 +15206,6 @@
         "price": 693
       },
       {
-        "listing_key": "ivory:126591",
-        "vendor": "ivory",
-        "vendor_sku": "CW-9060095-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB 360mm בצבע לבן",
-        "price": 409
-      },
-      {
         "listing_key": "tms:CW-9060095-WW",
         "vendor": "tms",
         "vendor_sku": "CW-9060095-WW",
@@ -15340,7 +15220,7 @@
         "price": 490
       }
     ],
-    "model_code": "360-argb-nautilus-rs",
+    "model_code": "360-nautilus-rs",
     "manufacturer_pn": [
       "CW9060095WW"
     ]
@@ -17077,6 +16957,23 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
+    "product_id": "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:145145",
+        "vendor": "ivory",
+        "vendor_sku": "ACFAN00318A",
+        "title": "מאוורר למארז 14 ס''מ ARCTIC P14 Pro A-RGB – צבע לבן",
+        "price": 69
+      }
+    ],
+    "model_code": "a-p14-pro-rgb",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
     "product_id": "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white",
     "vendor": "",
     "offers": [
@@ -17545,7 +17442,7 @@
         "vendor": "yahav",
         "vendor_sku": "GV-N507TEAGLEOC-ICE-16GD",
         "title": "כרטיס מסך חברת Gigabyte דגם Eagle OC ICE SFF RTX 5070Ti 16GB GDDR7 HDMI 3xDP",
-        "price": 5690
+        "price": 6150
       }
     ],
     "model_code": "16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti",
@@ -17578,7 +17475,7 @@
         "vendor": "yahav",
         "vendor_sku": "GV-N507TEAGLEOC-16GD",
         "title": "כרטיס מסך חברת Gigabyte דגם Eagle OC SFF RTX 5070Ti 16GB GDDR7 HDMI 3xDP",
-        "price": 5650
+        "price": 6100
       }
     ],
     "model_code": "16g-16gd-5070-eagle-geforce-gv-n507teagle-oc-oc-rtx-sff-ti",
@@ -17961,13 +17858,6 @@
         "vendor_sku": "GB850AORUSELITEWIFI7",
         "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7",
         "price": 964
-      },
-      {
-        "listing_key": "ivory:125172",
-        "vendor": "ivory",
-        "vendor_sku": "B850AELITEWF7",
-        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 DDR5 ATX AMD בצבע שחור",
-        "price": 1050
       },
       {
         "listing_key": "tms:GB850AORUSELITEWIFI7",
