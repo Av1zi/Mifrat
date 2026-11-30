@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T22:55:22.974624+00:00",
+  "generated_at": "2026-11-30T00:25:16.609196+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 99,
+      "count": 98,
       "products": [
         "cpu:amd:ryzen-9-9950x3d-tray",
         "manual:cpu:1pc-105172-tms-c6700t",
@@ -34,7 +34,7 @@
     {
       "category": "motherboard",
       "label": "סוג האחסון",
-      "count": 68,
+      "count": 67,
       "products": [
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
@@ -168,7 +168,7 @@
       "products": [
         "manual:gpu:ksp-380080-yahav-11160",
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
       ]
     },
     {
@@ -192,16 +192,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "רמקולים",
-      "count": 31,
-      "products": [
-        "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
-        "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:a-b860-gaming-rog-strix-wifi-atx"
-      ]
-    },
-    {
       "category": "case_fan",
       "label": "ממשק",
       "count": 30,
@@ -209,6 +199,16 @@
         "manual:case-fan:1pc-172710-ksp-360488",
         "manual:case-fan:ksp-453184-tms-co-9051027-ww",
         "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "רמקולים",
+      "count": 30,
+      "products": [
+        "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
+        "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
+        "model:motherboard:a-b860-gaming-rog-strix-wifi-atx"
       ]
     },
     {
@@ -312,26 +312,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "ממשק זיכרון",
-      "count": 23,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חריצים פנויים",
-      "count": 23,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "תקשורת אלחוטית",
       "count": 23,
@@ -382,6 +362,26 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "ממשק זיכרון",
+      "count": 22,
+      "products": [
+        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חריצים פנויים",
+      "count": 22,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
       "count": 20,
@@ -429,16 +429,6 @@
         "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
         "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
         "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "D-SUB",
-      "count": 19,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
       ]
     },
     {
@@ -497,8 +487,8 @@
       "count": 18,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb"
       ]
     },
     {
@@ -519,6 +509,16 @@
         "model:memory:2-60a300g-kd5agua80-32gb-cl30",
         "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
         "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "D-SUB",
+      "count": 18,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
       ]
     },
     {
@@ -872,16 +872,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 14,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
-        "model:gpu:2xdp-2xhdmi-5050-8gb-gaming-gddr7-geforce-oc-rtx-8gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "נפח זיכרון מודול",
       "count": 14,
@@ -949,16 +939,6 @@
         "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
         "model:motherboard:a-b760m-csm-prime-microatx-2",
         "model:motherboard:a-b860m-csm-prime-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "קדמי ואחורי",
-      "count": 14,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -1082,23 +1062,23 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "דור מעבד",
-      "count": 13,
-      "products": [
-        "model:cpu:14600k-tray-2",
-        "model:cpu:14600kf-tray-2",
-        "model:cpu:14700f-tray"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "מאיץ גרפי",
       "count": 13,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 13,
+      "products": [
+        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
+        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
+        "model:gpu:2xdp-2xhdmi-5050-8gb-gaming-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -1149,6 +1129,16 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "קדמי ואחורי",
+      "count": 13,
+      "products": [
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -1282,6 +1272,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "דור מעבד",
+      "count": 12,
+      "products": [
+        "model:cpu:14600kf-tray-2",
+        "model:cpu:14700f-tray",
+        "model:cpu:14700k"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "DisplayPorts quantity",
       "count": 12,
@@ -1307,8 +1307,8 @@
       "count": 12,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:16gb-1xhdmi-3xdp-5060ti-dual-fan-gddr7-geforce-rtx-16gb",
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:16gb-1xhdmi-3xdp-5060ti-dual-fan-gddr7-geforce-rtx-16gb"
       ]
     },
     {
@@ -1449,16 +1449,6 @@
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות CUDA",
-      "count": 11,
-      "products": [
-        "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb",
-        "model:gpu:2g-brk-gt1030-2gb",
-        "model:gpu:2g-brk-gt1030-sl-2gb"
       ]
     },
     {
@@ -1669,6 +1659,16 @@
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ליבות CUDA",
+      "count": 10,
+      "products": [
+        "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb",
+        "model:gpu:2g-brk-gt1030-2gb",
+        "model:gpu:2g-brk-gt1030-sl-2gb"
       ]
     },
     {
@@ -2797,8 +2797,8 @@
       "count": 5,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -2879,16 +2879,6 @@
         "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-b650m-pro-microatx",
         "model:motherboard:b760m-gaming-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 3.0 x11",
-      "count": 5,
-      "products": [
-        "model:motherboard:b760m-gaming-wifi-microatx",
-        "model:motherboard:b860m-p-pro-wifi6e-microatx",
-        "model:motherboard:carbon-max-mpg-wifi-x870e-atx"
       ]
     },
     {
@@ -3267,8 +3257,8 @@
       "count": 4,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -3277,8 +3267,8 @@
       "count": 4,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -3287,8 +3277,8 @@
       "count": 4,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -3297,8 +3287,8 @@
       "count": 4,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -3307,8 +3297,8 @@
       "count": 4,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -3317,8 +3307,8 @@
       "count": 4,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb",
-        "model:gpu:9070-amd-pulse-radeon-rx-16gb"
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
       ]
     },
     {
@@ -3699,6 +3689,16 @@
         "model:motherboard:b760m-challenger-h-wifi-microatx",
         "model:motherboard:b760m-d4-terminator-v2-wifi-microatx",
         "model:motherboard:b850-gaming-max-plus-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 3.0 x11",
+      "count": 4,
+      "products": [
+        "model:motherboard:b760m-gaming-wifi-microatx",
+        "model:motherboard:b860m-p-pro-wifi6e-microatx",
+        "model:motherboard:carbon-max-mpg-wifi-x870e-atx"
       ]
     },
     {
@@ -5578,24 +5578,6 @@
     },
     {
       "category": "gpu",
-      "label": "מידות הכרטיס",
-      "count": 2,
-      "products": [
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "יציאות תצוגה",
-      "count": 2,
-      "products": [
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "Graphics Processing",
       "count": 2,
       "products": [
@@ -5682,15 +5664,6 @@
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
         "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ארכיטקטורה",
-      "count": 2,
-      "products": [
-        "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:a400-pny-rtx-4gb"
       ]
     },
     {
@@ -8257,6 +8230,14 @@
     },
     {
       "category": "gpu",
+      "label": "מידות הכרטיס",
+      "count": 1,
+      "products": [
+        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "תמיכה ב-DirectX",
       "count": 1,
       "products": [
@@ -8289,6 +8270,14 @@
     },
     {
       "category": "gpu",
+      "label": "יציאות תצוגה",
+      "count": 1,
+      "products": [
+        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "חיבורי מתח",
       "count": 1,
       "products": [
@@ -8314,6 +8303,14 @@
     {
       "category": "gpu",
       "label": "דגם מלא",
+      "count": 1,
+      "products": [
+        "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ארכיטקטורה",
       "count": 1,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb"
@@ -8645,62 +8642,6 @@
       "count": 1,
       "products": [
         "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "קוד תצורה",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות Tensor",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות RT",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "צגים בו-זמניים",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "צריכת חשמל מרבית",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מחבר חשמל נוסף",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "דרישת ספק כוח לפי הספק",
-      "count": 1,
-      "products": [
-        "model:gpu:a400-pny-rtx-4gb"
       ]
     },
     {
