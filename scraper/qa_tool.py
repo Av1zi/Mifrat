@@ -139,9 +139,12 @@ def build_cases() -> list[dict]:
     by_pair = {frozenset((d.get("listing_a"), d.get("listing_b"))): d.get("decision")
                for d in decisions.values()}
     for i, item in enumerate(queue):
-        a = listings.get(item.get("listing_a"), {})
-        b = listings.get(item.get("listing_b"), {})
-        decision = by_pair.get(frozenset((item.get("listing_a"), item.get("listing_b"))))
+        key_a, key_b = item.get("listing_a"), item.get("listing_b")
+        if not key_a or not key_b or key_a == key_b:
+            continue
+        a = listings.get(key_a, {})
+        b = listings.get(key_b, {})
+        decision = by_pair.get(frozenset((key_a, key_b)))
         cid = f"fuzzy|{i}|"
         state = {"match": "fixed", "not_match": "fixed"}.get(str(decision or ""), "open")
         if dismissed.get(cid):
@@ -150,9 +153,9 @@ def build_cases() -> list[dict]:
             "id": cid, "kind": "fuzzy", "category": item.get("category"),
             "name": f"score {item.get('score')}", "state": state,
             "decision": decision, "index": i,
-            "offers": [_offer(a) | {"key": item.get("listing_a"),
+            "offers": [_offer(a) | {"key": key_a,
                                     "title": a.get("title_raw") or item.get("title_a")},
-                       _offer(b) | {"key": item.get("listing_b"),
+                       _offer(b) | {"key": key_b,
                                     "title": b.get("title_raw") or item.get("title_b")}],
         })
     return cases

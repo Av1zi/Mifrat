@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-30",
+  "source": "data/specs/overrides.json",
+  "reason": "Owner-approved retirement after the connector validation fix allowed the source merge to keep the same correct fields.",
+  "products": {
+    "model:gpu:128bit-gddr6-gtx1650-4gb": {
+      "interface": "PCIe 3.0 x16"
+    },
+    "model:gpu:128bit-gt740-low-profile-4gb": {
+      "interface": "PCIe 3.0 x16"
+    },
+    "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx": {
+      "storage_interface": [
+        "SATA3",
+        "M.2 PCIe"
+      ]
+    }
+  }
+}

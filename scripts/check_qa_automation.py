@@ -15,14 +15,16 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scraper.specs.merge import Fact, TIER_MANUFACTURER, TIER_TITLE, merge_facts, same_value
-from scraper.specs.report import CoverageReport, _wording_only, qa_cases
+from scraper.specs.merge import Fact, TIER_MANUFACTURER, TIER_TITLE, TIER_VENDOR, merge_facts, same_value
+from scraper.specs.report import CoverageReport, _same_model_without_brand, _wording_only, case_id, qa_cases
 from scraper.specs.derive import infer_specs
 from scraper.specs import build, schema
 from scraper.specs import resolution
+from scraper.specs.resolvers.vendor_struct import parse_detail_specs
 from scraper.specs.merge import TIER_OVERRIDE
 from scraper.mfr import store
 from scraper import normalize_and_match as normalize
+from scraper import qa_tool
 
 
 class ComparisonTests(unittest.TestCase):
@@ -55,9 +57,127 @@ class ComparisonTests(unittest.TestCase):
             self.assertFalse(_wording_only('model', a, b), (a, b))
         self.assertTrue(_wording_only('model', 'NH-U12S', 'NH U12S'))
 
+    def test_model_category_labels_preserve_the_actual_edition(self):
+        def cases(category, kept, dropped, **options):
+            return qa_cases({'conflicts': [dict(product_id='fixture', category=category,
+                                                field='model', kept=kept, dropped=dropped)]}, **options)
+
+        self.assertEqual(cases('case', 'NX416L Case', 'NX416L'), [])
+        self.assertEqual(cases('aio', 'H100i ELITE', 'H100i ELITE Liquid CPU Cooler'), [])
+        self.assertEqual(cases('cooler_air', 'FB12DS-6', 'FB12DS-6 CPU Cooler'), [])
+        self.assertTrue(cases('case', 'CX705 Case', 'CX705 Wood'))
+        self.assertTrue(cases('cooler_air', 'FB12DS-6', 'FB12DS-6 ARGB CPU Cooler'))
+        self.assertTrue(cases('gpu', 'NX416L Case', 'NX416L'))
+        self.assertTrue(cases('case', 'NX416L Case', 'NX416L',
+                              dismissed={'spec_conflict|fixture|model'})[0]['dismissed'])
+
     def test_numeric_units_not_rounding_tolerances(self):
         self.assertTrue(same_value('65W', '65 w'))
         self.assertFalse(same_value(158, 160, field='height_mm'))
+
+    def test_front_io_keeps_port_counts_and_full_speed(self):
+        captured = ('• חיבור USB 10Gbps (Type-C) • 2 חיבורי USB 5Gbps (Type-A) '
+                    '• חיבור מיקרופון/אוזניות מאוחד 3.5 מ"מ')
+        variants = (
+            (captured, ['USB 10Gbps (Type-C)', '2 x USB 5Gbps (Type-A)', 'Earphone/Mic']),
+            ('1x USB 3.2 Gen 2x2 Type-C 4x USB 3.2 Gen 1 Type-A 1x Audio in/out',
+             ['1 x USB 3.2 Gen 2x2 (Type-C)', '4 x USB 3.2 Gen 1 (Type-A)', 'Earphone/Mic']),
+            ('USB-C | USB 2.0 | Microphone | Headphone',
+             ['USB (Type-C)', 'USB 2.0', 'Microphone', 'Headphone']),
+        )
+        for value, expected in variants:
+            facts = parse_detail_specs('case', {'חיבורים בקדמת המארז': value})
+            self.assertEqual(facts['front_usb'][0].value, expected)
+
+    def test_video_audio_and_bus_qa_keep_actual_disagreements(self):
+        for field, kept, dropped in (
+                ('onboard_video', 'HDMI | DisplayPort', 'DisplayPort | HDMI'),
+                ('audio', 'Realtek ALC897', '3 port'),
+                ('audio', 'Realtek audio CODEC', '2 ports + S/PDIF'),
+                ('interface', 'PCIe 5.0 x16', 'PCI Express 5.0'),
+                ('interface', 'PCIe 5.0 x16', 'PCIe')):
+            self.assertTrue(_wording_only(field, kept, dropped), (kept, dropped))
+        for field, kept, dropped in (
+                ('onboard_video', 'HDMI | DisplayPort', 'HDMI'),
+                ('onboard_video', 'HDMI | DisplayPort', 'DisplayPort | HDMI | HDMI'),
+                ('audio', 'Realtek ALC897', 'Realtek ALC4080'),
+                ('audio', 'No audio codec', '3 port'),
+                ('audio', '3 port', 'Realtek ALC897'),
+                ('interface', 'PCIe 5.0 x16', 'PCIe 4.0'),
+                ('interface', 'PCIe 5.0 x16', 'PCIe 5.0 x8'),
+                ('interface', 'PCIe 5.0', 'PCIe 5.0 x16')):
+            self.assertFalse(_wording_only(field, kept, dropped), (kept, dropped))
+
+    def test_usb_qa_accepts_only_literal_port_list_reordering(self):
+        original = '2 x USB 3.2 Gen 1 Type-A | USB Type-C'
+        self.assertTrue(_wording_only('usb_ports', original, 'USB Type-C | 2 x USB 3.2 Gen 1 Type-A'))
+        for changed in ('USB Type-C | 3 x USB 3.2 Gen 1 Type-A',
+                        'USB Type-C | 2 x USB 3.2 Gen 2 Type-A',
+                        'USB Type-A | 2 x USB 3.2 Gen 1 Type-A',
+                        'USB Type-C | USB Type-C | 2 x USB 3.2 Gen 1 Type-A'):
+            self.assertFalse(_wording_only('usb_ports', original, changed))
+        self.assertFalse(_wording_only('usb_ports', 'Rear USB 2.0 | Front USB 3.2',
+                                       'Front USB 3.2 | Rear USB 2.0'))
+        self.assertFalse(_wording_only('model', original, 'USB Type-C | 2 x USB 3.2 Gen 1 Type-A'))
+
+    def test_workbench_ignores_typed_rows_and_keeps_actual_queue_indexes(self):
+        files = {
+            qa_tool.CATALOG: {'products': [], 'listings': []},
+            qa_tool.QUEUE: [
+                {'kind': 'variant_conflict', 'product_id': 'variant:test'},
+                {'listing_a': 'onepc:123', 'listing_b': 'tms:456', 'score': 88},
+                {'listing_a': 'onepc:123'},
+                {'listing_a': 'onepc:123', 'listing_b': 'onepc:123'},
+            ],
+            qa_tool.DECISIONS: {
+                '0': {'listing_a': 'tms:456', 'listing_b': 'onepc:123', 'decision': 'not_match'},
+            },
+        }
+        with patch.object(qa_tool, '_read', side_effect=lambda path, default: files.get(path, default)):
+            cases = qa_tool.build_cases()
+        self.assertEqual([(case['id'], case['index'], case['state']) for case in cases],
+                         [('fuzzy|1|', 1, 'fixed')])
+
+    def test_generic_network_presence_never_overrules_a_precise_claim(self):
+        self.assertTrue(_wording_only('wireless', 'Wi-Fi 6E', 'Yes'))
+        self.assertTrue(_wording_only('ethernet', 'LAN 2.5 Gb/s', 'Ethernet'))
+        for field, kept, dropped in (
+                ('wireless', 'Yes', 'Wi-Fi 6E'), ('wireless', 'Wi-Fi 6', 'Wi-Fi 6E'),
+                ('wireless', 'Wi-Fi 6E', 'No'), ('ethernet', 'LAN 2.5 Gb/s', 'LAN 1 Gb/s'),
+                ('ethernet', 'Ethernet', 'LAN 2.5 Gb/s')):
+            self.assertFalse(_wording_only(field, kept, dropped), (kept, dropped))
+
+    def test_model_brand_repetition_preserves_variant_text(self):
+        self.assertTrue(_same_model_without_brand('Corsair', 'Corsair RM850x', 'RM850x'))
+        self.assertFalse(_same_model_without_brand('Corsair', 'Corsair RM850x', 'RM850e'))
+        self.assertFalse(_same_model_without_brand('Corsair', 'Corsair RM850x Shift', 'RM850x'))
+        self.assertFalse(_same_model_without_brand(None, 'Corsair RM850x', 'RM850x'))
+        self.assertFalse(_same_model_without_brand('ASUS', 'ASUS Prime', 'Prime'))
+
+    def test_wording_rule_keeps_prior_human_dismissal_visible_as_history(self):
+        conflict = dict(kind='spec_conflict', product_id='test:board', category='motherboard',
+                        field='wireless', kept='Wi-Fi 7', dropped='Yes')
+        report = {'conflicts': [conflict]}
+        self.assertEqual(qa_cases(report), [])
+        self.assertTrue(qa_cases(report, dismissed={case_id(conflict)})[0]['dismissed'])
+
+    def test_display_connectors_cannot_win_a_bus_field(self):
+        facts = {'interface': [Fact('HDMI, DisplayPort', TIER_VENDOR, 'vendor:detail'),
+                               Fact('PCI Express 5.0 x16', TIER_TITLE, 'title:listing')]}
+        result = merge_facts('gpu', facts)
+        self.assertEqual(result.specs['interface'], 'PCI Express 5.0 x16')
+        self.assertEqual(len(result.invalid), 1)
+        for value in ('PCIe 4.0 x16, HDMI', 'AGP 8x, VGA', 'PCI Express 5.0',
+                      'HDMI, DisplayPort, Thunderbolt 4', 'USB4, DisplayPort',
+                      'OCuLink, HDMI'):
+            result = merge_facts('gpu', {'interface': [Fact(value, TIER_VENDOR, 'vendor:detail')]})
+            self.assertEqual(result.specs['interface'], value)
+        result = merge_facts('motherboard', {'storage_interface': [
+            Fact(['HDMI', 'USB-C'], TIER_VENDOR, 'vendor:detail'),
+            Fact(['M.2 PCIe', 'SATA3'], TIER_TITLE, 'title:listing'),
+        ]})
+        self.assertEqual(result.specs['storage_interface'], ['M.2 PCIe', 'SATA3'])
+        self.assertEqual(len(result.invalid), 1)
 
     def test_gpu_title_cannot_displace_exact_manufacturer_memory(self):
         result = merge_facts('gpu', {'memory_gb': [
@@ -147,7 +267,8 @@ class ManufacturerTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
-    def replay(self, *, rpm=1600, method='exact', override=None, uncertain=False, boxed=False, all_metrics=False):
+    def replay(self, *, rpm=1600, method='exact', override=None, uncertain=False,
+               boxed=False, all_metrics=False, suspect_package=False):
         fixture = json.loads((ROOT / 'scripts/fixtures/qa_automation_2026_11_23.json').read_text(encoding='utf-8'))
         entry = fixture['manufacturer']['entry']
         if all_metrics:
@@ -158,6 +279,10 @@ class PipelineTests(unittest.TestCase):
             box = copy.deepcopy(fixture['listings'][1])
             box['vendor_sku'] = 'fixture-245K-Box'
             box['title_raw'] = 'Intel Core Ultra 5 245K / 1851 Box'
+            fixture['listings'][1]['vendor_meta']['tags'] = {'Family': 'Intel Core Ultra 5'}
+            box['vendor_meta']['tags'] = {'Family': 'Intel Core Ultra 5'}
+            if not suspect_package:
+                box['price_ils'] += 100
             fixture['listings'].append(box)
         entry['specs']['rpm_max'] = rpm
         index = {('be quiet!', 'k:BL122'): entry}
@@ -189,7 +314,7 @@ class PipelineTests(unittest.TestCase):
             if uncertain:
                 stack.enter_context(patch.object(build, '_identity_uncertain', return_value=True))
             with redirect_stdout(io.StringIO()):
-                catalog, _, report = normalize.build_catalog(datetime(2026, 11, 23, 12, tzinfo=timezone.utc))
+                catalog, queue, report = normalize.build_catalog(datetime(2026, 11, 23, 12, tzinfo=timezone.utc))
             self.assertEqual(len(catalog['products']), 4 if boxed else 3)
             for product in catalog['products']:
                 if product['category'] == 'cpu':
@@ -198,6 +323,10 @@ class PipelineTests(unittest.TestCase):
                 packages = {p['specs']['packaging'] for p in catalog['products']
                             if p.get('specs', {}).get('model') == 'Core Ultra 5 245K'}
                 self.assertEqual(packages, {'boxed', 'tray'})
+                pair_alerts = [row for row in queue if row.get('kind') == 'packaging_conflict'
+                               and len(row.get('offers', [])) == 2]
+                self.assertEqual(len(pair_alerts), 1)
+                self.assertEqual(bool(pair_alerts[0].get('auto_resolved')), not suspect_package)
             for raw, current in zip(sorted(fixture['listings'], key=lambda x: x['vendor_sku']),
                                     sorted(catalog['listings'], key=lambda x: x['vendor_sku'])):
                 for field in ('vendor_sku', 'price_ils', 'in_stock', 'url', 'title_raw', 'scraped_at'):
@@ -240,6 +369,9 @@ class PipelineTests(unittest.TestCase):
 
     def test_box_tray_and_full_suffix_remain_separate_in_the_real_pipeline(self):
         self.replay(boxed=True)
+
+    def test_same_price_and_tags_keep_opposing_package_labels_in_qa(self):
+        self.replay(boxed=True, suspect_package=True)
 
     def test_every_enabled_fan_metric_has_a_native_pipeline_proof(self):
         fan, _, report = self.replay(all_metrics=True)

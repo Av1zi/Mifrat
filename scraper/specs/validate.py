@@ -78,6 +78,13 @@ _FAN_SIZES = frozenset({80, 92, 120, 135, 140, 150, 170, 200, 230})
 # An Ethernet column holding a wireless marketing paragraph is a mis-mapping;
 # a Bluetooth radio is never Ethernet.
 _NOT_ETHERNET = re.compile(r"bluetooth", re.I)
+_DISPLAY_CONNECTOR = re.compile(r"\b(?:HDMI|Display\s*Port|DVI(?:-[DI])?|VGA)\b", re.I)
+_GPU_BUS = re.compile(
+    r"\b(?:PCI(?:[- ]?E(?:xpress)?| Express)?|AGP|ISA|Thunderbolt|USB\s*4|OCuLink)\b", re.I
+)
+_BOARD_STORAGE_BUS = re.compile(
+    r"\b(?:M\.?2|U\.?2|m?SATA\w*|SAS|NVMe|PCI[- ]?e|PCI Express|SlimSAS|IDE|eMMC)\b", re.I
+)
 
 # The reference dataset occasionally leaks a GPU architecture into a CPU's
 # microarchitecture ("RDNA 2, Codename", "Xe-LPG / Gen 12.7").
@@ -162,6 +169,13 @@ def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
     if field.name == "ethernet" and isinstance(value, str):
         if _NOT_ETHERNET.search(value):
             return "ethernet value carries Bluetooth, so it is a wireless row"
+    if category == "gpu" and field.name == "interface" and isinstance(value, str):
+        if _DISPLAY_CONNECTOR.search(value) and not _GPU_BUS.search(value):
+            return "GPU bus interface contains only display connector evidence"
+    if category == "motherboard" and field.name == "storage_interface" and isinstance(value, list):
+        text = " | ".join(str(part) for part in value)
+        if _DISPLAY_CONNECTOR.search(text) and not _BOARD_STORAGE_BUS.search(text):
+            return "board storage interface contains display connectors without a storage interface"
     if field.name == "microarchitecture" and category == "cpu" and isinstance(value, str):
         if _GPU_ARCH.search(value):
             return f"microarchitecture {value!r} is a GPU architecture"

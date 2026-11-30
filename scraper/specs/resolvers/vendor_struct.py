@@ -742,25 +742,42 @@ def _emit_drive_bays(facts: dict, category: str, value, source: str) -> None:
             _emit(facts, category, field, total, source, 0.75)
 
 
+_FRONT_USB_PORT = re.compile(
+    r"(?:(?<![\w.])(?P<count>[1-9]\d?)\s*(?:[x×]|חיבור(?:ים|י)?|כניסות)\s*)?"
+    r"\bUSB(?=\b|4\b)\s*"
+    r"(?:(?P<gbps>\d{1,3})\s*Gbps\b|(?P<version>[1-4](?:\.\d)?)(?![\w.]))?"
+    r"(?:\s*\(?\s*Gen\s*(?P<gen>\d(?:x\d)?)\b\s*\)?)?"
+    r"(?:\s*(?:\(\s*)?(?:-?\s*Type\s*[- ]\s*|-)\s*(?P<kind>[AC])\b\s*\)?)?",
+    re.I,
+)
+_FRONT_COMBO_AUDIO = re.compile(r"מיקרופון\s*/\s*אוזניות\s+מאוחד|\bAudio\s+in/out\b", re.I)
+
+
 def _emit_front_io(facts: dict, category: str, value, source: str) -> None:
     """Case front-panel cell -> front_usb list of port tokens."""
-    text = re.sub(r"\bUSB\s*-?\s*Type\s*-?\s*([AC])\b", r"USB (Type-\1)",
-                  str(value or ""))
-    text = re.sub(r"\bUSB\s*-\s*([AC])\b", r"USB (Type-\1)", text)
+    text = str(value or "")
     ports: list[str] = []
-    for match in re.finditer(r"USB\s*(\d(?:\.\d)?|4)?\s*(?:\((Type-[AC])\))?", text, re.I):
-        speed = match.group(1)
-        kind = match.group(2)
-        label = "USB" + (f" {speed}" if speed else "")
+    for match in _FRONT_USB_PORT.finditer(text):
+        count, gbps, version, generation, kind = match.groups()
+        label = f"{count} x USB" if count else "USB"
+        if gbps:
+            label += f" {gbps}Gbps"
+        elif version:
+            label += f" {version}"
+        if generation:
+            label += f" Gen {generation.lower()}"
         if kind:
-            label += f" ({kind.upper().replace('TYPE-', 'Type-')})"
+            label += f" (Type-{kind.upper()})"
         if label not in ports:
             ports.append(label)
+    audio_text, combo = _FRONT_COMBO_AUDIO.subn("", text)
+    if combo:
+        ports.append("Earphone/Mic")
     for pattern, label in ((r"מיקרופון|microphone", "Microphone"),
                            (r"אוזניות|headphone", "Headphone"),
                            (r"קורא כרטיסים|card reader", "Card Reader"),
                            (r"כפתור|power button", "Power Button")):
-        if re.search(pattern, text, re.I) and label not in ports:
+        if re.search(pattern, audio_text, re.I) and label not in ports:
             ports.append(label)
     if ports:
         _emit(facts, category, "front_usb", ports, source, 0.75)

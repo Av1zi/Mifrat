@@ -56,10 +56,12 @@ try:
     from scraper.specs.api import extract_attributes
     from scraper.specs.api import canonicalize_filter_values as _canonicalize_filter_values
     from scraper.specs.api import unify_duplicate_attributes as _unify_duplicate_attributes
+    from scraper.specs.witness import listing_title_packaging, part_number_packaging
 except ImportError:
     from specs.api import extract_attributes
     from specs.api import canonicalize_filter_values as _canonicalize_filter_values
     from specs.api import unify_duplicate_attributes as _unify_duplicate_attributes
+    from specs.witness import listing_title_packaging, part_number_packaging
 
 # Optional: docyx/pc-part-dataset reference specs (Aug 2026, see
 # DECISIONS.md). Never required for the core pipeline — if it can't be
@@ -6779,6 +6781,13 @@ def match_listings(
                 if str(key).strip().lower() not in ignore
             )) or None
 
+        def _has_consistent_package_title(listing: dict) -> bool:
+            if listing.get("packaging_basis") != "title":
+                return False
+            stated = listing_title_packaging(listing.get("title_raw"))
+            return all(part_number_packaging(listing.get(key)) in (None, stated)
+                       for key in ("mpn", "vendor_sku"))
+
         for (vendor, category, code), items in sorted(_vendor_code.items()):
             if len(items) < 2:
                 continue
@@ -6819,6 +6828,9 @@ def match_listings(
                 right_tags = _packaging_tag_fingerprint(right)
                 same_tags = bool(left_tags) and left_tags == right_tags
                 corroborated = shared_pn or (same_price and same_tags)
+                # Keep the observation and its case ID for review history.
+                labelled_variants = not corroborated and all(
+                    _has_consistent_package_title(listing) for listing in (left, right))
 
                 if contradicting_pn:
                     reason = "different manufacturer part numbers"
@@ -6836,6 +6848,11 @@ def match_listings(
                         "model_code": code,
                         "resolved": False,
                         "reason": reason,
+                        **({"auto_resolved": True, "resolution": {
+                            "state": "auto_resolved",
+                            "reason": "explicit_box_and_tray_titles",
+                            "rule": "distinct_cpu_packages",
+                        }} if labelled_variants else {}),
                     },
                 ))
 

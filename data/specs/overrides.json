@@ -63,12 +63,6 @@
         "DisplayPort": 2
       }
     },
-    "model:gpu:128bit-gddr6-gtx1650-4gb": {
-      "interface": "PCIe 3.0 x16"
-    },
-    "model:gpu:128bit-gt740-low-profile-4gb": {
-      "interface": "PCIe 3.0 x16"
-    },
     "model:storage:0-2-3-7300-pro-u-x4-7680gb-u2-25": {
       "interface": "PCIe 3.0 x4"
     },
@@ -80,12 +74,6 @@
     },
     "model:motherboard:el-h81m-vs-microatx": {
       "chipset": "H81"
-    },
-    "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx": {
-      "storage_interface": [
-        "SATA3",
-        "M.2 PCIe"
-      ]
     },
     "model:storage:wd23purz-1000gb-sata": {
       "capacity_gb": 2000,
@@ -322,7 +310,8 @@
       "ecc_support": true
     },
     "model:cpu:265f-tray": {
-      "max_memory_gb": 256
+      "max_memory_gb": 256,
+      "generation": "Ultra Series 2"
     },
     "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb": {
       "chipset": "Radeon RX 9070 XT"
@@ -412,6 +401,84 @@
     },
     "model:cpu:2400s-tray": {
       "ecc_support": false
+    },
+    "model:gpu:5050-8gl-gv-low-n5050oc-oc-profile-rtx-8gb": {
+      "memory_type": "GDDR6"
+    },
+    "model:storage:256gr-ault-su680-su680-256gb-sata": {
+      "form_factor": "2.5\""
+    },
+    "model:storage:mz-v9v1t0bw-1000gb": {
+      "form_factor": "M.2-2280"
+    },
+    "model:case:01-c-fd-pop-pos1m-silent-black": {
+      "mb_form_factors": [
+        "Micro ATX",
+        "Mini ITX"
+      ],
+      "front_usb": [
+        "2 x USB 3.0 Type-A"
+      ]
+    },
+    "model:case:1x120mm-2x200mm-500-haf-mid-tower-black": {
+      "color": "Black",
+      "front_usb": [
+        "2 x USB 3.2 Gen 1 Type-A",
+        "1 x USB 3.2 Gen 2 Type-C"
+      ]
+    },
+    "model:case:1x120mm-2x200mm-500-haf-mid-tower-white": {
+      "color": "White"
+    },
+    "model:psu:20th-3000t3-gaming-rog-thor-3000w": {
+      "efficiency": "80+ Titanium"
+    },
+    "model:cpu:250kf-tray": {
+      "generation": "Ultra Series 2",
+      "base_clock_ghz": 4.2
+    },
+    "model:cpu:265": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:265-tray": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:265f": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:265kf": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:265kf-tray": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:270k": {
+      "generation": "Ultra Series 2"
+    },
+    "model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb": {
+      "dp_outputs": {
+        "DisplayPort": 3
+      },
+      "hdmi_outputs": {
+        "HDMI": 2
+      }
+    },
+    "manual:storage:ksp-325682-tms-snv3s-1000g": {
+      "interface": "PCIe 4.0 x4 NVMe"
+    },
+    "manual:storage:ksp-338323-tms-snv3s-4000g": {
+      "interface": "PCIe 4.0 x4 NVMe",
+      "form_factor": "M.2-2280"
+    },
+    "model:storage:0-2000g-2280-4-nv3-snv3s-2000gb-pcie4-m22280": {
+      "interface": "PCIe 4.0 x4 NVMe",
+      "form_factor": "M.2-2280"
+    },
+    "model:gpu:16gd-5060-ai-aorus-box-gv-n506tixeb-rtx-ti-16gb": {
+      "interface": "Thunderbolt 5"
+    },
+    "model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb": {
+      "interface": "Thunderbolt 5"
     }
   }
 }

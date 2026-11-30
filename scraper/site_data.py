@@ -966,8 +966,9 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
             continue
         # A dismissed case is kept (the local tool reopens it, check_ledgers
         # matches its key) but flagged, and no cap or count sees it.
-        if qa_case_id({"kind": kind, "product_id": case.get("product_id"),
-                       "vendor": case.get("vendor") or ""}) not in qa_dismissed:
+        if not case.get("auto_resolved") and qa_case_id({
+                "kind": kind, "product_id": case.get("product_id"),
+                "vendor": case.get("vendor") or ""}) not in qa_dismissed:
             identity_counts[kind] = identity_counts.get(kind, 0) + 1
             if identity_counts[kind] > identity_cap:
                 continue
@@ -981,7 +982,8 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
                 **{
                     key: case[key]
                     for key in ("merged_from", "manufacturer_pn", "resolved",
-                                "reason", "moved", "product_ids")
+                                "reason", "moved", "product_ids", "auto_resolved", "resolution",
+                                "packaging_basis")
                     if key in case
                 },
                 "offers": [

@@ -135,6 +135,10 @@ class CoverageReport:
             payload.pop("auto_resolved", None)
             payload.pop("resolution", None)
             field = conflict.get("field")
+            if field == "model" and _same_model_without_brand(
+                    specs.get("manufacturer"), _bare_value(conflict.get("kept")),
+                    _bare_value(conflict.get("dropped"))):
+                payload["wording_only"] = True
             if (sources.get(field) == "override" and specs.get(field) is not None
                     and same_value(specs[field], _bare_value(conflict.get("kept")), field=field)):
                 payload["fixed"] = True
@@ -247,7 +251,76 @@ def _tokens(value) -> frozenset:
     return frozenset(re.findall(r"[a-z0-9]+", str(value).lower()))
 
 
+_USB_PORT = re.compile(
+    r"(?:\d+\s*x\s*)?usb(?:\s+\d(?:\.\d)?(?:\s+gen\s+\d(?:x\d)?)?)?"
+    r"(?:[ -]+type[ -][ac])?"
+)
+
+
+def _usb_port_list(value: str) -> list[str] | None:
+    """Accept plain, explicit descriptions without positional annotations."""
+    entries = [" ".join(part.casefold().split()) for part in value.split("|")]
+    if len(entries) < 2 or not all(_USB_PORT.fullmatch(entry) for entry in entries):
+        return None
+    return sorted(entries)
+
+
+def _same_model_without_brand(brand, kept, dropped) -> bool:
+    """A recorded manufacturer prefix can repeat the same model text."""
+    if not all(isinstance(value, str) and value.strip() for value in (brand, kept, dropped)):
+        return False
+    prefix = " ".join(brand.casefold().split()) + " "
+
+    def bare_model(value):
+        text = " ".join(value.casefold().split())
+        return text.removeprefix(prefix)
+
+    left, right = bare_model(kept), bare_model(dropped)
+    return (bool(re.search(r"\d", left)) and left == right
+            and kept.casefold() != dropped.casefold())
+
+
+_WIFI_STANDARD = re.compile(r"wi-fi (?:[4-7]|6e)", re.I)
+_LAN_SPEED = re.compile(r"lan (?:10|5|2\.5|1) gb/s", re.I)
+_VIDEO_CONNECTORS = {"hdmi", "displayport", "usb type-c", "vga", "d-sub", "dvi-d", "dvi-i"}
+_PCIE_INTERFACE = re.compile(r"pci(?:[ -]?e|\s+express)(?:\s+(\d\.\d))?(?:\s+x(1|2|4|8|16|32))?", re.I)
+_AUDIO_CODEC = re.compile(r"\b(?:codec|realtek\s+alc\d+[a-z]*)\b", re.I)
+_AUDIO_PORT_COUNT = re.compile(r"\d+ ports?(?:\s*\+\s*s/pdif)?", re.I)
+_NO_AUDIO = re.compile(r"\b(?:no|none|without)\b", re.I)
+_MODEL_LABELS = {
+    "case": re.compile(r"^case\s+|\s+case$", re.I),
+    "aio": re.compile(r"\s+liquid (?:cpu )?cooler$", re.I),
+    "cooler_air": re.compile(r"\s+cpu cooler$", re.I),
+}
+
+
+def _same_model_without_category_label(category: str, kept, dropped) -> bool:
+    label = _MODEL_LABELS.get(category)
+    if label is None or not isinstance(kept, str) or not isinstance(dropped, str):
+        return False
+    left, right = (label.sub("", value.strip()).strip() for value in (kept, dropped))
+    return bool(re.search(r"\d", left) and same_value(left, right, field="model"))
+
+
 def _wording_only(field, kept, dropped) -> bool:
+    if field == "usb_ports" and isinstance(kept, str) and isinstance(dropped, str):
+        ports = _usb_port_list(kept)
+        return ports is not None and ports == _usb_port_list(dropped)
+    if field == "wireless" and isinstance(kept, str) and isinstance(dropped, str):
+        return bool(_WIFI_STANDARD.fullmatch(kept.strip())) and dropped.strip().casefold() == "yes"
+    if field == "ethernet" and isinstance(kept, str) and isinstance(dropped, str):
+        return (bool(_LAN_SPEED.fullmatch(kept.strip()))
+                and dropped.strip().casefold() in {"yes", "ethernet"})
+    if field == "onboard_video" and isinstance(kept, str) and isinstance(dropped, str):
+        left, right = (sorted(part.strip().casefold() for part in value.split("|"))
+                       for value in (kept, dropped))
+        return left == right and all(part in _VIDEO_CONNECTORS for part in left)
+    if field == "interface" and isinstance(kept, str) and isinstance(dropped, str):
+        left, right = (_PCIE_INTERFACE.fullmatch(value.strip()) for value in (kept, dropped))
+        return bool(left and right and all(b is None or a == b for a, b in zip(left.groups(), right.groups())))
+    if field == "audio" and isinstance(kept, str) and isinstance(dropped, str):
+        return bool(_AUDIO_CODEC.search(kept) and not _NO_AUDIO.search(kept)
+                    and _AUDIO_PORT_COUNT.fullmatch(dropped.strip()))
     if field in ("lighting", "led") and isinstance(kept, str) and isinstance(dropped, str):
         # Presence and an explicit positive lighting type are compatible,
         # not two competing standards. Full source conflicts stay in the
@@ -299,8 +372,6 @@ def qa_cases(report_dict: dict, limit: int | None = 200,
 
     for conflict in report_dict.get("conflicts", []):
         kept, dropped = _bare_value(conflict.get("kept")), _bare_value(conflict.get("dropped"))
-        if _wording_only(conflict.get("field"), kept, dropped):
-            continue
         category = str(conflict.get("category") or "")
         case = {
             "kind": "spec_conflict",
@@ -316,9 +387,15 @@ def qa_cases(report_dict: dict, limit: int | None = 200,
             **({"auto_resolved": True} if conflict.get("auto_resolved") else {}),
             **({"resolution": conflict["resolution"]} if conflict.get("resolution") else {}),
         }
+        dismissed_case = case_id(case) in dismissed
+        if not dismissed_case and (conflict.get("wording_only")
+                                   or (case["field"] == "model"
+                                       and _same_model_without_category_label(category, kept, dropped))
+                                   or _wording_only(conflict.get("field"), kept, dropped)):
+            continue
         if _case_key(case) in seen:
             continue
-        if case_id(case) in dismissed:
+        if dismissed_case:
             add({**case, "dismissed": True})
             continue
         if case.get("fixed") or case.get("auto_resolved"):
