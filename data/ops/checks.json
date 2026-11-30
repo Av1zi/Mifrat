@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-11-30T03:44:10+00:00",
- "night": "2026-11-30",
+ "generated_at": "2026-11-30T21:40:07+00:00",
+ "night": "2026-12-01",
  "suite": "publish",
  "escalate_nights": 3,
  "blocked": false,
@@ -34,7 +34,7 @@
    "title": "Golden-fixture resolver self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -56,7 +56,7 @@
    "title": "Spec merge-layer rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -111,7 +111,7 @@
    "title": "Identity reader fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -133,7 +133,7 @@
    "title": "Brand rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -144,7 +144,7 @@
    "title": "Repeated snapshot rows self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -166,7 +166,7 @@
    "title": "KSP listing-tag mapper",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -177,7 +177,7 @@
    "title": "KSP detail parser",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.0,
+   "seconds": 1.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP delayed recovery and captured routes",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.8,
+   "seconds": 3.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -254,7 +254,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 11.1,
+   "seconds": 7.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.7,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -353,7 +353,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.6,
+   "seconds": 1.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -364,7 +364,7 @@
    "title": "Publish set rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Check levels and carry-over",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -397,7 +397,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -408,7 +408,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.7,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -419,7 +419,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.2,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 24.3,
+   "seconds": 16.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Ops report files",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -474,7 +474,7 @@
    "title": "Publish set coherence",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -483,12 +483,12 @@
    "name": "source_churn",
    "level": "quality",
    "title": "Category reduction from source absences",
-   "status": "pass",
-   "exit": 0,
-   "seconds": 1.2,
-   "since": null,
-   "nights": 0,
-   "detail": ""
+   "status": "warn",
+   "exit": 1,
+   "seconds": 0.9,
+   "since": "2026-11-30T21:40:07+00:00",
+   "nights": 1,
+   "detail": "[source-churn] accessories: 88 -> 37, 51 products absent from vendor input (not confirmed gone); 51 from expired paused snapshots\n[source-churn] aio: 274 -> 227, 48 products absent from vendor input (not confirmed gone); 48 from expired paused snapshots\n[source-churn] case_fan: 550 -> 462, 89 products absent from vendor input (not confirmed gone); 88 from expired paused snapshots\n[source-churn] gpu: 276 -> 231, 44 products absent from vendor input (not confirmed gone); 44 from expired paused snapshots\n[source-churn] memory: 487 -> 379, 110 products absent from vendor input (not confirmed gone); 107 from expired paused snapshots\n[source-churn] storage: 350 -> 251, 100 products absent from vendor input (not confirmed gone); 98 from expired paused snapshots"
   },
   {
    "name": "golden",
@@ -496,10 +496,10 @@
    "title": "Spec golden fixtures",
    "status": "warn",
    "exit": 2,
-   "seconds": 1.6,
+   "seconds": 1.2,
    "since": "2026-11-30T03:44:10+00:00",
-   "nights": 1,
-   "detail": "[golden] warn: model:case:4000d-frame-white (Corsair Frame 4000D White): its product id is gone; an anchor still resolves it to model:case:4000d-frame-mid-tower-white\n[golden] note: 9 product(s) were re-keyed since the previous catalog\n  - model:case:217-lancool-black -> model:case:217-case-mid-tower-black\n  - model:case:217-lancool-white -> model:case:217-white\n  - model:case:4000d-frame-black -> model:case:4000d-frame-mid-tower-black\n  - model:case:4000d-frame-white -> model:case:4000d-frame-mid-tower-white\n  - model:case:900-base-fx-light-black -> model:case:4x120mm-900-base-fans-fx-light-black\n  - ... and 4 more\n[golden] pass (identity churn) — 84 assertions over 12 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:case:4000d-frame-white (Corsair Frame 4000D White): its product id is gone; an anchor still resolves it to model:case:4000d-frame-mid-tower-white"
+   "nights": 2,
+   "detail": "[golden] warn: model:case:4000d-frame-white (Corsair Frame 4000D White): its product id is gone; an anchor still resolves it to model:case:4000d-frame-mid-tower-white\n[golden] note: 67 product(s) were re-keyed since the previous catalog\n  - model:case:217-case-mid-tower-black -> model:case:217-lancool-black\n  - model:case:217-white -> model:case:217-lancool-white\n  - model:case:ax20-elite-black -> model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black\n  - model:case_fan:a14x25r-g2-nf-pwm-140mm -> model:case_fan:a14x25r-fan-g2-nf-pwm-140mm\n  - model:case_fan:elite-icue-performance-pwm-sp120-120mm-1-rgb-black -> model:case_fan:9050108-co-ww-120mm-1-rgb-black\n  - ... and 62 more\n[golden] pass (identity churn) — 84 assertions over 12 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:case:4000d-frame-white (Corsair Frame 4000D White): its product id is gone; an anchor still resolves it to model:case:4000d-frame-mid-tower-white"
   },
   {
    "name": "identity",
@@ -507,7 +507,7 @@
    "title": "Identity-merge invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.3,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -540,7 +540,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 15.4,
+   "seconds": 11.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -551,7 +551,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,10 +562,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 21.1,
+   "seconds": 15.0,
    "since": "2026-11-30T00:28:49+00:00",
-   "nights": 1,
-   "detail": "      variant_conflict|model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white-2|\n      variant_conflict|model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black|\n      variant_conflict|model:cpu:14600k-tray-2|\n      variant_conflict|model:cpu:corei514600k-tray|\n      variant_conflict|model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white|\n      variant_conflict|model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white|\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1577 (budget 1700)\n  detail ledger drift                           9 (budget 40)\n  cover files no listing uses                 182 (budget 900)\n  [fail] qa_dismissed keys with no case: 18 > budget 10\n[check-ledgers] 1 failure(s)"
+   "nights": 2,
+   "detail": "      ivory/ZT-B50800D2-10P.webp\n      ksp/112515.webp\n      ksp/112545.webp\n      ksp/112549.webp\n  [fail] override memory:ksp:ksp-313458 reaches no product\n  [fail] override model:psu:1000w-platinum-rog-strix-1000w-black reaches no product\n  [fail] override model:psu:1200w-platinum-rog-strix-1200w-black reaches no product\n  [fail] override model:cpu:235-tray reaches no product\n  [fail] manual products with no live listing: 10 > budget 6\n  [fail] qa_dismissed keys with no case: 116 > budget 10\n  [fail] cover files no listing uses: 1056 > budget 900\n[check-ledgers] 7 failure(s)"
   },
   {
    "name": "backtest",
@@ -573,7 +573,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 8.5,
+   "seconds": 5.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,7 +595,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""

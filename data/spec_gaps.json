@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T03:39:29.547514+00:00",
+  "generated_at": "2026-11-30T21:37:11.628800+00:00",
   "gaps": [
     {
       "category": "case",
@@ -22,16 +22,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 73,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "סוג האחסון",
       "count": 67,
@@ -42,13 +32,13 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "P/N",
-      "count": 56,
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 62,
       "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:20-20-am5-crosshair-rog-x870e-eatx",
-        "model:motherboard:7-b850a-nitro-wifi-atx"
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
       ]
     },
     {
@@ -62,36 +52,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "תכונות",
-      "count": 48,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "נתונים טכניים",
-      "count": 46,
-      "products": [
-        "manual:case:ksp-471940-ksp-471964",
-        "manual:case:ksp-471964",
-        "manual:case:ksp-483224-ksp-483225"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "P/N",
-      "count": 44,
-      "products": [
-        "manual:case:ksp-471940-ksp-471964",
-        "manual:case:ksp-471964",
-        "manual:case:ksp-483224-ksp-483225"
-      ]
-    },
-    {
       "category": "case",
       "label": "Bays 5.25",
       "count": 44,
@@ -102,16 +62,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "זיכרון",
-      "count": 40,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
       "category": "case",
       "label": "מפרט",
       "count": 39,
@@ -119,66 +69,6 @@
         "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
         "model:case:01-7-c-compact-def7c-define-fd-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תכונות",
-      "count": 39,
-      "products": [
-        "model:case:100r-mag-pano-pz-black",
-        "model:case:1m-performance-black",
-        "model:case:1m-performance-green"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "אחסון",
-      "count": 37,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "גרפיקה",
-      "count": 36,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מפרט",
-      "count": 33,
-      "products": [
-        "model:gpu:10p-b50710j3-zt-16gb",
-        "model:gpu:10p-b50800j2-zt-16gb",
-        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "P/N",
-      "count": 32,
-      "products": [
-        "manual:gpu:ksp-380080-yahav-11160",
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "P/N",
-      "count": 32,
-      "products": [
-        "model:psu:1000g-gaming-gaming-tuf-tuf-1000w-black",
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1000p-gaming-rog-strix-1000w-black"
       ]
     },
     {
@@ -212,56 +102,6 @@
       ]
     },
     {
-      "category": "psu",
-      "label": "תכונות",
-      "count": 30,
-      "products": [
-        "model:psu:1000g-gaming-gaming-tuf-tuf-1000w-black",
-        "model:psu:1000p-gaming-rog-strix-1000w-black",
-        "model:psu:1000p-gaming-rog-strix-white-1000w-white"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "USB",
-      "count": 28,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מערכות הפעלה תומכות",
-      "count": 28,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "ערוצים",
-      "count": 28,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "הערה",
-      "count": 26,
-      "products": [
-        "manual:case:ksp-471940-ksp-471964",
-        "manual:case:ksp-471964",
-        "manual:case:ksp-483224-ksp-483225"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "סוג האחסון",
       "count": 25,
@@ -269,56 +109,6 @@
         "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
         "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
         "model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבורים פנימיים",
-      "count": 25,
-      "products": [
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תצורה",
-      "count": 24,
-      "products": [
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תכולה",
-      "count": 23,
-      "products": [
-        "manual:psu:1pc-222371-ivory-113511",
-        "manual:psu:1pc-222372-ivory-86640",
-        "model:psu:1200p3-gaming-rog-thor-1200w-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חיבורים",
-      "count": 23,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תקשורת אלחוטית",
-      "count": 23,
-      "products": [
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2",
-        "model:motherboard:a-csm-d4-h610m-prime-microatx"
       ]
     },
     {
@@ -349,26 +139,6 @@
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
         "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מערכת קירור",
-      "count": 22,
-      "products": [
-        "model:case:300r-airflow-gungnir-mpg-black",
-        "model:case:306-7g03m21-809-black",
-        "model:case:306-7g20r21-809-black"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ממשק זיכרון",
-      "count": 22,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
       ]
     },
     {
@@ -422,26 +192,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "Tested Latency",
-      "count": 19,
-      "products": [
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מתח SPD",
-      "count": 18,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm"
-      ]
-    },
-    {
       "category": "case",
       "label": "תמיכה במאווררים mm",
       "count": 18,
@@ -454,6 +204,16 @@
     {
       "category": "case",
       "label": "מאווררים מותקנים mm",
+      "count": 18,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "חיבורים",
       "count": 18,
       "products": [
         "model:case:100r-mag-pano-pz",
@@ -483,42 +243,12 @@
     },
     {
       "category": "gpu",
-      "label": "צריכת חשמל",
-      "count": 18,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "כרטיס גרפי",
       "count": 18,
       "products": [
         "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
         "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
         "model:gpu:2gd3h-4hdmi-710-gt-2gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תכונות",
-      "count": 18,
-      "products": [
-        "model:gpu:10p-b50710j3-zt-16gb",
-        "model:gpu:10p-b50800j2-zt-16gb",
-        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "גובה",
-      "count": 18,
-      "products": [
-        "model:memory:2-60a300g-kd5agua80-32gb-cl30",
-        "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm"
       ]
     },
     {
@@ -549,36 +279,6 @@
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
         "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "משקל",
-      "count": 17,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ספק כח מומלץ",
-      "count": 17,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תכולה",
-      "count": 17,
-      "products": [
-        "model:gpu:12gb-1xhdmi-3xdp-5070-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-12gb",
-        "model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb",
-        "model:gpu:16g-5070-geforce-oc-rtx-sff-ti-windforce-16gb"
       ]
     },
     {
@@ -668,7 +368,7 @@
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-x2-6800mhz-cl34-black-dimm"
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
@@ -678,7 +378,7 @@
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-x2-6800mhz-cl34-black-dimm"
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
@@ -712,16 +412,6 @@
       ]
     },
     {
-      "category": "psu",
-      "label": "הגנות",
-      "count": 16,
-      "products": [
-        "model:psu:1-atx3-gsk750-750w-full",
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black"
-      ]
-    },
-    {
       "category": "aio",
       "label": "מאווררים",
       "count": 15,
@@ -742,33 +432,33 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "משקל",
+      "count": 15,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "תאימות INTEL/AMD",
       "count": 15,
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-x2-6800mhz-cl34-black-dimm"
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
       "category": "memory",
-      "label": "Registered/Unbuffered",
+      "label": "ערוצים",
       "count": 15,
       "products": [
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "Error Checking",
-      "count": 15,
-      "products": [
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
+        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
@@ -842,26 +532,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "תאימות לוחות אם",
-      "count": 14,
-      "products": [
-        "model:case:1m-performance-black",
-        "model:case:1m-performance-green",
-        "model:case:300r-airflow-gungnir-mpg-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תכולה",
-      "count": 14,
-      "products": [
-        "model:case:3500x-r-rs-black",
-        "model:case:3500x-r-rs-white",
-        "model:case:4500x-frame-rs-black"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "סוג זכרון",
       "count": 14,
@@ -888,7 +558,7 @@
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-x2-6800mhz-cl34-black-dimm"
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
@@ -909,46 +579,6 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבורים ויציאות",
-      "count": 14,
-      "products": [
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2",
-        "model:motherboard:a-csm-d4-h610m-prime-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכונות מיוחדות",
-      "count": 14,
-      "products": [
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2",
-        "model:motherboard:a-b860m-csm-prime-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכונות תוכנה",
-      "count": 14,
-      "products": [
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2",
-        "model:motherboard:a-b860m-csm-prime-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "ניהוליות",
-      "count": 14,
-      "products": [
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2",
-        "model:motherboard:a-b860m-csm-prime-atx"
       ]
     },
     {
@@ -1002,86 +632,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "יציאות פאנל אחורי",
-      "count": 13,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-pro-wifi-z890-atx",
-        "model:motherboard:aorus-elite-ice-x-z890-atx"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מהירות בדוקה",
-      "count": 13,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "זמן אחזור",
-      "count": 13,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מתח נבדק",
-      "count": 13,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "רישום/לא מאוחסן",
-      "count": 13,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "בדיקת שגיאות",
-      "count": 13,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מאוורר כלול",
-      "count": 13,
-      "products": [
-        "memory:ksp:ksp-313458",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-m5-ripjaws-32gb-x2-4800mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מאיץ גרפי",
-      "count": 13,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "תושבת מעבד (Socket)",
       "count": 13,
@@ -1092,33 +642,13 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "מפרט",
+      "category": "gpu",
+      "label": "ממשק זיכרון",
       "count": 13,
       "products": [
-        "model:memory:0-2-2x8gb-3200-cl16-rs-vengeance-xmp-16gb-x2-3200mhz-cl16-rgb-black",
-        "model:memory:2x16gb-cl30-neo-trident-z5-32gb-x2-6400mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-neo-trident-z5-32gb-x2-6400mhz-cl30-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "Fan lncluded",
-      "count": 13,
-      "products": [
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2x8gb-3000mhz-aegis-cl16-ddr4-g-kit-16gb-x2-3000mhz-cl16-dimm",
-        "model:memory:neo-trident-z-16gb-x2-2666mhz-cl18-rgb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "P\\N",
-      "count": 13,
-      "products": [
-        "model:memory:2x16gb-6000a2836g16gx2-6000mt-cl28-ddr5-f5-g-neo-rgb-s-trident-tz5nxrk-x-z5-32gb-x2-6000mhz-cl28-rgb-black-dimm",
-        "model:memory:2x16gb-6000a2836g16gx2-6000mt-cl28-ddr5-f5-g-neo-rgb-s-trident-tz5nxrw-x-z5-32gb-x2-6000mhz-cl28-rgb-white-dimm",
-        "model:memory:2x16gb-6000a3038f16gx2-6000mt-cl30-ddr5-f5-g-neo-rgb-s-trident-tz5nxrk-x-z5-32gb-x2-6000mhz-cl30-rgb-black-dimm"
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
@@ -1152,26 +682,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "מחברים פנימיים",
-      "count": 12,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-pro-wifi-z890-atx",
-        "model:motherboard:aorus-elite-ice-x-z890-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מימדים",
-      "count": 12,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:a-pro-wifi-z890-atx",
-        "model:motherboard:aorus-elite-ice-x-z890-atx"
-      ]
-    },
-    {
       "category": "aio",
       "label": "אורח חיים",
       "count": 12,
@@ -1189,26 +699,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מפרצי כוננים",
-      "count": 12,
-      "products": [
-        "model:case:300r-airflow-gungnir-mpg-black",
-        "model:case:306-7g03m21-809-black",
-        "model:case:306-7g20r21-809-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מרווחים",
-      "count": 12,
-      "products": [
-        "model:case:ak5g-rgb-black",
-        "model:case:ak5g-rgb-white",
-        "model:case:ak5m-rgb-black"
       ]
     },
     {
@@ -1313,12 +803,22 @@
     },
     {
       "category": "gpu",
-      "label": "דרישות מערכת",
+      "label": "צריכת חשמל",
       "count": 12,
       "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:16gb-1xhdmi-3xdp-5060ti-dual-fan-gddr7-geforce-rtx-16gb"
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ספק כח מומלץ",
+      "count": 12,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
@@ -1342,16 +842,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "גודל",
-      "count": 12,
-      "products": [
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "TPM-HEADER",
       "count": 12,
@@ -1362,16 +852,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "אביזרים",
-      "count": 12,
-      "products": [
-        "model:motherboard:a-b760-gaming-rog-strix-wifi-atx",
-        "model:motherboard:a-b760m-csm-prime-microatx-2",
-        "model:motherboard:a-b860m-csm-prime-atx"
-      ]
-    },
-    {
       "category": "aio",
       "label": "אורך כבל PWM",
       "count": 11,
@@ -1379,16 +859,6 @@
         "model:aio:240-chione-e4-240mm",
         "model:aio:240-coreliquid-e240-mag-240mm-black",
         "model:aio:360-chione-e4-360mm"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תאימות",
-      "count": 11,
-      "products": [
-        "model:case:ak5g-rgb-black",
-        "model:case:ak5g-rgb-white",
-        "model:case:ak5m-rgb-black"
       ]
     },
     {
@@ -1453,32 +923,12 @@
     },
     {
       "category": "memory",
-      "label": "פרופיל ביצועים",
-      "count": 11,
-      "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:1x32gb-6000mhz-ax5u6000c3032g-cl30-clarwh-ddr5-lancer-rgb-xpg-32gb-x1-6000mhz-cl40-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תצורת זיכרון",
-      "count": 11,
-      "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "מתח עבודה",
       "count": 11,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-x1-6000mhz-cl30-rgb-black-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-x1-6000mhz-cl30-rgb-white-dimm"
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm"
       ]
     },
     {
@@ -1486,8 +936,8 @@
       "label": "טמפרטורת עבודה",
       "count": 11,
       "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-x1-6000mhz-cl30-rgb-black-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-x1-6000mhz-cl30-rgb-white-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm",
         "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl48-rgb-white-dimm"
       ]
     },
@@ -1496,19 +946,9 @@
       "label": "יחידת תפקוד",
       "count": 11,
       "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-x1-6000mhz-cl30-rgb-black-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-x1-6000mhz-cl30-rgb-white-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm",
         "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-xpg-16gb-6000mhz-cl48-rgb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "Multi-Channel",
-      "count": 11,
-      "products": [
-        "model:memory:2666mhz-2x8gb-aegis-cl19-ddr4-g-kit-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
       ]
     },
     {
@@ -1582,26 +1022,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "מדריך למשתמש",
-      "count": 10,
-      "products": [
-        "model:case:3500x-r-rs-black",
-        "model:case:3500x-r-rs-white",
-        "model:case:4500x-frame-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מפרצים לכוננים",
-      "count": 10,
-      "products": [
-        "model:case:ak5g-rgb-black",
-        "model:case:ak5g-rgb-white",
-        "model:case:ak5m-rgb-black"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "יכולות AI",
       "count": 10,
@@ -1662,16 +1082,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "ליבות CUDA",
-      "count": 10,
-      "products": [
-        "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb",
-        "model:gpu:2g-brk-gt1030-2gb",
-        "model:gpu:2g-brk-gt1030-sl-2gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "קצב העברת נתונים",
       "count": 10,
@@ -1689,16 +1099,6 @@
         "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
         "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
         "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכולה",
-      "count": 10,
-      "products": [
-        "model:motherboard:a-a620am-am5-csm-prime-microatx",
-        "model:motherboard:a520m-prime-r-microatx",
-        "model:motherboard:a620am-am5-gaming-tuf-wifi-microatx"
       ]
     },
     {
@@ -1882,26 +1282,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "מפרט מארז",
-      "count": 9,
-      "products": [
-        "model:case:ak5g-rgb-black",
-        "model:case:ak5g-rgb-white",
-        "model:case:ak5m-rgb-black"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מהירות מעבד",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030",
-        "model:gpu:2g-brk-gt1030-2gb"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "D-SUB",
       "count": 9,
@@ -1928,7 +1308,7 @@
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
@@ -1938,7 +1318,7 @@
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
@@ -1948,7 +1328,7 @@
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
@@ -1963,32 +1343,22 @@
     },
     {
       "category": "memory",
-      "label": "דירוג מהירות",
-      "count": 9,
-      "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:1x32gb-6000mhz-ax5u6000c3032g-cl30-clarwh-ddr5-lancer-rgb-xpg-32gb-x1-6000mhz-cl40-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "סוג חיבור",
-      "count": 9,
-      "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:1x32gb-6000mhz-ax5u6000c3032g-cl30-clarwh-ddr5-lancer-rgb-xpg-32gb-x1-6000mhz-cl40-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "תזמונים",
       "count": 9,
       "products": [
         "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
         "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "גובה",
+      "count": 9,
+      "products": [
+        "model:memory:2-60a300g-kd5agua80-32gb-cl30",
+        "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey"
       ]
     },
     {
@@ -2009,16 +1379,6 @@
         "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
         "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
         "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכונות LED",
-      "count": 9,
-      "products": [
-        "model:motherboard:b650-pro-s-wifi-atx",
-        "model:motherboard:b760-gaming-plus-wifi-atx",
-        "model:motherboard:b760m-ii-mag-mortar-microatx"
       ]
     },
     {
@@ -2052,42 +1412,12 @@
       ]
     },
     {
-      "category": "case",
-      "label": "פאנל חיבורים ויציאות",
-      "count": 8,
-      "products": [
-        "model:case:9011218-cc-ww-black",
-        "model:case:9011274-cc-ww-white",
-        "model:case:ap201-glass-prime-tempered-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מימדים ומשקל",
-      "count": 8,
-      "products": [
-        "model:case:ak5g-rgb-black",
-        "model:case:ak5g-rgb-white",
-        "model:case:ak5m-rgb-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חריצי הרחבה וכוננים",
-      "count": 8,
-      "products": [
-        "model:case:argb-cx800-white",
-        "model:case:argb-vcx10m-black",
-        "model:case:argb-vx310-black"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "Cooling type",
       "count": 8,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
       ]
     },
@@ -2097,7 +1427,7 @@
       "count": 8,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
       ]
     },
@@ -2107,18 +1437,18 @@
       "count": 8,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
       ]
     },
     {
       "category": "memory",
-      "label": "מהירות SPD",
+      "label": "מפרט",
       "count": 8,
       "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:2x24gb-6000mt-cl30-ripjaws-s-s5-48gb-x2-6000mhz-cl30-black-dimm"
+        "model:memory:0-2-2x8gb-3200-cl16-rs-vengeance-xmp-16gb-x2-3200mhz-cl16-rgb-black",
+        "model:memory:3200-3rd-party-16gb-3200mhz-black",
+        "model:memory:32gb-4800mhz-4x77a77030-rdimm-thinksystem-truddr5-32gb-4800mhz-black-dimm"
       ]
     },
     {
@@ -2172,36 +1502,6 @@
       ]
     },
     {
-      "category": "psu",
-      "label": "מאוורר",
-      "count": 8,
-      "products": [
-        "model:psu:1-atx3-gsk750-750w-full",
-        "model:psu:500-e1-helios-pro-black",
-        "model:psu:600-e1-helios-pro-black"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "חיבורים",
-      "count": 8,
-      "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מימדים",
-      "count": 8,
-      "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "PCI-E x16 (x4) חריץ",
       "count": 7,
@@ -2209,16 +1509,6 @@
         "manual:motherboard:1pc-221505-tms-gb550aorusewf7",
         "model:motherboard:aorus-b550m-elite-wifi7-x-microatx",
         "model:motherboard:aorus-b550m-elite-x-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכונות",
-      "count": 7,
-      "products": [
-        "manual:motherboard:ivory-134868-ksp-393815",
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:am5-b840-prime-wifi-atx"
       ]
     },
     {
@@ -2253,22 +1543,12 @@
     },
     {
       "category": "case",
-      "label": "תמיכת מאווררים",
+      "label": "יבואן",
       "count": 7,
       "products": [
-        "model:case:argb-cx800-white",
-        "model:case:argb-vcx10m-black",
-        "model:case:argb-vx310-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תמיכת רדיאטור",
-      "count": 7,
-      "products": [
-        "model:case:argb-cx800-white",
-        "model:case:argb-vcx10m-black",
-        "model:case:argb-vx310-black"
+        "model:case:01-7-c-compact-def7c-define-fd-black",
+        "model:case:01-7-c-def7a-define-fd-black",
+        "model:case:01-c-fd-pop-pos1m-silent-black"
       ]
     },
     {
@@ -2279,16 +1559,6 @@
         "model:cooler_air:0-0-10913-761345-a400i",
         "model:cooler_air:0761345400817-f400-black",
         "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "הערה",
-      "count": 7,
-      "products": [
-        "model:cpu:14700kf",
-        "model:cpu:14900kf",
-        "model:cpu:235-tray"
       ]
     },
     {
@@ -2313,21 +1583,11 @@
     },
     {
       "category": "gpu",
-      "label": "אביזרים",
-      "count": 7,
-      "products": [
-        "model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb",
-        "model:gpu:16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti-16gb",
-        "model:gpu:2g-brk-gt1030-2gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "HDCP",
       "count": 7,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
       ]
     },
@@ -2337,18 +1597,18 @@
       "count": 7,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
       ]
     },
     {
-      "category": "memory",
-      "label": "זמן השהייה",
+      "category": "gpu",
+      "label": "מפרט",
       "count": 7,
       "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:1x32gb-6000mhz-ax5u6000c3032g-cl30-clarwh-ddr5-lancer-rgb-xpg-32gb-x1-6000mhz-cl40-rgb-white-dimm"
+        "model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb",
+        "model:gpu:32g-32gd-5090-gaming-geforce-gv-n5090gaming-oc-oc-rtx-32gb",
+        "model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb"
       ]
     },
     {
@@ -2369,46 +1629,6 @@
         "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
         "model:motherboard:a-b550m-pro-microatx"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "הערה חשובה!",
-      "count": 7,
-      "products": [
-        "model:storage:0-2-4-m-m452-nvme-pcie-spatium-500gb-pcie4-m22280",
-        "model:storage:0-4-elite-mp600-pro-ps5-ps5-1000gb-pcie4-m22280",
-        "model:storage:0-4-elite-mp600-pro-ps5-ps5-2000gb-pcie4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "בקר",
-      "count": 7,
-      "products": [
-        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
-        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "קריאה רציפה",
-      "count": 7,
-      "products": [
-        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
-        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "כתיבה רציפה",
-      "count": 7,
-      "products": [
-        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
-        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25"
       ]
     },
     {
@@ -2482,36 +1702,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "יבואן",
-      "count": 6,
-      "products": [
-        "model:case:01-7-c-compact-def7c-define-fd-black",
-        "model:case:01-7-c-def7a-define-fd-black",
-        "model:case:01-c-fd-pop-pos1m-silent-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מאווררים",
-      "count": 6,
-      "products": [
-        "model:case:01-7-c-def7a-define-fd-black",
-        "model:case:1m-performance-black",
-        "model:case:1m-performance-green"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מאווררים כלולים",
-      "count": 6,
-      "products": [
-        "model:case:argb-aura-elite-gc4-black",
-        "model:case:argb-vcx10m-black",
-        "model:case:argb-vx310-black"
-      ]
-    },
-    {
       "category": "case_fan",
       "label": "זרימת אוויר",
       "count": 6,
@@ -2538,7 +1728,7 @@
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
@@ -2583,32 +1773,12 @@
     },
     {
       "category": "motherboard",
-      "label": "חיבורי רשת",
-      "count": 6,
-      "products": [
-        "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
-        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "12h Gen Intel",
       "count": 6,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:a-b760m-pro-wifi-microatx-ddr5",
         "model:motherboard:b760m-bomber-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבורים אחוריים",
-      "count": 6,
-      "products": [
-        "model:motherboard:b760-plus-prime-atx",
-        "model:motherboard:b760m-k-prime-microatx-2",
-        "model:motherboard:b850-gaming-max-plus-wifi-atx"
       ]
     },
     {
@@ -2672,26 +1842,6 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "תצורה",
-      "count": 6,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25",
-        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מימדים",
-      "count": 6,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25",
-        "model:storage:3d-a58-ace-nand-sp001tbss3a58a25-1000gb-sata-25"
-      ]
-    },
-    {
       "category": "accessories",
       "label": "סוג תאורה",
       "count": 6,
@@ -2713,32 +1863,12 @@
     },
     {
       "category": "case",
-      "label": "חומרים",
-      "count": 5,
-      "products": [
-        "model:case:1m-performance-black",
-        "model:case:1m-performance-green",
-        "model:case:9011218-cc-ww-black"
-      ]
-    },
-    {
-      "category": "case",
       "label": "תמיכה בחיבור כבלי חשמל ללוח אחוריים BACK CONNECT",
       "count": 5,
       "products": [
         "model:case:3200d-argb-rs-black",
         "model:case:3200d-argb-rs-white",
         "model:case:9011349-cc-ww"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תאימות RGB",
-      "count": 5,
-      "products": [
-        "model:case:ak5g-rgb-black",
-        "model:case:ak5g-rgb-white",
-        "model:case:ak5m-rgb-black"
       ]
     },
     {
@@ -2772,16 +1902,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "אפשרויות הרחבה",
-      "count": 5,
-      "products": [
-        "model:cpu:14700kf",
-        "model:cpu:14900k",
-        "model:cpu:14900kf"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "אפיק זיכרון",
       "count": 5,
@@ -2793,32 +1913,12 @@
     },
     {
       "category": "gpu",
-      "label": "תכונות AMD",
-      "count": 5,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "Processor frequency (OC mode)",
       "count": 5,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "זמן השהייה SPD",
-      "count": 5,
-      "products": [
-        "model:memory:16-kf432c16bbk2-16gb-x2-3200mhz-cl16-dimm",
-        "model:memory:16-kf552c40bb-16gb-x1-5200mhz-cl40-dimm",
-        "model:memory:32-kf552c40bbk2-32gb-x2-5200mhz-cl40-dimm"
       ]
     },
     {
@@ -2863,16 +1963,6 @@
     },
     {
       "category": "motherboard",
-      "label": "דגם 2",
-      "count": 5,
-      "products": [
-        "model:motherboard:a-b860m-pro-wifi6e-microatx",
-        "model:motherboard:a-ii-pro-wifi-z790-atx",
-        "model:motherboard:b860m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "Micro-ATX",
       "count": 5,
       "products": [
@@ -2883,12 +1973,12 @@
     },
     {
       "category": "psu",
-      "label": "ATX 3.0",
+      "label": "הגנות",
       "count": 5,
       "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black"
+        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:500-e1-helios-pro-black",
+        "model:psu:600-e1-helios-pro-black"
       ]
     },
     {
@@ -2913,12 +2003,32 @@
     },
     {
       "category": "storage",
-      "label": "זיכרון פלאש",
+      "label": "בקר",
       "count": 5,
       "products": [
         "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
+        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "קריאה רציפה",
+      "count": 5,
+      "products": [
+        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
+        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "כתיבה רציפה",
+      "count": 5,
+      "products": [
+        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
+        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
       ]
     },
     {
@@ -2927,7 +2037,7 @@
       "count": 5,
       "products": [
         "model:storage:1tcs-710-710-aleg-legend-1000gb-pciegen3x4",
-        "model:storage:2-2280-4t-4tb-agammixs70b-blade-cs-gammix-m-nvme-pcie-s70-ssd-xpg-4000gb-pciegen4x4-m22280",
+        "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280",
         "model:storage:2tcs-710-710-aleg-legend-2000gb-pciegen3x4"
       ]
     },
@@ -3053,32 +2163,12 @@
     },
     {
       "category": "case",
-      "label": "ספק כח אופציונלי",
-      "count": 4,
-      "products": [
-        "model:case:9011218-cc-ww-black",
-        "model:case:9011274-cc-ww-white",
-        "model:case:gr701-hyperion-rog-black"
-      ]
-    },
-    {
-      "category": "case",
       "label": "חיבורים קדמיים (I/O)",
       "count": 4,
       "products": [
         "model:case:atlas-m3m-black",
         "model:case:aura-elite-gc107-black",
         "model:case:m110r-mag-pano-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "אביזרים",
-      "count": 4,
-      "products": [
-        "model:case:vs8-black",
-        "model:case:vs8-white",
-        "model:case:vs9-black"
       ]
     },
     {
@@ -3203,16 +2293,6 @@
     },
     {
       "category": "cpu",
-      "label": "P/N",
-      "count": 4,
-      "products": [
-        "model:cpu:235-tray",
-        "model:cpu:7900",
-        "model:cpu:8400f"
-      ]
-    },
-    {
-      "category": "cpu",
       "label": "רזולוציה",
       "count": 4,
       "products": [
@@ -3253,62 +2333,12 @@
     },
     {
       "category": "gpu",
-      "label": "מסכים",
+      "label": "ליבות CUDA",
       "count": 4,
       "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכת BIOS",
-      "count": 4,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Game Index",
-      "count": 4,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תכונות Sapphire",
-      "count": 4,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תצורה",
-      "count": 4,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מערכות הפעלה",
-      "count": 4,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:7600-8gb-amd-pulse-radeon-rx-8gb"
+        "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb",
+        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
+        "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb"
       ]
     },
     {
@@ -3318,17 +2348,7 @@
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
         "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תקליטור תמיכה",
-      "count": 4,
-      "products": [
-        "model:gpu:2g-brk-gt1030-2gb",
-        "model:gpu:2g-brk-gt1030-sl-2gb",
-        "model:gpu:2gd5-4h-90yv0h20-gt730-m0na00-sl-2gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
@@ -3336,7 +2356,7 @@
       "label": "NPU performance up to",
       "count": 4,
       "products": [
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb-multicolour"
       ]
@@ -3347,7 +2367,7 @@
       "count": 4,
       "products": [
         "model:memory:0-2x16gb-3-6400-cl36-vengeance-xmp-32gb-x2-6400mhz-cl36-rgb-black",
-        "model:memory:0-2x24gb-3-7000-cl40-vengeance-xmp-48gb-x2-7000mhz-cl40-rgb-black-dimm",
+        "model:memory:0-2x24gb-3-7000-cl40-vengeance-xmp-48gb-x2-7000mhz-cl40-rgb-black",
         "model:memory:16g-jm5600ase-sodimm-16gb-5600mhz-cl46-sodimm"
       ]
     },
@@ -3369,66 +2389,6 @@
         "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
         "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
         "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "פיזור חום",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-cl16-lpx-vengeance-32gb-x2-3200mhz-cl16-black-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-2666mhz-cl16-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-3200mhz-cl16-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קונפיגורצית זיכרון",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-cl16-lpx-vengeance-32gb-x2-3200mhz-cl16-black-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-2666mhz-cl16-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-3200mhz-cl16-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "Package - Memory Pin",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-cl16-lpx-vengeance-32gb-x2-3200mhz-cl16-black-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-2666mhz-cl16-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-3200mhz-cl16-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "Package - Memory Format",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-cl16-lpx-vengeance-32gb-x2-3200mhz-cl16-black-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-2666mhz-cl16-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-3200mhz-cl16-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "SPD Latency",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-cl16-lpx-vengeance-32gb-x2-3200mhz-cl16-black-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-2666mhz-cl16-dimm",
-        "model:memory:2x8gb-cl16-lpx-vengeance-16gb-x2-3200mhz-cl16-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תכולה",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-cl30-neo-trident-z5-32gb-x2-6400mhz-cl30-rgb-black-dimm",
-        "model:memory:2x16gb-cl30-neo-trident-z5-32gb-x2-6400mhz-cl30-rgb-white-dimm",
-        "model:memory:2x16gb-cl38-neo-trident-z5-32gb-x2-8000mhz-cl38-rgb-black-dimm"
       ]
     },
     {
@@ -3457,8 +2417,8 @@
       "count": 4,
       "products": [
         "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm",
-        "model:memory:ad5u480032g-dimm-s-u-32gb-x1-4800mhz-cl46-dimm",
-        "model:memory:ad5u560016g-dimm-s-u-16gb-x1-5600mhz-cl46-dimm"
+        "model:memory:ad5u480032g-dimm-s-u-32gb-4800mhz-dimm",
+        "model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm"
       ]
     },
     {
@@ -3499,6 +2459,16 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:b860-p-pro"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "זיכרון",
+      "count": 4,
+      "products": [
+        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
+        "model:motherboard:b-h810m-pro-wifi6e-microatx",
+        "model:motherboard:b860m-e-pro-microatx"
       ]
     },
     {
@@ -3653,36 +2623,6 @@
     },
     {
       "category": "motherboard",
-      "label": "הערה חשובה",
-      "count": 4,
-      "products": [
-        "model:motherboard:a620m-gaming-plus-tuf-microatx",
-        "model:motherboard:b760-f-gaming-rog-strix-wifi-atx",
-        "model:motherboard:b760-g-gaming-rog-strix-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "הערה חשובה!",
-      "count": 4,
-      "products": [
-        "model:motherboard:a620m-gaming-plus-tuf-microatx",
-        "model:motherboard:b760-f-gaming-rog-strix-wifi-atx",
-        "model:motherboard:b760-g-gaming-rog-strix-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "ריבוי GPU",
-      "count": 4,
-      "products": [
-        "model:motherboard:b650-pro-s-wifi-atx",
-        "model:motherboard:b760-gaming-plus-wifi-atx",
-        "model:motherboard:b760m-ii-mag-mortar-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "דור תקשורת",
       "count": 4,
       "products": [
@@ -3703,62 +2643,12 @@
     },
     {
       "category": "psu",
-      "label": "הספקים וחשמל",
+      "label": "מאוורר",
       "count": 4,
       "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black",
-        "model:psu:850g-aura-gaming-rog-strix-white-850w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "דירוגים",
-      "count": 4,
-      "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black",
-        "model:psu:850g-aura-gaming-rog-strix-white-850w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "כלול באריזה",
-      "count": 4,
-      "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black",
-        "model:psu:850g-aura-gaming-rog-strix-white-850w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "AURA SYNC",
-      "count": 4,
-      "products": [
-        "model:psu:1000p-gaming-l-loki-psu-rog-sfx-1000w-black",
-        "model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black",
-        "model:psu:850g-aura-gaming-rog-strix-white-850w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "80 Plus",
-      "count": 4,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w",
-        "model:psu:750g-ap-prime-750w-white",
-        "model:psu:850g-ap-prime-850w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "עומס מירבי",
-      "count": 4,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w",
-        "model:psu:750g-ap-prime-750w-white",
-        "model:psu:850g-ap-prime-850w-white"
+        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:500-e1-helios-pro-black",
+        "model:psu:600-e1-helios-pro-black"
       ]
     },
     {
@@ -3833,16 +2723,6 @@
     },
     {
       "category": "storage",
-      "label": "טמפרטורת הפעלה",
-      "count": 4,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25",
-        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "SSD Endurance (TBW)",
       "count": 4,
       "products": [
@@ -3912,16 +2792,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "Networks",
-      "count": 3,
-      "products": [
-        "manual:motherboard:ksp-338414-yahav-10002",
-        "model:motherboard:am5-ddr5-eagle-wifi7-x870-atx",
-        "model:motherboard:aorus-pro-x870e-atx"
-      ]
-    },
-    {
       "category": "aio",
       "label": "סוג מיסב",
       "count": 3,
@@ -3963,6 +2833,16 @@
     },
     {
       "category": "case",
+      "label": "מאווררים",
+      "count": 3,
+      "products": [
+        "model:case:01-7-c-def7a-define-fd-black",
+        "model:case:br-ca-h510i-h510i-black",
+        "model:case:dark-dp501-phantom-black"
+      ]
+    },
+    {
+      "category": "case",
       "label": "כניסות / יציאות",
       "count": 3,
       "products": [
@@ -3973,32 +2853,12 @@
     },
     {
       "category": "case",
-      "label": "מרווח",
-      "count": 3,
-      "products": [
-        "model:case:1m-performance-black",
-        "model:case:1m-performance-green",
-        "model:case:cx700-black"
-      ]
-    },
-    {
-      "category": "case",
       "label": "רמקולים",
       "count": 3,
       "products": [
         "model:case:2500x-black",
         "model:case:3x120mm-fans-flow-h6-included-mid-tower-white",
         "model:case:cx200m-cx200mrgbelitew-elite-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חיבורים ויציאות",
-      "count": 3,
-      "products": [
-        "model:case:300r-airflow-gungnir-mpg-black",
-        "model:case:306-7g03m21-809-black",
-        "model:case:306-7g20r21-809-black"
       ]
     },
     {
@@ -4113,52 +2973,12 @@
     },
     {
       "category": "cpu",
-      "label": "כללי",
-      "count": 3,
-      "products": [
-        "model:cpu:14700kf",
-        "model:cpu:14900k",
-        "model:cpu:14900kf"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "נתוני מעבד",
-      "count": 3,
-      "products": [
-        "model:cpu:14700kf",
-        "model:cpu:14900k",
-        "model:cpu:14900kf"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "נתוני זיכרונות",
-      "count": 3,
-      "products": [
-        "model:cpu:14700kf",
-        "model:cpu:14900k",
-        "model:cpu:14900kf"
-      ]
-    },
-    {
-      "category": "cpu",
       "label": "כרטיס גרפי",
       "count": 3,
       "products": [
         "model:cpu:245k-tray",
         "model:cpu:265k-tray",
         "model:cpu:8500g-tray-ryzen5"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מעבדי AMD Ryzen",
-      "count": 3,
-      "products": [
-        "model:cpu:7900",
-        "model:cpu:8400f",
-        "model:cpu:8700g"
       ]
     },
     {
@@ -4247,7 +3067,7 @@
       "count": 3,
       "products": [
         "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb",
-        "model:gpu:9060-dual-gddr6-radeon-rx-xt-16gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
         "model:gpu:9070-bo7-cod-gaming-oc-rx-special-tuf-xt-16gb"
       ]
     },
@@ -4273,30 +3093,22 @@
     },
     {
       "category": "gpu",
-      "label": "ממשק 2",
-      "count": 3,
-      "products": [
-        "model:gpu:2gd5-brk-evo-gt710-sl-2gb",
-        "model:gpu:lp-o6g-rtx3050-6gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תוכנה",
-      "count": 3,
-      "products": [
-        "model:gpu:2gd5-brk-evo-gt710-sl-2gb",
-        "model:gpu:lp-o6g-rtx3050-6gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "Virtual Reality (VR) ready",
       "count": 3,
       "products": [
-        "model:gpu:5060-dual-gddr7-oc-rtx-8gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
         "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb-multicolour",
         "model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תצורת זיכרון",
+      "count": 3,
+      "products": [
+        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
+        "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
       ]
     },
     {
@@ -4311,22 +3123,12 @@
     },
     {
       "category": "memory",
-      "label": "סוג חציצה בזיכרון",
-      "count": 3,
-      "products": [
-        "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey",
-        "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
-        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "מהירות שנבדקה",
       "count": 3,
       "products": [
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-grey-dimm",
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-grey-dimm",
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-white-dimm"
+        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
+        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white",
+        "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey"
       ]
     },
     {
@@ -4334,9 +3136,9 @@
       "label": "תזמון שנבדק",
       "count": 3,
       "products": [
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-grey-dimm",
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-grey-dimm",
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-white-dimm"
+        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
+        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white",
+        "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey"
       ]
     },
     {
@@ -4344,19 +3146,19 @@
       "label": "פרופילים",
       "count": 3,
       "products": [
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-grey-dimm",
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-grey-dimm",
-        "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-white-dimm"
+        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
+        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white",
+        "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey"
       ]
     },
     {
       "category": "memory",
-      "label": "הערה",
+      "label": "סוג חציצה בזיכרון",
       "count": 3,
       "products": [
-        "model:memory:2x8gb-6000j3038f8gh2-6000mt-cl30-ddr5-f5-flare-fx5-g-s-x5-16gb-x2-6000mhz-cl30-black-dimm",
-        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
-        "model:memory:6000j3038f8gh1-6000mt-8gb-cl30-ddr5-f5-flare-fx5-g-s-x5-8gb-6000mhz-cl30-black-dimm"
+        "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey",
+        "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
+        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white"
       ]
     },
     {
@@ -4400,13 +3202,13 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "הערות נוספות",
+      "category": "motherboard",
+      "label": "USB",
       "count": 3,
       "products": [
-        "model:memory:rgb-trident-z5-48gb-x2-6400mhz-cl32-rgb-black-dimm",
-        "model:memory:rgb-trident-z5-48gb-x2-8000mhz-cl40-rgb-white-dimm",
-        "model:memory:rgb-trident-z5-48gb-x2-8400mhz-cl40-rgb-black-dimm"
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:b850m-p-pro-wifi-microatx"
       ]
     },
     {
@@ -4427,6 +3229,16 @@
         "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
         "model:motherboard:b550-eagle-x-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "אחסון",
+      "count": 3,
+      "products": [
+        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
+        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:e-h810m-pro-microatx"
       ]
     },
     {
@@ -4581,16 +3393,6 @@
     },
     {
       "category": "motherboard",
-      "label": "מערכות הפעלה נתמכות",
-      "count": 3,
-      "products": [
-        "model:motherboard:b-h810m-pro-wifi6e-microatx",
-        "model:motherboard:b860m-e-pro-microatx",
-        "model:motherboard:gaming-i-rog-strix-wifi-z890-miniitx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מחבר מתח ATX (24 פינים)",
       "count": 3,
       "products": [
@@ -4641,26 +3443,6 @@
     },
     {
       "category": "psu",
-      "label": "הערה חשובה",
-      "count": 3,
-      "products": [
-        "model:psu:1200p3-gaming-rog-thor-1200w-black",
-        "model:psu:hx1000i-1000w-full-black",
-        "model:psu:sf850-850w-full-black"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "הערה חשובה!",
-      "count": 3,
-      "products": [
-        "model:psu:1200p3-gaming-rog-thor-1200w-black",
-        "model:psu:hx1000i-1000w-full-black",
-        "model:psu:sf850-850w-full-black"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "תקן",
       "count": 3,
       "products": [
@@ -4691,26 +3473,6 @@
     },
     {
       "category": "psu",
-      "label": "טווח כניסת AC",
-      "count": 3,
-      "products": [
-        "model:psu:750g-ap-prime-750w-white",
-        "model:psu:850g-ap-prime-850w-white",
-        "model:psu:850g-gaming-modular-tuf-tuf-850w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מתח יציאה DC",
-      "count": 3,
-      "products": [
-        "model:psu:750g-ap-prime-750w-white",
-        "model:psu:850g-ap-prime-850w-white",
-        "model:psu:850g-gaming-modular-tuf-tuf-850w"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "מספר חלק מדויק שסופק",
       "count": 3,
       "products": [
@@ -4736,7 +3498,7 @@
       "products": [
         "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
         "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
-        "model:storage:2-2280-4t-4tb-agammixs70b-blade-cs-gammix-m-nvme-pcie-s70-ssd-xpg-4000gb-pciegen4x4-m22280"
+        "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280"
       ]
     },
     {
@@ -4746,6 +3508,16 @@
       "products": [
         "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
         "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
+        "model:storage:960gb-s270-spatium-960gb-sata"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "זיכרון פלאש",
+      "count": 3,
+      "products": [
+        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
+        "model:storage:500gb-m450-spatium-v1-500gb-pcie4",
         "model:storage:960gb-s270-spatium-960gb-sata"
       ]
     },
@@ -4781,12 +3553,22 @@
     },
     {
       "category": "storage",
-      "label": "תאימות",
+      "label": "תצורה",
       "count": 3,
       "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25",
-        "model:storage:p210-512gb-sata-25"
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme",
+        "model:storage:500gb-m450-spatium-v1-500gb-pcie4",
+        "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מימדים",
+      "count": 3,
+      "products": [
+        "model:storage:3d-a58-ace-nand-sp001tbss3a58a25-1000gb-sata-25",
+        "model:storage:5100-optimus-500gb-pcie4-m22280",
+        "model:storage:lns100-1000gb-sata-25"
       ]
     },
     {
@@ -4817,16 +3599,6 @@
         "model:storage:c715-cras-512gb-nvme",
         "model:storage:m461-spatium-1000gb-pciexpress40",
         "model:storage:mz-v9v1t0bw-1000gb"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "צריכת חשמל",
-      "count": 3,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280",
-        "model:storage:sa53p-3840gb-sata-25",
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
       ]
     },
     {
@@ -4993,47 +3765,11 @@
     },
     {
       "category": "case",
-      "label": "תכונות 2",
-      "count": 2,
-      "products": [
-        "model:case:100r-mag-pano-pz-black",
-        "model:case:300r-airflow-mpg-pz-velox-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תצורת מארז",
-      "count": 2,
-      "products": [
-        "model:case:1m-performance-black",
-        "model:case:1m-performance-green"
-      ]
-    },
-    {
-      "category": "case",
       "label": "נפח אחסון",
       "count": 2,
       "products": [
         "model:case:2-era-midnight-blue",
         "model:case:2-era-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "שטח רכיבים",
-      "count": 2,
-      "products": [
-        "model:case:300r-airflow-gungnir-mpg-black",
-        "model:case:306-7g20r21-809-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חריצי הרחבה 2",
-      "count": 2,
-      "products": [
-        "model:case:306-7g03m21-809-black",
-        "model:case:m100r-mag-pano-pz-white"
       ]
     },
     {
@@ -5047,56 +3783,11 @@
     },
     {
       "category": "case",
-      "label": "תמיכת תצורת לוח אם",
-      "count": 2,
-      "products": [
-        "model:case:9011218-cc-ww-black",
-        "model:case:9011274-cc-ww-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כרטיסי הרחבה",
-      "count": 2,
-      "products": [
-        "model:case:9011218-cc-ww-black",
-        "model:case:9011274-cc-ww-white"
-      ]
-    },
-    {
-      "category": "case",
       "label": "חיבור USB 3.1/2 - usb Type-C",
       "count": 2,
       "products": [
         "model:case:9011349-cc-ww",
         "model:case:e600-kgnn-s02"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "סקירת וידאו",
-      "count": 2,
-      "products": [
-        "model:case:ap201-prime-black",
-        "model:case:ap201-prime-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "פאנל קדמי",
-      "count": 2,
-      "products": [
-        "model:case:argb-aura-elite-gc4-black",
-        "model:case:ax20-elite-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חיבורים קדמיים",
-      "count": 2,
-      "products": [
-        "model:case:argb-aura-elite-gc4-black",
-        "model:case:vs7-black"
       ]
     },
     {
@@ -5380,74 +4071,11 @@
     },
     {
       "category": "cpu",
-      "label": "סדרה ודגם",
-      "count": 2,
-      "products": [
-        "model:cpu:265",
-        "model:cpu:265f"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מפרט מעבד",
-      "count": 2,
-      "products": [
-        "model:cpu:265",
-        "model:cpu:265f"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מפרט זכרון",
-      "count": 2,
-      "products": [
-        "model:cpu:265",
-        "model:cpu:265f"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מפרט NPU",
-      "count": 2,
-      "products": [
-        "model:cpu:265",
-        "model:cpu:265f"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "טכנולוגיות מתקדמות",
-      "count": 2,
-      "products": [
-        "model:cpu:265",
-        "model:cpu:265f"
-      ]
-    },
-    {
-      "category": "cpu",
       "label": "Spec / Specifications / Processor series (CPU)",
       "count": 2,
       "products": [
         "model:cpu:270k",
         "model:cpu:ryzen59600x-tray"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מפרט כללי",
-      "count": 2,
-      "products": [
-        "model:cpu:5700",
-        "model:cpu:9800x3d"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "גרפיקה",
-      "count": 2,
-      "products": [
-        "model:cpu:5700",
-        "model:cpu:9800x3d"
       ]
     },
     {
@@ -5475,24 +4103,6 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות",
-      "count": 2,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכת HDCP",
-      "count": 2,
-      "products": [
-        "model:gpu:1030-4gd4-aero-geforce-gt-itx-oc-4gb",
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb-geforcegt1030"
       ]
     },
     {
@@ -5569,11 +4179,11 @@
     },
     {
       "category": "gpu",
-      "label": "הערה",
+      "label": "דרישות מערכת",
       "count": 2,
       "products": [
-        "model:gpu:2gd5-brk-evo-gt710-sl-2gb",
-        "model:gpu:o8g-prime-rtx5050-8gb"
+        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
+        "model:gpu:4x61q73041-a1000-lenovo-rtx-8gb"
       ]
     },
     {
@@ -5713,15 +4323,6 @@
     },
     {
       "category": "memory",
-      "label": "Features",
-      "count": 2,
-      "products": [
-        "model:memory:2666mhz-2x8gb-cl19-ddr4-g-kit-value-16gb-x2-2666mhz-cl19-dimm",
-        "model:memory:2666mhz-8gb-cl19-ddr4-g-value-8gb-2666mhz-cl19-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "תקנים ואישורים",
       "count": 2,
       "products": [
@@ -5735,7 +4336,7 @@
       "count": 2,
       "products": [
         "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22",
-        "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-white-dimm-2"
+        "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-white"
       ]
     },
     {
@@ -5857,15 +4458,6 @@
     },
     {
       "category": "memory",
-      "label": "מימדים",
-      "count": 2,
-      "products": [
-        "model:memory:ad5u480032g-dimm-s-u-32gb-x1-4800mhz-cl46-dimm",
-        "model:memory:ad5u560016g-dimm-s-u-16gb-x1-5600mhz-cl46-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "מתח VDD",
       "count": 2,
       "products": [
@@ -5880,15 +4472,6 @@
       "products": [
         "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
         "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "סרטון",
-      "count": 2,
-      "products": [
-        "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-cl32-rgb-black-dimm",
-        "model:memory:ax5u6400c3232g-clarwh-32gb-6400mhz-cl32-rgb-white-dimm"
       ]
     },
     {
@@ -5983,6 +4566,15 @@
     },
     {
       "category": "motherboard",
+      "label": "חיבורי רשת",
+      "count": 2,
+      "products": [
+        "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
+        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "יציאות USB-C",
       "count": 2,
       "products": [
@@ -6028,15 +4620,6 @@
     },
     {
       "category": "motherboard",
-      "label": "חיבורים ויציאות אחוריים",
-      "count": 2,
-      "products": [
-        "model:motherboard:a-am5-b840m-prime-wifi-microatx",
-        "model:motherboard:am5-b840-prime-wifi-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "USB אחורי",
       "count": 2,
       "products": [
@@ -6051,15 +4634,6 @@
       "products": [
         "model:motherboard:a-b550m-pro-microatx",
         "model:motherboard:b550-gaming-mpg-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבורים ויציאות מלוח אחורי",
-      "count": 2,
-      "products": [
-        "model:motherboard:a-b860m-csm-prime-atx",
-        "model:motherboard:b860-gaming-plus-tuf-atx"
       ]
     },
     {
@@ -6307,29 +4881,11 @@
     },
     {
       "category": "motherboard",
-      "label": "רשתות",
-      "count": 2,
-      "products": [
-        "model:motherboard:a-pro-wifi-z890-atx",
-        "model:motherboard:aorus-elite-ice-x-z890-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מעבדי AMD Ryzen™",
       "count": 2,
       "products": [
         "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-b650m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכולת אריזה",
-      "count": 2,
-      "products": [
-        "model:motherboard:a620-gaming-pro-tuf-wifi-atx",
-        "model:motherboard:a620m-gaming-plus-tuf-microatx"
       ]
     },
     {
@@ -6406,29 +4962,20 @@
     },
     {
       "category": "motherboard",
-      "label": "מערכת הפעלה נתמכת",
-      "count": 2,
-      "products": [
-        "model:motherboard:am5-b840-prime-wifi-atx",
-        "model:motherboard:e-h810m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "בקר",
-      "count": 2,
-      "products": [
-        "model:motherboard:am5-ddr5-eagle-wifi7-x870-atx",
-        "model:motherboard:aorus-pro-x870e-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "core ultra",
       "count": 2,
       "products": [
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:gaming-h810m-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מערכות הפעלה נתמכות",
+      "count": 2,
+      "products": [
+        "model:motherboard:b-h810m-pro-wifi6e-microatx",
+        "model:motherboard:b860m-e-pro-microatx"
       ]
     },
     {
@@ -6667,6 +5214,15 @@
     },
     {
       "category": "motherboard",
+      "label": "חיבורים פנימיים",
+      "count": 2,
+      "products": [
+        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "חיבורים",
       "count": 2,
       "products": [
@@ -6748,60 +5304,6 @@
     },
     {
       "category": "psu",
-      "label": "מדריך להתחלה מהירה",
-      "count": 2,
-      "products": [
-        "model:psu:750g-ap-prime-750w-white",
-        "model:psu:850g-ap-prime-850w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "דירוג 80 Plus",
-      "count": 2,
-      "products": [
-        "model:psu:atom-b550-550w",
-        "model:psu:atom-b650-650w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "עוצמה",
-      "count": 2,
-      "products": [
-        "model:psu:atom-b750w-750w",
-        "model:psu:atom-g750w-750w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מאווררים",
-      "count": 2,
-      "products": [
-        "model:psu:atom-b750w-750w",
-        "model:psu:atom-g750w-750w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "אקטיבי",
-      "count": 2,
-      "products": [
-        "model:psu:atom-b750w-750w",
-        "model:psu:atom-g750w-750w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "קלט",
-      "count": 2,
-      "products": [
-        "model:psu:atom-v2-v650-650w-no",
-        "model:psu:atom-v2-v750-750w-no"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "מספר החלק המדויק שסופק",
       "count": 2,
       "products": [
@@ -6819,118 +5321,12 @@
       ]
     },
     {
-      "category": "psu",
-      "label": "תוחלת חיים",
-      "count": 2,
-      "products": [
-        "model:psu:hx1000i-1000w-full-black"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מידות ספק הכוח",
-      "count": 2,
-      "products": [
-        "model:psu:hx1000i-1000w-full-black"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "תכולה",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-elite-mp600-pro-ps5-ps5-1000gb-pcie4-m22280",
-        "model:storage:0-4-elite-mp600-pro-ps5-ps5-2000gb-pcie4-m22280"
-      ]
-    },
-    {
       "category": "storage",
       "label": "קירור",
       "count": 2,
       "products": [
         "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
         "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "P/N",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "קריאה רנדומלית 4KB",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "כתיבה רנדומלית 4KB",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "הספק מקסימלי",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "הספק Idle Power PS3",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "הספק Low Power L1.2",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "טפמרטורת אחסון",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "Terabytes Written (TBW)",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "תכונות מתקדמות",
-      "count": 2,
-      "products": [
-        "model:storage:2-5-s270-sata-spatium-240gb-sata-25",
-        "model:storage:2-5-s270-sata-spatium-960gb-sata-25"
       ]
     },
     {
@@ -6949,6 +5345,15 @@
       "products": [
         "model:storage:24-7-nas-purple-wd-12000gb-sata-35",
         "model:storage:purple-wd-10000gb-sata-35"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "טמפרטורת הפעלה",
+      "count": 2,
+      "products": [
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme",
+        "model:storage:960gb-s270-spatium-960gb-sata"
       ]
     },
     {
@@ -7106,15 +5511,6 @@
     },
     {
       "category": "storage",
-      "label": "סוג זיכרון",
-      "count": 2,
-      "products": [
-        "model:storage:m461-spatium-1000gb-pciexpress40",
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "תצורת SSD",
       "count": 2,
       "products": [
@@ -7129,15 +5525,6 @@
       "products": [
         "model:storage:m461-spatium-1000gb-pciexpress40",
         "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "טמפרטורה",
-      "count": 2,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280",
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
       ]
     },
     {
@@ -7326,7 +5713,23 @@
     },
     {
       "category": "case",
+      "label": "פאנל קדמי",
+      "count": 1,
+      "products": [
+        "model:case:argb-aura-elite-gc4-black"
+      ]
+    },
+    {
+      "category": "case",
       "label": "פאנל צדדי",
+      "count": 1,
+      "products": [
+        "model:case:argb-aura-elite-gc4-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מאווררים כלולים",
       "count": 1,
       "products": [
         "model:case:argb-aura-elite-gc4-black"
@@ -7359,6 +5762,14 @@
     {
       "category": "case",
       "label": "אורך מרבי של ספק הכוח",
+      "count": 1,
+      "products": [
+        "model:case:argb-aura-elite-gc4-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "חיבורים קדמיים",
       "count": 1,
       "products": [
         "model:case:argb-aura-elite-gc4-black"
@@ -7426,30 +5837,6 @@
       "count": 1,
       "products": [
         "model:case:case-digital-m-o11-vision-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כיסוי אבק",
-      "count": 1,
-      "products": [
-        "model:case:cx700-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "קישוריות",
-      "count": 1,
-      "products": [
-        "model:case:m100r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מגבלות",
-      "count": 1,
-      "products": [
-        "model:case:vs7-black"
       ]
     },
     {
@@ -7830,70 +6217,6 @@
     },
     {
       "category": "cpu",
-      "label": "נתוני כרטיסי מסך",
-      "count": 1,
-      "products": [
-        "model:cpu:14900k"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "Essentials",
-      "count": 1,
-      "products": [
-        "model:cpu:14900ks"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "CPU Specifications",
-      "count": 1,
-      "products": [
-        "model:cpu:14900ks"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "Memory Specifications",
-      "count": 1,
-      "products": [
-        "model:cpu:14900ks"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "GPU Specifications",
-      "count": 1,
-      "products": [
-        "model:cpu:14900ks"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "Expansion Options",
-      "count": 1,
-      "products": [
-        "model:cpu:14900ks"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מעבדי Intel Core",
-      "count": 1,
-      "products": [
-        "model:cpu:235-tray"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מפרט כרטיס גרפי",
-      "count": 1,
-      "products": [
-        "model:cpu:265"
-      ]
-    },
-    {
-      "category": "cpu",
       "label": "קצב רענון",
       "count": 1,
       "products": [
@@ -7914,102 +6237,6 @@
       "count": 1,
       "products": [
         "model:cpu:285-tray"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מספר דגם",
-      "count": 1,
-      "products": [
-        "model:cpu:5700"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "סוג תושבת",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מאיץ גרפי מובנה",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "ליבות גרפיות",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מהירות מעבד מקסימלית",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מטמון L2",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מטמון L3",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "פיזור חום",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מאוורר",
-      "count": 1,
-      "products": [
-        "model:cpu:5700g"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מזהה מוצר",
-      "count": 1,
-      "products": [
-        "model:cpu:9800x3d"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "קישוריות",
-      "count": 1,
-      "products": [
-        "model:cpu:9800x3d"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "תכונות עיקריות",
-      "count": 1,
-      "products": [
-        "model:cpu:9800x3d"
       ]
     },
     {
@@ -8058,14 +6285,6 @@
       "count": 1,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תכונות בולטות",
-      "count": 1,
-      "products": [
-        "model:gpu:12gb-1xhdmi-3xdp-5070-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-12gb"
       ]
     },
     {
@@ -8202,22 +6421,6 @@
       "count": 1,
       "products": [
         "model:gpu:2gd3h-4hdmi-710-gt-2gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "CUDA Core",
-      "count": 1,
-      "products": [
-        "model:gpu:2gd5-brk-evo-gt710-sl-2gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה בריבוי מסכים",
-      "count": 1,
-      "products": [
-        "model:gpu:2gd5-brk-evo-gt710-sl-2gb"
       ]
     },
     {
@@ -8398,14 +6601,6 @@
     },
     {
       "category": "gpu",
-      "label": "מידע נוסף",
-      "count": 1,
-      "products": [
-        "model:gpu:3x-5080-gddr7-oc-rtx-ventus-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "מספר צגים מרבי לכל כרטיס מסך",
       "count": 1,
       "products": [
@@ -8529,7 +6724,7 @@
       "label": "Form factor",
       "count": 1,
       "products": [
-        "model:gpu:9060-dual-gddr6-radeon-rx-xt-16gb-white"
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
       ]
     },
     {
@@ -8718,30 +6913,6 @@
     },
     {
       "category": "memory",
-      "label": "הערה חשובה",
-      "count": 1,
-      "products": [
-        "model:memory:2x16gb-cl32-m5-ripjaws-32gb-x2-4800mhz-cl32-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "הערה חשובה!",
-      "count": 1,
-      "products": [
-        "model:memory:2x16gb-cl32-m5-ripjaws-32gb-x2-4800mhz-cl32-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "פרופיל OC נתמך",
-      "count": 1,
-      "products": [
-        "model:memory:2x32gb-6000mt-cl28-m5-ripjaws-s-64gb-x2-6000mhz-cl28-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "נפח איחסון",
       "count": 1,
       "products": [
@@ -8870,6 +7041,14 @@
     },
     {
       "category": "memory",
+      "label": "הערה",
+      "count": 1,
+      "products": [
+        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "Local official warranty",
       "count": 1,
       "products": [
@@ -8894,23 +7073,31 @@
     },
     {
       "category": "memory",
-      "label": "נתונים טכניים",
+      "label": "סוג חיבור",
       "count": 1,
       "products": [
-        "model:memory:48-kf584cu40rsk2-48gb-x2-8400mhz-cl40-silver-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "בדיקת תאימות",
-      "count": 1,
-      "products": [
-        "model:memory:6400j3239g16gx2-f5-fx5-32gb-x2-6400mhz-cl32-black-dimm"
+        "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
       ]
     },
     {
       "category": "memory",
       "label": "סוג אריזה",
+      "count": 1,
+      "products": [
+        "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "דירוג מהירות",
+      "count": 1,
+      "products": [
+        "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "פרופיל ביצועים",
       "count": 1,
       "products": [
         "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
@@ -8929,7 +7116,7 @@
       "label": "CAS Latencies",
       "count": 1,
       "products": [
-        "model:memory:ad5u560016g-dimm-s-u-16gb-x1-5600mhz-cl46-dimm"
+        "model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm"
       ]
     },
     {
@@ -10238,6 +8425,14 @@
     },
     {
       "category": "motherboard",
+      "label": "חיבורים אחוריים",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-gaming-max-plus-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "LED FEATURE",
       "count": 1,
       "products": [
@@ -10390,46 +8585,6 @@
     },
     {
       "category": "motherboard",
-      "label": "חיבורי חשמל",
-      "count": 1,
-      "products": [
-        "model:motherboard:e-h610m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "Fan Connectors",
-      "count": 1,
-      "products": [
-        "model:motherboard:e-h610m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "System Connectors",
-      "count": 1,
-      "products": [
-        "model:motherboard:e-h610m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "Jumpers",
-      "count": 1,
-      "products": [
-        "model:motherboard:e-h610m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "LED Features",
-      "count": 1,
-      "products": [
-        "model:motherboard:e-h610m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מערכת שבבים",
       "count": 1,
       "products": [
@@ -10462,7 +8617,23 @@
     },
     {
       "category": "motherboard",
+      "label": "תכונות LED",
+      "count": 1,
+      "products": [
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "חיווי LED",
+      "count": 1,
+      "products": [
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מערכת הפעלה נתמכת",
       "count": 1,
       "products": [
         "model:motherboard:e-h810m-pro-microatx"
@@ -10618,54 +8789,6 @@
       "count": 1,
       "products": [
         "model:psu:1-atx3-gsk750-750w-full"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מטפרט טכני",
-      "count": 1,
-      "products": [
-        "model:psu:1000w-gaming-tuf-white-1000w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "הגנה",
-      "count": 1,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "טווח קלט AC",
-      "count": 1,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מתח פלט DC",
-      "count": 1,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תפוקה כוללת",
-      "count": 1,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "אביזרים",
-      "count": 1,
-      "products": [
-        "model:psu:1200g-gaming-modular-tuf-tuf-1200w"
       ]
     },
     {
@@ -11214,6 +9337,14 @@
     },
     {
       "category": "storage",
+      "label": "סוג זיכרון",
+      "count": 1,
+      "products": [
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "רכיב עבור",
       "count": 1,
       "products": [
@@ -11318,46 +9449,6 @@
     },
     {
       "category": "storage",
-      "label": "בקר שליטה",
-      "count": 1,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה מקסמלית",
-      "count": 1,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "סיבולת",
-      "count": 1,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "תוחלת חיים",
-      "count": 1,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "רעידות",
-      "count": 1,
-      "products": [
-        "model:storage:nv3-s-series-500gb-pcie4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "גורם צורה",
       "count": 1,
       "products": [
@@ -11375,6 +9466,14 @@
     {
       "category": "storage",
       "label": "ממדים",
+      "count": 1,
+      "products": [
+        "model:storage:p210-512gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "תאימות",
       "count": 1,
       "products": [
         "model:storage:p210-512gb-sata-25"
@@ -11446,6 +9545,14 @@
     },
     {
       "category": "storage",
+      "label": "צריכת חשמל",
+      "count": 1,
+      "products": [
+        "model:storage:sa53p-3840gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "חיבור",
       "count": 1,
       "products": [
@@ -11458,38 +9565,6 @@
       "count": 1,
       "products": [
         "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה רנדומלית 4K",
-      "count": 1,
-      "products": [
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה רנדומלית 4K",
-      "count": 1,
-      "products": [
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה Sequential",
-      "count": 1,
-      "products": [
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה Sequential",
-      "count": 1,
-      "products": [
-        "model:storage:ssd225s-ts250gssd225s-250gb-sata-25"
       ]
     },
     {

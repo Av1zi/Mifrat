@@ -1,25 +1,36 @@
 [
   {
     "score": 100,
-    "category": "storage",
-    "brand": "Kingston",
-    "listing_a": "1pc:174979",
-    "listing_b": "tms:SNV3S-2000G",
-    "title_a": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
-    "title_b": "Kingston 2TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
-    "match_text_a": "SNV3S-2000G SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
-    "match_text_b": "SNV3S-2000G Kingston 2TB SSD NV3 M.2 2280 PCIe 4.0 NVMe"
+    "category": "cpu",
+    "brand": "Intel",
+    "listing_a": "1pc:189994",
+    "listing_b": "tms:C245KT",
+    "title_a": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
+    "title_b": "Intel Core Ultra 5 245K / 1851 Tray",
+    "match_text_a": "C245KT Intel Core Ultra 5 245K 1851",
+    "match_text_b": "C245KT Intel Core Ultra 5 245K / 1851 Tray"
   },
   {
-    "score": 98,
-    "category": "case_fan",
+    "score": 100,
+    "category": "storage",
+    "brand": "Kingston",
+    "listing_a": "1pc:174980",
+    "listing_b": "tms:SNV3S-1000G",
+    "title_a": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 1TB SNV3S-1000G",
+    "title_b": "Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
+    "match_text_a": "SNV3S-1000G SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 1TB SNV3S-1000G",
+    "match_text_b": "SNV3S-1000G Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe"
+  },
+  {
+    "score": 97,
+    "category": "case",
     "brand": "Corsair",
-    "listing_a": "ksp:503012",
-    "listing_b": "ksp:503016",
-    "title_a": "מערך 3 מאווררים למארז Corsair iCUE LINK RX360 II RGB 360mm PWM - צבע לבן",
-    "title_b": "מערך 3 מאווררים למארז Corsair iCUE LINK RX360 II RGB 360mm PWM - צבע שחור",
-    "match_text_a": "503012 3 Corsair iCUE LINK RX360 II RGB 360mm PWM -",
-    "match_text_b": "503016 3 Corsair iCUE LINK RX360 II RGB 360mm PWM -"
+    "listing_a": "1pc:222407",
+    "listing_b": "1pc:222408",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB לבן",
+    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
+    "match_text_b": "222408 Corsair FRAME 4000D LCD RS ARGB"
   },
   {
     "score": 97,
@@ -33,59 +44,37 @@
     "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
   },
   {
-    "score": 97,
-    "category": "gpu",
-    "brand": "ASUS",
-    "listing_a": "ksp:435010",
-    "listing_b": "ksp:435011",
-    "title_a": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6 - צבע שחור",
-    "title_b": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6 - צבע לבן",
-    "match_text_a": "435010 ASUS Dual Radeon RX 9060 XT 16GB GDDR6 -",
-    "match_text_b": "435011 ASUS Dual Radeon RX 9060 XT 16GB GDDR6 -"
-  },
-  {
-    "score": 94,
-    "category": "case",
-    "brand": "ASUS",
-    "listing_a": "ksp:395955",
-    "listing_b": "ksp:506575",
-    "title_a": "מארז Mid Tower ללא ספק Asus ProArt PA401 Wood Edition Metal - צבע שחור",
-    "title_b": "מציאון ועודפים - מארז Mid Tower ללא ספק Asus ProArt PA401 Wood Edition Metal - צבע שחור",
-    "match_text_a": "395955 Mid Tower Asus ProArt PA401 Wood Edition Metal -",
-    "match_text_b": "506575 - Mid Tower Asus ProArt PA401 Wood Edition Metal -"
+    "score": 93,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:112622",
+    "listing_b": "tms:100-000001905",
+    "title_a": "מעבד AMD Ryzen 5 5500 AM4 Tray צבע שחור",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
     "score": 93,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000000050",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 3500 AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000000050 AMD Ryzen 5 3500 AM4 Tray"
+    "listing_a": "tms:100-000000457",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 5500 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
-    "score": 92,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-100000065",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 5600X AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-100000065 AMD Ryzen 5 5600X AM4 Tray"
-  },
-  {
-    "score": 92,
-    "category": "aio",
-    "brand": "Corsair",
-    "listing_a": "ksp:334142",
-    "listing_b": "ksp:503065",
-    "title_a": "קירור נוזלי למעבד Corsair iCUE LINK Titan RGB RX AIO 360mm - צבע לבן",
-    "title_b": "קירור נוזלי למעבד Corsair iCUE LINK Titan II RGB RX AIO 360mm - צבע שחור",
-    "match_text_a": "334142 Corsair iCUE LINK Titan RGB RX AIO 360mm -",
-    "match_text_b": "503065 Corsair iCUE LINK Titan II RGB RX AIO 360mm -"
+    "score": 93,
+    "category": "storage",
+    "brand": "Kingston",
+    "listing_a": "ivory:107886",
+    "listing_b": "tms:SNV3S-1000G",
+    "title_a": "כונן Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
+    "title_b": "Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
+    "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
+    "match_text_b": "SNV3S-1000G Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe"
   },
   {
     "score": 92,
@@ -102,12 +91,23 @@
     "score": 91,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000000457",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 5500 AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000000457 AMD Ryzen 5 5500 AM4 Tray"
+    "listing_a": "1pc:92773",
+    "listing_b": "tms:100-000001905",
+    "title_a": "מעבד AMD Ryzen 5 3500 AM4 Tray צבע שקוף",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 91,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000050",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 3500 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
     "score": 91,
@@ -124,23 +124,89 @@
     "score": 90,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000000159",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 3 3300X AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000000159 AMD Ryzen 3 3300X AM4 Tray"
+    "listing_a": "1pc:154854",
+    "listing_b": "tms:100-000001905",
+    "title_a": "מעבד AMD Ryzen 5 7500F AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000597 AMD Ryzen 5 7500F AM5 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:215496",
+    "listing_b": "tms:100-000001905",
+    "title_a": "מעבד AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
     "score": 90,
     "category": "cpu",
     "brand": "AMD",
     "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000001504",
+    "listing_b": "tms:100-000001905",
     "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
     "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000158",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 3500X AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000597",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 7500F AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000597 AMD Ryzen 5 7500F AM5 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001406",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 9500F AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000001406 AMD Ryzen 5 9500F AM5 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001504",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001905",
+    "listing_b": "tms:100-100000065",
+    "title_a": "AMD Ryzen 5 5500F AM4 Tray",
+    "title_b": "AMD Ryzen 5 5600X AM4 Tray",
+    "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_b": "100-100000065 AMD Ryzen 5 5600X AM4 Tray"
   },
   {
     "score": 90,
@@ -155,58 +221,91 @@
   },
   {
     "score": 89,
-    "category": "gpu",
-    "brand": "ASUS",
-    "listing_a": "1pc:206067",
-    "listing_b": "ksp:435010",
-    "title_a": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6 בצבע לבן",
-    "title_b": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6 - צבע שחור",
-    "match_text_a": "90YV0LG3-M0NA00 ASUS Dual Radeon RX 9060 XT 16GB GDDR6",
-    "match_text_b": "435010 ASUS Dual Radeon RX 9060 XT 16GB GDDR6 -"
-  },
-  {
-    "score": 89,
-    "category": "gpu",
-    "brand": "ASUS",
-    "listing_a": "ivory:175549",
-    "listing_b": "ksp:435010",
-    "title_a": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6",
-    "title_b": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6 - צבע שחור",
-    "match_text_a": "90YV0LG2-M0NA00 ASUS Dual Radeon RX 9060 XT 16GB GDDR6",
-    "match_text_b": "435010 ASUS Dual Radeon RX 9060 XT 16GB GDDR6 -"
+    "category": "case",
+    "brand": "Corsair",
+    "listing_a": "1pc:214252",
+    "listing_b": "1pc:222407",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
+    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "match_text_a": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium",
+    "match_text_b": "222407 Corsair FRAME 4000D LCD RS ARGB"
   },
   {
     "score": 89,
     "category": "case",
-    "brand": "ASUS",
-    "listing_a": "ksp:392918",
-    "listing_b": "ksp:511473",
-    "title_a": "מארז ללא ספק Asus A23 PLUS ARGB Micro ATX - צבע שחור",
-    "title_b": "מציאון ועודפים - מארז ללא ספק Asus A23 PLUS ARGB Micro ATX - צבע שחור",
-    "match_text_a": "392918 Asus A23 PLUS ARGB Micro ATX -",
-    "match_text_b": "511473 - Asus A23 PLUS ARGB Micro ATX -"
+    "brand": "Corsair",
+    "listing_a": "1pc:214253",
+    "listing_b": "1pc:222407",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
+    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "match_text_a": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB Premium",
+    "match_text_b": "222407 Corsair FRAME 4000D LCD RS ARGB"
+  },
+  {
+    "score": 89,
+    "category": "case",
+    "brand": "Corsair",
+    "listing_a": "1pc:222407",
+    "listing_b": "ivory:157417",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "title_b": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע שחור",
+    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
+    "match_text_b": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB"
+  },
+  {
+    "score": 89,
+    "category": "case",
+    "brand": "Corsair",
+    "listing_a": "1pc:222407",
+    "listing_b": "ivory:157423",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "title_b": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע לבן",
+    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
+    "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB"
+  },
+  {
+    "score": 89,
+    "category": "case",
+    "brand": "Corsair",
+    "listing_a": "1pc:222407",
+    "listing_b": "tms:CC-9011326-WW",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - Black",
+    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
+    "match_text_b": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB Premium - Black"
+  },
+  {
+    "score": 89,
+    "category": "case",
+    "brand": "Corsair",
+    "listing_a": "1pc:222407",
+    "listing_b": "tms:CC-9011327-WW",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
+    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
+    "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
   },
   {
     "score": 88,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000000927",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 5600 AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000000927 AMD Ryzen 5 5600 AM4 Tray"
+    "listing_a": "1pc:163368",
+    "listing_b": "tms:100-000001905",
+    "title_a": "מעבד AMD Ryzen 5 5600 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000927 AMD Ryzen 5 5600 AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
     "score": 88,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000001488",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 5600GT AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000001488 AMD Ryzen 5 5600GT AM4 Tray"
+    "listing_a": "tms:100-000000927",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 5600 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000000927 AMD Ryzen 5 5600 AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
     "score": 88,
@@ -267,6 +366,17 @@
     "score": 88,
     "category": "case",
     "brand": "Corsair",
+    "listing_a": "1pc:222407",
+    "listing_b": "1pc:222419",
+    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
+    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
+    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
+  },
+  {
+    "score": 88,
+    "category": "case",
+    "brand": "Corsair",
     "listing_a": "1pc:222418",
     "listing_b": "ivory:157417",
     "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB שחור",
@@ -295,39 +405,6 @@
     "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB – צבע לבן",
     "match_text_a": "222418 Corsair FRAME 4000D RS ARGB",
     "match_text_b": "CC-9011297-WW Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222418",
-    "listing_b": "ksp:387614",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB שחור",
-    "title_b": "מארז ללא ספק Corsair 4000D RS FRAME ARGB Tempered Glass Mid Tower ATX - צבע שחור",
-    "match_text_a": "222418 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "387614 Corsair 4000D RS FRAME ARGB Tempered Glass Mid Tower ATX -"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222418",
-    "listing_b": "ksp:448641",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB שחור",
-    "title_b": "מארז ללא ספק Corsair 4000D LCD RS FRAME ARGB Tempered Glass Mid Tower ATX - צבע שחור",
-    "match_text_a": "222418 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "448641 Corsair 4000D LCD RS FRAME ARGB Tempered Glass Mid Tower ATX -"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222418",
-    "listing_b": "ksp:448674",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB שחור",
-    "title_b": "מארז ללא ספק Corsair 4000D LCD RS FRAME ARGB Tempered Glass Mid Tower ATX - צבע לבן",
-    "match_text_a": "222418 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "448674 Corsair 4000D LCD RS FRAME ARGB Tempered Glass Mid Tower ATX -"
   },
   {
     "score": 88,
@@ -394,28 +471,6 @@
     "title_b": "קירור נוזלי Corsair NAUTILUS II 360 RS ARGB בגודל 360mm שחור",
     "match_text_a": "222392 Corsair NAUTILUS 360 RS ARGB",
     "match_text_b": "CW-9061049-WW Corsair NAUTILUS II 360 RS ARGB 360mm"
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "manual:accessories:ksp-299721-ksp-396383",
-    "category": "accessories",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:396383",
-        "vendor_sku": "396383",
-        "title": "מציאון ועודפים - ערכת כבלים Corsair iCUE LINK Cable Kit",
-        "price": 106,
-        "alias_of": "ksp:299721"
-      },
-      {
-        "listing_key": "ksp:299721",
-        "vendor_sku": "299721",
-        "title": "ערכת כבלים Corsair iCUE LINK Cable Kit",
-        "price": 139
-      }
-    ]
   },
   {
     "kind": "duplicate_vendor",
@@ -507,28 +562,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "manual:case:ksp-483224-ksp-483225",
-    "category": "case",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:483224",
-        "vendor_sku": "483224",
-        "title": "מארז ללא ספק Asus ProArt PA602 Wood Edition Retro Brown Tempered Glass Panel Mid Tower - צבע אגוז",
-        "price": 1199
-      },
-      {
-        "listing_key": "ksp:483225",
-        "vendor_sku": "483225",
-        "title": "מארז ללא ספק Asus ProArt PA602 Wood Edition Retro Brown Metal Panel Mid Tower - צבע אגוז",
-        "price": 1199,
-        "alias_of": "ksp:483224"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "manual:psu:1pc-206390-1pc-222424",
     "category": "psu",
     "vendor": "1pc",
@@ -568,28 +601,6 @@
         "title": "ספק כוח Corsair CX650 80 PLUS Bronze - 650W",
         "price": 356,
         "alias_of": "1pc:161889"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:aio:240-iii-rog-ryuo-240mm-white",
-    "category": "aio",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:475172",
-        "vendor_sku": "475172",
-        "title": "מציאון ועודפים - קירור נוזלי למעבד ASUS ROG Ryuo III 240 ARGB - מהדורה לבנה",
-        "price": 699,
-        "alias_of": "ksp:260027"
-      },
-      {
-        "listing_key": "ksp:260027",
-        "vendor_sku": "260027",
-        "title": "קירור נוזלי למעבד ASUS ROG Ryuo III 240 ARGB - מהדורה לבנה",
-        "price": 1075
       }
     ]
   },
@@ -678,27 +689,6 @@
         "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN RX 360 LCD שחור",
         "price": 1131,
         "alias_of": "1pc:175129"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:aio:360-iii-lc-rog-strix-360mm-black",
-    "category": "aio",
-    "vendor": "ksp",
-    "collapsed": false,
-    "offers": [
-      {
-        "listing_key": "ksp:471596",
-        "vendor_sku": "471596",
-        "title": "קירור נוזלי למעבד Asus ROG STRIX LC III 360 - צבע שחור",
-        "price": 990
-      },
-      {
-        "listing_key": "ksp:327106",
-        "vendor_sku": "327106",
-        "title": "קירור נוזלי למעבד Asus ROG STRIX LC III 360 ARGB - שחור",
-        "price": 1090
       }
     ]
   },
@@ -813,28 +803,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:case_fan:icue-link-lx120-pwm-120mm-rgb-white",
-    "category": "case_fan",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:477113",
-        "vendor_sku": "477113",
-        "title": "מציאון ועודפים - מאוורר למארז עם בקר תאורה Corsair iCUE LINK  LX120 RGB 120mm PWM - צבע לבן",
-        "price": 125,
-        "alias_of": "ksp:360307"
-      },
-      {
-        "listing_key": "ksp:360307",
-        "vendor_sku": "360307",
-        "title": "מאוורר למארז עם בקר תאורה Corsair iCUE LINK  LX120 RGB 120mm PWM - צבע לבן",
-        "price": 159
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:cooler_air:120-120mm-1550rpm-17cfm-245w-66-argb-assassin-burst-tdp-120mm",
     "category": "cooler_air",
     "vendor": "yahav",
@@ -874,28 +842,6 @@
         "vendor_sku": "BK043",
         "title": "קירור אוויר למעבד חברת Be Quiet דגם Pure Rock 3 Pro Black LX ARGB BK043 2X120MM 250W TDP 2000RPM 61.8CFM",
         "price": 320
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:cooler_air:50-freezer-tr-120mm",
-    "category": "cooler_air",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:398280",
-        "vendor_sku": "398280",
-        "title": "מציאון ועודפים - קירור למעבד Arctic Freezer 50 TR",
-        "price": 189,
-        "alias_of": "ksp:76468"
-      },
-      {
-        "listing_key": "ksp:76468",
-        "vendor_sku": "76468",
-        "title": "קירור למעבד Arctic Freezer 50 TR",
-        "price": 229
       }
     ]
   },
@@ -1055,57 +1001,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:gpu:lp-o6g-rtx3050-6gb",
-    "category": "gpu",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:311371",
-        "vendor_sku": "311371",
-        "title": "כרטיס מסך ASUS DUAL RTX 3050 OC 6GB GDDR6 DUAL-RTX3050-O6G",
-        "price": 969
-      },
-      {
-        "listing_key": "ksp:311308",
-        "vendor_sku": "311308",
-        "title": "כרטיס מסך ASUS DUAL RTX 3050 LP BRK OC 6GB GDDR6 RTX3050-O6G-LP",
-        "price": 999,
-        "alias_of": "ksp:311371"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:memory:2x16gb-cl32-m5-ripjaws-32gb-x2-4800mhz-cl32-rgb-black-dimm",
-    "category": "memory",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:313433",
-        "vendor_sku": "313433",
-        "title": "זיכרון למחשב G.Skill Ripjaws M5 RGB 2x16GB DDR5 6000Mhz CL32 - צבע שחור",
-        "price": 2450
-      },
-      {
-        "listing_key": "ksp:497417",
-        "vendor_sku": "497417",
-        "title": "מציאון ועודפים - זיכרון למחשב G.Skill Ripjaws M5 RGB 2x16GB DDR5 6400Mhz CL32 - צבע שחור",
-        "price": 2490,
-        "alias_of": "ksp:313433"
-      },
-      {
-        "listing_key": "ksp:313461",
-        "vendor_sku": "313461",
-        "title": "זיכרון למחשב G.Skill Ripjaws M5 RGB 2x16GB DDR5 6400Mhz CL32 - צבע שחור",
-        "price": 2830,
-        "alias_of": "ksp:313433"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:memory:2x64gb-beast-cl36-dram-fury-module-128gb-x2-5600mhz-cl36-rgb",
     "category": "memory",
     "vendor": "yahav",
@@ -1150,45 +1045,22 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:motherboard:aero-wood-x3d-x870e-atx",
-    "category": "motherboard",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:491368",
-        "vendor_sku": "491368",
-        "title": "לוח אם GIGABYTE X870E AERO X3D WOOD AM5 DDR5",
-        "price": 1760
-      },
-      {
-        "listing_key": "ksp:491372",
-        "vendor_sku": "491372",
-        "title": "לוח אם GIGABYTE X870E AORUS MASTER X3D AM5 DDR5",
-        "price": 2195,
-        "alias_of": "ksp:491368"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:motherboard:ak-eg-h110m-microatx",
     "category": "motherboard",
     "vendor": "tms",
-    "collapsed": true,
+    "collapsed": false,
     "offers": [
       {
         "listing_key": "tms:AKH110MEG",
         "vendor_sku": "AKH110MEG",
         "title": "ARKTEK H110M EG",
-        "price": 242
+        "price": 291
       },
       {
         "listing_key": "tms:AK-H110MEG",
         "vendor_sku": "AK-H110MEG",
         "title": "ARKTEK AK-H110M EG",
-        "price": 296,
-        "alias_of": "tms:AKH110MEG"
+        "price": null
       }
     ]
   },
@@ -1216,89 +1088,45 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:motherboard:b760-g-gaming-rog-strix-wifi-microatx",
-    "category": "motherboard",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:506598",
-        "vendor_sku": "506598",
-        "title": "מציאון ועודפים - לוח אם ASUS ROG STRIX B760-G Gaming WIFI LGA1700 Intel B760 DDR5",
-        "price": 849,
-        "alias_of": "ksp:277270"
-      },
-      {
-        "listing_key": "ksp:277270",
-        "vendor_sku": "277270",
-        "title": "לוח אם ASUS ROG STRIX B760-G Gaming WIFI LGA1700 Intel B760 DDR5",
-        "price": 1019
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:motherboard:h610m-k-prime-microatx",
-    "category": "motherboard",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:497448",
-        "vendor_sku": "497448",
-        "title": "מציאון ועודפים - לוח אם Asus PRIME H610M-K LGA1700 H610 DDR5",
-        "price": 339,
-        "alias_of": "ksp:355804"
-      },
-      {
-        "listing_key": "ksp:355804",
-        "vendor_sku": "355804",
-        "title": "לוח אם Asus PRIME H610M-K LGA1700 H610 DDR5",
-        "price": 369
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:psu:1200p3-gaming-rog-thor-1200w-black",
+    "product_id": "model:psu:fully-modular-rm1000x-shift-1000w-full-black",
     "category": "psu",
-    "vendor": "ksp",
+    "vendor": "1pc",
     "collapsed": true,
     "offers": [
       {
-        "listing_key": "ksp:506570",
-        "vendor_sku": "506570",
-        "title": "מציאון ועודפים - ספק כוח מודולרי Asus ROG Thor 1200W Platinum III - צבע שחור",
-        "price": 1250,
-        "alias_of": "ksp:403810"
+        "listing_key": "1pc:212368",
+        "vendor_sku": "CP-9020300-EU",
+        "title": "ספק כוח Corsair RM1000x SHIFT 1000W 80+ Gold מודולרי מלא",
+        "price": 754
       },
       {
-        "listing_key": "ksp:403810",
-        "vendor_sku": "403810",
-        "title": "ספק כוח מודולרי Asus ROG Thor 1200W Platinum III - צבע שחור",
-        "price": 1990
+        "listing_key": "1pc:215463",
+        "vendor_sku": "215463",
+        "title": "ספק כוח Corsair RM1000x Shift 80 PLUS Gold Fully Modular ATX בצבע שחור",
+        "price": 963,
+        "alias_of": "1pc:212368"
       }
     ]
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:psu:hx1000i-1000w-full-black",
+    "product_id": "model:psu:fully-modular-rm850x-shift-850w-full-black",
     "category": "psu",
-    "vendor": "ksp",
+    "vendor": "1pc",
     "collapsed": true,
     "offers": [
       {
-        "listing_key": "ksp:444809",
-        "vendor_sku": "444809",
-        "title": "מציאון ועודפים - ספק כוח מודולרי Corsair HX1000i 1000W Platinum Modular ATX",
-        "price": 899,
-        "alias_of": "ksp:278760"
+        "listing_key": "1pc:212367",
+        "vendor_sku": "CP-9020299-EU",
+        "title": "ספק כוח Corsair RM850x SHIFT 850W 80+ Gold מודולרי מלא",
+        "price": 661
       },
       {
-        "listing_key": "ksp:278760",
-        "vendor_sku": "278760",
-        "title": "ספק כוח מודולרי Corsair HX1000i 1000W Platinum Modular ATX",
-        "price": 1115
+        "listing_key": "1pc:215462",
+        "vendor_sku": "215462",
+        "title": "ספק כוח Corsair RM850x Shift 80 PLUS Gold Fully Modular ATX בצבע שחור",
+        "price": 793,
+        "alias_of": "1pc:212367"
       }
     ]
   },
@@ -1321,72 +1149,6 @@
         "title": "ספק כוח CORSAIR RM1000e מודולרי מלא בצבע לבן",
         "price": 793,
         "alias_of": "1pc:206389"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:psu:rm1000x-shift-1000w-full-black",
-    "category": "psu",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:212368",
-        "vendor_sku": "CP-9020300-EU",
-        "title": "ספק כוח Corsair RM1000x SHIFT 1000W 80+ Gold מודולרי מלא",
-        "price": 754
-      },
-      {
-        "listing_key": "1pc:215463",
-        "vendor_sku": "215463",
-        "title": "ספק כוח Corsair RM1000x Shift 80 PLUS Gold Fully Modular ATX בצבע שחור",
-        "price": 963,
-        "alias_of": "1pc:212368"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:psu:rm850x-shift-850w-full-black",
-    "category": "psu",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:212367",
-        "vendor_sku": "CP-9020299-EU",
-        "title": "ספק כוח Corsair RM850x SHIFT 850W 80+ Gold מודולרי מלא",
-        "price": 661
-      },
-      {
-        "listing_key": "1pc:215462",
-        "vendor_sku": "215462",
-        "title": "ספק כוח Corsair RM850x Shift 80 PLUS Gold Fully Modular ATX בצבע שחור",
-        "price": 793,
-        "alias_of": "1pc:212367"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:psu:sf850-850w-full-black",
-    "category": "psu",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:415721",
-        "vendor_sku": "415721",
-        "title": "מציאון ועודפים - ספק כוח מודולרי Corsair SF850 850W 80 PLUS Platinum 10cm Fan Fully Modular SFX",
-        "price": 699,
-        "alias_of": "ksp:348248"
-      },
-      {
-        "listing_key": "ksp:348248",
-        "vendor_sku": "348248",
-        "title": "ספק כוח מודולרי Corsair SF850 850W 80 PLUS Platinum 10cm Fan Fully Modular SFX",
-        "price": 899
       }
     ]
   },
@@ -1431,28 +1193,6 @@
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
         "price": 3236,
         "alias_of": "1pc:216257"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:storage:ai238-1000gb-sata-25",
-    "category": "storage",
-    "vendor": "ksp",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "ksp:491918",
-        "vendor_sku": "491918",
-        "title": "כונן SSD SATA III פנימי בגודל ''2.5 דגם AI238 מבית AGI - נפח אחסון 1TB",
-        "price": 439
-      },
-      {
-        "listing_key": "ksp:379614",
-        "vendor_sku": "379614",
-        "title": "כונן  SSD SATA III פנימי בגודל ''2.5 דגם AI238 מבית AGI - נפח אחסון 1TB",
-        "price": 719,
-        "alias_of": "ksp:491918"
       }
     ]
   },
@@ -1651,29 +1391,6 @@
     "model_code": "240-coreliquid-e240-mag"
   },
   {
-    "kind": "identity_merge",
-    "category": "aio",
-    "product_id": "model:aio:240-freezer-iii-liquid-pro-240mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:135489",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00178A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | רדיאטור באורך 240 מ\"מ | מאוורר VRM ללוח האם | צבע שחור",
-        "price": 345
-      },
-      {
-        "listing_key": "ksp:405984",
-        "vendor": "ksp",
-        "vendor_sku": "405984",
-        "title": "קירור נוזלי למעבד Arctic Liquid Freezer III Pro 240 - צבע שחור",
-        "price": 349
-      }
-    ],
-    "model_code": "240-freezer-iii-liquid-pro"
-  },
-  {
     "kind": "variant_conflict",
     "category": "aio",
     "product_id": "model:aio:240-freezer-iii-liquid-pro-240mm-black",
@@ -1685,13 +1402,6 @@
         "vendor_sku": "ACFRE00178A",
         "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | רדיאטור באורך 240 מ\"מ | מאוורר VRM ללוח האם | צבע שחור",
         "price": 345
-      },
-      {
-        "listing_key": "ksp:405984",
-        "vendor": "ksp",
-        "vendor_sku": "405984",
-        "title": "קירור נוזלי למעבד Arctic Liquid Freezer III Pro 240 - צבע שחור",
-        "price": 349
       }
     ],
     "model_code": "240-freezer-iii-liquid-pro",
@@ -2413,29 +2123,6 @@
     "manufacturer_pn": []
   },
   {
-    "kind": "identity_merge",
-    "category": "aio",
-    "product_id": "model:aio:coreliquid-i360-mag-360mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:188735",
-        "vendor": "1pc",
-        "vendor_sku": "188735",
-        "title": "קירור נוזלי MSI MAG CORELIQUID I360 ARGB בצבע לבן",
-        "price": 738
-      },
-      {
-        "listing_key": "ksp:342638",
-        "vendor": "ksp",
-        "vendor_sku": "342638",
-        "title": "קירור נוזלי למעבד MSI MAG CORELIQUID I360 - לבן",
-        "price": 559
-      }
-    ],
-    "model_code": "coreliquid-i360-mag"
-  },
-  {
     "kind": "variant_conflict",
     "category": "aio",
     "product_id": "model:aio:flux-pl360-360mm-black",
@@ -2927,29 +2614,6 @@
     "manufacturer_pn": []
   },
   {
-    "kind": "identity_merge",
-    "category": "case",
-    "product_id": "model:case:2800x-argb-r-rs-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:176272",
-        "vendor": "ivory",
-        "vendor_sku": "CC-9011347-WW",
-        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX שחור",
-        "price": 289
-      },
-      {
-        "listing_key": "ksp:492608",
-        "vendor": "ksp",
-        "vendor_sku": "492608",
-        "title": "מארז ללא ספק Corsair 2800X RS-R Tempered Glass ARGB Micro ATX - צבע שחור",
-        "price": 289
-      }
-    ],
-    "model_code": "2800x-argb-r-rs"
-  },
-  {
     "kind": "variant_conflict",
     "category": "case",
     "product_id": "model:case:2u-case-performance-rackmount",
@@ -3064,13 +2728,6 @@
         "vendor_sku": "CC-9011296-WW",
         "title": "מארז גיימינג מודולרי CORSAIR FRAME 4000D RS ARGB בגודל Mid-Tower",
         "price": 648
-      },
-      {
-        "listing_key": "ksp:387614",
-        "vendor": "ksp",
-        "vendor_sku": "387614",
-        "title": "מארז ללא ספק Corsair 4000D RS FRAME ARGB Tempered Glass Mid Tower ATX - צבע שחור",
-        "price": 349
       },
       {
         "listing_key": "tms:CC-9011296-WW",
@@ -3444,13 +3101,6 @@
         "vendor": "ivory",
         "vendor_sku": "CC-9011308-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS – פס תאורה ARGB – צבע לבן",
-        "price": 440
-      },
-      {
-        "listing_key": "ksp:431457",
-        "vendor": "ksp",
-        "vendor_sku": "431457",
-        "title": "מארז ללא ספק Corsair 5000D RS ATX Mid-Tower - צבע לבן",
         "price": 440
       },
       {
@@ -4217,67 +3867,6 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:airflow-rs-warthog-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:176281",
-        "vendor": "ivory",
-        "vendor_sku": "CC-9011351-WW",
-        "title": "מארז מחשב Corsair WARTHOG RS Airflow שחור",
-        "price": 789
-      },
-      {
-        "listing_key": "ksp:500288",
-        "vendor": "ksp",
-        "vendor_sku": "500288",
-        "title": "מארז ללא ספק Corsair Warthog RS Airflow ATX Mid-Tower - צבע Olive Drab",
-        "price": 789
-      }
-    ],
-    "model_code": "airflow-rs-warthog"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:ap303-prime-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471840",
-        "vendor": "ksp",
-        "vendor_sku": "471840",
-        "title": "מארז ללא ספק Asus Prime AP303 Mesh Panel Micro-ATX - צבע שחור",
-        "price": 489
-      }
-    ],
-    "model_code": "ap303-prime",
-    "manufacturer_pn": [
-      "90DC00V0B39000"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:ap303-prime-black-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471842",
-        "vendor": "ksp",
-        "vendor_sku": "471842",
-        "title": "מארז ללא ספק Asus Prime AP303 Tempered Glass Panel Micro-ATX - צבע שחור",
-        "price": 489
-      }
-    ],
-    "model_code": "ap303-prime",
-    "manufacturer_pn": [
-      "90DC00V0B39010"
-    ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
     "product_id": "model:case:argb-chimera-tg-black",
     "vendor": "",
     "offers": [
@@ -4852,44 +4441,6 @@
     "model_code": "flux-white"
   },
   {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:glass-pa401-panel-proart-tempered-wood-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:395986",
-        "vendor": "ksp",
-        "vendor_sku": "395986",
-        "title": "מארז Mid Tower ללא ספק Asus ProArt PA401 Wood Edition Tempered Glass Panel - צבע שחור",
-        "price": 699
-      }
-    ],
-    "model_code": "glass-pa401-panel-proart-tempered-wood",
-    "manufacturer_pn": [
-      "90DC00M0B39000"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:glass-pa401-panel-proart-tempered-wood",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:482946",
-        "vendor": "ksp",
-        "vendor_sku": "482946",
-        "title": "מארז Mid Tower ללא ספק Asus ProArt PA401 Wood Edition Tempered Glass Panel - צבע בז'",
-        "price": 699
-      }
-    ],
-    "model_code": "glass-pa401-panel-proart-tempered-wood",
-    "manufacturer_pn": [
-      "90DC00M7B39010"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:isk110-u3-vesa-black",
@@ -4979,44 +4530,6 @@
     ],
     "model_code": "m10-tl-vision",
     "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:metal-pa401-panel-proart-wood-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:472465",
-        "vendor": "ksp",
-        "vendor_sku": "472465",
-        "title": "מארז ללא ספק Asus ProArt PA401 Wood Edition Metal Panel ATX - צבע שחור",
-        "price": 699
-      }
-    ],
-    "model_code": "metal-pa401-panel-proart-wood",
-    "manufacturer_pn": [
-      "90DC00M0B39010"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:metal-pa401-panel-proart-wood",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:482954",
-        "vendor": "ksp",
-        "vendor_sku": "482954",
-        "title": "מארז ללא ספק Asus ProArt PA401 Wood Edition Metal Panel ATX - צבע בז'",
-        "price": 699
-      }
-    ],
-    "model_code": "metal-pa401-panel-proart-wood",
-    "manufacturer_pn": [
-      "90DC00M7B39020"
-    ]
   },
   {
     "kind": "identity_merge",
@@ -5313,44 +4826,6 @@
     ]
   },
   {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:pa602-proart-wood-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:396920",
-        "vendor": "ksp",
-        "vendor_sku": "396920",
-        "title": "מארז Mid Tower ללא ספק Asus ProArt PA602 Wood Edition Tempered Glass Panel - צבע שחור",
-        "price": 1250
-      }
-    ],
-    "model_code": "pa602-proart-wood",
-    "manufacturer_pn": [
-      "90DC00J0B09010"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:pa602-proart-wood-black-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:396930",
-        "vendor": "ksp",
-        "vendor_sku": "396930",
-        "title": "מארז Mid Tower ללא ספק Asus ProArt PA602 Wood Edition Metal - צבע שחור",
-        "price": 1250
-      }
-    ],
-    "model_code": "pa602-proart-wood",
-    "manufacturer_pn": [
-      "90DC00J0B09020"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:vx320-black",
@@ -5372,6 +4847,29 @@
       }
     ],
     "model_code": "vx320"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case_fan",
+    "product_id": "model:case_fan:0-75287-761345-9-f12-120mm-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:96015",
+        "vendor": "1pc",
+        "vendor_sku": "0-761345-75287-9",
+        "title": "מאוורר Antec F12 RGB מק\"ט: 0-761345-75287-9 בצבע RGB",
+        "price": 75
+      },
+      {
+        "listing_key": "tms:0-761345-75287-9",
+        "vendor": "tms",
+        "vendor_sku": "0-761345-75287-9",
+        "title": "מאוורר למארז Antec F12 RGB 120mm",
+        "price": 39
+      }
+    ],
+    "model_code": "0-75287-761345-9-f12"
   },
   {
     "kind": "identity_merge",
@@ -6074,29 +5572,6 @@
     ]
   },
   {
-    "kind": "identity_merge",
-    "category": "case_fan",
-    "product_id": "model:case_fan:f12-120mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:96015",
-        "vendor": "1pc",
-        "vendor_sku": "0-761345-75287-9",
-        "title": "מאוורר Antec F12 RGB מק\"ט: 0-761345-75287-9 בצבע RGB",
-        "price": 75
-      },
-      {
-        "listing_key": "tms:0-761345-75287-9",
-        "vendor": "tms",
-        "vendor_sku": "0-761345-75287-9",
-        "title": "מאוורר למארז Antec F12 RGB 120mm",
-        "price": 39
-      }
-    ],
-    "model_code": "f12"
-  },
-  {
     "kind": "variant_conflict",
     "category": "case_fan",
     "product_id": "model:case_fan:fan-nf-r8-redux-80mm-grey",
@@ -6170,6 +5645,29 @@
       }
     ],
     "model_code": "fan-p12r-pwm-reverse"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-p14-pwm-140mm-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:172032",
+        "vendor": "1pc",
+        "vendor_sku": "0-761345-40038-1",
+        "title": "מאוורר קירור למארז Antec P14 ARGB בגודל 140mm בצבע שחור.",
+        "price": 56
+      },
+      {
+        "listing_key": "tms:0-761345-40038-1",
+        "vendor": "tms",
+        "vendor_sku": "0-761345-40038-1",
+        "title": "Antec P14 ARGB 140mm PWM Fan",
+        "price": null
+      }
+    ],
+    "model_code": "fan-p14-pwm"
   },
   {
     "kind": "variant_conflict",
@@ -6274,52 +5772,6 @@
     "manufacturer_pn": [
       "CO9050078WW"
     ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case_fan",
-    "product_id": "model:case_fan:p14-140mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:172032",
-        "vendor": "1pc",
-        "vendor_sku": "0-761345-40038-1",
-        "title": "מאוורר קירור למארז Antec P14 ARGB בגודל 140mm בצבע שחור.",
-        "price": 56
-      },
-      {
-        "listing_key": "tms:0-761345-40038-1",
-        "vendor": "tms",
-        "vendor_sku": "0-761345-40038-1",
-        "title": "Antec P14 ARGB 140mm PWM Fan",
-        "price": null
-      }
-    ],
-    "model_code": "p14"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case_fan",
-    "product_id": "model:case_fan:p9-silent-92mm-1-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:163507",
-        "vendor": "ivory",
-        "vendor_sku": "ACFAN00297A",
-        "title": "מאוורר למארז 9.2 ס''מ ARCTIC P9 Silent – צבע שחור",
-        "price": 24
-      },
-      {
-        "listing_key": "ksp:382911",
-        "vendor": "ksp",
-        "vendor_sku": "382911",
-        "title": "מאוורר למארז Arctic P9 Silent 92mm - צבע שחור",
-        "price": 24
-      }
-    ],
-    "model_code": "p9-silent"
   },
   {
     "kind": "identity_merge",
@@ -6452,52 +5904,6 @@
     "manufacturer_pn": [
       "BK004"
     ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:36-a-freezer-159mm-120mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:89655",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00124A",
-        "title": "קירור למעבד ARCTIC Freezer 36 A-RGB (Black) - בצבע שחור",
-        "price": 190
-      },
-      {
-        "listing_key": "ksp:304064",
-        "vendor": "ksp",
-        "vendor_sku": "304064",
-        "title": "קירור למעבד Arctic Freezer 36 A-RGB - שחור",
-        "price": 190
-      }
-    ],
-    "model_code": "36-a-freezer"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:36-a-freezer-159mm-120mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:89658",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00125A",
-        "title": "קירור למעבד ARCTIC Freezer 36 A-RGB (White) - בצבע לבן",
-        "price": 190
-      },
-      {
-        "listing_key": "ksp:304082",
-        "vendor": "ksp",
-        "vendor_sku": "304082",
-        "title": "קירור למעבד Arctic Freezer 36 A-RGB - לבן",
-        "price": 190
-      }
-    ],
-    "model_code": "36-a-freezer"
   },
   {
     "kind": "identity_merge",
@@ -6755,13 +6161,6 @@
         "vendor_sku": "NH-P1",
         "title": "קירור פסיבי למעבד Noctua NH-P1",
         "price": 466
-      },
-      {
-        "listing_key": "ksp:276081",
-        "vendor": "ksp",
-        "vendor_sku": "276081",
-        "title": "קירור פסיבי למעבד Noctua NH-P1",
-        "price": 249
       }
     ],
     "model_code": "nh-p1"
@@ -6903,6 +6302,52 @@
       }
     ],
     "model_code": "10700k"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:10700kf",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:75712",
+        "vendor": "1pc",
+        "vendor_sku": "C10700KFB",
+        "title": "מעבד Intel Core i7 10700KF צבע אריזת קופסה",
+        "price": 889
+      },
+      {
+        "listing_key": "tms:C10700KFB",
+        "vendor": "tms",
+        "vendor_sku": "C10700KFB",
+        "title": "Intel Core i7 10700KF / 1200 Box",
+        "price": 791
+      }
+    ],
+    "model_code": "10700kf"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:10700kf-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:129785",
+        "vendor": "1pc",
+        "vendor_sku": "C10700KFT",
+        "title": "מעבד Intel Core i7 10700KF צבע טריי",
+        "price": 932
+      },
+      {
+        "listing_key": "tms:C10700KFT",
+        "vendor": "tms",
+        "vendor_sku": "C10700KFT",
+        "title": "Intel Core i7 10700KF / 1200 Tray",
+        "price": 769
+      }
+    ],
+    "model_code": "10700kf"
   },
   {
     "kind": "identity_merge",
@@ -7196,84 +6641,9 @@
         "vendor_sku": "I7-14700KB",
         "title": "מעבד Intel Core i7-14700K up to 5.50GHz 33MB Cache Raptor Lake Box",
         "price": 1670
-      },
-      {
-        "listing_key": "ksp:280956",
-        "vendor": "ksp",
-        "vendor_sku": "280956",
-        "title": "מעבד אינטל Intel Core i7 14700K 3.4GHz 33MB Cache s1700 - Box",
-        "price": 1670
       }
     ],
     "model_code": "14700k"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:corei914900k-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:8762",
-        "vendor": "yahav",
-        "vendor_sku": "CM8071505094017",
-        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i9 14900K Turbo 6Ghz 24MB Cache TRAY",
-        "price": 1890
-      },
-      {
-        "listing_key": "ksp:281032",
-        "vendor": "ksp",
-        "vendor_sku": "281032",
-        "title": "מעבד אינטל Intel Core i9 14900K 3.2GHz 36MB Cache s1700 - Tray",
-        "price": 1999
-      }
-    ],
-    "model_code": "14900k",
-    "manufacturer_pn": [
-      "CM8071505094017"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14900k-tray-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:80282",
-        "vendor": "ivory",
-        "vendor_sku": "I9-14900K",
-        "title": "מעבד Intel Core i9-14900K up to 5.60GHz 36MB Cache Raptor Lake Tray",
-        "price": 1999
-      }
-    ],
-    "model_code": "14900k",
-    "manufacturer_pn": [
-      "I914900K"
-    ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:14900kf",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:80279",
-        "vendor": "ivory",
-        "vendor_sku": "I9-14900KFB",
-        "title": "מעבד Intel Core i9-14900KF up to 5.60GHz 36MB Cache Raptor Lake Box",
-        "price": 1799
-      },
-      {
-        "listing_key": "ksp:280968",
-        "vendor": "ksp",
-        "vendor_sku": "280968",
-        "title": "מעבד אינטל Intel Core i9 14900KF 3.2GHz 36MB Cache s1700 - Box",
-        "price": 1799
-      }
-    ],
-    "model_code": "14900kf"
   },
   {
     "kind": "identity_merge",
@@ -7370,52 +6740,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:245k",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189994",
-        "vendor": "1pc",
-        "vendor_sku": "C245KT",
-        "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 984
-      },
-      {
-        "listing_key": "ksp:340388",
-        "vendor": "ksp",
-        "vendor_sku": "340388",
-        "title": "מעבד Intel Core Ultra 5 245K 24MB Cache LGA1851 - Box",
-        "price": 890
-      }
-    ],
-    "model_code": "245k"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:250kf",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:161233",
-        "vendor": "ivory",
-        "vendor_sku": "ULTRA-5-250KFB",
-        "title": "מעבד אינטל Intel Core Ultra 5 250KF | תדר עד 5.30GHz | זיכרון מטמון 30MB | ללא ליבה גרפית | אריזת Box",
-        "price": 970
-      },
-      {
-        "listing_key": "ksp:459096",
-        "vendor": "ksp",
-        "vendor_sku": "459096",
-        "title": "מעבד Intel Core Ultra 5 250KF Plus 5.3GHz 30MB Cache LGA1851 - Box",
-        "price": 970
-      }
-    ],
-    "model_code": "250kf"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:285-tray",
     "vendor": "",
     "offers": [
@@ -7485,6 +6809,29 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
+    "product_id": "model:cpu:3500x-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:92772",
+        "vendor": "1pc",
+        "vendor_sku": "100-000000158",
+        "title": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
+        "price": 325
+      },
+      {
+        "listing_key": "tms:100-000000158",
+        "vendor": "tms",
+        "vendor_sku": "100-000000158",
+        "title": "AMD Ryzen 5 3500X AM4 Tray",
+        "price": 233
+      }
+    ],
+    "model_code": "3500x"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
     "product_id": "model:cpu:5500-tray",
     "vendor": "",
     "offers": [
@@ -7507,7 +6854,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000457",
         "title": "AMD Ryzen 5 5500 AM4 Tray",
-        "price": 383
+        "price": 396
       }
     ],
     "model_code": "5500"
@@ -7683,13 +7030,6 @@
         "vendor_sku": "100-100000651POF",
         "title": "מעבד חברת AMD דגם Ryzen 7 5800X3D 10th Anniversary 3.4Ghz 4.5Ghz 96MB Cache AM4 BOX Thermal Solution not included",
         "price": 1450
-      },
-      {
-        "listing_key": "ksp:474265",
-        "vendor": "ksp",
-        "vendor_sku": "474265",
-        "title": "מעבד AMD Ryzen 7 5800X3D 3.4Ghz AM4 - Box כולל פד תרמי Carbice Ice Pad ייחודי למהדורת 10 שנים לתושבת AM4",
-        "price": 1540
       }
     ],
     "model_code": "5800x3d",
@@ -8019,29 +7359,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:8600g-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:9620",
-        "vendor": "yahav",
-        "vendor_sku": "100-000001237",
-        "title": "מעבד חברת AMD דגם Ryzen 5 8600G 6 Cores 12 Threads Max Boost Clock 5.0Ghz 16MB L3 Cache AM5 Tray",
-        "price": 960
-      },
-      {
-        "listing_key": "ksp:433343",
-        "vendor": "ksp",
-        "vendor_sku": "433343",
-        "title": "מעבד AMD Ryzen 5 8600G 4.3GHz AM5 - Tray",
-        "price": 699
-      }
-    ],
-    "model_code": "8600g"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:ryzen78700f-tray",
     "vendor": "",
     "offers": [
@@ -8064,13 +7381,6 @@
         "vendor": "ivory",
         "vendor_sku": "100-000001590",
         "title": "מעבד AMD Ryzen 7 8700F Tray",
-        "price": 670
-      },
-      {
-        "listing_key": "ksp:311714",
-        "vendor": "ksp",
-        "vendor_sku": "311714",
-        "title": "מעבד AMD Ryzen 7 8700F 4.1GHz AM5 - Tray",
         "price": 670
       }
     ],
@@ -8118,13 +7428,6 @@
         "vendor_sku": "221475",
         "title": "AMD Ryzen 5 9500F AM5 Tray",
         "price": 774
-      },
-      {
-        "listing_key": "ksp:417000",
-        "vendor": "ksp",
-        "vendor_sku": "417000",
-        "title": "מעבד AMD Ryzen 5 9500F 3.8GHz AM5 - Tray",
-        "price": 660
       }
     ],
     "model_code": "9500f"
@@ -8277,13 +7580,6 @@
         "price": 1590
       },
       {
-        "listing_key": "ksp:387026",
-        "vendor": "ksp",
-        "vendor_sku": "387026",
-        "title": "מעבד AMD Ryzen 9 9900X 4.4GHz AM5 - Tray",
-        "price": 1699
-      },
-      {
         "listing_key": "tms:100-000000662",
         "vendor": "tms",
         "vendor_sku": "100-000000662",
@@ -8370,29 +7666,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:9950x",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:105808",
-        "vendor": "ivory",
-        "vendor_sku": "100-100001277WOF",
-        "title": "מעבד AMD Ryzen 9 9950X Box",
-        "price": 2356
-      },
-      {
-        "listing_key": "ksp:327451",
-        "vendor": "ksp",
-        "vendor_sku": "327451",
-        "title": "מעבד AMD Ryzen 9 9950X 4.3GHz AM5 - Box",
-        "price": 2356
-      }
-    ],
-    "model_code": "9950x"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:9950x3d2-tray",
     "vendor": "",
     "offers": [
@@ -8428,56 +7701,6 @@
     "model_code": "9950x3d2"
   },
   {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:193818",
-        "vendor": "1pc",
-        "vendor_sku": "90YV0MH0-M0NA00",
-        "title": "כרטיס מסך ASUS Dual GeForce RTX 5060 Ti 16GB GDDR7 OC",
-        "price": 3984
-      },
-      {
-        "listing_key": "ivory:133836",
-        "vendor": "ivory",
-        "vendor_sku": "90YV0MH0-M0NA00",
-        "title": "כרטיס מסך ASUS Dual GeForce RTX 5060 Ti 16GB GDDR7 OC Edition",
-        "price": 3190
-      },
-      {
-        "listing_key": "tms:90YV0MH0-M0NA00",
-        "vendor": "tms",
-        "vendor_sku": "90YV0MH0-M0NA00",
-        "title": "Asus Dual RTX 5060 Ti 16GB GDDR7",
-        "price": 3825
-      }
-    ],
-    "model_code": "5060-dual-gddr7-oc-rtx-ti",
-    "manufacturer_pn": [
-      "90YV0MH0M0NA00"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:390282",
-        "vendor": "ksp",
-        "vendor_sku": "390282",
-        "title": "כרטיס מסך Asus Dual RTX 5060 TI OC 16GB GDDR7",
-        "price": 2999
-      }
-    ],
-    "model_code": "5060-dual-gddr7-oc-rtx-ti",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "identity_merge",
     "category": "gpu",
     "product_id": "model:gpu:7600-8g-f-rx-v2-8gb",
@@ -8502,53 +7725,98 @@
   },
   {
     "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:9060-dual-gddr6-radeon-rx-xt-16gb",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:207859",
+        "listing_key": "1pc:205726",
         "vendor": "1pc",
-        "vendor_sku": "90YV0LG2-M0NA00",
-        "title": "כרטיס מסך ASUS Dual Radeon RX9060XT 16G GDDR6 בצבע שחור",
-        "price": 3330
+        "vendor_sku": "5600J4040C16GX2-TZ5S",
+        "title": "זיכרון G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 כסוף",
+        "price": 2211
       },
       {
-        "listing_key": "ivory:175549",
-        "vendor": "ivory",
-        "vendor_sku": "90YV0LG2-M0NA00",
-        "title": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6",
-        "price": 2780
-      },
-      {
-        "listing_key": "tms:90YV0LG2-M0NA00",
+        "listing_key": "tms:5600J4040C16GX2-TZ5S",
         "vendor": "tms",
-        "vendor_sku": "90YV0LG2-M0NA00",
-        "title": "כרטיס מסך Asus Dual RX 9060 XT 16GB GDDR6",
-        "price": 3254
+        "vendor_sku": "5600J4040C16GX2-TZ5S",
+        "title": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
+        "price": null
       }
     ],
-    "model_code": "9060-dual-gddr6-radeon-rx-xt",
+    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
     "manufacturer_pn": [
-      "90YV0LG2M0NA00"
+      "5600J4040C16GX2TZ5S"
     ]
   },
   {
     "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:9060-dual-gddr6-radeon-rx-xt-16gb-2",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "ksp:435010",
-        "vendor": "ksp",
-        "vendor_sku": "435010",
-        "title": "כרטיס מסך ASUS Dual Radeon RX 9060 XT 16GB GDDR6 - צבע שחור",
-        "price": 2650
+        "listing_key": "tms:5600J4040C16GX2-TZ5RS",
+        "vendor": "tms",
+        "vendor_sku": "5600J4040C16GX2-TZ5RS",
+        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
+        "price": 1774
       }
     ],
-    "model_code": "9060-dual-gddr6-radeon-rx-xt",
+    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
     "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:210599",
+        "vendor": "1pc",
+        "vendor_sku": "KF560C30BWEAK2-32",
+        "title": "קיט זיכרון Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע לבן",
+        "price": 2547
+      },
+      {
+        "listing_key": "tms:KF560C30BWEAK2-32",
+        "vendor": "tms",
+        "vendor_sku": "KF560C30BWEAK2-32",
+        "title": "Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
+        "price": 2594
+      },
+      {
+        "listing_key": "yahav:10209",
+        "vendor": "yahav",
+        "vendor_sku": "KF560C30BWEAK2-32",
+        "title": "זיכרון חברת Kingston דגם Kingston FURY Beast RGB White DDR5 32GB 16GBX2 6000MHZ CL30",
+        "price": 2400
+      }
+    ],
+    "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
+    "manufacturer_pn": [
+      "KF560C30BWEAK232"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:KF560C30BWEK2-32",
+        "vendor": "tms",
+        "vendor_sku": "KF560C30BWEK2-32",
+        "title": "Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
+        "price": 2858
+      }
+    ],
+    "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
+    "manufacturer_pn": [
+      "KF560C30BWEK232"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -8666,10 +7934,19 @@
         "vendor_sku": "6000J3040F16GX2-TZ5RK",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע שחור",
         "price": 2993
+      },
+      {
+        "listing_key": "tms:6000J3040F16GX2-TZ5RK",
+        "vendor": "tms",
+        "vendor_sku": "6000J3040F16GX2-TZ5RK",
+        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0",
+        "price": 2924
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "6000J3040F16GX2TZ5RK"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -8689,7 +7966,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
-        "price": 2924
+        "price": null
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
@@ -8778,7 +8055,7 @@
   {
     "kind": "variant_conflict",
     "category": "memory",
-    "product_id": "model:memory:0-2x24gb-3-7000-cl40-vengeance-xmp-48gb-x2-7000mhz-cl40-rgb-black-dimm",
+    "product_id": "model:memory:0-2x24gb-3-7000-cl40-vengeance-xmp-48gb-x2-7000mhz-cl40-rgb-black",
     "vendor": "",
     "offers": [
       {
@@ -8787,13 +8064,6 @@
         "vendor_sku": "CMH48GX5M2B7000C40",
         "title": "זיכרון RAM Corsair Vengeance RGB DDR5 48G (24Gx2) 7000 CL40",
         "price": 3766
-      },
-      {
-        "listing_key": "ksp:430608",
-        "vendor": "ksp",
-        "vendor_sku": "430608",
-        "title": "זיכרון למחשב Corsair Vengeance RGB 2x24GB DDR5 7000MT / s CL40 - צבע אפור",
-        "price": 2690
       },
       {
         "listing_key": "tms:CMH48GX5M2B7000C40",
@@ -9067,58 +8337,6 @@
     ]
   },
   {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-grey-dimm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:223069",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2D6000Z38",
-        "title": "זיכרון למחשב Corsair VENGEANCE RGB DDR5 32GB (2×16GB) CMH32GX5M2D6000Z38 אפור",
-        "price": 2481
-      },
-      {
-        "listing_key": "ksp:483234",
-        "vendor": "ksp",
-        "vendor_sku": "483234",
-        "title": "זיכרון למחשב Corsair Vengeance RGB 2x16GB DDR5 6000MT / s CL38 - צבע אפור",
-        "price": 2295
-      }
-    ],
-    "model_code": "2x16gb-6000mt-cl38-s-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2D6000Z38"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-grey-dimm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:223067",
-        "vendor": "1pc",
-        "vendor_sku": "CMK32GX5M2D6000Z38",
-        "title": "זיכרון למחשב Corsair VENGEANCE DDR5 32GB (2×16GB) CMK32GX5M2D6000Z38 אפור",
-        "price": 2405
-      },
-      {
-        "listing_key": "ksp:483232",
-        "vendor": "ksp",
-        "vendor_sku": "483232",
-        "title": "זיכרון למחשב Corsair Vengeance 2x16GB DDR5 6000MT / s CL38 - צבע אפור",
-        "price": 2190
-      }
-    ],
-    "model_code": "2x16gb-6000mt-cl38-s-vengeance",
-    "manufacturer_pn": [
-      "CMK32GX5M2D6000Z38"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "memory",
     "product_id": "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
@@ -9187,124 +8405,6 @@
     ]
   },
   {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-black-dimm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:131353",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2B6000Z30K",
-        "title": "זיכרון למחשב נייח Corsair Vengeance RGB DDR5 32G (16Gx2) 6000 CL30 בצבע שחור",
-        "price": 3163
-      },
-      {
-        "listing_key": "ksp:480428",
-        "vendor": "ksp",
-        "vendor_sku": "480428",
-        "title": "זיכרון למחשב Corsair Vengeance RGB 2x16GB DDR5 6000MT / s CL30 - צבע אפור",
-        "price": 2490
-      },
-      {
-        "listing_key": "tms:CMH32GX5M2B6000Z30K",
-        "vendor": "tms",
-        "vendor_sku": "CMH32GX5M2B6000Z30K",
-        "title": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL30 EXPO/XMP 3.0",
-        "price": 2880
-      }
-    ],
-    "model_code": "rgb-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2B6000Z30K"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-black-dimm-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:222839",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2B6000C30",
-        "title": "זיכרון למחשב Corsair DDR5 32GB (2×16GB) CMH32GX5M2B6000C30 RGB/BLACK",
-        "price": 2573
-      },
-      {
-        "listing_key": "ksp:493648",
-        "vendor": "ksp",
-        "vendor_sku": "493648",
-        "title": "זיכרון למחשב Corsair Vengeance RGB 2x16GB DDR5 6000MT / s CL30 - צבע שחור",
-        "price": 2490
-      }
-    ],
-    "model_code": "rgb-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2B6000C30"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-white-dimm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:167956",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2B6000C30W",
-        "title": "זיכרון Corsair DDR5 32GB (2x16G) 6000 CL30 Vengeance RGB White CMH32GX5M2B6000C30W",
-        "price": 2547
-      },
-      {
-        "listing_key": "ksp:493649",
-        "vendor": "ksp",
-        "vendor_sku": "493649",
-        "title": "זיכרון למחשב Corsair Vengeance RGB 2x16GB DDR5 6000MT / s CL30 - צבע לבן",
-        "price": 2360
-      }
-    ],
-    "model_code": "rgb-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2B6000C30W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-white-dimm-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:175451",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2B6000Z30W",
-        "title": "זיכרון למחשב Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL30 CMH32GX5M2B6000Z30W",
-        "price": 2927
-      },
-      {
-        "listing_key": "ksp:480430",
-        "vendor": "ksp",
-        "vendor_sku": "480430",
-        "title": "זיכרון למחשב Corsair Vengeance RGB 2x16GB DDR5 6000MT / s CL30 - צבע לבן",
-        "price": 2490
-      },
-      {
-        "listing_key": "tms:CMH32GX5M2B6000Z30W",
-        "vendor": "tms",
-        "vendor_sku": "CMH32GX5M2B6000Z30W",
-        "title": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
-        "price": 2858
-      }
-    ],
-    "model_code": "rgb-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2B6000Z30W"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "motherboard",
     "product_id": "model:motherboard:230h-d4-modt-wifi-microatx",
@@ -9364,13 +8464,6 @@
         "vendor": "ivory",
         "vendor_sku": "90MB1EK0-M1EAYC",
         "title": "לוח אם ASUS PRIME B760M-A-CSM DDR5 1700 mATX",
-        "price": 616
-      },
-      {
-        "listing_key": "ksp:265361",
-        "vendor": "ksp",
-        "vendor_sku": "265361",
-        "title": "לוח אם ASUS PRIME B760M-A-CSM Intel LGA1700 B760 DDR5",
         "price": 616
       }
     ],
@@ -9462,62 +8555,6 @@
     "model_code": "a520m-challenger-k-wifi"
   },
   {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:a620am-pulse-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:161206",
-        "vendor": "ivory",
-        "vendor_sku": "52118-03-40G",
-        "title": "לוח אם SAPPHIRE PULSE A620AM mATX AM5 AMD",
-        "price": 379
-      },
-      {
-        "listing_key": "ksp:428879",
-        "vendor": "ksp",
-        "vendor_sku": "428879",
-        "title": "לוח אם Sapphire PULSE A620AM AM5",
-        "price": 379
-      }
-    ],
-    "model_code": "a620am-pulse"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aero-wood-x3d-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:175075",
-        "vendor": "ivory",
-        "vendor_sku": "X870EAEROX3DWOOD",
-        "title": "לוח אם Gigabyte X870E AERO X3D WOOD",
-        "price": 1760
-      },
-      {
-        "listing_key": "ksp:491368",
-        "vendor": "ksp",
-        "vendor_sku": "491368",
-        "title": "לוח אם GIGABYTE X870E AERO X3D WOOD AM5 DDR5",
-        "price": 1760
-      },
-      {
-        "listing_key": "ksp:491372",
-        "vendor": "ksp",
-        "vendor_sku": "491372",
-        "title": "לוח אם GIGABYTE X870E AORUS MASTER X3D AM5 DDR5",
-        "price": 2195
-      }
-    ],
-    "model_code": "aero-wood-x3d-x870e",
-    "manufacturer_pn": [
-      "X870EAEROX3DWOOD"
-    ]
-  },
-  {
     "kind": "variant_conflict",
     "category": "motherboard",
     "product_id": "model:motherboard:aorus-elite-wifi7-x870m-microatx",
@@ -9593,58 +8630,6 @@
     "model_code": "aorus-elite-wifi7-z890",
     "manufacturer_pn": [
       "GZ890AORUSELITEWIFI7P"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-pro-x3d-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:209975",
-        "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSPROX3D",
-        "title": "לוח אם Gigabyte X870E AORUS PRO X3D",
-        "price": 1638
-      },
-      {
-        "listing_key": "tms:GX870EAORUSPROX3D",
-        "vendor": "tms",
-        "vendor_sku": "GX870EAORUSPROX3D",
-        "title": "Gigabyte X870E AORUS PRO X3D",
-        "price": null
-      }
-    ],
-    "model_code": "aorus-pro-x3d-x870e",
-    "manufacturer_pn": [
-      "GX870EAORUSPROX3D"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-pro-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171448",
-        "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSPRO",
-        "title": "לוח אם Gigabyte X870E AORUS PRO",
-        "price": 1949
-      },
-      {
-        "listing_key": "tms:GX870EAORUSPRO",
-        "vendor": "tms",
-        "vendor_sku": "GX870EAORUSPRO",
-        "title": "Gigabyte X870E AORUS PRO",
-        "price": 1671
-      }
-    ],
-    "model_code": "aorus-pro-x870e",
-    "manufacturer_pn": [
-      "GX870EAORUSPRO"
     ]
   },
   {
@@ -9730,29 +8715,6 @@
     "model_code": "b550m-pro-vdh"
   },
   {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b550m-pulse-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:161212",
-        "vendor": "ivory",
-        "vendor_sku": "52103-05-40G",
-        "title": "לוח אם SAPPHIRE PULSE B550M mATX AM4 AMD",
-        "price": 475
-      },
-      {
-        "listing_key": "ksp:510165",
-        "vendor": "ksp",
-        "vendor_sku": "510165",
-        "title": "לוח אם Sapphire PULSE B550M AM4",
-        "price": 445
-      }
-    ],
-    "model_code": "b550m-pulse"
-  },
-  {
     "kind": "variant_conflict",
     "category": "motherboard",
     "product_id": "model:motherboard:b650-e-gaming-tuf-wifi-atx",
@@ -9802,44 +8764,6 @@
     "model_code": "b650-e-gaming-tuf-wifi",
     "manufacturer_pn": [
       "90MB1LT0M0EAY0"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b760-creator-proart-wifi-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:277276",
-        "vendor": "ksp",
-        "vendor_sku": "277276",
-        "title": "לוח אם ASUS ProArt B760-CREATOR WIFI Intel LGA1700 B760 DDR5",
-        "price": 999
-      }
-    ],
-    "model_code": "b760-creator-proart-wifi",
-    "manufacturer_pn": [
-      "90MB1FY0M0EAY0"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b760-creator-proart-wifi-atx-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:311451",
-        "vendor": "ksp",
-        "vendor_sku": "311451",
-        "title": "לוח אם ASUS ProArt B760-CREATOR WIFI Intel LGA1700 B760 DDR5",
-        "price": 1030
-      }
-    ],
-    "model_code": "b760-creator-proart-wifi",
-    "manufacturer_pn": [
-      "90MB1FY0M1EAY0"
     ]
   },
   {
@@ -9978,13 +8902,6 @@
         "vendor_sku": "90MB1FI0-M1EAY0",
         "title": "לוח אם ASUS PRIME B760M-K 1700 DDR5 mATX",
         "price": 499
-      },
-      {
-        "listing_key": "ksp:290121",
-        "vendor": "ksp",
-        "vendor_sku": "290121",
-        "title": "לוח אם ASUS PRIME B760M-K Intel LGA1700 B760 DDR5",
-        "price": 499
       }
     ],
     "model_code": "b760m-k-prime",
@@ -10117,29 +9034,6 @@
     "model_code": "b850m-p-pro-wifi"
   },
   {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b850m-pulse-wifi-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:148825",
-        "vendor": "ivory",
-        "vendor_sku": "52123-04-40G",
-        "title": "לוח אם SAPPHIRE PULSE B850M WIFI 6 mATX AM5 AMD",
-        "price": 599
-      },
-      {
-        "listing_key": "ksp:418978",
-        "vendor": "ksp",
-        "vendor_sku": "418978",
-        "title": "לוח אם SAPPHIRE PULSE B850M WIFI AM5",
-        "price": 569
-      }
-    ],
-    "model_code": "b850m-pulse-wifi"
-  },
-  {
     "kind": "variant_conflict",
     "category": "motherboard",
     "product_id": "model:motherboard:b860m-e-microatx",
@@ -10190,52 +9084,6 @@
     "manufacturer_pn": [
       "GB860MEGEN5"
     ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b860m-e-pro-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:217671",
-        "vendor": "1pc",
-        "vendor_sku": "217671",
-        "title": "לוח אם MSI PRO B860M-E צבע שחור",
-        "price": 483
-      },
-      {
-        "listing_key": "ksp:490483",
-        "vendor": "ksp",
-        "vendor_sku": "490483",
-        "title": "לוח אם MSI PRO B860M-E LGA1851",
-        "price": 480
-      }
-    ],
-    "model_code": "b860m-e-pro"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b860m-gaming-plus-wifi6e-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:222511",
-        "vendor": "1pc",
-        "vendor_sku": "222511",
-        "title": "לוח אם MSI B860M GAMING PLUS WIFI6E",
-        "price": 776
-      },
-      {
-        "listing_key": "ksp:479284",
-        "vendor": "ksp",
-        "vendor_sku": "479284",
-        "title": "לוח אם MSI B860M GAMING PLUS WIFI6E LGA1851 DDR5",
-        "price": 755
-      }
-    ],
-    "model_code": "b860m-gaming-plus-wifi6e"
   },
   {
     "kind": "variant_conflict",
@@ -10295,29 +9143,6 @@
     "manufacturer_pn": [
       "90MB1JW0M0EAY0"
     ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:e-h810m-pro-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:212399",
-        "vendor": "1pc",
-        "vendor_sku": "212399",
-        "title": "לוח אם MSI PRO H810M-E בצבע שחור",
-        "price": 443
-      },
-      {
-        "listing_key": "ksp:479263",
-        "vendor": "ksp",
-        "vendor_sku": "479263",
-        "title": "לוח אם MSI PRO H810M-E LGA1851 DDR5",
-        "price": 399
-      }
-    ],
-    "model_code": "e-h810m-pro"
   },
   {
     "kind": "variant_conflict",
@@ -10476,29 +9301,6 @@
     ]
   },
   {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:gaming-h810m-wifi6e-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:204175",
-        "vendor": "1pc",
-        "vendor_sku": "204175",
-        "title": "לוח אם MSI H810M GAMING WIFI6E DDR5",
-        "price": 554
-      },
-      {
-        "listing_key": "ksp:416574",
-        "vendor": "ksp",
-        "vendor_sku": "416574",
-        "title": "לוח אם MSI H810M GAMING WIFI6E LGA1851",
-        "price": 595
-      }
-    ],
-    "model_code": "gaming-h810m-wifi6e"
-  },
-  {
     "kind": "variant_conflict",
     "category": "motherboard",
     "product_id": "model:motherboard:h610m-k-prime-microatx",
@@ -10510,20 +9312,6 @@
         "vendor_sku": "90MB1GA0-M0EAY0",
         "title": "לוח אם ASUS Prime H610M-K mATX 1700 DDR5",
         "price": 369
-      },
-      {
-        "listing_key": "ksp:355804",
-        "vendor": "ksp",
-        "vendor_sku": "355804",
-        "title": "לוח אם Asus PRIME H610M-K LGA1700 H610 DDR5",
-        "price": 369
-      },
-      {
-        "listing_key": "ksp:497448",
-        "vendor": "ksp",
-        "vendor_sku": "497448",
-        "title": "מציאון ועודפים - לוח אם Asus PRIME H610M-K LGA1700 H610 DDR5",
-        "price": 339
       }
     ],
     "model_code": "h610m-k-prime",
@@ -11454,13 +10242,6 @@
         "price": 1012
       },
       {
-        "listing_key": "ksp:281494",
-        "vendor": "ksp",
-        "vendor_sku": "281494",
-        "title": "כונן קשיח Verbatim Vi550 S3 2.5 Inch 1TB SSD SATA III",
-        "price": 599
-      },
-      {
         "listing_key": "tms:49353",
         "vendor": "tms",
         "vendor_sku": "49353",
@@ -11559,67 +10340,6 @@
     ],
     "model_code": "7800x3d",
     "merged_from": "model:cpu:7800x3d-tray"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "storage",
-    "product_id": "storage:msi:spatium-s270-480gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:163190",
-        "vendor": "1pc",
-        "vendor_sku": "163190",
-        "title": "כונן SSD MSI SPATIUM S270 480GB",
-        "price": 473
-      },
-      {
-        "listing_key": "yahav:11270",
-        "vendor": "yahav",
-        "vendor_sku": "SPATIUM-S270-480GB",
-        "title": "כונן SSD חברת MSI דגם SPATIUM S270 480GB SSD 3D NAND 7MM 2.5\" SATA III 6Gbps",
-        "price": 400
-      },
-      {
-        "listing_key": "ksp:379963",
-        "vendor": "ksp",
-        "vendor_sku": "379963",
-        "title": "כונן MSI SPATIUM S270 2.5 Inch 480GB SATA III SSD",
-        "price": 375
-      }
-    ],
-    "model_code": "s270-spatium",
-    "merged_from": "model:storage:s270-spatium-480gb-sata-25"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "case_fan",
-    "product_id": "model:case_fan:icue-link-lx140-pwm-140mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:172710",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9051031-WW",
-        "title": "מאוורר Corsair iCUE LINK LX140 RGB PWM 140mm Expansion בצבע לבן",
-        "price": 284
-      },
-      {
-        "listing_key": "ksp:360488",
-        "vendor": "ksp",
-        "vendor_sku": "360488",
-        "title": "מאוורר למארז עם בקר תאורה Corsair iCUE LINK  LX140 RGB 140mm PWM - צבע לבן",
-        "price": 160
-      },
-      {
-        "listing_key": "tms:CO-9051031-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9051031-WW",
-        "title": "Corsair iCUE LINK LX140 RGB PWM 140mm Fan Expansion White",
-        "price": 167
-      }
-    ],
-    "model_code": "expansion-fan-icue-link-lx140-pwm"
   },
   {
     "kind": "identity_merge",
@@ -11858,86 +10578,26 @@
   },
   {
     "kind": "split_candidate",
-    "category": "storage",
-    "product_id": "model:storage:0-4-kc3000-512gb-pcie4-m22280",
+    "category": "cpu",
+    "product_id": "model:cpu:9850x3d-tray",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "ivory:71600",
+        "listing_key": "ivory:155824",
         "vendor": "ivory",
-        "vendor_sku": "SKC3000D/2048G",
-        "title": "כונן Kingston 2TB KC3000 SKC3000D/2048G PCIe 4.0 NVMe SSD M.2",
-        "price": 1730
+        "vendor_sku": "100-100001973WOF",
+        "title": "מעבד AMD Ryzen 7 9850X3D Box | ארכיטקטורת Zen 5 | טכנולוגיית 3D V-Cache",
+        "price": 2350
       },
       {
-        "listing_key": "ksp:177988",
-        "vendor": "ksp",
-        "vendor_sku": "177988",
-        "title": "כונן Kingston KC3000 2TB PCIe 4.0 NVMe M.2 SSD",
-        "price": 1695
-      }
-    ],
-    "model_code": "0-2048g-4-kc3000-skc3000d"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "storage",
-    "product_id": "model:storage:nv3-s-series-1000gb-pciem2-m2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:325683",
-        "vendor": "ksp",
-        "vendor_sku": "325683",
-        "title": "כונן Kingston NV3 PCIe 4.0 x4 NVMe M.2 2280 2TB SSD",
-        "price": 1260
-      },
-      {
-        "listing_key": "tms:SNV3S-2000G",
-        "vendor": "tms",
-        "vendor_sku": "SNV3S-2000G",
-        "title": "Kingston 2TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
-        "price": 1345
-      },
-      {
-        "listing_key": "yahav:9747",
+        "listing_key": "yahav:11293",
         "vendor": "yahav",
-        "vendor_sku": "SNV3S/2000G",
-        "title": "כונן SSD חברת Kingston דגם NV3 Series 2TB 2048GB Gen4 6000MB\\s M.2 NVMe",
-        "price": 1100
+        "vendor_sku": "100-100001973WOF",
+        "title": "מעבד חברת AMD דגם Ryzen 7 9850X3D Boost 5.6Ghz 96MB Cache AM5 BOX  Thermal solution not included",
+        "price": 2050
       }
     ],
-    "model_code": "0-2280-4-nv3"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "case_fan",
-    "product_id": "model:case_fan:icue-link-lx140-pwm-140mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:453184",
-        "vendor": "ksp",
-        "vendor_sku": "453184",
-        "title": "מציאון ועודפים - מאוורר למארז עם בקר תאורה Corsair iCUE LINK  LX140 RGB 140mm PWM - צבע שחור",
-        "price": 135
-      },
-      {
-        "listing_key": "tms:CO-9051027-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9051027-WW",
-        "title": "Corsair iCUE LINK LX140 RGB 140mm PWM Single Fan",
-        "price": 163
-      },
-      {
-        "listing_key": "1pc:204061",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9051027-WW",
-        "title": "מאוורר CORSAIR iCUE LINK LX140 RGB 140mm צבע שחור",
-        "price": 227
-      }
-    ],
-    "model_code": "fan-icue-link-lx140-pwm-single"
+    "model_code": "9850x3d"
   },
   {
     "kind": "split_candidate",
@@ -12056,22 +10716,6 @@
     ],
     "model_code": "5800x3d",
     "merged_from": "model:cpu:5800x3d-tray"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "cpu",
-    "product_id": "model:cpu:5700",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:100-000000743",
-        "vendor": "tms",
-        "vendor_sku": "100-000000743",
-        "title": "AMD Ryzen 7 5700 AM4 Tray",
-        "price": 613
-      }
-    ],
-    "model_code": "5700"
   },
   {
     "kind": "split_candidate",
@@ -12223,13 +10867,6 @@
         "vendor_sku": "221475",
         "title": "AMD Ryzen 5 9500F AM5 Tray",
         "price": 774
-      },
-      {
-        "listing_key": "ksp:417000",
-        "vendor": "ksp",
-        "vendor_sku": "417000",
-        "title": "מעבד AMD Ryzen 5 9500F 3.8GHz AM5 - Tray",
-        "price": 660
       }
     ],
     "model_code": "9500f",
@@ -12267,13 +10904,6 @@
         "vendor": "ivory",
         "vendor_sku": "100-000001590",
         "title": "מעבד AMD Ryzen 7 8700F Tray",
-        "price": 670
-      },
-      {
-        "listing_key": "ksp:311714",
-        "vendor": "ksp",
-        "vendor_sku": "311714",
-        "title": "מעבד AMD Ryzen 7 8700F 4.1GHz AM5 - Tray",
         "price": 670
       }
     ],
@@ -12320,19 +10950,33 @@
   },
   {
     "kind": "split_candidate",
-    "category": "gpu",
-    "product_id": "model:gpu:12gb-1xhdmi-3xdp-5070-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-12gb",
+    "category": "storage",
+    "product_id": "model:storage:nv3-s-series-1000gb-pciem2-m2",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "yahav:10573",
+        "listing_key": "tms:SNV3S-2000G",
+        "vendor": "tms",
+        "vendor_sku": "SNV3S-2000G",
+        "title": "Kingston 2TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
+        "price": 1345
+      },
+      {
+        "listing_key": "1pc:174979",
+        "vendor": "1pc",
+        "vendor_sku": "SNV3S-2000G",
+        "title": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
+        "price": 1574
+      },
+      {
+        "listing_key": "yahav:9747",
         "vendor": "yahav",
-        "vendor_sku": "VCG507012TFXXPB1-O",
-        "title": "כרטיס מסך חברת PNY דגם Geforce RTX 5070 ARGB EPIC-X RGB Triple Fan OC 12GB GDDR7 1xHDMI 3xDP",
-        "price": 3990
+        "vendor_sku": "SNV3S/2000G",
+        "title": "כונן SSD חברת Kingston דגם NV3 Series 2TB 2048GB Gen4 6000MB\\s M.2 NVMe",
+        "price": 1100
       }
     ],
-    "model_code": "12gb-1xhdmi-3xdp-5070-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x"
+    "model_code": "0-2000g-2280-4-nv3-snv3s"
   },
   {
     "kind": "split_candidate",
@@ -12728,7 +11372,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:14900k-tray-2",
+    "product_id": "model:cpu:corei914900k-tray",
     "vendor": "ivory",
     "offers": [
       {
@@ -13003,181 +11647,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:14700kf",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:280964",
-        "vendor": "ksp",
-        "vendor_sku": "280964",
-        "title": "מעבד אינטל Intel Core i7 14700KF 3.4GHz 33MB Cache s1700 - Box",
-        "price": 1379
-      },
-      {
-        "listing_key": "ksp:281030",
-        "vendor": "ksp",
-        "vendor_sku": "281030",
-        "title": "מעבד אינטל Intel Core i7 14700KF 3.4GHz 33MB Cache s1700 - Tray",
-        "price": 1325
-      }
-    ],
-    "model_code": "14700kf",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14900k",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:280959",
-        "vendor": "ksp",
-        "vendor_sku": "280959",
-        "title": "מעבד אינטל Intel Core i9 14900K 3.2GHz 36MB Cache s1700 - Box",
-        "price": 1899
-      },
-      {
-        "listing_key": "ksp:281032",
-        "vendor": "ksp",
-        "vendor_sku": "281032",
-        "title": "מעבד אינטל Intel Core i9 14900K 3.2GHz 36MB Cache s1700 - Tray",
-        "price": 1999
-      }
-    ],
-    "model_code": "14900k",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:245k",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:340388",
-        "vendor": "ksp",
-        "vendor_sku": "340388",
-        "title": "מעבד Intel Core Ultra 5 245K 24MB Cache LGA1851 - Box",
-        "price": 890
-      },
-      {
-        "listing_key": "ksp:340399",
-        "vendor": "ksp",
-        "vendor_sku": "340399",
-        "title": "מעבד Intel Core Ultra 5 245K 24MB Cache LGA1851 - Tray",
-        "price": 819
-      }
-    ],
-    "model_code": "245k",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:245kf",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:340400",
-        "vendor": "ksp",
-        "vendor_sku": "340400",
-        "title": "מעבד Intel Core Ultra 5 245KF 24MB Cache LGA1851 - Box",
-        "price": 690
-      },
-      {
-        "listing_key": "ksp:340404",
-        "vendor": "ksp",
-        "vendor_sku": "340404",
-        "title": "מעבד Intel Core Ultra 5 245KF 24MB Cache LGA1851 - Tray",
-        "price": 690
-      }
-    ],
-    "model_code": "245kf",
-    "resolved": false,
-    "reason": "same price and spec tags: one label may be wrong; each stays where its own label puts it"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:250kf-tray",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:459092",
-        "vendor": "ksp",
-        "vendor_sku": "459092",
-        "title": "מעבד Intel Core Ultra 5 250KF Plus 5.3GHz 30MB Cache LGA1851 - Tray",
-        "price": 910
-      },
-      {
-        "listing_key": "ksp:459096",
-        "vendor": "ksp",
-        "vendor_sku": "459096",
-        "title": "מעבד Intel Core Ultra 5 250KF Plus 5.3GHz 30MB Cache LGA1851 - Box",
-        "price": 970
-      }
-    ],
-    "model_code": "250kf",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:265kf",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:340422",
-        "vendor": "ksp",
-        "vendor_sku": "340422",
-        "title": "מעבד Intel Core Ultra 7 265KF 30MB Cache LGA1851 - Box",
-        "price": 1180
-      },
-      {
-        "listing_key": "ksp:340427",
-        "vendor": "ksp",
-        "vendor_sku": "340427",
-        "title": "מעבד Intel Core Ultra 7 265KF 30MB Cache LGA1851 - Tray",
-        "price": 1205
-      }
-    ],
-    "model_code": "265kf",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:270k-tray",
-    "vendor": "ksp",
-    "offers": [
-      {
-        "listing_key": "ksp:460154",
-        "vendor": "ksp",
-        "vendor_sku": "460154",
-        "title": "מעבד Intel Core Ultra 7 270K Plus 5.5GHz 36MB Cache LGA1851 - Tray",
-        "price": 1490
-      },
-      {
-        "listing_key": "ksp:462403",
-        "vendor": "ksp",
-        "vendor_sku": "462403",
-        "title": "מעבד Intel Core Ultra 7 270K Plus 5.5GHz 36MB Cache LGA1851 - Box",
-        "price": 1469
-      }
-    ],
-    "model_code": "270k",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:10105f",
     "vendor": "tms",
     "offers": [
@@ -13197,6 +11666,31 @@
       }
     ],
     "model_code": "10105f",
+    "resolved": false,
+    "reason": "price/spec tags disagree"
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:10700kf",
+    "vendor": "tms",
+    "offers": [
+      {
+        "listing_key": "tms:C10700KFB",
+        "vendor": "tms",
+        "vendor_sku": "C10700KFB",
+        "title": "Intel Core i7 10700KF / 1200 Box",
+        "price": 791
+      },
+      {
+        "listing_key": "tms:C10700KFT",
+        "vendor": "tms",
+        "vendor_sku": "C10700KFT",
+        "title": "Intel Core i7 10700KF / 1200 Tray",
+        "price": 769
+      }
+    ],
+    "model_code": "10700kf",
     "resolved": false,
     "reason": "price/spec tags disagree"
   },
@@ -13236,7 +11730,7 @@
         "vendor": "tms",
         "vendor_sku": "C225FB",
         "title": "Intel Core Ultra 5 225F / 1851 Box",
-        "price": 719
+        "price": null
       },
       {
         "listing_key": "tms:C225FT",
@@ -14609,119 +13103,6 @@
   },
   {
     "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b840m-gaming-wifi6e-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:474505",
-        "vendor": "ksp",
-        "vendor_sku": "474505",
-        "title": "לוח אם MSI B840M GAMING WIFI6E AM5",
-        "price": 590
-      }
-    ],
-    "model_code": "b840m-gaming-wifi6e",
-    "manufacturer_pn": [
-      "9117E76001"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b840m-gaming-wifi6e-microatx-gigabyte",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:216439",
-        "vendor": "1pc",
-        "vendor_sku": "GB840MGAMINGPLUSWIFI6E",
-        "title": "לוח אם Gigabyte B840M GAMING PLUS WiFi6E",
-        "price": 702
-      },
-      {
-        "listing_key": "tms:GB840MGAMINGPLUSWIFI6E",
-        "vendor": "tms",
-        "vendor_sku": "GB840MGAMINGPLUSWIFI6E",
-        "title": "Gigabyte B840M GAMING PLUS WiFi6E",
-        "price": null
-      }
-    ],
-    "model_code": "b840m-gaming-wifi6e",
-    "manufacturer_pn": [
-      "GB840MGAMINGPLUSWIFI6E"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:240-a-freezer-iii-liquid-pro-240mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:406013",
-        "vendor": "ksp",
-        "vendor_sku": "406013",
-        "title": "קירור נוזלי למעבד Arctic Liquid Freezer III Pro 240 A-RGB - צבע שחור",
-        "price": 339
-      }
-    ],
-    "model_code": "240-a-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:145166",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00186A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | תאורת A-RGB | רדיאטור 240 מ\"מ | צבע לבן",
-        "price": 337
-      }
-    ],
-    "model_code": "240-a-freezer-iii-liquid-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:240-a-freezer-iii-liquid-pro-240mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:421804",
-        "vendor": "ksp",
-        "vendor_sku": "421804",
-        "title": "קירור נוזלי למעבד Arctic Liquid Freezer III Pro 240 A-RGB - צבע לבן",
-        "price": 365
-      }
-    ],
-    "model_code": "240-a-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:135492",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00182A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | תאורת A-RGB | רדיאטור 240 מ\"מ | צבע שחור",
-        "price": 306
-      }
-    ],
-    "model_code": "240-a-freezer-iii-liquid-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
     "category": "aio",
     "product_id": "model:aio:240-nautilus-rs-240mm-black",
     "vendor": "",
@@ -14853,56 +13234,6 @@
     "manufacturer_pn": [
       "CW9060094WW"
     ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:135501",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00188A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | תאורת A-RGB | רדיאטור 360 מ\"מ | צבע לבן",
-        "price": 479
-      },
-      {
-        "listing_key": "yahav:11462",
-        "vendor": "yahav",
-        "vendor_sku": "ACFRE00188A-PC",
-        "title": "קירור נוזלי למעבד חברת Arctic Cooling דגם Liquid Freezer III Pro White ARGB 360MM 3000RPM 77CFM - שלוש שנות אחריות - מבצע ברכישת מחשב שלם בלבד",
-        "price": 590
-      },
-      {
-        "listing_key": "yahav:11461",
-        "vendor": "yahav",
-        "vendor_sku": "ACFRE00188A",
-        "title": "קירור נוזלי למעבד חברת Arctic Cooling דגם Liquid Freezer III Pro White ARGB 360MM 3000RPM 77CFM - שלוש שנות אחריות",
-        "price": 620
-      }
-    ],
-    "model_code": "3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white",
-    "manufacturer_pn": [
-      "ACFRE00188A"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-a-freezer-iii-liquid-pro-360mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:398985",
-        "vendor": "ksp",
-        "vendor_sku": "398985",
-        "title": "קירור נוזלי למעבד Liquid Freezer III Pro 360 A-RGB מבית Arctic - צבע שחור",
-        "price": 445
-      }
-    ],
-    "model_code": "360-a-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -15227,36 +13558,19 @@
   },
   {
     "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:420-a-freezer-iii-liquid-pro-420mm-black",
+    "category": "case",
+    "product_id": "model:case:2800x-argb-r-rs-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "ksp:406032",
-        "vendor": "ksp",
-        "vendor_sku": "406032",
-        "title": "קירור נוזלי למעבד Arctic Liquid Freezer III Pro 420 A-RGB - צבע שחור",
-        "price": 470
-      }
-    ],
-    "model_code": "420-a-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:420-a-freezer-iii-liquid-pro-rgb-420mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:163501",
+        "listing_key": "ivory:176272",
         "vendor": "ivory",
-        "vendor_sku": "ACFRE00189A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | תאורת A-RGB | רדיאטור 420 מ\"מ | צבע לבן",
-        "price": 499
+        "vendor_sku": "CC-9011347-WW",
+        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX שחור",
+        "price": 289
       }
     ],
-    "model_code": "420-a-freezer-iii-liquid-pro-rgb",
+    "model_code": "2800x-argb-r-rs",
     "manufacturer_pn": []
   },
   {
@@ -15379,23 +13693,6 @@
   {
     "kind": "variant_conflict",
     "category": "case",
-    "product_id": "model:case:argb-cx800-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:385563",
-        "vendor": "ksp",
-        "vendor_sku": "385563",
-        "title": "מארז מחשב ללא ספק Antec CX800 ARGB ATX Mid Tower - צבע לבן",
-        "price": 299
-      }
-    ],
-    "model_code": "argb-cx800",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
     "product_id": "model:case:c201-ice-panoramic-white",
     "vendor": "",
     "offers": [
@@ -15500,65 +13797,6 @@
   {
     "kind": "variant_conflict",
     "category": "case",
-    "product_id": "model:case:cx700-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171584",
-        "vendor": "1pc",
-        "vendor_sku": "CX700ARGB",
-        "title": "מארז מחשב Antec CX700 ARGB",
-        "price": 321
-      },
-      {
-        "listing_key": "ksp:376306",
-        "vendor": "ksp",
-        "vendor_sku": "376306",
-        "title": "מארז מחשב ללא ספק Antec CX700 ARGB ATX Mid Tower - צבע לבן",
-        "price": 252
-      },
-      {
-        "listing_key": "tms:CX700ARGB",
-        "vendor": "tms",
-        "vendor_sku": "CX700ARGB",
-        "title": "מארז מחשב Antec CX700 ARGB",
-        "price": null
-      }
-    ],
-    "model_code": "argb-cx700",
-    "manufacturer_pn": [
-      "CX700ARGB"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:cx700-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171583",
-        "vendor": "1pc",
-        "vendor_sku": "CX700ARGB-W",
-        "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 409
-      },
-      {
-        "listing_key": "tms:CX700ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "CX700ARGB-W",
-        "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 309
-      }
-    ],
-    "model_code": "cx700",
-    "manufacturer_pn": [
-      "CX700ARGBW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
     "product_id": "model:case:dynamic-evo-o11-black",
     "vendor": "",
     "offers": [
@@ -15623,138 +13861,6 @@
     ],
     "model_code": "dynamic-evo-o11",
     "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221421",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 500
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 441
-      },
-      {
-        "listing_key": "yahav:11691",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221417",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 163
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
-        "price": 142
-      },
-      {
-        "listing_key": "yahav:11685",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 145
-      }
-    ],
-    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221418",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 168
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 147
-      },
-      {
-        "listing_key": "yahav:11687",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 150
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221422",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 485
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
-        "price": 457
-      },
-      {
-        "listing_key": "yahav:11693",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3W"
-    ]
   },
   {
     "kind": "variant_conflict",
@@ -15886,6 +13992,138 @@
     "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221421",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 500
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 441
+      },
+      {
+        "listing_key": "yahav:11691",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221417",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
+        "price": 163
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
+        "price": 142
+      },
+      {
+        "listing_key": "yahav:11685",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 145
+      }
+    ],
+    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221418",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 168
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 147
+      },
+      {
+        "listing_key": "yahav:11687",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 150
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221422",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
+        "price": 485
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
+        "price": 457
+      },
+      {
+        "listing_key": "yahav:11693",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3W"
     ]
   },
   {
@@ -16193,57 +14431,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:2-f120-mpg-120mm-2-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:419692",
-        "vendor": "ksp",
-        "vendor_sku": "419692",
-        "title": "מאווררים למארז MSI MPG F120 ARGB - צבע שחור - 2 יחידות",
-        "price": 95
-      }
-    ],
-    "model_code": "2-f120-mpg",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:3-f120-mpg-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:419699",
-        "vendor": "ksp",
-        "vendor_sku": "419699",
-        "title": "מאווררים למארז MSI MPG F120 ARGB - צבע לבן - 3 יחידות",
-        "price": 132
-      }
-    ],
-    "model_code": "3-f120-mpg",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:2-f120-mpg-120mm-2-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:419689",
-        "vendor": "ksp",
-        "vendor_sku": "419689",
-        "title": "מאווררים למארז MSI MPG F120 ARGB - צבע לבן - 2 יחידות",
-        "price": 95
-      }
-    ],
-    "model_code": "2-f120-mpg",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:2-led-pwm-rs140-support-140mm-2-rgb-black",
     "vendor": "",
     "offers": [
@@ -16409,7 +14596,7 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:led-pwm-rs120-support-120mm-rgb-black",
+    "product_id": "model:case_fan:fan-pwm-rs120-120mm-rgb-black",
     "vendor": "",
     "offers": [
       {
@@ -16770,227 +14957,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:3-gaming-reverse-tr120-tuf-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:468700",
-        "vendor": "ksp",
-        "vendor_sku": "468700",
-        "title": "מאוורר למארז Asus TUF Gaming TR120 ARGB Reverse - צבע לבן - 3 יחידות",
-        "price": 299
-      }
-    ],
-    "model_code": "3-gaming-reverse-tr120-tuf",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:gaming-reverse-tr120-tuf-120mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:468696",
-        "vendor": "ksp",
-        "vendor_sku": "468696",
-        "title": "מאוורר למארז Asus TUF Gaming TR120 ARGB Reverse - צבע שחור - יחידה אחת",
-        "price": 99
-      }
-    ],
-    "model_code": "gaming-reverse-tr120-tuf",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:3-mr120-prime-reverse-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:468693",
-        "vendor": "ksp",
-        "vendor_sku": "468693",
-        "title": "מאוורר למארז Asus Prime MR120 ARGB Reverse - צבע לבן - 3 יחידות",
-        "price": 199
-      }
-    ],
-    "model_code": "3-mr120-prime-reverse",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:mr120-prime-reverse-120mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:468523",
-        "vendor": "ksp",
-        "vendor_sku": "468523",
-        "title": "מאוורר למארז Asus Prime MR120 ARGB Reverse - צבע שחור - יחידה אחת",
-        "price": 69
-      }
-    ],
-    "model_code": "mr120-prime-reverse",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:3-pf120-proart-pwm-120mm-3-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471121",
-        "vendor": "ksp",
-        "vendor_sku": "471121",
-        "title": "מאוורר למארז Asus ProArt PF120 PWM 120mm - צבע שחור - 3 יחידות",
-        "price": 499
-      }
-    ],
-    "model_code": "3-pf120-proart-pwm",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:pf120-proart-pwm-120mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471047",
-        "vendor": "ksp",
-        "vendor_sku": "471047",
-        "title": "מאוורר למארז Asus ProArt PF120 PWM 120mm - צבע לבן - יחידה אחת",
-        "price": 179
-      }
-    ],
-    "model_code": "pf120-proart-pwm",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:3-pf120-proart-pwm-120mm-3-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471101",
-        "vendor": "ksp",
-        "vendor_sku": "471101",
-        "title": "מאוורר למארז Asus ProArt PF120 PWM 120mm - צבע לבן - 3 יחידות",
-        "price": 499
-      }
-    ],
-    "model_code": "3-pf120-proart-pwm",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:pf120-proart-pwm-120mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471091",
-        "vendor": "ksp",
-        "vendor_sku": "471091",
-        "title": "מאוורר למארז Asus ProArt PF120 PWM 120mm - צבע שחור - יחידה אחת",
-        "price": 179
-      }
-    ],
-    "model_code": "pf120-proart-pwm",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:a-p12-pro-120mm-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:421720",
-        "vendor": "ksp",
-        "vendor_sku": "421720",
-        "title": "מאוורר למארז Arctic P12 Pro A-RGB 120mm - צבע לבן",
-        "price": 52
-      }
-    ],
-    "model_code": "a-p12-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:a-p12-pro-rgb-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:145157",
-        "vendor": "ivory",
-        "vendor_sku": "ACFAN00309A",
-        "title": "מאוורר למארז 12 ס''מ ARCTIC P12 Pro A-RGB – צבע שחור",
-        "price": 47
-      }
-    ],
-    "model_code": "a-p12-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:a-p14-pro-140mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:421770",
-        "vendor": "ksp",
-        "vendor_sku": "421770",
-        "title": "מאוורר למארז Arctic P14 Pro A-RGB 140mm - צבע שחור",
-        "price": 69
-      }
-    ],
-    "model_code": "a-p14-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:145145",
-        "vendor": "ivory",
-        "vendor_sku": "ACFAN00318A",
-        "title": "מאוורר למארז 14 ס''מ ARCTIC P14 Pro A-RGB – צבע לבן",
-        "price": 69
-      }
-    ],
-    "model_code": "a-p14-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:145148",
-        "vendor": "ivory",
-        "vendor_sku": "ACFAN00321A",
-        "title": "3 מאווררים למארז 14 ס''מ ARCTIC P14 Pro A-RGB – צבע לבן",
-        "price": 195
-      }
-    ],
-    "model_code": "a-p14-pro-rgb",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -17344,13 +15310,6 @@
         "price": 4298
       },
       {
-        "listing_key": "ksp:378814",
-        "vendor": "ksp",
-        "vendor_sku": "378814",
-        "title": "כרטיס מסך GIGABYTE RTX 5070 EAGLE OC ICE SFF 12GB GDDR7",
-        "price": 4150
-      },
-      {
         "listing_key": "tms:N5070EAGLEOCICE12GD",
         "vendor": "tms",
         "vendor_sku": "N5070EAGLEOCICE12GD",
@@ -17384,13 +15343,6 @@
         "price": 4234
       },
       {
-        "listing_key": "ksp:378818",
-        "vendor": "ksp",
-        "vendor_sku": "378818",
-        "title": "כרטיס מסך GIGABYTE RTX 5070 EAGLE OC SFF 12GB GDDR7",
-        "price": 3950
-      },
-      {
         "listing_key": "tms:N5070EAGLEOC12GD",
         "vendor": "tms",
         "vendor_sku": "N5070EAGLEOC12GD",
@@ -17422,13 +15374,6 @@
         "vendor_sku": "N507TEAGLEOCICE16GD",
         "title": "כרטיס מסך Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G",
         "price": 6554
-      },
-      {
-        "listing_key": "ksp:397145",
-        "vendor": "ksp",
-        "vendor_sku": "397145",
-        "title": "כרטיס מסך GIGABYTE RTX 5070 Ti EAGLE OC ICE SFF 16GB",
-        "price": 6090
       },
       {
         "listing_key": "tms:N507TEAGLEOCICE16GD",
@@ -17486,86 +15431,6 @@
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:183308",
-        "vendor": "1pc",
-        "vendor_sku": "R9070XTGAMINGOC16",
-        "title": "כרטיס מסך Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING-OC-16GD",
-        "price": 4896
-      },
-      {
-        "listing_key": "ksp:374016",
-        "vendor": "ksp",
-        "vendor_sku": "374016",
-        "title": "כרטיס מסך GIGABYTE Radeon RX 9070 XT GAMING OC 16GB",
-        "price": 4240
-      },
-      {
-        "listing_key": "tms:R9070XTGAMINGOC16",
-        "vendor": "tms",
-        "vendor_sku": "R9070XTGAMINGOC16",
-        "title": "Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING OC-16GD",
-        "price": 4748
-      },
-      {
-        "listing_key": "yahav:10446",
-        "vendor": "yahav",
-        "vendor_sku": "GV-R9070XTGAMING-OC-16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9070XT GAMING OC 16GB GDDR6 2xHDMI 2xDP",
-        "price": 4190
-      }
-    ],
-    "model_code": "16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt",
-    "manufacturer_pn": [
-      "R9070XTGAMINGOC16GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-9070-gaming-ice-oc-radeon-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:209978",
-        "vendor": "1pc",
-        "vendor_sku": "R907XGAMINGOCICE16GD",
-        "title": "כרטיס מסך Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G",
-        "price": 4852
-      },
-      {
-        "listing_key": "ksp:491352",
-        "vendor": "ksp",
-        "vendor_sku": "491352",
-        "title": "כרטיס מסך GIGABYTE Radeon RX 9070 XT GAMING OC ICE 16GB",
-        "price": 3990
-      },
-      {
-        "listing_key": "tms:R907XGAMINGOCICE16GD",
-        "vendor": "tms",
-        "vendor_sku": "R907XGAMINGOCICE16GD",
-        "title": "Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G",
-        "price": 4748
-      },
-      {
-        "listing_key": "yahav:11421",
-        "vendor": "yahav",
-        "vendor_sku": "R907XGAMINGOCICE16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם AMD Radeon RX 9070XT GAMING OC ICE White GDDR6 1xHDMI 3xDP בצבע לבן",
-        "price": 4650
-      }
-    ],
-    "model_code": "16g-9070-gaming-ice-oc-radeon-rx-xt",
-    "manufacturer_pn": [
-      "R907XGAMINGOCICE16GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
     "product_id": "model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb",
     "vendor": "",
     "offers": [
@@ -17575,13 +15440,6 @@
         "vendor_sku": "R9060XTGAMINGOC16GD",
         "title": "כרטיס מסך Gigabyte Radeon™ RX 9060 XT GAMING OC 16G",
         "price": 3130
-      },
-      {
-        "listing_key": "ksp:396276",
-        "vendor": "ksp",
-        "vendor_sku": "396276",
-        "title": "כרטיס מסך GIGABYTE RX 9060 XT GAMING OC 16GB GDDR6",
-        "price": 3120
       },
       {
         "listing_key": "tms:R9060XTGAMINGOC16GD",
@@ -17615,13 +15473,6 @@
         "vendor_sku": "R906XGAMINGOCICE16GD",
         "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
         "price": 3397
-      },
-      {
-        "listing_key": "ksp:491305",
-        "vendor": "ksp",
-        "vendor_sku": "491305",
-        "title": "כרטיס מסך GIGABYTE Radeon RX 9060 XT GAMING OC ICE 16GB",
-        "price": 3370
       },
       {
         "listing_key": "tms:R906XGAMINGOCICE16GD",
@@ -17667,13 +15518,6 @@
         "vendor_sku": "N5060EAGLEOC8GD",
         "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
         "price": 2387
-      },
-      {
-        "listing_key": "ksp:398500",
-        "vendor": "ksp",
-        "vendor_sku": "398500",
-        "title": "כרטיס מסך GIGABYTE RTX 5060 EAGLE OC 8GB GDDR7",
-        "price": 2370
       },
       {
         "listing_key": "tms:N5060EAGLEOC8GD",
@@ -17724,7 +15568,40 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-elite-ice-wifi7-z890-atx",
+    "product_id": "model:motherboard:aorus-pro-x870e-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:171448",
+        "vendor": "1pc",
+        "vendor_sku": "GX870EAORUSPRO",
+        "title": "לוח אם Gigabyte X870E AORUS PRO",
+        "price": 1949
+      },
+      {
+        "listing_key": "tms:GX870EAORUSPRO",
+        "vendor": "tms",
+        "vendor_sku": "GX870EAORUSPRO",
+        "title": "Gigabyte X870E AORUS PRO",
+        "price": 1671
+      },
+      {
+        "listing_key": "yahav:9957",
+        "vendor": "yahav",
+        "vendor_sku": "X870E-AORUS-PRO",
+        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Pro Wi-Fi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
+        "price": 1635
+      }
+    ],
+    "model_code": "0-1xhdmi-2xusb-4-7-aorus-fi-pro-wi-x870e",
+    "manufacturer_pn": [
+      "GX870EAORUSPRO"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-elite-ice-wifi7-z890",
     "vendor": "",
     "offers": [
       {
@@ -17733,13 +15610,6 @@
         "vendor_sku": "GZ890AORUSELITEWF7ICE",
         "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 ICE",
         "price": 1227
-      },
-      {
-        "listing_key": "ksp:343512",
-        "vendor": "ksp",
-        "vendor_sku": "343512",
-        "title": "לוח אם GIGABYTE Z890 AORUS ELITE WIFI7 ICE LGA 1851 DDR5",
-        "price": 1060
       },
       {
         "listing_key": "tms:GZ890AORUSELITEWF7ICE",
@@ -18079,7 +15949,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSELITEWIFI7",
         "title": "Gigabyte X870E AORUS ELITE WiFi7",
-        "price": 1438
+        "price": null
       },
       {
         "listing_key": "yahav:10175",
@@ -18184,6 +16054,39 @@
     "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-ice-pro-wifi-x3d-x870e",
     "manufacturer_pn": [
       "GX870EAORUSPROX3DICE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-pro-x3d-x870e-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:209975",
+        "vendor": "1pc",
+        "vendor_sku": "GX870EAORUSPROX3D",
+        "title": "לוח אם Gigabyte X870E AORUS PRO X3D",
+        "price": 1638
+      },
+      {
+        "listing_key": "tms:GX870EAORUSPROX3D",
+        "vendor": "tms",
+        "vendor_sku": "GX870EAORUSPROX3D",
+        "title": "Gigabyte X870E AORUS PRO X3D",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:11665",
+        "vendor": "yahav",
+        "vendor_sku": "X870E-AORUS-PRO-X3D",
+        "title": "לוח אם חברת Gigabyte דגם X870E AORUS PRO X3D Wi-Fi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
+        "price": 1750
+      }
+    ],
+    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-pro-wi-x3d-x870e",
+    "manufacturer_pn": [
+      "GX870EAORUSPROX3D"
     ]
   },
   {
@@ -18432,13 +16335,6 @@
         "price": 985
       },
       {
-        "listing_key": "ksp:435425",
-        "vendor": "ksp",
-        "vendor_sku": "435425",
-        "title": "לוח אם ASUS TUF GAMING B850M-PLUS WIFI 7 W AM5 DDR5",
-        "price": 985
-      },
-      {
         "listing_key": "tms:90MB1MD0-M0EAY0",
         "vendor": "tms",
         "vendor_sku": "90MB1MD0-M0EAY0",
@@ -18446,7 +16342,7 @@
         "price": null
       }
     ],
-    "model_code": "am5-b850m-gaming-tuf-wifi",
+    "model_code": "b850m-gaming-plus-tuf-w-wifi7",
     "manufacturer_pn": [
       "90MB1MD0M0EAY0"
     ]
@@ -18472,13 +16368,6 @@
         "price": 1099
       },
       {
-        "listing_key": "ksp:435410",
-        "vendor": "ksp",
-        "vendor_sku": "435410",
-        "title": "לוח אם ASUS TUF GAMING B850M-PLUS WIFI 7 AM5 DDR5",
-        "price": 990
-      },
-      {
         "listing_key": "tms:90MB1MU0-M0EAY0",
         "vendor": "tms",
         "vendor_sku": "90MB1MU0-M0EAY0",
@@ -18486,7 +16375,7 @@
         "price": null
       }
     ],
-    "model_code": "7-am5-b850m-gaming-tuf-wifi",
+    "model_code": "b850m-gaming-plus-tuf-wifi7",
     "manufacturer_pn": [
       "90MB1MU0M0EAY0"
     ]
@@ -18693,7 +16582,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD1000GM-PG5-V2-ICE",
         "title": "ספק כוח Gigabyte UD1000GM PG5 V2 ICE 1000W Gold 80+ PCIe 5.1",
-        "price": 725
+        "price": 664
       }
     ],
     "model_code": "1-5-ice-pg5-ud1000gm-v2",
@@ -18719,7 +16608,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD1000GM-PG5-V2",
         "title": "ספק כוח Gigabyte UD1000GM PG5 V2 1000W Gold 80+ PCIe 5.1",
-        "price": 725
+        "price": 664
       }
     ],
     "model_code": "1-5-pg5-ud1000gm-v2",
@@ -18745,7 +16634,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD750GM-PG5-V2-ICE",
         "title": "ספק כוח Gigabyte UD750GM PG5 V2 ICE 750W Gold 80+ PCIe 5.1",
-        "price": 466
+        "price": null
       }
     ],
     "model_code": "1-5-ice-pg5-ud750gm-v2",
@@ -18771,7 +16660,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD750GM-PG5-V2",
         "title": "ספק כוח Gigabyte UD750GM PG5 V2 750W Gold 80+ PCIe 5.1",
-        "price": 466
+        "price": null
       }
     ],
     "model_code": "1-5-pg5-ud750gm-v2",
@@ -18870,90 +16759,6 @@
     ]
   },
   {
-    "kind": "duplicate_vendor",
-    "product_id": "model:case:metal-mid-pa401-proart-tower-wood-black",
-    "product_ids": [
-      "model:case:metal-mid-pa401-proart-tower-wood-black",
-      "model:case:metal-pa401-proart-wood-black"
-    ],
-    "category": "case",
-    "vendor": "ksp",
-    "reason": "same vendor, same title without decoration, 2 products",
-    "offers": [
-      {
-        "listing_key": "ksp:395955",
-        "product_id": "model:case:metal-pa401-proart-wood-black",
-        "vendor_sku": "395955",
-        "title": "מארז Mid Tower ללא ספק Asus ProArt PA401 Wood Edition Metal - צבע שחור",
-        "price": 599
-      },
-      {
-        "listing_key": "ksp:506575",
-        "product_id": "model:case:metal-mid-pa401-proart-tower-wood-black",
-        "vendor_sku": "506575",
-        "title": "מציאון ועודפים - מארז Mid Tower ללא ספק Asus ProArt PA401 Wood Edition Metal - צבע שחור",
-        "price": 499
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:case:a23-black",
-    "product_ids": [
-      "model:case:a23-black",
-      "model:case:a23-plus-black"
-    ],
-    "category": "case",
-    "vendor": "ksp",
-    "reason": "same vendor, same title without decoration, 2 products",
-    "offers": [
-      {
-        "listing_key": "ksp:392918",
-        "product_id": "model:case:a23-plus-black",
-        "vendor_sku": "392918",
-        "title": "מארז ללא ספק Asus A23 PLUS ARGB Micro ATX - צבע שחור",
-        "price": 449
-      },
-      {
-        "listing_key": "ksp:511473",
-        "product_id": "model:case:a23-black",
-        "vendor_sku": "511473",
-        "title": "מציאון ועודפים - מארז ללא ספק Asus A23 PLUS ARGB Micro ATX - צבע שחור",
-        "price": 319
-      }
-    ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "aio",
-    "product_id": "model:aio:360-iii-lc-rog-strix-360mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ksp:471596",
-        "vendor": "ksp",
-        "vendor_sku": "471596",
-        "title": "קירור נוזלי למעבד Asus ROG STRIX LC III 360 - צבע שחור",
-        "price": 990
-      },
-      {
-        "listing_key": "ksp:327106",
-        "vendor": "ksp",
-        "vendor_sku": "327106",
-        "title": "קירור נוזלי למעבד Asus ROG STRIX LC III 360 ARGB - שחור",
-        "price": 1090
-      }
-    ],
-    "model_code": "360-iii-lc-rog-strix",
-    "reason": "title-axis conflict: lighting lit vs none",
-    "axis_conflicts": {
-      "lighting": [
-        "lit",
-        "none"
-      ]
-    }
-  },
-  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:4000d-frame-lcd-premium-rs-white",
@@ -18978,13 +16783,6 @@
         "vendor": "ivory",
         "vendor_sku": "CC-9011327-WW",
         "title": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע לבן",
-        "price": 1044
-      },
-      {
-        "listing_key": "ksp:448674",
-        "vendor": "ksp",
-        "vendor_sku": "448674",
-        "title": "מארז ללא ספק Corsair 4000D LCD RS FRAME ARGB Tempered Glass Mid Tower ATX - צבע לבן",
         "price": 1044
       },
       {
