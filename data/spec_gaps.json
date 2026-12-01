@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:24:00.203199+00:00",
+  "generated_at": "2026-12-01T22:34:59.043065+00:00",
   "gaps": [
     {
       "category": "case",
@@ -1412,16 +1412,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "יבואן",
-      "count": 8,
-      "products": [
-        "model:case:01-7-c-compact-def7c-define-fd-black",
-        "model:case:01-7-c-def7a-define-fd-black",
-        "model:case:01-c-fd-pop-pos1m-silent-black"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "חיבור לספק כח",
       "count": 8,
@@ -1559,6 +1549,16 @@
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black",
         "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "יבואן",
+      "count": 7,
+      "products": [
+        "model:case:01-7-c-compact-def7c-define-fd-black",
+        "model:case:01-7-c-def7a-define-fd-black",
+        "model:case:01-c-fd-pop-pos1m-silent-black"
       ]
     },
     {
@@ -2393,22 +2393,22 @@
     },
     {
       "category": "memory",
+      "label": "יבואן",
+      "count": 4,
+      "products": [
+        "model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+        "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22",
+        "model:memory:5600-cl30-fit-v-16gb-x1-5600mhz-cl30-black"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "סוג קירור",
       "count": 4,
       "products": [
         "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
         "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
         "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "יבואן",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
-        "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22",
-        "model:memory:5600-cl30-fit-v-16gb-x1-5600mhz-cl30-black"
       ]
     },
     {
@@ -2979,16 +2979,6 @@
         "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
         "model:cooler_air:360-matrix-omni-white",
         "model:cooler_air:aa13-corefrozr-mag-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "יבואן",
-      "count": 3,
-      "products": [
-        "model:cooler_air:4ur22-5-am4-cs-t",
-        "model:cooler_air:b-cl-cooler-cpu-etian-m67",
-        "model:cooler_air:b40s-bk-cooler-cpu-dig-v2"
       ]
     },
     {
@@ -4080,6 +4070,15 @@
       "products": [
         "model:cooler_air:410-boreas-e1-120mm",
         "model:cooler_air:410wh-boreas-e1-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "יבואן",
+      "count": 2,
+      "products": [
+        "model:cooler_air:b-cl-cooler-cpu-etian-m67",
+        "model:cooler_air:b40s-bk-cooler-cpu-dig-v2"
       ]
     },
     {
