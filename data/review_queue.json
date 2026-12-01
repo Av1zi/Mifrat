@@ -200,17 +200,6 @@
   {
     "score": 88,
     "category": "case",
-    "brand": "Antec",
-    "listing_a": "1pc:183243",
-    "listing_b": "tms:0-761345-10088-5",
-    "title_a": "מארז מחשב Antec Performance 1 M שחור",
-    "title_b": "מארז מחשב Antec Performance 1 FT",
-    "match_text_a": "0-761345-10168-4 Antec Performance 1 M",
-    "match_text_b": "0-761345-10088-5 Antec Performance 1 FT"
-  },
-  {
-    "score": 88,
-    "category": "case",
     "brand": "Corsair",
     "listing_a": "1pc:188426",
     "listing_b": "1pc:222418",
@@ -1467,7 +1456,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9061037-WW",
         "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN II 360 RX RGB AIO Black",
-        "price": 761
+        "price": null
       },
       {
         "listing_key": "1pc:221523",
@@ -7639,7 +7628,7 @@
         "vendor": "tms",
         "vendor_sku": "5600J4040C16GX2-TZ5RS",
         "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
-        "price": 1774
+        "price": null
       }
     ],
     "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
@@ -7839,10 +7828,19 @@
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע כסוף",
         "price": 2993
+      },
+      {
+        "listing_key": "tms:6000J3040F16GX2-TZ5RS",
+        "vendor": "tms",
+        "vendor_sku": "6000J3040F16GX2-TZ5RS",
+        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
+        "price": 2924
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "6000J3040F16GX2TZ5RS"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -8162,49 +8160,6 @@
       }
     ],
     "model_code": "2x16gb-6000-bolt-cl30-v"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:6000J3038F16GX2-TZ5NR",
-        "vendor": "tms",
-        "vendor_sku": "6000J3038F16GX2-TZ5NR",
-        "title": "G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000 CL30 EXPO",
-        "price": null
-      }
-    ],
-    "model_code": "2x16gb-6000-cl30-expo-neo-trident-z5",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:201770",
-        "vendor": "1pc",
-        "vendor_sku": "6000J3038F16GX2-TZ5N",
-        "title": "זיכרון G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000 CL30 בצבע שחור",
-        "price": 2993
-      },
-      {
-        "listing_key": "tms:6000J3038F16GX2-TZ5N",
-        "vendor": "tms",
-        "vendor_sku": "6000J3038F16GX2-TZ5N",
-        "title": "G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000 CL30 EXPO",
-        "price": 2924
-      }
-    ],
-    "model_code": "2x16gb-6000-cl30-expo-neo-trident-z5",
-    "manufacturer_pn": [
-      "6000J3038F16GX2TZ5N"
-    ]
   },
   {
     "kind": "identity_merge",
@@ -9304,7 +9259,7 @@
         "vendor": "tms",
         "vendor_sku": "CP-9020336-EU",
         "title": "ספק כוח Corsair RM850e 850W ATX 3.1 Cybenetics Platinum מודולרי מלא",
-        "price": 638
+        "price": null
       }
     ],
     "model_code": "1-3-cybenetics-rm850e",
@@ -9323,7 +9278,7 @@
         "vendor": "tms",
         "vendor_sku": "CP-9020338-EU",
         "title": "ספק כוח Corsair RM850e 850W ATX 3.1 Cybenetics Platinum מודולרי מלא בצבע לבן",
-        "price": 619
+        "price": null
       }
     ],
     "model_code": "1-3-cybenetics-rm850e",
@@ -10835,7 +10790,13 @@
     ],
     "model_code": "10105f",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -10860,7 +10821,13 @@
     ],
     "model_code": "10700kf",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -10985,7 +10952,13 @@
     ],
     "model_code": "270k",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11010,7 +10983,13 @@
     ],
     "model_code": "5800x3d",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11060,7 +11039,13 @@
     ],
     "model_code": "12700f",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11085,7 +11070,13 @@
     ],
     "model_code": "14400",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11110,7 +11101,13 @@
     ],
     "model_code": "14400f",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11135,7 +11132,13 @@
     ],
     "model_code": "14700f",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11160,7 +11163,13 @@
     ],
     "model_code": "14900k",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11185,7 +11194,13 @@
     ],
     "model_code": "14900kf",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11210,7 +11225,13 @@
     ],
     "model_code": "225",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11235,7 +11256,13 @@
     ],
     "model_code": "250k",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11260,7 +11287,13 @@
     ],
     "model_code": "250kf",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11285,7 +11318,13 @@
     ],
     "model_code": "285k",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11310,7 +11349,13 @@
     ],
     "model_code": "5600x",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11335,7 +11380,13 @@
     ],
     "model_code": "7700",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11360,7 +11411,13 @@
     ],
     "model_code": "7700x",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11385,7 +11442,13 @@
     ],
     "model_code": "9600x",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11410,7 +11473,13 @@
     ],
     "model_code": "9900x",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11435,7 +11504,13 @@
     ],
     "model_code": "10105f",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11460,7 +11535,13 @@
     ],
     "model_code": "10700kf",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11485,7 +11566,13 @@
     ],
     "model_code": "12700f",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11510,7 +11597,13 @@
     ],
     "model_code": "270k",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11535,7 +11628,13 @@
     ],
     "model_code": "285",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11560,7 +11659,13 @@
     ],
     "model_code": "5800x3d",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11585,7 +11690,13 @@
     ],
     "model_code": "7900x",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11610,7 +11721,13 @@
     ],
     "model_code": "12400",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11635,7 +11752,13 @@
     ],
     "model_code": "14100",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11660,7 +11783,13 @@
     ],
     "model_code": "14100f",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11685,7 +11814,13 @@
     ],
     "model_code": "14400",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11710,7 +11845,13 @@
     ],
     "model_code": "14400f",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11735,7 +11876,13 @@
     ],
     "model_code": "14500",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11760,7 +11907,13 @@
     ],
     "model_code": "14600k",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11785,7 +11938,13 @@
     ],
     "model_code": "14600kf",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11810,7 +11969,13 @@
     ],
     "model_code": "225",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11835,7 +12000,13 @@
     ],
     "model_code": "225f",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11860,7 +12031,13 @@
     ],
     "model_code": "245kf",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11885,7 +12062,13 @@
     ],
     "model_code": "270k",
     "resolved": false,
-    "reason": "different manufacturer part numbers"
+    "reason": "different manufacturer part numbers",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11910,7 +12093,13 @@
     ],
     "model_code": "8600g",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11935,7 +12124,13 @@
     ],
     "model_code": "9600x",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11960,7 +12155,13 @@
     ],
     "model_code": "9850x3d",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11985,7 +12186,13 @@
     ],
     "model_code": "9850x3d",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -12010,7 +12217,13 @@
     ],
     "model_code": "9950x3d2",
     "resolved": false,
-    "reason": "price/spec tags disagree"
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -13542,138 +13755,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221421",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 500
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 441
-      },
-      {
-        "listing_key": "yahav:11691",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221417",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 163
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
-        "price": 142
-      },
-      {
-        "listing_key": "yahav:11685",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 145
-      }
-    ],
-    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221418",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 168
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 147
-      },
-      {
-        "listing_key": "yahav:11687",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 150
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221422",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 485
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
-        "price": 457
-      },
-      {
-        "listing_key": "yahav:11693",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13806,6 +13887,138 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221421",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 500
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 441
+      },
+      {
+        "listing_key": "yahav:11691",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221417",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
+        "price": 163
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
+        "price": 142
+      },
+      {
+        "listing_key": "yahav:11685",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 145
+      }
+    ],
+    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221418",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 168
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 147
+      },
+      {
+        "listing_key": "yahav:11687",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 150
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221422",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
+        "price": 485
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
+        "price": 457
+      },
+      {
+        "listing_key": "yahav:11693",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13905,6 +14118,72 @@
     "model_code": "120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni",
     "manufacturer_pn": [
       "12RTLLCD1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208029",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
+        "price": 216
+      },
+      {
+        "listing_key": "tms:12SLIN1W1B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
+        "price": 136
+      },
+      {
+        "listing_key": "yahav:10987",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
+        "price": 130
+      }
+    ],
+    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208007",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
+        "price": 419
+      },
+      {
+        "listing_key": "tms:12SLIN1W3B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
+        "price": 422
+      },
+      {
+        "listing_key": "yahav:10993",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 410
+      }
+    ],
+    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W3B"
     ]
   },
   {
@@ -15201,7 +15480,7 @@
         "vendor": "tms",
         "vendor_sku": "N5060EAGLEOC8GD",
         "title": "Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
-        "price": 2286
+        "price": 2330
       },
       {
         "listing_key": "yahav:10619",
