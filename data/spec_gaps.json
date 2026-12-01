@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-30T21:47:54.191855+00:00",
+  "generated_at": "2026-12-01T00:01:01.236945+00:00",
   "gaps": [
     {
       "category": "case",
       "label": "ממשק",
-      "count": 103,
+      "count": 102,
       "products": [
         "case:lian-li:a4-h2o-silver",
         "model:case:0-4-mitx-ridge-white",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 98,
+      "count": 96,
       "products": [
         "cpu:amd:ryzen-9-9950x3d-tray",
         "manual:cpu:1pc-105172-tms-c6700t",
@@ -24,7 +24,7 @@
     {
       "category": "motherboard",
       "label": "סוג האחסון",
-      "count": 67,
+      "count": 66,
       "products": [
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
@@ -34,7 +34,7 @@
     {
       "category": "gpu",
       "label": "רזולוציה",
-      "count": 62,
+      "count": 61,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
         "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
@@ -64,7 +64,7 @@
     {
       "category": "case",
       "label": "מפרט",
-      "count": 39,
+      "count": 38,
       "products": [
         "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
@@ -104,7 +104,7 @@
     {
       "category": "gpu",
       "label": "סוג האחסון",
-      "count": 25,
+      "count": 24,
       "products": [
         "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
         "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
@@ -154,21 +154,11 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 20,
+      "count": 21,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black",
         "model:memory:2x16gb-5600mt-cl30-fit-s-v-32gb-x2-5600mhz-cl30-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "R/W Speed",
-      "count": 20,
-      "products": [
-        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
-        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
-        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -179,6 +169,16 @@
         "cpu:amd:ryzen-9-9950x3d-tray",
         "model:cpu:225",
         "model:cpu:225-tray"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "R/W Speed",
+      "count": 19,
+      "products": [
+        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
+        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
+        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -242,16 +242,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 18,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
-        "model:gpu:2gd3h-4hdmi-710-gt-2gb"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "D-SUB",
       "count": 18,
@@ -282,6 +272,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 17,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
+        "model:gpu:2gd3h-4hdmi-710-gt-2gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "ממשק",
       "count": 17,
@@ -309,16 +309,6 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "כרטיס גרפי",
-      "count": 17,
-      "products": [
-        "model:motherboard:7945hx-9-bd790i-itx-mini-minisforum-motherboard-ryzen-miniitx",
-        "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx",
-        "model:motherboard:a-a520m-prime-microatx"
       ]
     },
     {
@@ -432,16 +422,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "משקל",
-      "count": 15,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "תאימות INTEL/AMD",
       "count": 15,
@@ -469,6 +449,16 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "כרטיס גרפי",
+      "count": 15,
+      "products": [
+        "model:motherboard:7945hx-9-bd790i-itx-mini-minisforum-motherboard-ryzen-miniitx",
+        "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx",
+        "model:motherboard:a-a520m-prime-microatx"
       ]
     },
     {
@@ -532,16 +522,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "סוג זכרון",
-      "count": 14,
-      "products": [
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray",
-        "model:cpu:245kf-tray"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "רזולוציה דיגיטלית מקסימלית",
       "count": 14,
@@ -549,6 +529,16 @@
         "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
         "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
         "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "משקל",
+      "count": 14,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
@@ -632,23 +622,13 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "תושבת מעבד (Socket)",
+      "category": "cpu",
+      "label": "סוג זכרון",
       "count": 13,
       "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ממשק זיכרון",
-      "count": 13,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+        "model:cpu:14900ks-tray",
+        "model:cpu:245k-tray",
+        "model:cpu:245kf-tray"
       ]
     },
     {
@@ -772,16 +752,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "דור מעבד",
-      "count": 12,
-      "products": [
-        "model:cpu:14600kf-tray-2",
-        "model:cpu:14700f-tray",
-        "model:cpu:14700k"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "DisplayPorts quantity",
       "count": 12,
@@ -803,17 +773,17 @@
     },
     {
       "category": "gpu",
-      "label": "צריכת חשמל",
+      "label": "תושבת מעבד (Socket)",
       "count": 12,
       "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
       ]
     },
     {
       "category": "gpu",
-      "label": "ספק כח מומלץ",
+      "label": "ממשק זיכרון",
       "count": 12,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -862,6 +832,26 @@
       ]
     },
     {
+      "category": "case",
+      "label": "צבע מארז",
+      "count": 11,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "דור מעבד",
+      "count": 11,
+      "products": [
+        "model:cpu:14600kf-tray-2",
+        "model:cpu:14700f-tray",
+        "model:cpu:14700k"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "HDMI version",
       "count": 11,
@@ -903,7 +893,7 @@
     },
     {
       "category": "gpu",
-      "label": "HDMI",
+      "label": "צריכת חשמל",
       "count": 11,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -913,7 +903,7 @@
     },
     {
       "category": "gpu",
-      "label": "DisplayPort",
+      "label": "ספק כח מומלץ",
       "count": 11,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -948,7 +938,17 @@
       "products": [
         "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
         "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-xpg-16gb-6000mhz-cl48-rgb-dimm"
+        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl48-rgb-white-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "קצב העברת נתונים",
+      "count": 11,
+      "products": [
+        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
+        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -959,6 +959,16 @@
         "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
         "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm",
         "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-cl22-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "פרופילי ביצועים",
+      "count": 11,
+      "products": [
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
+        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
+        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -979,16 +989,6 @@
         "model:psu:1-atx3-full-modular-ne850-neoeco-850w-full",
         "model:psu:1-atx3-gsk750-750w-full",
         "model:psu:12-atom-v550"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "צבע",
-      "count": 11,
-      "products": [
-        "model:storage:1tb-2-5-iii-sata-ssd-x8-1000gb-sata-25",
-        "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
-        "model:storage:2280-5-t710-1000gb-nvme-m22280"
       ]
     },
     {
@@ -1013,7 +1013,107 @@
     },
     {
       "category": "case",
-      "label": "צבע מארז",
+      "label": "רוחב",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מק\"ט יצרן",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 3.5 פנימיים",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 2.5 פנימיים",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל לוח נתמך",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה במ\"מ",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "אורך במ\"מ",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מקום לקירור נוזלי",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
+      "count": 10,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10221-6-761345-black",
+        "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מיקום ספק כוח",
       "count": 10,
       "products": [
         "model:case:0-0-10236-761345",
@@ -1033,7 +1133,7 @@
     },
     {
       "category": "gpu",
-      "label": "ממשק חיבור",
+      "label": "HDMI",
       "count": 10,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -1043,37 +1143,7 @@
     },
     {
       "category": "gpu",
-      "label": "ליבות מעבד גרפי",
-      "count": 10,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה ב G-SYNC",
-      "count": 10,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה ברזולוציה",
-      "count": 10,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "dvi",
+      "label": "DisplayPort",
       "count": 10,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -1083,22 +1153,12 @@
     },
     {
       "category": "memory",
-      "label": "קצב העברת נתונים",
+      "label": "מידות",
       "count": 10,
       "products": [
-        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "פרופילי ביצועים",
-      "count": 10,
-      "products": [
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
+        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
+        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm",
+        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -1172,8 +1232,18 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "צבע",
+      "count": 10,
+      "products": [
+        "model:storage:1tb-2-5-iii-sata-ssd-x8-1000gb-sata-25",
+        "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
+        "model:storage:2280-5-t710-2000gb-m2pcie-m22280"
+      ]
+    },
+    {
       "category": "case",
-      "label": "רוחב",
+      "label": "חיבור",
       "count": 9,
       "products": [
         "model:case:0-0-10236-761345",
@@ -1182,103 +1252,13 @@
       ]
     },
     {
-      "category": "case",
-      "label": "מק\"ט יצרן",
+      "category": "gpu",
+      "label": "ממשק חיבור",
       "count": 9,
       "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 3.5 פנימיים",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 2.5 פנימיים",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל לוח נתמך",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "אורך במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מקום לקירור נוזלי",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מיקום ספק כוח",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
@@ -1293,12 +1273,42 @@
     },
     {
       "category": "gpu",
-      "label": "חיבור לספק כח",
+      "label": "ליבות מעבד גרפי",
       "count": 9,
       "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
-        "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תמיכה ב G-SYNC",
+      "count": 9,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תמיכה ברזולוציה",
+      "count": 9,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "dvi",
+      "count": 9,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
@@ -1373,12 +1383,12 @@
     },
     {
       "category": "memory",
-      "label": "מידות",
+      "label": "תצורת מודול",
       "count": 9,
       "products": [
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
+        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
+        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -1392,18 +1402,8 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "נפח זיכרון",
-      "count": 8,
-      "products": [
-        "manual:cpu:1pc-126898-tms-c13700kt",
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray"
-      ]
-    },
-    {
       "category": "case",
-      "label": "חיבור",
+      "label": "חיבורי USB 3.0",
       "count": 8,
       "products": [
         "model:case:0-0-10236-761345",
@@ -1419,6 +1419,16 @@
         "model:case:01-7-c-compact-def7c-define-fd-black",
         "model:case:01-7-c-def7a-define-fd-black",
         "model:case:01-c-fd-pop-pos1m-silent-black"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "חיבור לספק כח",
+      "count": 8,
+      "products": [
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
+        "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
       ]
     },
     {
@@ -1472,16 +1482,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "תצורת מודול",
-      "count": 8,
-      "products": [
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
-        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "נפח אחסון",
       "count": 8,
@@ -1512,6 +1512,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "נפח זיכרון",
+      "count": 7,
+      "products": [
+        "manual:cpu:1pc-126898-tms-c13700kt",
+        "model:cpu:14900ks-tray",
+        "model:cpu:245k-tray"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "PCI-E x16 (x4) חריץ",
       "count": 7,
@@ -1533,7 +1543,7 @@
     },
     {
       "category": "case",
-      "label": "חיבורי USB 3.0",
+      "label": "מקום לצורב",
       "count": 7,
       "products": [
         "model:case:0-0-10236-761345",
@@ -1543,12 +1553,12 @@
     },
     {
       "category": "case",
-      "label": "מקום לצורב",
+      "label": "מאווררים 12 ס\"מ במארז",
       "count": 7,
       "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black",
+        "model:case:3200d-argb-rs-white"
       ]
     },
     {
@@ -1559,16 +1569,6 @@
         "model:cooler_air:0-0-10913-761345-a400i",
         "model:cooler_air:0761345400817-f400-black",
         "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "ממשק",
-      "count": 7,
-      "products": [
-        "model:cpu:245kf-tray",
-        "model:cpu:250k-tray",
-        "model:cpu:265k-tray"
       ]
     },
     {
@@ -1609,6 +1609,26 @@
         "model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb",
         "model:gpu:32g-32gd-5090-gaming-geforce-gv-n5090gaming-oc-oc-rtx-32gb",
         "model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "השהיה",
+      "count": 7,
+      "products": [
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
+        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
+        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מתח פעולה",
+      "count": 7,
+      "products": [
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
+        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
+        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -1683,7 +1703,7 @@
     },
     {
       "category": "case",
-      "label": "מאווררים 12 ס\"מ במארז",
+      "label": "מקום לתוספת מאוררים 120/140",
       "count": 6,
       "products": [
         "model:case:0-10232-2-761345-black",
@@ -1693,12 +1713,12 @@
     },
     {
       "category": "case",
-      "label": "מקום לתוספת מאוררים 120/140",
+      "label": "תמיכה בחיבור כבלי חשמל ללוח אחוריים BACK CONNECT",
       "count": 6,
       "products": [
-        "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black",
-        "model:case:3200d-argb-rs-white"
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
       ]
     },
     {
@@ -1709,6 +1729,16 @@
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
         "model:case_fan:1201-aeolus-p2-wh-120mm-white",
         "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "ממשק",
+      "count": 6,
+      "products": [
+        "model:cpu:245kf-tray",
+        "model:cpu:250k-tray",
+        "model:cpu:265k-tray"
       ]
     },
     {
@@ -1749,26 +1779,6 @@
         "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
         "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm",
         "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-cl22-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "השהיה",
-      "count": 6,
-      "products": [
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מתח פעולה",
-      "count": 6,
-      "products": [
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
-        "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -1859,16 +1869,6 @@
         "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black",
         "model:case:case-elite-nx500m-black",
         "model:case:cx300-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תמיכה בחיבור כבלי חשמל ללוח אחוריים BACK CONNECT",
-      "count": 5,
-      "products": [
-        "model:case:3200d-argb-rs-black",
-        "model:case:3200d-argb-rs-white",
-        "model:case:9011349-cc-ww"
       ]
     },
     {
@@ -2452,16 +2452,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "זיכרון מירבי",
-      "count": 4,
-      "products": [
-        "model:memory:ddr5-pro-16gb-6000mhz-cl36-dimm",
-        "model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
-        "model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "מעבד גרפי",
       "count": 4,
@@ -2903,6 +2893,16 @@
     },
     {
       "category": "case",
+      "label": "חיבור USB 3.1/2 - usb Type-C",
+      "count": 3,
+      "products": [
+        "model:case:9011349-cc-ww",
+        "model:case:e600-kgnn-s02",
+        "model:case:e600-s02-wgnn"
+      ]
+    },
+    {
+      "category": "case",
       "label": "סוג פאנל",
       "count": 3,
       "products": [
@@ -3219,6 +3219,16 @@
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
         "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "זיכרון מירבי",
+      "count": 3,
+      "products": [
+        "model:memory:ddr5-pro-16gb-6000mhz-cl36-dimm",
+        "model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
+        "model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm"
       ]
     },
     {
@@ -3596,8 +3606,8 @@
       "label": "מימדים",
       "count": 3,
       "products": [
-        "model:storage:3d-a58-ace-nand-sp001tbss3a58a25-1000gb-sata-25",
         "model:storage:5100-optimus-500gb-pcie4-m22280",
+        "model:storage:a58-ace-sp001tbss3a58a25-1000gb-sata-25",
         "model:storage:lns100-1000gb-sata-25"
       ]
     },
@@ -3800,15 +3810,6 @@
       "products": [
         "model:case:360-hs-black",
         "model:case:360-hs-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חיבור USB 3.1/2 - usb Type-C",
-      "count": 2,
-      "products": [
-        "model:case:9011349-cc-ww",
-        "model:case:e600-kgnn-s02"
       ]
     },
     {
@@ -5176,7 +5177,7 @@
       "count": 2,
       "products": [
         "model:motherboard:b650-e-gaming-tuf-wifi-atx",
-        "model:motherboard:h610m-k-prime-microatx-2"
+        "model:motherboard:h610m-k-lga1700-microatx-prime-microatx"
       ]
     },
     {
@@ -5185,7 +5186,7 @@
       "count": 2,
       "products": [
         "model:motherboard:b650-e-gaming-tuf-wifi-atx",
-        "model:motherboard:h610m-k-prime-microatx-2"
+        "model:motherboard:h610m-k-lga1700-microatx-prime-microatx"
       ]
     },
     {
@@ -5194,7 +5195,7 @@
       "count": 2,
       "products": [
         "model:motherboard:b650-e-gaming-tuf-wifi-atx",
-        "model:motherboard:h610m-k-prime-microatx-2"
+        "model:motherboard:h610m-k-lga1700-microatx-prime-microatx"
       ]
     },
     {
@@ -6413,14 +6414,6 @@
     },
     {
       "category": "gpu",
-      "label": "ערכת שבבים",
-      "count": 1,
-      "products": [
-        "model:gpu:16gb-5070-90yv0mf0-gddr7-m0na00-oc-prime-rtx-ti-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "USB Type-C ports quantity",
       "count": 1,
       "products": [
@@ -6505,14 +6498,6 @@
       "count": 1,
       "products": [
         "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "d-sub",
-      "count": 1,
-      "products": [
-        "model:gpu:2x-5060-8g-geforce-plus-rtx-ti-ventus-8gb"
       ]
     },
     {
@@ -6872,7 +6857,7 @@
       "label": "Operating temperature",
       "count": 1,
       "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-xpg-16gb-6000mhz-cl48-rgb-dimm"
+        "model:memory:16gb-6000mt-ax5u6000c4816g-blade-cl48-ddr5-lancer-rgb-s-slabrbk-xpg-16gb-6000mhz-cl48-rgb-black"
       ]
     },
     {
