@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:34:59.043065+00:00",
+  "generated_at": "2026-12-01T22:48:50.848075+00:00",
   "gaps": [
     {
       "category": "case",
@@ -102,6 +102,16 @@
       ]
     },
     {
+      "category": "aio",
+      "label": "הספק תרמי מירבי",
+      "count": 24,
+      "products": [
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
+        "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "סוג האחסון",
       "count": 24,
@@ -129,16 +139,6 @@
         "manual:storage:ivory-177031-ksp-235486",
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "הספק תרמי מירבי",
-      "count": 22,
-      "products": [
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
-        "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
       ]
     },
     {
@@ -839,6 +839,16 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10221-6-761345-black",
         "model:case:0-10232-2-761345-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "יבואן",
+      "count": 11,
+      "products": [
+        "model:case:01-7-c-compact-def7c-define-fd-black",
+        "model:case:01-7-c-def7a-define-fd-black",
+        "model:case:01-c-fd-pop-pos1m-silent-black"
       ]
     },
     {
@@ -1572,6 +1582,16 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "יבואן",
+      "count": 7,
+      "products": [
+        "model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm",
+        "model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm-intel",
+        "model:cooler_air:a61-cooler-coolleo-cpu-150mm-120mm"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "CUDA cores",
       "count": 7,
@@ -1692,6 +1712,16 @@
       ]
     },
     {
+      "category": "aio",
+      "label": "יבואן",
+      "count": 6,
+      "products": [
+        "model:aio:3-eu-loop-lx-pure-360mm-black",
+        "model:aio:360-ii-nautilus-rs-360mm-black",
+        "model:aio:360mm-bk-emperor-ice-vision-360mm"
+      ]
+    },
+    {
       "category": "case",
       "label": "חיבורי 2.0 USB",
       "count": 6,
@@ -1719,6 +1749,16 @@
         "model:case:3200d-argb-rs-black",
         "model:case:3200d-argb-rs-white",
         "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "יבואן",
+      "count": 6,
+      "products": [
+        "model:case_fan:12-3-dynamic-120mm-rgb-black",
+        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
+        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
       ]
     },
     {
@@ -1759,6 +1799,16 @@
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
         "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "יבואן",
+      "count": 6,
+      "products": [
+        "model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
+        "model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+        "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22"
       ]
     },
     {
@@ -1889,16 +1939,6 @@
         "model:case:atlas-m3m-black",
         "model:case:aura-elite-gc107-black",
         "model:case:aura-gc101m-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "יבואן",
-      "count": 5,
-      "products": [
-        "model:case_fan:12-3-dynamic-120mm-rgb-black",
-        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
-        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
       ]
     },
     {
@@ -2079,6 +2119,16 @@
         "mpn:accessories:900149332502000",
         "mpn:accessories:co9051065ww",
         "mpn:accessories:co9051066ww"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "גובה (ממ)",
+      "count": 4,
+      "products": [
+        "manual:aio:1pc-172761-1pc-222385",
+        "model:aio:b60t-bk-cpu-lcd",
+        "model:aio:b60t-cpu-lcd-wh"
       ]
     },
     {
@@ -2829,16 +2879,6 @@
         "model:aio:240-coreliquid-e240-mag-240mm-black",
         "model:aio:360-chione-e4-wh-360mm-white",
         "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "יבואן",
-      "count": 3,
-      "products": [
-        "model:aio:3-eu-loop-lx-pure-360mm-black",
-        "model:aio:360-ii-nautilus-rs-360mm-black",
-        "model:aio:360mm-emperor-ice-vision-wh-360mm"
       ]
     },
     {
@@ -3639,14 +3679,6 @@
         "mpn:accessories:cw9061029ww",
         "mpn:accessories:cw9061030ww",
         "mpn:accessories:galga1700"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "גובה (ממ)",
-      "count": 2,
-      "products": [
-        "manual:aio:1pc-172761-1pc-222385"
       ]
     },
     {
@@ -5267,6 +5299,15 @@
       "products": [
         "model:motherboard:crosshair-hero-rog-x870e-atx",
         "model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "יבואן",
+      "count": 2,
+      "products": [
+        "model:psu:1-3-ngdp-850w",
+        "model:psu:650w-80-ar-gold-650w"
       ]
     },
     {

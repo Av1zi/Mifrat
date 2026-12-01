@@ -7898,12 +7898,12 @@
 "tms:CC-H61FW-R1":"model:case:3x120mm-fans-flow-h6-included-mid-tower-white",
 "tms:CD8068904571901":"model:cpu:8360y-tray",
 "tms:CHIMERA":"model:case:argb-chimera-tg-black",
-"tms:CL-A41-ARGB-AMD":"model:cooler_air:a41-cooler-coolleo-cpu",
-"tms:CL-A41-ARGB-INTEL":"model:cooler_air:a41-cooler-coolleo-cpu-intel",
+"tms:CL-A41-ARGB-AMD":"model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm",
+"tms:CL-A41-ARGB-INTEL":"model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm-intel",
 "tms:CL-A60-ARGB":"model:cooler_air:a60-cooler-cpu-etian-155mm-120mm-black",
 "tms:CL-A60-H-ARGB":"model:cooler_air:a60-cooler-cpu-etian-155mm-120mm-white",
-"tms:CL-A61-ARGB-AMD":"model:cooler_air:a61-cooler-coolleo-cpu",
-"tms:CL-A61-ARGB-INTEL":"model:cooler_air:a61-cooler-coolleo-cpu-intel",
+"tms:CL-A61-ARGB-AMD":"model:cooler_air:a61-cooler-coolleo-cpu-155mm-120mm",
+"tms:CL-A61-ARGB-INTEL":"model:cooler_air:a61-cooler-coolleo-cpu-150mm-120mm",
 "tms:CL-B25-B11A":"model:case_fan:120mm-argb-pwm-120mm-rgb-black",
 "tms:CL-B25-W11A":"model:case_fan:120mm-argb-pwm-120mm-rgb-white",
 "tms:CL-B40S-DIG-BKV2":"mpn:cooler_air:clb40sdigbkv2",
@@ -7911,13 +7911,13 @@
 "tms:CL-B50-ARGB":"model:cooler_air:5-b50-cooler-cpu-heat-pipes-150mm-120mm",
 "tms:CL-B60-DIG-BK":"model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm-black",
 "tms:CL-B60-DIG-BKV2-ARGB":"model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm",
-"tms:CL-B60T-LCD-ARGB-BK":"model:aio:b60t-bk-coolleo-cpu-lcd",
-"tms:CL-B60T-LCD-ARGB-WH":"model:aio:b60t-coolleo-cpu-lcd-wh",
+"tms:CL-B60T-LCD-ARGB-BK":"model:aio:b60t-bk-cpu-lcd",
+"tms:CL-B60T-LCD-ARGB-WH":"model:aio:b60t-cpu-lcd-wh",
 "tms:CL-C25":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-black",
 "tms:CL-C25-W":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-white",
 "tms:CL-M67-B":"model:cooler_air:b-cl-cooler-cpu-etian-m67",
 "tms:CL-N28-B15":"model:case_fan:b15-fan-n28-pwm-120mm-black",
-"tms:CL-P50I-DIG-ARGB":"model:cooler_air:coolleo-dig-p50i",
+"tms:CL-P50I-DIG-ARGB":"model:cooler_air:dig-p50i-150mm-120mm",
 "tms:CL-P60T-DIG-BK":"model:cooler_air:bk-cooler-cpu-dig-p60t-160mm-120mm",
 "tms:CL-P60TP-BK-V2":"model:cooler_air:275w-bk-cooler-cpu-p60t-performance-v2-160mm-120mm",
 "tms:CL-P60TP-BKV3":"model:cooler_air:bk-cooler-cpu-etian-p60t-pro-v3-160mm-120mm",
@@ -8361,7 +8361,7 @@
 "tms:FD-W-L1-S2412":"mpn:aio:fdwl1s2412",
 "tms:FD-W-L1-S3612":"model:aio:lumen-s36-360mm",
 "tms:FF3D516G5600HC40BBK":"model:memory:5600-bulk-cl40-force-t-team-16gb-x1-5600mhz-cl40-rgb",
-"tms:FH7R-BK":"model:case_fan:fh7r-pwm-120mm-rgb",
+"tms:FH7R-BK":"model:case_fan:fh7r-pwm-120mm-rgb-black",
 "tms:FLUX":"case:antec:flux",
 "tms:FLUX-PRO":"model:case:1x140mm-2x120mm-3x140mm-fans-flux-full-pro-reverse-tower-tranquil-black",
 "tms:FLUX-PRO-NOCTUA":"model:case:antec-flux-pro-black",
@@ -8712,7 +8712,7 @@
 "tms:IB75-MA5":"model:motherboard:ib75-ma5-retail-microatx",
 "tms:ICE-APEX-VIS-360-BK":"model:aio:360-apex-bk-ice-vision-360mm-black",
 "tms:ICE-APEX-VIS-360-WT":"model:aio:360-apex-ice-vision-wt-360mm-white",
-"tms:ICE-EMPEROR-VISION-BK":"model:aio:360mm-bk-coolleo-emperor-ice-vision-360mm",
+"tms:ICE-EMPEROR-VISION-BK":"model:aio:360mm-bk-emperor-ice-vision-360mm",
 "tms:ICE-EMPEROR-VISION-WH":"model:aio:360mm-emperor-ice-vision-wh-360mm",
 "tms:ICE-MON-VIS-360-BK":"model:aio:360-bk-ice-monarch-vision-360mm-black",
 "tms:ICE-MON-VIS-360-WT":"model:aio:360-ice-monarch-vision-wt-360mm-white",
@@ -8735,7 +8735,7 @@
 "tms:KD5AGUA80-64B300G":"model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
 "tms:KD5BGUA80-60A300G":"model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
 "tms:KD5BGUA80-64A320G":"model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
-"tms:KF556C36BBEA-16":"model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-5600mhz-cl36-rgb",
+"tms:KF556C36BBEA-16":"model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
 "tms:KF556C40BBK2-32":"mpn:memory:kf556c40bbk232",
 "tms:KF560C30BBE-16":"model:memory:0-3-6000-beast-cl30-expo-fury-xmp-16gb-x1-6000mhz-cl30-black",
 "tms:KF560C30BWEAK2-32":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
@@ -8808,7 +8808,7 @@
 "tms:MCY-B5P2-KWGN-03":"model:case:5-coolermaster-masterbox-pro-black",
 "tms:MEGA1000":"mpn:psu:mega1000",
 "tms:MEGA850":"model:psu:1-atx3-fully-mega-modular-850w-full",
-"tms:MEM6289":"model:memory:3200-3rd-cl22-k4a8g085wr-samsung-u8gb32-8gb-3200mhz-cl22",
+"tms:MEM6289":"model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22",
 "tms:MEM6919":"model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22",
 "tms:MFL-B2DN-183PA-R1":"model:case_fan:1-3-3-argb-controller-halo-in-masterfan-mf120-pack-triple-120mm-3-rgb-black",
 "tms:MFW-B2DN-18NPA-S3":"model:case_fan:18npa-b2dn-coolermaster-fan-masterfan-mf120-mfw-s3-s3-120mm-rgb-black",
@@ -12205,8 +12205,8 @@
 "Corsair Titan RX 360mm RGB White",
 "aio"
 ],
-"model:aio:360mm-bk-coolleo-emperor-ice-vision-360mm":[
-"ICE Emperor Vision 360mm Black",
+"model:aio:360mm-bk-emperor-ice-vision-360mm":[
+"Coolleo ICE Emperor VISION BK 360mm",
 "aio"
 ],
 "model:aio:360mm-emperor-ice-vision-wh-360mm":[
@@ -12357,12 +12357,12 @@
 "GAMDIAS Aura GL360 V2 WH 360mm ARGB",
 "aio"
 ],
-"model:aio:b60t-bk-coolleo-cpu-lcd":[
-"Coolleo B60T BK ARGB LCD",
+"model:aio:b60t-bk-cpu-lcd":[
+"Coolleo B60T BK 120mm ARGB LCD",
 "aio"
 ],
-"model:aio:b60t-coolleo-cpu-lcd-wh":[
-"Coolleo B60T WH ARGB LCD",
+"model:aio:b60t-cpu-lcd-wh":[
+"Coolleo B60T WH 120mm ARGB LCD",
 "aio"
 ],
 "model:aio:black-cooler-dragon-g360-god-slaying-tulong-war-water-360mm-black":[
@@ -17353,7 +17353,7 @@
 "Lian Li UNI SL Wireless 120mm PWM x3 Black",
 "case_fan"
 ],
-"model:case_fan:fh7r-pwm-120mm-rgb":[
+"model:case_fan:fh7r-pwm-120mm-rgb-black":[
 "1stPlayer FH7R 120mm PWM ARGB Black",
 "case_fan"
 ],
@@ -18185,11 +18185,11 @@
 "Antec A400I 120mm RGB",
 "cooler_air"
 ],
-"model:cooler_air:a41-cooler-coolleo-cpu":[
+"model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm":[
 "Coolleo A41 ARGB (CL-A41-ARGB-AMD)",
 "cooler_air"
 ],
-"model:cooler_air:a41-cooler-coolleo-cpu-intel":[
+"model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm-intel":[
 "Coolleo A41 ARGB (CL-A41-ARGB-INTEL)",
 "cooler_air"
 ],
@@ -18209,12 +18209,12 @@
 "Coolleo Etian A60 H ARGB White",
 "cooler_air"
 ],
-"model:cooler_air:a61-cooler-coolleo-cpu":[
-"Coolleo A61 ARGB (CL-A61-ARGB-AMD)",
+"model:cooler_air:a61-cooler-coolleo-cpu-150mm-120mm":[
+"Coolleo A61 ARGB (CL-A61-ARGB-INTEL)",
 "cooler_air"
 ],
-"model:cooler_air:a61-cooler-coolleo-cpu-intel":[
-"Coolleo A61 ARGB (CL-A61-ARGB-INTEL)",
+"model:cooler_air:a61-cooler-coolleo-cpu-155mm-120mm":[
+"Coolleo A61 ARGB (CL-A61-ARGB-AMD)",
 "cooler_air"
 ],
 "model:cooler_air:aa13-corefrozr-mag-white":[
@@ -18517,10 +18517,6 @@
 "CoolerMaster MasterAir MA620P RGB",
 "cooler_air"
 ],
-"model:cooler_air:coolleo-dig-p50i":[
-"Coolleo P50I DIG ARGB",
-"cooler_air"
-],
 "model:cooler_air:cpu-d15s-nh-160mm-140mm":[
 "Noctua NH-D15S Brown",
 "cooler_air"
@@ -18563,6 +18559,10 @@
 ],
 "model:cooler_air:d9l-nh":[
 "Noctua NH-D9L",
+"cooler_air"
+],
+"model:cooler_air:dig-p50i-150mm-120mm":[
+"Coolleo P50I DIG ARGB",
 "cooler_air"
 ],
 "model:cooler_air:digital-f620-pro-155mm-120mm":[
@@ -21241,8 +21241,8 @@
 "Corsair Vengeance RGB 64GB DDR5 (4x16GB) 6400MHz CL32",
 "memory"
 ],
-"model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-5600mhz-cl36-rgb":[
-"Kingston Fury Beast RGB DDR5 16GB 5600MHz CL36",
+"model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black":[
+"Kingston Fury Beast ARGB DDR5 16GB (1x16GB) 5600MHz CL36",
 "memory"
 ],
 "model:memory:0-3-6000-beast-cl30-expo-fury-xmp-16gb-x1-6000mhz-cl30-black":[
@@ -22185,12 +22185,12 @@
 "Samsung 8GB DDR4 (1x8GB) 3200MHz CL19",
 "memory"
 ],
-"model:memory:3200-3rd-cl22-k4a8g085wr-samsung-u8gb32-8gb-3200mhz-cl22":[
-"Samsung 8GB DDR4 3200MHz CL22",
-"memory"
-],
 "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22":[
 "Samsung 16GB DDR4 (1x16GB) 3200MHz CL22",
+"memory"
+],
+"model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22":[
+"Samsung 8GB DDR4 (1x8GB) 3200MHz CL22",
 "memory"
 ],
 "model:memory:3200-3rd-party-16gb-3200mhz-black":[
