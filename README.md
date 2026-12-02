@@ -125,7 +125,3 @@ python scripts/run_checks.py --suite code
 npm --prefix site test
 npm --prefix site run build
 ```
-
-### Special thanks
-
-* [Devansh Awatramani](https://github.com/Devansh-awat) for giving me a lot of AI usage for free <3
