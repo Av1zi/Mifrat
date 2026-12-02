@@ -148,6 +148,11 @@ named check under `scripts/`. Fix the source rule or the affected data,
 not the check level, budget or alert state. A quality warning does not stop
 other vendors' fresh prices from publishing.
 
+Run the ledger check against the catalog and QA output from the same
+normalize run (`--catalog` and `--qa` for an isolated replay). The check
+reports exact listings that are temporarily missing or backed by an expired
+snapshot from a reviewed pause separately from orphaned entries.
+
 For historical QA dismissals whose cases no longer exist, the ledger is
 human-owned: obtain owner approval before cleanup. Normalize first, then
 preview `python scripts/clean_qa_dismissals.py`. With approval, apply using

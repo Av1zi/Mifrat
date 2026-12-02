@@ -1,10 +1,13 @@
 """Night window for scheduled cloud scrapes (owner 2026-11-09, extended 2026-11-13).
 
+The primary cron queues before the 21:00 UTC scrape night and waits for it.
 Aim for 23:00-07:00 Israel time. GitHub starts crons hours late, so a late
 run may still start until the HARD cutoff at 09:00 Israel; from 09:00 to 23:00
 a scheduled run skips and the vendor shows yesterday's prices (stale-forward).
 
-    python scripts/scrape_window.py allowed     exit 0 inside 23:00-09:00 Israel
+    python scripts/scrape_window.py allowed     exit 0 from 21:00 UTC to 09:00 Israel
+    python scripts/scrape_window.py open-delay  seconds until 21:00 UTC for an
+                                                early primary runner (0 otherwise)
     python scripts/scrape_window.py sleep-cap   seconds until 06:00 Israel (0 past
                                                 it): the random start delay ends
                                                 there, so the scrape is done by 07:00
@@ -17,9 +20,12 @@ from __future__ import annotations
 import os
 import sys
 from datetime import datetime, timedelta, timezone
+from math import ceil
 from zoneinfo import ZoneInfo
 
 ISRAEL = ZoneInfo("Asia/Jerusalem")
+PRIMARY_QUEUE_HOUR_UTC = 19
+NIGHT_START_HOUR_UTC = 21
 NIGHT_START_HOUR = 23
 TARGET_HOUR = 6        # soft: the random delay ends by 06:00
 CUTOFF_HOUR = 9        # hard: no scheduled scrape starts at or after 09:00
@@ -30,7 +36,17 @@ def _daytime(local: datetime, end_hour: int) -> bool:
 
 
 def allowed(now: datetime) -> bool:
-    return not _daytime(now.astimezone(ISRAEL), CUTOFF_HOUR)
+    utc = now.astimezone(timezone.utc)
+    israel = now.astimezone(ISRAEL)
+    return utc.hour >= NIGHT_START_HOUR_UTC or israel.hour < CUTOFF_HOUR
+
+
+def open_delay(now: datetime) -> int:
+    utc = now.astimezone(timezone.utc)
+    if not PRIMARY_QUEUE_HOUR_UTC <= utc.hour < NIGHT_START_HOUR_UTC:
+        return 0
+    opening = utc.replace(hour=NIGHT_START_HOUR_UTC, minute=0, second=0, microsecond=0)
+    return ceil((opening - utc).total_seconds())
 
 
 def sleep_cap(now: datetime) -> int:
@@ -59,10 +75,16 @@ def self_test() -> int:
         ("09:00 skips", allowed(at("2026-11-13T07:00:00Z")), False),
         ("12:20 skips (2026-11-12 fallback)", allowed(at("2026-11-12T10:20:00Z")), False),
         ("22:59 skips", allowed(at("2026-11-13T20:59:00Z")), False),
+        ("19:07 UTC primary waits", open_delay(at("2026-12-01T19:07:00Z")), 6780),
+        ("19:55 UTC primary waits", open_delay(at("2026-12-01T19:55:48Z")), 3852),
+        ("fractional second waits for opening", open_delay(at("2026-12-01T20:59:59.5Z")), 1),
+        ("opening needs no wait", open_delay(at("2026-12-01T21:00:00Z")), 0),
+        ("late Dec 1 morning cannot wait for the next night", open_delay(at("2026-12-01T09:53:41Z")), 0),
         ("23:07 delay ends 06:00", sleep_cap(at("2026-11-13T21:07:00Z")), 24780),
         ("03:46 delay ends 06:00", sleep_cap(at("2026-11-13T01:46:00Z")), 8040),
         ("06:30 no delay", sleep_cap(at("2026-11-13T04:30:00Z")), 0),
         # Summer, UTC+3: 21:07 UTC = 00:07 Israel.
+        ("summer 23:30 is before the scrape night", allowed(at("2026-07-12T20:30:00Z")), False),
         ("summer 00:07 runs", allowed(at("2026-07-12T21:07:00Z")), True),
         ("summer 09:00 skips", allowed(at("2026-07-13T06:00:00Z")), False),
         ("summer 00:07 delay", sleep_cap(at("2026-07-12T21:07:00Z")), 21180),
@@ -80,6 +102,9 @@ def main(argv: list[str]) -> int:
         return self_test()
     if mode == "allowed":
         return 0 if allowed(_now()) else 1
+    if mode == "open-delay":
+        print(open_delay(_now()))
+        return 0
     if mode == "sleep-cap":
         print(sleep_cap(_now()))
         return 0

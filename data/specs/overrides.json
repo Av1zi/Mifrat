@@ -6,8 +6,23 @@
     "highest tier: they beat reference data, vendor payloads, titles and prose.",
     "Values are validated like any other source, so a typo is dropped, not shipped.",
     "Use one entry per corrected product, e.g.:",
-    "  \"products\": { \"abc123def\": { \"tdp_w\": 120, \"socket\": \"AM5\" } }"
+    "  \"products\": { \"abc123def\": { \"tdp_w\": 120, \"socket\": \"AM5\" } }",
+    "listing_keys records the known listings behind temporarily unreachable",
+    "overrides. The ledger check verifies expiry during a reviewed source pause",
+    "or current lifecycle evidence of a missing listing before deferring."
   ],
+  "listing_keys": {
+    "memory:ksp:ksp-313458": ["ksp:313458"],
+    "model:psu:1000w-platinum-rog-strix-1000w-black": ["ksp:393914"],
+    "model:psu:1200w-platinum-rog-strix-1200w-black": ["ksp:393947"],
+    "model:cpu:235-tray": ["ksp:433641"],
+    "model:gpu:5050-8gl-gv-low-n5050oc-oc-profile-rtx-8gb": ["ksp:409002"],
+    "model:psu:20th-3000t3-gaming-rog-thor-3000w": ["ksp:503076"],
+    "model:cpu:265": ["ksp:368551"],
+    "model:cpu:265f": ["ksp:368564"],
+    "model:cpu:265-tray": ["tms:C265T", "1pc:189656"],
+    "model:storage:mz-v9v1t0bw-1000gb": ["1pc:222849"]
+  },
   "products": {
     "model:aio:240-a-freezer-liquid-240mm-white": {
       "model": "Liquid Freezer III 240 A-RGB"

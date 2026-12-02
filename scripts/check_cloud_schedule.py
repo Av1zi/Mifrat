@@ -1,0 +1,93 @@
+"""Replay the scheduled cloud listing workflow's shell steps without network I/O."""
+from __future__ import annotations
+
+import os
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from textwrap import dedent
+
+from check_workflows import ROOT, _jobs, _steps
+from scrape_window import self_test
+
+
+def _run_step(steps: list[list[tuple[int, str]]], step_id: str) -> str:
+    lines = next(lines for lines in steps if any(
+        line.strip() in {f"id: {step_id}", f"- id: {step_id}"} for _, line in lines
+    ))
+    _, shell = "\n".join(line for _, line in lines).split("\n        run: |\n", 1)
+    return dedent(shell)
+
+
+def main() -> int:
+    if self_test():
+        return 1
+    workflow = (ROOT / ".github/workflows/scrape-cloud.yml").read_text(encoding="utf-8")
+    primary, fallback = re.findall(r"^    - cron: '([^']+)'", workflow, re.M)
+    jobs = {name: _steps(body) for name, _, body in _jobs(workflow.splitlines())}
+    gate = _run_step(jobs["schedule-gate"], "spiders")
+    mode = _run_step(jobs["schedule-gate"], "mode")
+    attempt = _run_step(jobs["scrape"], "attempt")
+    crawl = _run_step(jobs["scrape"], "crawl")
+
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        output = folder / "output"
+
+        def run(script: str, now: str, cron: str = primary, *,
+                prior: str = "0", spider: str = "ivory", expected_exit: int = 0) -> tuple[str, str]:
+            output.write_text("", encoding="utf-8")
+            env = dict(os.environ, MIFRAT_NOW=now, SCHEDULE=cron, SPIDER=spider,
+                       EVENT="schedule", FALLBACK="false", GITHUB_REPOSITORY="fixture/fixture",
+                       GITHUB_OUTPUT=output.as_posix(), GITHUB_ENV=(folder / "env").as_posix(),
+                       RUNNER_TEMP=folder.as_posix(), FIXTURE_PYTHON=Path(sys.executable).as_posix(),
+                       FIXTURE_PRIOR=prior)
+            env.pop("MIFRAT_NIGHT", None)
+            stub = """
+            sleep() {
+              if [ "$1" = 0 ]; then return 0; fi
+              test "$1" = 3852 || return 44
+              export MIFRAT_NOW=2026-12-01T21:00:00Z
+            }
+            python() {
+              case "$1" in
+                scripts/scrape_window.py|scraper/night.py) "$FIXTURE_PYTHON" "$@" ;;
+                *) return 45 ;;
+              esac
+            }
+            python3() { python "$@"; }
+            gh() {
+              test "$6" = "name=cloud-listing-attempt-2026-12-02-$SPIDER" || return 43
+              test "$FIXTURE_PRIOR" != error || return 42
+              echo "$FIXTURE_PRIOR"
+            }
+            """
+            result = subprocess.run(["bash", "-e", "-s"], input=dedent(stub) + script,
+                                    cwd=ROOT, env=env, text=True, capture_output=True,
+                                    encoding="utf-8", check=False)
+            assert result.returncode == expected_exit, result.stderr or result.stdout
+            return output.read_text(encoding="utf-8"), result.stdout
+
+        evening = "2026-12-01T19:55:48Z"
+        assert "run=true" in run(gate, evening)[0]
+        assert "run=false" in run(gate, evening, fallback)[0]
+        assert "fallback=true" in run(mode, "2026-12-02T02:00:00Z", fallback)[0]
+        for cron in (primary, fallback):
+            assert "run=false" in run(gate, "2026-12-01T09:53:41Z", cron)[0]
+        for vendor in ("ivory", "yahav"):
+            result, _ = run(attempt, "2026-12-01T22:00:00Z", spider=vendor)
+            assert f"marker=cloud-listing-attempt-2026-12-02-{vendor}" in result and "run=true" in result
+            result, log = run(attempt, "2026-12-02T02:00:00Z", fallback, spider=vendor, prior="1")
+            assert not result and "already attempted" in log
+        assert not run(attempt, "2026-12-02T02:00:00Z", prior="error", expected_exit=42)[0]
+        for step in (attempt, crawl):
+            result, log = run(step, "2026-12-02T07:00:00Z", prior="error")
+            assert not result and "outside the scrape window" in log
+    print("[cloud-schedule] pass - early queue, morning cutoff, and per-vendor attempt guard")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -8,7 +8,7 @@ name: scrape-cloud
 # this matrix.
 #
 # Build / publish split (Nov 2026, see decisions.md): the jobs that install
-# packages, run Chromium and parse vendor pages hold a READ-ONLY token with
+# packages and parse vendor responses hold a READ-ONLY token with
 # no persisted git credentials and hand their files over as an artifact
 # (scripts/ci_bundle.sh). Only the publish-* jobs hold `contents: write`
 # (explicit, since the repo default token may be read-only); they run no
@@ -18,26 +18,32 @@ name: scrape-cloud
 # Night window (Nov 2026): every scheduled run should land between 23:00 and
 # 07:00 Israel time. Israel is UTC+2 in winter and UTC+3 in summer, so the
 # only UTC span that is inside that window in BOTH seasons is 21:00-04:00.
-# Primary: gate opens 21:07 UTC, random start up to 3h later, scrape + detail
-# finish well before 04:00. Fallback: 02:47 UTC (still night), skipped when
-# the primary already left a snapshot younger than 18h. GitHub fires these
-# crons hours late (2026-11-12: fallback at 12:20 Israel), so
+# Queue both triggers early to give GitHub's scheduler more time. The primary
+# waits until 21:00 UTC before its random delay. The fallback skips vendors
+# already attempted this night or with a snapshot younger than 18h.
+# GitHub can still fire both crons hours late, so
 # scripts/scrape_window.py caps the random delay at 06:00 Israel and skips a
 # scheduled run that starts at or after the 09:00 hard cutoff (owner
 # 2026-11-13: 07:00-09:00 tolerated, never later).
 on:
   schedule:
-    - cron: '7 21 * * *'   # gate opens 21:07 UTC (23:07 winter / 00:07 summer Israel)
-    - cron: '47 2 * * *'   # in-window fallback check (04:47 winter / 05:47 summer Israel)
+    - cron: '7 19 * * *'   # primary queues before the scrape night opens
+    - cron: '47 1 * * *'   # in-window fallback check (03:47 winter / 04:47 summer Israel)
   workflow_dispatch: {}
+
+# A delayed primary and fallback can overlap. Serialize them so a sibling run
+# sees the previous attempt marker and the latest published snapshot.
+concurrency:
+  group: scrape-cloud-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   schedule-gate:
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    # The step below sleeps up to 3h.
-    timeout-minutes: 200
+    # Up to 2h until the scrape night opens, then up to 3h of jitter.
+    timeout-minutes: 315
     outputs:
       fallback: ${{ steps.mode.outputs.fallback }}
       spiders: ${{ steps.spiders.outputs.list }}
@@ -74,11 +80,15 @@ jobs:
         # dispatch always runs.
         env:
           EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
         # ivory_eilat is retired (2026-11-25) after the 2026-11-17 block.
         run: |
           python3 scripts/scrape_window.py --self-test
+          if [ "$SCHEDULE" = "7 19 * * *" ]; then
+            sleep "$(python3 scripts/scrape_window.py open-delay)"
+          fi
           if [ "$EVENT" = "schedule" ] && ! python3 scripts/scrape_window.py allowed; then
-            echo "::warning::started after the 09:00 Israel cutoff; skipping (vendors stale-forward)"
+            echo "::warning::outside the cloud scrape window (21:00 UTC to 09:00 Israel); skipping (vendors stale-forward)"
             echo 'run=false' >> "$GITHUB_OUTPUT"
             echo 'list=["ivory","yahav"]' >> "$GITHUB_OUTPUT"
             exit 0
@@ -93,7 +103,7 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$SCHEDULE" = "47 2 * * *" ]; then
+          if [ "$SCHEDULE" = "47 1 * * *" ]; then
             echo "fallback=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -110,6 +120,7 @@ jobs:
   scrape:
     permissions:
       contents: read
+      actions: read
     needs: schedule-gate
     if: needs.schedule-gate.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -125,22 +136,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          # A queued fallback may have been created before the primary pushed.
+          ref: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt --break-system-packages
-      # No scheduled vendor currently needs a browser (Plonter, the only
-      # Playwright user, was dropped 2026-09-29) — but pip installing the
-      # scrapy-playwright package alone does NOT provide the browser binary
-      # (Aug 2026 fix, see DECISIONS.md), so keep installing it
-      # unconditionally for a future Plonter return rather than re-learning
-      # this the hard way.
-      - run: python -m playwright install --with-deps chromium
-      - name: Scrape vendor unless today's fallback artifact exists
+      - name: Check the window and previous vendor attempts
+        id: attempt
         env:
+          EVENT: ${{ github.event_name }}
           FALLBACK: ${{ needs.schedule-gate.outputs.fallback }}
+          GH_TOKEN: ${{ github.token }}
         # Folders are scrape nights (scraper/night.py: start UTC + 3 h), so
-        # tonight's primary run and the 02:47 fallback share one folder. The
+        # tonight's primary run and the fallback share one folder. The
         # UTC days stay in the loop for folders written before the switch.
         # Read scraped_at, not the name: any snapshot from the last 18h counts.
         # MIFRAT_NIGHT is pinned here, once: run_spider.py and the bundle step
@@ -148,7 +157,10 @@ jobs:
         # written.
         run: |
           night="$(python scraper/night.py)"
-          export MIFRAT_NIGHT="$night"
+          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
+            echo "::warning::$SPIDER reached its start step outside the scrape window; skipping"
+            exit 0
+          fi
           echo "MIFRAT_NIGHT=$night" >> "$GITHUB_ENV"
           if [ "$FALLBACK" = "true" ]; then
             for d in "$night" "$(date -u +%F)" "$(date -u -d yesterday +%F)"; do
@@ -160,7 +172,38 @@ jobs:
               fi
             done
           fi
+          if [ "$EVENT" = "schedule" ]; then
+            marker="cloud-listing-attempt-$night-$SPIDER"
+            attempts="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+              -f name="$marker" --jq '.total_count')"
+            if [ "$attempts" -gt 0 ]; then
+              echo "$SPIDER already attempted this scrape night; skipping"
+              exit 0
+            fi
+            echo "$night $SPIDER" > "$RUNNER_TEMP/cloud-listing-attempt"
+            echo "marker=$marker" >> "$GITHUB_OUTPUT"
+          fi
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+      - name: Record scheduled attempt before contacting the vendor
+        if: steps.attempt.outputs.marker != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ${{ steps.attempt.outputs.marker }}
+          path: ${{ runner.temp }}/cloud-listing-attempt
+          retention-days: 1
+          if-no-files-found: error
+      - name: Scrape vendor
+        id: crawl
+        if: steps.attempt.outputs.run == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
+            echo "::warning::$SPIDER reached its start step outside the scrape window; skipping"
+            exit 0
+          fi
           python scraper/run_spider.py "$SPIDER"
+          echo 'completed=true' >> "$GITHUB_OUTPUT"
       # Publish ONLY this job's own snapshot file. Never `data/raw/` — the
       # matrix jobs run in parallel on stale checkouts, and `git add` on a
       # shared directory stages the siblings' files as DELETED (Sep 2026
@@ -170,6 +213,7 @@ jobs:
       # tonight's; only a file that differs from HEAD gets bundled.
       - name: Bundle the snapshot for publish-scrape
         id: pack
+        if: steps.crawl.outputs.completed == 'true'
         run: |
           outputs=()
           f="data/raw/$MIFRAT_NIGHT/$SPIDER.jsonl"

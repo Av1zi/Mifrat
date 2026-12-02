@@ -359,7 +359,7 @@
       }
     },
     {
-      "product_id": "model:case:4000d-frame-white",
+      "product_id": "model:case:4000d-frame-mid-tower-white",
       "category": "case",
       "name": "Corsair Frame 4000D White",
       "_pins": "Phase 1d: Tier 0.5 manufacturer page (corsair.com) states the clearances; a retailer value must never outrank it.",
@@ -371,6 +371,7 @@
       },
       "anchors": {
         "ids": [
+          "model:case:4000d-frame-mid-tower-white",
           "model:case:4000d-frame-white",
           "mpn:case:cc9011291ww"
         ],

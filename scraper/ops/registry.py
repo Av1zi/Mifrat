@@ -5,9 +5,8 @@ The one place these expectations live: `run_spider.py` warns below
 page / Worker alert rules read the same values from data/ops/status.json.
 
 `min_rows` are the run_spider warning floors (~75-80% of each vendor's steady
-state). `due_utc` is when the night's crawl should have landed: home vendors
-finish by ~02:30 UTC (KSP last), cloud vendors by the scrape-cloud fallback
-(02:47 UTC + up to 3h of spread).
+state). `due_utc` is when the night's crawl should have landed. The cloud
+deadline allows for GitHub scheduling delays after the fallback trigger.
 """
 from __future__ import annotations
 
