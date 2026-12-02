@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T22:48:50.848075+00:00",
+  "generated_at": "2026-12-02T00:17:19.119718+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 96,
+      "count": 95,
       "products": [
         "cpu:amd:ryzen-9-9950x3d-tray",
         "manual:cpu:1pc-105172-tms-c6700t",
@@ -34,7 +34,7 @@
     {
       "category": "gpu",
       "label": "רזולוציה",
-      "count": 61,
+      "count": 62,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
         "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
@@ -142,16 +142,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "חריצים פנויים",
-      "count": 22,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
       "category": "memory",
       "label": "תאימות",
       "count": 21,
@@ -162,6 +152,16 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "חריצים פנויים",
+      "count": 21,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
       "count": 19,
@@ -169,16 +169,6 @@
         "cpu:amd:ryzen-9-9950x3d-tray",
         "model:cpu:225",
         "model:cpu:225-tray"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "R/W Speed",
-      "count": 19,
-      "products": [
-        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
-        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
-        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -242,23 +232,13 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "D-SUB",
+      "category": "storage",
+      "label": "R/W Speed",
       "count": 18,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 5.0 x16",
-      "count": 18,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
+        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
+        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
+        "model:storage:2-m-nvme-pcie-vi3000-2000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -293,7 +273,7 @@
     },
     {
       "category": "motherboard",
-      "label": "DISPLAY PORT",
+      "label": "D-SUB",
       "count": 17,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -303,7 +283,7 @@
     },
     {
       "category": "motherboard",
-      "label": "wifi + BT",
+      "label": "PCIe 5.0 x16",
       "count": 17,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -373,7 +353,7 @@
     },
     {
       "category": "motherboard",
-      "label": "SATA III",
+      "label": "DISPLAY PORT",
       "count": 16,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -383,17 +363,7 @@
     },
     {
       "category": "motherboard",
-      "label": "HDMI 2.1",
-      "count": 16,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 4.0 x16",
+      "label": "wifi + BT",
       "count": 16,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -443,7 +413,27 @@
     },
     {
       "category": "motherboard",
-      "label": "PCIe 3.0 x1",
+      "label": "SATA III",
+      "count": 15,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "HDMI 2.1",
+      "count": 15,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 4.0 x16",
       "count": 15,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -553,17 +543,7 @@
     },
     {
       "category": "motherboard",
-      "label": "HDMI",
-      "count": 14,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "HD 7.1",
+      "label": "PCIe 3.0 x1",
       "count": 14,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -579,16 +559,6 @@
         "model:psu:0-5-elite-ice-modular-p1000w-1000w-full-white",
         "model:psu:0-5-elite-modular-p1000w-1000w-full-black",
         "model:psu:1-1-1000w-140mm-3-5-active-atx-gold-pcie-pfc-ready-rm1000x-rmx-series-1000w-black"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מפרט",
-      "count": 14,
-      "products": [
-        "model:storage:0-4-p400-p400vp1tbm28h-v4-1000gb-pciecard-m22280",
-        "model:storage:0-5-9100-pro-1000gb-nvme-m22280",
-        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280"
       ]
     },
     {
@@ -613,16 +583,6 @@
     },
     {
       "category": "cpu",
-      "label": "ערכת שבבים",
-      "count": 13,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "manual:cpu:1pc-189657-tms-c265kt",
-        "model:cpu:245k"
-      ]
-    },
-    {
-      "category": "cpu",
       "label": "סוג זכרון",
       "count": 13,
       "products": [
@@ -633,7 +593,7 @@
     },
     {
       "category": "motherboard",
-      "label": "קירור",
+      "label": "HDMI",
       "count": 13,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -643,7 +603,7 @@
     },
     {
       "category": "motherboard",
-      "label": "תמיכה ב AMD® CrossFire",
+      "label": "HD 7.1",
       "count": 13,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -652,13 +612,23 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "קדמי ואחורי",
+      "category": "storage",
+      "label": "מפרט",
       "count": 13,
       "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx"
+        "model:storage:0-5-9100-pro-1000gb-nvme-m22280",
+        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
+        "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "ערכת שבבים",
+      "count": 12,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:245k"
       ]
     },
     {
@@ -753,26 +723,6 @@
     },
     {
       "category": "gpu",
-      "label": "DisplayPorts quantity",
-      "count": 12,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Cooling technology",
-      "count": 12,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "תושבת מעבד (Socket)",
       "count": 12,
       "products": [
@@ -813,12 +763,32 @@
     },
     {
       "category": "motherboard",
-      "label": "TPM-HEADER",
+      "label": "קירור",
       "count": 12,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תמיכה ב AMD® CrossFire",
+      "count": 12,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "קדמי ואחורי",
+      "count": 12,
+      "products": [
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -863,7 +833,7 @@
     },
     {
       "category": "gpu",
-      "label": "HDMI version",
+      "label": "DisplayPorts quantity",
       "count": 11,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
@@ -873,17 +843,7 @@
     },
     {
       "category": "gpu",
-      "label": "DisplayPort version",
-      "count": 11,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Dual Link DVI",
+      "label": "Cooling technology",
       "count": 11,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
@@ -979,6 +939,16 @@
         "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
         "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
         "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "TPM-HEADER",
+      "count": 11,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
       ]
     },
     {
@@ -1139,6 +1109,36 @@
         "model:cpu:225",
         "model:cpu:225-tray",
         "model:cpu:225f-tray"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "HDMI version",
+      "count": 10,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
+        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "DisplayPort version",
+      "count": 10,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
+        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Dual Link DVI",
+      "count": 10,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
+        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
       ]
     },
     {
@@ -1322,46 +1322,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "HDMI ports quantity",
-      "count": 9,
-      "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Parallel processing technology support",
-      "count": 9,
-      "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Number of slots",
-      "count": 9,
-      "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Weight",
-      "count": 9,
-      "products": [
-        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb",
-        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "תזמונים",
       "count": 9,
@@ -1433,32 +1393,42 @@
     },
     {
       "category": "gpu",
-      "label": "Cooling type",
+      "label": "HDMI ports quantity",
       "count": 8,
       "products": [
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
       "category": "gpu",
-      "label": "Depth",
+      "label": "Parallel processing technology support",
       "count": 8,
       "products": [
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
       ]
     },
     {
       "category": "gpu",
-      "label": "Height",
+      "label": "Number of slots",
       "count": 8,
       "products": [
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
-        "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Weight",
+      "count": 8,
+      "products": [
+        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb",
+        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+        "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb"
       ]
     },
     {
@@ -1562,16 +1532,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "יבואן",
-      "count": 7,
-      "products": [
-        "model:case:01-7-c-compact-def7c-define-fd-black",
-        "model:case:01-7-c-def7a-define-fd-black",
-        "model:case:01-c-fd-pop-pos1m-silent-black"
-      ]
-    },
-    {
       "category": "cooler_air",
       "label": "הערה",
       "count": 7,
@@ -1603,7 +1563,7 @@
     },
     {
       "category": "gpu",
-      "label": "HDCP",
+      "label": "Cooling type",
       "count": 7,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
@@ -1613,7 +1573,17 @@
     },
     {
       "category": "gpu",
-      "label": "HDCP version",
+      "label": "Depth",
+      "count": 7,
+      "products": [
+        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+        "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Height",
       "count": 7,
       "products": [
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
@@ -1799,6 +1769,26 @@
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
         "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "HDCP",
+      "count": 6,
+      "products": [
+        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+        "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "HDCP version",
+      "count": 6,
+      "products": [
+        "model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+        "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-white"
       ]
     },
     {
@@ -2038,7 +2028,7 @@
       "products": [
         "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
         "model:storage:990-heatsink-pro-1000gb-m2-m22280",
-        "model:storage:c715-cras-512gb-nvme"
+        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2443,16 +2433,6 @@
     },
     {
       "category": "memory",
-      "label": "יבואן",
-      "count": 4,
-      "products": [
-        "model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
-        "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22",
-        "model:memory:5600-cl30-fit-v-16gb-x1-5600mhz-cl30-black"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "סוג קירור",
       "count": 4,
       "products": [
@@ -2783,16 +2763,6 @@
     },
     {
       "category": "storage",
-      "label": "SSD Endurance (TBW)",
-      "count": 4,
-      "products": [
-        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
-        "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
-        "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "פנימי / חיצוני",
       "count": 4,
       "products": [
@@ -2816,9 +2786,9 @@
       "label": "גובה",
       "count": 4,
       "products": [
+        "model:storage:c715-cras-1000gb-nvme",
         "model:storage:c715-cras-512gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40",
-        "model:storage:mz-v9v1t0bw-1000gb"
+        "model:storage:m461-spatium-1000gb-pciexpress40"
       ]
     },
     {
@@ -2826,8 +2796,8 @@
       "label": "מק\"ט יצרן",
       "count": 4,
       "products": [
+        "model:storage:c715-cras-1000gb-nvme",
         "model:storage:c715-cras-512gb-nvme",
-        "model:storage:mz-v9v1t0bw-1000gb",
         "model:storage:nm990-1000gb-pciecard-m22280"
       ]
     },
@@ -3109,16 +3079,6 @@
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb",
         "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Stream processors",
-      "count": 3,
-      "products": [
-        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb",
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
-        "model:gpu:9070-bo7-cod-gaming-oc-rx-special-tuf-xt-16gb"
       ]
     },
     {
@@ -3623,6 +3583,16 @@
     },
     {
       "category": "storage",
+      "label": "SSD Endurance (TBW)",
+      "count": 3,
+      "products": [
+        "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
+        "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280",
+        "model:storage:pcie4-vi5000-1000gb-pciexpressgen4singleportx4lanes-m2"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "תצורה",
       "count": 3,
       "products": [
@@ -3656,9 +3626,9 @@
       "label": "רוחב",
       "count": 3,
       "products": [
+        "model:storage:c715-cras-1000gb-nvme",
         "model:storage:c715-cras-512gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40",
-        "model:storage:mz-v9v1t0bw-1000gb"
+        "model:storage:m461-spatium-1000gb-pciexpress40"
       ]
     },
     {
@@ -3666,9 +3636,9 @@
       "label": "עומק",
       "count": 3,
       "products": [
+        "model:storage:c715-cras-1000gb-nvme",
         "model:storage:c715-cras-512gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40",
-        "model:storage:mz-v9v1t0bw-1000gb"
+        "model:storage:m461-spatium-1000gb-pciexpress40"
       ]
     },
     {
@@ -4105,15 +4075,6 @@
       ]
     },
     {
-      "category": "cooler_air",
-      "label": "יבואן",
-      "count": 2,
-      "products": [
-        "model:cooler_air:b-cl-cooler-cpu-etian-m67",
-        "model:cooler_air:b40s-bk-cooler-cpu-dig-v2"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "מפרט",
       "count": 2,
@@ -4187,11 +4148,11 @@
     },
     {
       "category": "gpu",
-      "label": "Illumination",
+      "label": "Stream processors",
       "count": 2,
       "products": [
         "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb",
-        "model:gpu:9070-bo7-cod-gaming-oc-rx-special-tuf-xt-16gb"
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
       ]
     },
     {
@@ -5531,8 +5492,8 @@
       "label": "קבוצת נפח",
       "count": 2,
       "products": [
-        "model:storage:c715-cras-512gb-nvme",
-        "model:storage:mz-v9v1t0bw-1000gb"
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:c715-cras-512gb-nvme"
       ]
     },
     {
@@ -5540,8 +5501,17 @@
       "label": "מהירות קריאה מקסימלית ב- MB/s",
       "count": 2,
       "products": [
-        "model:storage:c715-cras-512gb-nvme",
-        "model:storage:mz-v9v1t0bw-1000gb"
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:c715-cras-512gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה מקסימלית ב-MB/s",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:c715-cras-512gb-nvme"
       ]
     },
     {
@@ -6359,6 +6329,14 @@
     {
       "category": "gpu",
       "label": "מהירות שעון מרבית במצב Boost של המעבד",
+      "count": 1,
+      "products": [
+        "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Illumination",
       "count": 1,
       "products": [
         "model:gpu:16g-16gd-9070-gaming-gv-r9070gaming-radeon-rx-16gb"
@@ -8414,22 +8392,6 @@
     },
     {
       "category": "motherboard",
-      "label": "Intel",
-      "count": 1,
-      "products": [
-        "model:motherboard:b760m-ddr4-p-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "גודל לוח אם",
-      "count": 1,
-      "products": [
-        "model:motherboard:b760m-ddr4-p-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "דור מעבד",
       "count": 1,
       "products": [
@@ -9118,6 +9080,14 @@
     },
     {
       "category": "storage",
+      "label": "Spec / Color",
+      "count": 1,
+      "products": [
+        "model:storage:2230-lnmplay001t-play-rnnng-1000gb-nvme-m22230"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "דור",
       "count": 1,
       "products": [
@@ -9334,14 +9304,6 @@
     },
     {
       "category": "storage",
-      "label": "מהירות כתיבה מקסימלית ב-MB/s",
-      "count": 1,
-      "products": [
-        "model:storage:c715-cras-512gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "TBW",
       "count": 1,
       "products": [
@@ -9430,14 +9392,6 @@
     },
     {
       "category": "storage",
-      "label": "הערה",
-      "count": 1,
-      "products": [
-        "model:storage:mz-v9v1t0bw-1000gb"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מותאם ל-NAS עם NASware™",
       "count": 1,
       "products": [
@@ -9474,6 +9428,14 @@
       "count": 1,
       "products": [
         "model:storage:nas-wd80efpx-8000gb-sata-35"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "Spec / Dimensions / Length",
+      "count": 1,
+      "products": [
+        "model:storage:ns100-2000gb-sata-25"
       ]
     },
     {

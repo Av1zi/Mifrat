@@ -139,11 +139,11 @@
 "1pc:121958":"manual:cpu:1pc-121958-tms-c3240t-p",
 "1pc:121961":"manual:cpu:1pc-121961-tms-c4170t-p",
 "1pc:121962":"manual:cpu:1pc-121962-tms-c7400t-p",
-"1pc:121965":"model:cpu:2130-tray",
+"1pc:121965":"model:cpu:2130",
 "1pc:121966":"manual:cpu:1pc-121966-tms-c6700tt",
 "1pc:121972":"model:cpu:3470",
-"1pc:121973":"model:cpu:g2030-tray",
-"1pc:121974":"model:cpu:2400s-tray",
+"1pc:121973":"model:cpu:g2030",
+"1pc:121974":"model:cpu:2400s",
 "1pc:121983":"model:aio:coolermaster-ml360-sub-zero-360mm-black",
 "1pc:122135":"model:case:1x120mm-2x200mm-500-haf-mid-tower-black",
 "1pc:122136":"model:case:1x120mm-2x200mm-500-haf-mid-tower-white",
@@ -702,6 +702,7 @@
 "1pc:171606":"model:storage:t705-2000gb-nvme-m22280",
 "1pc:171700":"model:psu:600w-80-fk-600w",
 "1pc:171704":"model:psu:750ar-armour-ps-750w",
+"1pc:171708":"model:psu:1-3-ngdp-850w",
 "1pc:171712":"model:psu:1-3-ngdp-1300w",
 "1pc:171715":"model:cooler_air:130-ps-pwm-160mm-130mm",
 "1pc:171771":"model:psu:1-atx3-csk-pro-1000w-semi-black",
@@ -1107,14 +1108,14 @@
 "1pc:189275":"model:gpu:16g-16gd-5060-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-16gb",
 "1pc:189277":"model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb",
 "1pc:189280":"model:gpu:16g-16gd-5060-aero-geforce-gv-n506taero-oc-oc-rtx-ti-16gb",
-"1pc:189356":"model:psu:120-atom-g650-modular-semi-650w-semi-black",
+"1pc:189356":"model:psu:active-atom-g650-modular-pfc-semi-series-650w-semi-black",
 "1pc:189440":"model:cpu:9900x3d-tray",
 "1pc:189441":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "1pc:189442":"model:storage:0-5-9100-pro-2000gb-m2pcie-m22280",
 "1pc:189443":"model:storage:0-5-9100-pro-4000gb-usb-m22280",
 "1pc:189444":"model:gpu:3-5060-geforce-infinity-rtx-ti-16gb",
 "1pc:189473":"model:motherboard:b650e-gaming-max-wifi-atx",
-"1pc:189503":"model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb",
+"1pc:189503":"model:gpu:5060-8g-8gd-aero-geforce-gv-n506taero-oc-oc-rtx-ti-8gb",
 "1pc:189505":"model:gpu:1xhdmi-3xdp-5060ti-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "1pc:189506":"model:gpu:5060-5060-geforce-nvidia-rtx-rtx-ti-ti-8gb",
 "1pc:189507":"model:gpu:5060-8gd-eagle-geforce-gv-ice-n506teagleoc-oc-rtx-ti-8gb",
@@ -1172,7 +1173,7 @@
 "1pc:193819":"model:gpu:16gb-5060-gddr7-geforce-oc-prime-rtx-ti-16gb",
 "1pc:193953":"model:storage:2280-ct1000p510ssd8-p510-1000gb-pcie5-m22280",
 "1pc:193980":"model:memory:ddr5-pro-white-16gb-6400mhz-cl38-white",
-"1pc:194020":"model:memory:262-bgs-ld5s32g56c46st-ram-sodimm-32gb-5600mhz-black-sodimm",
+"1pc:194020":"model:memory:5600mt-bgs-cl46-dimm-ld5s32g56c46st-s-so-32gb-5600mhz-cl46-black-sodimm",
 "1pc:194029":"model:motherboard:gaming-max-wifi7-x870-atx",
 "1pc:194054":"model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
 "1pc:194055":"mpn:gpu:4711377301541",
@@ -1191,7 +1192,7 @@
 "1pc:197605":"model:motherboard:aorus-b650m-elite-microatx",
 "1pc:197606":"model:motherboard:b650m-gaming-wifi6e-microatx",
 "1pc:197607":"model:motherboard:b650m-gaming-wifi-microatx",
-"1pc:197608":"model:motherboard:b760m-d3hp-wifi6-microatx",
+"1pc:197608":"model:motherboard:b760m-d3hp-lga1700-wifi6-microatx",
 "1pc:197609":"model:motherboard:b550m-gaming-wifi6-x-microatx",
 "1pc:197610":"model:motherboard:b760m-e-microatx",
 "1pc:197611":"model:motherboard:b760m-gaming-wifi-microatx-ddr4",
@@ -1645,6 +1646,7 @@
 "1pc:208826":"model:case:black-epoch-light-rgb-tg-tint-xl-black",
 "1pc:208827":"model:case:clear-epoch-rgb-tg-tint-white-xl-white",
 "1pc:208839":"model:storage:lns100-1000gb-sata-25",
+"1pc:208840":"model:storage:ns100-2000gb-sata-25",
 "1pc:208859":"mpn:memory:f43200c16s16gis",
 "1pc:208896":"model:storage:0-5-9100-pro-8000gb-pciecard-m22280",
 "1pc:208951":"model:case:501-base-lx-pure-white",
@@ -2551,6 +2553,7 @@
 "1pc:223613":"model:cooler_air:225pk-3dhp-ace-intel-mam-rw-t6hp-v8-white",
 "1pc:223614":"model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
 "1pc:223615":"model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+"1pc:223616":"model:psu:afp-c3b0cnp-d0f1-elite-mpe-1300w",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -3136,7 +3139,7 @@
 "ivory:141914":"model:storage:500g-g28-sdssda-500gb-sata-25inch",
 "ivory:141917":"model:storage:250g-g28-sdssda-250gb-sata-25",
 "ivory:142115":"model:gpu:5060-8g-eagle-geforce-max-oc-rtx-ti-8gb",
-"ivory:142118":"model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb",
+"ivory:142118":"model:gpu:5060-8g-8gd-aero-geforce-gv-n506taero-oc-oc-rtx-ti-8gb",
 "ivory:142121":"mpn:gpu:n506teaglemaxoc16",
 "ivory:142127":"model:gpu:geforce-rtx-5080-windforce-sff-16g-16gb",
 "ivory:142292":"model:case_fan:9050136-co-ww-120mm-1-rgb-white",
@@ -6240,7 +6243,7 @@
 "plonter:LD5S08G56C46ST-BGS":"model:memory:1-1v-262pin-blister-cl46-sodimm-8gb-5600mhz-cl46-sodimm",
 "plonter:LD5S16G56C46ST-BGS":"model:memory:16gb-5600mhz-ddr5-sodimm-16gb-x1-5600mhz-cl46-sodimm",
 "plonter:LD5S16G56C46ST-BGSx2":"mpn:memory:ld5s16g56c46stbgsx2",
-"plonter:LD5S32G56C46ST-BGS":"model:memory:262-bgs-ld5s32g56c46st-ram-sodimm-32gb-5600mhz-black-sodimm",
+"plonter:LD5S32G56C46ST-BGS":"model:memory:5600mt-bgs-cl46-dimm-ld5s32g56c46st-s-so-32gb-5600mhz-cl46-black-sodimm",
 "plonter:LD5S32G56C46ST-BGSx2":"mpn:memory:ld5s32g56c46stbgsx2",
 "plonter:LD5U08G56C46ST-BGSx2":"mpn:memory:ld5u08g56c46stbgsx2",
 "plonter:LD5U32G60C400V-RGSx2":"model:memory:2nd-2x32gb-6000mhz-64gb-amd-black-cl40-ddr5-dual-expo-heatsink-intel-packs-single-support-thor-xmp-64gb-x2-6000mhz-cl40-black",
@@ -8462,7 +8465,7 @@
 "tms:GB760MAORUSELITEWFEG5":"model:motherboard:aorus-b760m-elite-wifi6e-microatx",
 "tms:GB760MD3HP":"model:motherboard:b760m-d3hp-microatx",
 "tms:GB760MD3HPDDR4":"model:motherboard:b760m-d3hp-microatx-ddr4",
-"tms:GB760MD3HPWIFI6":"model:motherboard:b760m-d3hp-wifi6-microatx",
+"tms:GB760MD3HPWIFI6":"model:motherboard:b760m-d3hp-lga1700-wifi6-microatx",
 "tms:GB760MDS3HDDR4":"model:motherboard:b760m-ds3h-microatx",
 "tms:GB760MDS3HGEN5":"model:motherboard:b760m-ds3h-microatx-ddr5",
 "tms:GB760MDS3HWIFI6EGEN5":"model:motherboard:b760m-ds3h-wifi6e-microatx",
@@ -8987,7 +8990,7 @@
 "tms:N5060WF2MAXOCV28GD":"model:gpu:5060-8gd-gv-n5060wf2max-ocv2-rtx-8gb",
 "tms:N5060WF2OC8GD":"model:gpu:5060-8g-8gd-geforce-gv-n5060wf2oc-oc-rtx-windforce-8gb",
 "tms:N506TAEROOC16GD":"model:gpu:16g-16gd-5060-aero-geforce-gv-n506taero-oc-oc-rtx-ti-16gb",
-"tms:N506TAEROOC8GD":"model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb",
+"tms:N506TAEROOC8GD":"model:gpu:5060-8g-8gd-aero-geforce-gv-n506taero-oc-oc-rtx-ti-8gb",
 "tms:N506TEAGLEMAXOC8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb",
 "tms:N506TEAGLEOC16GD":"model:gpu:16g-16gd-5060-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-16gb",
 "tms:N506TEAGLEOC8GD":"model:gpu:5060-8gd-eagle-gv-n506teagle-oc-rtx-ti-8gb",
@@ -9764,7 +9767,7 @@
 "yahav:10562":"model:case_fan:3x140mm-argb-black-chain-daisy-fan-pwm-storm-support-t3-140mm-3-rgb-black",
 "yahav:10563":"model:cooler_air:212-duo-hyper-tdp-x-120mm-black",
 "yahav:10566":"model:gpu:5060-8g-eagle-geforce-ice-oc-rtx-ti-8gb",
-"yahav:10567":"model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb",
+"yahav:10567":"model:gpu:5060-8g-8gd-aero-geforce-gv-n506taero-oc-oc-rtx-ti-8gb",
 "yahav:10568":"model:gpu:1xhdmi-3xdp-5060ti-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "yahav:10570":"model:psu:750dc-csk-modular-non-750w-no-white",
 "yahav:10573":"model:gpu:12gb-1xhdmi-3xdp-5070-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-12gb",
@@ -9777,7 +9780,7 @@
 "yahav:10597":"model:gpu:1xhdmi-3xdp-5060-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "yahav:10598":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
 "yahav:10599":"model:gpu:1xhdmi-3xdp-5070-gddr7-oc-prime-rtx-12gb",
-"yahav:10600":"model:motherboard:b760m-d3hp-wifi6-microatx",
+"yahav:10600":"model:motherboard:b760m-d3hp-lga1700-wifi6-microatx",
 "yahav:10602":"model:cpu:225f",
 "yahav:10603":"model:motherboard:b760m-d3hp-microatx",
 "yahav:10604":"model:motherboard:aorus-elite-ice-wifi7-z890m-microatx",
@@ -10657,7 +10660,7 @@
 "yahav:9910":"model:psu:0-atx3-coolermaster-mwe-v2-1250w-full",
 "yahav:9914":"model:memory:16gbx2-32gb-6000mhz-amd-beast-cl30-ddr5-dual-expo-fury-intel-packs-single-support-xmp-32gb-6000mhz-cl30-black",
 "yahav:9927":"model:psu:active-atom-g850-modular-pfc-semi-series-850w-semi-black",
-"yahav:9928":"model:psu:120-atom-g650-modular-semi-650w-semi-black",
+"yahav:9928":"model:psu:active-atom-g650-modular-pfc-semi-series-650w-semi-black",
 "yahav:9929":"manual:storage:ksp-338323-tms-snv3s-4000g",
 "yahav:9930":"model:case:1x140mm-3x120mm-argb-argb-c7-constellation-fans-included-mid-series-tower-black",
 "yahav:9931":"model:case:1x140mm-3x120mm-argb-argb-c7-constellation-fans-included-mid-series-tower-white",
@@ -11170,7 +11173,7 @@
 "cpu"
 ],
 "manual:cpu:1pc-121958-tms-c3240t-p":[
-"Intel Core i3 3240T Tray",
+"Intel Core i3 3240 Tray",
 "cpu"
 ],
 "manual:cpu:1pc-121961-tms-c4170t-p":[
@@ -18853,6 +18856,10 @@
 "Intel Core i3 2100",
 "cpu"
 ],
+"model:cpu:2130":[
+"Intel Core i3 2130",
+"cpu"
+],
 "model:cpu:2130-tray":[
 "Intel Core i3 2130 Tray",
 "cpu"
@@ -18875,6 +18882,10 @@
 ],
 "model:cpu:235-tray":[
 "Intel Core Ultra 5 235 Tray",
+"cpu"
+],
+"model:cpu:2400s":[
+"Intel Core i5 2400S",
 "cpu"
 ],
 "model:cpu:2400s-tray":[
@@ -19142,7 +19153,7 @@
 "cpu"
 ],
 "model:cpu:7500":[
-"Intel Core i5 7500 Box",
+"Intel Core i5 7500",
 "cpu"
 ],
 "model:cpu:7500-tray":[
@@ -19467,6 +19478,10 @@
 ],
 "model:cpu:epyc9755-tray":[
 "AMD EPYC 9755 Tray",
+"cpu"
+],
+"model:cpu:g2030":[
+"Intel Pentium G2030",
 "cpu"
 ],
 "model:cpu:g2030-tray":[
@@ -20309,6 +20324,10 @@
 "Gigabyte Aero GeForce RTX 5060 8GB",
 "gpu"
 ],
+"model:gpu:5060-8g-8gd-aero-geforce-gv-n506taero-oc-oc-rtx-ti-8gb":[
+"Gigabyte Aero GeForce RTX 5060 Ti 8GB",
+"gpu"
+],
 "model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb":[
 "Gigabyte Aorus GeForce RTX 5060 8GB",
 "gpu"
@@ -20367,10 +20386,6 @@
 ],
 "model:gpu:5060-8gb-gddr7-geforce-oc-prime-rtx-ti-8gb":[
 "ASUS Prime GeForce RTX 5060 Ti 8GB OC",
-"gpu"
-],
-"model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb":[
-"Gigabyte Aero GeForce RTX 5060 Ti 8GB",
 "gpu"
 ],
 "model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb":[
@@ -21254,7 +21269,7 @@
 "memory"
 ],
 "model:memory:1-1v-262pin-blister-cl46-sodimm-8gb-5600mhz-cl46-sodimm":[
-"Lexar 8GB DDR5 (1x8GB) 5600MHz CL46",
+"Lexar 8GB DDR5 (1x8GB) 5600MHz CL46 (LD5S08G56C46ST-BGS)",
 "memory"
 ],
 "model:memory:1-3200-mt-s-technology-valueram-x-32gb-x1-3200mhz-cl22-sodimm":[
@@ -21599,10 +21614,6 @@
 ],
 "model:memory:256gb-5600mhz-ddr5-dimm-ecc-reg-256gb-x1-5600mhz-dimm":[
 "SK Hynix 256GB DDR5 (1x256GB) 5600MHz",
-"memory"
-],
-"model:memory:262-bgs-ld5s32g56c46st-ram-sodimm-32gb-5600mhz-black-sodimm":[
-"Lexar 32GB DDR5 (1x32GB) 5600MHz",
 "memory"
 ],
 "model:memory:2666-cl19-ecc-reg-32gb-x1-2666mhz-cl19":[
@@ -22459,6 +22470,10 @@
 ],
 "model:memory:5600hz-cl46-ecc-rdimm-reg-128gb-x1-5600mhz-cl46":[
 "Samsung 128GB DDR5 (1x128GB) 5600MHz CL46",
+"memory"
+],
+"model:memory:5600mt-bgs-cl46-dimm-ld5s32g56c46st-s-so-32gb-5600mhz-cl46-black-sodimm":[
+"Lexar 32GB DDR5 (1x32GB) 5600MT/s CL46",
 "memory"
 ],
 "model:memory:5600mt-cl30-fit-s-v-16gb-5600mhz-cl30-white":[
@@ -24613,16 +24628,16 @@
 "Maxsun Challenger B760M-H WIFI6",
 "motherboard"
 ],
+"model:motherboard:b760m-d3hp-lga1700-wifi6-microatx":[
+"Gigabyte B760M D3HP WIFI6",
+"motherboard"
+],
 "model:motherboard:b760m-d3hp-microatx":[
 "Gigabyte B760M D3HP (GB760MD3HP)",
 "motherboard"
 ],
 "model:motherboard:b760m-d3hp-microatx-ddr4":[
 "Gigabyte B760M D3HP (GB760MD3HPDDR4)",
-"motherboard"
-],
-"model:motherboard:b760m-d3hp-wifi6-microatx":[
-"Gigabyte B760M D3HP WIFI6",
 "motherboard"
 ],
 "model:motherboard:b760m-d4-k-prime-microatx":[
@@ -26377,10 +26392,6 @@
 "be quiet! PSU 1500W DARK POWER PRO 12",
 "psu"
 ],
-"model:psu:120-atom-g650-modular-semi-650w-semi-black":[
-"Antec Atom G650 650W 80 PLUS Gold Black",
-"psu"
-],
 "model:psu:120-sama-500w":[
 "OEM Sama 500W",
 "psu"
@@ -26913,6 +26924,10 @@
 "Antec Atom B750 750W 80 PLUS Bronze Black",
 "psu"
 ],
+"model:psu:active-atom-g650-modular-pfc-semi-series-650w-semi-black":[
+"Antec Atom G650 650W 80 PLUS Gold Black",
+"psu"
+],
 "model:psu:active-atom-g850-modular-pfc-semi-series-850w-semi-black":[
 "Antec Atom G850 850W 80 PLUS Gold Black",
 "psu"
@@ -26931,6 +26946,10 @@
 ],
 "model:psu:active-pfc-rm850x-series-shift-850w-black":[
 "Corsair RM850X Shift 850W 80 PLUS Gold Black",
+"psu"
+],
+"model:psu:afp-c3b0cnp-d0f1-elite-mpe-1300w":[
+"Cooler Master Elite MPE-D0F1-AFP-C3B0CNP 1300W 80 PLUS Platinum Black",
 "psu"
 ],
 "model:psu:ai1600t-meg-pcie5-1600w-full":[
@@ -28629,6 +28648,10 @@
 "Lexar NM990 X4 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
+"model:storage:ns100-2000gb-sata-25":[
+"Lexar NS100 III 2TB SATA SSD 2.5\"",
+"storage"
+],
 "model:storage:nv3-s-series-1000gb-pciem2-m2":[
 "Kingston NV3 6000MB S 1TB NVMe Gen4 M.2",
 "storage"
@@ -28638,7 +28661,7 @@
 "storage"
 ],
 "model:storage:p210-512gb-sata-25":[
-"Patriot P210 III 512GB SATA SSD 2.5\"",
+"Patriot P210 P210S512G25 512GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:pcie4-vi5000-1000gb-pciexpressgen4singleportx4lanes-m2":[

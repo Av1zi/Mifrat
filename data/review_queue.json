@@ -100,6 +100,28 @@
   },
   {
     "score": 91,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:112622",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 5500 AM4 Tray צבע שחור",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 91,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000457",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 5 5500 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 91,
     "category": "case",
     "brand": "Corsair",
     "listing_a": "1pc:222408",
@@ -122,6 +144,28 @@
   },
   {
     "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:92772",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001504",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
     "category": "storage",
     "brand": "Kingston",
     "listing_a": "ivory:107886",
@@ -130,6 +174,17 @@
     "title_b": "כונן SSD חברת Kingston דגם NV3 Series 1TB 1024GB Gen4 6000MB\\s M.2 NVMe",
     "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
     "match_text_b": "SNV3S/1000G SSD Kingston NV3 Series 1TB 1024GB Gen4 6000MB s M.2 NVMe"
+  },
+  {
+    "score": 89,
+    "category": "cpu",
+    "brand": "Intel",
+    "listing_a": "1pc:121974",
+    "listing_b": "tms:C2400ST-P",
+    "title_a": "מעבד Intel Core i5-2400S C2400ST-P — משומש (PULL)",
+    "title_b": "Intel Core i5-2400S / 1155 Tray - Pull משומש",
+    "match_text_a": "C2400ST-P Intel Core i5-2400S C2400ST-P (PULL)",
+    "match_text_b": "C2400ST-P Intel Core i5-2400S / 1155 Tray - Pull"
   },
   {
     "score": 89,
@@ -207,6 +262,83 @@
     "title_b": "קירור למעבד Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RW לבן",
     "match_text_a": "223612 Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RW",
     "match_text_b": "223613 Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RW"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:155797",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:175540",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:92773",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 3500 AM4 Tray צבע שקוף",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "ivory:119039",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D Tray AM5",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000050",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 5 3500 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000651",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 7 5800X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001084",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 7 9800X3D AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 88,
@@ -1582,7 +1714,7 @@
         "listing_key": "1pc:207643",
         "vendor": "1pc",
         "vendor_sku": "0-761345-40066-4",
-        "title": "קירור נוזלי למעבד Antec Skeleton 360 ARGB בצבע שחור",
+        "title": "קירור נוזלי למעבד Antec Skeleton 360 ARGB 0-761345-40066-4 בצבע שחור",
         "price": 349
       },
       {
@@ -2514,7 +2646,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW83",
         "title": "מארז מחשב be quiet! Light Base 500 BGW83, שחור, 4 מאווררי Pure Wings 3",
-        "price": 529
+        "price": 550
       },
       {
         "listing_key": "tms:BGW83",
@@ -6527,52 +6659,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:2130-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121965",
-        "vendor": "1pc",
-        "vendor_sku": "C2130T-P",
-        "title": "Intel Core i3 2130 / 1155 Tray - Pull משומש C2130T-P",
-        "price": 106
-      },
-      {
-        "listing_key": "tms:C2130T-P",
-        "vendor": "tms",
-        "vendor_sku": "C2130T-P",
-        "title": "Intel Core i3 2130 / 1155 Tray - Pull משומש",
-        "price": 88
-      }
-    ],
-    "model_code": "2130"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:2400s-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121974",
-        "vendor": "1pc",
-        "vendor_sku": "C2400ST-P",
-        "title": "Intel Core i5 2400S / 1155 Tray - Pull משומש C2400ST-P",
-        "price": 145
-      },
-      {
-        "listing_key": "tms:C2400ST-P",
-        "vendor": "tms",
-        "vendor_sku": "C2400ST-P",
-        "title": "Intel Core i5-2400S / 1155 Tray - Pull משומש",
-        "price": 128
-      }
-    ],
-    "model_code": "2400s"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:245-tray",
     "vendor": "",
     "offers": [
@@ -6737,29 +6823,6 @@
       }
     ],
     "model_code": "5500f"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:5500x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:215496",
-        "vendor": "1pc",
-        "vendor_sku": "100-000001504",
-        "title": "מעבד AMD Ryzen 5 5500X3D AM4 Tray",
-        "price": 974
-      },
-      {
-        "listing_key": "tms:100-000001504",
-        "vendor": "tms",
-        "vendor_sku": "100-000001504",
-        "title": "AMD Ryzen 5 5500X3D AM4 Tray",
-        "price": 893
-      }
-    ],
-    "model_code": "5500x3d"
   },
   {
     "kind": "identity_merge",
@@ -6983,7 +7046,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000593",
         "title": "מעבד AMD Ryzen 5 7600X AM5 צבע שקוף",
-        "price": 720
+        "price": 829
       },
       {
         "listing_key": "yahav:8627",
@@ -7246,7 +7309,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001590",
         "title": "מעבד AMD Ryzen 7 8700F AM5 Tray",
-        "price": 639
+        "price": 681
       },
       {
         "listing_key": "yahav:10671",
@@ -7523,7 +7586,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001277",
         "title": "מעבד AMD Ryzen™ 9 9950X AM5 - TRAY",
-        "price": 1872
+        "price": 1961
       },
       {
         "listing_key": "yahav:9898",
@@ -8614,29 +8677,6 @@
   {
     "kind": "identity_merge",
     "category": "motherboard",
-    "product_id": "model:motherboard:b760m-ddr4-p-pro-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:142262",
-        "vendor": "1pc",
-        "vendor_sku": "142262",
-        "title": "לוח אם MSI PRO B760M-P DDR4",
-        "price": 517
-      },
-      {
-        "listing_key": "ivory:67856",
-        "vendor": "ivory",
-        "vendor_sku": "4711377030991",
-        "title": "לוח אם MSI PRO B760M-P mATX DDR4",
-        "price": 539
-      }
-    ],
-    "model_code": "b760m-ddr4-p-pro"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "motherboard",
     "product_id": "model:motherboard:b760m-gkd5-terminator-wifi-microatx",
     "vendor": "",
     "offers": [
@@ -9255,6 +9295,29 @@
   {
     "kind": "identity_merge",
     "category": "psu",
+    "product_id": "model:psu:1-3-ngdp-850w",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:HA-850BA4",
+        "vendor": "tms",
+        "vendor_sku": "HA-850BA4",
+        "title": "ספק כוח 1StPlayer NGDP 850W ATX 3.1 80+ Gold",
+        "price": 437
+      },
+      {
+        "listing_key": "1pc:171708",
+        "vendor": "1pc",
+        "vendor_sku": "171708",
+        "title": "ספק כוח 1StPlayer NGDP 850W ATX 3.1 80+ Gold",
+        "price": 500
+      }
+    ],
+    "model_code": "1-3-ngdp"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "psu",
     "product_id": "model:psu:1-atx3-full-gsk-modular-v2-750w-full",
     "vendor": "",
     "offers": [
@@ -9370,29 +9433,6 @@
   {
     "kind": "identity_merge",
     "category": "psu",
-    "product_id": "model:psu:120-atom-g650-modular-semi-650w-semi-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189356",
-        "vendor": "1pc",
-        "vendor_sku": "0-761345-20032-5",
-        "title": "ספק כוח ANTEC ATOM G650 650W Semi-Modular עם מאוורר שקט בגודל 120 מ\"מ בתקן 80Plus Gold",
-        "price": 287
-      },
-      {
-        "listing_key": "yahav:9928",
-        "vendor": "yahav",
-        "vendor_sku": "0-761345-20032-5",
-        "title": "ספק כוח למחשב חברת Antec דגם Atom Series G650 650W Gold Semi Modular ACTIVE PFC כולל מאוורר 120MM",
-        "price": 270
-      }
-    ],
-    "model_code": "120-atom-g650-modular-semi"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "psu",
     "product_id": "model:psu:650w-80-bronze-csk-psu-650w",
     "vendor": "",
     "offers": [
@@ -9464,6 +9504,29 @@
     "manufacturer_pn": [
       "CSK750DC"
     ]
+  },
+  {
+    "kind": "identity_merge",
+    "category": "psu",
+    "product_id": "model:psu:active-atom-g650-modular-pfc-semi-series-650w-semi-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:189356",
+        "vendor": "1pc",
+        "vendor_sku": "0-761345-20032-5",
+        "title": "ספק כוח Antec ATOM G650 650W 80 PLUS Gold, חצי מודולרי, שחור",
+        "price": 287
+      },
+      {
+        "listing_key": "yahav:9928",
+        "vendor": "yahav",
+        "vendor_sku": "0-761345-20032-5",
+        "title": "ספק כוח למחשב חברת Antec דגם Atom Series G650 650W Gold Semi Modular ACTIVE PFC כולל מאוורר 120MM",
+        "price": 270
+      }
+    ],
+    "model_code": "active-atom-g650-modular-pfc-semi-series"
   },
   {
     "kind": "variant_conflict",
@@ -9765,7 +9828,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT2000T710SSD8",
         "title": "כונן SSD Crucial T710 2TB NVMe M.2 PCIe Gen5 בצבע שחור CT2000T710SSD8",
-        "price": 1622
+        "price": 1593
       },
       {
         "listing_key": "ivory:173788",
@@ -9826,6 +9889,13 @@
     "product_id": "model:storage:24-7-ironwolf-nas-12000gb-sata-35",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:216229",
+        "vendor": "1pc",
+        "vendor_sku": "ST12000NT001",
+        "title": "כונן קשיח פנימי Seagate 12TB SATA III 7200RPM",
+        "price": 2570
+      },
       {
         "listing_key": "tms:ST12000NT001",
         "vendor": "tms",
@@ -9980,7 +10050,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1018
+        "price": 1000
       },
       {
         "listing_key": "tms:49353",
@@ -10029,7 +10099,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2459
+        "price": 2414
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -10055,7 +10125,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000910",
         "title": "מעבד AMD Ryzen 7 7800X3D AM5 צבע שחור",
-        "price": 1459
+        "price": 1275
       },
       {
         "listing_key": "tms:100-000000910",
@@ -10631,7 +10701,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001590",
         "title": "מעבד AMD Ryzen 7 8700F AM5 Tray",
-        "price": 639
+        "price": 681
       },
       {
         "listing_key": "yahav:10671",
@@ -12308,11 +12378,11 @@
         "listing_key": "1pc:121958",
         "vendor": "1pc",
         "vendor_sku": "C3240T-P",
-        "title": "מעבד Intel Core i3 3240T צבע שחור",
+        "title": "מעבד Intel Core i3-3240 C3240T-P — משומש (PULL)",
         "price": 220
       }
     ],
-    "model_code": "3240t",
+    "model_code": "3240",
     "resolved": false,
     "reason": "1pc:121958: no packaging stated: Box by default (retailer code C3240T-P not read as packaging)",
     "packaging_basis": {
@@ -12329,7 +12399,7 @@
         "listing_key": "1pc:121961",
         "vendor": "1pc",
         "vendor_sku": "C4170T-P",
-        "title": "מעבד Intel Core i3 4170 צבע שחור",
+        "title": "מעבד Intel Core i3-4170 C4170T-P — משומש (PULL)",
         "price": 259
       }
     ],
@@ -12350,7 +12420,7 @@
         "listing_key": "1pc:121962",
         "vendor": "1pc",
         "vendor_sku": "C7400T-P",
-        "title": "מעבד Intel Core i5 7400 בצבע כסף",
+        "title": "מעבד Intel Core i5-7400 C7400T-P — משומש (PULL)",
         "price": 457
       }
     ],
@@ -12574,6 +12644,48 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:2130",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:121965",
+        "vendor": "1pc",
+        "vendor_sku": "C2130T-P",
+        "title": "מעבד Intel Core i3-2130 C2130T-P — משומש (PULL)",
+        "price": 106
+      }
+    ],
+    "model_code": "2130",
+    "resolved": false,
+    "reason": "1pc:121965: no packaging stated: Box by default (retailer code C2130T-P not read as packaging)",
+    "packaging_basis": {
+      "1pc:121965": "default"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:2400s",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:121974",
+        "vendor": "1pc",
+        "vendor_sku": "C2400ST-P",
+        "title": "מעבד Intel Core i5-2400S C2400ST-P — משומש (PULL)",
+        "price": 145
+      }
+    ],
+    "model_code": "2400s",
+    "resolved": false,
+    "reason": "1pc:121974: no packaging stated: Box by default (retailer code C2400ST-P not read as packaging)",
+    "packaging_basis": {
+      "1pc:121974": "default"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:245k",
     "vendor": "",
     "offers": [
@@ -12644,7 +12756,7 @@
         "listing_key": "1pc:121972",
         "vendor": "1pc",
         "vendor_sku": "C3470T-P",
-        "title": "מעבד Intel Core i5 3470 צבע שחור",
+        "title": "מעבד Intel Core i5-3470 C3470T-P — משומש (PULL)",
         "price": 263
       }
     ],
@@ -12868,6 +12980,27 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:7500",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:134718",
+        "vendor": "1pc",
+        "vendor_sku": "C7500T-P",
+        "title": "מעבד Intel Core i5-7500 C7500T-P — משומש (PULL)",
+        "price": 419
+      }
+    ],
+    "model_code": "7500",
+    "resolved": false,
+    "reason": "1pc:134718: no packaging stated: Box by default (retailer code C7500T-P not read as packaging)",
+    "packaging_basis": {
+      "1pc:134718": "default"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:7642",
     "vendor": "",
     "offers": [
@@ -12997,6 +13130,27 @@
     "reason": "tms:EP9654: no packaging stated: Box by default",
     "packaging_basis": {
       "tms:EP9654": "default"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:g2030",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:121973",
+        "vendor": "1pc",
+        "vendor_sku": "G2030T-P",
+        "title": "מעבד Intel Pentium G2030 G2030T-P — משומש (PULL)",
+        "price": 106
+      }
+    ],
+    "model_code": "g2030",
+    "resolved": false,
+    "reason": "1pc:121973: no packaging stated: Box by default",
+    "packaging_basis": {
+      "1pc:121973": "default"
     }
   },
   {
@@ -13359,13 +13513,6 @@
     "product_id": "model:aio:360-nautilus-rs-360mm-black",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:179082",
-        "vendor": "1pc",
-        "vendor_sku": "CW-9060089-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS 360mm",
-        "price": 509
-      },
       {
         "listing_key": "ivory:149485",
         "vendor": "ivory",
@@ -15441,7 +15588,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5060EAGLEOC8GD",
         "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
-        "price": 2387
+        "price": 2434
       },
       {
         "listing_key": "tms:N5060EAGLEOC8GD",
@@ -15710,7 +15857,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSSTEALTH",
         "title": "לוח אם Gigabyte B850 AORUS STEALTH",
-        "price": 1295
+        "price": 1517
       },
       {
         "listing_key": "tms:GB850AORUSSTEALTH",
