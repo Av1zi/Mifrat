@@ -31,6 +31,11 @@ def main() -> int:
     mode = _run_step(jobs["schedule-gate"], "mode")
     attempt = _run_step(jobs["scrape"], "attempt")
     crawl = _run_step(jobs["scrape"], "crawl")
+    assert "scrape-cloud-fallback-" in workflow, "fallback must not wait for detail jobs"
+    assert "group: cloud-listing-" in workflow, "both schedules must share the same vendor lock"
+    assert "needs.schedule-gate.outputs.fallback != 'true'" in workflow, "fallback only recovers listing snapshots"
+    detail_crawl = _run_step(jobs["detail-scrape"], "crawl")
+    detail_images = _run_step(jobs["detail-scrape"], "images")
 
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
@@ -40,7 +45,7 @@ def main() -> int:
                 prior: str = "0", spider: str = "ivory", expected_exit: int = 0) -> tuple[str, str]:
             output.write_text("", encoding="utf-8")
             env = dict(os.environ, MIFRAT_NOW=now, SCHEDULE=cron, SPIDER=spider,
-                       EVENT="schedule", FALLBACK="false", GITHUB_REPOSITORY="fixture/fixture",
+                       EVENT="schedule", FALLBACK="false", VENDOR=spider, GITHUB_REPOSITORY="fixture/fixture",
                        GITHUB_OUTPUT=output.as_posix(), GITHUB_ENV=(folder / "env").as_posix(),
                        RUNNER_TEMP=folder.as_posix(), FIXTURE_PYTHON=Path(sys.executable).as_posix(),
                        FIXTURE_PRIOR=prior)
@@ -54,6 +59,12 @@ def main() -> int:
             python() {
               case "$1" in
                 scripts/scrape_window.py|scraper/night.py) "$FIXTURE_PYTHON" "$@" ;;
+                -m)
+                  case "$2" in
+                    scraper.run_cloud_detail|scraper.download_images) echo "fixture ran $2" ;;
+                    *) return 45 ;;
+                  esac
+                  ;;
                 *) return 45 ;;
               esac
             }
@@ -82,9 +93,14 @@ def main() -> int:
             result, log = run(attempt, "2026-12-02T02:00:00Z", fallback, spider=vendor, prior="1")
             assert not result and "already attempted" in log
         assert not run(attempt, "2026-12-02T02:00:00Z", prior="error", expected_exit=42)[0]
-        for step in (attempt, crawl):
+        for step in (attempt, crawl, detail_crawl, detail_images):
             result, log = run(step, "2026-12-02T07:00:00Z", prior="error")
-            assert not result and "outside the scrape window" in log
+            assert not result and "outside the scrape window" in log and "fixture ran" not in log
+        pre_cutoff = "2026-12-02T06:59:59Z"
+        result, log = run(detail_crawl, pre_cutoff, spider="fixture-missing")
+        assert not result and "no published listing snapshot" in log
+        assert "completed=true" in run(detail_crawl, pre_cutoff, spider="onepc")[0]
+        assert "fixture ran scraper.download_images" in run(detail_images, pre_cutoff)[1]
     print("[cloud-schedule] pass - early queue, morning cutoff, and per-vendor attempt guard")
     return 0
 

@@ -31,10 +31,10 @@ on:
     - cron: '47 1 * * *'   # in-window fallback check (03:47 winter / 04:47 summer Israel)
   workflow_dispatch: {}
 
-# A delayed primary and fallback can overlap. Serialize them so a sibling run
-# sees the previous attempt marker and the latest published snapshot.
+# Keep primary and manual detail runs serialized through publication.
+# The listing-only fallback must be able to proceed while detail work runs.
 concurrency:
-  group: scrape-cloud-${{ github.ref }}
+  group: ${{ github.event.schedule == '47 1 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -130,6 +130,10 @@ jobs:
       fail-fast: false
       matrix:
         spider: ${{ fromJSON(needs.schedule-gate.outputs.spiders) }}
+    # Hold the vendor lock from the marker check through the listing attempt.
+    concurrency:
+      group: cloud-listing-${{ github.ref }}-${{ matrix.spider }}
+      cancel-in-progress: false
     env:
       SPIDER: ${{ matrix.spider }}
     steps:
@@ -288,7 +292,7 @@ jobs:
     # The failed vendor is covered by normalize's 14-day stale-forward.
     # (Plonter dropped 2026-09-29 — its detail loop entries are removed
     # below, but its committed detail file + images stay as history.)
-    if: "!cancelled() && needs.schedule-gate.outputs.run == 'true'"
+    if: "!cancelled() && needs.schedule-gate.outputs.run == 'true' && needs.schedule-gate.outputs.fallback != 'true'"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -297,10 +301,12 @@ jobs:
         vendor: [ivory, onepc, yahav]
     env:
       VENDOR: ${{ matrix.vendor }}
+      EVENT: ${{ github.event_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
@@ -316,24 +322,46 @@ jobs:
       - name: Crawl detail and inspect real outcome
         id: crawl
         continue-on-error: true
-        run: python -m scraper.run_cloud_detail "$VENDOR"
+        run: |
+          if [ "$EVENT" = "schedule" ]; then
+            if ! python scripts/scrape_window.py allowed; then
+              echo "::warning::$VENDOR reached its detail step outside the scrape window; skipping"
+              exit 0
+            fi
+            # Ivory and Yahav detail follows a published listing snapshot.
+            # 1PC listings are collected on the Nano independently.
+            if [ "$VENDOR" != "onepc" ] && [ ! -s "data/raw/$(python scraper/night.py)/$VENDOR.jsonl" ]; then
+              echo "$VENDOR has no published listing snapshot for this night; skipping detail"
+              exit 0
+            fi
+          fi
+          python -m scraper.run_cloud_detail "$VENDOR"
+          echo 'completed=true' >> "$GITHUB_OUTPUT"
       # Download and resize cover images (files already on disk are
       # skipped, missing ones retried, imageless products skipped quietly)
-      - if: steps.crawl.outcome == 'success'
+      - id: images
+        if: steps.crawl.outcome == 'success' && steps.crawl.outputs.completed == 'true'
         continue-on-error: true
-        run: python -m scraper.download_images "data/raw/detail/$VENDOR.jsonl" "$VENDOR"
+        run: |
+          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
+            echo "::warning::$VENDOR reached its image step outside the scrape window; skipping"
+            exit 0
+          fi
+          python -m scraper.download_images "data/raw/detail/$VENDOR.jsonl" "$VENDOR"
       # Mark spec-scraped items in the ledger. Image presence does NOT
       # gate marking (see make_detail_pending): imageless products would
       # otherwise re-scrape every day forever.
       # Mark only usable rows actually saved, including rows before a block.
       # Do not let a missing image or failed sibling discard these specs.
-      - run: python -m scraper.make_detail_pending mark "$VENDOR"
+      - if: steps.crawl.outputs.completed == 'true' || steps.crawl.outcome == 'failure'
+        run: python -m scraper.make_detail_pending mark "$VENDOR"
       # Only paths that EXIST: a vendor with zero new rows has no ledger
       # file, and that must not fail the other vendors' commit (Sep 2026:
       # static path list + missing onepc ledger = exit 128, losing the whole
       # run's detail commit).
       - name: Bundle the detail outputs for publish-detail
         id: pack
+        if: steps.crawl.outputs.completed == 'true' || steps.crawl.outcome == 'failure'
         run: |
           paths=("data/detail_pending/$VENDOR.json" "data/raw/detail/$VENDOR.jsonl"
                  "data/detail_scraped/$VENDOR.json" "data/images/$VENDOR/")

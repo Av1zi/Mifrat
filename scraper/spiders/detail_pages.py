@@ -45,30 +45,13 @@ from urllib.parse import urlparse
 from scrapy.exceptions import CloseSpider
 from scraper.items import DetailItem  # add this to items.py — shape shown at bottom of file
 from scraper.image_urls import candidate_urls, is_probably_not_a_photo, photo_key
+from scraper.settings import PLAIN_HTTP_SETTINGS as NON_PLAYWRIGHT_DOWNLOAD_HANDLERS
 
 # Same Scraping rules, rule 6 threshold as spiders/tms.py: two block responses in one
 # run closes the spider. Detail-page volume is tiny (~5/day) but it's the
 # same home IP and the same site, so the same protection applies.
 MAX_BLOCKS_PER_RUN = 2
 BLOCK_STATUS_CODES = {403, 429}
-
-# Forces plain HTTP(S) downloading regardless of what settings.py registers
-# globally. Only PlonterDetailSpider (and Ivory/TMS/1PC's *listing* spiders
-# never having needed this either) should ever launch a browser — Ivory,
-# TMS, and 1PC's detail pages are static HTML. Without this override, if
-# settings.py registers scrapy-playwright's handler project-wide (which
-# it appears to, since a Playwright crash took down a `tms_detail` run
-# that never sends a single playwright=True request), EVERY spider pays
-# the cost of starting a Playwright browser at crawl-open, and on the
-# Nano specifically that browser can't even launch (no Chromium build for
-# ubuntu18.04-arm64) — so it doesn't just slow things down, it hard-crashes
-# spiders that should have nothing to do with Playwright at all.
-NON_PLAYWRIGHT_DOWNLOAD_HANDLERS = {
-    "DOWNLOAD_HANDLERS": {
-        "http": "scrapy.core.downloader.handlers.http.HTTPDownloadHandler",
-        "https": "scrapy.core.downloader.handlers.http.HTTPDownloadHandler",
-    },
-}
 
 # Cloud detail phases stop at the first block, including robots/redirect
 # responses, before retry/HTTP-error middleware can hide the verdict.

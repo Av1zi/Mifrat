@@ -108,6 +108,7 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 import scrapy
 
 from scraper.items import ListingItem
+from scraper.settings import PLAIN_HTTP_SETTINGS
 
 VENDOR_ID = "yahav"
 SITE_BASE = "https://www.yahavpc.co.il"
@@ -169,6 +170,7 @@ def _slot_key(ids):
 
 class YahavSpider(scrapy.Spider):
     name = "yahav"
+    custom_settings = PLAIN_HTTP_SETTINGS
     allowed_domains = ["yahavpc.co.il"]
 
     def __init__(self, *args, **kwargs):

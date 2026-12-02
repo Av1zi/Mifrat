@@ -63,6 +63,7 @@ import re
 import scrapy
 
 from scraper.items import ListingItem
+from scraper.settings import PLAIN_HTTP_SETTINGS
 
 VENDOR_ID = "ivory"
 
@@ -91,6 +92,7 @@ CATEGORIES = [
 
 class IvorySpider(scrapy.Spider):
     name = "ivory"
+    custom_settings = PLAIN_HTTP_SETTINGS
     allowed_domains = ["ivory.co.il"]
 
     def __init__(self, *args, **kwargs):

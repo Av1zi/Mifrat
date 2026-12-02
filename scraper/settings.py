@@ -32,6 +32,14 @@ DEFAULT_REQUEST_HEADERS = {
     "Upgrade-Insecure-Requests": "1",
 }
 
+# JSON API and plain HTML spiders do not need a Playwright startup context.
+PLAIN_HTTP_SETTINGS = {
+    "DOWNLOAD_HANDLERS": {
+        "http": "scrapy.core.downloader.handlers.http.HTTPDownloadHandler",
+        "https": "scrapy.core.downloader.handlers.http.HTTPDownloadHandler",
+    },
+}
+
 # --- scrapy-playwright (required for Plonter) ---
 DOWNLOAD_HANDLERS = {
     "http": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler",
@@ -50,10 +58,8 @@ PLAYWRIGHT_LAUNCH_OPTIONS = {
     # comes back as the JS-challenge page (Sep 2026 — the 403/zero-item
     # scrape-cloud failure). Verified 2026-09-28: the shell returned 0 <pre>
     # rows on every attempt while the full build returned the 5,654-row feed
-    # on the first try. `playwright install chromium` (what both workflows
-    # run) installs BOTH builds, so no extra install step is needed; spiders
-    # that never set playwright=True (TMS on the Nano, onepc, ivory) are
-    # unaffected — no browser is launched for them.
+    # on the first try. Plain HTTP spiders override the project handler so
+    # the configured startup context cannot launch Chromium for them.
     "channel": "chromium",
 }
 # Coherent desktop shape for the shared "default" Playwright context (used by
