@@ -19,12 +19,11 @@ name: normalize-and-deploy
 # (workflow_run fires once when the whole run finishes), which the
 # concurrency block below was only approximating before.
 #
-# This revisits the plan's original "no push-triggered workflows, avoids
-# recursion questions" stance (pc-parts-il-plan.md §8) — that concern
-# doesn't apply here because the path filter is scoped to data/raw/**,
-# which this job's own commit (catalog.json + review_queue.json, both
-# directly under data/, never data/raw/) can never match. No self-trigger
-# is possible.
+# Trigger on new raw input and on cover-gate fixes, so a fix can unblock
+# an unpublished catalog without waiting for a new scrape. The new-data gate
+# still skips when the current snapshots have already been published.
+# The generated catalog commit touches none of the paths below, so it
+# cannot self-trigger.
 #
 # Build / publish split (Nov 2026, see decisions.md): `normalize` installs
 # packages, downloads vendor images and runs the normalizer with a READ-ONLY
@@ -38,6 +37,11 @@ on:
     branches: [main]
     paths:
       - 'data/raw/**'
+      - '.github/workflows/normalize-and-deploy.yml'
+      - 'data/matching/image_dark_ok.json'
+      - 'scraper/download_images.py'
+      - 'scraper/image_quality.py'
+      - 'scripts/check_image_files.py'
   workflow_run:
     # Fires when scrape-cloud.yml finishes, success or failure — one
     # vendor failing shouldn't block normalizing the others' fresh data
