@@ -17,7 +17,6 @@ Run: python scripts/check_image_files.py [--report]
 """
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -27,49 +26,17 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scraper.download_images import COVER_EXT, COVER_MAX_BYTES, MAX_DIMENSION  # noqa: E402
-from scraper.image_pixels import load_pixels, rgb_at  # noqa: E402
+from scraper.image_quality import (  # noqa: E402
+    DARK_SHARE, border_black_share, load_dark_cover_allowlist,
+)
 
 IMAGES_DIR = ROOT / "data" / "images"
-ALLOWLIST = ROOT / "data" / "matching" / "image_dark_ok.json"
 
 TOTAL_BUDGET_MB = 160
-# A border pixel is "black" when every channel is under this; a cover is
-# black-bordered when at least DARK_SHARE of its sampled border is black.
-BLACK_CUTOFF = 40
-DARK_SHARE = 0.85
-
-
-def border_black_share(img: Image.Image) -> float:
-    """Share of sampled border pixels (2px frame) that are near-black."""
-    rgb = img.convert("RGB")
-    width, height = rgb.size
-    if width < 8 or height < 8:
-        return 0.0
-    px = load_pixels(rgb)
-    step_x = max(1, width // 100)
-    step_y = max(1, height // 100)
-    dark = total = 0
-    points = [(x, y) for x in range(0, width, step_x) for y in (0, 1, height - 2, height - 1)]
-    points += [(x, y) for y in range(0, height, step_y) for x in (0, 1, width - 2, width - 1)]
-    for x, y in points:
-        r, g, b = rgb_at(px, x, y)
-        total += 1
-        if r < BLACK_CUTOFF and g < BLACK_CUTOFF and b < BLACK_CUTOFF:
-            dark += 1
-    return dark / total if total else 0.0
-
-
-def load_allowlist() -> dict[str, str]:
-    try:
-        data = json.loads(ALLOWLIST.read_text(encoding="utf-8"))
-        covers = data.get("covers") or {}
-        return {str(k): str(v) for k, v in covers.items()}
-    except FileNotFoundError:
-        return {}
 
 
 def scan() -> dict:
-    allow = load_allowlist()
+    allow = load_dark_cover_allowlist()
     result = {
         "files": 0, "bytes": 0, "bad_format": [], "oversize": [], "too_wide": [],
         "unreadable": [], "black_border": [], "allowed_dark": [], "stale_allow": [],

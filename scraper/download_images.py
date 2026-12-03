@@ -52,9 +52,11 @@ except ImportError:
     )
 
 try:
-    from scraper.site_data import _assert_inside_images
+    from scraper.site_data import IMAGES_DIR, _assert_inside_images
+    from scraper.image_quality import DARK_SHARE, border_black_share, load_dark_cover_allowlist
 except ImportError:
-    from site_data import _assert_inside_images  # type: ignore[no-redef]
+    from site_data import IMAGES_DIR, _assert_inside_images  # type: ignore[no-redef]
+    from image_quality import DARK_SHARE, border_black_share, load_dark_cover_allowlist  # type: ignore[no-redef]
 
 # Oct 2026: JPEG q82 / 800px -> WebP q76 / 640px. A q75 WebP re-encode is
 # ~47% smaller at equal size; the 640 cap takes TMS's / Yahav's 800px files
@@ -190,13 +192,21 @@ def encode_cover(img: Image.Image, dest_path: Path) -> None:
     """Flatten on white, shrink to MAX_DIMENSION, write the WebP cover."""
     flat = flatten_on_white(img)
     flat.thumbnail((MAX_DIMENSION, MAX_DIMENSION), Image.Resampling.LANCZOS)
-    _assert_inside_images(dest_path)
-    dest_path.parent.mkdir(parents=True, exist_ok=True)
+    dest_path = _assert_inside_images(dest_path)
     for quality in (WEBP_QUALITY, 68, 60, 52):
         buf = BytesIO()
         flat.save(buf, "WEBP", quality=quality, method=WEBP_METHOD)
         if buf.tell() <= COVER_MAX_BYTES:
             break
+    # Validate the actual encoded pixels, not the source: resizing and WebP
+    # compression can change values near the publish gate's cutoff.
+    with Image.open(buf) as encoded:
+        share = border_black_share(encoded)
+    if share >= DARK_SHARE:
+        key = dest_path.relative_to(IMAGES_DIR.resolve()).as_posix()
+        if key not in load_dark_cover_allowlist():
+            raise RefusedImage(f"unreviewed dark border ({share:.0%}); no cover written")
+    dest_path.parent.mkdir(parents=True, exist_ok=True)
     dest_path.write_bytes(buf.getvalue())
 
 

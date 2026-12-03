@@ -19,15 +19,18 @@ from __future__ import annotations
 import json
 import sys
 import tempfile
+from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from PIL import Image  # noqa: E402
 
-from scraper import image_score, image_urls  # noqa: E402
+from scraper import download_images, image_score, image_urls  # noqa: E402
 from scraper.image_pixels import rgb_of  # noqa: E402
+from scraper.image_quality import DARK_SHARE, border_black_share  # noqa: E402
 from scraper.download_images import (  # noqa: E402
     _row_candidate_urls,
     build_image_plan,
@@ -415,8 +418,7 @@ def check_alpha_flatten(c: Checks) -> None:
     pal_px = flatten_on_white(pal).getpixel((1, 1))
     c.eq(pal_px, (255, 255, 255),
          "palette+tRNS index 0 is transparent, so it flattens to white")
-    from scripts.check_image_files import border_black_share
-    c.ok(border_black_share(Image.new("RGB", (120, 120), (5, 5, 5))) >= 0.85,
+    c.ok(border_black_share(Image.new("RGB", (120, 120), (5, 5, 5))) >= DARK_SHARE,
          "the gate flags an all-black border (the alpha-bug signature)")
     c.ok(border_black_share(flat) < 0.5,
          "a flattened transparent cover has no black border")
@@ -442,6 +444,36 @@ def check_alpha_flatten(c: Checks) -> None:
             c.eq(out.size, (300, 200), "covers are never upscaled")
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
+
+
+def check_dark_download(c: Checks) -> None:
+    """A failed download cannot create a cover or replace a good one."""
+    folder = ROOT / "data" / "images"
+    with tempfile.TemporaryDirectory(prefix=".check_dark_", dir=folder) as tmp:
+        dest = Path(tmp) / "reviewed.webp"
+        other = Path(tmp) / "unknown.webp"
+        key = dest.relative_to(folder).as_posix()
+        good = Image.new("RGB", (120, 120), "white")
+        dark = Image.new("RGB", (120, 120), "black")
+        dark.paste((160, 160, 160), (25, 25, 95, 95))
+        payload = BytesIO()
+        dark.save(payload, "WEBP")
+        encode_cover(good, dest)
+        before = dest.read_bytes()
+        with patch.object(download_images, "fetch_image_bytes", return_value=payload.getvalue()):
+            with patch.object(download_images, "load_dark_cover_allowlist", return_value={}):
+                c.ok(not download_images.download_and_save(ONEPC_FULL, dest),
+                     "an unreviewed dark replacement is rejected")
+                c.eq(dest.read_bytes(), before, "a rejected replacement preserves the good cover")
+            with patch.object(download_images, "load_dark_cover_allowlist", return_value={key: "reviewed"}):
+                c.ok(not download_images.download_and_save(ONEPC_FULL, other),
+                     "the exception does not apply to other covers")
+                c.ok(not other.exists(), "a rejected download does not create a cover")
+                c.ok(download_images.download_and_save(ONEPC_FULL, dest),
+                     "an explicitly reviewed dark render can be downloaded")
+                with Image.open(dest) as result:
+                    c.ok(border_black_share(result) >= DARK_SHARE,
+                         "an allowed dark render keeps its original background")
 
 
 def check_image_plan(c: Checks) -> None:
@@ -506,7 +538,7 @@ def main() -> int:
     checks = Checks()
     for group in (check_url_vocabulary, check_gallery_capture, check_scoring,
                   check_refetch_rules, check_site_resolution,
-                  check_dark_skip, check_alpha_flatten, check_image_plan,
+                  check_dark_skip, check_alpha_flatten, check_dark_download, check_image_plan,
                   check_priority_file):
         group(checks)
 

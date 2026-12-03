@@ -1,6 +1,8 @@
 {
  "_note": "Covers the black-border gate (scripts/check_image_files.py) tolerates. Format: {\"covers\": {\"<vendor>/<file>\": \"<reason>\"}}. Add genuine dark-backdrop studio shots, or covers waiting for a refetch; delete an entry once its cover is fixed (check_image_files.py --report lists stale entries).",
  "covers": {
+  "onepc/223646.webp": "Verified opaque 1PC studio render of DeepCool AK700 DIGITAL NYX (R-AK700-BKNNMN-GJD-1) on intentional black backdrop.",
+  "onepc/223647.webp": "Verified opaque 1PC studio render of DeepCool ASSASSIN IV VC VISION (R-ASN4-BKNVMD-G) on intentional black backdrop.",
   "tms/90MB1ER0-M1EAY0.webp": "TMS png, alpha damaged by the old converter; refetch from the home IP: python -m scraper.download_images --refetch-alpha --vendor tms --sleep 3",
   "tms/CA-H210B-B1.webp": "TMS png, alpha damaged by the old converter; refetch from the home IP: python -m scraper.download_images --refetch-alpha --vendor tms --sleep 3",
   "tms/CA-H210I-BR.webp": "TMS png, alpha damaged by the old converter; refetch from the home IP: python -m scraper.download_images --refetch-alpha --vendor tms --sleep 3",
