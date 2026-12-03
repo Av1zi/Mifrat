@@ -41,7 +41,7 @@ import re
 import scrapy
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 from scrapy.exceptions import CloseSpider
 from scraper.items import DetailItem  # add this to items.py — shape shown at bottom of file
 from scraper.image_urls import candidate_urls, is_probably_not_a_photo, photo_key
@@ -200,6 +200,29 @@ def _gallery_images(response) -> list[str]:
     return out
 
 
+def ivory_detail_eilat_price(response, sku: str) -> dict[str, int] | None:
+    """Read the two actual checkout prices from the product's own price box."""
+    if parse_qs(urlparse(response.url).query).get("id") != [str(sku)]:
+        return None  # a redirect or wrong SKU must not attach another product's price
+    box = response.css("#pricetotalitemjs")
+    if len(box) != 1:
+        return None
+    regional = box.css(".eilatprice_product #priceforeilat")
+    regular = box.css(".print-actual-price")
+    if len(regional) != 1 or len(regular) != 1:
+        return None
+
+    def shekels(value: str) -> int | None:
+        match = re.fullmatch(r"\s*([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)\s*₪?\s*", value)
+        return int(match[1].replace(",", "")) if match else None
+
+    main = shekels(regular.xpath("string(.)").get() or "")
+    eilat = shekels(regional.xpath("string(.)").get() or "")
+    if main is None or eilat is None or not (0 < eilat <= main):
+        return None
+    return {"price_ils": eilat, "regular_price_ils": main}
+
+
 class IvoryDetailSpider(scrapy.Spider):
     name = "ivory_detail"
     allowed_domains = ["ivory.co.il"]
@@ -253,14 +276,18 @@ class IvoryDetailSpider(scrapy.Spider):
             if label and value:
                 specs[label] = value
 
+        sku = str(response.meta["vendor_sku"])
+        observed = ivory_detail_eilat_price(response, sku)
+        extra = {"eilat_listing_price": observed} if observed else {}
         yield DetailItem(
             vendor_id="ivory",
-            vendor_sku=response.meta["vendor_sku"],
+            vendor_sku=sku,
             url=response.url,
             specs=specs,
             image_url=_og_image(response),
             image_urls=_gallery_images(response),
             scraped_at=datetime.now(timezone.utc).isoformat(),
+            **({"extra": extra} if extra else {}),
         )
 
 

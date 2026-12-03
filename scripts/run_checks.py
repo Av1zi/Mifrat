@@ -203,6 +203,8 @@ CHECKS: list[Check] = [
     Check("nano_diagnostics", CODE, "Read-only Nano diagnostics survive unreadable units",
           py("scripts/check_nano_diagnostics.py"), BOTH),
     Check("eilat", CODE, "Eilat price parsers, attach and history rules", py("scripts/check_eilat.py"), BOTH),
+    Check("tms_eilat_reuse", CODE, "TMS Eilat stock reuse without duplicate calls",
+          py("scripts/check_tms_eilat_reuse.py"), BOTH),
     Check("detail_pending", CODE, "Detail acceptance and pending lifecycle", py("scripts/check_detail_pending.py"), BOTH),
     Check("cloud_schedule", CODE, "Cloud listing schedule and attempt guard", py("scripts/check_cloud_schedule.py"), BOTH),
     Check("cloud_detail", CODE, "Cloud detail runner isolation and outcomes", py("scripts/check_cloud_detail.py"), BOTH),

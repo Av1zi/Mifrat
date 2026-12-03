@@ -37,14 +37,19 @@ ended without current prices. The one-shot timer and manual attempts are
 consumed. Further recovery needs a KSP-approved price source; see the
 [KSP status and affiliate API lead](docs/ksp-stream-transport.md).
 
-**Ivory Eilat is retired (2026-11-25)**; its regular builder feed remains
-active. The builder JSON API carries one regular price. Eilat prices appear
-only on separate public category pages, which returned 13×403 on Nov 17 and
-never produced a snapshot; regular Ivory success is not Eilat success. The
-dated reason stays in the ops status, but the channel no longer raises a
-daily warning. A future attempt needs a permitted source carrying both
-prices, not VAT arithmetic or a second request to the blocked pages; the
-spider and parser stay for that path, like Plonter's unscheduled code.
+**Ivory Eilat category crawl remains retired (2026-11-25)** after 13×403.
+The regular Ivory builder feed carries only the regular price. Ordinary
+Ivory product detail pages can show both actual prices, so the existing
+pending-detail crawl records both without adding requests. Observations
+cover only detail pages already visited; they expire after three days,
+must still match the main listing’s regular price, and do not assert Eilat
+stock. No VAT arithmetic and no requests to the retired category route.
+
+**TMS** keeps its regional category view in the normal Nano job to discover
+actual regional prices and Eilat-only listings. It reuses explicit Eilat
+branch stock from the ordinary pass when the same code was observed that
+night within six hours. It only asks for stock it cannot reuse; it never
+copies network-wide stock into Eilat.
 
 ## Scraping rules
 
