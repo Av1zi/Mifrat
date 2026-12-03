@@ -101,9 +101,11 @@ if [ "$PUSHED_SNAPSHOT" -eq 0 ]; then
 fi
 
 # --- Eilat prices (scraper/eilat.py): the same category pages in TMS's Eilat
-# mode. Best-effort: the regular snapshot is already committed, and a missed
-# Eilat night only stale-forwards the Eilat prices. A block (exit 3) ends all
-# TMS traffic tonight, so the detail step is skipped too.
+# mode. That view adds Eilat-only listings and prices; the regional spider
+# reuses any explicit Eilat branch-stock observations from tonight's regular
+# snapshot before sending its own requests. Best-effort: the regular snapshot
+# is already committed, and a missed Eilat night only stale-forwards Eilat
+# prices. A block (exit 3) ends all TMS traffic tonight, skipping detail too.
 EILAT_STATUS=0
 if [ "$PUSHED_SNAPSHOT" -eq 1 ]; then
     bash nano/run_eilat.sh tms || EILAT_STATUS=$?

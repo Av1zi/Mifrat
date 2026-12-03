@@ -103,6 +103,21 @@ CLARIS_AVAILABILITY_URL = (
     "https://tms.co.il/index.php?route=extension/module/claris/availability"
 )
 
+EILAT_BRANCH = "אילת"
+
+
+def eilat_branch_stock(row: dict) -> bool | None:
+    """Only an explicit Eilat branch boolean is reusable across regions."""
+    branches = row.get("BranchAvailability")
+    if not isinstance(branches, list):
+        return None
+    matches = [branch.get("inStock") for branch in branches
+               if isinstance(branch, dict) and branch.get("name") == EILAT_BRANCH]
+    if matches and all(type(v) is bool and v == matches[0] for v in matches):
+        return matches[0]
+    return None
+
+
 # List of (category_guess, url) tuples — NOT a dict: dicts silently drop
 # duplicate keys, which is exactly what bit us with gpu/psu/ram/case.
 # No ?limit=100 — see the robots.txt fix in the module docstring. These are
@@ -250,6 +265,8 @@ class TmsSpider(scrapy.Spider):
         },
     }
 
+    capture_eilat_stock = True
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._seen = set()
@@ -372,6 +389,8 @@ class TmsSpider(scrapy.Spider):
 
         # One Claris availability POST for the whole page (same as the
         # site's own widget does client-side).
+        cached, pending = self._partition_availability(pending)
+        yield from self._yield_pending(cached, self._cached_availability())
         if pending:
             yield scrapy.Request(
                 CLARIS_AVAILABILITY_URL,
@@ -417,6 +436,15 @@ class TmsSpider(scrapy.Spider):
     # ------------------------------------------------------------------ #
     # Claris stock lookup
     # ------------------------------------------------------------------ #
+    def _cached_availability(self) -> dict[str, bool]:
+        return {}
+
+    def _partition_availability(self, pending):
+        cached = self._cached_availability()
+        known = {code: items for code, items in pending.items() if code in cached}
+        remaining = {code: items for code, items in pending.items() if code not in cached}
+        return known, remaining
+
     def parse_availability(self, response):
         pending = response.meta["pending"]
         if self._register_block(response):
@@ -443,10 +471,25 @@ class TmsSpider(scrapy.Spider):
             yield from self._yield_pending(pending, stock_by_code)
             return
 
+        eilat_by_code: dict[str, set[bool]] = {}
         for row in rows:
+            if not isinstance(row, dict):
+                continue
             code = self._claris_key(row.get("Code"))
-            if code:
-                stock_by_code[code] = self._stock_from_row(row)
+            if code is None or code not in pending:
+                continue
+            stock_by_code[code] = self._stock_from_row(row)
+            if self.capture_eilat_stock:
+                eilat_stock = eilat_branch_stock(row)
+                if eilat_stock is not None:
+                    eilat_by_code.setdefault(code, set()).add(eilat_stock)
+
+        for code, observations in eilat_by_code.items():
+            if len(observations) == 1:
+                for item in pending[code]:
+                    item.setdefault("vendor_meta", {})["claris_eilat_stock"] = {
+                        "code": code, "in_stock": next(iter(observations)),
+                    }
 
         yield from self._yield_pending(pending, stock_by_code)
 
@@ -543,7 +586,7 @@ class TmsSpider(scrapy.Spider):
     @staticmethod
     def _claris_key(code):
         """Same normalization the site's JS applies to data-claris-code."""
-        if not code:
+        if not isinstance(code, str) or not code:
             return None
 
         cleaned = re.sub(r"[‎‏\ufeff]", "", code)

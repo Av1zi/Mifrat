@@ -881,8 +881,11 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
     for vendor, source in eilat.SOURCES.items():
         vendor_listings = by_vendor.get(vendor, [])
         inline = eilat.inline_rows(vendor, vendor_listings)
+        detail = (eilat.ivory_detail_rows(RAW_DIR / "detail" / "ivory.jsonl",
+                                          vendor_listings, today)
+                  if vendor == "ivory" else {})
         found = find_latest_snapshot(source.spider, today)
-        if found is None and not inline:
+        if found is None and not (inline or detail):
             states[vendor] = {"state": eilat.MISSING, "last_seen": None}
             print(f"[info] {source.spider}: no Eilat snapshot in the last "
                   f"{STALE_LOOKBACK_DAYS} days", file=sys.stderr)
@@ -899,7 +902,7 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         _, separate_stale = _snapshot_freshness(rows, snapshot_date, today)
         for row in rows:
             row["_eilat_stale"] = separate_stale
-        latest = eilat.newest_rows([*rows, *inline.values()],
+        latest = eilat.newest_rows([*detail.values(), *rows, *inline.values()],
                                   lambda row: row.get("listing_key") or listing_key(row))
         selected = list(latest.values())
         seen_day, _ = _snapshot_freshness(selected, snapshot_date, today)
@@ -910,7 +913,7 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             vendor, vendor_listings, latest,
             eilat_stale=is_stale, main_stale=bool(main.get("stale", True)),
             seen_day=seen_day, snapshot_day=snapshot_date)
-        if inline and not rows and len(inline) < len(vendor_listings):
+        if not rows and (detail or (inline and len(inline) < len(vendor_listings))):
             # Inline null/missing fields are unknown, unlike an explicitly
             # absent item in a verified separate Eilat catalog crawl.
             result.state = eilat.PARTIAL
@@ -918,7 +921,7 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         eilat_only.extend(result.eilat_only)
         level = "warn" if result.state != eilat.FRESH else "ok"
         print(f"[{level}] {vendor} Eilat: {len(latest)} observations (inline={len(inline)}) "
-              f"({result.state}); {result.matched} on regular listings, "
+              f"({result.state}, detail={len(detail)}); {result.matched} on regular listings, "
               f"{len(result.eilat_only)} Eilat-only, "
               f"{result.implausible} dropped as implausible")
     return eilat_only, states

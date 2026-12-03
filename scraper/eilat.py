@@ -33,10 +33,18 @@ Eilat price never draws a line or a price-drop badge.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import json
 import math
+from pathlib import Path
+
+try:
+    from scraper.night import scrape_night
+except ImportError:
+    from night import scrape_night  # type: ignore[no-redef]
 
 EILAT_CHANNEL = "eilat"
+DETAIL_MAX_AGE = timedelta(days=3)
 
 
 @dataclass(frozen=True)
@@ -157,6 +165,57 @@ def inline_rows(vendor: str, listings: list[dict]) -> dict[str, dict]:
     return out
 
 
+def ivory_detail_rows(
+    path: Path, listings: list[dict], now: datetime,
+) -> dict[str, dict]:
+    """Reuse ordinary detail observations without crawling or refreshing prices by age.
+
+    Only join the exact current regular SKU at the same regular price.
+    A newer detail response lacking a price doesn't prove Eilat unavailability,
+    but must not silently keep an older displayed amount. No stock is asserted.
+    """
+    by_sku = {str(row.get("vendor_sku")): row for row in listings
+              if row.get("vendor_sku") and row.get("listing_key")}
+    if not by_sku or not path.exists():
+        return {}
+    newest: dict[str, dict] = {}
+    with path.open(encoding="utf-8") as src:
+        for line in src:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(row, dict) or row.get("vendor_id") != "ivory":
+                continue
+            sku = str(row.get("vendor_sku") or "")
+            if sku not in by_sku:
+                continue
+            stamp = _stamp(row)
+            if not (now - DETAIL_MAX_AGE <= stamp <= now):
+                continue
+            if sku not in newest or stamp >= _stamp(newest[sku]):
+                newest[sku] = row
+    out = {}
+    for sku, detail in newest.items():
+        listing = by_sku[sku]
+        extra = detail.get("extra")
+        obs = extra.get("eilat_listing_price") if isinstance(extra, dict) else None
+        if not isinstance(obs, dict):
+            continue
+        regular = _price(listing.get("price_ils"))
+        price = _price(obs.get("price_ils"))
+        if (regular is None or regular != _price(obs.get("regular_price_ils"))
+                or price is None or not plausible(price, regular)):
+            continue
+        key = str(listing["listing_key"])
+        out[key] = {
+            "listing_key": key, "price_ils": price, "in_stock": None,
+            "scraped_at": detail["scraped_at"], "_eilat_stock_unobserved": True,
+            "_eilat_stale": bool(listing.get("stale")) or scrape_night(_stamp(detail)) != scrape_night(now),
+        }
+    return out
+
+
 def plausible(eilat: int, regular) -> bool:
     regular = _price(regular)
     if regular is None:
@@ -208,7 +267,10 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
         listing["eilat_price_ils"] = price
         # Ivory and KSP publish no Eilat stock: their Eilat stores sell from
         # the same network stock, so the regular flag stands in.
-        listing["eilat_in_stock"] = stock if isinstance(stock, bool) else listing.get("in_stock")
+        if row.get("_eilat_stock_unobserved"):
+            listing["eilat_in_stock"] = None
+        else:
+            listing["eilat_in_stock"] = stock if isinstance(stock, bool) else listing.get("in_stock")
         listing["eilat_stale"] = row.get("_eilat_stale", eilat_stale)
         out.matched += 1
 
@@ -246,7 +308,9 @@ def site_meta(states: dict[str, dict]) -> dict:
     vendors = {vendor: {"state": s.get("state", MISSING), "last_seen": s.get("last_seen")}
                for vendor, s in sorted(states.items())}
     for vendor, reason in DROPPED.items():
-        vendors.setdefault(vendor, {"state": MISSING, "last_seen": None})["dropped"] = reason
+        source = vendors.setdefault(vendor, {"state": MISSING, "last_seen": None})
+        if source["state"] == MISSING:
+            source["dropped"] = reason
     for vendor in NO_EILAT_STORE:
         vendors[vendor] = {"state": "no_store", "last_seen": None}
     return {"vendors": vendors}
