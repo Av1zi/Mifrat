@@ -1365,7 +1365,7 @@
 "1pc:204064":"model:case_fan:icue-link-rgb-rx140-140mm-2-rgb-white",
 "1pc:204073":"model:storage:2280-5-t710-2000gb-m2pcie-m22280",
 "1pc:204078":"mpn:storage:ct1000t710ssd8",
-"1pc:204115":"model:memory:2x16gb-6000-cl30-manta-ram-xsky-32gb-x2-6000mhz-cl30-rgb-black",
+"1pc:204115":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black",
 "1pc:204118":"model:storage:0-2280-4-e100-2000gb-pcie4-m22280",
 "1pc:204175":"model:motherboard:gaming-h810m-wifi6e-microatx",
 "1pc:204181":"mpn:gpu:4711377341394",
@@ -1666,7 +1666,7 @@
 "1pc:209161":"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-dimm",
 "1pc:209162":"model:memory:3rd-5600-cl46-party-16gb-x1-5600mhz-cl46",
 "1pc:209163":"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-dimm",
-"1pc:209188":"model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+"1pc:209188":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
 "1pc:209189":"model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black",
 "1pc:209190":"model:storage:0-5-mp700-pro-xt-1000gb-m2pcie-m22280",
 "1pc:209192":"model:storage:0-5-mp700-pro-xt-4000gb-m2pcie-m22280",
@@ -2436,7 +2436,7 @@
 "1pc:222848":"model:storage:c715-cras-1000gb-nvme",
 "1pc:222849":"model:storage:mz-v9v1t0bw-1000gb",
 "1pc:222852":"model:case:0-0-10236-761345",
-"1pc:222853":"model:case:0-10221-6-761345-black",
+"1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "1pc:222854":"model:case:801",
 "1pc:222855":"model:case:0-10285-761345-8",
 "1pc:222856":"model:case:505-ca-sama",
@@ -2554,6 +2554,8 @@
 "1pc:223614":"model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
 "1pc:223615":"model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
 "1pc:223616":"model:psu:afp-c3b0cnp-d0f1-elite-mpe-1300w",
+"1pc:223646":"model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+"1pc:223647":"model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -9484,8 +9486,8 @@
 "tms:TMXFL2488842KWK":"model:memory:0-2x24gb-3-8800-cl42-manta-xfinity-xmp-48gb-x2-8800mhz-cl42-rgb-black",
 "tms:TMXFL3260830KWK":"model:memory:0-2x32gb-3-6000-64gb-cl30-ddr5-expo-manta-rgb-v-xfinity-xmp-64gb-x2-6000mhz-cl30-rgb-black",
 "tms:TMXFL6464832KWK":"mpn:memory:tmxfl6464832kwk",
-"tms:TMXSAL1660830KWK":"model:memory:2x16gb-6000-cl30-manta-ram-xsky-32gb-x2-6000mhz-cl30-rgb-black",
-"tms:TMXSAL1660830WWK":"model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+"tms:TMXSAL1660830KWK":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black",
+"tms:TMXSAL1660830WWK":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
 "tms:TMXSAL1664832KWK":"model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black",
 "tms:TMXSAL1664832WWK":"mpn:memory:tmxsal1664832wwk",
 "tms:TMXSAL8G60830KWK":"mpn:memory:tmxsal8g60830kwk",
@@ -9979,14 +9981,14 @@
 "yahav:11293":"model:cpu:ryzen79850x3d",
 "yahav:11314":"model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
 "yahav:11315":"model:aio:360cl-hydroshift-ii-lcd-s-360mm-black",
-"yahav:11319":"model:case:0-10221-6-761345-black",
+"yahav:11319":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "yahav:11321":"model:case:3x120mm-case-fan-gaming-vx100m-black",
 "yahav:11322":"model:case:0-10232-2-761345-black",
 "yahav:11323":"model:case:5x120mm-fans-mid-tower-vcx300-black",
 "yahav:11324":"model:case:case-fan-st10m-tower-black",
 "yahav:11325":"model:case:case-fan-st10m-tg-tower-black",
 "yahav:11329":"model:psu:sx1000p-1000w-white",
-"yahav:11330":"model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+"yahav:11330":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
 "yahav:11333":"model:psu:1-1-3-5-650-core-gx-gx-v2-650w-black",
 "yahav:11334":"model:psu:1-1-3-5-750-core-gx-gx-v2-750w-black",
 "yahav:11335":"model:psu:1-1-3-5-850-core-gx-gx-v2-850w-full-black",
@@ -12524,10 +12526,6 @@
 "Antec Dark Cube Black",
 "case"
 ],
-"model:case:0-10221-6-761345-black":[
-"Antec VCX VCX10M RGB 3X120MM Black",
-"case"
-],
 "model:case:0-10232-2-761345-black":[
 "Antec VX310 4X120MM ARGB Black",
 "case"
@@ -13262,6 +13260,10 @@
 ],
 "model:case:3x120mm-atx-e-fixed-glass-mid-mode-nx292-rgb-side-to-tower-up-white-white":[
 "Antec NX292 3X120MM Fixed Mode White",
+"case"
+],
+"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black":[
+"Antec VCX VCX10M RGB 3X120MM Black",
 "case"
 ],
 "model:case:3x120mm-aura-gc10m-black":[
@@ -17624,6 +17626,10 @@
 "Antec F620 Digital PRO White (0761345400862)",
 "cooler_air"
 ],
+"model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black":[
+"DeepCool AK700 Digital NYX R-AK700-Bknnmn-GJD-1 Black",
+"cooler_air"
+],
 "model:cooler_air:1000-black-color-cr-evo-154mm-120mm-black":[
 "Jonsbo CR-1000 EVO Black RGB",
 "cooler_air"
@@ -18298,6 +18304,10 @@
 ],
 "model:cooler_air:argb-display-x220-154mm-120mm-white":[
 "Ivory Gaming X220 ARGB White",
+"cooler_air"
+],
+"model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black":[
+"DeepCool Assassin IV VC Vision R-ASN4-Bknvmd-G Black",
 "cooler_air"
 ],
 "model:cooler_air:b-cl-cooler-cpu-etian-m67":[
@@ -21732,10 +21742,6 @@
 "Crucial 5600MT DDR5 32GB (2x16GB) 5600MT/s CL46",
 "memory"
 ],
-"model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white":[
-"V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
-"memory"
-],
 "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-grey":[
 "GeIL 32GB DDR5 (2x16GB) 6000MHz CL36 (GAVG532GB6000C36CDC)",
 "memory"
@@ -21804,16 +21810,20 @@
 "G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRW)",
 "memory"
 ],
+"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black":[
+"V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830KWK)",
+"memory"
+],
+"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white":[
+"V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
+"memory"
+],
 "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-black":[
 "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5NR)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white":[
 "Klevv 32GB DDR5 (2x16GB) 6000MHz CL30",
-"memory"
-],
-"model:memory:2x16gb-6000-cl30-manta-ram-xsky-32gb-x2-6000mhz-cl30-rgb-black":[
-"V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830KWK)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-neo-trident-z5-32gb-x2-6000mhz-cl30-black":[

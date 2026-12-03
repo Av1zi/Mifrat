@@ -2188,29 +2188,6 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:0-10221-6-761345-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:222853",
-        "vendor": "1pc",
-        "vendor_sku": "0-761345-10221-6",
-        "title": "מארז מחשב ANTEC 0-761345-10221-6",
-        "price": 156
-      },
-      {
-        "listing_key": "yahav:11319",
-        "vendor": "yahav",
-        "vendor_sku": "0-761345-10221-6",
-        "title": "מארז חברת Antec דגם VCX Series VCX10M RGB 3X120MM Fixed RGB Mini Tower Support Mini ITX + Micro ATX צבע שחור",
-        "price": 210
-      }
-    ],
-    "model_code": "0-10221-6-761345"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
     "product_id": "model:case:0-10232-2-761345-black",
     "vendor": "",
     "offers": [
@@ -6918,7 +6895,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000926",
         "title": "מעבד AMD Ryzen 7 5700X AM4 צבע טריי",
-        "price": 693
+        "price": 681
       },
       {
         "listing_key": "tms:100-000000926",
@@ -7046,7 +7023,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000593",
         "title": "מעבד AMD Ryzen 5 7600X AM5 צבע שקוף",
-        "price": 829
+        "price": 735
       },
       {
         "listing_key": "yahav:8627",
@@ -7415,7 +7392,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001404",
         "title": "מעבד AMD Ryzen™ 7 9700X AM5 - TRAY",
-        "price": 1005
+        "price": 1042
       },
       {
         "listing_key": "yahav:9794",
@@ -7475,7 +7452,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001973",
         "title": "מעבד AMD Ryzen 7 9850X3D AM5",
-        "price": 1872
+        "price": 1961
       },
       {
         "listing_key": "yahav:11292",
@@ -7859,19 +7836,10 @@
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע כסוף",
         "price": 2993
-      },
-      {
-        "listing_key": "tms:6000J3040F16GX2-TZ5RS",
-        "vendor": "tms",
-        "vendor_sku": "6000J3040F16GX2-TZ5RS",
-        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
-        "price": 2924
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
-    "manufacturer_pn": [
-      "6000J3040F16GX2TZ5RS"
-    ]
+    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -15378,7 +15346,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5070EAGLEOCICE12GD",
         "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
-        "price": 4298
+        "price": 4354
       },
       {
         "listing_key": "tms:N5070EAGLEOCICE12GD",
@@ -15680,7 +15648,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890AORUSELITEWF7ICE",
         "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 ICE",
-        "price": 1227
+        "price": 1210
       },
       {
         "listing_key": "tms:GZ890AORUSELITEWF7ICE",
@@ -15798,7 +15766,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSELITEWIFI7",
         "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7",
-        "price": 964
+        "price": 1003
       },
       {
         "listing_key": "tms:GB850AORUSELITEWIFI7",
@@ -16013,7 +15981,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870E AORUS ELITE WIFI7",
-        "price": 1308
+        "price": 1404
       },
       {
         "listing_key": "tms:GX870EAORUSELITEWIFI7",

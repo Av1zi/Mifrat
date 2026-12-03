@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T00:17:19.119718+00:00",
+  "generated_at": "2026-12-03T09:07:45.525238+00:00",
   "gaps": [
     {
       "category": "case",
@@ -154,7 +154,7 @@
     {
       "category": "motherboard",
       "label": "חריצים פנויים",
-      "count": 21,
+      "count": 20,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
@@ -273,16 +273,6 @@
     },
     {
       "category": "motherboard",
-      "label": "D-SUB",
-      "count": 17,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "PCIe 5.0 x16",
       "count": 17,
       "products": [
@@ -354,6 +344,16 @@
     {
       "category": "motherboard",
       "label": "DISPLAY PORT",
+      "count": 16,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "D-SUB",
       "count": 16,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -462,6 +462,26 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "ביצועים",
+      "count": 15,
+      "products": [
+        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
+        "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
+        "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "Shock Resistance",
+      "count": 15,
+      "products": [
+        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
+        "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
+        "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
+      ]
+    },
+    {
       "category": "aio",
       "label": "מידות",
       "count": 14,
@@ -559,26 +579,6 @@
         "model:psu:0-5-elite-ice-modular-p1000w-1000w-full-white",
         "model:psu:0-5-elite-modular-p1000w-1000w-full-black",
         "model:psu:1-1-1000w-140mm-3-5-active-atx-gold-pcie-pfc-ready-rm1000x-rmx-series-1000w-black"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "ביצועים",
-      "count": 14,
-      "products": [
-        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
-        "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
-        "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "Shock Resistance",
-      "count": 14,
-      "products": [
-        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
-        "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
-        "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
       ]
     },
     {
@@ -782,16 +782,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "קדמי ואחורי",
-      "count": 12,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx"
-      ]
-    },
-    {
       "category": "aio",
       "label": "אורך כבל PWM",
       "count": 11,
@@ -799,16 +789,6 @@
         "model:aio:240-chione-e4-240mm",
         "model:aio:240-coreliquid-e240-mag-240mm-black",
         "model:aio:360-chione-e4-360mm"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "צבע מארז",
-      "count": 11,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
       ]
     },
     {
@@ -952,6 +932,16 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "קדמי ואחורי",
+      "count": 11,
+      "products": [
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
       "category": "psu",
       "label": "תקנים",
       "count": 11,
@@ -993,112 +983,12 @@
     },
     {
       "category": "case",
-      "label": "רוחב",
+      "label": "צבע מארז",
       "count": 10,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מק\"ט יצרן",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 3.5 פנימיים",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 2.5 פנימיים",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל לוח נתמך",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה במ\"מ",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "אורך במ\"מ",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מקום לקירור נוזלי",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מיקום ספק כוח",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
       ]
     },
     {
@@ -1253,12 +1143,112 @@
     },
     {
       "category": "case",
-      "label": "חיבור",
+      "label": "רוחב",
       "count": 9,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מק\"ט יצרן",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 3.5 פנימיים",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 2.5 פנימיים",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל לוח נתמך",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה במ\"מ",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "אורך במ\"מ",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מקום לקירור נוזלי",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מיקום ספק כוח",
+      "count": 9,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
       ]
     },
     {
@@ -1373,12 +1363,12 @@
     },
     {
       "category": "case",
-      "label": "חיבורי USB 3.0",
+      "label": "חיבור",
       "count": 8,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
       ]
     },
     {
@@ -1513,12 +1503,12 @@
     },
     {
       "category": "case",
-      "label": "מקום לצורב",
+      "label": "חיבורי USB 3.0",
       "count": 7,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:case:0-10232-2-761345-black",
+        "model:case:801"
       ]
     },
     {
@@ -1693,12 +1683,12 @@
     },
     {
       "category": "case",
-      "label": "חיבורי 2.0 USB",
+      "label": "מקום לצורב",
       "count": 6,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:0-10221-6-761345-black",
-        "model:case:0-10232-2-761345-black"
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
       ]
     },
     {
@@ -1797,7 +1787,7 @@
       "count": 6,
       "products": [
         "model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
-        "model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
+        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
         "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22"
       ]
     },
@@ -1899,6 +1889,16 @@
         "mpn:accessories:co9051065ww",
         "mpn:accessories:co9051066ww",
         "mpn:accessories:co9051067ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "חיבורי 2.0 USB",
+      "count": 5,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-black"
       ]
     },
     {
@@ -2019,16 +2019,6 @@
         "model:psu:1-atx3-gsk750-750w-full",
         "model:psu:500-e1-helios-pro-black",
         "model:psu:600-e1-helios-pro-black"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "סוג זכרון",
-      "count": 5,
-      "products": [
-        "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2672,16 +2662,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "PCIe 3.0 x11",
-      "count": 4,
-      "products": [
-        "model:motherboard:b760m-gaming-wifi-microatx",
-        "model:motherboard:b860m-p-pro-wifi6e-microatx",
-        "model:motherboard:carbon-max-mpg-wifi-x870e-atx"
-      ]
-    },
-    {
       "category": "psu",
       "label": "מאוורר",
       "count": 4,
@@ -2753,6 +2733,26 @@
     },
     {
       "category": "storage",
+      "label": "סוג זכרון",
+      "count": 4,
+      "products": [
+        "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
+        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מידע על המוצר",
+      "count": 4,
+      "products": [
+        "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
+        "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
+        "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "טמפרטורת פעולה",
       "count": 4,
       "products": [
@@ -2779,26 +2779,6 @@
         "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
         "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
         "model:storage:lite-vp4300-vp4300l4tbm28h-x4-4000gb-gen4x4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "גובה",
-      "count": 4,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 4,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme",
-        "model:storage:nm990-1000gb-pciecard-m22280"
       ]
     },
     {
@@ -3443,12 +3423,12 @@
     },
     {
       "category": "motherboard",
-      "label": "תמיכה במעבד",
+      "label": "PCIe 3.0 x11",
       "count": 3,
       "products": [
-        "model:motherboard:b860m-e-pro-microatx",
-        "model:motherboard:b860m-gaming-plus-wifi6e-microatx",
-        "model:motherboard:carbon-max-mpg-wifi-x870e-atx"
+        "model:motherboard:b760m-gaming-wifi-microatx",
+        "model:motherboard:b860m-p-pro-wifi6e-microatx",
+        "model:motherboard:h810i-pro-wifi-miniitx"
       ]
     },
     {
@@ -3519,16 +3499,6 @@
         "model:psu:edge-v2-1200w-black",
         "model:psu:edge-v2-1350w-black",
         "model:psu:edge-v2-1350w-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מידע על המוצר",
-      "count": 3,
-      "products": [
-        "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
-        "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
-        "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280"
       ]
     },
     {
@@ -3623,22 +3593,22 @@
     },
     {
       "category": "storage",
-      "label": "רוחב",
+      "label": "גובה",
       "count": 3,
       "products": [
         "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:sa53p-3840gb-sata-25"
       ]
     },
     {
       "category": "storage",
-      "label": "עומק",
+      "label": "מק\"ט יצרן",
       "count": 3,
       "products": [
         "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
+        "model:storage:nm990-1000gb-pciecard-m22280",
+        "model:storage:sa53p-3840gb-sata-25"
       ]
     },
     {
@@ -5255,6 +5225,15 @@
     },
     {
       "category": "motherboard",
+      "label": "תמיכה במעבד",
+      "count": 2,
+      "products": [
+        "model:motherboard:b860m-e-pro-microatx",
+        "model:motherboard:b860m-gaming-plus-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "Spec / Specifications / Graphic connection",
       "count": 2,
       "products": [
@@ -5489,29 +5468,20 @@
     },
     {
       "category": "storage",
-      "label": "קבוצת נפח",
+      "label": "רוחב",
       "count": 2,
       "products": [
         "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme"
+        "model:storage:m461-spatium-1000gb-pciexpress40"
       ]
     },
     {
       "category": "storage",
-      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "label": "עומק",
       "count": 2,
       "products": [
         "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה מקסימלית ב-MB/s",
-      "count": 2,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:c715-cras-512gb-nvme"
+        "model:storage:m461-spatium-1000gb-pciexpress40"
       ]
     },
     {
@@ -8512,14 +8482,6 @@
     },
     {
       "category": "motherboard",
-      "label": "יציאת תצוגה",
-      "count": 1,
-      "products": [
-        "model:motherboard:carbon-max-mpg-wifi-x870e-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "USB 3.2 Gen 2 (3.1 Gen 2) connectors",
       "count": 1,
       "products": [
@@ -9300,6 +9262,30 @@
       "count": 1,
       "products": [
         "model:storage:990-pro-1000gb-nvme-m2"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "קבוצת נפח",
+      "count": 1,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "count": 1,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה מקסימלית ב-MB/s",
+      "count": 1,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
