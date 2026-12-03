@@ -9068,7 +9068,7 @@
 "tms:NE75070U19K9-GB2050W":"model:gpu:5070-geforce-oc-rtx-12gb",
 "tms:NE7507T019T2-GB2031U":"model:gpu:5070-gamingpro-geforce-rtx-s-ti-16gb",
 "tms:NE75080019T2-GB2031A":"model:gpu:5080-gamingpro-geforce-rtx-16gb",
-"tms:NE75080019T2-GB2035S":"mpn:gpu:ne75080019t2gb2035s",
+"tms:NE75080019T2-GB2035S":"model:gpu:3-5080-infinity-rtx-16gb",
 "tms:NE75080S19T2-GB2031A":"model:gpu:5080-gamingpro-geforce-oc-rtx-16gb",
 "tms:NE850GM":"model:psu:0-0-3-5-850w-active-atx-full-gold-modular-ne850gm-neoeco-pcie-pfc-ready-850w-full-black",
 "tms:NE850GM-ATX3.0":"model:psu:0-0-3-850w-atx-atx3-gold-m-modular-ne850g-ne850gm-neoeco-psu-850w",
@@ -20248,6 +20248,10 @@
 ],
 "model:gpu:3-5070-geforce-infinity-oc-rtx-12gb":[
 "Palit Infinity GeForce RTX 5070 12GB (NE75070S19K9-GB2050S)",
+"gpu"
+],
+"model:gpu:3-5080-infinity-rtx-16gb":[
+"Palit Infinity GeForce RTX 5080 16GB",
 "gpu"
 ],
 "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb":[
@@ -32404,10 +32408,6 @@
 ],
 "mpn:gpu:ne75080019t2gb2031a":[
 "Palit Palit GeForce RTX 5080 16GB",
-"gpu"
-],
-"mpn:gpu:ne75080019t2gb2035s":[
-"Palit Infinity GeForce RTX 5080 16GB",
 "gpu"
 ],
 "mpn:gpu:nrtx40906rhhpppv2m1552":[
