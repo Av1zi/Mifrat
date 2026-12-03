@@ -3376,7 +3376,7 @@
 "ivory:161395":"model:cooler_air:1000v3-argb-cr-pro-white-159mm-120mm-white",
 "ivory:161401":"model:cooler_air:1000max-cr-standard-v2-157mm-120mm-black",
 "ivory:161527":"model:cpu:9950x3d2-tray",
-"ivory:161530":"model:cpu:9950x3d2",
+"ivory:161530":"model:cpu:ryzen99950x3d2",
 "ivory:162061":"model:motherboard:evo-pro-s-wifi-x870e-atx",
 "ivory:162082":"model:motherboard:am5-amd-b850-gaming-wifi6e-atx",
 "ivory:162085":"model:motherboard:b-b840m-pro-microatx",
@@ -3487,6 +3487,12 @@
 "ivory:173329":"model:storage:0gbps-6-barracuda-st20000dm001-20000gb-sata-35",
 "ivory:173332":"mpn:storage:st6000vn006",
 "ivory:173401":"mpn:storage:mn10ada10ts",
+"ivory:173575":"model:aio:360-dynamic-pro-vision-360mm-black",
+"ivory:173632":"model:cooler_air:4-assassin-classic-se-120mm-blacksilver",
+"ivory:173635":"model:cooler_air:4-assassin-classic-se-120mm-blacksilver-rgb",
+"ivory:173638":"model:cooler_air:140-phantom-spirit-160mm-140mm-blacksilver",
+"ivory:173641":"model:cooler_air:140-phantom-spirit-160mm-140mm-black",
+"ivory:173644":"model:cooler_air:140-phantom-spirit-160mm-140mm-white",
 "ivory:173650":"model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
 "ivory:173653":"model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
 "ivory:173656":"model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white",
@@ -3494,6 +3500,7 @@
 "ivory:173740":"model:storage:5100-optimus-500gb-pcie4-m22280",
 "ivory:173785":"mpn:storage:lnm620x001trnnng",
 "ivory:173788":"model:storage:2280-5-t710-2000gb-m2pcie-m22280",
+"ivory:173809":"model:cooler_air:6-assassin-classic-se-160mm-120mm-blacksilver",
 "ivory:173812":"model:case:a70-vision-black-2",
 "ivory:173815":"model:case:a70-vision-white-2",
 "ivory:175075":"model:motherboard:aero-wood-x3d-x870e-atx",
@@ -4534,7 +4541,7 @@
 "ksp:459088":"model:cpu:250k-tray",
 "ksp:459092":"model:cpu:250kf-tray",
 "ksp:459096":"model:cpu:250kf",
-"ksp:460130":"model:cpu:9950x3d2",
+"ksp:460130":"model:cpu:ryzen99950x3d2",
 "ksp:460154":"model:cpu:270k-tray",
 "ksp:460237":"accessories:ksp:ksp-460237",
 "ksp:460251":"accessories:ksp:ksp-460251",
@@ -4921,7 +4928,7 @@
 "plonter:100-100001764WOF":"mpn:cpu:100100001764wof",
 "plonter:100-100001904":"model:cpu:7500x3d",
 "plonter:100-100001973WOF":"model:cpu:ryzen79850x3d",
-"plonter:100-100001978WOF":"model:cpu:9950x3d2",
+"plonter:100-100001978WOF":"model:cpu:ryzen99950x3d2",
 "plonter:100-300000006":"sku:gpu:100300000006",
 "plonter:100-300000075":"sku:gpu:100300000075",
 "plonter:100-300000077":"sku:gpu:100300000077",
@@ -9727,6 +9734,7 @@
 "yahav:10438":"model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb",
 "yahav:10439":"model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb",
 "yahav:10440":"model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb",
+"yahav:10443":"model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
 "yahav:10444":"model:motherboard:0-1xhdmi-2xusb-4-taichi-x870e-atx",
 "yahav:10445":"model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb",
 "yahav:10446":"model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
@@ -9839,6 +9847,7 @@
 "yahav:10768":"model:motherboard:1851-atx-b860-ddr5-displayport-hdmi-lga-plus-prime-wifi-atx",
 "yahav:10769":"model:motherboard:b850-displayport-gaming-hdmi-max-w-wifi-atx",
 "yahav:10771":"model:psu:1-atx3-leadex-pro-vii-1200w-full-black",
+"yahav:10778":"model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-360mm",
 "yahav:10779":"model:cooler_air:620-cooler-cpu-frost-mage-pwm-155mm-120mm",
 "yahav:10783":"model:case_fan:3-3x120mm-c120-connect-pwm-reverse-120mm-3-rgb-white",
 "yahav:10802":"model:motherboard:1851-1xhdmi-2xdisplayport-a-atx-b860m-ddr5-fi-lga-micro-prime-wi-microatx",
@@ -10023,7 +10032,7 @@
 "yahav:11436":"model:case:2x120mm-3x120mm-aorus-c700-fans-tg-black",
 "yahav:11438":"model:cooler_air:2000rpm-250w-2x120mm-3-61-8cfm-argb-bk043-black-lx-pro-pure-rock-tdp-155mm-120mm-black",
 "yahav:11440":"model:cpu:9950x3d2-tray",
-"yahav:11441":"model:cpu:9950x3d2",
+"yahav:11441":"model:cpu:ryzen99950x3d2",
 "yahav:11446":"model:psu:1-1-3-active-modular-pcie5-pfc-sx1200p-1200w-white",
 "yahav:11447":"model:psu:1-1-3-active-modular-pcie5-pfc-sx1200p-1200w-black",
 "yahav:11448":"model:psu:sfx-sp1000p-1000w-white",
@@ -10209,6 +10218,11 @@
 "yahav:11815":"model:gpu:16gb-1xhdmi-3xdp-9070xt-amd-fan-gddr6-radeon-rx-swift-triple-16gb",
 "yahav:11816":"model:gpu:16g-16gd-5070-eagle-geforce-gv-n507teagle-oc-oc-rtx-sff-ti-16gb",
 "yahav:11817":"model:gpu:16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti-16gb",
+"yahav:11828":"model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
+"yahav:11829":"model:cooler_air:a35-frgb-tdp",
+"yahav:11830":"model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w",
+"yahav:11832":"model:cpu:7500x3d",
+"yahav:11843":"accessories:yahav:yahav-11843",
 "yahav:2001":"mpn:accessories:bxatxsbc",
 "yahav:289":"model:gpu:1030-2g-2gl-d4-gt-gv-low-n1030d4-profile-2gb",
 "yahav:3279":"model:case_fan:120mm-1800rpm-led-red-sickleflow-120mm-rgb-red",
@@ -10257,6 +10271,7 @@
 "yahav:5233":"model:aio:ml360l-v2-360mm-black",
 "yahav:5250":"model:case:3x-fans-masterbox-mesh-td500-white",
 "yahav:5251":"model:case:3x-argb-clear-crystal-fans-masterbox-td500-black",
+"yahav:5313":"accessories:yahav:yahav-5313",
 "yahav:5345":"model:case:500dx-base-bgw38-pure-windows-white",
 "yahav:5347":"model:case:2x200mm-h500-iron-mastercase-grey",
 "yahav:5367":"model:case:2-case-conquer-gaming-ultimate-black",
@@ -10917,6 +10932,14 @@
 "accessories:ksp:ksp-72976":[
 "Corsair TM30",
 "accessories"
+],
+"accessories:yahav:yahav-11843":[
+"Thermal Grizzly Conductonaut Liquid Metal",
+"aio"
+],
+"accessories:yahav:yahav-5313":[
+"Thermal Grizzly Conductonaut Extreme Liquid Metal",
+"aio"
 ],
 "aio:ksp:ksp-275437":[
 "Sharkoon S80 240mm RGB Black",
@@ -11710,6 +11733,10 @@
 "CoolerMaster PL360 Flux 30th Anniversary Edition",
 "aio"
 ],
+"model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-360mm":[
+"ARCTIC Liquid Freezer III PRO 360mm ARGB Black",
+"aio"
+],
 "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black":[
 "ARCTIC Liquid Freezer III PRO A-RGB 360mm Black",
 "aio"
@@ -11996,6 +12023,10 @@
 ],
 "model:aio:360-coreliquid-mpg-p13-360mm-white":[
 "MSI MPG Coreliquid P13 360mm ARGB White",
+"aio"
+],
+"model:aio:360-dynamic-pro-vision-360mm-black":[
+"Thermalright Dynamic Vision PRO Black 360mm ARGB",
 "aio"
 ],
 "model:aio:360-eagle-360mm":[
@@ -12931,7 +12962,7 @@
 "case"
 ],
 "model:case:217-infinity-lancool-black":[
-"Lian Li Lancool Infinity 2X170MM Black",
+"Lancool Infinity 2X170MM Black",
 "case"
 ],
 "model:case:217-infinity-lancool-white":[
@@ -17806,6 +17837,18 @@
 "Noctua NH-D15 Brown",
 "cooler_air"
 ],
+"model:cooler_air:140-phantom-spirit-160mm-140mm-black":[
+"Thermalright Phantom Spirit 140 Black",
+"cooler_air"
+],
+"model:cooler_air:140-phantom-spirit-160mm-140mm-blacksilver":[
+"Thermalright Phantom Spirit 140 Black",
+"cooler_air"
+],
+"model:cooler_air:140-phantom-spirit-160mm-140mm-white":[
+"Thermalright Phantom Spirit 140 White",
+"cooler_air"
+],
 "model:cooler_air:1400-black-color-cr-126mm-92mm-black":[
 "Jonsbo CR-1400 Black RGB",
 "cooler_air"
@@ -18055,7 +18098,7 @@
 "cooler_air"
 ],
 "model:cooler_air:36-freezer-s-156mm-120mm-blacksilver":[
-"ARCTIC Freezer 36-S Black (ACFRE00194A)",
+"ARCTIC Freezer 36-S Black",
 "cooler_air"
 ],
 "model:cooler_air:36-freezer-s-black":[
@@ -18072,6 +18115,14 @@
 ],
 "model:cooler_air:3647-dx-nh-u12s-160mm-120mm":[
 "Noctua NH-U12S Brown (NH-U12SDX-3647)",
+"cooler_air"
+],
+"model:cooler_air:4-assassin-classic-se-120mm-blacksilver":[
+"Thermalright Assassin Classic-4 SE Black",
+"cooler_air"
+],
+"model:cooler_air:4-assassin-classic-se-120mm-blacksilver-rgb":[
+"Thermalright Assassin Classic-4 SE Black ARGB Black",
 "cooler_air"
 ],
 "model:cooler_air:4-bk021-dark-rock-160mm-135mm-black":[
@@ -18104,6 +18155,10 @@
 ],
 "model:cooler_air:50-freezer-tr-120mm":[
 "Arctic Freezer 50 TR",
+"cooler_air"
+],
+"model:cooler_air:6-assassin-classic-se-160mm-120mm-blacksilver":[
+"Thermalright Assassin Classic-6 SE Black",
 "cooler_air"
 ],
 "model:cooler_air:6-bk048-dark-pro-rock-165mm-120mm":[
@@ -18176,6 +18231,10 @@
 ],
 "model:cooler_air:a35-cooler-cpu-frgb-130mm-120mm":[
 "Antec A35 Frgb ARGB",
+"cooler_air"
+],
+"model:cooler_air:a35-frgb-tdp":[
+"Antec A35 Frgb 95W",
 "cooler_air"
 ],
 "model:cooler_air:a40-pro-120mm":[
@@ -19374,10 +19433,6 @@
 "AMD Ryzen 9 9950X3D Box",
 "cpu"
 ],
-"model:cpu:9950x3d2":[
-"AMD Ryzen 9 9950X3D2 Box",
-"cpu"
-],
 "model:cpu:9950x3d2-tray":[
 "AMD Ryzen 9 9950X3D2 Tray",
 "cpu"
@@ -19584,6 +19639,10 @@
 ],
 "model:cpu:ryzen99950x3d-tray":[
 "AMD Ryzen 9 9950X3D Tray (100-000000719)",
+"cpu"
+],
+"model:cpu:ryzen99950x3d2":[
+"AMD Ryzen 9 9950X3D2 Box",
 "cpu"
 ],
 "model:cpu:threadripper7960x-tray":[
@@ -19900,6 +19959,10 @@
 ],
 "model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb":[
 "PNY GeForce RTX 5080 16GB",
+"gpu"
+],
+"model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb":[
+"ASUS Prime Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:16gb-1xhdmi-3xdp-9070xt-amd-fan-gddr6-radeon-rx-swift-triple-16gb":[
@@ -20723,7 +20786,7 @@
 "gpu"
 ],
 "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt":[
-"ASUS Prime Radeon RX 9070 XT 16GB",
+"ASUS Prime Radeon RX 9070 XT 16GB (90YV0L75-M0NA00)",
 "gpu"
 ],
 "model:gpu:9070-gddr6-oc-pure-radeon-rx-16gb":[
@@ -21751,7 +21814,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300H)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-black":[
@@ -21787,7 +21850,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL30",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300J)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black":[
@@ -26474,6 +26537,10 @@
 "Sunn SN560PN 500W Silver",
 "psu"
 ],
+"model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w":[
+"Cooler Master Elite NEX 700W 80 PLUS White",
+"psu"
+],
 "model:psu:120mm-800m-800w-active-bronze-hp2-hydro-m-modular-pfc-pro-semi-800w-semi-black":[
 "FSP HP2-800M Hydro M PRO 800W 80 PLUS Bronze Black",
 "psu"
@@ -27323,7 +27390,7 @@
 "storage"
 ],
 "model:storage:0-4-990-1000gb-pciegen40-m22280":[
-"SSD SAMSUNG MZ",
+"Samsung 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:0-4-990-evo-1000gb-pcie4-m22280":[
@@ -28011,7 +28078,7 @@
 "storage"
 ],
 "model:storage:256mb-2tb-barracuda-hdd-sata3-2000gb-sata-35":[
-"Seagate HDD 2TB 256MB SATA3 Barracuda",
+"Seagate 256MB Barracuda 2TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35":[
@@ -32107,7 +32174,7 @@
 "gpu"
 ],
 "mpn:gpu:90yv0lw0m0na00":[
-"ASUS ROG Astral GeForce RTX 5090 32GB OC (90YV0LW0-M0NA00)",
+"ASUS ROG Astral GeForce RTX 5090 32GB OC",
 "gpu"
 ],
 "mpn:gpu:90yv0lw2m0na00":[

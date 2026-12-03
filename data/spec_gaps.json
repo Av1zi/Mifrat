@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:07:45.525238+00:00",
+  "generated_at": "2026-12-03T09:24:46.635274+00:00",
   "gaps": [
     {
       "category": "case",
@@ -74,7 +74,7 @@
     {
       "category": "aio",
       "label": "מידות משאבה",
-      "count": 31,
+      "count": 34,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
         "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
@@ -122,12 +122,22 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "מהירות זכרון נתמכת",
+      "count": 22,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "model:cpu:225",
+        "model:cpu:225-tray"
+      ]
+    },
+    {
       "category": "storage",
       "label": "מהירות קריאה אקראית",
       "count": 22,
       "products": [
-        "manual:storage:ivory-177031-ksp-235486",
         "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
         "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
       ]
     },
@@ -136,15 +146,15 @@
       "label": "מהירות כתיבה אקראית",
       "count": 22,
       "products": [
-        "manual:storage:ivory-177031-ksp-235486",
         "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
         "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
       ]
     },
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 21,
+      "count": 20,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black",
@@ -159,16 +169,6 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מהירות זכרון נתמכת",
-      "count": 19,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:225",
-        "model:cpu:225-tray"
       ]
     },
     {
@@ -287,8 +287,8 @@
       "count": 16,
       "products": [
         "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:5800x3d",
-        "model:cpu:8400f-tray"
+        "model:cpu:5500-tray",
+        "model:cpu:5800x3d"
       ]
     },
     {
@@ -812,6 +812,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "יכולות AI",
+      "count": 11,
+      "products": [
+        "model:cpu:225",
+        "model:cpu:225-tray",
+        "model:cpu:225f-tray"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "DisplayPorts quantity",
       "count": 11,
@@ -989,16 +999,6 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "יכולות AI",
-      "count": 10,
-      "products": [
-        "model:cpu:225",
-        "model:cpu:225-tray",
-        "model:cpu:225f-tray"
       ]
     },
     {
