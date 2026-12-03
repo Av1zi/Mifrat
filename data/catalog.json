@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T22:15:46.830814+00:00",
+  "generated_at": "2026-12-03T22:27:46.141978+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -233616,7 +233616,7 @@
         "cpu_generation": "Ryzen 5000"
       },
       "eilat_price_ils": 589,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:cpu:5700x-tray"
     },
@@ -233808,7 +233808,7 @@
         "cpu_generation": "Ryzen 9000"
       },
       "eilat_price_ils": 1602,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:cpu:ryzen79800x3d-tray"
     },
@@ -237625,7 +237625,7 @@
         "molex": 3
       },
       "eilat_price_ils": 924,
-      "eilat_in_stock": true,
+      "eilat_in_stock": false,
       "eilat_stale": false,
       "product_id": "model:psu:1-1200-3-gx-vertex-1200w"
     },
@@ -265906,7 +265906,7 @@
         "length": "229 mm"
       },
       "eilat_price_ils": 3279,
-      "eilat_in_stock": true,
+      "eilat_in_stock": false,
       "eilat_stale": false,
       "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb"
     },
@@ -275623,7 +275623,7 @@
         "colour": "Black"
       },
       "eilat_price_ils": 118,
-      "eilat_in_stock": true,
+      "eilat_in_stock": false,
       "eilat_stale": false,
       "product_id": "model:case_fan:3-3-pure-pwm-reverse-wings-120mm-3-black"
     },
@@ -283329,7 +283329,7 @@
         "colour": "Black"
       },
       "eilat_price_ils": 288,
-      "eilat_in_stock": true,
+      "eilat_in_stock": false,
       "eilat_stale": false,
       "product_id": "model:case:4x120mm-argb-argb-c3-constellation-fans-included-mid-series-tower-black"
     },
@@ -304596,7 +304596,7 @@
         "family": "MP700"
       },
       "eilat_price_ils": 1304,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:storage:elite-gen5x4-mp700-2000gb-pcie5-m22280"
     },
@@ -305859,7 +305859,7 @@
         "family": "2280 NVMe"
       },
       "eilat_price_ils": 630,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:storage:0-1tb-2-2280-4-bulk-ct1000e100ssd8-e100-gen4-m-nvme-pcie-ssd-t-1000gb-m2pcie-m22280"
     },
@@ -305931,7 +305931,7 @@
         "nand_type": "3D NAND"
       },
       "eilat_price_ils": 782,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:storage:2280-ct1000p510ssd5-p510-1000gb-m2pcie-m22280"
     },
@@ -306212,7 +306212,7 @@
         "nand_type": "3D NAND"
       },
       "eilat_price_ils": 1285,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:storage:2280-ct2000p510ssd8-p510-2000gb-m22280-m22280"
     },
@@ -320506,7 +320506,7 @@
         "colour": "White"
       },
       "eilat_price_ils": 464,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:aio:360-galahad-ii-performance-trinity-360mm-white"
     },
@@ -321812,7 +321812,7 @@
         "memory": "32GB"
       },
       "eilat_price_ils": 932,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey"
     },
@@ -332349,7 +332349,7 @@
         "expansion_slots": "PCIe 5.0 x16 slot | PCIe 3.0 x16, mode x1 | Trusted Platform Module (TPM)"
       },
       "eilat_price_ils": 894,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "model_code": "B850 AORUS ELITE WIFI7",
       "product_id": "model:motherboard:aorus-b850-elite-wifi7-atx"
@@ -353723,7 +353723,7 @@
         "memory": "32GB"
       },
       "eilat_price_ils": 2194,
-      "eilat_in_stock": true,
+      "eilat_in_stock": false,
       "eilat_stale": false,
       "product_id": "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black"
     },
@@ -355228,7 +355228,7 @@
         "colour": "Black"
       },
       "eilat_price_ils": 436,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:case:217-case-mid-tower-black"
     },
@@ -362362,14 +362362,14 @@
       "tile_parser": 2,
       "category_guess": "motherboard",
       "image_url": "https://tms.co.il/image/catalog/products/MS-B760MGAMINGWFACEII/wR2ekBcbWn.jpg",
-      "scraped_at": "2026-12-03T02:59:48.948543+00:00",
+      "scraped_at": "2026-12-03T22:13:14.459077+00:00",
       "_eilat_stale": false,
       "eilat_price_ils": 428,
       "eilat_in_stock": false,
       "eilat_stale": false,
       "eilat_only": true,
-      "last_seen": "2026-12-03",
-      "seen_day": "2026-12-03",
+      "last_seen": "2026-12-04",
+      "seen_day": "2026-12-04",
       "stale": false,
       "listing_key": "tms:MS-B760MGAMINGWFACEII",
       "price_ils_raw": null,
@@ -373571,7 +373571,7 @@
         "length": "191 mm"
       },
       "eilat_price_ils": 1017,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "model_code": "GV-N3050WF2OCV2-6GD",
       "product_id": "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb"
@@ -376432,7 +376432,7 @@
         "length": "327 mm"
       },
       "eilat_price_ils": 3651,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "model_code": "GV-N5070GAMING OC-12GD",
       "product_id": "model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb"
@@ -376629,7 +376629,7 @@
         "length": "340 mm"
       },
       "eilat_price_ils": 5626,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "model_code": "GV-N507TAERO OC-16GD",
       "product_id": "model:gpu:16g-16gd-5070-aero-gv-n507taero-oc-oc-rtx-ti-16gb"
@@ -377220,7 +377220,7 @@
         "length": "304 mm"
       },
       "eilat_price_ils": 5216,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:gpu:16g-5070-geforce-oc-rtx-sff-ti-windforce-16gb"
     },
@@ -379148,7 +379148,7 @@
         "molex": 3
       },
       "eilat_price_ils": 477,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "manual:psu:1pc-221402-tms-ne1000p"
     },
@@ -379329,7 +379329,7 @@
         "length": "247 mm"
       },
       "eilat_price_ils": 1735,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "mpn:gpu:ne63060u19k9pg190l"
     },
@@ -380211,6 +380211,9 @@
         "power_connectors": "1x16-pin",
         "length": "332 mm"
       },
+      "eilat_price_ils": 5784,
+      "eilat_in_stock": false,
+      "eilat_stale": false,
       "product_id": "model:gpu:3-5080-infinity-rtx-16gb"
     },
     {
@@ -395242,7 +395245,7 @@
         "colour": "Black"
       },
       "eilat_price_ils": 655,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:psu:1200w-black-gold-hub-hub-rs-1200w-black"
     },
@@ -398562,7 +398565,7 @@
         "molex": 4
       },
       "eilat_price_ils": 425,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:psu:1-atx3-iii-leadex-850w"
     },
@@ -408973,7 +408976,7 @@
         "memory": "32GB"
       },
       "eilat_price_ils": 1993,
-      "eilat_in_stock": false,
+      "eilat_in_stock": true,
       "eilat_stale": false,
       "product_id": "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black"
     },
@@ -489435,7 +489438,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 477,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -520460,7 +520463,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 464,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -520563,7 +520566,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 464,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -564753,7 +564756,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 436,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -564885,7 +564888,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 436,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -598272,7 +598275,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 288,
-          "eilat_in_stock": true,
+          "eilat_in_stock": false,
           "eilat_stale": false
         },
         {
@@ -598410,7 +598413,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 288,
-        "eilat_in_stock": true,
+        "eilat_in_stock": false,
         "eilat_stale": false
       },
       "specs": {
@@ -736366,7 +736369,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 118,
-          "eilat_in_stock": true,
+          "eilat_in_stock": false,
           "eilat_stale": false
         }
       ],
@@ -736416,7 +736419,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 118,
-        "eilat_in_stock": true,
+        "eilat_in_stock": false,
         "eilat_stale": false
       },
       "specs": {
@@ -855673,7 +855676,7 @@
           "model_code": null,
           "packaging_basis": "title",
           "eilat_price_ils": 589,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -883114,7 +883117,7 @@
           "model_code": null,
           "packaging_basis": "title",
           "eilat_price_ils": 1602,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -890993,7 +890996,7 @@
           },
           "model_code": "GV-N5070GAMING OC-12GD",
           "eilat_price_ils": 3651,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -895484,7 +895487,7 @@
           },
           "model_code": "GV-N507TAERO OC-16GD",
           "eilat_price_ils": 5626,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -895568,7 +895571,7 @@
         },
         "model_code": "GV-N507TAERO OC-16GD",
         "eilat_price_ils": 5626,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -903007,7 +903010,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 5216,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -921742,7 +921745,10 @@
             "power_connectors": "1x16-pin",
             "length": "332 mm"
           },
-          "model_code": null
+          "model_code": null,
+          "eilat_price_ils": 5784,
+          "eilat_in_stock": false,
+          "eilat_stale": false
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/NE75080019T2-GB2035S/s4pWmfLO3m.jpg",
@@ -921813,7 +921819,10 @@
           "power_connectors": "1x16-pin",
           "length": "332 mm"
         },
-        "model_code": null
+        "model_code": null,
+        "eilat_price_ils": 5784,
+        "eilat_in_stock": false,
+        "eilat_stale": false
       },
       "specs": {
         "manufacturer": "Palit",
@@ -922053,7 +922062,7 @@
           },
           "model_code": "GV-N3050WF2OCV2-6GD",
           "eilat_price_ils": 1017,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -922177,7 +922186,7 @@
         },
         "model_code": "GV-N3050WF2OCV2-6GD",
         "eilat_price_ils": 1017,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -936742,7 +936751,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 3279,
-          "eilat_in_stock": true,
+          "eilat_in_stock": false,
           "eilat_stale": false
         }
       ],
@@ -995757,7 +995766,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 932,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -995829,7 +995838,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 932,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1002339,7 +1002348,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 2194,
-          "eilat_in_stock": true,
+          "eilat_in_stock": false,
           "eilat_stale": false
         }
       ],
@@ -1004923,7 +1004932,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 1993,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1005000,7 +1005009,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 1993,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1094197,8 +1094206,8 @@
           "url": "https://tms.co.il/computer-hardware-components/motherboards/maxsun-ms-b760mgamingwfaceii",
           "price_ils": null,
           "in_stock": false,
-          "last_seen": "2026-12-03",
-          "seen_day": "2026-12-03",
+          "last_seen": "2026-12-04",
+          "seen_day": "2026-12-04",
           "stale": false,
           "title_raw": "MAXSUN B760M GAMING WiFi ACE II",
           "category_guess": "motherboard",
@@ -1115706,7 +1115715,7 @@
           },
           "model_code": "B850 AORUS ELITE WIFI7",
           "eilat_price_ils": 894,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         },
         {
@@ -1304671,7 +1304680,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 924,
-          "eilat_in_stock": true,
+          "eilat_in_stock": false,
           "eilat_stale": false
         }
       ],
@@ -1304731,7 +1304740,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 924,
-        "eilat_in_stock": true,
+        "eilat_in_stock": false,
         "eilat_stale": false
       },
       "specs": {
@@ -1316203,7 +1316212,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 425,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1316259,7 +1316268,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 425,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1324077,7 +1324086,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 655,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1324135,7 +1324144,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 655,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1356672,7 +1356681,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 630,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1356719,7 +1356728,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 630,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1374142,7 +1374151,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 782,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1374205,7 +1374214,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 782,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1374797,7 +1374806,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 1285,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1374868,7 +1374877,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 1285,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1394972,7 +1394981,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 1304,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1395049,7 +1395058,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 1304,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1413670,7 +1413679,7 @@
           },
           "model_code": null,
           "eilat_price_ils": 1735,
-          "eilat_in_stock": false,
+          "eilat_in_stock": true,
           "eilat_stale": false
         }
       ],
@@ -1413762,7 +1413771,7 @@
         },
         "model_code": null,
         "eilat_price_ils": 1735,
-        "eilat_in_stock": false,
+        "eilat_in_stock": true,
         "eilat_stale": false
       },
       "specs": {
@@ -1437390,7 +1437399,14 @@
       },
       "tms": {
         "state": "fresh",
-        "last_seen": "2026-12-03"
+        "last_seen": "2026-12-04",
+        "measurements": {
+          "codes_reused": 2206,
+          "codes_requested": 2,
+          "posts_avoided": 77,
+          "posts_planned": 2,
+          "snapshot_night": "2026-12-04"
+        }
       },
       "1pc": {
         "state": "no_store",
