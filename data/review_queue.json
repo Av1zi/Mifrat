@@ -34,17 +34,6 @@
   },
   {
     "score": 97,
-    "category": "aio",
-    "brand": "Cooler Master",
-    "listing_a": "1pc:223614",
-    "listing_b": "1pc:223615",
-    "title_a": "קירור למעבד Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB MLW-D36M-A24PA-L1 שחור",
-    "title_b": "קירור למעבד Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB MLW-D36M-A24PA-LW לבן",
-    "match_text_a": "223614 Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB MLW-D36M-A24PA-L1",
-    "match_text_b": "223615 Cooler Master MasterLiquid Core LCD 6-inch 360 ARGB MLW-D36M-A24PA-LW"
-  },
-  {
-    "score": 97,
     "category": "case",
     "brand": "Corsair",
     "listing_a": "1pc:222407",
@@ -64,39 +53,6 @@
     "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
     "match_text_a": "222418 Corsair FRAME 4000D RS ARGB",
     "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 96,
-    "category": "cooler_air",
-    "brand": "Cooler Master",
-    "listing_a": "1pc:223611",
-    "listing_b": "1pc:223613",
-    "title_a": "קירור למעבד Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RB שחור",
-    "title_b": "קירור למעבד Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RW לבן",
-    "match_text_a": "223611 Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RB",
-    "match_text_b": "223613 Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RW"
-  },
-  {
-    "score": 95,
-    "category": "aio",
-    "brand": "Arctic",
-    "listing_a": "yahav:10778",
-    "listing_b": "yahav:11461",
-    "title_a": "קירור נוזלי למעבד חברת Arctic Cooling דגם Liquid Freezer III Pro ARGB 360MM 3000RPM 77CFM - שלוש שנות אחריות",
-    "title_b": "קירור נוזלי למעבד חברת Arctic Cooling דגם Liquid Freezer III Pro White ARGB 360MM 3000RPM 77CFM - שלוש שנות אחריות",
-    "match_text_a": "10778 Arctic Cooling Liquid Freezer III Pro ARGB 360MM 3000RPM 77CFM -",
-    "match_text_b": "ACFRE00188A Arctic Cooling Liquid Freezer III Pro White ARGB 360MM 3000RPM 77CFM -"
-  },
-  {
-    "score": 95,
-    "category": "aio",
-    "brand": "Arctic",
-    "listing_a": "yahav:10778",
-    "listing_b": "yahav:11462",
-    "title_a": "קירור נוזלי למעבד חברת Arctic Cooling דגם Liquid Freezer III Pro ARGB 360MM 3000RPM 77CFM - שלוש שנות אחריות",
-    "title_b": "קירור נוזלי למעבד חברת Arctic Cooling דגם Liquid Freezer III Pro White ARGB 360MM 3000RPM 77CFM - שלוש שנות אחריות - מבצע ברכישת מחשב שלם בלבד",
-    "match_text_a": "10778 Arctic Cooling Liquid Freezer III Pro ARGB 360MM 3000RPM 77CFM -",
-    "match_text_b": "ACFRE00188A-PC Arctic Cooling Liquid Freezer III Pro White ARGB 360MM 3000RPM 77CFM - -"
   },
   {
     "score": 93,
@@ -163,6 +119,17 @@
     "title_b": "Coolleo ICE Emperor VISION WH 360mm מערכת קירור מים",
     "match_text_a": "ICE-EMPEROR-VISION-BK Coolleo ICE Emperor VISION BK 360mm",
     "match_text_b": "ICE-EMPEROR-VISION-WH Coolleo ICE Emperor VISION WH 360mm"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:223610",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray 100-000001905",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 90,
@@ -284,17 +251,6 @@
     "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
     "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
     "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
-  },
-  {
-    "score": 89,
-    "category": "cooler_air",
-    "brand": "Cooler Master",
-    "listing_a": "1pc:223612",
-    "listing_b": "1pc:223613",
-    "title_a": "קירור למעבד Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RW לבן",
-    "title_b": "קירור למעבד Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RW לבן",
-    "match_text_a": "223612 Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RW",
-    "match_text_b": "223613 Cooler Master V8 ACE 3DHP Intel MAM-T6HP-225PK-RW"
   },
   {
     "score": 88,
@@ -1019,14 +975,14 @@
     "offers": [
       {
         "listing_key": "yahav:11828",
-        "vendor_sku": "11828",
+        "vendor_sku": "PRIME-RX9070XT-O16G-PC",
         "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP - מבצע ברכישת מחשב שלם בלבד",
         "price": 4200,
         "alias_of": "yahav:10443"
       },
       {
         "listing_key": "yahav:10443",
-        "vendor_sku": "10443",
+        "vendor_sku": "PRIME-RX9070XT-O16G",
         "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP",
         "price": 4300
       }
@@ -2432,7 +2388,7 @@
         "vendor": "yahav",
         "vendor_sku": "FLUX-PRO",
         "title": "מארז חברת Antec דגם FLUX PRO FULL TOWER 3X140MM Tranquil Fans + 2X120MM Reverse + 1X140MM צבע שחור",
-        "price": 680
+        "price": 700
       },
       {
         "listing_key": "tms:FLUX-PRO",
@@ -5919,40 +5875,6 @@
     ]
   },
   {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:4-assassin-classic-se-120mm-blacksilver",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:173632",
-        "vendor": "ivory",
-        "vendor_sku": "81425602495-2",
-        "title": "קירור למעבד THERMALRIGHT Assassin Classic-4 SE BLACK",
-        "price": 140
-      }
-    ],
-    "model_code": "4-assassin-classic-se",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:4-assassin-classic-se-120mm-blacksilver-rgb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:173635",
-        "vendor": "ivory",
-        "vendor_sku": "81425602496-9",
-        "title": "קירור למעבד THERMALRIGHT Assassin Classic-4 SE ARGB BLACK",
-        "price": 155
-      }
-    ],
-    "model_code": "4-assassin-classic-se",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "identity_merge",
     "category": "cooler_air",
     "product_id": "model:cooler_air:400-frigusair-160mm-120mm-black",
@@ -6869,7 +6791,7 @@
       {
         "listing_key": "1pc:223610",
         "vendor": "1pc",
-        "vendor_sku": "223610",
+        "vendor_sku": "100-000001905",
         "title": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
         "price": 481
       },
@@ -7019,13 +6941,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "ivory:168817",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000651POF",
-        "title": "מעבד AMD Ryzen 7 5800X3D | טכנולוגיית 3D V-Cache | תושבת AM4 | אריזת Box",
-        "price": 1549
-      },
-      {
         "listing_key": "yahav:11538",
         "vendor": "yahav",
         "vendor_sku": "100-100000651POF",
@@ -7034,9 +6949,7 @@
       }
     ],
     "model_code": "5800x3d",
-    "manufacturer_pn": [
-      "100100000651POF"
-    ]
+    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -7083,13 +6996,6 @@
         "vendor_sku": "100-000000597",
         "title": "מעבד חברת AMD דגם Ryzen 5 7500F Boost 5Ghz 32MB Cache AM5 Tray",
         "price": 600
-      },
-      {
-        "listing_key": "ivory:126060",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000597",
-        "title": "מעבד AMD Ryzen 5 7500F Tray",
-        "price": 540
       }
     ],
     "model_code": "7500f"
@@ -8231,29 +8137,6 @@
   {
     "kind": "identity_merge",
     "category": "memory",
-    "product_id": "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:KD5AGUA80-60A300J",
-        "vendor": "tms",
-        "vendor_sku": "KD5AGUA80-60A300J",
-        "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
-        "price": 2638
-      },
-      {
-        "listing_key": "1pc:221535",
-        "vendor": "1pc",
-        "vendor_sku": "221535",
-        "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
-        "price": 2703
-      }
-    ],
-    "model_code": "2x16gb-6000-cl30-cras-v"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "memory",
     "product_id": "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
     "vendor": "",
     "offers": [
@@ -9328,29 +9211,6 @@
   {
     "kind": "identity_merge",
     "category": "psu",
-    "product_id": "model:psu:1-3-ngdp-850w",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:HA-850BA4",
-        "vendor": "tms",
-        "vendor_sku": "HA-850BA4",
-        "title": "ספק כוח 1StPlayer NGDP 850W ATX 3.1 80+ Gold",
-        "price": 437
-      },
-      {
-        "listing_key": "1pc:171708",
-        "vendor": "1pc",
-        "vendor_sku": "171708",
-        "title": "ספק כוח 1StPlayer NGDP 850W ATX 3.1 80+ Gold",
-        "price": 500
-      }
-    ],
-    "model_code": "1-3-ngdp"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "psu",
     "product_id": "model:psu:1-atx3-full-gsk-modular-v2-750w-full",
     "vendor": "",
     "offers": [
@@ -10199,13 +10059,6 @@
         "price": 3629
       },
       {
-        "listing_key": "ivory:129267",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000719",
-        "title": "מעבד למחשב AMD Ryzen 9 9950X3D | גרסת Tray | כולל 16 ליבות עם טכנולוגיית 3D V-Cache",
-        "price": 2645
-      },
-      {
         "listing_key": "tms:100-000000719",
         "vendor": "tms",
         "vendor_sku": "100-000000719",
@@ -10446,29 +10299,6 @@
   {
     "kind": "split_candidate",
     "category": "cpu",
-    "product_id": "model:cpu:9950x3d2-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:161530",
-        "vendor": "ivory",
-        "vendor_sku": "100-100001978WOF",
-        "title": "מעבד AMD Ryzen 9 9950X3D2 Dual Edition | טכנולוגיית 3D V-Cache | תושבת AM5 | אריזת Box",
-        "price": 3877
-      },
-      {
-        "listing_key": "yahav:11441",
-        "vendor": "yahav",
-        "vendor_sku": "100-100001978WOF",
-        "title": "מעבד חברת AMD דגם Ryzen 9 9950X3D2 Dual Edition Boost 5.6Ghz 192MB L3 Cache 16 Cores 32 Threads AM5 BOX",
-        "price": 3950
-      }
-    ],
-    "model_code": "9950x3d2"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "cpu",
     "product_id": "model:cpu:7975wx",
     "vendor": "",
     "offers": [
@@ -10548,13 +10378,6 @@
         "vendor_sku": "100-000000597",
         "title": "מעבד חברת AMD דגם Ryzen 5 7500F Boost 5Ghz 32MB Cache AM5 Tray",
         "price": 600
-      },
-      {
-        "listing_key": "ivory:126060",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000597",
-        "title": "מעבד AMD Ryzen 5 7500F Tray",
-        "price": 540
       }
     ],
     "model_code": "7500f",
@@ -10827,6 +10650,13 @@
         "vendor_sku": "SNV3S-2000G",
         "title": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
         "price": 1574
+      },
+      {
+        "listing_key": "ivory:107888",
+        "vendor": "ivory",
+        "vendor_sku": "SNV3S/2000G",
+        "title": "כונן Kingston 2TB NV3 PCIe 4.0 NVMe SSD M.2",
+        "price": 1240
       },
       {
         "listing_key": "yahav:9747",
@@ -11466,37 +11296,6 @@
       }
     ],
     "model_code": "9900x",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:9950x3d2-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:161527",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001978",
-        "title": "מעבד למחשב AMD Ryzen 9 9950X3D2 Dual Edition | גרסת Tray | טכנולוגיית 3D V-Cache כפולה לגיימינג",
-        "price": 3890
-      },
-      {
-        "listing_key": "ivory:161530",
-        "vendor": "ivory",
-        "vendor_sku": "100-100001978WOF",
-        "title": "מעבד AMD Ryzen 9 9950X3D2 Dual Edition | טכנולוגיית 3D V-Cache | תושבת AM5 | אריזת Box",
-        "price": 3877
-      }
-    ],
-    "model_code": "9950x3d2",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -14225,72 +14024,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208031",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W1W",
-        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע לבן",
-        "price": 216
-      },
-      {
-        "listing_key": "tms:12SLIN1W1W",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless White",
-        "price": 136
-      },
-      {
-        "listing_key": "yahav:10985",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm White Single Pack צבע לבן",
-        "price": 135
-      }
-    ],
-    "model_code": "120mm-fan-inf-pack-single-sl-uni-white-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208012",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W3W",
-        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless White x3",
-        "price": 529
-      },
-      {
-        "listing_key": "tms:12SLIN1W3W",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless White x3 Fans",
-        "price": 422
-      },
-      {
-        "listing_key": "yahav:10992",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W3W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm White Triple Pack צבע לבן",
-        "price": 410
-      }
-    ],
-    "model_code": "120mm-fan-inf-pack-sl-triple-uni-white-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
     "vendor": "",
     "offers": [
@@ -14352,6 +14085,72 @@
     "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
     "manufacturer_pn": [
       "12SLIN1W3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208031",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W1W",
+        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע לבן",
+        "price": 216
+      },
+      {
+        "listing_key": "tms:12SLIN1W1W",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless White",
+        "price": 136
+      },
+      {
+        "listing_key": "yahav:10985",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm White Single Pack צבע לבן",
+        "price": 135
+      }
+    ],
+    "model_code": "120mm-fan-inf-pack-single-sl-uni-white-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208012",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W3W",
+        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless White x3",
+        "price": 529
+      },
+      {
+        "listing_key": "tms:12SLIN1W3W",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless White x3 Fans",
+        "price": 422
+      },
+      {
+        "listing_key": "yahav:10992",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W3W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm White Triple Pack צבע לבן",
+        "price": 410
+      }
+    ],
+    "model_code": "120mm-fan-inf-pack-sl-triple-uni-white-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W3W"
     ]
   },
   {
@@ -14630,13 +14429,6 @@
         "vendor_sku": "CO-9050181-WW",
         "title": "ערכת מאווררים Corsair RS120 ARGB 120mm PWM - Triple Pack",
         "price": 247
-      },
-      {
-        "listing_key": "ivory:126564",
-        "vendor": "ivory",
-        "vendor_sku": "CO-9050181-WW",
-        "title": "3 מאווררים למארז 12 ס\"מ Corsair RS120 ARGB PWM בצבע שחור",
-        "price": 119
       },
       {
         "listing_key": "tms:CO-9050181-WW",

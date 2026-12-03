@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T09:24:46.635274+00:00",
+  "generated_at": "2026-12-03T21:53:41.232208+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 95,
+      "count": 96,
       "products": [
         "cpu:amd:ryzen-9-9950x3d-tray",
         "manual:cpu:1pc-105172-tms-c6700t",
@@ -34,7 +34,7 @@
     {
       "category": "gpu",
       "label": "רזולוציה",
-      "count": 62,
+      "count": 63,
       "products": [
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
         "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb",
@@ -122,16 +122,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "מהירות זכרון נתמכת",
-      "count": 22,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:225",
-        "model:cpu:225-tray"
-      ]
-    },
-    {
       "category": "storage",
       "label": "מהירות קריאה אקראית",
       "count": 22,
@@ -154,7 +144,7 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 20,
+      "count": 21,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black",
@@ -169,6 +159,16 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "מהירות זכרון נתמכת",
+      "count": 19,
+      "products": [
+        "model:cpu:225",
+        "model:cpu:225-tray",
+        "model:cpu:225f-tray"
       ]
     },
     {
@@ -232,6 +232,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 18,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb",
+        "model:gpu:16gb-3-5060-gb2061s-geforce-infinity-ne7506t019t1-rtx-ti-16gb"
+      ]
+    },
+    {
       "category": "storage",
       "label": "R/W Speed",
       "count": 18,
@@ -252,16 +262,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 17,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
-        "model:gpu:2gd3h-4hdmi-710-gt-2gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "ממשק",
       "count": 17,
@@ -279,16 +279,6 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 16,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:5500-tray",
-        "model:cpu:5800x3d"
       ]
     },
     {
@@ -389,6 +379,16 @@
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
         "model:case:130r-mag-midi-pano-pz-tower-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 15,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
+        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb"
       ]
     },
     {
@@ -533,16 +533,6 @@
     },
     {
       "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 14,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "משקל",
       "count": 14,
       "products": [
@@ -582,6 +572,66 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "גודל מאורר",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מק\"ט יצרן",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מספר מאוררים",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תאימות למעבדי AMD",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "גובה Clearance במ\"מ",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "TDP בW",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "סוג זכרון",
       "count": 13,
@@ -589,6 +639,16 @@
         "model:cpu:14900ks-tray",
         "model:cpu:245k-tray",
         "model:cpu:245kf-tray"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 13,
+      "products": [
+        "model:cpu:5500-tray",
+        "model:cpu:8400f-tray",
+        "model:cpu:8700g-tray"
       ]
     },
     {
@@ -649,66 +709,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גודל מאורר",
-      "count": 12,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מק\"ט יצרן",
-      "count": 12,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מספר מאוררים",
-      "count": 12,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תאימות למעבדי AMD",
-      "count": 12,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גובה Clearance במ\"מ",
-      "count": 12,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "TDP בW",
-      "count": 12,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
       ]
     },
     {
@@ -779,6 +779,16 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-lga-mag-tomahawk-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תקנים",
+      "count": 12,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:1-atx3-gsk750-750w-full"
       ]
     },
     {
@@ -953,12 +963,72 @@
     },
     {
       "category": "psu",
-      "label": "תקנים",
+      "label": "WATT",
       "count": 11,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
         "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:1-atx3-gsk750-750w-full"
+        "model:psu:85f4-afg-c3b0cnp-mpm"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "SILENT",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבורי MOLEX",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מק\"ט יצרן",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "גודל מאוורר בס\"מ",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבור לכרטיס מסך",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "CPU 12V EPS",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm"
       ]
     },
     {
@@ -1059,76 +1129,6 @@
         "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
         "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm",
         "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "WATT",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "SILENT",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "חיבורי MOLEX",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מק\"ט יצרן",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "גודל מאוורר בס\"מ",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "חיבור לכרטיס מסך",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "CPU 12V EPS",
-      "count": 10,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
       ]
     },
     {
@@ -1353,6 +1353,16 @@
     },
     {
       "category": "psu",
+      "label": "תקן PCIE",
+      "count": 9,
+      "products": [
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm",
+        "model:psu:a001-afag-bwo-mpw"
+      ]
+    },
+    {
+      "category": "psu",
       "label": "הספק נקוב",
       "count": 9,
       "products": [
@@ -1459,16 +1469,6 @@
         "model:motherboard:a-b760m-d4-prime-wifi-microatx",
         "model:motherboard:apex-maximus-rog-z890-atx",
         "model:motherboard:ax-eagle-z790-atx"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תקן PCIE",
-      "count": 8,
-      "products": [
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm",
-        "model:psu:a001-afag-bwo-mpw"
       ]
     },
     {
@@ -1679,6 +1679,76 @@
         "model:aio:3-eu-loop-lx-pure-360mm-black",
         "model:aio:360-ii-nautilus-rs-360mm-black",
         "model:aio:360mm-bk-emperor-ice-vision-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תאימות מעבדי AMD",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תאימות מעבדים INTEL",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מק\"ט יצרן",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "גודל מאוורר במ\"מ",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מספר מאוררים",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "גודל רדיאטור במ\"מ",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "TDP בW",
+      "count": 6,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
       ]
     },
     {
@@ -1932,6 +2002,16 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "צינורות חום",
+      "count": 5,
+      "products": [
+        "model:cooler_air:0-0-10913-761345-a400i",
+        "model:cooler_air:0761345400848-argb-f600-white-white",
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "יבואן",
       "count": 5,
@@ -2028,7 +2108,7 @@
       "products": [
         "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35",
         "model:storage:0gbps-6-barracuda-st20000dm001-20000gb-sata-35",
-        "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35"
+        "model:storage:0gbps-6-barracuda-st2000dm008-2000gb-sata-35"
       ]
     },
     {
@@ -2119,76 +2199,6 @@
         "memory:1pc:1pc-222239",
         "model:memory:1x16gb-5600-cl38-orion-v-16gb-x1-5600mhz-cl38-black-dimm",
         "model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מק\"ט יצרן",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מספר מאוררים",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "תאימות מעבדים INTEL",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "TDP בW",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "תאימות מעבדי AMD",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "גודל מאוורר במ\"מ",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "גודל רדיאטור במ\"מ",
-      "count": 4,
-      "products": [
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-black",
-        "model:aio:360-core-ii-masterliquid-tdp-360mm-white"
       ]
     },
     {
@@ -2933,16 +2943,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "צינורות חום",
-      "count": 3,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400848-argb-f600-white-white",
-        "model:cooler_air:aa13-corefrozr-mag-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "מאוורר",
       "count": 3,
       "products": [
@@ -2959,6 +2959,46 @@
         "model:cooler_air:0761345400848-argb-f600-white-white",
         "model:cooler_air:410-boreas-e1-120mm",
         "model:cooler_air:410wh-boreas-e1-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "חיבור התצוגה",
+      "count": 3,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מאווררי קירור",
+      "count": 3,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "גובה הקירור",
+      "count": 3,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:aa13-corefrozr-mag-white",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "משקל",
+      "count": 3,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
       ]
     },
     {
@@ -3974,6 +4014,42 @@
     },
     {
       "category": "cooler_air",
+      "label": "יכולת קירור מדורגת",
+      "count": 2,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מבנה הקירור",
+      "count": 2,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מידות הקירור",
+      "count": 2,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תושבות מעבד תואמות",
+      "count": 2,
+      "products": [
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
       "label": "מהירות המשאבה",
       "count": 2,
       "products": [
@@ -4140,7 +4216,7 @@
       "count": 2,
       "products": [
         "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb",
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
       ]
     },
     {
@@ -5954,14 +6030,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "משקל",
-      "count": 1,
-      "products": [
-        "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "מהירות המאווררים",
       "count": 1,
       "products": [
@@ -5971,22 +6039,6 @@
     {
       "category": "cooler_air",
       "label": "תאורת RGB ניתנת לכתובת",
-      "count": 1,
-      "products": [
-        "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מאווררי קירור",
-      "count": 1,
-      "products": [
-        "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "חיבור התצוגה",
       "count": 1,
       "products": [
         "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black"
@@ -6118,14 +6170,6 @@
       "count": 1,
       "products": [
         "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גובה הקירור",
-      "count": 1,
-      "products": [
-        "model:cooler_air:aa13-corefrozr-mag-white"
       ]
     },
     {
@@ -6602,6 +6646,86 @@
     },
     {
       "category": "gpu",
+      "label": "נפח זיכרון הווידאו",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "קצב העברת נתוני הזיכרון",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "סוג זיכרון הווידאו",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "קישוריות ממשק",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מק״ט יצרן",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מסכים ורזולוציה דיגיטלית מרבית",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מחבר מתח וספק כוח מומלץ למערכת",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "דגם כרטיס המסך",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "טכנולוגיית גיימינג",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תדר Boost",
+      "count": 1,
+      "products": [
+        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "תושבת / ממשק חיבור",
       "count": 1,
       "products": [
@@ -6742,86 +6866,6 @@
       "count": 1,
       "products": [
         "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "נפח זיכרון הווידאו",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "קצב העברת נתוני הזיכרון",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "סוג זיכרון הווידאו",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "קישוריות ממשק",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מק״ט יצרן",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מסכים ורזולוציה דיגיטלית מרבית",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מחבר מתח וספק כוח מומלץ למערכת",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "דגם כרטיס המסך",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "טכנולוגיית גיימינג",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תדר Boost",
-      "count": 1,
-      "products": [
-        "model:gpu:a-dual-o8g-rtx5060-8gb"
       ]
     },
     {
