@@ -78,28 +78,6 @@
   },
   {
     "score": 91,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:112622",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 5500 AM4 Tray צבע שחור",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 91,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000457",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 5 5500 AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 91,
     "category": "case",
     "brand": "Corsair",
     "listing_a": "1pc:222408",
@@ -125,32 +103,21 @@
     "category": "cpu",
     "brand": "AMD",
     "listing_a": "1pc:223610",
-    "listing_b": "tms:100-000001504",
+    "listing_b": "tms:100-000000158",
     "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 3500X AM4 Tray",
     "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+    "match_text_b": "100-000000158 AMD Ryzen 5 3500X AM4 Tray"
   },
   {
     "score": 90,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:92772",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000001504",
+    "listing_a": "tms:100-000000158",
     "listing_b": "tms:100-000001905",
-    "title_a": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_a": "AMD Ryzen 5 3500X AM4 Tray",
     "title_b": "AMD Ryzen 5 5500F AM4 Tray",
-    "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
     "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
@@ -163,17 +130,6 @@
     "title_b": "כונן SSD חברת Kingston דגם NV3 Series 1TB 1024GB Gen4 6000MB\\s M.2 NVMe",
     "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
     "match_text_b": "SNV3S/1000G SSD Kingston NV3 Series 1TB 1024GB Gen4 6000MB s M.2 NVMe"
-  },
-  {
-    "score": 89,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "ivory:178270",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 5500 | תושבת AM4 | בעל 6 ליבות | אריזת Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 6 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 89,
@@ -251,83 +207,6 @@
     "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
     "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
     "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:155797",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:175540",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:92773",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 3500 AM4 Tray צבע שקוף",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "ivory:119039",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D Tray AM5",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000050",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 5 3500 AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000651",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 7 5800X3D AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000001084",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 7 9800X3D AM5 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 88,
@@ -1181,7 +1060,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3158,
+        "price": 3168,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1203,7 +1082,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2683,
+        "price": 2691,
         "alias_of": "1pc:216274"
       }
     ]
@@ -6656,6 +6535,29 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
+    "product_id": "model:cpu:265f-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:190072",
+        "vendor": "1pc",
+        "vendor_sku": "C265FT",
+        "title": "מעבד Intel Core Ultra 7 265F 1851 Tray",
+        "price": 1528
+      },
+      {
+        "listing_key": "tms:C265FT",
+        "vendor": "tms",
+        "vendor_sku": "C265FT",
+        "title": "Intel Core Ultra 7 265F / 1851 Tray",
+        "price": 1294
+      }
+    ],
+    "model_code": "265f"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
     "product_id": "model:cpu:285-tray",
     "vendor": "",
     "offers": [
@@ -6725,29 +6627,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:3500x-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:92772",
-        "vendor": "1pc",
-        "vendor_sku": "100-000000158",
-        "title": "מעבד AMD Ryzen 5 3500X AM4 Tray בצבע שחור",
-        "price": 325
-      },
-      {
-        "listing_key": "tms:100-000000158",
-        "vendor": "tms",
-        "vendor_sku": "100-000000158",
-        "title": "AMD Ryzen 5 3500X AM4 Tray",
-        "price": 233
-      }
-    ],
-    "model_code": "3500x"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:5500-tray",
     "vendor": "",
     "offers": [
@@ -6804,6 +6683,29 @@
       }
     ],
     "model_code": "5500f"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:5500x3d-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:215496",
+        "vendor": "1pc",
+        "vendor_sku": "100-000001504",
+        "title": "מעבד AMD Ryzen 5 5500X3D AM4 Tray",
+        "price": 974
+      },
+      {
+        "listing_key": "tms:100-000001504",
+        "vendor": "tms",
+        "vendor_sku": "100-000001504",
+        "title": "AMD Ryzen 5 5500X3D AM4 Tray",
+        "price": 893
+      }
+    ],
+    "model_code": "5500x3d"
   },
   {
     "kind": "identity_merge",
@@ -8137,6 +8039,29 @@
   {
     "kind": "identity_merge",
     "category": "memory",
+    "product_id": "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:KD5BGUA80-60A300G",
+        "vendor": "tms",
+        "vendor_sku": "KD5BGUA80-60A300G",
+        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
+        "price": 5364
+      },
+      {
+        "listing_key": "1pc:221536",
+        "vendor": "1pc",
+        "vendor_sku": "221536",
+        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
+        "price": 5479
+      }
+    ],
+    "model_code": "2x32gb-6000-cl30-cras-v"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "memory",
     "product_id": "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
     "vendor": "",
     "offers": [
@@ -9357,7 +9282,7 @@
         "vendor": "1pc",
         "vendor_sku": "CSK750DC-W",
         "title": "ספק כוח Antec CSK750DC 750W 80+ Bronze בצבע לבן",
-        "price": 278
+        "price": 285
       },
       {
         "listing_key": "tms:CSK750DC-W",
@@ -9721,7 +9646,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT2000T710SSD8",
         "title": "כונן SSD Crucial T710 2TB NVMe M.2 PCIe Gen5 בצבע שחור CT2000T710SSD8",
-        "price": 1593
+        "price": 1598
       },
       {
         "listing_key": "ivory:173788",
@@ -9943,7 +9868,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1000
+        "price": 1002
       },
       {
         "listing_key": "tms:49353",
@@ -9992,7 +9917,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2414
+        "price": 2422
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -12850,6 +12775,27 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:corei514600k-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:152181",
+        "vendor": "1pc",
+        "vendor_sku": "C14600KT",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 1155
+      }
+    ],
+    "model_code": "14600k",
+    "resolved": false,
+    "reason": "1pc:152181: the title beats its own vendor attribute",
+    "packaging_basis": {
+      "1pc:152181": "title_over_attribute"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:corei712700f",
     "vendor": "",
     "offers": [
@@ -15197,7 +15143,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5070EAGLEOC12GD",
         "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
-        "price": 4234
+        "price": 4310
       },
       {
         "listing_key": "tms:N5070EAGLEOC12GD",
@@ -15230,7 +15176,7 @@
         "vendor": "1pc",
         "vendor_sku": "N507TEAGLEOCICE16GD",
         "title": "כרטיס מסך Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G",
-        "price": 6554
+        "price": 6234
       },
       {
         "listing_key": "tms:N507TEAGLEOCICE16GD",
@@ -15351,6 +15297,13 @@
     "vendor": "",
     "offers": [
       {
+        "listing_key": "1pc:191775",
+        "vendor": "1pc",
+        "vendor_sku": "N5060EAGLEOCICE8GD",
+        "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC ICE 8G GV-N5060EAGLEOC",
+        "price": 2599
+      },
+      {
         "listing_key": "yahav:10598",
         "vendor": "yahav",
         "vendor_sku": "GV-N5060EAGLEOC-ICE-8GD",
@@ -15366,16 +15319,9 @@
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:5060-8g-8gd-eagle-geforce-gv-n5060eagle-oc-oc-rtx-8gb",
+    "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:199757",
-        "vendor": "1pc",
-        "vendor_sku": "N5060EAGLEOC8GD",
-        "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
-        "price": 2434
-      },
       {
         "listing_key": "tms:N5060EAGLEOC8GD",
         "vendor": "tms",
