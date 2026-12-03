@@ -111,6 +111,9 @@ def check_ivory_detail() -> None:
         expect("Ivory detail never guesses Eilat stock from regular stock", main.get("eilat_in_stock"), None)
         expect("same-night price is fresh at offer level", main.get("eilat_stale"), False)
         expect("partial Ivory detail coverage is not a fresh complete snapshot", states["ivory"]["state"], eilat.PARTIAL)
+        expect("Ivory fresh coverage measurement survives site export",
+               eilat.site_meta(states)["vendors"]["ivory"].get("measurements"),
+               {"listing_count": 1, "priced_count": 1, "fresh_price_count": 1, "detail_matches": 1})
         expect("an active partial Ivory source is not marked dropped",
                "dropped" in eilat.site_meta(states)["vendors"]["ivory"], False)
         expect("Ivory product details can't create Eilat-only listings", new, [])

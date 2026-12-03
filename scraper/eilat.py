@@ -303,10 +303,31 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
 NO_EILAT_STORE = ("1pc", "yahav")
 
 
+def tms_lookup_counts(rows: list[dict]) -> dict[str, int]:
+    fields = ("codes_reused", "codes_requested", "posts_avoided", "posts_planned")
+    counts = {}
+    for row in rows:
+        meta = row.get("vendor_meta") or {}
+        r = meta.get("eilat_stock_lookup") if isinstance(meta, dict) else None
+        if not isinstance(r, dict) or not all(type(r.get(key)) is int and r[key] >= 0 for key in fields):
+            continue
+        if r["posts_avoided"] + r["posts_planned"] != 1:
+            continue
+        if (r["posts_avoided"] != int(r["codes_requested"] == 0)
+                or r["codes_reused"] + r["codes_requested"] == 0):
+            continue
+        for key in fields:
+            counts[key] = counts.get(key, 0) + r[key]
+    return counts
+
+
 def site_meta(states: dict[str, dict]) -> dict:
     """meta.json `eilat`: per-vendor Eilat data state for the site."""
     vendors = {vendor: {"state": s.get("state", MISSING), "last_seen": s.get("last_seen")}
                for vendor, s in sorted(states.items())}
+    for vendor, state in states.items():
+        if "measurements" in state:
+            vendors[vendor]["measurements"] = state["measurements"]
     for vendor, reason in DROPPED.items():
         source = vendors.setdefault(vendor, {"state": MISSING, "last_seen": None})
         if source["state"] == MISSING:

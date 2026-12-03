@@ -12,6 +12,7 @@ from scrapy.http import HtmlResponse, TextResponse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from scraper.eilat import tms_lookup_counts
 from scraper.spiders.tms import CLARIS_AVAILABILITY_URL, TmsSpider
 from scraper.spiders.tms_eilat import TmsEilatSpider, load_regular_eilat_stock
 
@@ -68,6 +69,9 @@ class ReuseTests(unittest.TestCase):
             "Code": "region_only", "AvailabilityStatus": "out_of_stock",
             "BranchAvailability": [{"name": "אילת", "inStock": True}],
         }])))
+        self.assertEqual(tms_lookup_counts([*cached, extra]), {
+            "codes_reused": 2, "codes_requested": 1, "posts_avoided": 0, "posts_planned": 1,
+        })
         self.assertEqual([(i["price_ils"], i["in_stock"], i["channel"]) for i in (
             *cached, extra,
         )], [(100, False, "eilat"), (101, True, "eilat"), (102, True, "eilat")])
@@ -78,6 +82,9 @@ class ReuseTests(unittest.TestCase):
         item, = spider.parse(html(tile("SKU", 100), eilat=True), "cpu")
         self.assertIs(item["in_stock"], False)
         self.assertEqual(item["channel"], "eilat")
+        self.assertEqual(tms_lookup_counts([item]), {
+            "codes_reused": 1, "codes_requested": 0, "posts_avoided": 1, "posts_planned": 0,
+        })
 
     def test_loader_uses_only_recent_explicit_unambiguous_same_night_stock(self):
         night = "2026-12-03"

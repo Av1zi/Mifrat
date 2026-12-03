@@ -887,6 +887,11 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         found = find_latest_snapshot(source.spider, today)
         if found is None and not (inline or detail):
             states[vendor] = {"state": eilat.MISSING, "last_seen": None}
+            if vendor == "ivory":
+                states[vendor]["measurements"] = {
+                    "listing_count": len(vendor_listings), "priced_count": 0,
+                    "fresh_price_count": 0, "detail_matches": 0,
+                }
             print(f"[info] {source.spider}: no Eilat snapshot in the last "
                   f"{STALE_LOOKBACK_DAYS} days", file=sys.stderr)
             continue
@@ -918,6 +923,17 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             # absent item in a verified separate Eilat catalog crawl.
             result.state = eilat.PARTIAL
         states[vendor] = {"state": result.state, "last_seen": seen_day}
+        if vendor == "ivory":
+            priced = [listing for listing in vendor_listings if listing.get("eilat_price_ils") is not None]
+            states[vendor]["measurements"] = {
+                "listing_count": len(vendor_listings), "priced_count": len(priced),
+                "fresh_price_count": sum(not listing.get("eilat_stale") for listing in priced),
+                "detail_matches": sum(latest.get(key) is row for key, row in detail.items()),
+            }
+        elif vendor == "tms" and rows:
+            counts = eilat.tms_lookup_counts(rows)
+            if counts:
+                states[vendor]["measurements"] = {**counts, "snapshot_night": snapshot_date}
         eilat_only.extend(result.eilat_only)
         level = "warn" if result.state != eilat.FRESH else "ok"
         print(f"[{level}] {vendor} Eilat: {len(latest)} observations (inline={len(inline)}) "

@@ -98,6 +98,20 @@ class TmsEilatSpider(TmsSpider):
     def _cached_availability(self) -> dict[str, bool]:
         return self._regular_stock
 
+    def _partition_availability(self, pending):
+        cached, remaining = super()._partition_availability(pending)
+        if pending:
+            # Each category page previously scheduled exactly one widget POST.
+            # Carry counters on one existing row, even when no stock was cached.
+            representative = next(iter((cached or remaining).values()))[0]
+            representative.setdefault("vendor_meta", {})["eilat_stock_lookup"] = {
+                "codes_reused": len(cached),
+                "codes_requested": len(remaining),
+                "posts_avoided": int(not remaining),
+                "posts_planned": int(bool(remaining)),
+            }
+        return cached, remaining
+
     async def start(self):
         night = tonight()
         self._regular_stock = load_regular_eilat_stock(
