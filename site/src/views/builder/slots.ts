@@ -2,7 +2,7 @@ import { BUILD_SLOTS, type BuildSlot } from "../../build";
 import { formatPrice } from "../../format";
 import { buildFootNote, t, vendorLabel } from "../../i18n";
 import { icon } from "../../icons";
-import { bestRegionOffer, effectivePrice, eilatPrice, isEilatOnly, regionInStock, regionPrice } from "../../offers";
+import { bestRegionOffer, effectivePrice, eilatMissingPriceLabel, eilatPrice, eilatStock, isEilatOnly, regionPrice } from "../../offers";
 import { categoryHash, getRegion, MULTI_SLOTS, productHash } from "../../state";
 import type { Product } from "../../types";
 import { dealChip } from "../../ui/deal";
@@ -13,7 +13,7 @@ import { initialsOf, thumb } from "../../ui/thumb";
 import { vendorTag } from "../../ui/vendor";
 import { displayName, safeUrl } from "../../utils";
 import { chipText, pickColumns } from "../category/columns";
-import { buildTotal, type BuilderCtx } from "./parts";
+import { buildPricing, type BuilderCtx } from "./parts";
 
 const chooseHref = (slot: BuildSlot): string => categoryHash(slot.categories[0], { pick: slot.id });
 
@@ -31,7 +31,7 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
   const region = getRegion();
   const offer = bestRegionOffer(product, region);
   const price = regionPrice(product, region);
-  const inStock = region === "main" ? product.in_stock : regionInStock(product, region);
+  const inStock = region === "main" ? product.in_stock : eilatStock(product);
   const buy = offer ? safeUrl(offer.url) : null;
   const href = productHash(product.category, product.id);
   const name = displayName(product);
@@ -42,13 +42,13 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
       <a class="bt-part__thumb" href="${href}" tabindex="-1" aria-hidden="true">${thumb(product.thumb ?? product.image, initialsOf(product.brand, product.name), "sm")}</a>
       <span class="bt-part__text">
         <a class="bt-part__name" href="${href}" dir="auto">${name}</a>
-        <span class="bt-part__sub">${specs.length > 0 ? specs : product.brand ?? ""}${inStock || price === null ? "" : html` <span class="row__out">· ${t(lang, "outOfStock")}</span>`}</span>
+        <span class="bt-part__sub">${specs.length > 0 ? specs : product.brand ?? ""}${inStock === true || price === null ? "" : html` <span class="row__out">· ${t(lang, inStock === null ? "eilatStockUnknown" : "outOfStock")}</span>`}</span>
       </span>
     </td>
     <td class="bt-price">${price !== null
       ? html`${formatPrice(price, currency, lang)} ${dealChip(offer, currency, lang, { alignEnd: true })}${altPriceLine(effectivePrice(product), eilatPrice(product), isEilatOnly(product), region, currency, lang)}`
       : region === "eilat"
-        ? notInEilatLine(effectivePrice(product), currency, lang)
+        ? notInEilatLine(effectivePrice(product), currency, lang, eilatMissingPriceLabel(product))
         : html`${emptyValue(lang)}${altPriceLine(null, eilatPrice(product), isEilatOnly(product), region, currency, lang)}`}</td>
     <td class="bt-store">${offer ? vendorTag(offer.vendor) : ""}</td>
     <td class="bt-buy">${buy && price !== null && offer
@@ -81,6 +81,8 @@ export function slotsMarkup(ctx: BuilderCtx): Html {
   const { lang, currency } = ctx;
   const items = [...ctx.parts.values()].flat();
   const region = getRegion();
+  const pricing = buildPricing(ctx);
+  const total = pricing.incomplete && pricing.priced === 0 ? "—" : formatPrice(pricing.total, currency, lang);
   const stores = new Set(items.map((p) => bestRegionOffer(p, region)?.vendor).filter(Boolean)).size;
   return html`<section class="card card--flush build-table-card" aria-label="${t(lang, "builderTitle")}">
     <div class="table-wrap"><table class="table build-table">
@@ -95,7 +97,7 @@ export function slotsMarkup(ctx: BuilderCtx): Html {
       <tbody>${BUILD_SLOTS.map((slot) => slotRows(ctx, slot))}</tbody>
       <tfoot><tr>
         <td colspan="2" class="bt-note">${items.length > 0 ? buildFootNote(lang, items.length, stores) : t(lang, "buildEmptyNote")}</td>
-        <td class="bt-total"><span>${t(lang, "totalShort")}</span><b>${formatPrice(buildTotal(ctx), currency, lang)}</b></td>
+        <td class="bt-total"><span>${t(lang, pricing.incomplete ? "eilatSubtotal" : "totalShort")}</span><b>${total}</b></td>
         <td colspan="3" class="bt-foot-pad"></td>
       </tr></tfoot>
     </table></div>

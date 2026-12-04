@@ -66,7 +66,12 @@ export function altPriceLine(
 }
 
 /** Eilat mode, no Eilat price: the regular price muted, under "not sold in Eilat". */
-export function notInEilatLine(regular: number | null | undefined, currency: Currency, lang: Lang): Html {
+export function notInEilatLine(
+  regular: number | null | undefined,
+  currency: Currency,
+  lang: Lang,
+  label: "notInEilat" | "eilatPriceUnknown" | "eilatAvailabilityUnknown" = "notInEilat"
+): Html {
   const reg = positivePrice(regular);
-  return html`<span class="price-alt price-alt--none">${t(lang, "notInEilat")}${reg !== null ? html` · <bdi>${formatPrice(reg, currency, lang)}</bdi>` : ""}</span>`;
+  return html`<span class="price-alt price-alt--none">${t(lang, label)}${reg !== null ? html` · <bdi>${formatPrice(reg, currency, lang)}</bdi>` : ""}</span>`;
 }

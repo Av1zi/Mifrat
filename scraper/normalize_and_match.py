@@ -18,6 +18,7 @@ python -m scraper.normalize_and_match
 
 import io
 import json
+import os
 import re
 import sys
 from collections import Counter
@@ -594,6 +595,8 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
     # even when it was a 74x74 gallery thumb.
     image_index: dict[tuple[str, str], list[str]] = {}
     extra_index: dict[tuple[str, str], dict] = {}
+    ivory_skus = Counter(str(e.get("vendor_sku") or "").strip() for e in enriched
+                         if e.get("vendor_id") == "ivory")
     for vendor in vendors:
         norm = "onepc" if vendor in ("1pc", "onepc") else vendor
         vendor_key = norm
@@ -611,6 +614,10 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
                 if not isinstance(item, dict):
                     continue
                 sku = str(item.get("vendor_sku") or "").strip()
+                if vendor_key == "ivory":
+                    catalog_id = eilat.ivory_catalog_id(str(item.get("url") or ""))
+                    if catalog_id:
+                        sku = f"ivory:{catalog_id}"
                 specs = item.get("specs")
                 image_url = item.get("image_url")
                 extra = item.get("extra")
@@ -653,6 +660,14 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
         vendor_id = e.get("vendor_id")
         vendor_key = "onepc" if vendor_id in ("1pc", "onepc") else str(vendor_id or "")
         key = (vendor_key, sku)
+        if vendor_key == "ivory":
+            catalog_id = eilat.ivory_catalog_id(str(e.get("url") or ""))
+            if catalog_id:
+                exact_key = (vendor_key, f"ivory:{catalog_id}")
+                if ivory_skus[sku] != 1 or any(
+                    exact_key in index for index in (detail_index, image_index, extra_index)
+                ):
+                    key = exact_key
         detail_extra = extra_index.get(key)
         # KSP's uin is its listing key (history, saved builds); its detail
         # part number goes to `mpn` below, never over the uin.
@@ -904,9 +919,14 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             rows = []
         for row in rows:
             row.setdefault("vendor_id", vendor)
-        _, separate_stale = _snapshot_freshness(rows, snapshot_date, today)
+        if vendor == "tms":
+            separate_stale = snapshot_date != scrape_night(today).isoformat()
+        else:
+            _, separate_stale = _snapshot_freshness(rows, snapshot_date, today)
         for row in rows:
             row["_eilat_stale"] = separate_stale
+            if vendor == "tms":
+                row["_eilat_snapshot_night"] = snapshot_date
         latest = eilat.newest_rows([*detail.values(), *rows, *inline.values()],
                                   lambda row: row.get("listing_key") or listing_key(row))
         selected = list(latest.values())
@@ -914,10 +934,12 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         # Mixed-age observations must not label old prices/unknown absences
         # fresh just because some inline prices were captured tonight.
         is_stale = any(row.get("_eilat_stale", True) for row in selected)
+        run_id = eilat.tms_run_id(rows) if vendor == "tms" else None
+        paired = bool(run_id and run_id == main.get("tms_run") and snapshot_date == main.get("snapshot_date"))
         result = eilat.attach(
             vendor, vendor_listings, latest,
             eilat_stale=is_stale, main_stale=bool(main.get("stale", True)),
-            seen_day=seen_day, snapshot_day=snapshot_date)
+            seen_day=seen_day, snapshot_day=snapshot_date, paired=paired)
         if not rows and (detail or (inline and len(inline) < len(vendor_listings))):
             # Inline null/missing fields are unknown, unlike an explicitly
             # absent item in a verified separate Eilat catalog crawl.
@@ -938,7 +960,7 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         level = "warn" if result.state != eilat.FRESH else "ok"
         print(f"[{level}] {vendor} Eilat: {len(latest)} observations (inline={len(inline)}) "
               f"({result.state}, detail={len(detail)}); {result.matched} on regular listings, "
-              f"{len(result.eilat_only)} Eilat-only, "
+              f"{len(result.eilat_only)} unmatched regional listings, "
               f"{result.implausible} dropped as implausible")
     return eilat_only, states
 
@@ -974,6 +996,8 @@ def build_catalog(today: datetime):
         seen_day, is_stale = _snapshot_freshness(listings, snapshot_date, today)
         main_state["1pc" if vendor_spider_name == "onepc" else vendor_spider_name] = {
             "stale": is_stale, "snapshot_date": snapshot_date}
+        if vendor_spider_name == "tms":
+            main_state["tms"]["tms_run"] = eilat.tms_run_id(listings)
 
         for listing in listings:
             listing["last_seen"] = snapshot_date
@@ -1119,6 +1143,9 @@ def build_catalog(today: datetime):
     }
 
     catalog["source_listing_keys"] = sorted(source_listing_keys)
+    source_revision = os.environ.get("MIFRAT_CATALOG_SOURCE_REV")
+    if source_revision:
+        catalog["source_revision"] = source_revision
     from scraper.specs.resolution import reopen_uncertain
     reopen_uncertain(spec_report, identity_cases)
     return catalog, review_queue, spec_report

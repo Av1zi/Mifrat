@@ -5,6 +5,8 @@ import { product } from "./fixtures";
 import { html } from "../src/ui/html";
 import { buyBarMarkup, buyBoxMarkup, offersCard } from "../src/views/product/buybox";
 import { similarMarkup } from "../src/views/product/similar";
+import { bestRegionOffer, eilatMissingPriceLabel, eilatStock } from "../src/offers";
+import { buildPricing, type BuilderCtx } from "../src/views/builder/parts";
 
 const region = vi.hoisted(() => ({ value: "main" as Region }));
 vi.mock("../src/state", async (original) => ({
@@ -131,6 +133,49 @@ describe("Eilat price display", () => {
       }
     );
     expect(buyBarMarkup(absent, "en", "ILS").value).not.toContain("price-alt--eilat");
+  });
+
+  it("keeps a listed but unpriced Eilat offer and its own stock", () => {
+    region.value = "eilat";
+    const listed = {
+      ...p,
+      eilat_min_price: undefined,
+      offers: [{ ...offer, eilat_price: undefined, eilat_presence: true }],
+    };
+    expect(eilatMissingPriceLabel(listed)).toBe("eilatPriceUnknown");
+    expect(eilatStock(listed)).toBe(true);
+    expect(buyBoxMarkup(listed, "en", "ILS", false, html``, listed.name).value).toContain(
+      "Eilat price unavailable"
+    );
+    expect(offersCard(listed, "en", "ILS").value).toContain("In stock");
+    const unknown = { ...listed, offers: [{ ...listed.offers[0], eilat_in_stock: undefined }] };
+    expect(offersCard(unknown, "en", "ILS").value).toContain("Eilat stock unknown");
+  });
+
+  it("uses the regional listing link and ages saved negative observations", () => {
+    const alternate = { ...offer, eilat_price: 900, eilat_url: "https://tms.co.il/alternate" };
+    expect(bestRegionOffer({ ...p, eilat_alternates: [alternate] }, "eilat")?.url).toBe(
+      alternate.eilat_url
+    );
+    const absent = {
+      ...p,
+      offers: [
+        { ...offer, eilat_presence: false, eilat_fresh_until: Date.UTC(2020, 0, 1, 21) / 1000 },
+      ],
+    };
+    expect(eilatMissingPriceLabel(absent)).toBe("eilatAvailabilityUnknown");
+  });
+
+  it("marks a build with missing regional prices as incomplete", () => {
+    region.value = "eilat";
+    const unpriced = { ...p, eilat_min_price: undefined, offers: [] };
+    const ctx = {
+      parts: new Map([
+        ["cpu", [p]],
+        ["gpu", [unpriced]],
+      ]),
+    } as BuilderCtx;
+    expect(buildPricing(ctx)).toEqual({ total: 1000, incomplete: true, priced: 1 });
   });
 
   it("includes Eilat prices on similar product cards", () => {

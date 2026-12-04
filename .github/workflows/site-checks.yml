@@ -1,7 +1,6 @@
 name: site-checks
-# Code-quality gate for the frontend and the spec system. Deliberately separate
-# from normalize-and-deploy.yml, which only triggers on data/raw/** and so never
-# sees a code-only push or PR. Read-only: no secrets, no commits, no deploys.
+# Code and publish-set checks for pushes and PRs, separate from the production
+# normalize workflow. Read-only: no secrets, no commits, no deploys.
 #
 # Data paths are here too (Nov 2026): the deploy is a push to main, so the
 # committed publish set IS the site. 2026-11-01: a push that happened to touch
@@ -17,11 +16,20 @@ on:
   push:
     paths:
       - 'site/**'
+      - 'scraper/identity.py'
+      - 'scraper/matching.py'
       - 'scraper/specs/**'
+      - 'requirements.txt'
       - 'scripts/check_*.py'
       - 'scripts/run_checks.py'
       - 'scripts/scrape_window.py'
       - 'scraper/night.py'
+      - 'scraper/eilat.py'
+      - 'scraper/normalize_and_match.py'
+      - 'scraper/site_data.py'
+      - 'scraper/run_spider.py'
+      - 'scraper/crawl_outcome.py'
+      - 'scraper/make_detail_pending.py'
       - 'data/catalog.json'
       - 'data/site/**'
       - 'data/spec_gaps.json'
@@ -40,11 +48,20 @@ on:
   pull_request:
     paths:
       - 'site/**'
+      - 'scraper/identity.py'
+      - 'scraper/matching.py'
       - 'scraper/specs/**'
+      - 'requirements.txt'
       - 'scripts/check_*.py'
       - 'scripts/run_checks.py'
       - 'scripts/scrape_window.py'
       - 'scraper/night.py'
+      - 'scraper/eilat.py'
+      - 'scraper/normalize_and_match.py'
+      - 'scraper/site_data.py'
+      - 'scraper/run_spider.py'
+      - 'scraper/crawl_outcome.py'
+      - 'scraper/make_detail_pending.py'
       - 'data/catalog.json'
       - 'data/site/**'
       - 'data/spec_gaps.json'
@@ -110,6 +127,8 @@ jobs:
       - name: Lint
         # Installs the isolated ESLint toolchain in site/tools/lint on first use.
         run: npm run lint
+      - name: Formatting
+        run: npm run format:check
       - name: Unit tests
         run: npm test
       - name: Build

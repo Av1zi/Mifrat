@@ -6,8 +6,11 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
-from scrapy import Request
+from scrapy import Request, signals
+from scrapy.crawler import CrawlerProcess
+from scrapy.exceptions import IgnoreRequest
 from scrapy.http import HtmlResponse, TextResponse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -31,7 +34,9 @@ def tile(code: str, price: int) -> str:
 
 
 def html(tiles: str, *, eilat: bool = False) -> HtmlResponse:
-    page = f'<html><body class="{"eilat" if eilat else "main"}">{tiles}</body></html>'
+    count = tiles.count('class="product-card"')
+    footer = f"מציג 1 - {count} מתוך {count} (1 עמודים)"
+    page = f'<html><body class="{"eilat" if eilat else "main"}">{tiles}<footer>{footer}</footer></body></html>'
     return HtmlResponse("https://tms.co.il/test", body=page.encode(), encoding="utf-8")
 
 
@@ -40,10 +45,71 @@ def claris_response(request: Request, rows: list[dict]) -> TextResponse:
                         body=json.dumps({"productsData": rows}).encode(), encoding="utf-8")
 
 
+class FixtureTransport:
+    def process_request(self, request):
+        if request.method == "POST":
+            if request.headers.get("Referer", b"").endswith(b"page=2"):
+                raise IgnoreRequest("fixture widget timeout")
+            return claris_response(request, [
+                {"Code": "SHARED", "AvailabilityStatus": "in_stock"},
+                {"Code": "SHARED", "AvailabilityStatus": "out_of_stock"},
+            ])
+        end = 2 if "page=2" in request.url else 1
+        if end == 2 and "lost" in request.url:
+            raise IgnoreRequest("fixture category timeout")
+        code = "FIRST" if end == 1 or "repeat" in request.url else "SECOND"
+        body = tile(code, 100).replace(f'data-claris-code="{code}"', 'data-claris-code="SHARED"')
+        if "wrong-mode" in request.url:
+            body = f'<body class="eilat">{body}</body>'
+        body += f'<footer>מציג {end} - {end} מתוך 2 (2 עמודים)</footer>'
+        return HtmlResponse(request.url, body=body.encode(), request=request, encoding="utf-8")
+
+
+class FixtureTms(TmsSpider):
+    custom_settings = {
+        **TmsSpider.custom_settings,
+        "DOWNLOADER_MIDDLEWARES": {"__main__.FixtureTransport": 940},
+        "ROBOTSTXT_OBEY": False, "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False,
+        "TELNETCONSOLE_ENABLED": False, "LOG_LEVEL": "ERROR",
+    }
+
+    def start_requests(self):
+        yield self._category_request(f"https://tms.co.il/{self.category}", "cpu")
+
+
 class ReuseTests(unittest.TestCase):
+    def test_scrapy_keeps_both_pages_when_widget_requests_have_identical_bodies(self):
+        from scrapy.settings import Settings
+        from scraper.crawl_outcome import outcome
+        from scraper.settings import TWISTED_REACTOR
+
+        process = CrawlerProcess(Settings({"TWISTED_REACTOR": TWISTED_REACTOR, "LOG_ENABLED": False}))
+        good = process.create_crawler(FixtureTms)
+        repeated = process.create_crawler(FixtureTms)
+        lost = process.create_crawler(FixtureTms)
+        wrong_mode = process.create_crawler(FixtureTms)
+        items = []
+
+        def record(item):
+            items.append(item)
+
+        good.signals.connect(record, signal=signals.item_scraped, weak=False)
+        process.crawl(good, category="unique")
+        process.crawl(repeated, category="repeat")
+        process.crawl(lost, category="lost")
+        process.crawl(wrong_mode, category="wrong-mode")
+        process.start(install_signal_handlers=False)
+        self.assertEqual({item["vendor_sku"] for item in items}, {"FIRST", "SECOND"})
+        self.assertTrue(all(item["in_stock"] is None for item in items))
+        self.assertEqual(good.stats.get_value("downloader/request_method_count/POST"), 2)
+        self.assertEqual(outcome(good.stats.get_stats(), len(items)), "ok")
+        self.assertEqual(outcome(repeated.stats.get_stats(), 1), "partial")
+        self.assertEqual(outcome(lost.stats.get_stats(), 1), "partial")
+        self.assertEqual(outcome(wrong_mode.stats.get_stats(), 0), "partial")
+
     def test_regular_records_branch_bool_separately_from_regular_stock(self):
         spider = TmsSpider()
-        request, = spider.parse(html(tile("XN", 118)), "cpu")
+        request, = spider._parse_page(html(tile("XN", 118)), "cpu")
         items = list(spider.parse_availability(claris_response(request, [{
             "Code": "xn", "AvailabilityStatus": "in_stock", "BranchAvailability": [
                 {"name": "נתניה", "inStock": True}, {"name": "אילת", "inStock": False},
@@ -51,60 +117,89 @@ class ReuseTests(unittest.TestCase):
         }])))
         self.assertEqual(items[0]["price_ils"], 118)
         self.assertIs(items[0]["in_stock"], True)
-        self.assertEqual(items[0]["vendor_meta"]["claris_eilat_stock"], {
-            "code": "XN", "in_stock": False,
-        })
+        stock = items[0]["vendor_meta"]["claris_eilat_stock"]
+        self.assertEqual((stock["code"], stock["in_stock"]), ("XN", False))
+        self.assertIsNotNone(datetime.fromisoformat(stock["observed_at"]).tzinfo)
 
-    def test_eilat_only_uncached_code_hits_claris(self):
+    def test_partial_cache_uses_the_existing_direct_page_request(self):
         spider = TmsEilatSpider()
-        spider._regular_stock = {"CACHE_F": False, "CACHE_T": True}
-        out = list(spider.parse(html(
+        spider._reuse = True
+        now = datetime.now(timezone.utc)
+        spider._regular_stock = {"CACHE_F": (False, now, "CACHE_F"), "CACHE_T": (True, now, "CACHE_T")}
+        out = list(spider._parse_page(html(
             tile("CACHE_F", 100) + tile("CACHE_T", 101) + tile("REGION_ONLY", 102), eilat=True
         ), "cpu"))
         req, = (o for o in out if isinstance(o, Request))
         self.assertEqual(req.url, CLARIS_AVAILABILITY_URL)
-        self.assertEqual(json.loads(req.body), {"models": ["REGION_ONLY"]})
-        cached = [o for o in out if not isinstance(o, Request)]
-        extra, = list(spider.parse_availability(claris_response(req, [{
+        self.assertEqual(json.loads(req.body), {"models": ["CACHE_F", "CACHE_T", "REGION_ONLY"]})
+        items = list(spider.parse_availability(claris_response(req, [{
             "Code": "region_only", "AvailabilityStatus": "out_of_stock",
             "BranchAvailability": [{"name": "אילת", "inStock": True}],
         }])))
-        self.assertEqual(tms_lookup_counts([*cached, extra]), {
-            "codes_reused": 2, "codes_requested": 1, "posts_avoided": 0, "posts_planned": 1,
+        self.assertEqual(tms_lookup_counts(items), {
+            "codes_reused": 0, "codes_requested": 3, "posts_avoided": 0, "posts_planned": 1,
+            "eligible_posts": 0, "control_posts": 0, "compared": 0, "disagreed": 0, "direct_unknown": 2,
         })
         self.assertEqual([(i["price_ils"], i["in_stock"], i["channel"]) for i in (
-            *cached, extra,
-        )], [(100, False, "eilat"), (101, True, "eilat"), (102, True, "eilat")])
+            *items,
+        )], [(100, None, "eilat"), (101, None, "eilat"), (102, True, "eilat")])
 
     def test_fully_cached_page_makes_no_claris_post(self):
         spider = TmsEilatSpider()
-        spider._regular_stock = {"SKU": False}
-        item, = spider.parse(html(tile("SKU", 100), eilat=True), "cpu")
+        spider._regular_stock = {"SKU": (False, datetime.now(timezone.utc), "SKU")}
+        spider._reuse = True
+        with patch("scraper.spiders.tms_eilat.sha256") as digest:
+            digest.return_value.digest.return_value = b"\xff"
+            item, = spider._parse_page(html(tile("SKU", 100), eilat=True), "cpu")
         self.assertIs(item["in_stock"], False)
         self.assertEqual(item["channel"], "eilat")
         self.assertEqual(tms_lookup_counts([item]), {
             "codes_reused": 1, "codes_requested": 0, "posts_avoided": 1, "posts_planned": 0,
+            "eligible_posts": 1, "control_posts": 0,
         })
+
+    def test_control_disagreement_invalidates_a_run_that_already_reused_stock(self):
+        spider = TmsEilatSpider()
+        now = datetime.now(timezone.utc)
+        spider._regular_stock = {"A": (True, now, "A"), "B": (True, now, "B")}
+        spider._reuse = True
+        with patch("scraper.spiders.tms_eilat.sha256") as digest:
+            digest.return_value.digest.return_value = b"\xff"
+            first, = spider._parse_page(html(tile("A", 100), eilat=True), "cpu")
+            self.assertIs(first["in_stock"], True)
+            self.assertFalse(spider._incomplete)
+            digest.return_value.digest.return_value = b"\x00"
+            other = html(tile("B", 100), eilat=True).replace(url="https://tms.co.il/other")
+            request, = spider._parse_page(other, "cpu")
+        direct, = spider.parse_availability(claris_response(request, [{
+            "Code": "B", "BranchAvailability": [{"name": "אילת", "inStock": False}],
+        }]))
+        self.assertIs(direct["in_stock"], False)
+        self.assertTrue(spider._incomplete)
+        self.assertFalse(spider._reuse)
 
     def test_loader_uses_only_recent_explicit_unambiguous_same_night_stock(self):
         night = "2026-12-03"
         now = datetime(2026, 12, 3, 3, tzinfo=timezone.utc)
 
-        def row(key, value, stamp="2026-12-03T02:00:00Z", **kwargs):
-            return {"vendor_id": "tms", "scraped_at": stamp, "vendor_meta": {
-                "claris_eilat_stock": {"code": key, "in_stock": value},
+        def row(key, value, stamp="2026-12-03T02:45:00Z", **kwargs):
+            return {"vendor_id": "tms", "vendor_sku": key.strip().upper(), "vendor_meta": {
+                "tms_run": "run",
+                "claris_eilat_stock": {"code": key, "in_stock": value, "observed_at": stamp},
             }, **kwargs}
 
-        rows = [row(" A ", False), row("b", True, "2026-12-02T23:15:00Z"),
+        rows = [row(" A ", False), row("b", True, "2026-12-03T02:31:00Z"),
                 row("C", "true"), row("D", True, "2026-12-02T20:59:00Z"),
                 row("E", True, "2026-12-03T03:01:00Z"), row("F", True, channel="eilat"),
                 row("G", True), row("g", False), row("H", True, "2026-12-03T00:00:00"),
-                {"vendor_id": "tms", "in_stock": True, "scraped_at": "2026-12-03T00:00:00Z"}]
+                {"vendor_id": "tms", "in_stock": True, "vendor_meta": {"tms_run": "run"}}]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "tms.jsonl"
-            self.assertEqual(load_regular_eilat_stock(path, night, now), {})
+            self.assertEqual(load_regular_eilat_stock(path, night, now, "run"), {})
             path.write_text("invalid json\n" + "\n".join(map(json.dumps, rows)), encoding="utf-8")
-            self.assertEqual(load_regular_eilat_stock(path, night, now), {"A": False, "B": True})
+            loaded = load_regular_eilat_stock(path, night, now, "run")
+            self.assertEqual({key: stock for key, (stock, _, _) in loaded.items()}, {"A": False, "B": True})
+            self.assertEqual(load_regular_eilat_stock(path, night, now, "other"), {})
 
 
 if __name__ == "__main__":

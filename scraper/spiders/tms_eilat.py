@@ -10,8 +10,8 @@ regular items were missing. So this spider reuses the TMS listing parser
 
 Stock: the Claris availability call TMS's own widget makes lists every
 branch; the Eilat branch's `inStock` is the Eilat stock (the regular spider
-reads the network-wide status). Reuse explicit Eilat branch stock already
-observed in this night's regular pass; ask the widget only for missing codes.
+reads the network-wide status). Compare explicit Eilat branch stock observed
+in the regular pass with direct results before opting into page-level reuse.
 
 Home IP, same rules and headers as spiders/tms.py (robots obeyed; `?eilat=1`
 and `&page=N` are allowed). The first page of each category carries
@@ -23,20 +23,17 @@ never written as Eilat prices.
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-from scraper.eilat import EILAT_CHANNEL
-from scraper.items import ListingItem
 from scraper.night import scrape_night, tonight
-from scraper.spiders.tms import START_CATEGORIES, TmsSpider, eilat_branch_stock as eilat_branch_stock
-
-import scrapy
-from scrapy.exceptions import CloseSpider
+from scraper.spiders.tms import TmsSpider, eilat_branch_stock as eilat_branch_stock
 
 REGULAR_DATA = Path(__file__).resolve().parents[2] / "data" / "raw"
-MAX_STOCK_AGE = timedelta(hours=6)
+MAX_STOCK_AGE = timedelta(minutes=30)
 
 
 def eilat_url(url: str) -> str:
@@ -47,13 +44,17 @@ def eilat_url(url: str) -> str:
     return urlunparse(parsed._replace(query=urlencode(query, doseq=True)))
 
 
-def load_regular_eilat_stock(path: Path, night: str, now: datetime) -> dict[str, bool]:
+def load_regular_eilat_stock(
+    path: Path, night: str, now: datetime, run_id: str | None,
+) -> dict[str, tuple[bool, datetime, str]]:
     """Reuse branch-specific stock from the same short run window, if present.
 
     No network request is needed for those codes. Missing, malformed or
     conflicting metadata leaves the original regional availability lookup on.
     """
-    known: dict[str, bool] = {}
+    if not run_id:
+        return {}
+    known: dict[str, tuple[bool, datetime, str]] = {}
     conflicts: set[str] = set()
     try:
         with path.open(encoding="utf-8") as stream:
@@ -63,20 +64,31 @@ def load_regular_eilat_stock(path: Path, night: str, now: datetime) -> dict[str,
                     if (row.get("vendor_id") != "tms" or
                             (row.get("channel") or "main") != "main"):
                         continue
-                    stamp = datetime.fromisoformat(row["scraped_at"])
+                    meta = row.get("vendor_meta") or {}
+                    if meta.get("tms_run") != run_id:
+                        return {}
+                    observation = meta.get("claris_eilat_stock") or {}
+                    stamp = datetime.fromisoformat(observation["observed_at"])
                     if (stamp.tzinfo is None or scrape_night(stamp).isoformat() != night or
                             not timedelta() <= now - stamp <= MAX_STOCK_AGE):
                         continue
-                    observation = (row.get("vendor_meta") or {}).get("claris_eilat_stock") or {}
                     code = TmsSpider._claris_key(observation.get("code"))
                     stock = observation.get("in_stock")
+                    sku = row.get("vendor_sku")
                 except (AttributeError, KeyError, ValueError, TypeError):
                     continue
-                if not code or type(stock) is not bool:
+                if not code or not isinstance(sku, str) or not sku:
                     continue
-                if code in known and known[code] != stock:
+                if stock is None:
                     conflicts.add(code)
-                known[code] = stock
+                if type(stock) is not bool:
+                    continue
+                if code in known:
+                    if known[code][0] != stock or known[code][2] != sku:
+                        conflicts.add(code)
+                    if known[code][1] >= stamp:
+                        continue
+                known[code] = stock, stamp, sku
     except (OSError, UnicodeError):
         return {}
     return {code: stock for code, stock in known.items() if code not in conflicts}
@@ -90,58 +102,78 @@ def in_eilat_mode(response) -> bool:
 class TmsEilatSpider(TmsSpider):
     name = "tms_eilat"
     capture_eilat_stock = False
+    region = "eilat"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self._regular_stock: dict[str, bool] = {}
+        self._regular_stock: dict[str, tuple[bool, datetime, str]] = {}
+        self._reuse = os.environ.get("MIFRAT_TMS_STOCK_MODE") == "reuse"
+        self._reused_pages = 0
 
-    def _cached_availability(self) -> dict[str, bool]:
-        return self._regular_stock
+    def _cached_availability(self, pending) -> dict[str, bool]:
+        now = datetime.now(timezone.utc)
+        known = {}
+        for code, items in pending.items():
+            if code in self._regular_stock:
+                stock, stamp, sku = self._regular_stock[code]
+                if timedelta() <= now - stamp <= MAX_STOCK_AGE and all(
+                    item.get("vendor_sku") == sku for item in items
+                ):
+                    known[code] = stock
+        return known
 
-    def _partition_availability(self, pending):
-        cached, remaining = super()._partition_availability(pending)
-        if pending:
-            # Each category page previously scheduled exactly one widget POST.
-            # Carry counters on one existing row, even when no stock was cached.
-            representative = next(iter((cached or remaining).values()))[0]
-            representative.setdefault("vendor_meta", {})["eilat_stock_lookup"] = {
-                "codes_reused": len(cached),
-                "codes_requested": len(remaining),
-                "posts_avoided": int(not remaining),
-                "posts_planned": int(bool(remaining)),
-            }
-        return cached, remaining
+    def _partition_availability(self, pending, page_url):
+        if not pending:
+            return {}, pending, {}
+        cached = self._cached_availability(pending)
+        eligible = pending.keys() <= cached.keys()
+        # Rotate direct controls by night. They replace an ordinary page POST
+        # within the original budget, including on wholly reusable pages.
+        control = sha256(f"{tonight()}|{page_url}".encode()).digest()[0] < 64
+        reuse = self._reuse and eligible and not control
+        self._reused_pages += int(reuse)
+        representative = next(iter(pending.values()))[0]
+        representative.setdefault("vendor_meta", {})["eilat_stock_lookup"] = {
+            "codes_reused": len(pending) if reuse else 0,
+            "codes_requested": 0 if reuse else len(pending),
+            "posts_avoided": int(reuse),
+            "posts_planned": int(not reuse),
+            "eligible_posts": int(eligible),
+            "control_posts": int(eligible and not reuse),
+        }
+        return (pending, {}, cached) if reuse else ({}, pending, {})
 
-    async def start(self):
+    def start_requests(self):
         night = tonight()
         self._regular_stock = load_regular_eilat_stock(
-            REGULAR_DATA / night / "tms.jsonl", night, datetime.now(timezone.utc),
+            REGULAR_DATA / night / "tms.jsonl", night, datetime.now(timezone.utc), self._run_id,
         )
         if self._regular_stock:
             self.logger.info("[tms_eilat] reusing %d observed branch stock results",
                              len(self._regular_stock))
-        for category_guess, url in START_CATEGORIES:
-            yield scrapy.Request(
-                eilat_url(url),
-                callback=self.parse,
-                cb_kwargs={"category_guess": category_guess},
-            )
+        yield from super().start_requests()
 
-    def parse(self, response, category_guess):
-        if response.status not in (403, 429) and not in_eilat_mode(response):
-            self.logger.error("[tms_eilat] %s is not in Eilat mode - stopping", response.url)
-            raise CloseSpider("tms_eilat: page not in Eilat mode")
-        for out in super().parse(response, category_guess):
-            if isinstance(out, scrapy.Request) and out.callback == self.parse:
-                out = out.replace(url=eilat_url(out.url))
-            elif isinstance(out, ListingItem):
-                out["channel"] = EILAT_CHANNEL
-            yield out
+    def _mode_url(self, url):
+        return eilat_url(url)
 
-    def _yield_pending(self, pending, stock_by_code):
-        for item in super()._yield_pending(pending, stock_by_code):
-            item["channel"] = EILAT_CHANNEL
-            yield item
+    def _record_direct_stock(self, pending, stock_by_code):
+        metrics = next(iter(pending.values()))[0].get("vendor_meta", {}).get("eilat_stock_lookup")
+        if metrics is None:
+            return
+        cached = self._cached_availability(pending)
+        shared = pending.keys() & cached.keys()
+        metrics["compared"] = sum(type(stock_by_code.get(code)) is bool for code in shared)
+        metrics["disagreed"] = sum(code in stock_by_code and type(stock_by_code[code]) is bool
+                                   and stock_by_code[code] != cached[code] for code in shared)
+        metrics["direct_unknown"] = sum(stock_by_code.get(code) is None for code in shared)
+        if metrics["disagreed"]:
+            if getattr(self, "crawler", None) is not None:
+                self.crawler.stats.inc_value("tms/stock_disagreements", metrics["disagreed"])
+            self._reuse = False
+            if self._reused_pages:
+                # Earlier reused results no longer have sufficient evidence
+                # for this run. The runner keeps the last validated snapshot.
+                self._incomplete = True
 
     @staticmethod
     def _stock_from_row(row):

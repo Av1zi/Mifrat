@@ -42,6 +42,10 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+try:
+    from scraper.eilat import ivory_catalog_id
+except ModuleNotFoundError:
+    from eilat import ivory_catalog_id
 
 # Plonter dropped 2026-09-29 (see decisions.md) — no new plonter detail is
 # queued or marked. Explicit `plonter` args still work (no validation against
@@ -207,7 +211,15 @@ def _load_ledger(v: str) -> set:
     return set(json.loads(p.read_text(encoding="utf-8")))
 
 
-def _usable_spec_skus(v: str) -> set:
+def _detail_key(v: str, item: dict) -> str:
+    if v == "ivory":
+        catalog_id = ivory_catalog_id(str(item.get("url") or ""))
+        if catalog_id:
+            return f"ivory:{catalog_id}"
+    return str(item.get("vendor_sku") or "").strip()
+
+
+def _usable_spec_keys(v: str) -> set:
     """vendor_skus in the CURRENT detail file that still carry usable specs.
 
     The ledger means "we scraped this SKU's specs once"; the detail file is the
@@ -219,10 +231,20 @@ def _usable_spec_skus(v: str) -> set:
     """
     skus: set[str] = set()
     for item in _load_jsonl(_detail(v)):
-        sku = str(item.get("vendor_sku") or "").strip()
-        if sku and _usable_specs(item.get("specs")):
-            skus.add(sku)
+        key = _detail_key(v, item)
+        if key and _usable_specs(item.get("specs")):
+            skus.add(key)
     return skus
+
+
+def _ivory_spec_keys_with_legacy(listings: list[dict], keys: set[str]) -> set[str]:
+    """Use barcode-only spec history when it maps to a single current catalog ID."""
+    catalog_ids: dict[str, set[str]] = {}
+    for item in listings:
+        sku = str(item.get("vendor_sku") or "").strip()
+        if sku and sku in keys:
+            catalog_ids.setdefault(sku, set()).add(_detail_key("ivory", item))
+    return keys | {next(iter(ids)) for ids in catalog_ids.values() if len(ids) == 1}
 
 
 def _ksp_alone_priorities() -> dict[tuple[str, str], int]:
@@ -256,19 +278,23 @@ def make(vendors: list, limit: int | None) -> None:
             priorities[key] = priorities.get(key, 0) + score
     for v in vendors:
         done = _load_ledger(v)
-        have_specs = _usable_spec_skus(v)
+        have_specs = _usable_spec_keys(v)
+        listings = _load_jsonl(_listing(v))
+        if v == "ivory":
+            have_specs = _ivory_spec_keys_with_legacy(listings, have_specs)
         pending, seen = [], set()
         requeued = 0
-        for item in _load_jsonl(_listing(v)):
+        for item in listings:
             sku = item.get("vendor_sku")
             url = item.get("url")
-            if not sku or not url or sku in seen:
+            key = _detail_key(v, item)
+            if not sku or not url or key in seen:
                 continue
-            seen.add(sku)
+            seen.add(key)
             # Ledger-marked AND still on disk with usable specs = done.
             # Anything else is pending, including a ledger entry whose specs
             # are missing from the current detail file (re-queued below).
-            if sku in done and sku in have_specs:
+            if sku in done and key in have_specs:
                 continue
             if sku in done:
                 requeued += 1
@@ -349,7 +375,11 @@ def _prune_pending(v: str, done: set) -> int:
         return 0
     if not isinstance(rows, list):
         return 0
-    keep = [r for r in rows if str((r or {}).get("vendor_sku") or "") not in done]
+    if v == "ivory":
+        known_specs = _ivory_spec_keys_with_legacy(_load_jsonl(_listing(v)), _usable_spec_keys(v))
+        keep = [r for r in rows if _detail_key(v, r or {}) not in known_specs]
+    else:
+        keep = [r for r in rows if str((r or {}).get("vendor_sku") or "") not in done]
     if len(keep) != len(rows):
         path.write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(rows) - len(keep)

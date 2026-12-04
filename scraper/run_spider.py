@@ -111,13 +111,21 @@ def main():
     items = int(stats.get("item_scraped_count", 0))
     result = outcome(stats, items)
     metrics = {}
-    if spider_name in {"onepc", "ivory", "yahav"}:
+    if spider_name in {"tms", "tms_eilat", "onepc", "ivory", "yahav"}:
         metrics = {
             "http_requests": stats.get("downloader/request_count", 0),
             "http_posts": stats.get("downloader/request_method_count/POST", 0),
             "http_retries": stats.get("retry/count", 0),
             "http_errors": stats.get("downloader/exception_count", 0),
         }
+    if spider_name in {"tms", "tms_eilat"}:
+        metrics.update({
+            "expected_pages": stats.get("tms/expected_pages", 0),
+            "parsed_pages": stats.get("tms/parsed_pages", 0),
+            "stock_disagreements": stats.get("tms/stock_disagreements", 0),
+            "run_id": os.environ.get("MIFRAT_TMS_RUN_ID", ""),
+        })
+    elif spider_name in {"onepc", "ivory", "yahav"}:
         metrics.update({
             "expected_sections": stats.get("crawl/expected_sections", 0),
             "completed_sections": stats.get("crawl/completed_sections", 0),

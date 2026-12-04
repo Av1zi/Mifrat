@@ -3,7 +3,7 @@ import { COMPARE_MAX, getCompare, removeCompare } from "../compare";
 import { formatPrice } from "../format";
 import { attributeLabel, categoryLabel, specGroupLabel, t, vendorsCount } from "../i18n";
 import { icon } from "../icons";
-import { bestRegionOffer, isEilatOnly, regionInStock, regionMinPrice, regionOffers } from "../offers";
+import { bestRegionOffer, eilatMissingPriceLabel, eilatStock, isEilatOnly, regionMinPrice, regionOffers } from "../offers";
 import { displaySpecFields, formatSpecValue, specApplies, specFieldMap, specValue } from "../specs";
 import { categoriesHash, categoryHash, compareHash, getRegion, productHash, replaceRoute, savedHash } from "../state";
 import { setPageTitle } from "../titles";
@@ -85,7 +85,7 @@ function overviewRows(items: Product[], lang: Lang, currency: Currency, pad: Htm
   const known = prices.filter((price): price is number => price !== null);
   const lowest = known.length > 1 && new Set(known).size > 1 ? Math.min(...known) : null;
   const differs = (values: unknown[]): string => (new Set(values).size > 1 ? "is-diff" : "");
-  const stock = items.map((p) => (region === "main" ? p.in_stock : regionInStock(p, region)));
+  const stock = items.map((p) => (region === "main" ? p.in_stock : eilatStock(p)));
   const vendors = items.map((p) => new Set(regionOffers(p, region).map((o) => o.vendor)).size);
   const range = (p: Product): Html => {
     const all = regionOffers(p, region).map((o) => positivePrice(o.price)).filter((n): n is number => n !== null);
@@ -95,10 +95,10 @@ function overviewRows(items: Product[], lang: Lang, currency: Currency, pad: Htm
     return html`<bdi dir="ltr">${lo === hi ? formatPrice(lo, currency, lang) : `${formatPrice(lo, currency, lang)} – ${formatPrice(hi, currency, lang)}`}</bdi>`;
   };
   return html`
-    <tr class="${differs(prices)}"><th scope="row">${t(lang, "cheapest")}</th>${items.map((_p, i) => html`<td class="${prices[i] !== null && prices[i] === lowest ? "is-best" : ""}">${prices[i] === null && region === "eilat" ? t(lang, "notInEilat") : priceCell(prices[i], currency, lang)}</td>`)}${pad}</tr>
+    <tr class="${differs(prices)}"><th scope="row">${t(lang, "cheapest")}</th>${items.map((p, i) => html`<td class="${prices[i] !== null && prices[i] === lowest ? "is-best" : ""}">${prices[i] === null && region === "eilat" ? t(lang, eilatMissingPriceLabel(p)) : priceCell(prices[i], currency, lang)}</td>`)}${pad}</tr>
     <tr><th scope="row">${t(lang, "priceRangeLabel")}</th>${items.map((p) => html`<td>${range(p)}</td>`)}${pad}</tr>
     <tr class="${differs(vendors)}"><th scope="row">${t(lang, "storesHeading")}</th>${vendors.map((n) => html`<td>${vendorsCount(lang, n)}</td>`)}${pad}</tr>
-    <tr class="${differs(stock)}"><th scope="row">${t(lang, "availability")}</th>${stock.map((on) => html`<td><span class="stock"><span class="status-dot ${on ? "status-dot--ok" : "status-dot--err"}" aria-hidden="true"></span>${on ? t(lang, "inStock") : t(lang, "outOfStock")}</span></td>`)}${pad}</tr>`;
+    <tr class="${differs(stock)}"><th scope="row">${t(lang, "availability")}</th>${stock.map((on) => html`<td><span class="stock">${on === null ? t(lang, "eilatStockUnknown") : html`<span class="status-dot ${on ? "status-dot--ok" : "status-dot--err"}" aria-hidden="true"></span>${t(lang, on ? "inStock" : "outOfStock")}`}</span></td>`)}${pad}</tr>`;
 }
 
 function tableMarkup(items: Product[], category: string, lang: Lang, currency: Currency, onlyDiffs: boolean): Html {

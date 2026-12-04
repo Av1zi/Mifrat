@@ -71,24 +71,30 @@ def check_ivory_detail() -> None:
     from scraper.normalize_and_match import _attach_eilat
 
     markup = (FIXTURES / "ivory_product_prices.html").read_bytes()
-    sku = "109936"
-    url = f"https://www.ivory.co.il/catalog.php?id={sku}"
-    request = Request(url, meta={"vendor_sku": sku})
+    catalog_id = "109936"
+    sku = "4710000000000"
+    url = f"https://www.ivory.co.il/catalog.php?id={catalog_id}"
+    request = Request(url, meta={"vendor_sku": sku, "ivory_catalog_id": catalog_id})
 
     def response(body=markup):
         return HtmlResponse(url, body=body, request=request, encoding="utf-8")
 
     want = {"price_ils": 114, "regular_price_ils": 135}
     expect("Ivory normal PDP supplies both displayed prices",
-           ivory_detail_eilat_price(response(), sku), want)
+           ivory_detail_eilat_price(response(), catalog_id), want)
     item = dict(next(IvoryDetailSpider().parse_detail(response())))
     expect("Ivory ordinary detail item keeps observed prices",
            item.get("extra"), {"eilat_listing_price": want})
-    expect("Ivory wrong SKU rejected", ivory_detail_eilat_price(response(), "1"), None)
+    slug_response = response(markup + b'<div id="panel2"><li><div>Model</div><div>Fixture</div></li></div>')
+    slug_response = slug_response.replace(url="https://www.ivory.co.il/example-product.html")
+    slug_item = dict(next(IvoryDetailSpider().parse_detail(slug_response)))
+    expect("Ivory SEO redirect preserves ordinary specs", slug_item.get("specs", {}).get("Model"), "Fixture")
+    expect("Ivory SEO redirect does not verify an Eilat price", slug_item.get("extra"), None)
+    expect("Ivory wrong catalog ID rejected", ivory_detail_eilat_price(response(), "1"), None)
     expect("missing current price never uses unrelated amount",
-           ivory_detail_eilat_price(response(markup.replace(b"priceforeilat", b"other")), sku), None)
+           ivory_detail_eilat_price(response(markup.replace(b"priceforeilat", b"other")), catalog_id), None)
     expect("ambiguous Eilat amount rejected",
-           ivory_detail_eilat_price(response(markup.replace(b"114 ", b"114-119 ")), sku), None)
+           ivory_detail_eilat_price(response(markup.replace(b"114 ", b"114-119 ")), catalog_id), None)
 
     now = datetime(2026, 12, 3, 11, tzinfo=timezone.utc)
     main = listing("ivory", sku, 135, url)
@@ -103,6 +109,9 @@ def check_ivory_detail() -> None:
             path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
 
         put([detail])
+        sibling = listing("ivory", sku, 135, "https://www.ivory.co.il/catalog.php?id=1")
+        expect("Ivory shared barcode only attaches on the matching ID",
+               list(eilat.ivory_detail_rows(path, [main, sibling], now)), [main["listing_key"]])
         with patch("scraper.normalize_and_match.RAW_DIR", raw), \
              patch("scraper.normalize_and_match.find_latest_snapshot", return_value=None), \
              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
@@ -160,7 +169,7 @@ def listing(vendor: str, sku: str, price: int, url: str | None = None) -> dict:
                            "category_guess": "ssd", "scraped_at": "2026-11-16T01:00:00+00:00"})
 
 
-def eilat_row(vendor: str, sku: str, price: int, stock=None) -> dict:
+def eilat_row(vendor: str, sku: str, price: int | None, stock=None) -> dict:
     return {"vendor_id": vendor, "vendor_sku": sku, "url": f"https://{vendor}.example/{sku}",
             "title_raw": f"Part {sku}", "price_ils": price, "in_stock": stock, "channel": "eilat",
             "category_guess": "ssd", "scraped_at": "2026-11-16T02:00:00+00:00"}
@@ -173,7 +182,7 @@ def check_attach() -> None:
     only = eilat_row("tms", "ONLY", 500, True)
     rows["tms:ONLY"] = only
     out = eilat.attach("tms", regular, rows, eilat_stale=False, main_stale=False,
-                       seen_day="2026-11-16", snapshot_day="2026-11-16")
+                       seen_day="2026-11-16", snapshot_day="2026-11-16", paired=True)
     expect("attach state", out.state, eilat.FRESH)
     expect("attach matched", out.matched, 2)
     expect("attach implausible", out.implausible, 1)
@@ -186,13 +195,15 @@ def check_attach() -> None:
     expect("Eilat-only has no regular price", o.get("price_ils"), None)
     expect("Eilat-only row is no Eilat-channel row any more", "channel" in o, False)
 
-    # A stale regular snapshot or a non-discovering vendor: no Eilat-only items.
+    # A missing pair retains the regional offer without an exclusivity claim.
     again = [listing("tms", f"S{i}", 1000) for i in range(2)]
     rows2 = {e["listing_key"]: eilat_row("tms", e["vendor_sku"], 847) for e in again}
     rows2["tms:ONLY"] = only
     out = eilat.attach("tms", again, rows2, eilat_stale=False, main_stale=True,
                        seen_day=None, snapshot_day="2026-11-15")
-    expect("stale regular snapshot makes no Eilat-only", len(out.eilat_only or []), 0)
+    expect("stale regular snapshot retains regional listing", len(out.eilat_only), 1)
+    expect("stale regular snapshot cannot assert exclusivity", out.eilat_only[0]["eilat_only"], False)
+    expect("unknown branch stock is distinct from regular stock", again[0]["eilat_in_stock"], None)
     ivory = [listing("ivory", "A", 600, "https://www.ivory.co.il/catalog.php?id=1")]
     out = eilat.attach("ivory", ivory, {"ivory:2": {**eilat_row("ivory", "", 400),
                                                    "url": "https://www.ivory.co.il/catalog.php?id=2"}},
@@ -206,7 +217,15 @@ def check_attach() -> None:
     out = eilat.attach("tms", many, thin, eilat_stale=False, main_stale=False,
                        seen_day=None, snapshot_day=None)
     expect("thin crawl is partial", out.state, eilat.PARTIAL)
-    expect("partial crawl makes no Eilat-only", len(out.eilat_only or []), 0)
+    expect("partial crawl cannot assert exclusivity", out.eilat_only[0]["eilat_only"], False)
+    expect("partial crawl cannot assert absence", "eilat_presence" in many[1], False)
+    thin["tms:UNPRICED"] = eilat_row("tms", "UNPRICED", None, True)
+    out = eilat.attach("tms", many, thin, eilat_stale=True, main_stale=False,
+                       seen_day=None, snapshot_day="2026-11-16", paired=True)
+    expect("a stale regional offer retains its own price", out.eilat_only[0]["eilat_price_ils"], 500)
+    expect("a stale regional offer is marked stale", out.eilat_only[0]["eilat_stale"], True)
+    expect("unpriced regional offers retain positive stock", out.eilat_only[1]["eilat_in_stock"], True)
+    expect("unpriced regional offers retain presence", out.eilat_only[1]["eilat_presence"], True)
 
 
 def check_inline() -> None:
@@ -296,6 +315,17 @@ def check_site_row() -> None:
                            "offers": [offer_from_listing(only)]})
     expect("Eilat-only product has no min_price", alone["min_price"], None)
     expect("Eilat-only product is flagged", alone.get("eilat_only"), True)
+    regular_offer = offer_from_listing(listing("tms", "BASE", 1000))
+    distinctive = offer_from_listing(listing("tms", "ALT", 1100))
+    distinctive.update(alias_of=regular_offer["listing_key"], eilat_presence=True,
+                       eilat_price_ils=900, eilat_in_stock=None)
+    row = _trim_product({"product_id": "p3", "category": "storage", "canonical_name": "Z",
+                         "offers": [regular_offer, distinctive]})
+    expect("regional alias never enters regular pricing", len(row["offers"]), 1)
+    expect("regional alias keeps its own URL", row["eilat_alternates"][0]["url"], distinctive["url"])
+    expect("regional alias keeps its price", row["eilat_min_price"], 900)
+    expect("unknown branch stock is absent from the public flag",
+           "eilat_in_stock" in row["eilat_alternates"][0], False)
 
 
 def check_matching() -> None:
@@ -367,9 +397,36 @@ def check_site_meta() -> None:
     expect("no-store vendors stay explicit", vendors["yahav"]["state"], "no_store")
 
 
+def check_tms_pair() -> None:
+    from scraper.normalize_and_match import _attach_eilat
+
+    path = ROOT / "unused-tms-snapshot"
+    row = {**eilat_row("tms", "ONLY", 847, False), "vendor_meta": {"tms_run": "verified"}}
+    for run_id, hour, expected_state, absent in (
+        ("verified", 19, eilat.FRESH, False),
+        ("another", 19, eilat.PARTIAL, None),
+        ("verified", 21, eilat.STALE, None),
+    ):
+        main = listing("tms", "MAIN", 1000)
+        now = datetime(2026, 11, 16, hour, 1, tzinfo=timezone.utc)
+        with (
+            patch("scraper.normalize_and_match.find_latest_snapshot", side_effect=lambda name, today:
+                  (path, "2026-11-16") if name == "tms_eilat" else None),
+            patch("scraper.normalize_and_match.load_listings", return_value=[row.copy()]),
+            contextlib.redirect_stdout(io.StringIO()),
+            contextlib.redirect_stderr(io.StringIO()),
+        ):
+            regional, states = _attach_eilat([main], {
+                "tms": {"tms_run": run_id, "snapshot_date": "2026-11-16", "stale": False}
+            }, now)
+        expect("TMS state respects run identity and night edge", states["tms"]["state"], expected_state)
+        expect("TMS infers absence only from a verified current pair", main.get("eilat_presence"), absent)
+        expect("regional offer survives a missing or stale pair", regional[0]["eilat_price_ils"], 847)
+
+
 def main() -> int:
     for check in (check_ivory, check_ivory_detail, check_ksp, check_tms, check_attach, check_inline, check_site_row, check_matching,
-                  check_history, check_site_meta):
+                  check_history, check_site_meta, check_tms_pair):
         try:
             check()
         except Exception as exc:  # a crashed case is a failed case

@@ -2549,12 +2549,11 @@ def offer_from_listing(enriched: dict) -> dict:
         offer["bridged_model_code"] = enriched["bridged_model_code"]
     # The vendor's Eilat-store price (scraper/eilat.py). Never price_ils:
     # every regular minimum, sort, total and history line ignores it.
-    if enriched.get("eilat_price_ils") is not None:
-        offer["eilat_price_ils"] = enriched["eilat_price_ils"]
-        offer["eilat_in_stock"] = enriched.get("eilat_in_stock")
-        offer["eilat_stale"] = bool(enriched.get("eilat_stale"))
-    if enriched.get("eilat_only"):
-        offer["eilat_only"] = True
+    for field in ("eilat_price_ils", "eilat_presence", "eilat_in_stock", "eilat_stale",
+                  "eilat_fresh_until", "eilat_last_seen", "eilat_url", "eilat_bundle_only",
+                  "eilat_only", "regional_listing"):
+        if field in enriched:
+            offer[field] = enriched[field]
     return offer
 
 
@@ -7169,7 +7168,7 @@ def collapse_vendor_twins(offers: list[dict], category) -> None:
         vendor = str(offer.get("vendor_id") or "")
         # An Eilat-only listing has no regular price to fold into a chip; it
         # stays its own offer (the site shows it as "Eilat only").
-        if vendor and not offer.get("eilat_only"):
+        if vendor and not (offer.get("eilat_only") or offer.get("regional_listing")):
             by_vendor.setdefault(vendor, []).append(offer)
     for olist in by_vendor.values():
         if len(olist) < 2:

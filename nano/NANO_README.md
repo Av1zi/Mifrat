@@ -95,8 +95,11 @@ and is named by its ending date. One snapshot per vendor-night, atomic install;
 a thinner second crawl cannot overwrite a fuller file. Older UTC-named folders
 stay readable. [Raw storage](../data/raw/RAW_README.md).
 
-TMS publishes its listing snapshot before optional detail/images, so a later
-failure cannot hide collected prices. 1PC detail remains a cloud job. TMS
+TMS publishes validated regular and Eilat listings together before optional
+detail/images. When the regional pass fails, the regular snapshot can still
+publish. If Git publication fails, the fallback verifies the saved files
+and retries the push without another vendor request. 1PC detail remains a
+cloud job. TMS
 detail normally caps at 50; `TMS_DETAIL_FULL_BACKFILL=1` is a separately
 approved one-time operation with the same pacing/stop rules, not routine
 verification. Missing usable specs stay pending.

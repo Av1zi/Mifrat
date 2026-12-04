@@ -37,6 +37,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scraper.night import STALE_LOOKBACK_DAYS, scrape_night  # noqa: E402
+from scraper.make_detail_pending import _detail_key, _ivory_spec_keys_with_legacy, _usable_specs  # noqa: E402
 from scraper.ops.lifecycle import replay  # noqa: E402
 from scraper.ops.registry import VENDORS, VENDOR_OF_ID  # noqa: E402
 from scraper.ops.report import WINDOW_DAYS  # noqa: E402
@@ -552,21 +553,25 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     for vendor in ("tms", "onepc", "ivory", "yahav", "ksp"):
         pending = _read(ROOT / "data" / "detail_pending" / f"{vendor}.json", [])
         scraped = {str(s) for s in _read(ROOT / "data" / "detail_scraped" / f"{vendor}.json", [])}
+        raw = ROOT / "data" / "raw" / "detail" / f"{vendor}.jsonl"
+        observed = read_rows(raw) if raw.exists() and scraped else []
+        if vendor == "ivory":
+            ivory_done = _ivory_spec_keys_with_legacy(
+                [row for row in catalog.get("listings", []) if row.get("vendor_id") == "ivory"],
+                {_detail_key(vendor, row) for row in observed if _usable_specs(row.get("specs"))},
+            )
         for row in pending if isinstance(pending, list) else []:
             sku = str((row or {}).get("vendor_sku") or "")
             if sku and sku in scraped:
-                drift.append(f"{vendor}: pending and scraped {sku}")
-        raw = ROOT / "data" / "raw" / "detail" / f"{vendor}.jsonl"
-        if raw.exists() and scraped:
-            seen = set()
-            for line in raw.read_text(encoding="utf-8", errors="replace").splitlines():
-                try:
-                    sku = str(json.loads(line).get("vendor_sku") or "")
-                except ValueError:
+                if vendor == "ivory" and _detail_key(vendor, row) not in ivory_done:
                     continue
-                if sku and sku not in scraped and sku not in seen:
-                    seen.add(sku)
-                    drift.append(f"{vendor}: raw detail row not in scraped ledger {sku}")
+                drift.append(f"{vendor}: pending and scraped {sku}")
+        seen = set()
+        for row in observed:
+            sku = str(row.get("vendor_sku") or "")
+            if sku and sku not in scraped and sku not in seen:
+                seen.add(sku)
+                drift.append(f"{vendor}: raw detail row not in scraped ledger {sku}")
     out["detail ledger drift"] = drift
 
     used = paused.covers | {

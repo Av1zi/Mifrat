@@ -33,15 +33,17 @@ Eilat price never draws a line or a price-drop badge.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 import json
 import math
+import re
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 try:
-    from scraper.night import scrape_night
+    from scraper.night import NIGHT_START_UTC_HOUR, scrape_night
 except ImportError:
-    from night import scrape_night  # type: ignore[no-redef]
+    from night import NIGHT_START_UTC_HOUR, scrape_night  # type: ignore[no-redef]
 
 EILAT_CHANNEL = "eilat"
 DETAIL_MAX_AGE = timedelta(days=3)
@@ -122,6 +124,37 @@ def _stamp(row: dict) -> datetime:
     return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
 
 
+def ivory_catalog_id(url: str) -> str | None:
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return None
+    if parsed.hostname not in {"ivory.co.il", "www.ivory.co.il"} or parsed.path != "/catalog.php":
+        return None
+    values = parse_qs(parsed.query).get("id", [])
+    return values[0] if len(values) == 1 and re.fullmatch(r"[0-9]+", values[0]) else None
+
+
+def tms_run_id(rows: list[dict]) -> str | None:
+    run_id = None
+    for row in rows:
+        meta = row.get("vendor_meta")
+        candidate = meta.get("tms_run") if isinstance(meta, dict) else None
+        if not isinstance(candidate, str) or not candidate or (run_id and candidate != run_id):
+            return None
+        run_id = candidate
+    return run_id
+
+
+def _fresh_until(row: dict) -> int | None:
+    stamp = _stamp(row)
+    if stamp.year == datetime.min.year:
+        return None
+    night = row.get("_eilat_snapshot_night")
+    day = date.fromisoformat(night) if night else scrape_night(stamp)
+    return int(datetime.combine(day, time(NIGHT_START_UTC_HOUR, tzinfo=timezone.utc)).timestamp())
+
+
 def newest_rows(rows: list[dict], key_of) -> dict[str, dict]:
     """One row per listing key: the newest `scraped_at` wins."""
     out: dict[str, dict] = {}
@@ -170,13 +203,13 @@ def ivory_detail_rows(
 ) -> dict[str, dict]:
     """Reuse ordinary detail observations without crawling or refreshing prices by age.
 
-    Only join the exact current regular SKU at the same regular price.
+    Only join the exact current catalog ID at the same regular price.
     A newer detail response lacking a price doesn't prove Eilat unavailability,
     but must not silently keep an older displayed amount. No stock is asserted.
     """
-    by_sku = {str(row.get("vendor_sku")): row for row in listings
-              if row.get("vendor_sku") and row.get("listing_key")}
-    if not by_sku or not path.exists():
+    by_id = {catalog_id: row for row in listings if row.get("listing_key")
+             and (catalog_id := ivory_catalog_id(str(row.get("url") or "")))}
+    if not by_id or not path.exists():
         return {}
     newest: dict[str, dict] = {}
     with path.open(encoding="utf-8") as src:
@@ -187,17 +220,17 @@ def ivory_detail_rows(
                 continue
             if not isinstance(row, dict) or row.get("vendor_id") != "ivory":
                 continue
-            sku = str(row.get("vendor_sku") or "")
-            if sku not in by_sku:
+            catalog_id = ivory_catalog_id(str(row.get("url") or ""))
+            if catalog_id not in by_id:
                 continue
             stamp = _stamp(row)
             if not (now - DETAIL_MAX_AGE <= stamp <= now):
                 continue
-            if sku not in newest or stamp >= _stamp(newest[sku]):
-                newest[sku] = row
+            if catalog_id not in newest or stamp >= _stamp(newest[catalog_id]):
+                newest[catalog_id] = row
     out = {}
-    for sku, detail in newest.items():
-        listing = by_sku[sku]
+    for catalog_id, detail in newest.items():
+        listing = by_id[catalog_id]
         extra = detail.get("extra")
         obs = extra.get("eilat_listing_price") if isinstance(extra, dict) else None
         if not isinstance(obs, dict):
@@ -233,7 +266,7 @@ class Attached:
 
 def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
            eilat_stale: bool, main_stale: bool, seen_day: str | None,
-           snapshot_day: str | None) -> Attached:
+           snapshot_day: str | None, paired: bool = False) -> Attached:
     """Join one vendor's Eilat rows onto its enriched regular listings.
 
     `listings` are the vendor's regular listings (mutated in place: each twin
@@ -250,41 +283,62 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
         listing = by_key.get(key)
         if row.get("eilat_available") is False:
             if listing is not None:
-                for name in ("eilat_price_ils", "eilat_in_stock", "eilat_stale"):
+                for name in ("eilat_price_ils", "eilat_in_stock"):
                     listing.pop(name, None)
+                listing["eilat_presence"] = False
+                listing["eilat_stale"] = row.get("_eilat_stale", eilat_stale)
+                listing["eilat_fresh_until"] = _fresh_until(row)
                 observed_absences += 1
             continue
         price = _price(row.get("price_ils"))
-        if price is None:
+        if price is None and vendor != "tms":
             continue
         if listing is None:
             orphans.append(row)
             continue
-        if not plausible(price, listing.get("price_ils")):
+        listing["eilat_presence"] = True
+        listing["eilat_stale"] = row.get("_eilat_stale", eilat_stale)
+        listing["eilat_fresh_until"] = _fresh_until(row)
+        stamp = _stamp(row)
+        if stamp.year != datetime.min.year:
+            listing["eilat_last_seen"] = (seen_day if vendor == "tms" else stamp.date().isoformat())
+        if vendor == "tms":
+            listing["eilat_url"] = row.get("url")
+            listing["eilat_bundle_only"] = "bundle-only" in str(row.get("category_guess") or "")
+        stock = row.get("in_stock")
+        if vendor in {"tms", "ivory"} or row.get("_eilat_stock_unobserved"):
+            listing["eilat_in_stock"] = stock if type(stock) is bool else None
+        else:
+            listing["eilat_in_stock"] = stock if type(stock) is bool else listing.get("in_stock")
+        if price is not None and not plausible(price, listing.get("price_ils")):
             out.implausible += 1
             continue
-        stock = row.get("in_stock")
-        listing["eilat_price_ils"] = price
-        # Ivory and KSP publish no Eilat stock: their Eilat stores sell from
-        # the same network stock, so the regular flag stands in.
-        if row.get("_eilat_stock_unobserved"):
-            listing["eilat_in_stock"] = None
-        else:
-            listing["eilat_in_stock"] = stock if isinstance(stock, bool) else listing.get("in_stock")
-        listing["eilat_stale"] = row.get("_eilat_stale", eilat_stale)
-        out.matched += 1
+        if price is not None:
+            listing["eilat_price_ils"] = price
+            out.matched += 1
 
-    if listings and out.matched + observed_absences < MIN_COVERAGE * len(listings):
+    if vendor == "tms" and not eilat_stale and not paired:
         out.state = PARTIAL
-    if source.discovers_eilat_only and out.state == FRESH and not main_stale:
+    elif vendor != "tms" and listings and out.matched + observed_absences < MIN_COVERAGE * len(listings):
+        out.state = PARTIAL
+    if paired and eilat_rows and not eilat_stale and not main_stale:
+        fresh_until = _fresh_until(next(iter(eilat_rows.values())))
+        for key in by_key.keys() - eilat_rows.keys():
+            by_key[key]["eilat_presence"] = False
+            by_key[key]["eilat_fresh_until"] = fresh_until
+    if source.discovers_eilat_only:
         for row in orphans:
             only = dict(row)
             only.pop("channel", None)
             only["eilat_price_ils"] = _price(row.get("price_ils"))
             stock = row.get("in_stock")
             only["eilat_in_stock"] = stock if isinstance(stock, bool) else None
-            only["eilat_stale"] = False
-            only["eilat_only"] = True
+            only["eilat_stale"] = row.get("_eilat_stale", eilat_stale)
+            only["eilat_fresh_until"] = _fresh_until(row)
+            only["eilat_last_seen"] = seen_day or snapshot_day
+            only["eilat_presence"] = True
+            only["eilat_only"] = paired
+            only["regional_listing"] = True
             # No regular price: the offer never sets a regular minimum,
             # sort or total, and draws no history line.
             only["price_ils"] = None
@@ -293,7 +347,7 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
                 only.pop(field, None)
             only["last_seen"] = snapshot_day
             only["seen_day"] = seen_day or snapshot_day
-            only["stale"] = False
+            only["stale"] = only["eilat_stale"]
             out.eilat_only.append(only)
     return out
 
@@ -316,8 +370,9 @@ def tms_lookup_counts(rows: list[dict]) -> dict[str, int]:
         if (r["posts_avoided"] != int(r["codes_requested"] == 0)
                 or r["codes_reused"] + r["codes_requested"] == 0):
             continue
-        for key in fields:
-            counts[key] = counts.get(key, 0) + r[key]
+        for key in (*fields, "eligible_posts", "control_posts", "compared", "disagreed", "direct_unknown"):
+            if type(r.get(key)) is int and r[key] >= 0:
+                counts[key] = counts.get(key, 0) + r[key]
     return counts
 
 

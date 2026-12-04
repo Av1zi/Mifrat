@@ -41,8 +41,9 @@ import re
 import scrapy
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 from scrapy.exceptions import CloseSpider
+from scraper.eilat import ivory_catalog_id
 from scraper.items import DetailItem  # add this to items.py — shape shown at bottom of file
 from scraper.image_urls import candidate_urls, is_probably_not_a_photo, photo_key
 from scraper.settings import PLAIN_HTTP_SETTINGS as NON_PLAYWRIGHT_DOWNLOAD_HANDLERS
@@ -200,10 +201,10 @@ def _gallery_images(response) -> list[str]:
     return out
 
 
-def ivory_detail_eilat_price(response, sku: str) -> dict[str, int] | None:
+def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int] | None:
     """Read the two actual checkout prices from the product's own price box."""
-    if parse_qs(urlparse(response.url).query).get("id") != [str(sku)]:
-        return None  # a redirect or wrong SKU must not attach another product's price
+    if catalog_id is None or ivory_catalog_id(response.url) != catalog_id:
+        return None
     box = response.css("#pricetotalitemjs")
     if len(box) != 1:
         return None
@@ -240,10 +241,18 @@ class IvoryDetailSpider(scrapy.Spider):
             yield scrapy.Request(
                 url=entry["url"],
                 callback=self.parse_detail,
-                meta={"vendor_sku": entry["vendor_sku"]},
+                meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"])},
             )
 
     def parse_detail(self, response):
+        catalog_id = response.meta.get("ivory_catalog_id")
+        response_id = ivory_catalog_id(response.url)
+        if catalog_id is not None and response_id != catalog_id:
+            canonical = urlparse(response.url)
+            if (response_id is not None or canonical.hostname not in {"ivory.co.il", "www.ivory.co.il"}
+                    or not canonical.path.endswith(".html")):
+                self.logger.warning("[ivory_detail] response changed catalog ID")
+                return
         specs = {}
         # Real structure (verified against catalog.php?id=30398, Ryzen 3
         # 3200G): the "מפרט המוצר" tab is div#panel2 inside
@@ -277,7 +286,7 @@ class IvoryDetailSpider(scrapy.Spider):
                 specs[label] = value
 
         sku = str(response.meta["vendor_sku"])
-        observed = ivory_detail_eilat_price(response, sku)
+        observed = ivory_detail_eilat_price(response, catalog_id)
         extra = {"eilat_listing_price": observed} if observed else {}
         yield DetailItem(
             vendor_id="ivory",

@@ -44,6 +44,24 @@ def main():
                     assert json.loads(detail._pending(vendor).read_text()) == [], f"{vendor}: accepted specs remain pending"
                     detail.make([vendor], 200)
                     assert json.loads(detail._pending(vendor).read_text()) == [], f"{vendor}: same specs queued again"
+            rows = [{"vendor_sku": "4710000000000", "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
+                    for i in (100, 101)]
+            detail._listing("ivory").write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+            detail._detail("ivory").write_text(json.dumps({**rows[0], "specs": good[0]}), encoding="utf-8")
+            with patch.object(detail, "_core_gap_priorities", return_value={}):
+                detail.mark(["ivory"])
+                detail.make(["ivory"], 200)
+            assert json.loads(detail._pending("ivory").read_text()) == [rows[1]], (
+                "one completed Ivory product suppressed another product with the same barcode"
+            )
+            legacy = {**rows[0], "url": "https://www.ivory.co.il/product.html", "specs": good[0]}
+            detail._detail("ivory").write_text(json.dumps(legacy), encoding="utf-8")
+            with patch.object(detail, "_core_gap_priorities", return_value={}):
+                detail.make(["ivory"], 200)
+                assert json.loads(detail._pending("ivory").read_text()) == rows
+                detail._listing("ivory").write_text(json.dumps(rows[0]), encoding="utf-8")
+                detail.make(["ivory"], 200)
+                assert json.loads(detail._pending("ivory").read_text()) == []
         finally:
             os.chdir(old)
     print("[detail-pending] pass - spec acceptance, make/mark and no repeated completed requests")

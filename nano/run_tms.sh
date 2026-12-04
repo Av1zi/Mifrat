@@ -24,97 +24,93 @@ fi
 
 cd "$REPO_DIR"
 
+# Persist the attempt before vendor requests. Fallbacks may publish already
+# validated files, including after a Git failure, without a second crawl.
+ATTEMPT_MARKER="$STATE_DIR/tms-$TODAY.attempted"
+LISTING_RESULT="$STATE_DIR/tms-$TODAY.listing.json"
+EILAT_RESULT="$STATE_DIR/tms-$TODAY.eilat.json"
+EILAT_FILE="$OUT_DIR/tms_eilat.jsonl"
+
 # The night run starts before and finishes after midnight, so "today's marker"
 # can be dated the day before the fallback fires. Any marker younger than 18h
 # counts as the overnight scrape having completed.
-if [ "${RUN_TMS_FALLBACK:-0}" = "1" ] && \
+if [ "${RUN_TMS_FALLBACK:-0}" = "1" ] && [ ! -f "$ATTEMPT_MARKER" ] && \
    [ -n "$(find "$STATE_DIR" -maxdepth 1 -name 'tms-*.success' -type f -mmin -1080 2>/dev/null)" ]; then
     echo "[run_tms] overnight scrape already completed; fallback is not needed"
     exit 0
 fi
 
-# One crawl per day (audit 2026-11-10 E): a second run on 2026-11-09 appended
-# to the day's file, 18h after the first, and normalize then showed 25
-# superseded prices. Any run honours today's marker; RUN_TMS_FORCE=1 overrides.
-if [ "${RUN_TMS_FORCE:-0}" != "1" ] && { [ -f "$SUCCESS_MARKER" ] || [ -f "$SNAPSHOT_MARKER" ]; }; then
-    echo "[run_tms] today's snapshot already pushed ($SNAPSHOT_MARKER / $SUCCESS_MARKER); set RUN_TMS_FORCE=1 to re-run"
+if [ -f "$SUCCESS_MARKER" ] || [ -f "$SNAPSHOT_MARKER" ]; then
+    echo "[run_tms] today's listing snapshot already pushed"
     exit 0
 fi
 
 update_repo() {
-    # Recover from interrupted rebases before every scrape phase.
-    if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
-        echo "[warn] stale rebase state found — aborting it to recover" >&2
-        git rebase --abort || true
-    fi
-    echo "[run_tms] updating checkout before $1..."
-    git pull --rebase --autostash
+    git pull --ff-only
     echo "[run_tms] code revision: $(git rev-parse --short HEAD)"
 }
 
-update_repo "listing scrape"
-mkdir -p "$OUT_DIR"
+validated_snapshot() {
+    "$PYTHON" -c '
+import hashlib, json, sys
+from pathlib import Path
 
-echo "[run_tms] starting spider at $(date -Iseconds)"
-# Scrapy's file feed APPENDS to an existing file, so the crawl goes to a
-# fresh `.part` and replaces the day's file only once it holds items.
-PART_FILE="$OUT_FILE.part"
-rm -f "$PART_FILE"
-"$SCRAPY" crawl tms \
-    -s "FEEDS={\"$PART_FILE\":{\"format\":\"jsonl\",\"encoding\":\"utf-8\",\"overwrite\":true}}"
+result, snapshot, attempt = map(Path, sys.argv[1:])
+if not result.is_file() or not snapshot.is_file() or not attempt.is_file():
+    sys.exit(1)
+data = json.loads(result.read_text(encoding="utf-8"))
+sys.exit(not (data["outcome"] == "ok" and data.get("run_id") == attempt.read_text().strip() and
+              data.get("snapshot_sha256") ==
+              hashlib.sha256(snapshot.read_bytes()).hexdigest()))
+' "$1" "$2" "$ATTEMPT_MARKER"
+}
 
-ITEM_COUNT="$( [ -f "$PART_FILE" ] && wc -l < "$PART_FILE" || echo 0 )"
-echo "[run_tms] spider done — $ITEM_COUNT items written to $PART_FILE"
-
-if [ "$ITEM_COUNT" -eq 0 ]; then
-    echo "[error] zero items scraped — not committing empty file" >&2
-    rm -f "$PART_FILE"
-    exit 1
-fi
-# Replaces tonight's file only when this crawl is at least as complete.
-"$PYTHON" scraper/night.py install "$PART_FILE" "$OUT_FILE"
-ITEM_COUNT="$(wc -l < "$OUT_FILE")"
-
-git add "data/raw/$TODAY/tms.jsonl"
-git diff --cached --quiet || git commit -m "tms snapshot $TODAY ($ITEM_COUNT items)"
-
-# Push the snapshot FIRST, before the detail steps below. Rationale (Sep
-# 2026): the detail chain needs Pillow/requests, which the Nano venv may
-# not have — with `set -e`, a detail crash used to skip the push and orphan
-# the snapshot commit, making the Nano look dead for days. The snapshot is
-# the critical artifact; detail is a best-effort bonus.
-PUSHED_SNAPSHOT=0
-for attempt in 1 2 3; do
-    if git push; then
-        echo "[run_tms] snapshot pushed successfully"
-        PUSHED_SNAPSHOT=1
-        mkdir -p "$STATE_DIR"
-        touch "$SNAPSHOT_MARKER"
-        break
+if [ ! -e "$ATTEMPT_MARKER" ]; then
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "[error] TMS checkout contains unpublished work" >&2
+        exit 1
     fi
-    echo "[warn] snapshot push failed (attempt $attempt), retrying..." >&2
-    sleep $((RANDOM % 15 + 5))
-    git pull --rebase || true
-done
-if [ "$PUSHED_SNAPSHOT" -eq 0 ]; then
-    echo "[warn] snapshot push failed after 3 attempts — continuing to detail steps anyway; final push below will retry" >&2
+    update_repo
+    mkdir -p "$OUT_DIR"
+    MIFRAT_TMS_RUN_ID="$("$PYTHON" -c 'from uuid import uuid4; print(uuid4().hex)')"
+    printf '%s\n' "$MIFRAT_TMS_RUN_ID" > "$ATTEMPT_MARKER"
+    export MIFRAT_TMS_RUN_ID
+
+    echo "[run_tms] starting regular crawl at $(date -Iseconds)"
+    MIFRAT_CRAWL_RESULT="$LISTING_RESULT" "$PYTHON" scraper/run_spider.py tms
+    if ! validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
+        echo "[error] TMS regular snapshot failed validation" >&2
+        exit 1
+    fi
+
+    echo "[run_tms] starting Eilat crawl at $(date -Iseconds)"
+    MIFRAT_CRAWL_RESULT="$EILAT_RESULT" "$PYTHON" scraper/run_spider.py tms_eilat \
+        | sed -E 's/([0-9]+) items/\1 Eilat rows/g' || true
 fi
 
-# --- Eilat prices (scraper/eilat.py): the same category pages in TMS's Eilat
-# mode. That view adds Eilat-only listings and prices; the regional spider
-# reuses any explicit Eilat branch-stock observations from tonight's regular
-# snapshot before sending its own requests. Best-effort: the regular snapshot
-# is already committed, and a missed Eilat night only stale-forwards Eilat
-# prices. A block (exit 3) ends all TMS traffic tonight, skipping detail too.
-EILAT_STATUS=0
-if [ "$PUSHED_SNAPSHOT" -eq 1 ]; then
-    bash nano/run_eilat.sh tms || EILAT_STATUS=$?
-fi
-if [ "$EILAT_STATUS" -eq 3 ]; then
-    echo "[error] TMS blocked the Eilat crawl (blocked_1x) — skipping detail tonight" >&2
+if ! validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
+    echo "[error] TMS already attempted and has no validated regular snapshot to publish" >&2
     exit 1
-elif [ "$EILAT_STATUS" -ne 0 ]; then
-    echo "[warn] TMS Eilat crawl failed — regular snapshot already pushed" >&2
+fi
+LISTING_PATHS=("data/raw/$TODAY/tms.jsonl")
+if validated_snapshot "$EILAT_RESULT" "$EILAT_FILE"; then
+    LISTING_PATHS+=("data/raw/$TODAY/tms_eilat.jsonl")
+fi
+ITEM_COUNT="$(wc -l < "$OUT_FILE")"
+REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms snapshots $TODAY ($ITEM_COUNT items)" "${LISTING_PATHS[@]}"
+touch "$SNAPSHOT_MARKER"
+
+if [ "${#LISTING_PATHS[@]}" -eq 2 ]; then
+    bash nano/ops_notify.sh pc-parts-il-tms.service success eilat || true
+else
+    bash nano/ops_notify.sh pc-parts-il-tms.service "" eilat failed || true
+    echo "[warn] no validated Eilat snapshot; regular snapshot published" >&2
+    # Continue with optional detail only after a known non-block failure.
+    if ! "$PYTHON" -c \
+        'import json, sys; sys.exit(json.load(open(sys.argv[1]))["outcome"] not in ("failed", "partial"))' "$EILAT_RESULT"; then
+        echo "[error] Eilat crawl blocked or interrupted; skipping TMS detail" >&2
+        exit 1
+    fi
 fi
 
 # --- Detail page scraping (specs + cover images) ---
@@ -139,9 +135,9 @@ fi
 
 # The detail chain needs Pillow + requests, which this lean ARM64 venv may
 # not have (they were added for the cloud detail job later). A missing dep
-# must SKIP detail — never fail the run (the snapshot is already pushed).
+# must SKIP detail â€” never fail the run (the snapshot is already pushed).
 if ! "$PYTHON" -c "import PIL, requests" 2>/dev/null; then
-    echo "[warn] Pillow/requests missing in Nano venv — skipping detail steps (snapshot already pushed). Run: $PYTHON -m pip install -r $REPO_DIR/requirements.txt" >&2
+    echo "[warn] Pillow/requests missing in Nano venv â€” skipping detail steps (snapshot already pushed). Run: $PYTHON -m pip install -r $REPO_DIR/requirements.txt" >&2
     PENDING_COUNT=0
 else
     PENDING_COUNT=$("$PYTHON" -c "import json; print(len(json.load(open('data/detail_pending/tms.json'))))" 2>/dev/null || echo 0)
@@ -153,7 +149,7 @@ if [ "$PENDING_COUNT" -gt 0 ]; then
     {
     echo "[run_tms] running tms_detail spider ($PENDING_COUNT pending items)..."
     mkdir -p "$DETAIL_DIR"
-    # `-o` APPENDS — never `-O` overwrite: the committed detail file
+    # `-o` APPENDS â€” never `-O` overwrite: the committed detail file
     # holds the full history, and a 50-item chunk must not wipe it.
     "$SCRAPY" crawl tms_detail -o "$DETAIL_FILE:jsonlines"
 
@@ -163,7 +159,7 @@ if [ "$PENDING_COUNT" -gt 0 ]; then
     echo "[run_tms] marking detail-scraped items..."
     "$PYTHON" -m scraper.make_detail_pending mark tms
 
-    # TMS-only paths: never `git add` a shared directory here — same
+    # TMS-only paths: never `git add` a shared directory here â€” same
     # stale-checkout deletion hazard as the cloud matrix jobs (Sep 2026).
     # Only stage paths that exist (first-ever run has no ledger/images yet).
     TMS_PATHS=()
@@ -178,7 +174,7 @@ if [ "$PENDING_COUNT" -gt 0 ]; then
         git diff --cached --quiet || git commit -m "tms detail $TODAY"
     fi
     } || {
-        echo "[warn] detail steps failed — snapshot already pushed, continuing to final push" >&2
+        echo "[warn] detail steps failed â€” snapshot already pushed, continuing to final push" >&2
         DETAIL_OK=0
     }
 else
@@ -200,19 +196,19 @@ done
 if [ "$PUSHED" -eq 0 ]; then
     # A silent push failure looks exactly like "the Nano stopped working"
     # (late Aug 2026). Fail loudly so the timer unit reports failed and the
-    # journal shows it — and leave the commits in place for the next run.
-    echo "[error] push failed after 3 attempts — commits retained locally, will retry tomorrow" >&2
+    # journal shows it â€” and leave the commits in place for the next run.
+    echo "[error] push failed after 3 attempts â€” commits retained locally, will retry tomorrow" >&2
     git log --oneline -3 >&2
     git status --short >&2 || true
     exit 1
 fi
 
 if [ "$DETAIL_OK" -eq 0 ]; then
-    # Everything is pushed — but detail needs attention, so stay red.
+    # Everything is pushed â€” but detail needs attention, so stay red.
     echo "[error] run finished with detail-step failures (snapshot is safe upstream)" >&2
     exit 1
 fi
 
 mkdir -p "$STATE_DIR"
 touch "$SUCCESS_MARKER"
-find "$STATE_DIR" \( -name 'tms-*.success' -o -name 'tms-*.snapshot' \) -type f -mtime +14 -delete
+find "$STATE_DIR" \( -name 'tms-*.success' -o -name 'tms-*.snapshot' -o -name 'tms-*.attempted' -o -name 'tms-*.listing.json' -o -name 'tms-*.eilat.json' \) -type f -mtime +14 -delete

@@ -1,7 +1,7 @@
 import { slotForCategory } from "../../build";
 import { attributeLabel, showingText, t, vendorLabel, vendorsCount } from "../../i18n";
 import { icon } from "../../icons";
-import { bestRegionOffer, eilatPrice, isEilatOnly, regionInStock, regionMinPrice, regionOffers, sortOffers } from "../../offers";
+import { bestRegionOffer, eilatMissingPriceLabel, eilatPrice, eilatStock, isEilatOnly, regionMinPrice, regionOffers, sortOffers } from "../../offers";
 import { addToBuild, categoriesHash, getRegion, getStoredBuild, navigate, productHash, setStoredBuild, type ListView } from "../../state";
 import { clearAllFilters } from "./filters";
 import type { Product, Region, SortKey } from "../../types";
@@ -89,7 +89,7 @@ function priceBlock(ctx: CategoryCtx, p: Product, region: Region, view: ListView
   const { lang, currency } = ctx;
   const offer = bestRegionOffer(p, region);
   const price = regionMinPrice(p, region);
-  const inStock = region === "main" ? p.in_stock : regionInStock(p, region);
+  const inStock = region === "main" ? p.in_stock : eilatStock(p);
   const showAlt = view === "cards" || region === "eilat";
   return html`<span class="row__price">
     ${priceCell(price, currency, lang, view === "cards" ? "lg" : "md")}
@@ -97,9 +97,9 @@ function priceBlock(ctx: CategoryCtx, p: Product, region: Region, view: ListView
     ${price !== null ? stalePriceTag(offer?.stale, lang) : ""}
     ${price !== null ? dealChip(offer, currency, lang, { alignEnd: true }) : ""}
     ${region === "eilat" && price === null
-      ? notInEilatLine(p.min_price, currency, lang)
+      ? notInEilatLine(p.min_price, currency, lang, eilatMissingPriceLabel(p))
       : showAlt ? altPriceLine(p.min_price, eilatPrice(p), isEilatOnly(p), region, currency, lang) : ""}
-    ${inStock || price === null ? "" : html`<span class="row__out">${t(lang, "outOfStock")}</span>`}
+    ${inStock === true || price === null ? "" : html`<span class="row__out">${t(lang, inStock === null ? "eilatStockUnknown" : "outOfStock")}</span>`}
     ${region === "main" ? signalBadges(ctx.signals.get(p.id), lang) : ""}
   </span>`;
 }

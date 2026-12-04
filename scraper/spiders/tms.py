@@ -63,11 +63,8 @@ itself with the new headers. Since the old code worked without a warmup,
 we remove it entirely. The spider now starts directly with the category URLs
 using the async `start()` method (which is the recommended style for Scrapy 2.13+).
 --- HARD‑STOP (README.md "Scraping rules") ---
-`handle_httpstatus_list = [403, 429]` makes block responses reach our code
-instead of being silently dropped by Scrapy's default
-HttpErrorMiddleware — needed because Scraping rules, rule 6 ("two block responses in
-one run close the spider") can't be implemented against responses we never
-see. `_register_block()` is the single choke point for that rule.
+The shared downloader middleware stops the pass on a block, including the
+stock widget and robots.txt. A blocked pass cannot replace the saved snapshot.
 NEW PC DEAL TILES ("הנחת New PC" sticker) used to yield price_ils=None
 because they lack .product-card__price-normal. Now we fall back to the
 first ₪ amount in the price block — the struck-through REGULAR price,
@@ -91,11 +88,14 @@ Duplicate-tile guard: a seen-set keyed on (sku, url) so pagination overlap
 can never double-count an item.
 """
 import json
+import os
 import re
 from datetime import datetime, timezone
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import scrapy
 from scrapy.exceptions import CloseSpider
+from scrapy.utils.defer import maybe_deferred_to_future
+from scraper.crawl_outcome import mark_blocked
 from scraper.items import ListingItem
 
 VENDOR_ID = "tms"
@@ -198,11 +198,9 @@ def parse_tile_prices(sticker_text: str, normal_text: str | None,
 # category page regardless of pagination-widget markup details.
 # FIXED: Group 1 is now strictly the digits.
 PAGE_COUNT_RE = re.compile(r"(\d+)\s*עמודים")
+PAGE_RANGE_RE = re.compile(r"([\d,]+)\s*[-–]\s*([\d,]+)\s+מתוך\s+([\d,]+)")
+EMPTY_CATEGORY_RE = re.compile(r"(?:אין מוצרים(?: להצגה)? בקטגוריה|לא נמצאו מוצרים|0\s*[-–]\s*0\s+מתוך\s+0)")
 
-# Scraping rules, rule 6 (README.md): two block responses in one run closes the spider. Applies to
-# both category pages and the Claris availability call — a block is a
-# block regardless of which endpoint it hit.
-MAX_BLOCKS_PER_RUN = 2
 BLOCK_STATUS_CODES = {403, 429}
 
 
@@ -226,7 +224,7 @@ class TmsSpider(scrapy.Spider):
     name = "tms"
     allowed_domains = ["tms.co.il"]
 
-    # Block responses must reach our code (see _register_block) instead of
+    # Block responses must reach our code (see _check_block) instead of
     # being silently dropped by the default HttpErrorMiddleware.
     handle_httpstatus_list = list(BLOCK_STATUS_CODES)
 
@@ -262,15 +260,22 @@ class TmsSpider(scrapy.Spider):
         # in Scrapy 2.17 that break static type checkers).
         "DOWNLOADER_MIDDLEWARES": {
             "scraper.spiders.tms.TmsPage1BypassMiddleware": 99,
+            "scraper.crawl_outcome.StopOnBlockMiddleware": 950,
         },
     }
 
     capture_eilat_stock = True
+    region = "main"
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._seen = set()
-        self._block_count = 0
+        self._run_id = os.environ.get("MIFRAT_TMS_RUN_ID")
+        self._expected_pages = set()
+        self._parsed_pages = set()
+        self._page_keys = {}
+        self._category_ranges = {}
+        self._incomplete = False
 
     # ------------------------------------------------------------------ #
     # Start requests – async style (Scrapy 2.13+), yields category URLs
@@ -278,20 +283,73 @@ class TmsSpider(scrapy.Spider):
     # new headers; the old code worked without it).
     # ------------------------------------------------------------------ #
     async def start(self):
+        for request in self.start_requests():
+            yield request
+
+    def start_requests(self):
         for category_guess, url in START_CATEGORIES:
-            yield scrapy.Request(
-                url,
-                callback=self.parse,
-                cb_kwargs={"category_guess": category_guess},
-            )
+            yield self._category_request(self._mode_url(url), category_guess)
+
+    def _mode_url(self, url):
+        return url
+
+    def _category_request(self, url, category_guess, *, referer=None):
+        page = self._page_id(url)
+        self._expected_pages.add(page)
+        return scrapy.Request(
+            url,
+            callback=self.parse,
+            headers={"Referer": referer} if referer else None,
+            cb_kwargs={"category_guess": category_guess, "expected_page": page},
+        )
+
+    @staticmethod
+    def _page_id(url):
+        parsed = urlparse(url)
+        return parsed.path.rstrip("/"), int(parse_qs(parsed.query).get("page", ["1"])[0])
+
+    def closed(self, reason):
+        complete = bool(self._expected_pages) and self._expected_pages == self._parsed_pages and not self._incomplete
+        self.crawler.stats.set_value("tms/expected_pages", len(self._expected_pages))
+        self.crawler.stats.set_value("tms/parsed_pages", len(self._parsed_pages))
+        if not complete:
+            self.crawler.stats.set_value("crawl/incomplete", True)
+
+    async def parse(self, response, category_guess, expected_page):
+        self._check_block(response)
+        regional = "eilat" in (response.css("body::attr(class)").get() or "").split()
+        actual_page = self._page_id(response.url)
+        if (response.status != 200 or urlparse(response.url).hostname != "tms.co.il"
+                or actual_page != expected_page or regional != (self.region == "eilat")
+                or actual_page in self._parsed_pages):
+            self._incomplete = True
+            return
+        for output in self._parse_page(response, category_guess):
+            if isinstance(output, scrapy.Request) and output.method == "POST":
+                # Stock is optional. Download through Scrapy's middleware and
+                # pacing without making the listing depend on scheduler dedupe.
+                pending = output.meta["pending"]
+                try:
+                    engine = self.crawler.engine
+                    if hasattr(engine, "download_async"):
+                        stock_response = await engine.download_async(output)
+                    else:
+                        stock_response = await maybe_deferred_to_future(engine.download(output))
+                except Exception as error:
+                    self.logger.warning("[tms] Claris stock unavailable (%s)", type(error).__name__)
+                    self._record_direct_stock(pending, {})
+                    for item in self._yield_pending(pending, {}):
+                        yield item
+                else:
+                    for item in self.parse_availability(stock_response):
+                        yield item
+            else:
+                yield output
 
     # ------------------------------------------------------------------ #
     # Category pages
     # ------------------------------------------------------------------ #
-    def parse(self, response, category_guess):
-        if self._register_block(response):
-            return
-
+    def _parse_page(self, response, category_guess):
         tiles = response.css("div.product-card")
         if not tiles:
             self.logger.warning(
@@ -301,6 +359,7 @@ class TmsSpider(scrapy.Spider):
             )
 
         pending = {}  # claris code (upper) -> [item dicts awaiting stock]
+        page_keys = set()
 
         for tile in tiles:
             header = tile.css("div.product-card__header")
@@ -311,7 +370,10 @@ class TmsSpider(scrapy.Spider):
             title = header.css(".product-card__name a::text").get()
             url = header.css(".product-card__name a::attr(href)").get()
 
+            if not title or not url:
+                continue
             dedupe_key = (sku.strip() if sku else None, url)
+            page_keys.add(dedupe_key)
             if dedupe_key in self._seen:
                 continue
             self._seen.add(dedupe_key)
@@ -366,6 +428,10 @@ class TmsSpider(scrapy.Spider):
                 scraped_at=datetime.now(timezone.utc).isoformat(),
                 tile_parser=TILE_PARSER_VERSION,
             )
+            if self.region == "eilat":
+                item["channel"] = "eilat"
+            if self._run_id:
+                item["vendor_meta"] = {"tms_run": self._run_id}
             if price_promo_ils is not None:
                 item["price_promo_ils"] = price_promo_ils
                 item["promo_kind"] = "tms-new-pc"
@@ -389,8 +455,8 @@ class TmsSpider(scrapy.Spider):
 
         # One Claris availability POST for the whole page (same as the
         # site's own widget does client-side).
-        cached, pending = self._partition_availability(pending)
-        yield from self._yield_pending(cached, self._cached_availability())
+        cached, pending, available = self._partition_availability(pending, response.url)
+        yield from self._yield_pending(cached, available)
         if pending:
             yield scrapy.Request(
                 CLARIS_AVAILABILITY_URL,
@@ -401,7 +467,6 @@ class TmsSpider(scrapy.Spider):
                     "Referer": response.url,
                 },
                 callback=self.parse_availability,
-                errback=self._claris_failed,
                 meta={"pending": pending},
             )
 
@@ -425,33 +490,42 @@ class TmsSpider(scrapy.Spider):
                 "ul.pagination li.active + li a::attr(href)"
             ).get()
 
+        category, page = self._page_id(response.url)
+        seen = self._page_keys.setdefault(category, set())
+        visible = " ".join(" ".join(response.xpath("//body//text()").getall()).split())
+        page_range = PAGE_RANGE_RE.search(visible)
+        if not tiles and page == 1 and not next_url and EMPTY_CATEGORY_RE.search(visible):
+            pass
+        elif page_range:
+            first, last, total = (int(n.replace(",", "")) for n in page_range.groups())
+            last_seen, previous_total = self._category_ranges.get(category, (0, total))
+            if (total != previous_total or first != last_seen + 1 or last > total
+                    or last - first + 1 != len(tiles) or bool(next_url) != (last < total)):
+                self._incomplete = True
+            self._category_ranges[category] = (last, total)
+        elif not tiles or (not next_url and not PAGE_COUNT_RE.search(visible)
+                           and not response.css("ul.pagination li.active")):
+            self._incomplete = True
+        if len(page_keys) != len(tiles) or seen.intersection(page_keys):
+            self._incomplete = True
+        seen.update(page_keys)
+        self._parsed_pages.add((category, page))
         if next_url:
-            yield response.follow(
-                next_url,
-                callback=self.parse,
-                headers={"Referer": response.url},
-                cb_kwargs={"category_guess": category_guess},
-            )
+            next_url = self._mode_url(response.urljoin(next_url))
+            if urlparse(next_url).hostname != "tms.co.il" or self._page_id(next_url) != (category, page + 1):
+                self._incomplete = True
+                return
+            yield self._category_request(next_url, category_guess, referer=response.url)
 
     # ------------------------------------------------------------------ #
     # Claris stock lookup
     # ------------------------------------------------------------------ #
-    def _cached_availability(self) -> dict[str, bool]:
-        return {}
-
-    def _partition_availability(self, pending):
-        cached = self._cached_availability()
-        known = {code: items for code, items in pending.items() if code in cached}
-        remaining = {code: items for code, items in pending.items() if code not in cached}
-        return known, remaining
+    def _partition_availability(self, pending, page_url):
+        return {}, pending, {}
 
     def parse_availability(self, response):
         pending = response.meta["pending"]
-        if self._register_block(response):
-            # Still yield the items we already have — a blocked stock call
-            # costs us the stock signal, never the listings themselves.
-            yield from self._yield_pending(pending, {})
-            return
+        self._check_block(response)
 
         stock_by_code = {}
         rows = []
@@ -461,49 +535,45 @@ class TmsSpider(scrapy.Spider):
         except (json.JSONDecodeError, AttributeError, TypeError):
             rows = []
 
-        if response.status != 200 or not rows:
+        if (response.status != 200 or response.url != CLARIS_AVAILABILITY_URL
+                or not isinstance(rows, list) or not rows):
             self.logger.warning(
                 "[tms] Claris availability returned status %s / no usable "
                 "payload; in_stock left None for %d items",
                 response.status,
                 sum(len(v) for v in pending.values()),
             )
+            self._record_direct_stock(pending, {})
             yield from self._yield_pending(pending, stock_by_code)
             return
 
-        eilat_by_code: dict[str, set[bool]] = {}
+        observed_at = datetime.now(timezone.utc).isoformat()
+        stock_answers = {}
+        eilat_by_code = {}
         for row in rows:
             if not isinstance(row, dict):
                 continue
             code = self._claris_key(row.get("Code"))
             if code is None or code not in pending:
                 continue
-            stock_by_code[code] = self._stock_from_row(row)
+            stock_answers.setdefault(code, set()).add(self._stock_from_row(row))
             if self.capture_eilat_stock:
-                eilat_stock = eilat_branch_stock(row)
-                if eilat_stock is not None:
-                    eilat_by_code.setdefault(code, set()).add(eilat_stock)
+                eilat_by_code.setdefault(code, set()).add(eilat_branch_stock(row))
 
+        stock_by_code = {code: answers.pop() for code, answers in stock_answers.items() if len(answers) == 1}
         for code, observations in eilat_by_code.items():
-            if len(observations) == 1:
+            if observations != {None}:
+                observed = next(iter(observations)) if len(observations) == 1 else None
                 for item in pending[code]:
                     item.setdefault("vendor_meta", {})["claris_eilat_stock"] = {
-                        "code": code, "in_stock": next(iter(observations)),
+                        "code": code, "in_stock": observed, "observed_at": observed_at,
                     }
 
+        self._record_direct_stock(pending, stock_by_code)
         yield from self._yield_pending(pending, stock_by_code)
 
-    def _claris_failed(self, failure):
-        # WAF block / network error on the Claris endpoint: lose the stock
-        # signal, never the items.
-        pending = failure.request.meta["pending"]
-        self.logger.warning(
-            "[tms] Claris availability request failed (%s); yielding %d "
-            "items with in_stock=None",
-            failure.value,
-            sum(len(v) for v in pending.values()),
-        )
-        yield from self._yield_pending(pending, {})
+    def _record_direct_stock(self, pending, stock_by_code):
+        pass
 
     def _yield_pending(self, pending, stock_by_code):
         for code, items in pending.items():
@@ -538,37 +608,20 @@ class TmsSpider(scrapy.Spider):
     # ------------------------------------------------------------------ #
     # Scraping rules, rule 6 (README.md): hard stop on blocks
     # ------------------------------------------------------------------ #
-    def _register_block(self, response) -> bool:
-        """Returns True if this response was a block AND the spider is now
-        closing because of it (caller should stop processing this response
-        immediately). Returns False for a normal response."""
+    def _check_block(self, response):
+        """Also recognize blocks when parser fixtures bypass middleware."""
         if response.status not in BLOCK_STATUS_CODES:
-            return False
+            return
 
-        self._block_count += 1
-        self.logger.error(
-            "[tms] blocked (status %s) on %s — block %d/%d this run",
-            response.status,
-            response.url,
-            self._block_count,
-            MAX_BLOCKS_PER_RUN,
-        )
-
-        if self._block_count >= MAX_BLOCKS_PER_RUN:
-            self.logger.error(
-                "[tms] %d block responses this run — stopping per Scraping rules, rule 6. "
-                "No retries against a block, no automatic re-run today.",
-                self._block_count,
-            )
-            raise CloseSpider(f"blocked_{self._block_count}x")
-
-        return True
+        if getattr(self, "crawler", None) is not None:
+            mark_blocked(self)
+        raise CloseSpider("vendor blocked")
 
     @staticmethod
     def _stock_from_row(row):
         """Mirror the site's own color/status logic (see claris.js)."""
-        status = (row.get("AvailabilityStatus") or "").strip()
-        color = (row.get("Color") or "").strip().lower()
+        status = str(row.get("AvailabilityStatus") or "").strip()
+        color = str(row.get("Color") or "").strip().lower()
 
         # The site normalizes admin "black" to blue and treats it as in-stock.
         if color in ("#000000", "#000", "black", "rgb(0, 0, 0)", "rgb(0,0,0)"):

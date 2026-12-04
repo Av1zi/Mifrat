@@ -4,7 +4,15 @@ import type { Offer } from "../src/types";
 import { product } from "./fixtures";
 
 function offer(vendor: string, price: number, extra: Partial<Offer> = {}): Offer {
-  return { vendor, url: `https://${vendor}.example/p`, price, in_stock: true, last_seen: "2026-11-10", stale: false, ...extra };
+  return {
+    vendor,
+    url: `https://${vendor}.example/p`,
+    price,
+    in_stock: true,
+    last_seen: "2026-11-10",
+    stale: false,
+    ...extra,
+  };
 }
 
 describe("bundle-only offers (owner Q1)", () => {

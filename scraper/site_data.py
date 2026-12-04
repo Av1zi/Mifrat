@@ -562,9 +562,22 @@ def _trim_offer(offer: dict) -> dict:
     eilat_price = _positive_price(offer.get("eilat_price_ils"))
     if eilat_price is not None:
         trimmed["eilat_price"] = int(eilat_price)
-        trimmed["eilat_in_stock"] = bool(offer.get("eilat_in_stock"))
-        if offer.get("eilat_stale"):
-            trimmed["eilat_stale"] = True
+    presence = offer.get("eilat_presence")
+    if type(presence) is bool and (not presence or eilat_price is None):
+        trimmed["eilat_presence"] = presence
+    if type(offer.get("eilat_in_stock")) is bool:
+        trimmed["eilat_in_stock"] = offer["eilat_in_stock"]
+    bundle = offer.get("eilat_bundle_only")
+    if type(bundle) is bool and bundle != bool(offer.get("bundle_only")):
+        trimmed["eilat_bundle_only"] = bundle
+    if offer.get("eilat_last_seen") and offer["eilat_last_seen"] != trimmed["last_seen"]:
+        trimmed["eilat_last_seen"] = offer["eilat_last_seen"]
+    if offer.get("eilat_fresh_until"):
+        trimmed["eilat_fresh_until"] = offer["eilat_fresh_until"]
+    if offer.get("eilat_url") and offer["eilat_url"] != offer.get("url"):
+        trimmed["eilat_url"] = offer["eilat_url"]
+    if offer.get("eilat_stale"):
+        trimmed["eilat_stale"] = True
     if offer.get("eilat_only"):
         trimmed["eilat_only"] = True
     return trimmed
@@ -627,7 +640,7 @@ def eilat_min_price(offers: list[dict]) -> int | None:
     Bundle-only offers rank after plain ones, mirroring the regular minimum.
     """
     priced = [o for o in offers if o.get("eilat_price")]
-    plain = [o for o in priced if not o.get("bundle_only")]
+    plain = [o for o in priced if not o.get("eilat_bundle_only", o.get("bundle_only"))]
     ranked = plain or priced
     in_stock = [o["eilat_price"] for o in ranked if o.get("eilat_in_stock")]
     every = [o["eilat_price"] for o in ranked]
@@ -647,7 +660,11 @@ def _trim_product(product: dict) -> dict:
     in_stock_prices = [o["price"] for o in ranked if o["in_stock"] and o["price"] is not None]
     any_prices = [o["price"] for o in ranked if o["price"] is not None]
     min_price = min(in_stock_prices) if in_stock_prices else (min(any_prices) if any_prices else None)
-    eilat_min = eilat_min_price(offers)
+    eilat_alternates = [
+        _trim_offer(offer) for offer in product.get("offers", [])
+        if offer.get("alias_of") and (offer.get("eilat_presence") is True or offer.get("eilat_price_ils"))
+    ]
+    eilat_min = eilat_min_price([*offers, *eilat_alternates])
 
     # 128px list-thumbnail derivative (local-only, like image above).
     # Omitted when the thumb file hasn't been generated yet — callers
@@ -684,6 +701,8 @@ def _trim_product(product: dict) -> dict:
     }
     if eilat_min is not None:
         trimmed["eilat_min_price"] = eilat_min
+    if eilat_alternates:
+        trimmed["eilat_alternates"] = eilat_alternates
     # Sold only at a vendor's Eilat store: no regular offer is priced.
     if offers and all(o.get("eilat_only") for o in offers):
         trimmed["eilat_only"] = True
@@ -914,6 +933,8 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
         "eilat": catalog.get("eilat") or {"vendors": {}},
     }
 
+    if catalog.get("source_revision"):
+        meta["source_revision"] = catalog["source_revision"]
     _write_json_atomic(site_dir / "meta.json", meta)
 
     # Public QA list for the #/qa page: duplicate same-vendor listings under

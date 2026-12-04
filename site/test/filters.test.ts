@@ -32,7 +32,11 @@ describe("board sizes", () => {
       "Micro-ATX",
       "Mini-ITX",
     ]);
-    expect(listedBoardSizes(["ATX / Micro-ATX / Mini-ITX"])).toEqual(["ATX", "Micro-ATX", "Mini-ITX"]);
+    expect(listedBoardSizes(["ATX / Micro-ATX / Mini-ITX"])).toEqual([
+      "ATX",
+      "Micro-ATX",
+      "Mini-ITX",
+    ]);
   });
 
   it("lets an ATX case take smaller ATX-family boards", () => {
@@ -49,7 +53,9 @@ describe("board sizes", () => {
     expect(caseType("Small Tower", ["Micro ATX"])).toBe("MicroATX Mini Tower");
     expect(caseType("SFF", ["Mini ITX"])).toBe("Mini ITX Desktop");
     expect(caseType("Mini ITX Tower", null)).toBe("Mini ITX Tower");
-    expect(caseType("Mini Tower", null, "Antec NX200M Micro 1X120MM Black")).toBe("MicroATX Mini Tower");
+    expect(caseType("Mini Tower", null, "Antec NX200M Micro 1X120MM Black")).toBe(
+      "MicroATX Mini Tower"
+    );
     expect(caseType("SFF | HTPC", ["Mini ITX"])).toBe("HTPC");
     expect(caseType("4U", null)).toBe("Rackmount 4U");
     expect(caseType("Mid Tower", null)).toBeNull();
@@ -66,18 +72,26 @@ describe("board sizes", () => {
 describe("derived filters", () => {
   it("finds every case that takes a Micro ATX board", () => {
     const facet = facetFor("case", "board_support")!;
-    expect(facet.values(product("c", "C", { mb_form_factors: ["ATX"] }))).toEqual(["ATX", "Micro ATX", "Mini ITX"]);
-    expect(facet.values(product("c", "C", { mb_form_factors: ["Mini ITX"] }))).toEqual(["Mini ITX"]);
+    expect(facet.values(product("c", "C", { mb_form_factors: ["ATX"] }))).toEqual([
+      "ATX",
+      "Micro ATX",
+      "Mini ITX",
+    ]);
+    expect(facet.values(product("c", "C", { mb_form_factors: ["Mini ITX"] }))).toEqual([
+      "Mini ITX",
+    ]);
   });
 
   it("leads with the manufacturer, then the motherboard's size, socket and chipset", () => {
-    expect(railKeys("motherboard", ["socket", "chipset", "form_factor", "memory_type", "manufacturer"]).slice(0, 5)).toEqual([
-      "manufacturer",
-      "board_form",
-      "socket",
-      "chipset",
-      "memory_type",
-    ]);
+    expect(
+      railKeys("motherboard", [
+        "socket",
+        "chipset",
+        "form_factor",
+        "memory_type",
+        "manufacturer",
+      ]).slice(0, 5)
+    ).toEqual(["manufacturer", "board_form", "socket", "chipset", "memory_type"]);
   });
 
   it("leads with the manufacturer in every category", () => {
@@ -96,8 +110,12 @@ describe("derived filters", () => {
 
   it("reads one connection from the NVMe flag, PCIe gen and interface text", () => {
     expect(driveConnection(product("s", "S", { nvme: true, pcie_gen: 4 }))).toBe("NVMe PCIe 4.0");
-    expect(driveConnection(product("s", "S", { interface: "PCIe Gen5 x4 NVMe 2.0" }))).toBe("NVMe PCIe 5.0");
-    expect(driveConnection(product("s", "S", { interface: "SATA 6.0 Gb/s", nvme: false }))).toBe("SATA");
+    expect(driveConnection(product("s", "S", { interface: "PCIe Gen5 x4 NVMe 2.0" }))).toBe(
+      "NVMe PCIe 5.0"
+    );
+    expect(driveConnection(product("s", "S", { interface: "SATA 6.0 Gb/s", nvme: false }))).toBe(
+      "SATA"
+    );
     expect(driveConnection(product("s", "S", { type: "HDD" }))).toBe("SATA");
   });
 
@@ -109,15 +127,11 @@ describe("derived filters", () => {
   });
 
   it("groups memory kits by stick size, then stick count", () => {
-    expect(["2 x 16GB", "1 x 16GB", "1 x 32GB", "2 x 8GB", "1 x 4GB", "3 x 16GB", "1 x 8GB"].sort(kitOrder)).toEqual([
-      "1 x 4GB",
-      "1 x 8GB",
-      "2 x 8GB",
-      "1 x 16GB",
-      "2 x 16GB",
-      "3 x 16GB",
-      "1 x 32GB",
-    ]);
+    expect(
+      ["2 x 16GB", "1 x 16GB", "1 x 32GB", "2 x 8GB", "1 x 4GB", "3 x 16GB", "1 x 8GB"].sort(
+        kitOrder
+      )
+    ).toEqual(["1 x 4GB", "1 x 8GB", "2 x 8GB", "1 x 16GB", "2 x 16GB", "3 x 16GB", "1 x 32GB"]);
   });
 
   it("folds the same lighting and colour written two ways into one option", () => {
@@ -125,16 +139,24 @@ describe("derived filters", () => {
     expect(normalizeOption("case", "lighting", "ARGB | LCD", p)).toEqual(["ARGB", "LCD"]);
     expect(normalizeOption("case", "lighting", "LCD | ARGB", p).sort()).toEqual(["ARGB", "LCD"]);
     expect(normalizeOption("cpu_cooler", "lighting", "5V 3-pin ARGB", p)).toEqual(["ARGB"]);
-    expect(normalizeOption("motherboard", "color", "Silver / Black", p)).toEqual(["Black / Silver"]);
-    expect(normalizeOption("motherboard", "color", "Black / Silver", p)).toEqual(["Black / Silver"]);
+    expect(normalizeOption("motherboard", "color", "Silver / Black", p)).toEqual([
+      "Black / Silver",
+    ]);
+    expect(normalizeOption("motherboard", "color", "Black / Silver", p)).toEqual([
+      "Black / Silver",
+    ]);
     expect(normalizeOption("cpu_cooler", "color", "ARGB", p)).toEqual([]);
   });
 
   it("names CPU series like PCPartPicker and keeps each line-up together", () => {
     const amd = product("c", "C", { manufacturer: "AMD" }, { brand: "AMD" });
     const intel = product("c", "C", { manufacturer: "Intel" }, { brand: "Intel" });
-    expect(normalizeOption("cpu", "series", "Ryzen Threadripper", amd)).toEqual(["AMD Threadripper"]);
-    expect(normalizeOption("cpu", "series", "Core Ultra 7 - 265KF", intel)).toEqual(["Intel Core Ultra 7"]);
+    expect(normalizeOption("cpu", "series", "Ryzen Threadripper", amd)).toEqual([
+      "AMD Threadripper",
+    ]);
+    expect(normalizeOption("cpu", "series", "Core Ultra 7 - 265KF", intel)).toEqual([
+      "Intel Core Ultra 7",
+    ]);
     expect(normalizeOption("cpu", "series", "Ultra 5", intel)).toEqual(["Intel Core Ultra 5"]);
     const order = optionComparator("cpu", "series", "str");
     expect(["Intel Core i9", "AMD Ryzen 9", "Intel Core i3", "AMD Ryzen 5"].sort(order)).toEqual([
@@ -164,9 +186,13 @@ describe("derived filters", () => {
   });
 
   it("reads LAN speed out of chip names", () => {
-    expect(lanSpeed(product("b", "B", { ethernet: "Realtek RTL8125BG 2.5G LAN" }))).toBe("2.5 Gb/s");
+    expect(lanSpeed(product("b", "B", { ethernet: "Realtek RTL8125BG 2.5G LAN" }))).toBe(
+      "2.5 Gb/s"
+    );
     expect(lanSpeed(product("b", "B", { ethernet: "LAN 1 Gb/s" }))).toBe("1 Gb/s");
-    expect(lanSpeed(product("b", "B", { ethernet: "REALTEK 8111M LAN (10/100/1000Mbit)" }))).toBe("1 Gb/s");
+    expect(lanSpeed(product("b", "B", { ethernet: "REALTEK 8111M LAN (10/100/1000Mbit)" }))).toBe(
+      "1 Gb/s"
+    );
     expect(lanSpeed(product("b", "B", { ethernet: "Ethernet" }))).toBeNull();
   });
 });

@@ -29,8 +29,8 @@ spiders → data/raw/<night>/<vendor>.jsonl
 
 Ivory and Yahav listing crawls run in GitHub Actions. TMS, 1PC and KSP use
 the home Nano because they block datacenter access. Missing snapshots
-stale-forward for up to 14 days. Normalize runs after new scrape data, not on
-a separate cron; Cloudflare builds every `main` push.
+stale-forward for up to 14 days. New scrape data and selected catalog code
+changes trigger normalization. Cloudflare builds every `main` push.
 
 **KSP remains paused.** The Nov 22 recovery and Nov 26 browser diagnostics
 ended without current prices. The one-shot timer and manual attempts are
@@ -46,10 +46,13 @@ must still match the main listing’s regular price, and do not assert Eilat
 stock. No VAT arithmetic and no requests to the retired category route.
 
 **TMS** keeps its regional category view in the normal Nano job to discover
-actual regional prices and Eilat-only listings. It reuses explicit Eilat
-branch stock from the ordinary pass when the same code was observed that
-night within six hours. It only asks for stock it cannot reuse; it never
-copies network-wide stock into Eilat.
+actual regional prices and Eilat-only listings. The two passes publish a
+validated pair when both finish. The default stock mode compares explicit
+Eilat stock from regular pages with the direct regional results. An opt-in
+`MIFRAT_TMS_STOCK_MODE=reuse` skips whole widget POSTs only on fully covered
+pages, with matching code and SKU observations from the same run within
+30 minutes. Rotating controls keep using the direct widget. Nationwide stock
+never stands in for TMS branch stock.
 
 ## Scraping rules
 

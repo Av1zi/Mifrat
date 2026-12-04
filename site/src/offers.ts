@@ -43,14 +43,19 @@ export function effectivePrice(product: Product): number | null {
 // The Eilat price lives beside the regular one on the same offer; nothing above
 // reads it, so a regular minimum, sort or total never takes an Eilat price.
 
+export function eilatIsStale(offer: Offer): boolean {
+  return offer.eilat_stale === true ||
+    (offer.eilat_fresh_until !== undefined && offer.eilat_fresh_until * 1000 <= Date.now());
+}
+
 /**
- * The offer as seen at its vendor's Eilat store, or null when not sold there.
+ * The offer as seen at its vendor's Eilat store, including unpriced listings.
  * The regular price's promo amounts (was / deal / clearance) are regular-price
  * figures and are dropped; `bundle_only` is a purchase condition and stays.
  */
 function asEilat(offer: Offer): Offer | null {
   const price = positivePrice(offer.eilat_price);
-  if (price === null) return null;
+  if (offer.eilat_presence === false || (price === null && offer.eilat_presence !== true)) return null;
   const {
     was_price: _was,
     sale_text: _sale,
@@ -60,13 +65,23 @@ function asEilat(offer: Offer): Offer | null {
     clearance_price: _clearance,
     ...rest
   } = offer;
-  return { ...rest, price, in_stock: offer.eilat_in_stock === true, stale: offer.eilat_stale === true };
+  return {
+    ...rest,
+    url: offer.eilat_url ?? offer.url,
+    price,
+    bundle_only: offer.eilat_bundle_only ?? offer.bundle_only,
+    in_stock: offer.eilat_in_stock === true,
+    stale: eilatIsStale(offer),
+    last_seen: offer.eilat_last_seen ?? offer.last_seen,
+  };
 }
 
 /** Offers in the active region: Eilat-store copies (price = Eilat price) or the regular ones. */
 export function regionOffers(product: Product, region: Region): Offer[] {
   if (region === "main") return product.offers ?? [];
-  return (product.offers ?? []).map(asEilat).filter((o): o is Offer => o !== null);
+  return [...(product.offers ?? []), ...(product.eilat_alternates ?? [])]
+    .map(asEilat)
+    .filter((o): o is Offer => o !== null);
 }
 
 /** bestOffer over the active region's offers. */
@@ -89,6 +104,21 @@ export function regionMinPrice(product: Product, region: Region): number | null 
 /** Any offer has an in-stock price in the active region. */
 export function regionInStock(product: Product, region: Region): boolean {
   return regionOffers(product, region).some((o) => o.in_stock && positivePrice(o.price) !== null);
+}
+
+export function eilatStock(product: Product): boolean | null {
+  const offers = regionOffers(product, "eilat");
+  if (offers.some((offer) => offer.eilat_in_stock === true)) return true;
+  if (offers.length > 0 && offers.every((offer) => offer.eilat_in_stock === false)) return false;
+  return null;
+}
+
+export function eilatMissingPriceLabel(product: Product): "notInEilat" | "eilatPriceUnknown" | "eilatAvailabilityUnknown" {
+  if (regionOffers(product, "eilat").length > 0) return "eilatPriceUnknown";
+  if (product.offers?.length && product.offers.every((o) => o.eilat_presence === false && !eilatIsStale(o))) {
+    return "notInEilat";
+  }
+  return "eilatAvailabilityUnknown";
 }
 
 /** Cheapest Eilat price, for the small line under a regular price. */

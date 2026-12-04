@@ -150,6 +150,8 @@ def check(catalog: dict, files: dict[str, list[str]], index_ids: list[str],
         problems.append("data/site/meta.json is missing — the site cannot "
                         "boot without it")
     else:
+        if meta.get("source_revision") != catalog.get("source_revision"):
+            problems.append("data/site/meta.json and data/catalog.json used different input revisions")
         if str(meta.get("generated_at")) != str(catalog.get("generated_at")):
             problems.append(
                 "data/site/meta.json was written by another run "

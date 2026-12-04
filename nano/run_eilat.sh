@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Eilat-price crawl for one home vendor (scraper/eilat.py): tms or ksp.
+# Legacy standalone KSP Eilat phase (scraper/eilat.py).
 #
-#   nano/run_eilat.sh tms    # TMS category pages in Eilat mode
 #   nano/run_eilat.sh ksp    # KSP live prices for tonight's KSP snapshot
 #
 # A second, separate crawl of the vendor, written to
-# data/raw/<night>/<vendor>_eilat.jsonl. Called by run_tms.sh / run_ksp.sh
+# data/raw/<night>/<vendor>_eilat.jsonl. Called by run_ksp.sh
 # right after the vendor's regular snapshot is pushed, so it runs inside that
 # vendor's own night slot and unit (same timer, timeout and phone alert) and
 # under the same rules (one request at a time, a 403/429 ends the run). A
@@ -15,8 +14,9 @@ set -euo pipefail
 
 VENDOR="${1:-}"
 case "$VENDOR" in
-    tms|ksp) ;;
-    *) echo "usage: run_eilat.sh tms|ksp" >&2; exit 2 ;;
+    ksp) ;;
+    tms) echo "TMS regional collection runs inside nano/run_tms.sh" >&2; exit 2 ;;
+    *) echo "usage: run_eilat.sh ksp" >&2; exit 2 ;;
 esac
 SPIDER="${VENDOR}_eilat"
 

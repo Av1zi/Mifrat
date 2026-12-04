@@ -19,11 +19,16 @@ export interface Offer {
   was_price?: number | null;
   /** Store-wide sale sticker text, e.g. "-12%". */
   sale_text?: string;
-  /** The vendor's Eilat-store (VAT-free) price, scraped; absent = not sold there. */
+  /** Independently observed Eilat price, even when stock is unknown. */
   eilat_price?: number;
+  eilat_presence?: boolean;
   eilat_in_stock?: boolean;
   /** The Eilat price is from an earlier Eilat crawl. */
   eilat_stale?: boolean;
+  eilat_fresh_until?: number; // Unix seconds
+  eilat_last_seen?: string;
+  eilat_url?: string;
+  eilat_bundle_only?: boolean;
   /** Sold only at the vendor's Eilat store: `price` is null. */
   eilat_only?: boolean;
 }
@@ -80,6 +85,7 @@ export interface Product {
   eilat_only?: boolean;
   in_stock: boolean;
   offers: Offer[];
+  eilat_alternates?: Offer[];
   /** Vendors with ≥2 distinct listings on this product (under review). */
   duplicate_vendors?: string[];
 }

@@ -4,10 +4,12 @@ import { icon } from "../../icons";
 import {
   bestRegionOffer,
   effectivePrice,
+  eilatIsStale,
+  eilatMissingPriceLabel,
   eilatPrice,
+  eilatStock,
   isBundleOffer,
   isEilatOnly,
-  regionInStock,
   regionOffers,
   regionPrice,
   sortOffers,
@@ -26,7 +28,8 @@ import { altPriceLine, eilatPriceCell, notInEilatLine, positivePrice, priceCell,
 import { initialsOf, thumb } from "../../ui/thumb";
 import { vendorMono } from "../../ui/vendor";
 
-function stockLine(inStock: boolean, lang: Lang): Html {
+function stockLine(inStock: boolean | null, lang: Lang): Html {
+  if (inStock === null) return html`<span class="stock">${t(lang, "eilatStockUnknown")}</span>`;
   return html`<span class="stock"><span class="status-dot ${inStock ? "status-dot--ok" : "status-dot--err"}" aria-hidden="true"></span>${inStock ? t(lang, "inStock") : t(lang, "outOfStock")}</span>`;
 }
 
@@ -49,7 +52,7 @@ export function buyBoxMarkup(
   // Every priced offer needs a whole-PC purchase: the part cannot be bought
   // alone, so the buy button is shown muted and says so.
   const bundle = isBundleOffer(offer);
-  const inStock = region === "main" ? product.in_stock : regionInStock(product, region);
+  const inStock = region === "main" ? product.in_stock : eilatStock(product);
   const vendors = new Set(regionOffers(product, region).map((o) => o.vendor)).size;
   return html`<aside class="card card--flush buybox">
     <div class="buybox__photo">${thumb(product.image, initialsOf(product.brand, name), "xl", name, true)}</div>
@@ -62,7 +65,7 @@ export function buyBoxMarkup(
           ${stalePriceTag(offer?.stale, lang)}
           ${price !== null ? dealChip(offer, currency, lang) : ""}
           ${region === "eilat" && price === null
-            ? notInEilatLine(effectivePrice(product), currency, lang)
+            ? notInEilatLine(effectivePrice(product), currency, lang, eilatMissingPriceLabel(product))
             : altPriceLine(effectivePrice(product), eilatPrice(product), isEilatOnly(product), region, currency, lang)}
         </div>
         <div class="buybox__signals" id="pdp-signals"></div>
@@ -112,7 +115,7 @@ export function buyBarMarkup(product: Product, lang: Lang, currency: Currency): 
   </div>`;
 }
 
-const offerKey = (o: Offer): string => `${o.vendor}|${o.url}`;
+const offerKey = (o: Offer): string => `${o.vendor}|${o.eilat_url ?? o.url}`;
 
 /** Offers table, cheapest in-stock first, the best price highlighted. */
 export function offersCard(product: Product, lang: Lang, currency: Currency, noStore: string[] = []): Html {
@@ -120,7 +123,9 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
   const offers = sortOffers(regionOffers(product, region));
   const best = bestRegionOffer(product, region);
   const showEilatColumn = region === "main";
-  const originalOf = region === "eilat" ? new Map(product.offers.map((o) => [offerKey(o), o])) : null;
+  const originalOf = region === "eilat"
+    ? new Map([...product.offers, ...(product.eilat_alternates ?? [])].map((o) => [offerKey(o), o]))
+    : null;
   const eilatHeading = t(lang, "eilatPriceHeading");
   // Shipping is rarely published (currently none of the ~6k listings): show
   // the column only when an offer supplies it, and the total only when
@@ -142,7 +147,7 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
       <td><span class="offer-price">${wasPrice(offer, currency, lang)}${priceCell(price, currency, lang)}${isBest && offers.length > 1 ? chip(t(lang, "cheapest"), { tone: "ok" }) : ""}${price !== null ? dealChip(offer, currency, lang) : ""}${original ? altPriceLine(original.price, original.eilat_price, original.eilat_only === true, region, currency, lang) : ""}</span></td>
       ${showEilatColumn ? html`<td class="col-eilat-price">
         <span class="offer-mobile-label" aria-hidden="true">${eilatHeading}</span>
-        ${eilatPriceCell(offer.eilat_price, currency, lang, { only: offer.eilat_only, stale: offer.eilat_stale })}
+        ${eilatPriceCell(offer.eilat_price, currency, lang, { only: offer.eilat_only, stale: eilatIsStale(offer) })}
       </td>` : ""}
       ${showShipping
         ? html`<td>${offer.shipping === null || offer.shipping === undefined
@@ -151,11 +156,11 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
               ? chip(t(lang, "freeShipping"), { tone: "ok" })
               : formatPrice(offer.shipping, currency, lang)}</td>`
         : ""}
-      <td>${showEilatColumn ? html`<span class="offer-mobile-label" aria-hidden="true">${t(lang, "regularStockHeading")}: </span>` : ""}${stockLine(offer.in_stock, lang)}</td>
+      <td>${showEilatColumn ? html`<span class="offer-mobile-label" aria-hidden="true">${t(lang, "regularStockHeading")}: </span>` : ""}${stockLine(showEilatColumn ? offer.in_stock : (offer.eilat_in_stock ?? null), lang)}</td>
       ${showTotal ? html`<td>${price !== null ? formatPrice(total, currency, lang) : emptyValue(lang)}</td>` : ""}
       <td class="offer-seen">${seen}${offer.stale ? html`<span class="offer-stale" title="${t(lang, "staleData")}">${icon("clock", 14)}<span class="visually-hidden">${t(lang, "staleData")}</span></span>` : ""}</td>
-      <td class="col-action">${url && price !== null
-        ? button({ label: t(lang, "toStore"), icon: icon("external", 14), variant: isBundleOffer(offer) ? "outline" : "buy", size: "sm", href: url, external: true, ariaLabel: `${t(lang, "toStore")}: ${vendorLabel(offer.vendor)}` })
+      <td class="col-action">${url && (price !== null || (!showEilatColumn && offer.eilat_presence === true))
+        ? button({ label: t(lang, "toStore"), icon: icon("external", 14), variant: price === null || isBundleOffer(offer) ? "outline" : "buy", size: "sm", href: url, external: true, ariaLabel: `${t(lang, "toStore")}: ${vendorLabel(offer.vendor)}` })
         : emptyValue(lang)}</td>
     </tr>`;
   });
@@ -172,7 +177,7 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
           <th scope="col">${t(lang, "lastUpdated")}</th>
           <th scope="col"><span class="visually-hidden">${t(lang, "buyHeaderLabel")}</span></th>
         </tr></thead>
-        <tbody>${rows.length > 0 ? rows : html`<tr><td colspan="${columnCount}">${emptyValue(lang)}${region === "eilat" ? html` ${t(lang, "notInEilat")}` : ""}</td></tr>`}</tbody>
+        <tbody>${rows.length > 0 ? rows : html`<tr><td colspan="${columnCount}">${emptyValue(lang)}${region === "eilat" ? html` ${t(lang, eilatMissingPriceLabel(product))}` : ""}</td></tr>`}</tbody>
       </table></div>
       ${region === "eilat"
         ? html`<p class="card__foot">${t(lang, "eilatNote")}${noStore.length > 0 ? html` ${t(lang, "eilatNoStore")}: ${noStore.map((v) => vendorLabel(v)).join(", ")}.` : ""}</p>`

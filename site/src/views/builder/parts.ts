@@ -2,7 +2,7 @@ import { loadCategory, resolveProductAlias } from "../../api";
 import { BUILD_SLOTS, knownPartWattage } from "../../build";
 import { formatPrice } from "../../format";
 import { t, vendorLabel } from "../../i18n";
-import { bestRegionOffer, regionPrice } from "../../offers";
+import { bestRegionOffer, eilatMissingPriceLabel, regionPrice } from "../../offers";
 import {
   appUrl,
   buildHash,
@@ -136,19 +136,32 @@ export function buildWatts(ctx: BuilderCtx): number {
   return watts;
 }
 
-/** Sum of each part's price in the active region (a part not sold there adds nothing). */
-export function buildTotal(ctx: BuilderCtx): number {
+export function buildPricing(ctx: BuilderCtx) {
   const region = getRegion();
   let total = 0;
-  for (const list of ctx.parts.values()) for (const p of list) total += regionPrice(p, region) ?? 0;
-  return total;
+  let missing = 0;
+  let priced = 0;
+  for (const list of ctx.parts.values()) {
+    for (const part of list) {
+      const price = regionPrice(part, region);
+      if (price === null) {
+        missing++;
+      } else {
+        total += price;
+        priced++;
+      }
+    }
+  }
+  return { total, incomplete: region === "eilat" && missing > 0, priced };
 }
 
 /** Plain-text / markdown export of the current parts list. */
 export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string {
   const { lang, currency } = ctx;
   const origin = appUrl();
-  const total = formatPrice(buildTotal(ctx), currency, lang);
+  const pricing = buildPricing(ctx);
+  const total = pricing.incomplete && pricing.priced === 0 ? "—" : formatPrice(pricing.total, currency, lang);
+  const totalLabel = t(lang, pricing.incomplete ? "eilatSubtotal" : "totalLabel");
   const lines: string[] =
     mode === "markdown"
       ? [`${t(lang, "componentHeading")}|${t(lang, "markdownItem")}|${t(lang, "priceHeading")}`, ":----|:----|:----"]
@@ -157,7 +170,7 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
   for (const slot of BUILD_SLOTS) {
     for (const product of ctx.parts.get(slot.id) ?? []) {
       const price = regionPrice(product, region);
-      const priceText = price === null ? t(lang, region === "eilat" ? "notInEilat" : "notListed") : formatPrice(price, currency, lang);
+      const priceText = price === null ? t(lang, region === "eilat" ? eilatMissingPriceLabel(product) : "notListed") : formatPrice(price, currency, lang);
       if (mode === "markdown") {
         const offer = bestRegionOffer(product, region);
         const where = offer ? ` @ ${vendorLabel(offer.vendor)}` : "";
@@ -170,8 +183,8 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
   }
   lines.push(
     mode === "markdown"
-      ? ` | **${t(lang, "totalLabel")}** | **${total}**`
-      : `${t(lang, "totalLabel")} ${total}`
+      ? ` | **${totalLabel}** | **${total}**`
+      : `${totalLabel} ${total}`
   );
   return lines.join("\n");
 }

@@ -3,7 +3,15 @@ import { dealChip, wasPrice } from "../src/ui/deal";
 import type { Offer } from "../src/types";
 
 function offer(extra: Partial<Offer> = {}): Offer {
-  return { vendor: "ksp", url: "https://ksp.example/p", price: 1990, in_stock: true, last_seen: "2026-11-10", stale: false, ...extra };
+  return {
+    vendor: "ksp",
+    url: "https://ksp.example/p",
+    price: 1990,
+    in_stock: true,
+    last_seen: "2026-11-10",
+    stale: false,
+    ...extra,
+  };
 }
 
 describe("deal chips (owner Q1, audit 2026-11-10 P)", () => {
@@ -19,7 +27,11 @@ describe("deal chips (owner Q1, audit 2026-11-10 P)", () => {
   });
 
   it("a store-wide sale shows the sale chip with the old price, the price stays", () => {
-    const chip = dealChip(offer({ price: 745, was_price: 843, sale_text: "-12%" }), "ILS", "en").toString();
+    const chip = dealChip(
+      offer({ price: 745, was_price: 843, sale_text: "-12%" }),
+      "ILS",
+      "en"
+    ).toString();
     expect(chip).toContain("Sale -12%");
     expect(chip).toContain("843");
     expect(chip).not.toContain("PC deal");
@@ -32,7 +44,11 @@ describe("deal chips (owner Q1, audit 2026-11-10 P)", () => {
   });
 
   it("a new-PC deal and a clearance twin show two chips", () => {
-    const chip = dealChip(offer({ new_pc_deal: true, promo_price: 1700, clearance_price: 1250 }), "ILS", "en").toString();
+    const chip = dealChip(
+      offer({ new_pc_deal: true, promo_price: 1700, clearance_price: 1250 }),
+      "ILS",
+      "en"
+    ).toString();
     expect(chip.match(/deal-chip__tip/g)?.length).toBe(2);
   });
 });

@@ -74,7 +74,7 @@ A vendor with no usable snapshot inside the lookback window for a catalog build.
 ## Operations
 
 **Crawl**:
-One run of a vendor's spider: the rows of a snapshot file scraped together (gaps under 6 h). A file can hold two crawls when a run appended to it.
+One run of a vendor's spider. Each new listing snapshot contains the rows of one crawl. Legacy snapshots can contain rows from more than one crawl.
 _Avoid_: scrape (as a noun for one run), snapshot (that is the file)
 
 **Partial crawl**:

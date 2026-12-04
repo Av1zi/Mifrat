@@ -90,6 +90,7 @@ if [ -n "$UNPUBLISHED" ]; then
   fi
 fi
 
+BUILD_BASE="$(git rev-parse HEAD)"
 git add -- "${PATHS[@]}"
 
 if git diff --cached --quiet; then
@@ -112,8 +113,15 @@ for attempt in $(seq 1 "$MAX_ATTEMPTS"); do
   if [ -z "$UPSTREAM" ]; then
     UPSTREAM="origin/main"
   fi
-  echo "[warn] push rejected (attempt $attempt/$MAX_ATTEMPTS) — rebasing onto $UPSTREAM" >&2
   git fetch origin
+  if [ -n "${REQUIRE_UNCHANGED_INPUTS:-}" ]; then
+    read -ra required_inputs <<< "$REQUIRE_UNCHANGED_INPUTS"
+    if ! git diff --quiet "$BUILD_BASE" "$UPSTREAM" -- "${required_inputs[@]}"; then
+      echo "[error] Catalog inputs advanced upstream; regenerate from the current checkout" >&2
+      exit 1
+    fi
+  fi
+  echo "[warn] push rejected (attempt $attempt/$MAX_ATTEMPTS) - rebasing onto $UPSTREAM" >&2
 
   # `git rebase` refuses a dirty tree. Set the leftovers aside for the
   # duration and DROP them afterwards: by the invariant above they are not

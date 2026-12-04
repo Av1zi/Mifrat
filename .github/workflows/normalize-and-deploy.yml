@@ -1,7 +1,7 @@
 name: normalize-and-deploy
 # Reads whatever's in data/raw/ (today's snapshots plus the stale-forward
 # fallback in scraper/normalize_and_match.py for any vendor missing today)
-# and writes data/catalog.json. No separate deploy step — Cloudflare Pages
+# and writes data/catalog.json. Cloudflare Workers Builds
 # rebuilds automatically on the push this job makes.
 #
 # Trigger (Aug 2026 rework, see DECISIONS.md): previously a fixed
@@ -19,9 +19,8 @@ name: normalize-and-deploy
 # (workflow_run fires once when the whole run finishes), which the
 # concurrency block below was only approximating before.
 #
-# Trigger on new raw input and on cover-gate fixes, so a fix can unblock
-# an unpublished catalog without waiting for a new scrape. The new-data gate
-# still skips when the current snapshots have already been published.
+# Trigger on new raw input and selected catalog code changes. The input gate
+# skips when the last normalize already included every relevant change.
 # The generated catalog commit touches none of the paths below, so it
 # cannot self-trigger.
 #
@@ -41,6 +40,10 @@ on:
       - 'data/matching/image_dark_ok.json'
       - 'scraper/download_images.py'
       - 'scraper/image_quality.py'
+      - 'scraper/eilat.py'
+      - 'scraper/normalize_and_match.py'
+      - 'scraper/matching.py'
+      - 'scraper/site_data.py'
       - 'scripts/check_image_files.py'
   workflow_run:
     # Fires when scrape-cloud.yml finishes, success or failure — one
@@ -66,9 +69,11 @@ env:
   # data/raw/ + the new catalog every run; the admin page and the Worker's
   # alert cron read it.
   PUBLISH_PATHS: data/catalog.json data/review_queue.json data/spec_gaps.json data/site data/images data/ops
+  NORMALIZE_INPUTS: data/raw data/matching data/specs data/mfr data/icecat data/extract data/pckombo data/xref scraper requirements.txt .github/workflows/normalize-and-deploy.yml scripts/check_image_files.py scripts/git_commit_push.sh
+  COVER_INPUTS: data/raw data/matching/image_dark_ok.json scraper/download_images.py scraper/image_quality.py scripts/check_image_files.py
 
 jobs:
-  # Skip when nothing under data/raw/ changed since the last normalize
+  # Skip when the raw data and catalog inputs match the last normalize
   # commit (Oct 2026): a scrape-cloud run whose vendors were all skipped or
   # all failed still fires workflow_run, and rebuilding the same catalog
   # from the same snapshots is pure noise. Manual dispatch always runs.
@@ -83,6 +88,7 @@ jobs:
        github.event.workflow_run.head_repository.full_name == github.repository)
     outputs:
       run: ${{ steps.check.outputs.run }}
+      covers: ${{ steps.check.outputs.covers }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -92,16 +98,28 @@ jobs:
           persist-credentials: false
       - id: check
         shell: bash
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"; exit 0
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            echo "covers=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
           last="$(git log -1 --format=%H --grep='^normalize:' || true)"
-          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- data/raw; then
-            echo "no data/raw change since normalize commit $last; skipping"
+          read -ra inputs <<< "$NORMALIZE_INPUTS"
+          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- "${inputs[@]}"; then
+            echo "no catalog input change since normalize commit $last; skipping"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
             echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+          # A code-only push can rebuild the catalog without revisiting vendors.
+          # The completion trigger still catches cover input changes since the last build.
+          cover_base="${PUSH_BEFORE:-$last}"
+          read -ra cover_inputs <<< "$COVER_INPUTS"
+          if [ -z "$cover_base" ] || ! git diff --quiet "$cover_base" HEAD -- "${cover_inputs[@]}"; then
+            echo "covers=true" >> "$GITHUB_OUTPUT"
           fi
 
   normalize:
@@ -132,6 +150,7 @@ jobs:
         run: python -m scraper.pcpartdb refresh
         continue-on-error: true
       - name: Backfill missing cover images (best-effort)
+        if: needs.new-data-gate.outputs.covers == 'true'
         # A cover the chooser flipped to a pruned file, or a product that only
         # ever had a listing thumbnail, would ship as an initials placeholder.
         # Refill the on-disk covers from the committed catalog before the
@@ -143,7 +162,10 @@ jobs:
             --failed-urls-file "$RUNNER_TEMP/cover-failures"
         continue-on-error: true
       - run: python scraper/normalize_and_match.py
+        env:
+          MIFRAT_CATALOG_SOURCE_REV: ${{ github.sha }}
       - name: Backfill covers the NEW catalog selected (best-effort)
+        if: needs.new-data-gate.outputs.covers == 'true'
         # The backfill above reads the committed catalog, i.e. the PREVIOUS
         # run's product set and cover choices. This run's normalize can pick
         # different covers (2026-11-09: 107 products, 88 of them 1PC, had no
@@ -162,6 +184,8 @@ jobs:
       - name: Rebuild with the backfilled covers
         if: steps.backfill_new.outputs.fetched == 'true'
         run: python scraper/normalize_and_match.py
+        env:
+          MIFRAT_CATALOG_SOURCE_REV: ${{ github.sha }}
       - name: Scrape console report (data/ops, Nov 2026)
         # What was scraped and when, new / gone / returned listings and
         # products, price moves: recomputed from the last 60 days of
@@ -227,5 +251,6 @@ jobs:
           git config user.email "bot@users.noreply.github.com"
           git config user.name "pc-parts-il-bot"
           read -ra paths <<< "$PUBLISH_PATHS"
-          REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh \
+          REQUIRE_CLEAN_TREE=1 REQUIRE_UNCHANGED_INPUTS="$NORMALIZE_INPUTS $PUBLISH_PATHS" \
+            bash scripts/git_commit_push.sh \
             "normalize: catalog for $(date -u +%F)" "${paths[@]}"
