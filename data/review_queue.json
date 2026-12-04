@@ -7521,6 +7521,49 @@
   {
     "kind": "variant_conflict",
     "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:205726",
+        "vendor": "1pc",
+        "vendor_sku": "5600J4040C16GX2-TZ5S",
+        "title": "זיכרון G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 כסוף",
+        "price": 2211
+      },
+      {
+        "listing_key": "tms:5600J4040C16GX2-TZ5S",
+        "vendor": "tms",
+        "vendor_sku": "5600J4040C16GX2-TZ5S",
+        "title": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
+        "price": null
+      }
+    ],
+    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
+    "manufacturer_pn": [
+      "5600J4040C16GX2TZ5S"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:5600J4040C16GX2-TZ5RS",
+        "vendor": "tms",
+        "vendor_sku": "5600J4040C16GX2-TZ5RS",
+        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
+        "price": 1774
+      }
+    ],
+    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
     "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
     "vendor": "",
     "offers": [
@@ -7712,10 +7755,19 @@
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע כסוף",
         "price": 2993
+      },
+      {
+        "listing_key": "tms:6000J3040F16GX2-TZ5RS",
+        "vendor": "tms",
+        "vendor_sku": "6000J3040F16GX2-TZ5RS",
+        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
+        "price": 2924
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "6000J3040F16GX2TZ5RS"
+    ]
   },
   {
     "kind": "variant_conflict",
