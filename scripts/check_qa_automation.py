@@ -23,6 +23,7 @@ from scraper.specs import resolution
 from scraper.specs.resolvers.vendor_struct import parse_detail_specs
 from scraper.specs.merge import TIER_OVERRIDE
 from scraper.mfr import store
+from scraper.site_data import _prefer_independent
 from scraper import normalize_and_match as normalize
 from scraper import qa_tool
 
@@ -161,6 +162,23 @@ class ComparisonTests(unittest.TestCase):
         self.assertEqual(qa_cases(report), [])
         self.assertTrue(qa_cases(report, dismissed={case_id(conflict)})[0]['dismissed'])
 
+    def test_computed_echo_is_marked_and_loses_the_public_sample_slot(self):
+        echo = dict(product_id='test:echo', category='motherboard', field='model',
+                    kept={'value': 'AORUS 360 GP-ALQCO360', 'tier': 'vendor',
+                          'source': 'matching:computed'},
+                    dropped={'value': 'AORUS LIQUID COOLER 360 LCD', 'tier': 'vendor',
+                             'source': 'matching:computed'})
+        real = dict(product_id='test:real', category='motherboard', field='model',
+                    kept={'value': 'X870E AORUS MASTER', 'tier': 'vendor',
+                          'source': 'vendor:detail'},
+                    dropped={'value': 'X870 AORUS MASTER', 'tier': 'vendor',
+                             'source': 'vendor:detail'})
+        cases = qa_cases({'conflicts': [echo, real]}, limit=None)
+        self.assertTrue(next(c for c in cases if c['product_id'] == 'test:echo')['derived'])
+        self.assertFalse(next(c for c in cases if c['product_id'] == 'test:real')['derived'])
+        ordered = _prefer_independent(cases)
+        self.assertEqual([c['product_id'] for c in ordered], ['test:real', 'test:echo'])
+
     def test_display_connectors_cannot_win_a_bus_field(self):
         facts = {'interface': [Fact('HDMI, DisplayPort', TIER_VENDOR, 'vendor:detail'),
                                Fact('PCI Express 5.0 x16', TIER_TITLE, 'title:listing')]}
@@ -236,6 +254,34 @@ class ManufacturerTests(unittest.TestCase):
              'keys': ['BL122', '4260052191606'], 'specs': {'rpm_max': 1600}}
         b = {**a, 'keys': list(reversed(a['keys']))}
         self.assertEqual(store._entry_key(a), store._entry_key(b))
+
+    def test_refused_alt_key_cannot_borrow_another_part_sheet(self):
+        # 90MB1I40-M0EAY0 (ROG STRIX Z890-F) and 90MB14I0-M0EAY0 (PRIME
+        # B550M-A) reduce to the same alt key; the fallback must not hand one
+        # board the other's sheet (2026-12-04 QA audit). A shared key is
+        # refused, while a legitimate reordered spelling still matches.
+        shared = store.alt_key('90MB14I0-M0EAY0')
+        self.assertEqual(store.alt_key('90MB1I40-M0EAY0'), shared)
+        index = {('asus', 'k:90MB14I0M0EAY0'): {
+                     'url': 'https://example.invalid/prime-b550m-a',
+                     'category': 'motherboard', 'keys': ['90MB14I0-M0EAY0'],
+                     'specs': {'chipset': 'B550'}},
+                 ('asus', 'a:' + shared): {
+                     'url': 'https://example.invalid/prime-b550m-a',
+                     'category': 'motherboard', 'keys': ['90MB14I0-M0EAY0'],
+                     'specs': {'chipset': 'B550'}}}
+        self.assertEqual(store.facts_from(
+            index, 'motherboard', 'asus', ['90MB1I40-M0EAY0'], '',
+            tier=TIER_MANUFACTURER, source='manufacturer',
+            refuse_alt=frozenset({shared})), {})
+
+        omni = {'url': 'https://example.invalid/omni', 'category': 'aio',
+                'keys': ['OMNIMATRIX360ARGB'], 'specs': {'lighting': 'ARGB'}}
+        allowed = store.facts_from(
+            {('antec', 'a:' + store.alt_key('OMNIMATRIX360ARGB')): omni},
+            'aio', 'antec', ['OMNI360MATRIXARGB'], '',
+            tier=TIER_MANUFACTURER, source='manufacturer')
+        self.assertTrue(allowed)
 
     def test_nonfan_duplicate_cache_selection_is_unchanged_in_this_rollout(self):
         # Non-fan duplicate-cache rules require their own rollout. Do not

@@ -105,12 +105,48 @@ def facts_for(category: str | None, brand: str | None, part_numbers,
               name: str | None) -> dict[str, list[Fact]]:
     """Tier-0.5 facts for one product ({} when no manufacturer page matched)."""
     return facts_from(_index(), category, brand, part_numbers, name,
-                      tier=TIER_MANUFACTURER, source=SOURCE)
+                      tier=TIER_MANUFACTURER, source=SOURCE,
+                      refuse_alt=_shared_alt_keys())
+
+
+@lru_cache(maxsize=1)
+def _shared_alt_keys() -> frozenset:
+    """Alt keys that more than one page claims for a different part number.
+
+    `alt_key` drops the letter/digit interleaving, so two distinct ASUS part
+    numbers collapse: `90MB1I40-M0EAY0` (ROG STRIX Z890-F) and
+    `90MB14I0-M0EAY0` (PRIME B550M-A) both become `MBIMEAY#9014000`. Because
+    the alt key is only consulted after the exact keys miss, the Z890 board
+    borrowed the B550M-A sheet (2026-12-04 QA audit: 40 bogus differences and
+    a dropped `memory_type`). An alt key that two pages claim for different
+    parts is not identity evidence; the exact keys still resolve each part.
+    """
+    claims: dict = {}
+    for directory in (DATA_DIR, DATA_DIR.parent / "icecat"):
+        for path in sorted(Path(directory).glob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if data.get("schema_version") != schema.SCHEMA_VERSION:
+                continue
+            for entry in (data.get("entries") or {}).values():
+                url = str(entry.get("url") or "")
+                for key in entry.get("keys") or []:
+                    alt = alt_key(key)
+                    if not alt:
+                        continue
+                    claim = claims.setdefault(alt, (set(), set()))
+                    claim[0].add(norm_mpn(key))
+                    claim[1].add(url)
+    return frozenset(alt for alt, (mpns, urls) in claims.items()
+                     if len(mpns) > 1 and len(urls) > 1)
 
 
 def facts_from(index: dict, category: str | None, brand: str | None, part_numbers,
                name: str | None, *, tier: float, source: str,
-               confidence: float = 0.9) -> dict[str, list[Fact]]:
+               confidence: float = 0.9,
+               refuse_alt: frozenset = frozenset()) -> dict[str, list[Fact]]:
     """Facts from one entry index (data/mfr or data/icecat) for one product."""
     if not brand:
         return {}
@@ -136,7 +172,7 @@ def facts_from(index: dict, category: str | None, brand: str | None, part_number
     if not matches:
         for value in part_numbers or []:
             alt = alt_key(value)
-            if alt:
+            if alt and alt not in refuse_alt:
                 collect("a:" + alt, "alt_key")
     if not matches and name:
         collect("n:" + strict_name(name, brand_key), "name")

@@ -39,7 +39,10 @@ private backup/history must remain local-only.
 - [Nov 10 audit](audits/2026-11-10/README.md) and
   [Nov 12 re-audit](audits/2026-11-12-reaudit/README.md): pinned findings, not
   live counts; the re-audit is explicitly partial.
-- `ops-cleanup/` and `qa-resolution/`: dated changes and remaining findings.
+- [`ops-cleanup/` and `qa-resolution/`](qa-resolution/2026-12-03-root-causes.md):
+  dated changes and remaining findings. The Dec 3/4 root-cause note explains why
+  the merge report carried thousands of public cases, what the 2-per-category
+  public sample means, and what is still genuine.
 - `prompts/`: instructions for separately authorized audit/QA sessions.
 - [Pre-cleanup documentation](archive/2026-11-22/README.md): preserved long
   references and evidence; load only when historical detail matters.

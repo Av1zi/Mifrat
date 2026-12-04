@@ -242,6 +242,19 @@ def _bare_value(payload):
     return payload
 
 
+# A conflict against one of these is the product echoing a value it already
+# computed (the matching bridge, a listing title, a cut label). It stays in the
+# merge report as evidence, but it is not an independent source disagreeing and
+# must not fill the public triage sample.
+_DERIVED_SOURCE_PREFIXES = ("matching:computed", "title", "ivory:cut-label",
+                            "weak:", "extracted:", "derived:")
+
+
+def _derived_source(payload) -> bool:
+    return (isinstance(payload, dict)
+            and str(payload.get("source") or "").startswith(_DERIVED_SOURCE_PREFIXES))
+
+
 # Name-like fields compare representations, never arbitrary token subsets:
 # suffixes, editions, colours and numbers may distinguish physical SKUs.
 _WORDY_FIELDS = frozenset({"model", "series", "lighting", "color"})
@@ -383,6 +396,8 @@ def qa_cases(report_dict: dict, limit: int | None = 200,
             "kept": kept,
             "dropped": dropped,
             "offers": [],
+            "derived": (_derived_source(conflict.get("kept"))
+                        or _derived_source(conflict.get("dropped"))),
             **({"fixed": True} if conflict.get("fixed") else {}),
             **({"auto_resolved": True} if conflict.get("auto_resolved") else {}),
             **({"resolution": conflict["resolution"]} if conflict.get("resolution") else {}),

@@ -12,16 +12,37 @@
     "or current lifecycle evidence of a missing listing before deferring."
   ],
   "listing_keys": {
-    "memory:ksp:ksp-313458": ["ksp:313458"],
-    "model:psu:1000w-platinum-rog-strix-1000w-black": ["ksp:393914"],
-    "model:psu:1200w-platinum-rog-strix-1200w-black": ["ksp:393947"],
-    "model:cpu:235-tray": ["ksp:433641"],
-    "model:gpu:5050-8gl-gv-low-n5050oc-oc-profile-rtx-8gb": ["ksp:409002"],
-    "model:psu:20th-3000t3-gaming-rog-thor-3000w": ["ksp:503076"],
-    "model:cpu:265": ["ksp:368551"],
-    "model:cpu:265f": ["ksp:368564"],
-    "model:cpu:265-tray": ["tms:C265T", "1pc:189656"],
-    "model:storage:mz-v9v1t0bw-1000gb": ["1pc:222849"]
+    "memory:ksp:ksp-313458": [
+      "ksp:313458"
+    ],
+    "model:psu:1000w-platinum-rog-strix-1000w-black": [
+      "ksp:393914"
+    ],
+    "model:psu:1200w-platinum-rog-strix-1200w-black": [
+      "ksp:393947"
+    ],
+    "model:cpu:235-tray": [
+      "ksp:433641"
+    ],
+    "model:gpu:5050-8gl-gv-low-n5050oc-oc-profile-rtx-8gb": [
+      "ksp:409002"
+    ],
+    "model:psu:20th-3000t3-gaming-rog-thor-3000w": [
+      "ksp:503076"
+    ],
+    "model:cpu:265": [
+      "ksp:368551"
+    ],
+    "model:cpu:265f": [
+      "ksp:368564"
+    ],
+    "model:cpu:265-tray": [
+      "tms:C265T",
+      "1pc:189656"
+    ],
+    "model:storage:mz-v9v1t0bw-1000gb": [
+      "1pc:222849"
+    ]
   },
   "products": {
     "model:aio:240-a-freezer-liquid-240mm-white": {
@@ -494,6 +515,29 @@
     },
     "model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb": {
       "interface": "Thunderbolt 5"
+    },
+    "model:storage:24-7-ironwolf-nas-st4000vn006-4000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:c715-cras-1000gb-nvme": {
+      "form_factor": "M.2-2280"
+    },
+    "model:storage:wd11purz-1000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:wd60efpx-6000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black": {
+      "led": "ARGB"
+    },
+    "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb": {
+      "dp_outputs": {
+        "DisplayPort": 2
+      },
+      "hdmi_outputs": {
+        "HDMI": 2
+      }
     }
   }
 }

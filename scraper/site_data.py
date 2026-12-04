@@ -67,6 +67,25 @@ QA_DISMISSED_PATH = (
     Path(__file__).resolve().parent.parent / "data" / "matching" / "qa_dismissed.json"
 )
 
+# The public #/qa page is a triage sample, not the work queue (owner decision
+# 2026-12-03). A full rebuild carries thousands of representation-level merge
+# disagreements; rendering them all made the page read in the hundreds even
+# when every root cause was understood. Keep a small representative set per
+# category / kind here - the spec report and the local workbench still hold the
+# complete queue, and dismissed history is never dropped (the ledger check
+# resolves every active dismissal against these cases).
+SPEC_CASES_PER_CATEGORY = 2
+PUBLIC_OPEN_CAP_PER_KIND = {
+    "packaging_conflict": 3,
+    "variant_conflict": 3,
+    "identity_merge": 3,
+    "duplicate_vendor": 3,
+    "split_candidate": 3,
+    "core_gap": 3,
+    "naming_conflict": 3,
+    "unflagged_deal": 3,
+}
+
 
 def _load_qa_dismissed(path: Path = QA_DISMISSED_PATH) -> frozenset[str]:
     """Case ids a human marked "looks fine" in the local QA tool."""
@@ -784,6 +803,35 @@ def _trim_spec_report(report: dict) -> dict:
     }
 
 
+def _prefer_independent(cases: list[dict]) -> list[dict]:
+    """Put real disagreements ahead of a product's own computed echo.
+
+    Stable sort: within each group the report order is unchanged, so the sample
+    stays deterministic. Closed history is unaffected because `_cap_open_cases`
+    always keeps it.
+    """
+    return sorted(cases, key=lambda case: bool(case.get("derived")))
+
+
+def _cap_open_cases(cases: list[dict], cap: int) -> list[dict]:
+    """Keep every closed case and at most `cap` open ones.
+
+    Closed means dismissed, fixed or auto-resolved: the public page hides
+    those anyway, but the dismissal ledger check still needs their keys, so
+    they must survive the public sampling cut.
+    """
+    kept: list[dict] = []
+    open_seen = 0
+    for case in cases:
+        if (case.get("dismissed") or case.get("fixed")
+                or case.get("auto_resolved")):
+            kept.append(case)
+        elif open_seen < cap:
+            kept.append(case)
+            open_seen += 1
+    return kept
+
+
 def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
                     spec_report: dict | None = None,
                     qa_dismissed: frozenset[str] | None = None) -> dict:
@@ -956,22 +1004,13 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
     # Identity decisions from the identity tier (plan §3.5): a merge held
     # together by the model code alone, an unresolvable split, a vendor's
     # own Box/Tray contradiction. D3 makes them public rather than a manual
-    # queue, so they ride the same page and the same offer shape. Capped per
-    # kind: `identity_merge` can run into the thousands.
-    identity_counts: dict[str, int] = {}
-    identity_cap = 500
+    # queue, so they ride the same page and the same offer shape. The public
+    # sample per kind is applied below, together with every other kind;
+    # dismissed/auto-resolved history is always kept.
     for case in catalog.get("identity_cases") or []:
         kind = str(case.get("kind") or "")
         if not kind:
             continue
-        # A dismissed case is kept (the local tool reopens it, check_ledgers
-        # matches its key) but flagged, and no cap or count sees it.
-        if not case.get("auto_resolved") and qa_case_id({
-                "kind": kind, "product_id": case.get("product_id"),
-                "vendor": case.get("vendor") or ""}) not in qa_dismissed:
-            identity_counts[kind] = identity_counts.get(kind, 0) + 1
-            if identity_counts[kind] > identity_cap:
-                continue
         qa_cases.append(
             {
                 "kind": kind,
@@ -1004,52 +1043,68 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
 
     # Spec-QA: cross-tier/equal-tier spec conflicts and cross-field drops from
     # the spec merge (scraper/specs/report.py). Same public page, new kind.
-    # Core-gap cases are extended separately and first so the spec_conflict
-    # limit=200 inside qa_cases() can never crowd them out of the page.
     if spec_report:
-        # Uncapped: the 19k merge conflicts sort ahead of `motherboard`, so a
-        # finite limit silently cut every later category's core gaps and
-        # witness cases (Nov 2026).
+        # A full rebuild carries thousands of representation-level merge
+        # disagreements. The public page is a triage sample (owner decision
+        # 2026-12-03): at most SPEC_CASES_PER_CATEGORY open spec cases per
+        # category, enough to show QA is live without turning the page into
+        # the work queue. Closed cases are always kept so the dismissal ledger
+        # still resolves every active key; the normalizer's full report keeps
+        # every conflict, and spec_report.json keeps the totals plus a bounded
+        # sample of the list.
         all_spec_cases = spec_qa_cases(spec_report, limit=None, dismissed=qa_dismissed)
-        core_gap_cases = [c for c in all_spec_cases if c.get("kind") == "core_gap"
-                          and not c.get("dismissed")][:300]
-        core_gap_cases += [c for c in all_spec_cases
-                           if c.get("kind") == "core_gap" and c.get("dismissed")]
-        qa_cases.extend(core_gap_cases)
-        # Title-witness flags (audit 2026-11-10 F/G) are few and each one is a
-        # value a human should check, so the 200-case cap never hides them.
-        qa_cases.extend(c for c in all_spec_cases if c.get("rule") == "title_witness")
-        # Merge conflicts are capped per category: one global cap after the
-        # category sort showed only `aio` (2026-11-13).
-        qa_cases.extend(c for c in spec_qa_cases(spec_report, limit=None, per_category=30,
-                                                 dismissed=qa_dismissed)
-                        if c.get("rule") != "title_witness" and c.get("kind") != "core_gap")
+        conflict_cases: dict[str, list[dict]] = {}
+        for case in all_spec_cases:
+            if case.get("kind") == "core_gap":
+                continue
+            conflict_cases.setdefault(str(case.get("category") or ""), []).append(case)
+        for category in sorted(conflict_cases):
+            qa_cases.extend(_cap_open_cases(
+                _prefer_independent(conflict_cases[category]),
+                SPEC_CASES_PER_CATEGORY))
+        qa_cases.extend(_cap_open_cases(
+            [c for c in all_spec_cases if c.get("kind") == "core_gap"],
+            PUBLIC_OPEN_CAP_PER_KIND["core_gap"]))
         qa_cases.sort(
             key=lambda c: (str(c.get("category") or ""), str(c.get("product_id") or ""))
         )
         _write_json_atomic(site_dir / "spec_report.json", _trim_spec_report(spec_report))
-    # Per-kind totals for the page's filter buttons: every kind, plus the
-    # identity cases the cap above left out. Counting only identity kinds made
-    # "duplicate_vendor (1)" sit over 80 rendered cases (2026-11-13).
-    # Dismissed cases are flagged here, once, for every kind (duplicate_vendor
-    # and naming_conflict are built above without knowing the ledger), then
-    # left out of the counts: the public page and the ops queue show open work.
-    kind_counts: dict[str, int] = {}
+    # One sampling pass for every remaining kind (identity decisions and the
+    # catalog-built duplicate/naming/deal cases). Spec conflicts were already
+    # capped per category above. Closed history stays in the payload for the
+    # ledger and the workbench; open cases past the cap do not, because the
+    # public page is a triage sample, not the work queue (owner decision
+    # 2026-12-03).
+    capped_cases: list[dict] = []
+    open_by_kind: dict[str, int] = {}
     for case in qa_cases:
         if qa_case_id(case) in qa_dismissed:
             case["dismissed"] = True
+        kind = str(case.get("kind") or "")
+        closed = (case.get("dismissed") or case.get("fixed")
+                  or case.get("auto_resolved"))
+        if kind != "spec_conflict" and not closed:
+            cap = PUBLIC_OPEN_CAP_PER_KIND.get(kind, 1)
+            if open_by_kind.get(kind, 0) >= cap:
+                continue
+            open_by_kind[kind] = open_by_kind.get(kind, 0) + 1
+        capped_cases.append(case)
+    qa_cases = capped_cases
+    # Per-kind totals for the page's filter buttons: exactly the open cases
+    # this run renders. Hidden work is intentionally not advertised here;
+    # counting only identity kinds made "duplicate_vendor (1)" sit over 80
+    # rendered cases (2026-11-13).
+    kind_counts: dict[str, int] = {}
+    for case in qa_cases:
         if case.get("dismissed") or case.get("fixed") or case.get("auto_resolved"):
             continue
         kind_counts[case["kind"]] = kind_counts.get(case["kind"], 0) + 1
-    for kind, total in identity_counts.items():
-        kind_counts[kind] = kind_counts.get(kind, 0) + max(0, total - identity_cap)
     _write_json_atomic(
         site_dir / "qa.json",
         {
             "generated_at": catalog["generated_at"],
             "cases": qa_cases,
-            # How many cases of each kind exist, before the identity per-kind
-            # cap above — the page shows the number it did not render.
+            # Open cases of each kind among the rendered sample.
             "identity_counts": kind_counts,
         },
     )
