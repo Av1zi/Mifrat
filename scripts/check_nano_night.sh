@@ -86,7 +86,6 @@ want "a retry retains the 2100 saved rows" '[ "$(rows "$REPO/data/raw/2026-11-15
 run "push failure" "2026-11-16T01:00:00Z" 2050 ok 1
 want "push failure leaves a validated file on disk" '[ "$(rows "$REPO/data/raw/2026-11-16/onepc.jsonl")" = 2050 ]'
 want "push failure does not mark success" '[ ! -f "$TMP/state/pc-parts-il/onepc-2026-11-16.success" ]'
-find "$TMP/state" -name 'onepc-2026-11-15.success' -exec touch -t 200001010000 {} \;
 run "fallback retries publication" "2026-11-16T03:20:00Z" 0 partial 0 1
 want "validated fallback pushes the same file" 'grep -q "data/raw/2026-11-16/onepc.jsonl" "$TMP/push.log"'
 want "validated fallback makes no vendor call" '[ ! -s "$TMP/crawl.log" ]'
