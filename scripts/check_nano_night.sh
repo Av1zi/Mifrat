@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Offline test of nano/run_onepc.sh's scrape-night folder and one-file-per-
-# night rule (scraper/night.py). Stubs scrapy and git_commit_push.sh; the real
-# python runs scraper/night.py.
+# night rule (scraper/night.py). Stubs the crawl runner and Git publication.
 #   bash scripts/check_nano_night.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -16,14 +15,27 @@ cp "$ROOT/scraper/night.py" "$REPO/scraper/night.py"
 cat > "$REPO/scripts/git_commit_push.sh" <<'EOF'
 #!/usr/bin/env bash
 printf '%s\n' "$*" >> "$PUSH_LOG"
+exit "${FAKE_PUSH_EXIT:-0}"
 EOF
-# scrapy stub: writes FAKE_ROWS rows to the FEEDS path given with -s.
-cat > "$TMP/bin/scrapy" <<'EOF'
-#!/usr/bin/env bash
-feeds="${@: -1}"
-path="$(printf '%s' "$feeds" | sed -E 's/^FEEDS=\{"([^"]+)".*/\1/')"
-: > "$path"
-for _ in $(seq 1 "$FAKE_ROWS"); do echo '{"x": 1}' >> "$path"; done
+# The actual runner's completeness and install behavior are checked through
+# Scrapy elsewhere. Here, simulate its validated file and outcome contract.
+cat > "$REPO/scraper/run_spider.py" <<'EOF'
+import hashlib
+import json
+import os
+from pathlib import Path
+
+Path(os.environ["CRAWL_LOG"]).write_text(os.environ["MIFRAT_NIGHT"], encoding="utf-8")
+count = int(os.environ["FAKE_ROWS"])
+outcome = os.environ["FAKE_OUTCOME"]
+result = {"spider": "onepc", "outcome": outcome, "run_id": os.environ["MIFRAT_ONEPC_RUN_ID"]}
+if outcome == "ok":
+    path = Path("data/raw") / os.environ["MIFRAT_NIGHT"] / "onepc.jsonl"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b'{"x": 1}\n' * count)
+    result["snapshot_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+Path(os.environ["MIFRAT_CRAWL_RESULT"]).write_text(json.dumps(result), encoding="utf-8")
+raise SystemExit({"ok": 0, "partial": 1, "blocked": 3}[outcome])
 EOF
 cat > "$TMP/bin/git" <<'EOF'
 #!/usr/bin/env bash
@@ -40,15 +52,17 @@ fi
 
 # The script hard-codes the Nano's paths; point them at the sandbox.
 sed -e "s#/home/avizi/pc-parts-il#$REPO#" \
-    -e "s#/home/avizi/miniforge3/envs/pc-parts-il/bin/scrapy#$TMP/bin/scrapy#" \
     -e "s#/home/avizi/miniforge3/envs/pc-parts-il/bin/python#$PYTHON_BIN#" \
     "$ROOT/nano/run_onepc.sh" > "$TMP/run_onepc.sh"
 
 fail=0
-run() {  # name, MIFRAT_NOW, rows
+run() {  # name, MIFRAT_NOW, rows, crawl outcome, push exit, fallback
   : > "$TMP/push.log"
+  : > "$TMP/crawl.log"
   PATH="$TMP/bin:$PATH" XDG_STATE_HOME="$TMP/state" PUSH_LOG="$TMP/push.log" \
-    MIFRAT_NOW="$2" FAKE_ROWS="$3" bash "$TMP/run_onepc.sh" > "$TMP/out.log" 2>&1 || true
+    CRAWL_LOG="$TMP/crawl.log" MIFRAT_NOW="$2" FAKE_ROWS="$3" FAKE_OUTCOME="${4:-ok}" \
+    FAKE_PUSH_EXIT="${5:-0}" RUN_ONEPC_FALLBACK="${6:-0}" \
+    bash "$TMP/run_onepc.sh" > "$TMP/out.log" 2>&1 || true
 }
 want() {  # name, condition
   if eval "$2"; then echo "[nano-night] ok   $1"; else
@@ -64,15 +78,29 @@ run "late" "2026-11-14T23:51:00Z" 2100
 want "23:51 UTC 11-14 -> 2026-11-15 folder" '[ "$(rows "$REPO/data/raw/2026-11-15/onepc.jsonl")" = 2100 ]'
 want "the 11-14 night is not overwritten" '[ "$(rows "$REPO/data/raw/2026-11-14/onepc.jsonl")" = 2000 ]'
 
-# A thinner run the same night (fallback after a partial block) keeps the night.
-run "thin" "2026-11-15T03:20:00Z" 900
-want "thin re-run keeps tonight's 2100 rows" '[ "$(rows "$REPO/data/raw/2026-11-15/onepc.jsonl")" = 2100 ]'
-want "thin re-run warns below the floor" 'grep -q "only 900 items" "$TMP/out.log"'
-want "no .part left behind" '[ ! -e "$REPO/data/raw/2026-11-15/onepc.jsonl.part" ]'
 want "items line still parses for ops_notify" 'grep -qE "[0-9]+ items" "$TMP/out.log"'
+run "already pushed" "2026-11-15T03:20:00Z" 900
+want "already published snapshot causes no new crawl" '[ ! -s "$TMP/crawl.log" ]'
+want "a retry retains the 2100 saved rows" '[ "$(rows "$REPO/data/raw/2026-11-15/onepc.jsonl")" = 2100 ]'
 
-# Zero items: nothing is touched, the run fails.
-run "zero" "2026-11-15T03:30:00Z" 0
-want "zero-item run leaves tonight's file" '[ "$(rows "$REPO/data/raw/2026-11-15/onepc.jsonl")" = 2100 ]'
-want "zero-item run does not push" '[ ! -s "$TMP/push.log" ]'
+run "push failure" "2026-11-16T01:00:00Z" 2050 ok 1
+want "push failure leaves a validated file on disk" '[ "$(rows "$REPO/data/raw/2026-11-16/onepc.jsonl")" = 2050 ]'
+want "push failure does not mark success" '[ ! -f "$TMP/state/pc-parts-il/onepc-2026-11-16.success" ]'
+find "$TMP/state" -name 'onepc-2026-11-15.success' -exec touch -t 200001010000 {} \;
+run "fallback retries publication" "2026-11-16T03:20:00Z" 0 partial 0 1
+want "validated fallback pushes the same file" 'grep -q "data/raw/2026-11-16/onepc.jsonl" "$TMP/push.log"'
+want "validated fallback makes no vendor call" '[ ! -s "$TMP/crawl.log" ]'
+
+run "different output" "2026-11-17T01:00:00Z" 2040 ok 1
+echo '{"x": 2}' >> "$REPO/data/raw/2026-11-17/onepc.jsonl"
+run "tampered snapshot" "2026-11-17T03:00:00Z" 0 partial
+want "changed on-disk snapshot is rejected" '[ ! -s "$TMP/push.log" ] && [ ! -s "$TMP/crawl.log" ]'
+
+run "partial crawl" "2026-11-18T01:00:00Z" 0 partial
+want "partial crawl does not push" '[ ! -s "$TMP/push.log" ]'
+run "partial retry" "2026-11-18T03:00:00Z" 100 ok
+want "partial attempt is not mistaken for validated output" '[ ! -s "$TMP/push.log" ] && [ ! -s "$TMP/crawl.log" ]'
+run "blocked crawl" "2026-11-19T01:00:00Z" 0 blocked
+run "blocked retry" "2026-11-19T03:00:00Z" 100 ok
+want "block suppresses another attempt" '[ ! -s "$TMP/push.log" ] && [ ! -s "$TMP/crawl.log" ]'
 exit "$fail"

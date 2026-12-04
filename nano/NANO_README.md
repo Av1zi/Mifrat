@@ -101,6 +101,10 @@ detail normally caps at 50; `TMS_DETAIL_FULL_BACKFILL=1` is a separately
 approved one-time operation with the same pacing/stop rules, not routine
 verification. Missing usable specs stay pending.
 
+1PC installs its listing snapshot after the builder slots and both HTML
+categories finish. The fallback can retry publication of a validated
+snapshot from disk. An attempted crawl cannot restart in the same night.
+
 TMS's Eilat view uses `?eilat=1` and the branch-stock widget. KSP's stream is
 designed to capture regular/Eilat prices together; the legacy KSP Eilat leg
 is disabled during recovery. Eilat failures preserve regular observations,

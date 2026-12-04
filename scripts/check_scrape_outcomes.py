@@ -135,6 +135,37 @@ def main() -> int:
                         failures.append("cover block made subsequent requests")
         finally:
             os.chdir(old_cwd)
+    with tempfile.TemporaryDirectory() as tmp:
+        old_cwd = Path.cwd()
+        os.chdir(tmp)
+        try:
+            Path("data").mkdir()
+            first = {"vendor_id": "1pc", "vendor_sku": "test-cover",
+                     "image_url": "https://1pc.co.il/media/pictures/first.jpg"}
+            alternative = {**first, "image_url": "https://1pc.co.il/media/pictures/alternate.jpg"}
+            new_offer = {**first, "vendor_sku": "test-cover-new",
+                         "image_url": "https://1pc.co.il/media/pictures/new.jpg"}
+            catalog = Path("data/catalog.json")
+            ledger = Path("cover-failures")
+            with patch.object(images, "download_and_save", return_value=False) as fetch, \
+                 patch.object(images, "LAST_HTTP_STATUS", None), \
+                 patch("scraper.site_data._local_image_path", return_value=None):
+                catalog.write_text(json.dumps({"products": [{"offers": [first]}]}))
+                images._backfill_from_catalog(sleep_secs=0, failed_urls_file=ledger)
+                catalog.write_text(json.dumps({"products": [
+                    {"offers": [first, alternative]}, {"offers": [new_offer]},
+                ]}))
+                images._backfill_from_catalog(sleep_secs=0, failed_urls_file=ledger)
+                if [call.args[0] for call in fetch.call_args_list] != [
+                    first["image_url"], alternative["image_url"], new_offer["image_url"]
+                ]:
+                    failures.append("cover passes repeated a failing URL or skipped a new one")
+                catalog.write_text(json.dumps({"products": [{"offers": [first]}]}))
+                images._backfill_from_catalog(sleep_secs=0, failed_urls_file=Path("next-job"))
+                if fetch.call_args.args[0] != first["image_url"] or fetch.call_count != 4:
+                    failures.append("cover failure carried over into another job")
+        finally:
+            os.chdir(old_cwd)
     # Real Scrapy engine with an in-memory downloader. Exercises shutdown,
     # robots middleware and feed preservation; never opens a vendor socket.
     engine_cases = ("robots", "catalog", "rate_limit", "challenge", "detail", "success")

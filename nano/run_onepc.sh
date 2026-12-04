@@ -7,7 +7,6 @@
 set -euo pipefail
 
 REPO_DIR="/home/avizi/pc-parts-il"
-SCRAPY="/home/avizi/miniforge3/envs/pc-parts-il/bin/scrapy"
 PYTHON="/home/avizi/miniforge3/envs/pc-parts-il/bin/python"
 source "$REPO_DIR/nano/run_state.sh"
 nano_lock
@@ -21,6 +20,8 @@ OUT_DIR="$REPO_DIR/data/raw/$TODAY"
 OUT_FILE="$OUT_DIR/onepc.jsonl"
 STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/pc-parts-il"
 SUCCESS_MARKER="$STATE_DIR/onepc-$TODAY.success"
+ATTEMPT_MARKER="$STATE_DIR/onepc-$TODAY.attempted"
+RESULT="$STATE_DIR/onepc-$TODAY.listing.json"
 
 cd "$REPO_DIR"
 
@@ -32,37 +33,48 @@ if [ "${RUN_ONEPC_FALLBACK:-0}" = "1" ] && \
     exit 0
 fi
 
-if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
-    echo "[warn] stale rebase state found - aborting it to recover" >&2
-    git rebase --abort || true
+if [ -f "$SUCCESS_MARKER" ]; then
+    echo "[run_onepc] today's snapshot already pushed"
+    exit 0
 fi
-git pull --rebase --autostash
-echo "[run_onepc] code revision: $(git rev-parse --short HEAD)"
 
-mkdir -p "$OUT_DIR"
-# Crawl into a .part; the night's file is replaced only by a crawl at least
-# as complete (a thinner fallback run never wipes a good night).
-PART_FILE="$OUT_FILE.part"
-rm -f "$PART_FILE"
-"$SCRAPY" crawl onepc \
-    -s "FEEDS={\"$PART_FILE\":{\"format\":\"jsonl\",\"encoding\":\"utf-8\",\"overwrite\":true}}"
+if [ ! -e "$ATTEMPT_MARKER" ]; then
+    if [ -n "$(git status --porcelain)" ]; then
+        echo "[error] 1PC checkout contains unpublished work" >&2
+        exit 1
+    fi
+    git pull --ff-only
+    echo "[run_onepc] code revision: $(git rev-parse --short HEAD)"
+    MIFRAT_ONEPC_RUN_ID="$("$PYTHON" -c 'from uuid import uuid4; print(uuid4().hex)')"
+    printf '%s\n' "$MIFRAT_ONEPC_RUN_ID" > "$ATTEMPT_MARKER"
+    export MIFRAT_ONEPC_RUN_ID
+    MIFRAT_CRAWL_RESULT="$RESULT" "$PYTHON" scraper/run_spider.py onepc
+fi
 
-PART_COUNT="$( [ -f "$PART_FILE" ] && wc -l < "$PART_FILE" || echo 0 )"
-echo "[run_onepc] $PART_COUNT items written to $PART_FILE"
-if [ "$PART_COUNT" -eq 0 ]; then
-    echo "[error] zero items scraped - not committing empty file" >&2
-    rm -f "$PART_FILE"
+# The fallback may retry the push, using the exact output of the validated
+# attempt. Missing, blocked or incomplete attempts cannot install a file.
+if ! "$PYTHON" -c '
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+result, snapshot, attempt = map(Path, sys.argv[1:])
+try:
+    data = json.loads(result.read_text(encoding="utf-8"))
+    valid = (data.get("spider") == "onepc" and data.get("outcome") == "ok"
+             and data.get("run_id") == attempt.read_text().strip()
+             and data.get("snapshot_sha256") == hashlib.sha256(snapshot.read_bytes()).hexdigest())
+except (OSError, ValueError, AttributeError):
+    valid = False
+sys.exit(not valid)
+' "$RESULT" "$OUT_FILE" "$ATTEMPT_MARKER"; then
+    echo "[error] 1PC attempt produced no validated snapshot to publish" >&2
     exit 1
 fi
-if [ "$PART_COUNT" -lt 1600 ]; then
-    echo "[warn] only $PART_COUNT items (floor 1600) - possible partial block" >&2
-fi
-"$PYTHON" scraper/night.py install "$PART_FILE" "$OUT_FILE"
+
 ITEM_COUNT="$(wc -l < "$OUT_FILE")"
-
-# Narrow path only: never a shared directory (Sep 2026 wipeout).
-bash scripts/git_commit_push.sh "scrape(onepc): $TODAY ($ITEM_COUNT items)" "data/raw/$TODAY/onepc.jsonl"
-
-mkdir -p "$STATE_DIR"
+echo "[run_onepc] validated $ITEM_COUNT items"
+REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "scrape(onepc): $TODAY ($ITEM_COUNT items)" "data/raw/$TODAY/onepc.jsonl"
 touch "$SUCCESS_MARKER"
-find "$STATE_DIR" -name 'onepc-*.success' -type f -mtime +14 -delete
+find "$STATE_DIR" \( -name 'onepc-*.success' -o -name 'onepc-*.attempted' -o -name 'onepc-*.listing.json' \) -type f -mtime +14 -delete

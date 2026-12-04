@@ -99,11 +99,10 @@ import json
 import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 import scrapy
-from scrapy.exceptions import CloseSpider
-
+from scraper.crawl_outcome import StopOnBlockMiddleware
 from scraper.items import ListingItem
 
 VENDOR_ID = "1pc"
@@ -138,7 +137,6 @@ PAGE_SIZE = 48
 # to TMS) on 2026-10-24; this spider's job is only to recognise the block
 # loudly and stop before it hammers the home connection.
 BLOCK_STATUS_CODES = {403, 423, 429}
-MAX_BLOCKS_PER_RUN = 2
 _BLOCK_MARKERS = (
     "ddos protection",
     "zhcaptcha",
@@ -176,6 +174,8 @@ CAT_PAGES = {
     428: "case_fans",
     356: "harddrive",
 }
+CARDS_PER_PAGE = 24
+CARD_PRICE_RE = re.compile(r"(?:₪\s*)?((?:\d{1,3}(?:[,\s]\d{3})+|\d+)(?:\.\d{1,2})?)(?:\s*₪)?")
 
 
 def _round_price(raw_price):
@@ -188,6 +188,16 @@ def _round_price(raw_price):
         return None
 
 
+class OnePcStopOnBlockMiddleware(StopOnBlockMiddleware):
+    def is_blocked(self, response):
+        if response.status in BLOCK_STATUS_CODES or super().is_blocked(response):
+            return True
+        head = response.body[:4000].lstrip()
+        return head.startswith(b"<") and any(
+            marker in head.decode("utf-8", "replace").lower() for marker in _BLOCK_MARKERS
+        )
+
+
 class OnePcSpider(scrapy.Spider):
     name = "onepc"
     allowed_domains = ["1pc.co.il"]
@@ -195,7 +205,7 @@ class OnePcSpider(scrapy.Spider):
     # Runs on the Nano from the home IP since 2026-10-24 (the cloud leg met
     # a CAPTCHA page, see decisions.md), so the TMS home-IP rules apply:
     # sequential, throttled, robots.txt obeyed (it allows /web/), and a hard
-    # stop after two block responses. No retries against blocks.
+    # stop at the first block. No retries against blocks.
     custom_settings = {
         # Plain HTTP(S), never Playwright: settings.py registers the
         # scrapy-playwright handler project-wide for Plonter, which launches a
@@ -209,18 +219,15 @@ class OnePcSpider(scrapy.Spider):
         "CONCURRENT_REQUESTS": 1,
         "DOWNLOAD_DELAY": 2,
         "RETRY_HTTP_CODES": [500, 502, 503, 504],
+        "DOWNLOADER_MIDDLEWARES": {"scraper.spiders.onepc.OnePcStopOnBlockMiddleware": 950},
     }
-    MAX_BLOCKS = 2
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self._blocks = 0
-
-    # Let 403/423/429 bodies reach our callbacks instead of being swallowed by
-    # Scrapy's HttpErrorMiddleware, so the DDOS challenge can be named (see the
-    # constants above). Default behaviour would just drop them and look like a
-    # silent zero-item run.
-    handle_httpstatus_list = [403, 423, 429]
+        self._completed_slots = set()
+        self._completed_categories = set()
+        self._builder_totals = {}
+        self._seen = {}
 
     def start_requests(self):
         yield from self._build_requests()
@@ -228,25 +235,6 @@ class OnePcSpider(scrapy.Spider):
     async def start(self):
         for request in self._build_requests():
             yield request
-
-    def _response_is_blocked(self, response):
-        if response.status in BLOCK_STATUS_CODES:
-            return True
-        # The challenge arrives as HTML; keep JSON candidates out of this path.
-        head = response.body[:4000].decode("utf-8", "replace").lower()
-        return any(marker in head for marker in _BLOCK_MARKERS)
-
-    def _register_block(self, response):
-        self._block_count = getattr(self, "_block_count", 0) + 1
-        challenge = self._response_is_blocked(response)
-        self.logger.error(
-            "[1pc] BLOCKED (status %s, challenge=%s) on %s — no retry: a block "
-            "is a stop signal (Scraping rules), block %d/%d this run",
-            response.status, challenge, response.url,
-            self._block_count, MAX_BLOCKS_PER_RUN,
-        )
-        if self._block_count >= MAX_BLOCKS_PER_RUN:
-            raise CloseSpider(f"blocked_{self._block_count}x")
 
     def _build_requests(self):
         for slot in SLOTS:
@@ -286,94 +274,100 @@ class OnePcSpider(scrapy.Spider):
         )
 
     def handle_error(self, failure):
-        request = failure.request
-        status = getattr(getattr(failure.value, "response", None), "status", None)
-        if status in (403, 429):
-            self._blocks += 1
-            if self._blocks >= self.MAX_BLOCKS:
-                self.logger.error(
-                    "[1pc] %d block responses (HTTP %s) - hard stop, not "
-                    "retrying against the block", self._blocks, status,
-                )
-                engine = self.crawler.engine
-                if engine is not None:
-                    engine.close_spider(self, "blocked")
         self.logger.error(
-            "[1pc] request failed: %s meta=%s (%s)",
-            request.url, request.meta, failure.value,
+            "[1pc] listing request failed (%s)", type(failure.value).__name__,
         )
+
+    def closed(self, reason):
+        self.crawler.stats.set_value("crawl/expected_sections", len(SLOTS) + len(CAT_PAGES))
+        self.crawler.stats.set_value("crawl/completed_sections",
+                                     len(self._completed_slots) + len(self._completed_categories))
+        if self._completed_slots != SLOTS.keys() or self._completed_categories != CAT_PAGES.keys():
+            self.crawler.stats.set_value("crawl/incomplete", True)
+
+    def _record_page(self, section, listings):
+        if any(item is None for item in listings):
+            return False
+        keys = {item["vendor_sku"] for item in listings}
+        previous = self._seen.setdefault(section, set())
+        if len(keys) != len(listings) or keys & previous:
+            return False
+        previous.update(keys)
+        return True
 
     def parse_candidates(self, response):
         slot = response.meta["slot"]
         offset = response.meta["offset"]
 
-        if self._response_is_blocked(response):
-            self._register_block(response)
-            return
-
         try:
             data = json.loads(response.text)
-        except (json.JSONDecodeError, ValueError):
-            self.logger.error(
-                "[1pc] slot=%s offset=%s: response is not JSON (%d bytes) - "
-                "the endpoint may have moved again",
-                slot, offset, len(response.body),
-            )
+        except ValueError:
+            data = None
+        if (response.status != 200 or not isinstance(data, dict) or data.get("ok") is not True
+                or data.get("slot") != slot or type(data.get("offset")) is not int
+                or data["offset"] != offset or not isinstance(data.get("items"), list)
+                or type(data.get("total")) is not int or type(data.get("has_more")) is not bool):
+            self.logger.error("[1pc] invalid payload for slot=%s offset=%s", slot, offset)
             return
 
-        if data.get("slot") != slot:
-            # Unknown slot names fall back to `case` server-side, so a
-            # mismatch means this response is NOT the category we asked for.
-            self.logger.error(
-                "[1pc] slot=%s: server answered for %r - refusing to file "
-                "another category's rows", slot, data.get("slot"),
-            )
+        items = data["items"]
+        end, total, more = offset + len(items), data["total"], data["has_more"]
+        if (total != self._builder_totals.setdefault(slot, total) or end > total
+                or more != (end < total)
+                or (more and (not items or type(data.get("next_offset")) is not int
+                              or data["next_offset"] != end))):
+            self.logger.error("[1pc] inconsistent pagination for slot=%s offset=%s", slot, offset)
             return
+        listings = [self._to_listing(raw, slot) for raw in items]
+        if not self._record_page(slot, listings):
+            self.logger.error("[1pc] malformed or repeated listing for slot=%s offset=%s", slot, offset)
+            return
+        yield from listings
+        if more:
+            yield self._slot_request(slot, end)
+        else:
+            self._completed_slots.add(slot)
 
-        items = data.get("items") or []
-        self.logger.info(
-            "[1pc] slot=%s offset=%s: %d/%s rows",
-            slot, offset, len(items), data.get("total"),
-        )
-        for raw in items:
-            listing = self._to_listing(raw, slot)
-            if listing is not None:
-                yield listing
-
-        next_offset = data.get("next_offset")
-        if data.get("has_more"):
-            if isinstance(next_offset, int) and next_offset > offset:
-                yield self._slot_request(slot, next_offset)
-            else:
-                self.logger.warning(
-                    "[1pc] slot=%s: has_more with an unusable next_offset "
-                    "(%r) - stopping pagination for this slot", slot, next_offset,
-                )
+    @staticmethod
+    def _category_page(url, cid):
+        parsed = urlsplit(url)
+        if parsed.hostname not in {"1pc.co.il", "www.1pc.co.il"} or parsed.path.rstrip("/") != f"/web/cat/{cid}":
+            return None
+        value = parse_qs(parsed.query).get("page", ["1"])
+        return int(value[0]) if len(value) == 1 and value[0].isdigit() else None
 
     def parse_category(self, response):
         cid = response.meta["cid"]
         page = response.meta["page"]
         guess = CAT_PAGES[cid]
 
-        cards = response.css("article.pcard[data-product-id]")
+        if response.status != 200 or self._category_page(response.url, cid) != page:
+            self.logger.error("[1pc] wrong category or page for cat=%s page=%s", cid, page)
+            return
+        cards = response.css("article.pcard")
         self.logger.info(
             "[1pc] cat=%s page=%s: %d cards", cid, page, len(cards),
         )
-        for card in cards:
-            listing = self._to_card_listing(card, guess)
-            if listing is not None:
-                yield listing
+        listings = [self._to_card_listing(card, guess) for card in cards]
+        if not cards or not self._record_page(cid, listings):
+            self.logger.error("[1pc] missing, malformed or repeated cards for cat=%s page=%s", cid, page)
+            return
+        yield from listings
 
-        if cards and response.css('a[rel="next"]::attr(href)').get():
+        following = response.css('a[rel~="next"]::attr(href), link[rel~="next"]::attr(href)').get()
+        if following:
+            if self._category_page(response.urljoin(following), cid) != page + 1:
+                self.logger.error("[1pc] unexpected next page for cat=%s page=%s", cid, page)
+                return
             yield self._cat_request(cid, page + 1)
-        elif len(cards) >= 24:
-            # Full pages carry a rel=next while more exist; a full page
-            # without one means the pagination markup changed and we may
-            # be truncating the category silently.
-            self.logger.warning(
-                "[1pc] cat=%s page=%s: %d cards but no rel=next link - "
-                "stopping, verify pagination markup", cid, page, len(cards),
-            )
+        else:
+            last = response.css('a[rel~="last"]::attr(href), link[rel~="last"]::attr(href)').get()
+            terminal = (self._category_page(response.urljoin(last), cid) == page
+                        if last else len(cards) < CARDS_PER_PAGE)
+            if terminal:
+                self._completed_categories.add(cid)
+            else:
+                self.logger.warning("[1pc] no terminal page evidence for cat=%s page=%s", cid, page)
 
     def _to_card_listing(self, card, guess):
         try:
@@ -383,32 +377,47 @@ class OnePcSpider(scrapy.Spider):
         title = (card.css(".pcard-name::text").get() or "").strip()
         if not title:
             return None
-        price_text = "".join(card.css(".pcard-prices ::text").getall())
-        price_digits = re.sub(r"[^\d]", "", price_text)
+        price = self._card_price(card)
         image = card.css("img.thumb::attr(src)").get()
         return ListingItem(
             vendor_id=VENDOR_ID,
             vendor_sku=str(product_id),
             title_raw=title,
             url=PRODUCT_URL.format(pid=product_id),
-            price_ils=_round_price(price_digits) if price_digits else None,
+            price_ils=price,
             in_stock=True,
             category_guess=guess,
             image_url=urljoin(SITE_BASE + "/", image) if image else None,
             scraped_at=datetime.now(timezone.utc).isoformat(),
         )
 
+    @staticmethod
+    def _card_price(card):
+        prices = card.css(".pcard-prices")
+        current = prices.css(".current-price, .price-current, [itemprop=price]")
+        if len(current) == 1 and current.attrib.get("content"):
+            return _round_price(current.attrib["content"])
+        texts = (current or prices).xpath(
+            ".//text()[not(ancestor::del or ancestor::s or ancestor::strike or "
+            "ancestor::*[contains(concat(' ',normalize-space(@class),' '),' old-price ') or "
+            "contains(concat(' ',normalize-space(@class),' '),' price-old ')])]"
+        ).getall()
+        match = CARD_PRICE_RE.fullmatch(" ".join(text.strip() for text in texts if text.strip()))
+        return _round_price(re.sub(r"[,\s]", "", match[1])) if match else None
+
     def _to_listing(self, raw, slot):
+        if not isinstance(raw, dict):
+            return None
         product_id = raw.get("id")
-        title = (raw.get("name") or "").strip()
-        if product_id is None or not title:
+        title = raw.get("name")
+        if not str(product_id or "").isdigit() or not isinstance(title, str) or not title.strip():
             return None
         image = raw.get("image")
         return ListingItem(
             vendor_id=VENDOR_ID,
             # 1PC's numeric database id (see the module docstring).
             vendor_sku=str(product_id),
-            title_raw=title,
+            title_raw=title.strip(),
             url=PRODUCT_URL.format(pid=product_id),
             price_ils=_round_price(raw.get("price")),
             in_stock=True,

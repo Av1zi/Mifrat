@@ -170,13 +170,17 @@ def _slot_key(ids):
 
 class YahavSpider(scrapy.Spider):
     name = "yahav"
-    custom_settings = PLAIN_HTTP_SETTINGS
+    custom_settings = {
+        **PLAIN_HTTP_SETTINGS,
+        "DOWNLOADER_MIDDLEWARES": {"scraper.crawl_outcome.StopOnBlockMiddleware": 950},
+    }
     allowed_domains = ["yahavpc.co.il"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._slot_order: list[tuple] = []
         self._seen: dict[str, str] = {}
+        self._completed: set[tuple] = set()
 
     def start_requests(self):
         yield from self._build_requests()
@@ -223,10 +227,10 @@ class YahavSpider(scrapy.Spider):
         """
         request = failure.request
         self.logger.error(
-            "[yahav] request failed: %s meta=%s (%s)",
-            request.url, request.meta, failure.value,
+            "[yahav] slot %s request failed (%s)",
+            request.meta.get("slot_ids", "init"), type(failure.value).__name__,
         )
-        if "slot_index" not in request.meta:
+        if getattr(self, "_blocked", False) or "slot_index" not in request.meta:
             return None
         return self._slot_request(request.meta["slot_index"] + 1)
 
@@ -241,7 +245,7 @@ class YahavSpider(scrapy.Spider):
             )
             return
 
-        categories = data.get("categories")
+        categories = data.get("categories") if isinstance(data, dict) else None
         if not isinstance(categories, list) or not categories:
             self.logger.error(
                 "[yahav] /api/BuildInit returned no categories: %r",
@@ -325,7 +329,11 @@ class YahavSpider(scrapy.Spider):
             )
         else:
             products = data.get("products") if isinstance(data, dict) else None
-            if not isinstance(products, list):
+            if not isinstance(products, list) or any(
+                not isinstance(row, dict) or not str(row.get("id") or "").isdigit()
+                or not isinstance(row.get("name"), str) or not row["name"].strip()
+                for row in products
+            ):
                 self.logger.error(
                     "[yahav] slot %s: no 'products' list in the response "
                     "(%r) — skipping this slot", key, str(data)[:200],
@@ -333,6 +341,7 @@ class YahavSpider(scrapy.Spider):
                 products = None
 
         if products is not None:
+            self._completed.add(key)
             self.logger.info(
                 "[yahav] slot %s (%s): %d products", key, guess, len(products),
             )
@@ -344,6 +353,12 @@ class YahavSpider(scrapy.Spider):
         request = self._slot_request(index + 1)
         if request is not None:
             yield request
+
+    def closed(self, reason):
+        self.crawler.stats.set_value("crawl/expected_sections", len(SCOPED_SLOTS))
+        self.crawler.stats.set_value("crawl/completed_sections", len(self._completed))
+        if self._completed != SCOPED_SLOTS.keys():
+            self.crawler.stats.set_value("crawl/incomplete", True)
 
     def _to_listing(self, raw, guess):
         if not isinstance(raw, dict):

@@ -27,7 +27,9 @@ than expected, the job fails and alerts fire"). It's a blunt zero-vs-nonzero
 check here; per-vendor minimum-item-count thresholds are an open item
 (plan §17) once there's a baseline from real runs to calibrate against.
 """
+import os
 import sys
+from hashlib import sha256
 from pathlib import Path
 
 from scrapy.crawler import CrawlerProcess
@@ -106,14 +108,30 @@ def main():
     process.start()  # blocks until the crawl finishes
 
     stats = crawler.stats.get_stats() if crawler.stats else {}
-    result = outcome(stats, int(stats.get("item_scraped_count", 0)))
-    write_result(spider_name, result, int(stats.get("item_scraped_count", 0)))
+    items = int(stats.get("item_scraped_count", 0))
+    result = outcome(stats, items)
+    metrics = {}
+    if spider_name in {"onepc", "ivory", "yahav"}:
+        metrics = {
+            "http_requests": stats.get("downloader/request_count", 0),
+            "http_posts": stats.get("downloader/request_method_count/POST", 0),
+            "http_retries": stats.get("retry/count", 0),
+            "http_errors": stats.get("downloader/exception_count", 0),
+        }
+        metrics.update({
+            "expected_sections": stats.get("crawl/expected_sections", 0),
+            "completed_sections": stats.get("crawl/completed_sections", 0),
+        })
+        if spider_name == "onepc":
+            metrics["run_id"] = os.environ.get("MIFRAT_ONEPC_RUN_ID", "")
     if result in ("blocked", "failed", "partial"):
+        write_result(spider_name, result, items, **metrics)
         part_path.unlink(missing_ok=True)
         print(f"[error] {spider_name}: {result}; existing snapshot left untouched", file=sys.stderr)
         sys.exit(3 if result == "blocked" else 1)
 
     if not part_path.exists() or part_path.stat().st_size == 0:
+        write_result(spider_name, "failed", items, **metrics)
         if part_path.exists():
             part_path.unlink()
         print(
@@ -127,16 +145,23 @@ def main():
 
     action, line_count, earlier = install(part_path, output_path)
     if action == "empty":
+        write_result(spider_name, "failed", items, **metrics)
         print(f"[error] {spider_name}: {part_path} held no rows; "
               f"{output_path.name} was left untouched.", file=sys.stderr)
         sys.exit(1)
     if action == "kept":
+        write_result(spider_name, "partial" if metrics else result, items, **metrics)
         print(
             f"[warn] {spider_name}: this crawl has {line_count} items, tonight's "
             f"{output_path} already has {earlier}; kept the fuller one.",
             file=sys.stderr,
         )
+        if metrics:
+            sys.exit(1)
         return
+    if metrics:
+        metrics["snapshot_sha256"] = sha256(output_path.read_bytes()).hexdigest()
+    write_result(spider_name, result, items, **metrics)
     print(f"[ok] {spider_name}: wrote {line_count} items to {output_path}"
           + (f" (replaced tonight's {earlier})" if earlier else ""))
 

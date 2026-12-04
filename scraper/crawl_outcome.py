@@ -47,7 +47,7 @@ class StopOnBlockMiddleware:
             raise IgnoreRequest("vendor blocked; no further requests this run")
 
     def process_response(self, request, response):
-        if response.status in BLOCK_CODES or is_challenge(response):
+        if self.is_blocked(response):
             spider = self.crawler.spider
             # Persist before wrapper cleanup, including on a later timeout.
             mark_blocked(spider)
@@ -59,6 +59,9 @@ class StopOnBlockMiddleware:
                 self.crawler.engine.close_spider(spider, reason="vendor blocked")
             raise IgnoreRequest("vendor blocked")
         return response
+
+    def is_blocked(self, response):
+        return response.status in BLOCK_CODES or is_challenge(response)
 
 
 def stop_failure(spider, failure) -> None:
@@ -75,7 +78,7 @@ def outcome(stats: dict, items: int, *, allow_empty: bool = False) -> str:
         stats.get(f"downloader/response_status_count/{code}", 0) for code in BLOCK_CODES
     ):
         return "blocked"
-    if "incomplete" in reason:
+    if stats.get("crawl/incomplete") or "incomplete" in reason:
         return "partial"
     if (stats.get("crawl/failed") or stats.get("spider_exceptions/count", 0) or
             any(k.startswith("spider_exceptions/") and v for k, v in stats.items()) or
@@ -86,9 +89,9 @@ def outcome(stats: dict, items: int, *, allow_empty: bool = False) -> str:
     return "ok"
 
 
-def write_result(spider: str, result: str, items: int) -> None:
+def write_result(spider: str, result: str, items: int, **metrics: int | str) -> None:
     """Optional local file set by the wrapper; contains only fixed vocabulary."""
-    data = {"spider": spider, "outcome": result, "items": items}
+    data = {"spider": spider, "outcome": result, "items": items, **metrics}
     path = os.environ.get("MIFRAT_CRAWL_RESULT")
     if path:
         target = Path(path)
@@ -96,4 +99,5 @@ def write_result(spider: str, result: str, items: int) -> None:
         part = target.with_name(target.name + ".part")
         part.write_text(json.dumps(data) + "\n", encoding="utf-8")
         part.replace(target)
-    print(f"[crawl-result] spider={spider} outcome={result} rows={items}")
+    facts = " ".join(f"{key}={value}" for key, value in metrics.items())
+    print(f"[crawl-result] spider={spider} outcome={result} rows={items}", facts)

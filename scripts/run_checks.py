@@ -198,6 +198,8 @@ CHECKS: list[Check] = [
     Check("ksp_schedule", CODE, "KSP delayed recovery and captured routes", py("scripts/check_ksp_schedule.py"), BOTH),
     Check("scrape_outcomes", CODE, "Scrape block stops and runner outcomes",
           py("scripts/check_scrape_outcomes.py"), BOTH),
+    Check("vendor_listing_crawls", CODE, "Listing pagination and category completeness",
+          py("scripts/check_vendor_listing_crawls.py"), BOTH),
     Check("population_selftest", CODE, "Population loss attribution",
           py("scripts/check_population.py"), BOTH),
     Check("nano_diagnostics", CODE, "Read-only Nano diagnostics survive unreadable units",

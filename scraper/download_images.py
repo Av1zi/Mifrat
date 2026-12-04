@@ -29,6 +29,7 @@ import sys
 import time
 import warnings
 from io import BytesIO
+from hashlib import sha256
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -470,7 +471,7 @@ def _dest_for(vendor_folder: str, sku: str) -> Path:
 
 
 def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
-                         sleep_secs: float = 1.0) -> None:
+                           sleep_secs: float = 1.0, failed_urls_file: Path | None = None) -> None:
     """Download cover images for catalog PRODUCTS that currently
     have no local photo (one image per product — the minimal set that
     closes the visible gap). Covers listing-only products (no detail row,
@@ -507,6 +508,10 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
     with catalog_path.open(encoding="utf-8") as f:
         catalog = json.load(f)
 
+    failed_urls = set()
+    if failed_urls_file is not None and failed_urls_file.exists():
+        failed_urls.update(failed_urls_file.read_text(encoding="ascii").splitlines())
+
     def _usable_offer(offer: dict) -> bool:
         sku = str(offer.get("vendor_sku") or "").strip()
         return bool(sku) and bool(offer.get("image_url")) and _has_basename(
@@ -536,6 +541,10 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
         if not offers:
             skipped_no_url += 1
             continue
+        if failed_urls:
+            offers = [o for o in offers if sha256(str(o["image_url"]).encode()).hexdigest() not in failed_urls]
+            if not offers:
+                continue
         current = product.get("image_url")
         chosen = next(
             (o for o in offers if o.get("image_url") == current), offers[0]
@@ -570,18 +579,26 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
 
     import time
 
-    batch = pending[:limit]
     succeeded, failed = 0, 0
+    skipped = 0
     blocked_streak = 0
-    for folder, sku, url in batch:
+    for folder, sku, url in pending:
+        if succeeded + failed >= limit:
+            break
         dest = _dest_for(folder, sku)
-        if dest.exists():
+        url_key = sha256(url.encode()).hexdigest()
+        if dest.exists() or url_key in failed_urls:
+            skipped += 1
             continue
         if download_and_save(url, dest):
             succeeded += 1
             blocked_streak = 0
         else:
             failed += 1
+            if failed_urls_file is not None:
+                with failed_urls_file.open("a", encoding="ascii") as f:
+                    f.write(url_key + "\n")
+                failed_urls.add(url_key)
             if LAST_HTTP_STATUS in (403, 429):
                 if folder == "ksp":
                     from scraper.crawl_outcome import write_result
@@ -593,7 +610,7 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
                         f"[backfill] STOP: 2 consecutive {LAST_HTTP_STATUS}s — "
                         f"treating as a block signal (photos must never "
                         f"endanger the listing scrape). "
-                        f"{len(pending) - succeeded - failed} remaining."
+                        f"{len(pending) - succeeded - failed - skipped} remaining."
                     )
                     break
             else:
@@ -601,8 +618,8 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
         time.sleep(sleep_secs)
 
     print(
-        f"[backfill] downloaded {succeeded}/{len(batch)} "
-        f"({len(pending) - succeeded - failed} remaining for future runs)"
+        f"[backfill] downloaded {succeeded}/{succeeded + failed} "
+        f"({len(pending) - succeeded - failed - skipped} remaining for future runs)"
     )
     if failed:
         print(f"[backfill] {failed} failed — retried automatically next run")
@@ -1131,6 +1148,10 @@ if __name__ == "__main__":
         default=1.0,
         help="seconds to pause between downloads (default 1.0)",
     )
+    parser.add_argument(
+        "--failed-urls-file", type=Path,
+        help="with --from-catalog: share the hashes of failed URLs across passes in this run",
+    )
     args = parser.parse_args()
 
     if args.upgrade:
@@ -1144,7 +1165,7 @@ if __name__ == "__main__":
                        sleep_secs=args.sleep, dry_run=args.dry_run)
     elif args.from_catalog:
         _backfill_from_catalog(limit=args.limit, vendors=args.only_vendor,
-                               sleep_secs=args.sleep)
+                               sleep_secs=args.sleep, failed_urls_file=args.failed_urls_file)
     elif args.jsonl_path and args.vendor:
         process_jsonl(args.jsonl_path, args.vendor)
     else:

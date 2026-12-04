@@ -138,7 +138,9 @@ jobs:
         # normalizer resolves them (it only serves a photo the file exists
         # for). Best-effort: missing photos must never block the catalog
         # update, and the fetch is capped + sequential to stay polite.
-        run: python -m scraper.download_images --from-catalog --limit 500
+        run: |
+          python -m scraper.download_images --from-catalog --limit 500 \
+            --failed-urls-file "$RUNNER_TEMP/cover-failures"
         continue-on-error: true
       - run: python scraper/normalize_and_match.py
       - name: Backfill covers the NEW catalog selected (best-effort)
@@ -151,7 +153,8 @@ jobs:
         id: backfill_new
         continue-on-error: true
         run: |
-          out="$(python -m scraper.download_images --from-catalog --limit 500)"
+          out="$(python -m scraper.download_images --from-catalog --limit 500 \
+            --failed-urls-file "$RUNNER_TEMP/cover-failures")"
           echo "$out"
           if echo "$out" | grep -qE 'downloaded [1-9]'; then
             echo "fetched=true" >> "$GITHUB_OUTPUT"

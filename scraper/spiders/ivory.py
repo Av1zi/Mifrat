@@ -92,14 +92,16 @@ CATEGORIES = [
 
 class IvorySpider(scrapy.Spider):
     name = "ivory"
-    custom_settings = PLAIN_HTTP_SETTINGS
+    custom_settings = {
+        **PLAIN_HTTP_SETTINGS,
+        "DOWNLOADER_MIDDLEWARES": {"scraper.crawl_outcome.StopOnBlockMiddleware": 950},
+    }
     allowed_domains = ["ivory.co.il"]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._seen_ids = set()  # defensive — categories shouldn't overlap now, but cheap to keep
-        self._requests = len(CATEGORIES)
-        self._failed_403 = 0
+        self._completed = set()
 
     async def start(self):
         for request in self._build_requests():
@@ -118,85 +120,86 @@ class IvorySpider(scrapy.Spider):
             yield scrapy.Request(
                 url,
                 callback=self.parse,
-                cb_kwargs={"category_guess": category_guess, "platform": platform},
+                cb_kwargs={"category_guess": category_guess, "source_parent": source_parent},
                 errback=self._request_failed,
             )
 
-    def parse(self, response, category_guess, platform):
+    def parse(self, response, category_guess, source_parent):
         try:
             data = json.loads(response.text)
-        except json.JSONDecodeError:
-            self.logger.warning(
-                "[ivory] non-JSON response for %s/%s (status %s) — skipping",
-                platform, category_guess, response.status,
-            )
+        except ValueError:
+            data = None
+        build = data.get("Build") if isinstance(data, dict) else None
+        categories = build.get("categories") if isinstance(build, dict) else None
+        if response.status != 200 or not isinstance(categories, list) or not categories:
+            self.logger.warning("[ivory] invalid builder response for category %s", source_parent)
             return
 
-        categories = (data.get("Build") or {}).get("categories") or []
+        rows = []
         for cat in categories:
-            products = cat.get("products") or {}
-            for prod in products.values():
-                pid = prod.get("id")
-                if pid is None or pid in self._seen_ids:
-                    continue
-                self._seen_ids.add(pid)
+            products = cat.get("products") if isinstance(cat, dict) else None
+            if products == []:  # PHP may serialize an empty product map as an array.
+                continue
+            if not isinstance(products, dict):
+                self.logger.warning("[ivory] missing product map for category %s", source_parent)
+                return
+            rows.extend(products.values())
+        if any(not isinstance(prod, dict) or not str(prod.get("id") or "").isdigit()
+               or not isinstance(prod.get("title"), str) or not prod["title"].strip()
+               or str(prod.get("parent")) != str(source_parent) for prod in rows):
+            self.logger.warning("[ivory] invalid product or mismatched parent for category %s", source_parent)
+            return
+        self._completed.add(source_parent)
+        for prod in rows:
+            pid = str(prod["id"])
+            if pid in self._seen_ids:
+                continue
+            self._seen_ids.add(pid)
 
-                # The builder API returns a per-product `picture` path
-                # (e.g. "files/catalog/reg/....webp") — free photo coverage
-                # for every listing without opening the detail page. Detail
-                # og:image still wins when present (see _merge_detail_specs).
-                picture = prod.get("picture")
-                picture_path = str(picture or "").lstrip("/")
-                # The builder API returns its request mount point as part of
-                # the image path; public images live at the Ivory root.
-                picture_path = re.sub(r"^computer/[^/]+/ws/", "", picture_path)
-                image_url = (
-                    urljoin("https://www.ivory.co.il/", picture_path)
-                    if picture
-                    else None
-                )
+            # The builder API returns a per-product `picture` path
+            # (e.g. "files/catalog/reg/....webp") — free photo coverage
+            # for every listing without opening the detail page. Detail
+            # og:image still wins when present (see _merge_detail_specs).
+            picture = prod.get("picture")
+            picture_path = str(picture or "").lstrip("/")
+            # The builder API returns its request mount point as part of
+            # the image path; public images live at the Ivory root.
+            picture_path = re.sub(r"^computer/[^/]+/ws/", "", picture_path)
+            image_url = (
+                urljoin("https://www.ivory.co.il/", picture_path)
+                if picture
+                else None
+            )
 
-                yield ListingItem(
-                    vendor_id=VENDOR_ID,
-                    vendor_sku=prod.get("barcode"),
-                    title_raw=prod.get("title"),
-                    url=PRODUCT_URL_TEMPLATE.format(id=pid),
-                    price_ils=prod.get("price"),
-                    # All products returned are available for sale
-                    in_stock=True,
-                    category_guess=category_guess,
-                    image_url=image_url,
-                    vendor_meta={
-                        "description": prod.get("description"),
-                        "parent": prod.get("parent"),
-                        # Builder's per-product compatibility/feature tags —
-                        # decoded downstream via data/ivory_cut_labels.json
-                        # (the table is committed; it is not inferred at runtime).
-                        "cuts": prod.get("cuts"),
-                    },
-                    scraped_at=datetime.now(timezone.utc).isoformat(),
-                )
+            yield ListingItem(
+                vendor_id=VENDOR_ID,
+                vendor_sku=prod.get("barcode"),
+                title_raw=prod.get("title"),
+                url=PRODUCT_URL_TEMPLATE.format(id=pid),
+                price_ils=prod.get("price"),
+                # All products returned are available for sale
+                in_stock=True,
+                category_guess=category_guess,
+                image_url=image_url,
+                vendor_meta={
+                    "description": prod.get("description"),
+                    "parent": prod.get("parent"),
+                    # Builder's per-product compatibility/feature tags —
+                    # decoded downstream via data/ivory_cut_labels.json
+                    # (the table is committed; it is not inferred at runtime).
+                    "cuts": prod.get("cuts"),
+                },
+                scraped_at=datetime.now(timezone.utc).isoformat(),
+            )
 
     def _request_failed(self, failure):
-        status = getattr(getattr(failure.value, "response", None), "status", None)
-        if status == 403:
-            self._failed_403 += 1
         self.logger.warning(
-            "[ivory] request failed: %s — that category's items are "
-            "skipped, nothing else is affected", failure.value,
+            "[ivory] category request failed (%s)", type(failure.value).__name__,
         )
 
     def closed(self, reason):
-        # Uniform 403 = datacenter-IP block, not flaky categories. Say so
-        # explicitly: the per-category warnings above bury this, and the
-        # run_spider zero-items error that follows doesn't name the cause.
-        # Policy (README.md "Scraping rules", as for TMS / KSP): do NOT retry against it,
-        # do not add proxies — stale-forward covers 14 days, just wait.
-        if self._requests and self._failed_403 >= self._requests:
-            self.logger.error(
-                "[ivory] ALL %d requests got 403 — Ivory is blocking this "
-                "IP (datacenter ban). Nothing is broken on our side; the "
-                "catalog stale-forwards Ivory for up to 14 days. "
-                "Do not retry/proxy — check back in a few days.",
-                self._requests,
-            )
+        expected = {parent for _, _, parent in CATEGORIES}
+        self.crawler.stats.set_value("crawl/expected_sections", len(expected))
+        self.crawler.stats.set_value("crawl/completed_sections", len(self._completed))
+        if self._completed != expected:
+            self.crawler.stats.set_value("crawl/incomplete", True)
