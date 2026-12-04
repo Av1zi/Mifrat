@@ -14161,6 +14161,79 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
+    "product_id": "model:case_fan:2-2x140mm-core-dual-icue-node-pack-ql140-rgb-series-140mm-2-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:75965",
+        "vendor": "1pc",
+        "vendor_sku": "CO-9050100-WW",
+        "title": "מאוורר Corsair iCUE QL140 RGB 140mm PWM 2 יחידות בצבע RGB",
+        "price": 458
+      },
+      {
+        "listing_key": "tms:CO-9050100-WW",
+        "vendor": "tms",
+        "vendor_sku": "CO-9050100-WW",
+        "title": "Corsair iCUE QL140 RGB 140mm PWM Single Fan 2 Pack",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:5530",
+        "vendor": "yahav",
+        "vendor_sku": "CO-9050100-WW",
+        "title": "סט 2 מאווררים חברת Corsair דגם QL140 iCue Series with Node Core RGB 2X140MM Dual Pack צבע שחור",
+        "price": 350
+      }
+    ],
+    "model_code": "2-2x140mm-core-dual-icue-node-pack-ql140-rgb-series",
+    "manufacturer_pn": [
+      "CO9050100WW"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:icue-ql140-series-single-140mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:75969",
+        "vendor": "1pc",
+        "vendor_sku": "CO-9050099-WW",
+        "title": "מאוורר RGB Corsair iCUE QL140 140mm CO-9050099-WW",
+        "price": 271
+      },
+      {
+        "listing_key": "ivory:173194",
+        "vendor": "ivory",
+        "vendor_sku": "CO-9050099-WW",
+        "title": "מאווררים למארז 14 ס\"מ Corsair iCUE QL140 RGB PWM בצבע שחור",
+        "price": 115
+      },
+      {
+        "listing_key": "tms:CO-9050099-WW",
+        "vendor": "tms",
+        "vendor_sku": "CO-9050099-WW",
+        "title": "Corsair iCUE QL140 RGB 140mm PWM Single Fan",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:5532",
+        "vendor": "yahav",
+        "vendor_sku": "CO-9050099-WW",
+        "title": "מאוורר חברת Corsair דגם QL140 iCue Series RGB 140MM Single Pack צבע שחור",
+        "price": 210
+      }
+    ],
+    "model_code": "9050099-co-icue-ql140-ww",
+    "manufacturer_pn": [
+      "CO9050099WW"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
     "product_id": "model:case_fan:2-led-pwm-rs140-support-140mm-2-rgb-black",
     "vendor": "",
     "offers": [
@@ -14293,79 +14366,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:2-2x140mm-core-dual-icue-node-pack-ql140-rgb-series-140mm-2-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:75965",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9050100-WW",
-        "title": "מאוורר Corsair iCUE QL140 RGB 140mm PWM 2 יחידות בצבע RGB",
-        "price": 458
-      },
-      {
-        "listing_key": "tms:CO-9050100-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050100-WW",
-        "title": "Corsair iCUE QL140 RGB 140mm PWM Single Fan 2 Pack",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:5530",
-        "vendor": "yahav",
-        "vendor_sku": "CO-9050100-WW",
-        "title": "סט 2 מאווררים חברת Corsair דגם QL140 iCue Series with Node Core RGB 2X140MM Dual Pack צבע שחור",
-        "price": 350
-      }
-    ],
-    "model_code": "2-2x140mm-core-dual-icue-node-pack-ql140-rgb-series",
-    "manufacturer_pn": [
-      "CO9050100WW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:icue-ql140-series-single-140mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:75969",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9050099-WW",
-        "title": "מאוורר RGB Corsair iCUE QL140 140mm CO-9050099-WW",
-        "price": 271
-      },
-      {
-        "listing_key": "ivory:173194",
-        "vendor": "ivory",
-        "vendor_sku": "CO-9050099-WW",
-        "title": "מאווררים למארז 14 ס\"מ Corsair iCUE QL140 RGB PWM בצבע שחור",
-        "price": 115
-      },
-      {
-        "listing_key": "tms:CO-9050099-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050099-WW",
-        "title": "Corsair iCUE QL140 RGB 140mm PWM Single Fan",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:5532",
-        "vendor": "yahav",
-        "vendor_sku": "CO-9050099-WW",
-        "title": "מאוורר חברת Corsair דגם QL140 iCue Series RGB 140MM Single Pack צבע שחור",
-        "price": 210
-      }
-    ],
-    "model_code": "9050099-co-icue-ql140-ww",
-    "manufacturer_pn": [
-      "CO9050099WW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:3-3x-fans-led-pwm-rs120-support-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -14467,6 +14467,65 @@
     "model_code": "3-3x-fans-led-pwm-rs120-support",
     "manufacturer_pn": [
       "CO9050185WW"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:3-3x120mm-core-icue-node-pack-ql120-rgb-series-triple-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:CO-9050098-WW",
+        "vendor": "tms",
+        "vendor_sku": "CO-9050098-WW",
+        "title": "Corsair iCUE QL120 RGB 120mm PWM Single Fan 3 Pack",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:5509",
+        "vendor": "yahav",
+        "vendor_sku": "CO-9050098-WW",
+        "title": "סט 3 מאווררים חברת Corsair דגם QL120 iCue Series with Node Core RGB 3X120MM Triple Pack",
+        "price": 530
+      }
+    ],
+    "model_code": "3-3x120mm-core-icue-node-pack-ql120-rgb-series-triple",
+    "manufacturer_pn": [
+      "CO9050098WW"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:9050097-co-icue-ql120-ww-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:75966",
+        "vendor": "1pc",
+        "vendor_sku": "CO-9050097-WW",
+        "title": "מאוורר RGB Corsair iCUE QL120 120mm CO-9050097-WW",
+        "price": 219
+      },
+      {
+        "listing_key": "tms:CO-9050097-WW",
+        "vendor": "tms",
+        "vendor_sku": "CO-9050097-WW",
+        "title": "Corsair iCUE QL120 RGB 120mm PWM Single Fan",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:6018",
+        "vendor": "yahav",
+        "vendor_sku": "CO-9050097-WW",
+        "title": "מאוורר חברת Corsair דגם QL120 iCue Series with Node Core RGB Single Pack צבע שחור",
+        "price": 180
+      }
+    ],
+    "model_code": "9050097-co-icue-ql120-ww",
+    "manufacturer_pn": [
+      "CO9050097WW"
     ]
   },
   {
@@ -14585,65 +14644,6 @@
     "model_code": "4-pwm-silent-wings",
     "manufacturer_pn": [
       "BL096"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:3-3x120mm-core-icue-node-pack-ql120-rgb-series-triple-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:CO-9050098-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050098-WW",
-        "title": "Corsair iCUE QL120 RGB 120mm PWM Single Fan 3 Pack",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:5509",
-        "vendor": "yahav",
-        "vendor_sku": "CO-9050098-WW",
-        "title": "סט 3 מאווררים חברת Corsair דגם QL120 iCue Series with Node Core RGB 3X120MM Triple Pack",
-        "price": 530
-      }
-    ],
-    "model_code": "3-3x120mm-core-icue-node-pack-ql120-rgb-series-triple",
-    "manufacturer_pn": [
-      "CO9050098WW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:9050097-co-icue-ql120-ww-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:75966",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9050097-WW",
-        "title": "מאוורר RGB Corsair iCUE QL120 120mm CO-9050097-WW",
-        "price": 219
-      },
-      {
-        "listing_key": "tms:CO-9050097-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050097-WW",
-        "title": "Corsair iCUE QL120 RGB 120mm PWM Single Fan",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:6018",
-        "vendor": "yahav",
-        "vendor_sku": "CO-9050097-WW",
-        "title": "מאוורר חברת Corsair דגם QL120 iCue Series with Node Core RGB Single Pack צבע שחור",
-        "price": 180
-      }
-    ],
-    "model_code": "9050097-co-icue-ql120-ww",
-    "manufacturer_pn": [
-      "CO9050097WW"
     ]
   },
   {
@@ -14826,58 +14826,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:fan-h14-140mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207632",
-        "vendor": "1pc",
-        "vendor_sku": "PGW-AC-HVN-018",
-        "title": "מאוורר HAVN H14 140mm בצבע שחור",
-        "price": 86
-      },
-      {
-        "listing_key": "tms:PGW-AC-HVN-018",
-        "vendor": "tms",
-        "vendor_sku": "PGW-AC-HVN-018",
-        "title": "HAVN H14 Black 140mm Fan",
-        "price": null
-      }
-    ],
-    "model_code": "fan-h14",
-    "manufacturer_pn": [
-      "PGWACHVN018"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fans-h14-triple-x3-140mm-3-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207631",
-        "vendor": "1pc",
-        "vendor_sku": "PGW-AC-HVN-024",
-        "title": "מאווררי HAVN H14 Triple Pack 140mm בצבע לבן",
-        "price": 238
-      },
-      {
-        "listing_key": "tms:PGW-AC-HVN-024",
-        "vendor": "tms",
-        "vendor_sku": "PGW-AC-HVN-024",
-        "title": "HAVN H14 White Triple Pack 140mm x3 Fans",
-        "price": null
-      }
-    ],
-    "model_code": "fans-h14-triple-x3",
-    "manufacturer_pn": [
-      "PGWACHVN024"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:fan-h12-120mm-black",
     "vendor": "",
     "offers": [
@@ -14977,6 +14925,58 @@
     "model_code": "fan-h12",
     "manufacturer_pn": [
       "PGWACHVN015"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-h14-140mm-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207632",
+        "vendor": "1pc",
+        "vendor_sku": "PGW-AC-HVN-018",
+        "title": "מאוורר HAVN H14 140mm בצבע שחור",
+        "price": 86
+      },
+      {
+        "listing_key": "tms:PGW-AC-HVN-018",
+        "vendor": "tms",
+        "vendor_sku": "PGW-AC-HVN-018",
+        "title": "HAVN H14 Black 140mm Fan",
+        "price": null
+      }
+    ],
+    "model_code": "fan-h14",
+    "manufacturer_pn": [
+      "PGWACHVN018"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fans-h14-triple-x3-140mm-3-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207631",
+        "vendor": "1pc",
+        "vendor_sku": "PGW-AC-HVN-024",
+        "title": "מאווררי HAVN H14 Triple Pack 140mm בצבע לבן",
+        "price": 238
+      },
+      {
+        "listing_key": "tms:PGW-AC-HVN-024",
+        "vendor": "tms",
+        "vendor_sku": "PGW-AC-HVN-024",
+        "title": "HAVN H14 White Triple Pack 140mm x3 Fans",
+        "price": null
+      }
+    ],
+    "model_code": "fans-h14-triple-x3",
+    "manufacturer_pn": [
+      "PGWACHVN024"
     ]
   },
   {
@@ -15102,112 +15102,67 @@
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
+    "product_id": "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:191775",
+        "listing_key": "1pc:183317",
         "vendor": "1pc",
-        "vendor_sku": "N5060EAGLEOCICE8GD",
-        "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC ICE 8G GV-N5060EAGLEOC",
-        "price": 2599
+        "vendor_sku": "N5070EAGLEOCICE12GD",
+        "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
+        "price": 4354
       },
       {
-        "listing_key": "yahav:10598",
+        "listing_key": "tms:N5070EAGLEOCICE12GD",
+        "vendor": "tms",
+        "vendor_sku": "N5070EAGLEOCICE12GD",
+        "title": "Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
+        "price": 4221
+      },
+      {
+        "listing_key": "yahav:10437",
         "vendor": "yahav",
-        "vendor_sku": "GV-N5060EAGLEOC-ICE-8GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5060 EAGLE ICE OC 8GB GDDR7 1xHDMI 3xDP",
-        "price": 2410
+        "vendor_sku": "GV-N5070EAGLEOC-ICE-12GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5070 EAGLE OC ICE SFF 12GB GDDR7 1xHDMI 3xDP בצבע לבן",
+        "price": 4270
       }
     ],
-    "model_code": "1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx",
+    "model_code": "12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff",
     "manufacturer_pn": [
-      "N5060EAGLEOCICE8GD"
+      "N5070EAGLEOCICE12GD"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
+    "product_id": "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "tms:N5060EAGLEOC8GD",
-        "vendor": "tms",
-        "vendor_sku": "N5060EAGLEOC8GD",
-        "title": "Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
-        "price": 2330
-      },
-      {
-        "listing_key": "yahav:10619",
-        "vendor": "yahav",
-        "vendor_sku": "GV-N5060EAGLE-OC-8GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5060 EAGLE OC 8GB GDDR7 1xHDMI 3xDP",
-        "price": 2420
-      }
-    ],
-    "model_code": "1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx",
-    "manufacturer_pn": [
-      "N5060EAGLEOC8GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199758",
+        "listing_key": "1pc:184584",
         "vendor": "1pc",
-        "vendor_sku": "R9060XTGAMINGOC16GD",
-        "title": "כרטיס מסך Gigabyte Radeon™ RX 9060 XT GAMING OC 16G",
-        "price": 3130
+        "vendor_sku": "N5070EAGLEOC12GD",
+        "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
+        "price": 4310
       },
       {
-        "listing_key": "tms:R9060XTGAMINGOC16GD",
+        "listing_key": "tms:N5070EAGLEOC12GD",
         "vendor": "tms",
-        "vendor_sku": "R9060XTGAMINGOC16GD",
-        "title": "Gigabyte Radeon RX 9060 XT GAMING OC 16G GV-R9060XTGAMING",
-        "price": 3258
+        "vendor_sku": "N5070EAGLEOC12GD",
+        "title": "Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
+        "price": 4177
       },
       {
-        "listing_key": "yahav:10631",
+        "listing_key": "yahav:10435",
         "vendor": "yahav",
-        "vendor_sku": "GV-R9060XTGAMING-OC-16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9060 XT Gaming OC 16GB GDDR6 1xHDMI 2xDP",
-        "price": 3250
+        "vendor_sku": "GV-N5070EAGLE-OC-12GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5070 EAGLE OC SFF 12GB GDDR7 1xHDMI 3xDP",
+        "price": 4170
       }
     ],
-    "model_code": "16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt",
+    "model_code": "12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff",
     "manufacturer_pn": [
-      "R9060XTGAMINGOC16GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-9060-gaming-ice-oc-radeon-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:209976",
-        "vendor": "1pc",
-        "vendor_sku": "R906XGAMINGOCICE16GD",
-        "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
-        "price": 3397
-      },
-      {
-        "listing_key": "tms:R906XGAMINGOCICE16GD",
-        "vendor": "tms",
-        "vendor_sku": "R906XGAMINGOCICE16GD",
-        "title": "Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
-        "price": 3319
-      }
-    ],
-    "model_code": "16g-9060-gaming-ice-oc-radeon-rx-xt",
-    "manufacturer_pn": [
-      "R906XGAMINGOCICE16GD"
+      "N5070EAGLEOC12GD"
     ]
   },
   {
@@ -15279,67 +15234,112 @@
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
+    "product_id": "model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:183317",
+        "listing_key": "1pc:199758",
         "vendor": "1pc",
-        "vendor_sku": "N5070EAGLEOCICE12GD",
-        "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
-        "price": 4354
+        "vendor_sku": "R9060XTGAMINGOC16GD",
+        "title": "כרטיס מסך Gigabyte Radeon™ RX 9060 XT GAMING OC 16G",
+        "price": 3130
       },
       {
-        "listing_key": "tms:N5070EAGLEOCICE12GD",
+        "listing_key": "tms:R9060XTGAMINGOC16GD",
         "vendor": "tms",
-        "vendor_sku": "N5070EAGLEOCICE12GD",
-        "title": "Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
-        "price": 4221
+        "vendor_sku": "R9060XTGAMINGOC16GD",
+        "title": "Gigabyte Radeon RX 9060 XT GAMING OC 16G GV-R9060XTGAMING",
+        "price": 3258
       },
       {
-        "listing_key": "yahav:10437",
+        "listing_key": "yahav:10631",
         "vendor": "yahav",
-        "vendor_sku": "GV-N5070EAGLEOC-ICE-12GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5070 EAGLE OC ICE SFF 12GB GDDR7 1xHDMI 3xDP בצבע לבן",
-        "price": 4270
+        "vendor_sku": "GV-R9060XTGAMING-OC-16GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9060 XT Gaming OC 16GB GDDR6 1xHDMI 2xDP",
+        "price": 3250
       }
     ],
-    "model_code": "12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff",
+    "model_code": "16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt",
     "manufacturer_pn": [
-      "N5070EAGLEOCICE12GD"
+      "R9060XTGAMINGOC16GD"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb",
+    "product_id": "model:gpu:16g-9060-gaming-ice-oc-radeon-rx-xt-16gb",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:184584",
+        "listing_key": "1pc:209976",
         "vendor": "1pc",
-        "vendor_sku": "N5070EAGLEOC12GD",
-        "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
-        "price": 4310
+        "vendor_sku": "R906XGAMINGOCICE16GD",
+        "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
+        "price": 3397
       },
       {
-        "listing_key": "tms:N5070EAGLEOC12GD",
+        "listing_key": "tms:R906XGAMINGOCICE16GD",
         "vendor": "tms",
-        "vendor_sku": "N5070EAGLEOC12GD",
-        "title": "Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
-        "price": 4177
-      },
-      {
-        "listing_key": "yahav:10435",
-        "vendor": "yahav",
-        "vendor_sku": "GV-N5070EAGLE-OC-12GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5070 EAGLE OC SFF 12GB GDDR7 1xHDMI 3xDP",
-        "price": 4170
+        "vendor_sku": "R906XGAMINGOCICE16GD",
+        "title": "Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
+        "price": 3319
       }
     ],
-    "model_code": "12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff",
+    "model_code": "16g-9060-gaming-ice-oc-radeon-rx-xt",
     "manufacturer_pn": [
-      "N5070EAGLEOC12GD"
+      "R906XGAMINGOCICE16GD"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:191775",
+        "vendor": "1pc",
+        "vendor_sku": "N5060EAGLEOCICE8GD",
+        "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC ICE 8G GV-N5060EAGLEOC",
+        "price": 2599
+      },
+      {
+        "listing_key": "yahav:10598",
+        "vendor": "yahav",
+        "vendor_sku": "GV-N5060EAGLEOC-ICE-8GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5060 EAGLE ICE OC 8GB GDDR7 1xHDMI 3xDP",
+        "price": 2410
+      }
+    ],
+    "model_code": "1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx",
+    "manufacturer_pn": [
+      "N5060EAGLEOCICE8GD"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:N5060EAGLEOC8GD",
+        "vendor": "tms",
+        "vendor_sku": "N5060EAGLEOC8GD",
+        "title": "Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
+        "price": 2330
+      },
+      {
+        "listing_key": "yahav:10619",
+        "vendor": "yahav",
+        "vendor_sku": "GV-N5060EAGLE-OC-8GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Geforce RTX 5060 EAGLE OC 8GB GDDR7 1xHDMI 3xDP",
+        "price": 2420
+      }
+    ],
+    "model_code": "1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx",
+    "manufacturer_pn": [
+      "N5060EAGLEOC8GD"
     ]
   },
   {
@@ -15489,126 +15489,171 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-ice-pro-x3d-x870e-atx",
+    "product_id": "model:motherboard:aorus-b850-elite-ice-wifi7-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:207707",
+        "listing_key": "1pc:177646",
         "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSPROX3DICE",
-        "title": "לוח אם Gigabyte X870E AORUS PRO X3D ICE",
-        "price": 1651
+        "vendor_sku": "GB850AORUSELITEWF7ICE",
+        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 ICE",
+        "price": 1110
       },
       {
-        "listing_key": "tms:GX870EAORUSPROX3DICE",
+        "listing_key": "tms:GB850AORUSELITEWF7ICE",
         "vendor": "tms",
-        "vendor_sku": "GX870EAORUSPROX3DICE",
-        "title": "Gigabyte X870E AORUS PRO X3D ICE",
+        "vendor_sku": "GB850AORUSELITEWF7ICE",
+        "title": "Gigabyte B850 AORUS ELITE WIFI7 ICE",
         "price": null
       },
       {
-        "listing_key": "yahav:10918",
+        "listing_key": "yahav:10278",
         "vendor": "yahav",
-        "vendor_sku": "X870E-AORUS-PRO-X3D-ICE",
-        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Pro X3D ICE WiFi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
-        "price": 1850
+        "vendor_sku": "B850-AORUS-ELITE-WIFI7-ICE",
+        "title": "לוח אם חברת Gigabyte דגם B850 Aorus Elite Wifi 7 Ice AM5 DDR5 DP ATX",
+        "price": 1040
       }
     ],
-    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-ice-pro-wifi-x3d-x870e",
+    "model_code": "7-am5-aorus-b850-dp-elite-ice-wifi",
     "manufacturer_pn": [
-      "GX870EAORUSPROX3DICE"
+      "GB850AORUSELITEWF7ICE"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-pro-x3d-x870e-atx",
+    "product_id": "model:motherboard:aorus-b850-elite-wifi7-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:209975",
+        "listing_key": "1pc:177647",
         "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSPROX3D",
-        "title": "לוח אם Gigabyte X870E AORUS PRO X3D",
-        "price": 1638
+        "vendor_sku": "GB850AORUSELITEWIFI7",
+        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7",
+        "price": 1003
       },
       {
-        "listing_key": "tms:GX870EAORUSPROX3D",
+        "listing_key": "tms:GB850AORUSELITEWIFI7",
         "vendor": "tms",
-        "vendor_sku": "GX870EAORUSPROX3D",
-        "title": "Gigabyte X870E AORUS PRO X3D",
-        "price": null
+        "vendor_sku": "GB850AORUSELITEWIFI7",
+        "title": "Gigabyte B850 AORUS ELITE WIFI7",
+        "price": 1055
       },
       {
-        "listing_key": "yahav:11665",
+        "listing_key": "yahav:10280",
         "vendor": "yahav",
-        "vendor_sku": "X870E-AORUS-PRO-X3D",
-        "title": "לוח אם חברת Gigabyte דגם X870E AORUS PRO X3D Wi-Fi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
-        "price": 1750
+        "vendor_sku": "B850-AORUS-ELITE-WIFI7",
+        "title": "לוח אם חברת Gigabyte דגם B850 Aorus Elite Wifi 7 AM5 DDR5 DP ATX",
+        "price": 1050
       }
     ],
-    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-pro-wi-x3d-x870e",
+    "model_code": "7-am5-aorus-b850-dp-elite-wifi",
     "manufacturer_pn": [
-      "GX870EAORUSPROX3D"
+      "GB850AORUSELITEWIFI7"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-ice-master-x3d-x870e-atx",
+    "product_id": "model:motherboard:aorus-b850-ice-stealth-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:207718",
+        "listing_key": "1pc:204045",
         "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSMASTERX3DI",
-        "title": "לוח אם Gigabyte X870E AORUS MASTER X3D ICE",
-        "price": 2592
+        "vendor_sku": "GB850AORUSSTEALTHICE",
+        "title": "לוח אם Gigabyte B850 AORUS STEALTH ICE",
+        "price": 1606
       },
       {
-        "listing_key": "tms:GX870EAORUSMASTERX3DI",
+        "listing_key": "tms:GB850AORUSSTEALTHICE",
         "vendor": "tms",
-        "vendor_sku": "GX870EAORUSMASTERX3DI",
-        "title": "Gigabyte X870E AORUS MASTER X3D ICE",
+        "vendor_sku": "GB850AORUSSTEALTHICE",
+        "title": "Gigabyte B850 AORUS STEALTH ICE",
         "price": null
-      },
-      {
-        "listing_key": "yahav:10919",
-        "vendor": "yahav",
-        "vendor_sku": "X870E-AORUS-MASTER-X3D-ICE",
-        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Master X3D ICE WiFi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
-        "price": 2190
       }
     ],
-    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-ice-master-wifi-x3d-x870e",
+    "model_code": "aorus-b850-ice-stealth",
     "manufacturer_pn": [
-      "GX870EAORUSMASTERX3DI"
+      "GB850AORUSSTEALTHICE"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-master-x3d-x870e-atx",
+    "product_id": "model:motherboard:aorus-b850-stealth-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:216436",
+        "listing_key": "1pc:209505",
         "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSMASTERX3D",
-        "title": "לוח אם Gigabyte X870E AORUS MASTER X3D",
-        "price": 2545
+        "vendor_sku": "GB850AORUSSTEALTH",
+        "title": "לוח אם Gigabyte B850 AORUS STEALTH",
+        "price": 1517
       },
       {
-        "listing_key": "tms:GX870EAORUSMASTERX3D",
+        "listing_key": "tms:GB850AORUSSTEALTH",
         "vendor": "tms",
-        "vendor_sku": "GX870EAORUSMASTERX3D",
-        "title": "Gigabyte X870E AORUS MASTER X3D",
+        "vendor_sku": "GB850AORUSSTEALTH",
+        "title": "Gigabyte B850 AORUS STEALTH",
         "price": null
       }
     ],
-    "model_code": "aorus-master-x3d-x870e",
+    "model_code": "aorus-b850-stealth",
     "manufacturer_pn": [
-      "GX870EAORUSMASTERX3D"
+      "GB850AORUSSTEALTH"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:177652",
+        "vendor": "1pc",
+        "vendor_sku": "GB850MAORUSELTWF6EICE",
+        "title": "לוח אם Gigabyte B850M AORUS ELITE WIFI6E ICE",
+        "price": 875
+      },
+      {
+        "listing_key": "tms:GB850MAORUSELTWF6EICE",
+        "vendor": "tms",
+        "vendor_sku": "GB850MAORUSELTWF6EICE",
+        "title": "Gigabyte B850M AORUS ELITE WIFI6E ICE",
+        "price": 989
+      },
+      {
+        "listing_key": "yahav:10288",
+        "vendor": "yahav",
+        "vendor_sku": "B850M-AORUS-ELITE-WIFI6E-ICE",
+        "title": "לוח אם חברת Gigabyte דגם B850M Aorus Elite Wifi 6E Ice AM5 DDR5 DP ATX",
+        "price": 1130
+      }
+    ],
+    "model_code": "6e-am5-aorus-b850m-dp-elite-ice-wifi",
+    "manufacturer_pn": [
+      "GB850MAORUSELTWF6EICE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-b850m-elite-wifi6e-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:GB850MAORUSELTWF6E",
+        "vendor": "tms",
+        "vendor_sku": "GB850MAORUSELTWF6E",
+        "title": "Gigabyte B850M AORUS ELITE WiFi6E",
+        "price": 945
+      }
+    ],
+    "model_code": "aorus-b850m-elite-wifi6e",
+    "manufacturer_pn": [
+      "GB850MAORUSELTWF6E"
     ]
   },
   {
@@ -15725,171 +15770,126 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx",
+    "product_id": "model:motherboard:aorus-ice-master-x3d-x870e-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:177652",
+        "listing_key": "1pc:207718",
         "vendor": "1pc",
-        "vendor_sku": "GB850MAORUSELTWF6EICE",
-        "title": "לוח אם Gigabyte B850M AORUS ELITE WIFI6E ICE",
-        "price": 875
+        "vendor_sku": "GX870EAORUSMASTERX3DI",
+        "title": "לוח אם Gigabyte X870E AORUS MASTER X3D ICE",
+        "price": 2592
       },
       {
-        "listing_key": "tms:GB850MAORUSELTWF6EICE",
+        "listing_key": "tms:GX870EAORUSMASTERX3DI",
         "vendor": "tms",
-        "vendor_sku": "GB850MAORUSELTWF6EICE",
-        "title": "Gigabyte B850M AORUS ELITE WIFI6E ICE",
-        "price": 989
-      },
-      {
-        "listing_key": "yahav:10288",
-        "vendor": "yahav",
-        "vendor_sku": "B850M-AORUS-ELITE-WIFI6E-ICE",
-        "title": "לוח אם חברת Gigabyte דגם B850M Aorus Elite Wifi 6E Ice AM5 DDR5 DP ATX",
-        "price": 1130
-      }
-    ],
-    "model_code": "6e-am5-aorus-b850m-dp-elite-ice-wifi",
-    "manufacturer_pn": [
-      "GB850MAORUSELTWF6EICE"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-b850m-elite-wifi6e-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:GB850MAORUSELTWF6E",
-        "vendor": "tms",
-        "vendor_sku": "GB850MAORUSELTWF6E",
-        "title": "Gigabyte B850M AORUS ELITE WiFi6E",
-        "price": 945
-      }
-    ],
-    "model_code": "aorus-b850m-elite-wifi6e",
-    "manufacturer_pn": [
-      "GB850MAORUSELTWF6E"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-b850-elite-ice-wifi7-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:177646",
-        "vendor": "1pc",
-        "vendor_sku": "GB850AORUSELITEWF7ICE",
-        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 ICE",
-        "price": 1110
-      },
-      {
-        "listing_key": "tms:GB850AORUSELITEWF7ICE",
-        "vendor": "tms",
-        "vendor_sku": "GB850AORUSELITEWF7ICE",
-        "title": "Gigabyte B850 AORUS ELITE WIFI7 ICE",
+        "vendor_sku": "GX870EAORUSMASTERX3DI",
+        "title": "Gigabyte X870E AORUS MASTER X3D ICE",
         "price": null
       },
       {
-        "listing_key": "yahav:10278",
+        "listing_key": "yahav:10919",
         "vendor": "yahav",
-        "vendor_sku": "B850-AORUS-ELITE-WIFI7-ICE",
-        "title": "לוח אם חברת Gigabyte דגם B850 Aorus Elite Wifi 7 Ice AM5 DDR5 DP ATX",
-        "price": 1040
+        "vendor_sku": "X870E-AORUS-MASTER-X3D-ICE",
+        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Master X3D ICE WiFi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
+        "price": 2190
       }
     ],
-    "model_code": "7-am5-aorus-b850-dp-elite-ice-wifi",
+    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-ice-master-wifi-x3d-x870e",
     "manufacturer_pn": [
-      "GB850AORUSELITEWF7ICE"
+      "GX870EAORUSMASTERX3DI"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-b850-elite-wifi7-atx",
+    "product_id": "model:motherboard:aorus-master-x3d-x870e-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:177647",
+        "listing_key": "1pc:216436",
         "vendor": "1pc",
-        "vendor_sku": "GB850AORUSELITEWIFI7",
-        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7",
-        "price": 1003
+        "vendor_sku": "GX870EAORUSMASTERX3D",
+        "title": "לוח אם Gigabyte X870E AORUS MASTER X3D",
+        "price": 2545
       },
       {
-        "listing_key": "tms:GB850AORUSELITEWIFI7",
+        "listing_key": "tms:GX870EAORUSMASTERX3D",
         "vendor": "tms",
-        "vendor_sku": "GB850AORUSELITEWIFI7",
-        "title": "Gigabyte B850 AORUS ELITE WIFI7",
-        "price": 1055
-      },
-      {
-        "listing_key": "yahav:10280",
-        "vendor": "yahav",
-        "vendor_sku": "B850-AORUS-ELITE-WIFI7",
-        "title": "לוח אם חברת Gigabyte דגם B850 Aorus Elite Wifi 7 AM5 DDR5 DP ATX",
-        "price": 1050
-      }
-    ],
-    "model_code": "7-am5-aorus-b850-dp-elite-wifi",
-    "manufacturer_pn": [
-      "GB850AORUSELITEWIFI7"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-b850-ice-stealth-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:204045",
-        "vendor": "1pc",
-        "vendor_sku": "GB850AORUSSTEALTHICE",
-        "title": "לוח אם Gigabyte B850 AORUS STEALTH ICE",
-        "price": 1606
-      },
-      {
-        "listing_key": "tms:GB850AORUSSTEALTHICE",
-        "vendor": "tms",
-        "vendor_sku": "GB850AORUSSTEALTHICE",
-        "title": "Gigabyte B850 AORUS STEALTH ICE",
+        "vendor_sku": "GX870EAORUSMASTERX3D",
+        "title": "Gigabyte X870E AORUS MASTER X3D",
         "price": null
       }
     ],
-    "model_code": "aorus-b850-ice-stealth",
+    "model_code": "aorus-master-x3d-x870e",
     "manufacturer_pn": [
-      "GB850AORUSSTEALTHICE"
+      "GX870EAORUSMASTERX3D"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-b850-stealth-atx",
+    "product_id": "model:motherboard:aorus-ice-pro-x3d-x870e-atx",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:209505",
+        "listing_key": "1pc:207707",
         "vendor": "1pc",
-        "vendor_sku": "GB850AORUSSTEALTH",
-        "title": "לוח אם Gigabyte B850 AORUS STEALTH",
-        "price": 1517
+        "vendor_sku": "GX870EAORUSPROX3DICE",
+        "title": "לוח אם Gigabyte X870E AORUS PRO X3D ICE",
+        "price": 1651
       },
       {
-        "listing_key": "tms:GB850AORUSSTEALTH",
+        "listing_key": "tms:GX870EAORUSPROX3DICE",
         "vendor": "tms",
-        "vendor_sku": "GB850AORUSSTEALTH",
-        "title": "Gigabyte B850 AORUS STEALTH",
+        "vendor_sku": "GX870EAORUSPROX3DICE",
+        "title": "Gigabyte X870E AORUS PRO X3D ICE",
         "price": null
+      },
+      {
+        "listing_key": "yahav:10918",
+        "vendor": "yahav",
+        "vendor_sku": "X870E-AORUS-PRO-X3D-ICE",
+        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Pro X3D ICE WiFi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
+        "price": 1850
       }
     ],
-    "model_code": "aorus-b850-stealth",
+    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-ice-pro-wifi-x3d-x870e",
     "manufacturer_pn": [
-      "GB850AORUSSTEALTH"
+      "GX870EAORUSPROX3DICE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-pro-x3d-x870e-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:209975",
+        "vendor": "1pc",
+        "vendor_sku": "GX870EAORUSPROX3D",
+        "title": "לוח אם Gigabyte X870E AORUS PRO X3D",
+        "price": 1638
+      },
+      {
+        "listing_key": "tms:GX870EAORUSPROX3D",
+        "vendor": "tms",
+        "vendor_sku": "GX870EAORUSPROX3D",
+        "title": "Gigabyte X870E AORUS PRO X3D",
+        "price": null
+      },
+      {
+        "listing_key": "yahav:11665",
+        "vendor": "yahav",
+        "vendor_sku": "X870E-AORUS-PRO-X3D",
+        "title": "לוח אם חברת Gigabyte דגם X870E AORUS PRO X3D Wi-Fi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
+        "price": 1750
+      }
+    ],
+    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-pro-wi-x3d-x870e",
+    "manufacturer_pn": [
+      "GX870EAORUSPROX3D"
     ]
   },
   {
