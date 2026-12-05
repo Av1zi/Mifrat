@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T00:04:02.364442+00:00",
+  "generated_at": "2026-12-05T01:59:52.386280+00:00",
   "gaps": [
     {
       "category": "case",
@@ -232,6 +232,16 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "ממשק",
+      "count": 18,
+      "products": [
+        "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
+        "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
+        "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-rgb-black-dimm"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "חריצים פנויים",
       "count": 18,
@@ -259,16 +269,6 @@
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
         "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "ממשק",
-      "count": 17,
-      "products": [
-        "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
-        "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
-        "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-rgb-black-dimm"
       ]
     },
     {
@@ -742,6 +742,16 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "מק\"ט בינ\"ל",
+      "count": 12,
+      "products": [
+        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-cl40-black-sodimm",
+        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
+        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "PCIe 3.0 x1",
       "count": 12,
@@ -839,16 +849,6 @@
         "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
         "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
         "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מק\"ט בינ\"ל",
-      "count": 11,
-      "products": [
-        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
-        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm",
-        "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-cl22-dimm"
       ]
     },
     {
@@ -1553,6 +1553,16 @@
     },
     {
       "category": "memory",
+      "label": "DRAM spec/VCC",
+      "count": 7,
+      "products": [
+        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-cl40-black-sodimm",
+        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
+        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "השהיה",
       "count": 7,
       "products": [
@@ -1829,16 +1839,6 @@
         "model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
         "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
         "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "DRAM spec/VCC",
-      "count": 6,
-      "products": [
-        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
-        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm",
-        "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-cl22-dimm"
       ]
     },
     {
