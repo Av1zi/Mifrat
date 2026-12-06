@@ -50,7 +50,21 @@ class FixtureDownloader:
                     status = 503
                 elif case == "wrong-parent":
                     product["parent"] = 2674
-            body = {"Build": {"categories": [{"products": {"item": product}}]}}
+            selected = {"source_parent": str(parent), "products": {"item": product}}
+            categories = [{"source_parent": 5347, "products": None}, selected,
+                          {"source_parent": 2649, "products": None}]
+            if parent == 2676:
+                if case == "missing-target":
+                    categories.remove(selected)
+                elif case == "duplicate-target":
+                    categories.append(selected.copy())
+                elif case == "null-target":
+                    selected["products"] = None
+                elif case == "list-target":
+                    selected["products"] = [product]
+                elif case == "empty-target":
+                    selected["products"] = []
+            body = {"Build": {"categories": categories}}
         elif request.url == yahav.BUILD_INIT_URL:
             slots = list(YAHAV_SLOTS.items())
             if case == "missing-slot":
@@ -96,6 +110,11 @@ class ListingCrawlTests(unittest.TestCase):
             (ivory.IvorySpider, "complete", 2, 2, "ok"),
             (ivory.IvorySpider, "http-error", 1, 2, "partial"),
             (ivory.IvorySpider, "wrong-parent", 1, 2, "partial"),
+            (ivory.IvorySpider, "missing-target", 1, 2, "partial"),
+            (ivory.IvorySpider, "duplicate-target", 1, 2, "partial"),
+            (ivory.IvorySpider, "null-target", 1, 2, "partial"),
+            (ivory.IvorySpider, "list-target", 1, 2, "partial"),
+            (ivory.IvorySpider, "empty-target", 1, 2, "ok"),
             (yahav.YahavSpider, "complete", 1, 3, "ok"),
             (yahav.YahavSpider, "missing-slot", 1, 2, "partial"),
             (yahav.YahavSpider, "bad-slot", 1, 3, "partial"),

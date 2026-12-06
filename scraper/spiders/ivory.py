@@ -23,8 +23,9 @@ with query params (not POST form data as originally assumed):
 category on both Ivory and 1PC — not a narrowed default view. No more
 guessing on that front.
 
-Response is JSON: `Build.categories[]`, each category has a `products`
-dict keyed `"itm-<id>"`, e.g.:
+Response is JSON: `Build.categories[]` includes unrequested category metadata.
+Only the entry matching `source_parent` has the requested `products` map,
+keyed `"itm-<id>"`, e.g.:
 
   {
     "id": 43970, "title": "מעבד Intel® Core™ i3-12100...",
@@ -135,15 +136,22 @@ class IvorySpider(scrapy.Spider):
             self.logger.warning("[ivory] invalid builder response for category %s", source_parent)
             return
 
-        rows = []
-        for cat in categories:
-            products = cat.get("products") if isinstance(cat, dict) else None
-            if products == []:  # PHP may serialize an empty product map as an array.
-                continue
-            if not isinstance(products, dict):
-                self.logger.warning("[ivory] missing product map for category %s", source_parent)
-                return
-            rows.extend(products.values())
+        # The response lists the whole builder menu. Only the requested
+        # category is populated; null maps elsewhere are normal metadata.
+        selected = [
+            cat for cat in categories
+            if isinstance(cat, dict) and str(cat.get("source_parent")) == str(source_parent)
+        ]
+        if len(selected) != 1:
+            self.logger.warning("[ivory] expected one entry for category %s, found %s",
+                                source_parent, len(selected))
+            return
+        products = selected[0].get("products")
+        if not isinstance(products, dict) and products != []:
+            self.logger.warning("[ivory] missing or invalid product map for category %s", source_parent)
+            return
+        # PHP may serialize an explicitly empty map as an array.
+        rows = products.values() if isinstance(products, dict) else ()
         if any(not isinstance(prod, dict) or not str(prod.get("id") or "").isdigit()
                or not isinstance(prod.get("title"), str) or not prod["title"].strip()
                or str(prod.get("parent")) != str(source_parent) for prod in rows):
