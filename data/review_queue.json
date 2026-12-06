@@ -649,28 +649,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:case:4000d-frame-mid-tower-white",
-    "category": "case",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:222415",
-        "vendor_sku": "222415",
-        "title": "מארז מחשב Corsair FRAME 4000D - Mid-Tower לבן",
-        "price": 439
-      },
-      {
-        "listing_key": "1pc:188431",
-        "vendor_sku": "CC-9011291-WW",
-        "title": "מארז מחשב Corsair FRAME 4000D מודולרי בצבע לבן",
-        "price": 520,
-        "alias_of": "1pc:222415"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:case:4000d-frame-modular-rs-white",
     "category": "case",
     "vendor": "1pc",
@@ -1054,7 +1032,7 @@
         "listing_key": "1pc:216257",
         "vendor_sku": "WD122PURP",
         "title": "כונן קשיח פנימי Western Digital WD Purple Pro 12TB SATA III 512MB Cache",
-        "price": 2559
+        "price": 2943
       },
       {
         "listing_key": "1pc:198620",
@@ -3047,13 +3025,6 @@
     "product_id": "model:case:501-base-dx-pure-black",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:207611",
-        "vendor": "1pc",
-        "vendor_sku": "BGW76",
-        "title": "מארז מחשב be quiet! PURE BASE 501 DX Black",
-        "price": 501
-      },
       {
         "listing_key": "tms:BGW76",
         "vendor": "tms",
@@ -7496,6 +7467,51 @@
     "model_code": "9950x3d2"
   },
   {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:131649",
+        "vendor": "ivory",
+        "vendor_sku": "90YV0MP2-M0NA00",
+        "title": "כרטיס מסך ASUS Dual GeForce RTX 5060 Ti 8GB GDDR7 OC Edition",
+        "price": 2490
+      },
+      {
+        "listing_key": "tms:90YV0MP2-M0NA00",
+        "vendor": "tms",
+        "vendor_sku": "90YV0MP2-M0NA00",
+        "title": "כרטיס מסך ASUS Dual RTX 5060 Ti OC 8GB GDDR7",
+        "price": 2634
+      }
+    ],
+    "model_code": "5060-dual-gddr7-oc-rtx-ti",
+    "manufacturer_pn": [
+      "90YV0MP2M0NA00"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:90YV0MP3-M0NA00",
+        "vendor": "tms",
+        "vendor_sku": "90YV0MP3-M0NA00",
+        "title": "Asus Dual RTX 5060 Ti 8GB GDDR7 OC Edition",
+        "price": 2634
+      }
+    ],
+    "model_code": "5060-dual-gddr7-oc-rtx-ti",
+    "manufacturer_pn": [
+      "90YV0MP3M0NA00"
+    ]
+  },
+  {
     "kind": "identity_merge",
     "category": "gpu",
     "product_id": "model:gpu:7600-8g-f-rx-v2-8gb",
@@ -7513,7 +7529,7 @@
         "vendor": "1pc",
         "vendor_sku": "221471",
         "title": "PowerColor RX 7600 8G-F/V2",
-        "price": 1943
+        "price": 2228
       }
     ],
     "model_code": "7600-8g-f-rx-v2"
@@ -8083,7 +8099,7 @@
         "vendor": "1pc",
         "vendor_sku": "221534",
         "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2570
+        "price": 2600
       }
     ],
     "model_code": "2x16gb-6000-bolt-cl30-v"
@@ -8106,7 +8122,7 @@
         "vendor": "1pc",
         "vendor_sku": "221536",
         "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5479
+        "price": 5524
       }
     ],
     "model_code": "2x32gb-6000-cl30-cras-v"
@@ -8305,29 +8321,6 @@
     "manufacturer_pn": [
       "90MB1CX0M0EAY0"
     ]
-  },
-  {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:a520m-challenger-k-wifi-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:MS-CHA-A520MKWIFIARGB",
-        "vendor": "tms",
-        "vendor_sku": "MS-CHA-A520MKWIFIARGB",
-        "title": "MAXSUN Challenger A520M-K WiFi ARGB",
-        "price": 306
-      },
-      {
-        "listing_key": "1pc:221413",
-        "vendor": "1pc",
-        "vendor_sku": "221413",
-        "title": "MAXSUN Challenger A520M-K WiFi ARGB",
-        "price": 363
-      }
-    ],
-    "model_code": "a520m-challenger-k-wifi"
   },
   {
     "kind": "variant_conflict",
@@ -10124,36 +10117,6 @@
   },
   {
     "kind": "split_candidate",
-    "category": "gpu",
-    "product_id": "model:gpu:5060-dual-fan-oc-rtx-ti-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221469",
-        "vendor": "1pc",
-        "vendor_sku": "221469",
-        "title": "PNY RTX 5060Ti 8GB OC Dual Fan",
-        "price": 2523
-      },
-      {
-        "listing_key": "yahav:11053",
-        "vendor": "yahav",
-        "vendor_sku": "VCG5060T8DFXPB1-O-PC",
-        "title": "כרטיס מסך חברת PNY דגם Dual Fan OC Geforce RTX 5060Ti 8GB GDDR7 1xHDMI 3xDP - מבצע ברכישת מחשב שלם בלבד",
-        "price": 2450
-      },
-      {
-        "listing_key": "tms:VCG5060T8DFXPB1-O",
-        "vendor": "tms",
-        "vendor_sku": "VCG5060T8DFXPB1-O",
-        "title": "PNY RTX 5060 Ti 8GB OC Dual Fan",
-        "price": 2439
-      }
-    ],
-    "model_code": "1xhdmi-3xdp-5060ti-8gb-dual-fan-gddr7-geforce-oc-rtx"
-  },
-  {
-    "kind": "split_candidate",
     "category": "storage",
     "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280",
     "vendor": "",
@@ -10644,6 +10607,29 @@
       }
     ],
     "model_code": "0-2000g-2280-4-nv3-snv3s"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "gpu",
+    "product_id": "model:gpu:5060-dual-fan-oc-rtx-ti-16gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "yahav:11053",
+        "vendor": "yahav",
+        "vendor_sku": "VCG5060T8DFXPB1-O-PC",
+        "title": "כרטיס מסך חברת PNY דגם Dual Fan OC Geforce RTX 5060Ti 8GB GDDR7 1xHDMI 3xDP - מבצע ברכישת מחשב שלם בלבד",
+        "price": 2450
+      },
+      {
+        "listing_key": "tms:VCG5060T8DFXPB1-O",
+        "vendor": "tms",
+        "vendor_sku": "VCG5060T8DFXPB1-O",
+        "title": "PNY RTX 5060 Ti 8GB OC Dual Fan",
+        "price": 2439
+      }
+    ],
+    "model_code": "1xhdmi-3xdp-5060ti-8gb-dual-fan-gddr7-geforce-oc-rtx"
   },
   {
     "kind": "split_candidate",
@@ -15162,7 +15148,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5070EAGLEOCICE12GD",
         "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
-        "price": 4354
+        "price": 4494
       },
       {
         "listing_key": "tms:N5070EAGLEOCICE12GD",
@@ -15195,7 +15181,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5070EAGLEOC12GD",
         "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
-        "price": 4310
+        "price": 4325
       },
       {
         "listing_key": "tms:N5070EAGLEOC12GD",
@@ -15215,72 +15201,6 @@
     "model_code": "12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff",
     "manufacturer_pn": [
       "N5070EAGLEOC12GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:180839",
-        "vendor": "1pc",
-        "vendor_sku": "N507TEAGLEOCICE16GD",
-        "title": "כרטיס מסך Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G",
-        "price": 6234
-      },
-      {
-        "listing_key": "tms:N507TEAGLEOCICE16GD",
-        "vendor": "tms",
-        "vendor_sku": "N507TEAGLEOCICE16GD",
-        "title": "Gigabyte GeForce RTX 5070 Ti EAGLE OC ICE SFF 16G GV-N507TEAGLEOC ICE-16GD",
-        "price": 6419
-      },
-      {
-        "listing_key": "yahav:11817",
-        "vendor": "yahav",
-        "vendor_sku": "GV-N507TEAGLEOC-ICE-16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Eagle OC ICE SFF RTX 5070Ti 16GB GDDR7 HDMI 3xDP",
-        "price": 6150
-      }
-    ],
-    "model_code": "16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti",
-    "manufacturer_pn": [
-      "N507TEAGLEOCICE16GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-16gd-5070-eagle-geforce-gv-n507teagle-oc-oc-rtx-sff-ti-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:180840",
-        "vendor": "1pc",
-        "vendor_sku": "N507TEAGLEOC16GD",
-        "title": "כרטיס מסך Gigabyte GeForce RTX 5070 Ti EAGLE OC SFF 16G",
-        "price": 6510
-      },
-      {
-        "listing_key": "tms:N507TEAGLEOC16GD",
-        "vendor": "tms",
-        "vendor_sku": "N507TEAGLEOC16GD",
-        "title": "Gigabyte GeForce RTX 5070 Ti EAGLE OC SFF 16G GV-N507TEAGLE OC-16GD",
-        "price": 6375
-      },
-      {
-        "listing_key": "yahav:11816",
-        "vendor": "yahav",
-        "vendor_sku": "GV-N507TEAGLEOC-16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Eagle OC SFF RTX 5070Ti 16GB GDDR7 HDMI 3xDP",
-        "price": 6100
-      }
-    ],
-    "model_code": "16g-16gd-5070-eagle-geforce-gv-n507teagle-oc-oc-rtx-sff-ti",
-    "manufacturer_pn": [
-      "N507TEAGLEOC16GD"
     ]
   },
   {
@@ -15327,7 +15247,7 @@
         "vendor": "1pc",
         "vendor_sku": "R906XGAMINGOCICE16GD",
         "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
-        "price": 3397
+        "price": 3487
       },
       {
         "listing_key": "tms:R906XGAMINGOCICE16GD",
