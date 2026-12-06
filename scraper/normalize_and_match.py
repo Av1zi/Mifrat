@@ -611,7 +611,7 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
                 # Detail specs and the Yahav/1PC real_sku carry the same
                 # entities and bidi marks as titles (audit J).
                 item = clean_tree(json.loads(line))
-                if not isinstance(item, dict):
+                if not isinstance(item, dict) or item.get("price_refresh"):
                     continue
                 sku = str(item.get("vendor_sku") or "").strip()
                 if vendor_key == "ivory":

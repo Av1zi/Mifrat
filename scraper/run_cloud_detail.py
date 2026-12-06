@@ -5,6 +5,7 @@ but already captured rows remain available for ledger marking/publication.
 Never use a successful Scrapy CLI exit as proof the crawl succeeded.
 """
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
@@ -16,19 +17,28 @@ from scrapy import signals
 from scrapy.crawler import CrawlerProcess
 from scrapy.utils.project import get_project_settings
 from scraper.crawl_outcome import outcome, write_result
+from scraper.eilat import ivory_price_refresh_queue
 from scraper.spiders.detail_pages import IvoryDetailSpider, OnePcDetailSpider, YahavDetailSpider
-from scraper.make_detail_pending import _pending, _usable_specs
+from scraper.make_detail_pending import _listing, _load_jsonl, _pending, _usable_specs
 
 SPIDERS = {"ivory": IvoryDetailSpider, "onepc": OnePcDetailSpider, "yahav": YahavDetailSpider}
+# Same cap as the normal cloud spec queue. Price refreshes use its spare slots.
+IVORY_DETAIL_LIMIT = 200
 
 
 def run(vendor: str) -> int:
     pending = _pending(vendor)
     entries = json.loads(pending.read_text(encoding="utf-8")) if pending.exists() else []
-    if not entries:
+    output = Path(f"data/raw/detail/{vendor}.jsonl")
+    refresh = []
+    if vendor == "ivory" and len(entries) < IVORY_DETAIL_LIMIT:
+        refresh = ivory_price_refresh_queue(
+            _load_jsonl(_listing(vendor)), _load_jsonl(output), entries,
+            datetime.now(timezone.utc), IVORY_DETAIL_LIMIT - len(entries),
+        )
+    if not (entries or refresh):
         write_result(f"{vendor}_detail", "ok", 0)
         return 0
-    output = Path(f"data/raw/detail/{vendor}.jsonl")
     output.parent.mkdir(parents=True, exist_ok=True)
     settings = get_project_settings()
     settings.set("TELNETCONSOLE_ENABLED", False, priority="cmdline")
@@ -44,12 +54,15 @@ def run(vendor: str) -> int:
             usable += 1
 
     crawler.signals.connect(accepted, signal=signals.item_scraped, weak=False)
-    process.crawl(crawler)
+    if vendor == "ivory":
+        process.crawl(crawler, entries=[*entries, *refresh])
+    else:
+        process.crawl(crawler)
     process.start()
     stats = crawler.stats.get_stats() if crawler.stats else {}
     count = int(stats.get("item_scraped_count", 0))
     result = outcome(stats, count)
-    if result == "ok" and count and not usable:
+    if result == "ok" and entries and not usable:
         result = "partial"
     write_result(f"{vendor}_detail", result, count)
     return 0 if result == "ok" else 3 if result == "blocked" else 1

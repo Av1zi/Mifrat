@@ -229,6 +229,10 @@ class IvoryDetailSpider(scrapy.Spider):
     allowed_domains = ["ivory.co.il"]
     custom_settings = {**CLOUD_DETAIL_SETTINGS}
 
+    def __init__(self, *args, entries=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.entries = _load_pending("ivory") if entries is None else entries
+
     def start_requests(self):
         yield from self._build_requests()
 
@@ -237,16 +241,33 @@ class IvoryDetailSpider(scrapy.Spider):
             yield request
 
     def _build_requests(self):
-        for entry in _load_pending("ivory"):
+        for entry in self.entries:
+            refresh = bool(entry.get("price_refresh"))
             yield scrapy.Request(
                 url=entry["url"],
                 callback=self.parse_detail,
-                meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"])},
+                priority=-1 if refresh else 0,
+                meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"]),
+                      "price_refresh": refresh},
             )
 
     def parse_detail(self, response):
         catalog_id = response.meta.get("ivory_catalog_id")
         response_id = ivory_catalog_id(response.url)
+        sku = str(response.meta["vendor_sku"])
+        observed = ivory_detail_eilat_price(response, catalog_id)
+        extra = {"eilat_listing_price": observed} if observed else {}
+        if response.meta.get("price_refresh"):
+            # A verified product price box can lack an Eilat price. Record
+            # that visit without changing the previously collected specs.
+            if (catalog_id is not None and response_id == catalog_id
+                    and len(response.css("#pricetotalitemjs .print-actual-price")) == 1):
+                yield DetailItem(
+                    vendor_id="ivory", vendor_sku=sku, url=response.url,
+                    scraped_at=datetime.now(timezone.utc).isoformat(), price_refresh=True,
+                    **({"extra": extra} if extra else {}),
+                )
+            return
         if catalog_id is not None and response_id != catalog_id:
             canonical = urlparse(response.url)
             if (response_id is not None or canonical.hostname not in {"ivory.co.il", "www.ivory.co.il"}
@@ -285,9 +306,6 @@ class IvoryDetailSpider(scrapy.Spider):
             if label and value:
                 specs[label] = value
 
-        sku = str(response.meta["vendor_sku"])
-        observed = ivory_detail_eilat_price(response, catalog_id)
-        extra = {"eilat_listing_price": observed} if observed else {}
         yield DetailItem(
             vendor_id="ivory",
             vendor_sku=sku,

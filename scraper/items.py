@@ -24,6 +24,7 @@ class DetailItem(scrapy.Item):
     image_urls = scrapy.Field()
     scraped_at = scrapy.Field()
     extra = scrapy.Field()        # optional, vendor-specific bonus fields
+    price_refresh = scrapy.Field()  # Ivory product-price observation without spec or image data
 
 class ListingItem(scrapy.Item):
     # Identity of this raw listing

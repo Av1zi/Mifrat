@@ -116,9 +116,10 @@ the transitional `attributes` view is derived, never a competing fact store.
 
 Eilat prices are observed, never calculated. Inline and legacy separate
 observations are supported with their own freshness. They do not affect
-regular-mode minima, sorting, totals or price history. Ivory Eilat is retired;
-see [current source status](README.md#pipeline-and-current-source-status) for
-both Ivory feeds. KSP's stream is designed to collect both prices together,
+regular-mode minima, sorting, totals or price history. Ivory's normal detail
+phase records both prices on product pages. See the
+[current source status](README.md#pipeline-and-current-source-status) for its
+refresh schedule. KSP's stream is designed to collect both prices together,
 but live recovery remains unresolved.
 
 ## 7. Data artifacts

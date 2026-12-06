@@ -37,13 +37,13 @@ ended without current prices. The one-shot timer and manual attempts are
 consumed. Further recovery needs a KSP-approved price source; see the
 [KSP status and affiliate API lead](docs/ksp-stream-transport.md).
 
-**Ivory Eilat category crawl remains retired (2026-11-25)** after 13×403.
-The regular Ivory builder feed carries only the regular price. Ordinary
-Ivory product detail pages can show both actual prices, so the existing
-pending-detail crawl records both without adding requests. Observations
-cover only detail pages already visited; they expire after three days,
-must still match the main listing’s regular price, and do not assert Eilat
-stock. No VAT arithmetic and no requests to the retired category route.
+**Ivory** collects both prices from ordinary product pages as part of the
+nightly cloud job. The builder feed supplies regular prices. In the detail
+phase, pending specs go first, then the oldest unchecked product pages fill
+the existing 200-page nightly limit. Eilat observations expire after three
+days, require the same catalog ID and regular price, and leave branch stock
+unknown. The legacy Eilat category route stays disabled after the 2026-11-17
+block.
 
 **TMS** keeps its regional category view in the normal Nano job to discover
 actual regional prices and Eilat-only listings. The two passes publish a

@@ -2,6 +2,7 @@
 import json
 import os
 import re
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import subprocess
 import sys
@@ -31,14 +32,17 @@ def main():
         script = "\n".join(line[10:] for line in block.splitlines())
         subprocess.run(["bash", "-n"], input=script, text=True, check=True, capture_output=True)
     for vendor in ("ivory", "onepc", "yahav"):
-        for case in ("success", "blocked", "crashed", "empty", "no_specs"):
+        cases = ["success", "blocked", "crashed", "empty", "no_specs"]
+        if vendor == "ivory":
+            cases.append("price_refresh")
+        for case in cases:
             result = subprocess.run([sys.executable, str(Path(__file__)), "--engine", vendor, case],
                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                                     errors="replace", env={**os.environ, "PYTHONUTF8": "1"})
             if result.returncode:
                 print(f"[cloud-detail] FAIL {vendor}/{case}: {result.stdout[-2000:]} {result.stderr[-2000:]}")
                 return 1
-    print("[cloud-detail] pass - workflow isolation/shell syntax + 15 real-engine cases: outcomes, append preservation, empty queues, block stops, empty specs")
+    print("[cloud-detail] pass - workflow checks and 16 real-engine cases, including Ivory Eilat refresh")
     return 0
 
 
@@ -49,6 +53,7 @@ if __name__ == "__main__":
     from scrapy.http import HtmlResponse
     from twisted.internet.defer import succeed
     from scraper import run_cloud_detail as runner
+    from scraper.eilat import ivory_catalog_id, ivory_detail_rows
     from scraper.items import DetailItem
     vendor, case = sys.argv[2:]
     requests = []
@@ -64,8 +69,14 @@ if __name__ == "__main__":
         def download_request(self, request, spider=None):
             requests.append(request.url)
             status = 403 if case == "blocked" and request.url.endswith("/2") else 200
+            body = b"<html>fixture</html>"
+            if case == "price_refresh":
+                regional = (b'<div class="eilatprice_product"><span id="priceforeilat">850</span></div>'
+                            if ivory_catalog_id(request.url) == "2" else b"")
+                body = (b'<div id="pricetotalitemjs"><span class="print-actual-price">1000</span>'
+                        + regional + b"</div>")
             return succeed(HtmlResponse(request.url, request=request, status=status,
-                                        body=b"<html>fixture</html>", encoding="utf-8"))
+                                        body=body, encoding="utf-8"))
 
     base = runner.SPIDERS[vendor]
 
@@ -75,6 +86,9 @@ if __name__ == "__main__":
             "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False, "LOG_LEVEL": "ERROR"}
 
         def parse_detail(self, response):
+            if case == "price_refresh":
+                yield from super().parse_detail(response)
+                return
             if case == "crashed":
                 raise ValueError("fixture callback failed")
             yield DetailItem(vendor_id=vendor, vendor_sku=response.meta["vendor_sku"],
@@ -91,13 +105,45 @@ if __name__ == "__main__":
         try:
             pending = Path(f"data/detail_pending/{vendor}.json")
             pending.parent.mkdir(parents=True)
-            pending.write_text(json.dumps([] if case == "empty" else [
+            pending.write_text(json.dumps([] if case in {"empty", "price_refresh"} else [
                 {"vendor_sku": str(i), "url": f"https://{base.allowed_domains[0]}/{i}"}
                 for i in (1, 2, 3)]))
             output = Path(f"data/raw/detail/{vendor}.jsonl")
             output.parent.mkdir(parents=True)
             existing = '{"vendor_sku":"old","specs":{"model":"existing"}}\n'
             output.write_text(existing)
+            if case == "price_refresh":
+                now = datetime.now(timezone.utc)
+                listings = [
+                    {"vendor_id": vendor, "vendor_sku": str(i), "price_ils": 1000,
+                     "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
+                    for i in range(1, 5)
+                ]
+                listing = Path(f"data/raw/{now.date()}/ivory.jsonl")
+                listing.parent.mkdir()
+                listing.write_text("\n".join(map(json.dumps, listings)), encoding="utf-8")
+                history = [dict(listings[i - 1], specs={"model": "previous specs"},
+                                scraped_at=(now - age).isoformat())
+                           for i, age in [(1, timedelta(days=2)), (3, timedelta()), (4, timedelta(days=1))]]
+                existing += "".join(json.dumps(row) + "\n" for row in history)
+                output.write_text(existing, encoding="utf-8")
+                with patch.object(runner, "CrawlerProcess", Process), \
+                     patch.object(runner, "IVORY_DETAIL_LIMIT", 2, create=True):
+                    assert runner.run("ivory") == 0
+                assert requests == [listings[i - 1]["url"] for i in (2, 1)], requests
+                text = output.read_text(encoding="utf-8")
+                assert text.startswith(existing), "recorded specs were overwritten"
+                refreshed = [json.loads(line) for line in text[len(existing):].splitlines()]
+                assert len(refreshed) == 2
+                assert all(row.get("price_refresh") and "specs" not in row for row in refreshed)
+                assert refreshed[0]["extra"]["eilat_listing_price"] == {
+                    "price_ils": 850, "regular_price_ils": 1000,
+                }
+                assert "extra" not in refreshed[1], "a page with no price fabricated an observation"
+                priced = ivory_detail_rows(output, [dict(row, listing_key=row["vendor_sku"]) for row in listings],
+                                           datetime.now(timezone.utc))
+                assert set(priced) == {"2"} and priced["2"]["price_ils"] == 850
+                raise SystemExit(0)
             with patch.object(runner, "CrawlerProcess", Process):
                 code = runner.run(vendor)
             assert code == {"success": 0, "blocked": 3, "crashed": 1, "empty": 0, "no_specs": 1}[case], "empty specs reported success"

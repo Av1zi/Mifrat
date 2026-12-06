@@ -89,8 +89,8 @@ FRESH, STALE, PARTIAL, MISSING = "fresh", "stale", "partial", "missing"
 # prices stay eligible for stale-forwarding, and the spider/parser stay for a
 # future permitted path. This is not a "no Eilat store" claim.
 DROPPED = {
-    "ivory": "Eilat category pages returned 13x403 on 2026-11-17 and never produced a snapshot; "
-             "channel retired 2026-11-25. Regular Ivory prices are unaffected.",
+    "ivory": "The legacy Eilat category crawl was retired on 2026-11-25 after 13 HTTP 403 responses. "
+             "The normal Ivory job collects observed Eilat prices from product pages.",
 }
 
 
@@ -133,6 +133,37 @@ def ivory_catalog_id(url: str) -> str | None:
         return None
     values = parse_qs(parsed.query).get("id", [])
     return values[0] if len(values) == 1 and re.fullmatch(r"[0-9]+", values[0]) else None
+
+
+def ivory_price_refresh_queue(
+    listings: list[dict], detail_rows: list[dict], pending: list[dict],
+    now: datetime, limit: int,
+) -> list[dict]:
+    """Fill spare detail capacity with the oldest unchecked Ivory product pages."""
+    oldest = datetime.min.replace(tzinfo=timezone.utc)
+    latest_visit: dict[str, datetime] = {}
+    for row in detail_rows:
+        catalog_id = ivory_catalog_id(str(row.get("url") or ""))
+        stamp = _stamp(row)
+        if (row.get("vendor_id") == "ivory" and catalog_id
+                and latest_visit.get(catalog_id, oldest) < stamp <= now):
+            latest_visit[catalog_id] = stamp
+
+    night = scrape_night(now)
+    seen = {ivory_catalog_id(entry["url"]) for entry in pending}
+    candidates = []
+    for row in listings:
+        url = str(row.get("url") or "")
+        catalog_id = ivory_catalog_id(url)
+        sku = row.get("vendor_sku")
+        if not catalog_id or catalog_id in seen or not sku or _price(row.get("price_ils")) is None:
+            continue
+        seen.add(catalog_id)
+        visited = latest_visit.get(catalog_id)
+        if visited is None or scrape_night(visited) != night:
+            candidates.append((visited or oldest, {"vendor_sku": sku, "url": url, "price_refresh": True}))
+    candidates.sort(key=lambda entry: entry[0])
+    return [entry for _, entry in candidates[:limit]]
 
 
 def tms_run_id(rows: list[dict]) -> str | None:
@@ -201,7 +232,7 @@ def inline_rows(vendor: str, listings: list[dict]) -> dict[str, dict]:
 def ivory_detail_rows(
     path: Path, listings: list[dict], now: datetime,
 ) -> dict[str, dict]:
-    """Reuse ordinary detail observations without crawling or refreshing prices by age.
+    """Join recent Eilat prices from ordinary Ivory product pages.
 
     Only join the exact current catalog ID at the same regular price.
     A newer detail response lacking a price doesn't prove Eilat unavailability,

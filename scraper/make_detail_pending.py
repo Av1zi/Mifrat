@@ -325,7 +325,7 @@ def mark(vendors: list) -> None:
         unmapped_pages = 0
         for item in _load_jsonl(_detail(v)):
             sku = item.get("vendor_sku")
-            if not sku:
+            if not sku or item.get("price_refresh"):
                 continue
             # A DetailItem can still be emitted for a challenge/error page
             # or a page whose specification selector matched nothing. Such
