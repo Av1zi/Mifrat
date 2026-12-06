@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T15:41:51.769341+00:00",
+  "generated_at": "2026-12-06T22:41:58.909388+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1467259,7 +1467259,7 @@
           "fresh_price_count": 0,
           "detail_matches": 0
         },
-        "dropped": "Eilat category pages returned 13x403 on 2026-11-17 and never produced a snapshot; channel retired 2026-11-25. Regular Ivory prices are unaffected."
+        "dropped": "The legacy Eilat category crawl was retired on 2026-11-25 after 13 HTTP 403 responses. The normal Ivory job collects observed Eilat prices from product pages."
       },
       "ksp": {
         "state": "missing",
@@ -1473288,5 +1473288,5 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "94cc90f4df3c98f4e94179995d727c73be5db1ca"
+  "source_revision": "136ebce879ea6fa98196c0db2c33f7638ff5585a"
 }
