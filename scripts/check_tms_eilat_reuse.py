@@ -54,6 +54,12 @@ class FixtureTransport:
                 {"Code": "SHARED", "AvailabilityStatus": "in_stock"},
                 {"Code": "SHARED", "AvailabilityStatus": "out_of_stock"},
             ])
+        if "fixture_status" in request.meta and request.meta["fixture_status"] != 200:
+            return HtmlResponse(request.url, status=request.meta["fixture_status"], request=request)
+        if "fixture_status" in request.meta:
+            body = tile("GPU", 100).replace('data-claris-code="GPU"', "")
+            body += '<footer>מציג 1 - 1 מתוך 1 (1 עמודים)</footer>'
+            return HtmlResponse(request.url, body=body.encode(), request=request, encoding="utf-8")
         end = 2 if "page=2" in request.url else 1
         if end == 2 and "lost" in request.url:
             raise IgnoreRequest("fixture category timeout")
@@ -75,14 +81,19 @@ class FixtureTms(TmsSpider):
 
     def start_requests(self):
         yield self._category_request(f"https://tms.co.il/{self.category}", "cpu")
+        if hasattr(self, "gpu_status"):
+            request = self._category_request(f"https://tms.co.il/{self.gpu_route}", "gpu")
+            request.meta["fixture_status"] = self.gpu_status
+            yield request
 
 
 class ReuseTests(unittest.TestCase):
-    def test_main_and_eilat_skip_missing_gpu_category_routes(self):
+    def test_main_and_eilat_request_both_gpu_category_routes(self):
         for spider in (TmsSpider(), TmsEilatSpider()):
             routes = {spider._page_id(request.url)[0] for request in spider.start_requests()}
             self.assertTrue({"/nvidia-cards", "/amd-cards"} <= routes)
-            self.assertFalse(routes & {"/intel-video-cards", "/professional-cards"})
+            self.assertTrue({"/intel-video-cards", "/professional-video-cards"} <= routes)
+            self.assertNotIn("/professional-cards", routes)
 
     def test_scrapy_keeps_both_pages_when_widget_requests_have_identical_bodies(self):
         from scrapy.settings import Settings
@@ -94,6 +105,17 @@ class ReuseTests(unittest.TestCase):
         repeated = process.create_crawler(FixtureTms)
         lost = process.create_crawler(FixtureTms)
         wrong_mode = process.create_crawler(FixtureTms)
+        cases = [
+            ("intel-video-cards", 404, "empty", "ok"),
+            ("intel-video-cards", 404, "tagged", "partial"),
+            ("intel-video-cards", 404, "legacy", "partial"),
+            ("intel-video-cards", 404, "none", "partial"),
+            ("intel-video-cards", 200, "empty", "ok"),
+            ("intel-video-cards", 503, "empty", "partial"),
+            ("professional-video-cards", 200, "empty", "ok"),
+            ("professional-video-cards", 404, "empty", "partial"),
+        ]
+        probe_runs = []
         items = []
 
         def record(item):
@@ -104,7 +126,20 @@ class ReuseTests(unittest.TestCase):
         process.crawl(repeated, category="repeat")
         process.crawl(lost, category="lost")
         process.crawl(wrong_mode, category="wrong-mode")
-        process.start(install_signal_handlers=False)
+        with tempfile.TemporaryDirectory() as tmp:
+            for route, status, baseline, expected in cases:
+                prior = Path(tmp) / f"{route}-{status}-{baseline}_test.jsonl"
+                row = {"vendor_id": "tms", "url": "https://tms.co.il/p/fixture"}
+                if baseline == "tagged":
+                    row["vendor_meta"] = {"tms_category_path": "/intel-video-cards"}
+                elif baseline == "legacy":
+                    row["url"] = "https://tms.co.il/intel-video-cards/fixture"
+                prior.write_text(json.dumps(row), encoding="utf-8")
+                probe = process.create_crawler(FixtureTms)
+                probe_runs.append((route, status, baseline, expected, probe))
+                process.crawl(probe, category="unique", gpu_route=route, gpu_status=status,
+                              prior_snapshot=prior if baseline != "none" else None)
+            process.start(install_signal_handlers=False)
         self.assertEqual({item["vendor_sku"] for item in items}, {"FIRST", "SECOND"})
         self.assertTrue(all(item["in_stock"] is None for item in items))
         self.assertEqual(good.stats.get_value("downloader/request_method_count/POST"), 2)
@@ -112,6 +147,11 @@ class ReuseTests(unittest.TestCase):
         self.assertEqual(outcome(repeated.stats.get_stats(), 1), "partial")
         self.assertEqual(outcome(lost.stats.get_stats(), 1), "partial")
         self.assertEqual(outcome(wrong_mode.stats.get_stats(), 0), "partial")
+        for route, status, baseline, expected, probe in probe_runs:
+            with self.subTest(route=route, status=status, baseline=baseline):
+                stats = probe.stats.get_stats()
+                self.assertEqual(stats["item_scraped_count"], 3 if status == 200 else 2)
+                self.assertEqual(outcome(stats, stats["item_scraped_count"]), expected)
 
     def test_regular_records_branch_bool_separately_from_regular_stock(self):
         spider = TmsSpider()
