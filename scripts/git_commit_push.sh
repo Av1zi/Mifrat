@@ -78,7 +78,9 @@ EXCLUDES=()
 for p in "${PATHS[@]}"; do
   EXCLUDES+=(":(exclude)$p")
 done
-UNPUBLISHED="$(git status --porcelain -- . "${EXCLUDES[@]}" || true)"
+# Git 2.17 on the Nano can report the containing untracked directory even
+# when its only file is excluded. Report individual files before gating.
+UNPUBLISHED="$(git status --porcelain --untracked-files=all -- . "${EXCLUDES[@]}" || true)"
 if [ -n "$UNPUBLISHED" ]; then
   echo "[warn] git_commit_push.sh: changed but NOT in the publish list:" >&2
   printf '%s\n' "$UNPUBLISHED" | sed 's/^/         /' >&2

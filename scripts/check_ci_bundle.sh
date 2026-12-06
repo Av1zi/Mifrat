@@ -11,6 +11,7 @@
 set -uo pipefail
 
 SCRIPT="$(cd "$(dirname "$0")" && pwd)/ci_bundle.sh"
+PUBLISH="$(dirname "$SCRIPT")/git_commit_push.sh"
 ROOT="$(mktemp -d)"
 trap 'rm -rf "$ROOT"' EXIT
 fail=0
@@ -163,6 +164,28 @@ check "empty pack says packed=false" "grep -q 'packed=false' '$ROOT/out10'"
 mk pub
 bash "$SCRIPT" unpack "$ROOT/b10" data/catalog.json >/dev/null
 check "empty unpack is a no-op" "[ $? -eq 0 ] && [ -z \"\$(git status --porcelain)\" ]"
+
+# 11. Git 2.17 collapses a new night to its directory in default status,
+# even when the only file inside is excluded by the publish pathspec.
+mk nano-publish
+snapshot=data/raw/2026-12-06/onepc.jsonl
+mkdir -p "$(dirname "$snapshot")"
+echo observed > "$snapshot"
+(
+  git() {
+    case "$1 ${2:-} ${3:-}" in
+      "status --porcelain --") printf '?? data/raw/2026-12-06/\n'; return ;;
+      push*) return 0 ;;
+    esac
+    command git "$@"
+  }
+  export -f git
+  REQUIRE_CLEAN_TREE=1 bash "$PUBLISH" 'fixture: publish 1PC snapshot' "$snapshot" &&
+    [ "$(git diff-tree --no-commit-id --name-only -r HEAD)" = "$snapshot" ] &&
+    echo unrelated > data/raw/2026-12-06/unrelated.jsonl &&
+    ! REQUIRE_CLEAN_TREE=1 bash "$PUBLISH" 'fixture: refuse sibling' "$snapshot"
+) > "$ROOT/nano-publish.log" 2>&1
+check "narrow publisher accepts the new night file and refuses siblings" "[ $? -eq 0 ]"
 
 cd / || exit 1
 if [ "$fail" -ne 0 ]; then

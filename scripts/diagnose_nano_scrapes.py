@@ -13,7 +13,8 @@ import re
 import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
-UNITS = [f"pc-parts-il-{name}.{kind}" for name in ("ksp", "ksp-detail", "onepc", "tms")
+UNITS = [f"pc-parts-il-{name}.{kind}" for name in
+         ("ksp", "ksp-detail", "onepc", "onepc-fallback", "tms", "tms-fallback")
          for kind in ("service", "timer")]
 
 
@@ -57,9 +58,13 @@ def main() -> int:
         # the machine, even when they contain an auth/session value.
         signals = Counter()
         patterns = {"http_403": r"HTTP 403|response_status_count/403", "http_429": r"HTTP 429|response_status_count/429",
-                    "blocked": r"blocked|BLOCKED", "partial": r"incomplete|floor|zero items",
+                    "blocked": r"blocked|BLOCKED", "partial": r"incomplete|floor|zero items|outcome=partial",
                     "push_failed": r"push failed|push rejected", "crash": r"Traceback|ModuleNotFoundError",
-                    "started": r"starting spider|fetching \d+ KSP", "pushed": r"snapshot pushed|\[ok\] pushed",
+                    "checkout_dirty": r"checkout contains unpublished work",
+                    "checkout_locked": r"another Nano job holds the checkout lock",
+                    "not_fast_forward": r"Not possible to fast-forward",
+                    "started": r"starting spider|starting (?:regular|Eilat) crawl|fetching \d+ KSP",
+                    "pushed": r"snapshot pushed|\[ok\] pushed",
                     "timeout": r"timed out|timeout"}
         for label, pattern in patterns.items():
             signals[label] = len(re.findall(pattern, log))
@@ -86,6 +91,20 @@ def main() -> int:
     print("markers", sorted(p.name for p in state.glob("ksp-*")
                              if re.fullmatch(r"ksp-(?:detail-)?\d{4}-\d{2}-\d{2}\.[a-z]+", p.name)))
     print("paused", (state / "ksp.paused").exists())
+    home_markers = []
+    home_marker = re.compile(
+        r"(?:onepc|tms)-(\d{4}-\d{2}-\d{2})\.(?:attempted|success|snapshot|(?:listing|eilat)\.json)"
+    )
+    try:
+        for path in state.iterdir():
+            match = home_marker.fullmatch(path.name)
+            if match and match.group(1) >= args.since.isoformat() and path.is_file():
+                home_markers.append(path.name)
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        print("home_marker_read_error", type(error).__name__)
+    print("home_markers", sorted(home_markers))
     python = Path.home() / "miniforge3/envs/pc-parts-il/bin/python"
     if python.is_file():
         packages = read_command(str(python), "-c",

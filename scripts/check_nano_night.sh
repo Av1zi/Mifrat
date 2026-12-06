@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Offline test of nano/run_onepc.sh's scrape-night folder and one-file-per-
-# night rule (scraper/night.py). Stubs the crawl runner and Git publication.
+# Offline test of 1PC's snapshot rules and TMS/1PC entrypoint updates.
+# Stubs the crawl runner and Git publication.
 #   bash scripts/check_nano_night.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -39,7 +39,22 @@ raise SystemExit({"ok": 0, "partial": 1, "blocked": 3}[outcome])
 EOF
 cat > "$TMP/bin/git" <<'EOF'
 #!/usr/bin/env bash
-case "$1" in rev-parse) echo deadbeef ;; esac
+case "$1" in
+    rev-parse) echo deadbeef ;;
+    pull)
+        if [ -n "${FAKE_UPDATE_ENTRYPOINT:-}" ]; then
+            cat > "nano/run_${FAKE_UPDATE_ENTRYPOINT}.sh" <<'ENTRYPOINT'
+test "$MIFRAT_CHECKOUT_LOCK" = 1
+test -e /dev/fd/9
+echo "[fixture] updated entrypoint kept the checkout lock"
+ENTRYPOINT
+            touch entrypoint-updated
+        fi
+        ;;
+    diff)
+        if [ -e entrypoint-updated ]; then exit 1; fi
+        ;;
+esac
 exit 0
 EOF
 chmod +x "$TMP/bin/"* "$REPO/scripts/git_commit_push.sh"
@@ -50,19 +65,21 @@ if ! command -v flock >/dev/null; then
     chmod +x "$TMP/bin/flock"
 fi
 
-# The script hard-codes the Nano's paths; point them at the sandbox.
-sed -e "s#/home/avizi/pc-parts-il#$REPO#" \
-    -e "s#/home/avizi/miniforge3/envs/pc-parts-il/bin/python#$PYTHON_BIN#" \
-    "$ROOT/nano/run_onepc.sh" > "$TMP/run_onepc.sh"
+# The scripts hard-code the Nano's paths; point them at the sandbox.
+for vendor in onepc tms; do
+    sed -e "s#/home/avizi/pc-parts-il#$REPO#" \
+        -e "s#/home/avizi/miniforge3/envs/pc-parts-il/bin/python#$PYTHON_BIN#" \
+        "$ROOT/nano/run_${vendor}.sh" > "$TMP/run_${vendor}.sh"
+done
 
 fail=0
-run() {  # name, MIFRAT_NOW, rows, crawl outcome, push exit, fallback
+run() {  # name, MIFRAT_NOW, rows, crawl outcome, push exit, fallback, vendor
   : > "$TMP/push.log"
   : > "$TMP/crawl.log"
   PATH="$TMP/bin:$PATH" XDG_STATE_HOME="$TMP/state" PUSH_LOG="$TMP/push.log" \
     CRAWL_LOG="$TMP/crawl.log" MIFRAT_NOW="$2" FAKE_ROWS="$3" FAKE_OUTCOME="${4:-ok}" \
     FAKE_PUSH_EXIT="${5:-0}" RUN_ONEPC_FALLBACK="${6:-0}" \
-    bash "$TMP/run_onepc.sh" > "$TMP/out.log" 2>&1 || true
+    bash "$TMP/run_${7:-onepc}.sh" > "$TMP/out.log" 2>&1 || true
 }
 want() {  # name, condition
   if eval "$2"; then echo "[nano-night] ok   $1"; else
@@ -102,4 +119,12 @@ want "partial attempt is not mistaken for validated output" '[ ! -s "$TMP/push.l
 run "blocked crawl" "2026-11-19T01:00:00Z" 0 blocked
 run "blocked retry" "2026-11-19T03:00:00Z" 100 ok
 want "block suppresses another attempt" '[ ! -s "$TMP/push.log" ] && [ ! -s "$TMP/crawl.log" ]'
+
+for vendor in onepc tms; do
+    FAKE_UPDATE_ENTRYPOINT="$vendor" run "update" "2026-11-20T01:00:00Z" 2000 ok 0 0 "$vendor"
+    want "$vendor starts the changed wrapper under the same lock before crawling" \
+      'grep -q "updated entrypoint kept the checkout lock" "$TMP/out.log" && [ ! -s "$TMP/crawl.log" ]'
+    want "$vendor consumed no attempt marker or snapshot in the outgoing wrapper" \
+      '[ ! -e "$TMP/state/pc-parts-il/$vendor-2026-11-20.attempted" ] && [ ! -s "$TMP/push.log" ]'
+done
 exit "$fail"

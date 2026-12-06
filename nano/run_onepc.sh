@@ -43,7 +43,7 @@ if [ ! -e "$ATTEMPT_MARKER" ]; then
         echo "[error] 1PC checkout contains unpublished work" >&2
         exit 1
     fi
-    git pull --ff-only
+    nano_update_entrypoint nano/run_onepc.sh
     echo "[run_onepc] code revision: $(git rev-parse --short HEAD)"
     MIFRAT_ONEPC_RUN_ID="$("$PYTHON" -c 'from uuid import uuid4; print(uuid4().hex)')"
     printf '%s\n' "$MIFRAT_ONEPC_RUN_ID" > "$ATTEMPT_MARKER"

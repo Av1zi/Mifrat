@@ -78,6 +78,12 @@ class FixtureTms(TmsSpider):
 
 
 class ReuseTests(unittest.TestCase):
+    def test_main_and_eilat_skip_missing_gpu_category_routes(self):
+        for spider in (TmsSpider(), TmsEilatSpider()):
+            routes = {spider._page_id(request.url)[0] for request in spider.start_requests()}
+            self.assertTrue({"/nvidia-cards", "/amd-cards"} <= routes)
+            self.assertFalse(routes & {"/intel-video-cards", "/professional-cards"})
+
     def test_scrapy_keeps_both_pages_when_widget_requests_have_identical_bodies(self):
         from scrapy.settings import Settings
         from scraper.crawl_outcome import outcome

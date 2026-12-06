@@ -70,7 +70,8 @@ if [ ! -e "$ATTEMPT_MARKER" ]; then
         echo "[error] TMS checkout contains unpublished work" >&2
         exit 1
     fi
-    update_repo
+    nano_update_entrypoint nano/run_tms.sh
+    echo "[run_tms] code revision: $(git rev-parse --short HEAD)"
     mkdir -p "$OUT_DIR"
     MIFRAT_TMS_RUN_ID="$("$PYTHON" -c 'from uuid import uuid4; print(uuid4().hex)')"
     printf '%s\n' "$MIFRAT_TMS_RUN_ID" > "$ATTEMPT_MARKER"

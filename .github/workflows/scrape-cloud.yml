@@ -19,8 +19,9 @@ name: scrape-cloud
 # 07:00 Israel time. Israel is UTC+2 in winter and UTC+3 in summer, so the
 # only UTC span that is inside that window in BOTH seasons is 21:00-04:00.
 # Queue both triggers early to give GitHub's scheduler more time. The primary
-# waits until 21:00 UTC before its random delay. The fallback skips vendors
-# already attempted this night or with a snapshot younger than 18h.
+# waits until 21:00 UTC before its random delay. The fallback waits until
+# 01:47 UTC if its runner starts early, then skips vendors already attempted
+# this night or with a snapshot younger than 18h.
 # GitHub can still fire both crons hours late, so
 # scripts/scrape_window.py caps the random delay at 06:00 Israel and skips a
 # scheduled run that starts at or after the 09:00 hard cutoff (owner
@@ -28,13 +29,13 @@ name: scrape-cloud
 on:
   schedule:
     - cron: '7 19 * * *'   # primary queues before the scrape night opens
-    - cron: '47 1 * * *'   # in-window fallback check (03:47 winter / 04:47 summer Israel)
+    - cron: '47 21 * * *'  # fallback queues four hours before its 01:47 UTC slot
   workflow_dispatch: {}
 
 # Keep primary and manual detail runs serialized through publication.
 # The listing-only fallback must be able to proceed while detail work runs.
 concurrency:
-  group: ${{ github.event.schedule == '47 1 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
+  group: ${{ github.event.schedule == '47 21 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -42,7 +43,7 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
-    # Up to 2h until the scrape night opens, then up to 3h of jitter.
+    # Primary: up to 2h until opening plus 3h of jitter. Fallback: up to 4h.
     timeout-minutes: 315
     outputs:
       fallback: ${{ steps.mode.outputs.fallback }}
@@ -103,7 +104,8 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$SCHEDULE" = "47 1 * * *" ]; then
+          if [ "$SCHEDULE" = "47 21 * * *" ]; then
+            sleep "$(python3 scripts/scrape_window.py fallback-delay)"
             echo "fallback=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi

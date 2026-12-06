@@ -125,10 +125,10 @@ def eilat_branch_stock(row: dict) -> bool | None:
 # links, never constructed.
 START_CATEGORIES = [
     ("cpu", "https://tms.co.il/computer-hardware-components/processor"),
+    # The Intel and professional GPU category URLs returned 404 on Dec 6.
+    # Their last listings in a regular snapshot were on Oct 12.
     ("gpu", "https://tms.co.il/nvidia-cards"),
     ("gpu", "https://tms.co.il/amd-cards"),
-    ("gpu", "https://tms.co.il/intel-video-cards"),
-    ("gpu", "https://tms.co.il/professional-cards"),
     ("motherboard", "https://tms.co.il/computer-hardware-components/motherboards"),
     ("psu", "https://tms.co.il/desktop-psu"),
     ("psu", "https://tms.co.il/server-psu"),

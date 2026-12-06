@@ -26,6 +26,7 @@ def main() -> int:
         return 1
     workflow = (ROOT / ".github/workflows/scrape-cloud.yml").read_text(encoding="utf-8")
     primary, fallback = re.findall(r"^    - cron: '([^']+)'", workflow, re.M)
+    assert fallback == "47 21 * * *", "queue the fallback four hours ahead of its crawl slot"
     jobs = {name: _steps(body) for name, _, body in _jobs(workflow.splitlines())}
     gate = _run_step(jobs["schedule-gate"], "spiders")
     mode = _run_step(jobs["schedule-gate"], "mode")
@@ -52,9 +53,12 @@ def main() -> int:
             env.pop("MIFRAT_NIGHT", None)
             stub = """
             sleep() {
-              if [ "$1" = 0 ]; then return 0; fi
-              test "$1" = 3852 || return 44
-              export MIFRAT_NOW=2026-12-01T21:00:00Z
+              case "$1" in
+                0) ;;
+                3852) export MIFRAT_NOW=2026-12-01T21:00:00Z ;;
+                14400) echo "fixture waited four hours" ;;
+                *) return 44 ;;
+              esac
             }
             python() {
               case "$1" in
@@ -84,7 +88,13 @@ def main() -> int:
         evening = "2026-12-01T19:55:48Z"
         assert "run=true" in run(gate, evening)[0]
         assert "run=false" in run(gate, evening, fallback)[0]
-        assert "fallback=true" in run(mode, "2026-12-02T02:00:00Z", fallback)[0]
+        result, log = run(mode, "2026-12-04T21:47:00Z", fallback)
+        assert "fallback=true" in result and "fixture waited four hours" in log
+        # Replay the Dec 5–6 fallback queue delays with the earlier cron.
+        for start in ("2026-12-05T05:46:43Z", "2026-12-06T05:28:46Z"):
+            assert "run=true" in run(gate, start, fallback)[0]
+            result, log = run(mode, start, fallback)
+            assert "fallback=true" in result and "fixture waited" not in log
         for cron in (primary, fallback):
             assert "run=false" in run(gate, "2026-12-01T09:53:41Z", cron)[0]
         for vendor in ("ivory", "yahav"):

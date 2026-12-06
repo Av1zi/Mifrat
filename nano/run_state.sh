@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared checkout lock and KSP's credential-free per-night state.
+# Shared checkout lock, entrypoint updates, and KSP's credential-free per-night state.
 # Source after REPO_DIR/PYTHON are set; child Eilat runs inherit the lock.
 nano_lock() {
     STATE_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/pc-parts-il"
@@ -12,6 +12,19 @@ nano_lock() {
         return 1
     fi
     export MIFRAT_CHECKOUT_LOCK=1
+}
+
+nano_update_entrypoint() {
+    local entrypoint="$1"
+    local before
+    before="$(git rev-parse HEAD)"
+    git pull --ff-only
+    if ! git diff --quiet "$before" HEAD -- "$entrypoint" nano/run_state.sh; then
+        # A running Bash script keeps its old file open after Git replaces it.
+        # Use the new wrapper with the inherited checkout lock before crawling.
+        echo "[nano] restarting updated entrypoint: $entrypoint"
+        exec bash "$entrypoint"
+    fi
 }
 
 ksp_blocked() {
