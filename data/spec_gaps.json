@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T03:03:39.154154+00:00",
+  "generated_at": "2026-12-07T04:06:35.447095+00:00",
   "gaps": [
     {
       "category": "case",
@@ -102,6 +102,26 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 25,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 25,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
+      ]
+    },
+    {
       "category": "aio",
       "label": "הספק תרמי מירבי",
       "count": 24,
@@ -112,29 +132,9 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 23,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 23,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
       "category": "memory",
       "label": "תאימות",
-      "count": 22,
+      "count": 24,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
@@ -144,11 +144,11 @@
     {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
-      "count": 19,
+      "count": 20,
       "products": [
+        "cpu:amd:ryzen-9-9950x3d",
         "model:cpu:225",
-        "model:cpu:225-tray",
-        "model:cpu:225f-tray"
+        "model:cpu:225-tray"
       ]
     },
     {
@@ -309,6 +309,16 @@
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
         "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 15,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:5500-tray",
+        "model:cpu:8400f-tray"
       ]
     },
     {
@@ -572,16 +582,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 13,
-      "products": [
-        "model:cpu:5500-tray",
-        "model:cpu:8400f-tray",
-        "model:cpu:8700g-tray"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "ממשק זיכרון",
       "count": 13,
@@ -689,6 +689,16 @@
         "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
         "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
         "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "קצב העברת נתונים",
+      "count": 12,
+      "products": [
+        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
+        "model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1",
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm"
       ]
     },
     {
@@ -823,16 +833,6 @@
     },
     {
       "category": "memory",
-      "label": "קצב העברת נתונים",
-      "count": 11,
-      "products": [
-        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "פרופילי ביצועים",
       "count": 11,
       "products": [
@@ -857,8 +857,8 @@
       "count": 11,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:1-atx3-gsk750-750w-full"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -899,6 +899,16 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תזמונים",
+      "count": 10,
+      "products": [
+        "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
+        "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
       ]
     },
     {
@@ -967,8 +977,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -977,8 +987,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -987,8 +997,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -997,8 +1007,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -1007,8 +1017,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -1017,8 +1027,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -1027,8 +1037,8 @@
       "count": 10,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black"
       ]
     },
     {
@@ -1233,16 +1243,6 @@
     },
     {
       "category": "memory",
-      "label": "תזמונים",
-      "count": 9,
-      "products": [
-        "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
-        "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "עומק",
       "count": 9,
       "products": [
@@ -1366,9 +1366,9 @@
       "label": "תקן PCIE",
       "count": 8,
       "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
         "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm",
-        "model:psu:a001-afag-bwo-mpw"
+        "model:psu:85f4-afg-c3b0cnp-mpm"
       ]
     },
     {
@@ -6853,6 +6853,22 @@
     },
     {
       "category": "memory",
+      "label": "מודול",
+      "count": 1,
+      "products": [
+        "model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מספר מוצר",
+      "count": 1,
+      "products": [
+        "model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "סוג חיבור",
       "count": 1,
       "products": [
@@ -8545,6 +8561,14 @@
       "count": 1,
       "products": [
         "model:psu:1-atx3-gsk750-750w-full"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבורים",
+      "count": 1,
+      "products": [
+        "model:psu:1000w-gm-vita-white-1000w-full-white"
       ]
     },
     {
