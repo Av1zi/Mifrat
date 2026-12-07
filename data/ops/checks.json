@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-06T23:45:26+00:00",
+ "generated_at": "2026-12-07T03:07:33+00:00",
  "night": "2026-12-07",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.6,
+   "seconds": 4.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.3,
+   "seconds": 9.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 1.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.3,
+   "seconds": 2.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 23.0,
+   "seconds": 22.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -532,7 +532,7 @@
    "seconds": 1.4,
    "since": "2026-12-06T23:45:26+00:00",
    "nights": 1,
-   "detail": "...7-geforce-oc-rtx-12gb (ASUS GeForce RTX 5070 12GB OC): its product id is gone; an anchor still resolves it to model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb\n[golden] note: 14 product(s) were re-keyed since the previous catalog\n  - model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb -> model:gpu:9070-amd-nitro-oc-radeon-rx-16gb\n  - model:gpu:12gb-3-5070-gb2050s-geforce-infinity-ne75070019k9-rtx-12gb -> model:gpu:3-5070-geforce-infinity-rtx-12gb\n  - model:gpu:16gb-3-5060-gb2061s-geforce-infinity-ne7506t019t1-rtx-ti-16gb -> model:gpu:3-5060-geforce-infinity-rtx-ti-16gb\n  - model:gpu:5060-8g-8gd-aero-geforce-gv-n506taero-oc-oc-rtx-ti-8gb -> model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb\n  - model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n506teaglemax-oc-oc-rtx-ti-8gb -> model:gpu:5060-8gd-gv-n506teaglemax-oc-rtx-ti-8gb\n  - ... and 9 more\n[golden] pass (identity churn) — 84 assertions over 12 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb (ASUS GeForce RTX 5070 12GB OC): its product id is gone; an anchor still resolves it to model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb"
+   "detail": "[golden] warn: model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb (ASUS GeForce RTX 5070 12GB OC): its product id is gone; an anchor still resolves it to model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb\n[golden] note: 3 product(s) were re-keyed since the previous catalog\n  - model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb -> model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb\n  - model:gpu:5060-8gd-eagle-gv-n506teagle-oc-rtx-ti-8gb -> model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb\n  - model:psu:1300w-135mm-30th-active-anniversary-full-modular-pfc-platinum-v1300-vanguard-1300w-full-black -> model:psu:afbapv-d001-mpz-v1300-wo-1300w\n[golden] pass (identity churn) — 84 assertions over 12 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb (ASUS GeForce RTX 5070 12GB OC): its product id is gone; an anchor still resolves it to model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb"
   },
   {
    "name": "identity",
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 15.2,
+   "seconds": 15.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 40.1,
+   "seconds": 40.2,
    "since": "2026-12-03T09:10:23+00:00",
    "nights": 5,
-   "detail": "      spec_conflict|model:memory:0-2x16gb-3-5600-cl36-dominator-xmp-32gb-x2-5600mhz-cl36-rgb-black|lighting\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1598 (budget 1700)\n  detail ledger drift                          10 (budget 40)\n  cover files no listing uses                 306 (budget 900)\n  [fail] override model:cpu:265-tray reaches no product\n  [fail] override model:psu:a0f4-afg-mpm reaches no product\n  [fail] override model:storage:c715-cras-512gb-nvme reaches no product\n  [fail] override model:storage:hdwt860uzsva-s300-6000gb-sata reaches no product\n  [fail] override model:storage:mz-v9v1t0bw-1000gb reaches no product\n  [fail] qa_dismissed keys with no case: 59 > budget 10\n[check-ledgers] 6 failure(s)"
+   "detail": "      spec_conflict|model:cpu:14900kf-tray|boost_clock_ghz\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1597 (budget 1700)\n  detail ledger drift                          10 (budget 40)\n  cover files no listing uses                 312 (budget 900)\n  [fail] override model:cpu:265-tray reaches no product\n  [fail] override model:psu:a0f4-afg-mpm reaches no product\n  [fail] override model:storage:c715-cras-512gb-nvme reaches no product\n  [fail] override model:storage:hdwt860uzsva-s300-6000gb-sata reaches no product\n  [fail] override model:storage:mz-v9v1t0bw-1000gb reaches no product\n  [fail] qa_dismissed keys with no case: 64 > budget 10\n[check-ledgers] 6 failure(s)"
   },
   {
    "name": "backtest",

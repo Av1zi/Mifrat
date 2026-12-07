@@ -1240,40 +1240,6 @@
   {
     "kind": "variant_conflict",
     "category": "aio",
-    "product_id": "model:aio:240-freezer-iii-liquid-pro-240mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:135489",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00178A",
-        "title": "קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | רדיאטור באורך 240 מ\"מ | מאוורר VRM ללוח האם | צבע שחור",
-        "price": 345
-      }
-    ],
-    "model_code": "240-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:240-freezer-iii-liquid-pro-240mm-black-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:180022",
-        "vendor": "ivory",
-        "vendor_sku": "ACFRE00178AP",
-        "title": "מציאון - קירור נוזלי למעבד ARCTIC Liquid Freezer III Pro | רדיאטור באורך 240 מ\"מ | מאוורר VRM ללוח האם | צבע שחור - מוחדש",
-        "price": 276
-      }
-    ],
-    "model_code": "240-freezer-iii-liquid-pro",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
     "product_id": "model:aio:240-omni-240mm-white",
     "vendor": "",
     "offers": [
@@ -2440,7 +2406,7 @@
         "vendor": "ivory",
         "vendor_sku": "CC-9011288-WW",
         "title": "מארז מחשב 2500X Mid Tower Dual Chamber mATX בצבע לבן עץ",
-        "price": 650
+        "price": 770
       }
     ],
     "model_code": "2500x",
@@ -4764,7 +4730,7 @@
         "vendor": "ivory",
         "vendor_sku": "12SLLCD1W1B",
         "title": "מאוורר למארז 12 ס''מ עם מסך Lian Li UNI FAN SL Wireless – צבע שחור",
-        "price": 235
+        "price": 265
       }
     ],
     "model_code": "12-fan-sl-uni-wireless",
@@ -6894,13 +6860,6 @@
         "price": 750
       },
       {
-        "listing_key": "ivory:72767",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000593",
-        "title": "מעבד AMD Ryzen 5 7600X 6 Core Tray",
-        "price": 715
-      },
-      {
         "listing_key": "tms:100-000000593",
         "vendor": "tms",
         "vendor_sku": "100-000000593",
@@ -7006,29 +6965,6 @@
       }
     ],
     "model_code": "7740x"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:ryzen77800x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:8631",
-        "vendor": "yahav",
-        "vendor_sku": "100-100000910TRAY",
-        "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
-        "price": 1280
-      },
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1240
-      }
-    ],
-    "model_code": "7800x3d"
   },
   {
     "kind": "identity_merge",
@@ -7230,7 +7166,7 @@
         "vendor": "yahav",
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
-        "price": 990
+        "price": 830
       }
     ],
     "model_code": "9600x"
@@ -7465,6 +7401,58 @@
       }
     ],
     "model_code": "9950x3d2"
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:199758",
+        "vendor": "1pc",
+        "vendor_sku": "R9060XTGAMINGOC16GD",
+        "title": "כרטיס מסך Gigabyte Radeon™ RX 9060 XT GAMING OC 16G",
+        "price": 3130
+      },
+      {
+        "listing_key": "tms:R9060XTGAMINGOC16GD",
+        "vendor": "tms",
+        "vendor_sku": "R9060XTGAMINGOC16GD",
+        "title": "Gigabyte Radeon RX 9060 XT GAMING OC 16G GV-R9060XTGAMING",
+        "price": 3258
+      },
+      {
+        "listing_key": "yahav:10631",
+        "vendor": "yahav",
+        "vendor_sku": "GV-R9060XTGAMING-OC-16GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9060 XT Gaming OC 16GB GDDR6 1xHDMI 2xDP",
+        "price": 3250
+      }
+    ],
+    "model_code": "16g-9060-gaming-oc-radeon-rx-xt",
+    "manufacturer_pn": [
+      "R9060XTGAMINGOC16GD"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:175555",
+        "vendor": "ivory",
+        "vendor_sku": "GV-R9060XTGAMINGOC-16",
+        "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC 16GB",
+        "price": 3450
+      }
+    ],
+    "model_code": "16g-9060-gaming-oc-radeon-rx-xt",
+    "manufacturer_pn": [
+      "R9060XTGAMINGOC16"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -8657,6 +8645,32 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
+    "product_id": "model:motherboard:b850-eagle-wifi6e-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:125175",
+        "vendor": "ivory",
+        "vendor_sku": "B850EAGLEWIFI6E",
+        "title": "לוח אם Gigabyte B850 EAGLE WIFI6E | תושבת AMD AM5 | זיכרון DDR5 | גודל ATX מלא",
+        "price": 875
+      },
+      {
+        "listing_key": "yahav:10281",
+        "vendor": "yahav",
+        "vendor_sku": "B850-EAGLE-WIFI6E",
+        "title": "לוח אם חברת Gigabyte דגם B850 Eagle Wifi 6E AM5 DDR5 HDMI DP ATX",
+        "price": 730
+      }
+    ],
+    "model_code": "b850-eagle-wifi6e",
+    "manufacturer_pn": [
+      "B850EAGLEWIFI6E"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
     "product_id": "model:motherboard:b850m-d3hp-microatx",
     "vendor": "",
     "offers": [
@@ -9786,6 +9800,13 @@
         "price": 2478
       },
       {
+        "listing_key": "ivory:159754",
+        "vendor": "ivory",
+        "vendor_sku": "ST12000VN0008",
+        "title": "דיסק קשיח Seagate Ironwolf – נפח 12TB – מטמון 256MB – סל''ד 7200RPM – דגם ST12000VN0008",
+        "price": 2370
+      },
+      {
         "listing_key": "tms:ST12000VN0008",
         "vendor": "tms",
         "vendor_sku": "ST12000VN0008",
@@ -10003,13 +10024,6 @@
         "vendor_sku": "100-100000910TRAY",
         "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
         "price": 1280
-      },
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1240
       }
     ],
     "model_code": "7800x3d",
@@ -10175,6 +10189,22 @@
     ],
     "model_code": "9800x3d",
     "merged_from": "model:cpu:9800x3d-tray"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "cpu",
+    "product_id": "cpu:amd:ryzen-9-9950x3d-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:128577",
+        "vendor": "ivory",
+        "vendor_sku": "100-100000719WOF",
+        "title": "מעבד AMD Ryzen 9 9950X3D Box",
+        "price": 2910
+      }
+    ],
+    "model_code": "9950x3d"
   },
   {
     "kind": "split_candidate",
@@ -10458,7 +10488,7 @@
         "vendor": "yahav",
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
-        "price": 990
+        "price": 830
       }
     ],
     "model_code": "9600x",
@@ -10590,13 +10620,6 @@
         "vendor_sku": "SNV3S-2000G",
         "title": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
         "price": 1574
-      },
-      {
-        "listing_key": "ivory:107888",
-        "vendor": "ivory",
-        "vendor_sku": "SNV3S/2000G",
-        "title": "כונן Kingston 2TB NV3 PCIe 4.0 NVMe SSD M.2",
-        "price": 1240
       },
       {
         "listing_key": "yahav:9747",
@@ -11899,7 +11922,7 @@
         "vendor": "yahav",
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
-        "price": 990
+        "price": 830
       },
       {
         "listing_key": "yahav:9792",
@@ -13061,7 +13084,7 @@
         "vendor": "ivory",
         "vendor_sku": "CW-9060094-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB 240mm בצבע לבן",
-        "price": 369
+        "price": 399
       },
       {
         "listing_key": "tms:CW-9060094-WW",
@@ -13640,138 +13663,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221429",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 652
-      },
-      {
-        "listing_key": "tms:12RSLIND1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 583
-      },
-      {
-        "listing_key": "yahav:11695",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 580
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221425",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
-        "price": 261
-      },
-      {
-        "listing_key": "tms:12RSLIND1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
-        "price": 233
-      },
-      {
-        "listing_key": "yahav:11688",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 235
-      }
-    ],
-    "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221426",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 270
-      },
-      {
-        "listing_key": "tms:12RSLIND1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 244
-      },
-      {
-        "listing_key": "yahav:11689",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 245
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221430",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 610
-      },
-      {
-        "listing_key": "tms:12RSLIND1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 599
-      },
-      {
-        "listing_key": "yahav:11697",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 590
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13899,6 +13790,138 @@
     "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIN1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221429",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+        "price": 652
+      },
+      {
+        "listing_key": "tms:12RSLIND1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+        "price": 583
+      },
+      {
+        "listing_key": "yahav:11695",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 580
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221425",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
+        "price": 261
+      },
+      {
+        "listing_key": "tms:12RSLIND1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
+        "price": 233
+      },
+      {
+        "listing_key": "yahav:11688",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 235
+      }
+    ],
+    "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221426",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+        "price": 270
+      },
+      {
+        "listing_key": "tms:12RSLIND1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+        "price": 244
+      },
+      {
+        "listing_key": "yahav:11689",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 245
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221430",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+        "price": 610
+      },
+      {
+        "listing_key": "tms:12RSLIND1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+        "price": 599
+      },
+      {
+        "listing_key": "yahav:11697",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 590
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F3W"
     ]
   },
   {
@@ -15201,39 +15224,6 @@
     "model_code": "12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff",
     "manufacturer_pn": [
       "N5070EAGLEOC12GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199758",
-        "vendor": "1pc",
-        "vendor_sku": "R9060XTGAMINGOC16GD",
-        "title": "כרטיס מסך Gigabyte Radeon™ RX 9060 XT GAMING OC 16G",
-        "price": 3130
-      },
-      {
-        "listing_key": "tms:R9060XTGAMINGOC16GD",
-        "vendor": "tms",
-        "vendor_sku": "R9060XTGAMINGOC16GD",
-        "title": "Gigabyte Radeon RX 9060 XT GAMING OC 16G GV-R9060XTGAMING",
-        "price": 3258
-      },
-      {
-        "listing_key": "yahav:10631",
-        "vendor": "yahav",
-        "vendor_sku": "GV-R9060XTGAMING-OC-16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9060 XT Gaming OC 16GB GDDR6 1xHDMI 2xDP",
-        "price": 3250
-      }
-    ],
-    "model_code": "16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt",
-    "manufacturer_pn": [
-      "R9060XTGAMINGOC16GD"
     ]
   },
   {

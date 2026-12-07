@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:41:44.482791+00:00",
+  "generated_at": "2026-12-07T03:03:39.154154+00:00",
   "gaps": [
     {
       "category": "case",
@@ -74,7 +74,7 @@
     {
       "category": "aio",
       "label": "מידות משאבה",
-      "count": 34,
+      "count": 33,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
         "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
@@ -114,7 +114,7 @@
     {
       "category": "storage",
       "label": "מהירות קריאה אקראית",
-      "count": 22,
+      "count": 23,
       "products": [
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
@@ -124,7 +124,7 @@
     {
       "category": "storage",
       "label": "מהירות כתיבה אקראית",
-      "count": 22,
+      "count": 23,
       "products": [
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
@@ -134,11 +134,11 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 21,
+      "count": 22,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black",
-        "model:memory:2x16gb-5600mt-cl30-fit-s-v-32gb-x2-5600mhz-cl30-white"
+        "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
+        "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black"
       ]
     },
     {
