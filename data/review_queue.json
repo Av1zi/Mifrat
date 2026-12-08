@@ -55,6 +55,17 @@
     "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
   },
   {
+    "score": 94,
+    "category": "gpu",
+    "brand": "Inno3D",
+    "listing_a": "1pc:189286",
+    "listing_b": "1pc:189289",
+    "title_a": "כרטיס מסך Inno3D RTX 5060 Ti 8GB TWIN X2 N506T2-08D7-193075N",
+    "title_b": "כרטיס מסך Inno3D RTX 5060 Ti 8GB TWIN X2 OC דגם N506T2-08D7X-193075N",
+    "match_text_a": "189286 Inno3D RTX 5060 Ti 8GB TWIN X2 N506T2-08D7-193075N",
+    "match_text_b": "189289 Inno3D RTX 5060 Ti 8GB TWIN X2 OC N506T2-08D7X-193075N"
+  },
+  {
     "score": 93,
     "category": "storage",
     "brand": "Kingston",
@@ -75,6 +86,28 @@
     "title_b": "כרטיס מסך XFX Swift RX 9060 XT OC Triple Fan Gaming Edition 16GB",
     "match_text_a": "221526 XFX Swift RX 9060 XT OC Gaming Edition 16GB",
     "match_text_b": "RX-96TS316B7 XFX Swift RX 9060 XT OC Triple Fan Gaming Edition 16GB"
+  },
+  {
+    "score": 91,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:112622",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 5500 AM4 Tray צבע שחור",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 91,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000457",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 5 5500 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 91,
@@ -113,11 +146,33 @@
     "score": 90,
     "category": "cpu",
     "brand": "AMD",
+    "listing_a": "1pc:223610",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray 100-000001905",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
     "listing_a": "tms:100-000000158",
     "listing_b": "tms:100-000001905",
     "title_a": "AMD Ryzen 5 3500X AM4 Tray",
     "title_b": "AMD Ryzen 5 5500F AM4 Tray",
     "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
+    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001504",
+    "listing_b": "tms:100-000001905",
+    "title_a": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
+    "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
     "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
@@ -130,6 +185,17 @@
     "title_b": "כונן SSD חברת Kingston דגם NV3 Series 1TB 1024GB Gen4 6000MB\\s M.2 NVMe",
     "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
     "match_text_b": "SNV3S/1000G SSD Kingston NV3 Series 1TB 1024GB Gen4 6000MB s M.2 NVMe"
+  },
+  {
+    "score": 89,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "ivory:178270",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 5500 | תושבת AM4 | בעל 6 ליבות | אריזת Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 6 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 89,
@@ -207,6 +273,83 @@
     "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
     "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
     "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:155797",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:175540",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "1pc:92773",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד AMD Ryzen 5 3500 AM4 Tray צבע שקוף",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "ivory:119039",
+    "listing_b": "tms:100-000001504",
+    "title_a": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D Tray AM5",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000050",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 5 3500 AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000651",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 7 5800X3D AM4 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+  },
+  {
+    "score": 88,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000001084",
+    "listing_b": "tms:100-000001504",
+    "title_a": "AMD Ryzen 7 9800X3D AM5 Tray",
+    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
+    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
+    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 88,
@@ -1038,7 +1181,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3127,
+        "price": 3155,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1060,7 +1203,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2656,
+        "price": 2680,
         "alias_of": "1pc:216274"
       }
     ]
@@ -3883,7 +4026,7 @@
         "vendor": "1pc",
         "vendor_sku": "221405",
         "title": "מארז Antec C6 WOOD שחור",
-        "price": 397
+        "price": 326
       }
     ],
     "model_code": "c6-wood"
@@ -3906,7 +4049,7 @@
         "vendor": "1pc",
         "vendor_sku": "221406",
         "title": "מארז Antec C6 WOOD לבן",
-        "price": 411
+        "price": 368
       }
     ],
     "model_code": "c6-wood"
@@ -6624,29 +6767,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:5500x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:215496",
-        "vendor": "1pc",
-        "vendor_sku": "100-000001504",
-        "title": "מעבד AMD Ryzen 5 5500X3D AM4 Tray",
-        "price": 974
-      },
-      {
-        "listing_key": "tms:100-000001504",
-        "vendor": "tms",
-        "vendor_sku": "100-000001504",
-        "title": "AMD Ryzen 5 5500X3D AM4 Tray",
-        "price": 893
-      }
-    ],
-    "model_code": "5500x3d"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:ryzen55600-tray",
     "vendor": "",
     "offers": [
@@ -7376,7 +7496,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001978",
         "title": "מעבד AMD Ryzen™ 9 9950X3D2 Dual Edition Desktop Processor AM5 TRAY",
-        "price": 4774
+        "price": 3585
       },
       {
         "listing_key": "yahav:11440",
@@ -7997,7 +8117,7 @@
         "vendor": "1pc",
         "vendor_sku": "GAOG432GB3200C16BDC",
         "title": "זיכרון למחשב GeIL ORION AMD Edition DDR4 32GB (2x16GB) 3200 CL16 אפור",
-        "price": 1136
+        "price": 1059
       },
       {
         "listing_key": "tms:GAOG432GB3200C16BDC",
@@ -8156,7 +8276,7 @@
         "vendor": "1pc",
         "vendor_sku": "222244",
         "title": "זיכרון למחשב נייח GeIL ORION RGB DDR4 16GB (2x8GB) 3200 CL16 אפור",
-        "price": 681
+        "price": 620
       }
     ],
     "model_code": "2x8gb-3200-cl16-orion",
@@ -9705,7 +9825,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT2000T710SSD8",
         "title": "כונן SSD Crucial T710 2TB NVMe M.2 PCIe Gen5 בצבע שחור CT2000T710SSD8",
-        "price": 1612
+        "price": 2003
       },
       {
         "listing_key": "ivory:173788",
@@ -9934,7 +10054,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1012
+        "price": 1008
       },
       {
         "listing_key": "tms:49353",
@@ -9983,7 +10103,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2444
+        "price": 2436
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -13663,138 +13783,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221421",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 500
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 441
-      },
-      {
-        "listing_key": "yahav:11691",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221417",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 163
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
-        "price": 142
-      },
-      {
-        "listing_key": "yahav:11685",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 145
-      }
-    ],
-    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221418",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 168
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 147
-      },
-      {
-        "listing_key": "yahav:11687",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 150
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221422",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 485
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
-        "price": 457
-      },
-      {
-        "listing_key": "yahav:11693",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13922,6 +13910,138 @@
     "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221421",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 500
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 441
+      },
+      {
+        "listing_key": "yahav:11691",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221417",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
+        "price": 163
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
+        "price": 142
+      },
+      {
+        "listing_key": "yahav:11685",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 145
+      }
+    ],
+    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221418",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 168
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 147
+      },
+      {
+        "listing_key": "yahav:11687",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 150
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221422",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
+        "price": 485
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
+        "price": 457
+      },
+      {
+        "listing_key": "yahav:11693",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3W"
     ]
   },
   {
@@ -15605,6 +15725,13 @@
     "product_id": "model:motherboard:aorus-b850m-elite-wifi6e-microatx",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:207713",
+        "vendor": "1pc",
+        "vendor_sku": "GB850MAORUSELTWF6E",
+        "title": "לוח אם Gigabyte B850M AORUS ELITE WiFi6E",
+        "price": 1110
+      },
       {
         "listing_key": "tms:GB850MAORUSELTWF6E",
         "vendor": "tms",

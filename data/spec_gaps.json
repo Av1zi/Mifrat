@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T04:06:35.447095+00:00",
+  "generated_at": "2026-12-08T00:24:34.575960+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 99,
+      "count": 98,
       "products": [
         "cpu:amd:ryzen-9-9950x3d-tray",
         "manual:cpu:1pc-105172-tms-c6700t",
@@ -24,7 +24,7 @@
     {
       "category": "motherboard",
       "label": "סוג האחסון",
-      "count": 64,
+      "count": 63,
       "products": [
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
@@ -52,16 +52,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 40,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
-      ]
-    },
-    {
       "category": "case",
       "label": "מפרט",
       "count": 38,
@@ -69,6 +59,16 @@
         "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
         "model:case:01-7-c-compact-def7c-define-fd-black"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 38,
+      "products": [
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
       ]
     },
     {
@@ -134,7 +134,7 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 24,
+      "count": 23,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
@@ -202,16 +202,6 @@
       ]
     },
     {
-      "category": "cooler_air",
-      "label": "פרופיל קירור",
-      "count": 18,
-      "products": [
-        "model:cooler_air:17xx-cooler-cpu-l9i-nh-40mm-92mm",
-        "model:cooler_air:1u-775-cl-low-p0172-passive-profile-black",
-        "model:cooler_air:am4-am4-black-chromax-cooler-cpu-l9a-low-nh-profile-40mm-92mm-black"
-      ]
-    },
-    {
       "category": "memory",
       "label": "ממשק",
       "count": 18,
@@ -229,6 +219,16 @@
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
         "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "פרופיל קירור",
+      "count": 17,
+      "products": [
+        "model:cooler_air:17xx-cooler-cpu-l9i-nh-40mm-92mm",
+        "model:cooler_air:1u-775-cl-low-p0172-passive-profile-black",
+        "model:cooler_air:am4-am4-black-chromax-cooler-cpu-l9a-low-nh-profile-40mm-92mm-black"
       ]
     },
     {
@@ -292,26 +292,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "מק\"ט יצרן",
-      "count": 16,
-      "products": [
-        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תדר שעון",
-      "count": 16,
-      "products": [
-        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "תכונות נוספות",
       "count": 15,
@@ -343,7 +323,17 @@
     },
     {
       "category": "memory",
-      "label": "ערוצים",
+      "label": "מק\"ט יצרן",
+      "count": 15,
+      "products": [
+        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תדר שעון",
       "count": 15,
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
@@ -379,16 +369,6 @@
         "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
         "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
         "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "ערכת שבבים",
-      "count": 14,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "manual:cpu:1pc-189657-tms-c265kt",
-        "model:cpu:245k"
       ]
     },
     {
@@ -442,26 +422,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 14,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb",
-        "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "משקל",
-      "count": 14,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "תאימות INTEL/AMD",
       "count": 14,
@@ -473,7 +433,7 @@
     },
     {
       "category": "memory",
-      "label": "נפח זיכרון מודול",
+      "label": "ערוצים",
       "count": 14,
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
@@ -512,63 +472,13 @@
       ]
     },
     {
-      "category": "cooler_air",
-      "label": "גודל מאורר",
+      "category": "cpu",
+      "label": "ערכת שבבים",
       "count": 13,
       "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מק\"ט יצרן",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מספר מאוררים",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תאימות למעבדי AMD",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גובה Clearance במ\"מ",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "TDP בW",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:245k"
       ]
     },
     {
@@ -583,12 +493,32 @@
     },
     {
       "category": "gpu",
+      "label": "משקל",
+      "count": 13,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "ממשק זיכרון",
       "count": 13,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "נפח זיכרון מודול",
+      "count": 13,
+      "products": [
+        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
@@ -653,12 +583,62 @@
     },
     {
       "category": "cooler_air",
-      "label": "תאימות למעבדי INTEL",
+      "label": "גודל מאורר",
       "count": 12,
       "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
         "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מק\"ט יצרן",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מספר מאוררים",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תאימות למעבדי AMD",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "גובה Clearance במ\"מ",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "TDP בW",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
       ]
     },
     {
@@ -669,6 +649,16 @@
         "model:cpu:14600kf-tray-2",
         "model:cpu:14700f-tray",
         "model:cpu:14700k"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 12,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb",
+        "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb"
       ]
     },
     {
@@ -762,6 +752,16 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "תאימות למעבדי INTEL",
+      "count": 11,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "יכולות AI",
       "count": 11,
@@ -769,16 +769,6 @@
         "model:cpu:225",
         "model:cpu:225-tray",
         "model:cpu:225f-tray"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 11,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb"
       ]
     },
     {
@@ -899,6 +889,16 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 10,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
+        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb"
       ]
     },
     {
@@ -1423,16 +1423,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "הערה",
-      "count": 7,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "יבואן",
       "count": 7,
       "products": [
@@ -1672,6 +1662,16 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "הערה",
+      "count": 6,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "ממשק",
       "count": 6,
@@ -1762,6 +1762,16 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "סוג זכרון",
+      "count": 6,
+      "products": [
+        "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:990-heatsink-pro-1000gb-m2-m22280"
+      ]
+    },
+    {
       "category": "accessories",
       "label": "סוג תאורה",
       "count": 6,
@@ -1809,16 +1819,6 @@
         "model:case:atlas-m3m-black",
         "model:case:aura-elite-gc107-black",
         "model:case:aura-gc101m-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "צינורות חום",
-      "count": 5,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400848-argb-f600-white-white",
-        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black"
       ]
     },
     {
@@ -1909,16 +1909,6 @@
         "model:psu:1-atx3-gsk750-750w-full",
         "model:psu:500-e1-helios-pro-black",
         "model:psu:600-e1-helios-pro-black"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "סוג זכרון",
-      "count": 5,
-      "products": [
-        "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2153,12 +2143,12 @@
     },
     {
       "category": "cooler_air",
-      "label": "מידות",
+      "label": "צינורות חום",
       "count": 4,
       "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
+        "model:cooler_air:0761345400848-argb-f600-white-white",
+        "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
+        "model:cooler_air:aa13-corefrozr-mag-white"
       ]
     },
     {
@@ -2239,16 +2229,6 @@
         "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "השהיית CAS",
-      "count": 4,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
-        "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm"
       ]
     },
     {
@@ -2503,6 +2483,26 @@
     },
     {
       "category": "storage",
+      "label": "גובה",
+      "count": 4,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מק\"ט יצרן",
+      "count": 4,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:nm990-1000gb-pciecard-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "מידע על המוצר",
       "count": 4,
       "products": [
@@ -2519,26 +2519,6 @@
         "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
         "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
         "model:storage:500gb-m450-spatium-v1-500gb-pcie4"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "פנימי / חיצוני",
-      "count": 4,
-      "products": [
-        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
-        "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
-        "model:storage:lite-vp4300-vp4300l4tbm28h-x4-4000gb-gen4x4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה/כתיבה",
-      "count": 4,
-      "products": [
-        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
-        "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
-        "model:storage:lite-vp4300-vp4300l4tbm28h-x4-4000gb-gen4x4-m22280"
       ]
     },
     {
@@ -2693,16 +2673,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "מאוורר",
-      "count": 3,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i",
-        "model:cooler_air:0761345400848-argb-f600-white-white",
-        "model:cooler_air:aa13-corefrozr-mag-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "זרימת אוויר",
       "count": 3,
       "products": [
@@ -2758,6 +2728,16 @@
       "products": [
         "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
         "model:cooler_air:360-matrix-omni-white",
+        "model:cooler_air:aa13-corefrozr-mag-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מידות",
+      "count": 3,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm",
+        "model:cooler_air:410wh-boreas-e1-120mm-white",
         "model:cooler_air:aa13-corefrozr-mag-white"
       ]
     },
@@ -2832,16 +2812,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "קצב רענון",
-      "count": 3,
-      "products": [
-        "model:gpu:16gb-2xdp-9060-gddr6-hdmi-hellhound-radeon-rx-spectral-white-xt-16gb",
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
-        "model:gpu:4x61q73041-a1000-lenovo-rtx-8gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "מעבד גרפי",
       "count": 3,
@@ -2859,16 +2829,6 @@
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "סוג הזיכרון",
-      "count": 3,
-      "products": [
-        "model:memory:16gbit-cl46-ct16g56c46s5-sodimm-16gb-5600mhz-cl46-sodimm",
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
       ]
     },
     {
@@ -2913,16 +2873,6 @@
     },
     {
       "category": "memory",
-      "label": "כרטיס גרפי",
-      "count": 3,
-      "products": [
-        "model:memory:3200-3rd-party-16gb-3200mhz-black",
-        "model:memory:b3200gsst-ld4as032g-32gb-3200mhz-sodimm",
-        "model:memory:ct32g4dfd832a-dimm-32gb-3200mhz-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "Module configuration",
       "count": 3,
       "products": [
@@ -2939,6 +2889,16 @@
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm",
         "model:memory:line-psd532g56002-signature-32gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "השהיית CAS",
+      "count": 3,
+      "products": [
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
+        "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm",
+        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -3273,6 +3233,26 @@
     },
     {
       "category": "storage",
+      "label": "רוחב",
+      "count": 3,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "עומק",
+      "count": 3,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "מבנה",
       "count": 3,
       "products": [
@@ -3333,6 +3313,26 @@
     },
     {
       "category": "storage",
+      "label": "פנימי / חיצוני",
+      "count": 3,
+      "products": [
+        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
+        "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
+        "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה/כתיבה",
+      "count": 3,
+      "products": [
+        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
+        "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
+        "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "תצורה",
       "count": 3,
       "products": [
@@ -3359,26 +3359,6 @@
         "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280",
         "model:storage:lns100-1000gb-sata-25",
         "model:storage:pm883-960gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "גובה",
-      "count": 3,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40",
-        "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 3,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:nm990-1000gb-pciecard-m22280",
-        "model:storage:sa53p-3840gb-sata-25"
       ]
     },
     {
@@ -3717,6 +3697,15 @@
     },
     {
       "category": "cooler_air",
+      "label": "מאוורר",
+      "count": 2,
+      "products": [
+        "model:cooler_air:0761345400848-argb-f600-white-white",
+        "model:cooler_air:aa13-corefrozr-mag-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
       "label": "מידות המצנן",
       "count": 2,
       "products": [
@@ -3942,20 +3931,11 @@
     },
     {
       "category": "gpu",
-      "label": "הספק כח",
+      "label": "קצב רענון",
       "count": 2,
       "products": [
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
-        "model:gpu:4x61q73041-a1000-lenovo-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "דרישות מערכת",
-      "count": 2,
-      "products": [
-        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
-        "model:gpu:4x61q73041-a1000-lenovo-rtx-8gb"
+        "model:gpu:16gb-2xdp-9060-gddr6-hdmi-hellhound-radeon-rx-spectral-white-xt-16gb",
+        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb"
       ]
     },
     {
@@ -4122,6 +4102,15 @@
     },
     {
       "category": "memory",
+      "label": "סוג הזיכרון",
+      "count": 2,
+      "products": [
+        "model:memory:16gbit-cl46-ct16g56c46s5-sodimm-16gb-5600mhz-cl46-sodimm",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "קצב העברת נתונים שנבדק",
       "count": 2,
       "products": [
@@ -4145,6 +4134,15 @@
       "products": [
         "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm",
         "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "כרטיס גרפי",
+      "count": 2,
+      "products": [
+        "model:memory:3200-3rd-party-16gb-3200mhz-black",
+        "model:memory:b3200gsst-ld4as032g-32gb-3200mhz-sodimm"
       ]
     },
     {
@@ -4217,15 +4215,6 @@
       "products": [
         "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מספר חלק של היצרן",
-      "count": 2,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
-        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -5166,6 +5155,24 @@
     },
     {
       "category": "storage",
+      "label": "קבוצת נפח",
+      "count": 2,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "count": 2,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "קירור",
       "count": 2,
       "products": [
@@ -5315,24 +5322,6 @@
       "products": [
         "model:storage:512rb-lns100-lns100-512gb-sata-25",
         "model:storage:lnm620-lnm620x256g-pcie3-rnnng-256gb-pcie3-m2"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "רוחב",
-      "count": 2,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "עומק",
-      "count": 2,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
       ]
     },
     {
@@ -5649,46 +5638,6 @@
       "count": 1,
       "products": [
         "model:case_fan:icue-ql140-series-single-140mm-1-rgb-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "שקעים נתמכים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Antec A400i",
-      "count": 1,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "זרימת אוויר מרבית",
-      "count": 1,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "חומרים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מחבר מאוורר",
-      "count": 1,
-      "products": [
-        "model:cooler_air:0-0-10913-761345-a400i"
       ]
     },
     {
@@ -6217,6 +6166,22 @@
       "count": 1,
       "products": [
         "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "הספק כח",
+      "count": 1,
+      "products": [
+        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "דרישות מערכת",
+      "count": 1,
+      "products": [
+        "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb"
       ]
     },
     {
@@ -6765,30 +6730,6 @@
     },
     {
       "category": "memory",
-      "label": "סוג המוצר",
-      "count": 1,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קיבולת ותכולת האריזה",
-      "count": 1,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קצב העברת נתונים נקוב",
-      "count": 1,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "טמפרטורת הפעלה (T-T)",
       "count": 1,
       "products": [
@@ -6985,6 +6926,14 @@
       "count": 1,
       "products": [
         "model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מספר חלק של היצרן",
+      "count": 1,
+      "products": [
+        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -8853,6 +8802,14 @@
     },
     {
       "category": "storage",
+      "label": "הערה",
+      "count": 1,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "מידות עם גוף הקירור",
       "count": 1,
       "products": [
@@ -9089,22 +9046,6 @@
       "count": 1,
       "products": [
         "model:storage:990-pro-1000gb-nvme-m2"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "קבוצת נפח",
-      "count": 1,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה מקסימלית ב- MB/s",
-      "count": 1,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
