@@ -38,6 +38,7 @@ on:
       - 'data/raw/**'
       - '.github/workflows/normalize-and-deploy.yml'
       - 'data/matching/image_dark_ok.json'
+      - 'data/specs/overrides.json'
       - 'scraper/download_images.py'
       - 'scraper/image_quality.py'
       - 'scraper/eilat.py'

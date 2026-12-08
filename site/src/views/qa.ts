@@ -106,10 +106,10 @@ export async function renderQa(
         </p>
         ${c.kind === "naming_conflict" && c.titles && c.titles.length > 0 ? html`<p class="qa-note">${c.titles.map((x) => html`${x}<br>`)}</p>` : ""}
         ${c.kind === "spec_conflict"
-          ? html`<p class="qa-note">${c.field ? html`${chip(attributeLabel(c.field, lang))} ` : ""}${c.detail ? c.detail : html`${t(lang, "qaSpecKept")}: ${specValueText(c.kept)} · ${t(lang, "qaSpecDropped")}: ${specValueText(c.dropped)}`}</p>`
+          ? html`<p class="qa-note">${c.field ? html`${chip(attributeLabel(c.field, lang, c.category))} ` : ""}${c.detail ? c.detail : html`${t(lang, "qaSpecKept")}: ${specValueText(c.kept)} · ${t(lang, "qaSpecDropped")}: ${specValueText(c.dropped)}`}</p>`
           : ""}
         ${c.kind === "core_gap" && c.fields && c.fields.length > 0
-          ? html`<p class="qa-note">${t(lang, "qaMissingFields")} ${c.fields.map((f) => html`${chip(attributeLabel(f, lang))} `)}</p>`
+          ? html`<p class="qa-note">${t(lang, "qaMissingFields")} ${c.fields.map((f) => html`${chip(attributeLabel(f, lang, c.category))} `)}</p>`
           : ""}
         ${c.kind === "identity_review" && c.reason ? html`<p class="qa-note">${c.reason}</p>` : ""}
         ${c.model_code
@@ -124,9 +124,11 @@ export async function renderQa(
     )
   );
 
-  const sampleNote = caps && kindParam && kindParam !== "spec_conflict"
-    ? t(lang, "qaSampleKind").replace("{cap}", String(caps.by_kind[kindParam] ?? caps.default))
-    : caps && t(lang, "qaSample").replace("{spec}", String(caps.spec_conflict_per_category));
+  const sampleNote = !caps
+    ? t(lang, "qaSamplesWithoutCaps")
+    : kindParam && kindParam !== "spec_conflict"
+      ? t(lang, "qaSampleKind").replace("{cap}", String(caps.by_kind[kindParam] ?? caps.default))
+      : t(lang, "qaSample").replace("{spec}", String(caps.spec_conflict_per_category));
 
   mount(
     container,
@@ -134,7 +136,7 @@ export async function renderQa(
       <div class="qa-list">
         ${reportPanel}
         ${kindFilter}
-        ${sampleNote ? html`<p class="qa-note">${sampleNote}</p>` : ""}
+        ${cases.length > 0 ? html`<p class="qa-note">${sampleNote}</p>` : ""}
         ${shown.length === 0 ? emptyState(t(lang, "qaEmptySample")) : rows}
       </div>`
   );

@@ -538,6 +538,35 @@
       "hdmi_outputs": {
         "HDMI": 2
       }
+    },
+    "model:storage:ironwolf-nas-st6000vn006-6000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:ironwolf-st10000vn000-10000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:wd20earz-2000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:wd40efpx-4000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb": {
+      "interface": "PCIe 5.0 x16 (uses x8)"
+    },
+    "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb": {
+      "interface": "PCIe 5.0 x16 (uses x8)"
+    },
+    "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black": {
+      "model": "iCUE LINK TITAN 360 RX LCD"
+    },
+    "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx": {
+      "m2_slots": [
+        "1 (PCIe 3.0 x4 and SATA modes)"
+      ]
+    },
+    "cpu:amd:ryzen-9-9950x3d": {
+      "integrated_graphics": "AMD Radeon Graphics"
     }
   }
 }

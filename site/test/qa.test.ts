@@ -1,6 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { loadQa } from "../src/api";
 import { openQaCases } from "../src/qaCases";
 import type { QaCase } from "../src/types";
+import { renderQa } from "../src/views/qa";
+
+vi.mock("../src/api", () => ({ loadQa: vi.fn(), loadSpecReport: async () => null }));
+vi.mock("../src/titles", () => ({ setPageTitle: vi.fn() }));
+
+afterEach(() => vi.unstubAllGlobals());
 
 function qaCase(extra: Partial<QaCase> = {}): QaCase {
   return {
@@ -45,5 +52,31 @@ describe("open QA cases", () => {
     });
     const reopened = qaCase({ auto_resolved: false });
     expect(openQaCases([resolved, shadow, reopened])).toEqual([shadow, reopened]);
+  });
+});
+
+describe("public quality review", () => {
+  it("labels the sample and uses the spec label for the case category", async () => {
+    vi.mocked(loadQa).mockResolvedValue({
+      generated_at: "2026-12-08",
+      cases: [
+        qaCase({ category: "case", field: "type", kept: "Mini ITX", dropped: "Mini Tower" }),
+        qaCase({ category: "aio", field: "color", kept: "White", dropped: "Black" }),
+        qaCase({ product_id: "reviewed", fixed: true }),
+      ],
+    });
+    vi.stubGlobal("location", { hash: "#/qa" });
+    const container = { innerHTML: "" } as HTMLElement;
+
+    await renderQa(container, "en", "ILS");
+    expect(container.innerHTML).toContain("Catalog quality review");
+    expect(container.innerHTML).toContain("Showing examples of open cases");
+    expect(container.innerHTML).toContain(">Liquid CPU Coolers</a>");
+    expect(container.innerHTML).toContain(">Type</bdi>");
+    expect(container.innerHTML).not.toContain("reviewed");
+
+    await renderQa(container, "he", "ILS");
+    expect(container.innerHTML).toContain(">סוג</bdi>");
+    expect(container.innerHTML).not.toContain("סוג כונן");
   });
 });
