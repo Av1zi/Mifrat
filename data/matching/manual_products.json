@@ -1,6 +1,17 @@
 {
   "products": [
     {
+      "product_id": "case_fan:1stplayer:x-j20",
+      "canonical_name": "1stPlayer X-J20 120 mm Black",
+      "category": "case_fan",
+      "brand": "1stPlayer",
+      "model": "X-J20",
+      "attributes": {},
+      "listing_keys": [
+        "tms:X-FAN-1IN1-B"
+      ]
+    },
+    {
       "product_id": "case:antec:df700-flux",
       "canonical_name": "Antec DF700 Flux",
       "category": "case",
@@ -1108,6 +1119,10 @@
     }
   ],
   "blocked_pairs": [
+    [
+      "1pc:184587",
+      "tms:X-FAN-1IN1-B"
+    ],
     [
       "1pc:112622",
       "tms:100-000000158"

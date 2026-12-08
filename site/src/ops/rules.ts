@@ -23,8 +23,9 @@ export interface Finding {
 
 /** Live checks the Worker cron adds; the admin page passes none. */
 export interface LiveFacts {
-  /** Home page / meta.json fetch result (null = not checked). */
+  /** Public catalog metadata probe result (null = not checked). */
   siteOk?: boolean | null;
+  siteProbeFailure?: string;
   /** generated_at of the DEPLOYED meta.json (null = not checked). */
   deployedCatalogAt?: string | null;
   /** Rate-limited /api requests in the last cron interval. */
@@ -348,7 +349,7 @@ export function evaluate(status: OpsStatus, now: Date, live: LiveFacts = {}): Fi
       key: "site-down",
       severity: "urgent",
       title: "Site is down",
-      detail: "The home page or /data/site/meta.json did not answer 200.",
+      detail: live.siteProbeFailure ?? "The public catalog metadata probe failed.",
     });
   }
   if (live.deployedCatalogAt && status.catalog.generated_at) {

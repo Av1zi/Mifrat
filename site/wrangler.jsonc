@@ -6,6 +6,8 @@
 	// "preview_urls": false (today workers.dev is the only hostname).
 	"name": "mifrat",
 	"compatibility_date": "2026-08-25",
+	// The uptime probe must reach the public route of this same Worker.
+	"compatibility_flags": ["global_fetch_strictly_public"],
 	// Public-site previews omit production bindings and secrets.
 	"previews": {},
 	// Worker entrypoint: short build-link API + /list/* SPA fallback.

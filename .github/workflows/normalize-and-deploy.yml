@@ -39,6 +39,8 @@ on:
       - '.github/workflows/normalize-and-deploy.yml'
       - 'data/matching/image_dark_ok.json'
       - 'data/specs/overrides.json'
+      - 'data/matching/manual_products.json'
+      - 'data/matching/qa_dismissed.json'
       - 'scraper/download_images.py'
       - 'scraper/image_quality.py'
       - 'scraper/eilat.py'

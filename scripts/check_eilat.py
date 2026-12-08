@@ -90,6 +90,19 @@ def check_ivory_detail() -> None:
     slug_item = dict(next(IvoryDetailSpider().parse_detail(slug_response)))
     expect("Ivory SEO redirect preserves ordinary specs", slug_item.get("specs", {}).get("Model"), "Fixture")
     expect("Ivory SEO redirect does not verify an Eilat price", slug_item.get("extra"), None)
+    refresh_request = request.replace(meta={**request.meta, "price_refresh": True,
+                                            "ivory_catalog_url": url})
+    refresh = slug_response.replace(request=refresh_request)
+    attempts = [dict(item) for item in IvoryDetailSpider().parse_detail(refresh)]
+    expect("a redirected refresh advances the queue without recording a price",
+           [(o.get("url"), o.get("price_refresh"), o.get("extra")) for o in attempts],
+           [(url, True, None)])
+    other = refresh.replace(url="https://www.ivory.co.il/catalog.php?id=1")
+    expect("a mismatched catalog ID does not count as a successful visit",
+           list(IvoryDetailSpider().parse_detail(other)), [])
+    offsite = refresh.replace(url="https://example.test/example-product.html")
+    expect("an offsite redirect does not count as a visit",
+           list(IvoryDetailSpider().parse_detail(offsite)), [])
     expect("Ivory wrong catalog ID rejected", ivory_detail_eilat_price(response(), "1"), None)
     expect("missing current price never uses unrelated amount",
            ivory_detail_eilat_price(response(markup.replace(b"priceforeilat", b"other")), catalog_id), None)

@@ -513,13 +513,23 @@ def check_yahav_bundle_title(c: Checks) -> None:
         c.eq(row.get("price_ils"), 4790, "bundle flag never invents a regular price")
 
 
+def check_psu_atx_revision(c: Checks) -> None:
+    from scraper.specs.resolvers.vendor_struct import parse_detail_specs
+
+    revision = merge_facts("psu", parse_detail_specs("psu", {"תצורת ספק": "ATX 3.1"})).specs
+    c.eq(revision["atx_version"], "ATX 3.1", "ATX revision from the vendor's mixed-use label")
+    c.eq(revision["type"], None, "the electrical revision does not name a PSU form factor")
+    form = merge_facts("psu", parse_detail_specs("psu", {"תצורת ספק": "SFX-L"})).specs
+    c.eq(form["type"], "SFX-L", "physical form factor from the same label")
+
+
 def main() -> int:
     checks = Checks()
     for group in (check_part_number_shape, check_model_prefers_a_name,
                   check_tier_order, check_title_witness, check_applicability_gates,
                   check_validation_and_unknowns,
                   check_curated_tables, check_equality_helpers,
-                  check_model_codes, check_yahav_bundle_title):
+                  check_model_codes, check_yahav_bundle_title, check_psu_atx_revision):
         group(checks)
 
     if checks.failures:

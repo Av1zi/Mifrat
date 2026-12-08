@@ -248,7 +248,7 @@ class IvoryDetailSpider(scrapy.Spider):
                 callback=self.parse_detail,
                 priority=-1 if refresh else 0,
                 meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"]),
-                      "price_refresh": refresh},
+                      "ivory_catalog_url": entry["url"], "price_refresh": refresh},
             )
 
     def parse_detail(self, response):
@@ -257,23 +257,26 @@ class IvoryDetailSpider(scrapy.Spider):
         sku = str(response.meta["vendor_sku"])
         observed = ivory_detail_eilat_price(response, catalog_id)
         extra = {"eilat_listing_price": observed} if observed else {}
+        target = urlparse(response.url)
+        seo_product_url = (response_id is None and target.hostname in {"ivory.co.il", "www.ivory.co.il"}
+                           and target.path.endswith(".html"))
         if response.meta.get("price_refresh"):
-            # A verified product price box can lack an Eilat price. Record
-            # that visit without changing the previously collected specs.
-            if (catalog_id is not None and response_id == catalog_id
+            # SEO redirects can account for a queue visit when the destination
+            # has a product price box. Only the exact ID contributes prices.
+            checked_url = response.url
+            if seo_product_url:
+                checked_url = response.meta.get("ivory_catalog_url", "")
+            if (catalog_id is not None and ivory_catalog_id(checked_url) == catalog_id
                     and len(response.css("#pricetotalitemjs .print-actual-price")) == 1):
                 yield DetailItem(
-                    vendor_id="ivory", vendor_sku=sku, url=response.url,
+                    vendor_id="ivory", vendor_sku=sku, url=checked_url,
                     scraped_at=datetime.now(timezone.utc).isoformat(), price_refresh=True,
                     **({"extra": extra} if extra else {}),
                 )
             return
-        if catalog_id is not None and response_id != catalog_id:
-            canonical = urlparse(response.url)
-            if (response_id is not None or canonical.hostname not in {"ivory.co.il", "www.ivory.co.il"}
-                    or not canonical.path.endswith(".html")):
-                self.logger.warning("[ivory_detail] response changed catalog ID")
-                return
+        if catalog_id is not None and response_id != catalog_id and not seo_product_url:
+            self.logger.warning("[ivory_detail] response changed catalog ID")
+            return
         specs = {}
         # Real structure (verified against catalog.php?id=30398, Ryzen 3
         # 3200G): the "מפרט המוצר" tab is div#panel2 inside

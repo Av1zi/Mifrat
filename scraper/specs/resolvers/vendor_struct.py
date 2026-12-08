@@ -118,6 +118,11 @@ def _emit_by_key(facts: dict, category: str, key: str, value, source: str,
     if field is None:
         _record_gap(gaps, key)
         return
+    if category == "psu" and field.name == "type":
+        revision = re.fullmatch(r"ATX\s*(\d+\.\d+)", str(value), re.I)
+        if revision:
+            _emit(facts, category, "atx_version", f"ATX {revision[1]}", source, confidence)
+            return
     if category == "memory" and field.name == "total_gb":
         try:
             kit = memory_kit_dimensions(value)

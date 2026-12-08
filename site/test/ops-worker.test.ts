@@ -371,6 +371,14 @@ describe("ops cron: daily report", () => {
     expect(t.pushes).toHaveLength(1);
   });
 
+  it("reports the catalog probe's HTTP status in the uptime alert", async () => {
+    const t = setup(healthyStatus(), { siteOk: false });
+    const result = await t.cron("2026-11-12T07:30:00Z");
+    expect(result.findings.find((finding) => finding.key === "site-down")?.detail).toBe(
+      "GET /data/site/meta.json returned HTTP 503."
+    );
+  });
+
   it("bundles urgent findings and check warnings into one daily message", async () => {
     const t = setup(healthyStatus(), { siteOk: false });
     t.setChecks({

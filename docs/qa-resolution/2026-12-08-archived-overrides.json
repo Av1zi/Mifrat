@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-08",
+  "catalog_commit": "0daaea94bd02c9ddc4e0422cae04f8f3e35fbbcc",
+  "reason": "The listing lifecycle confirms four corrections are inactive, and two corrections are already supplied by current sources.",
+  "entries": {
+    "model:cpu:265-tray": {
+      "values": {
+        "generation": "Ultra Series 2"
+      },
+      "listing_keys": [
+        "tms:C265T",
+        "1pc:189656"
+      ],
+      "evidence": {
+        "last_seen": {
+          "tms:C265T": "2026-11-29",
+          "1pc:189656": "2026-11-23"
+        },
+        "gone_after": {
+          "tms:C265T": "2026-12-03",
+          "1pc:189656": "2026-11-26"
+        }
+      }
+    },
+    "model:psu:a0f4-afg-mpm": {
+      "values": {
+        "wattage_w": 1000
+      },
+      "evidence": {
+        "last_seen": {
+          "1pc:222870": "2026-12-02"
+        },
+        "gone_after": {
+          "1pc:222870": "2026-12-06"
+        }
+      }
+    },
+    "model:storage:c715-cras-512gb-nvme": {
+      "values": {
+        "form_factor": "M.2-2280"
+      },
+      "evidence": {
+        "last_seen": {
+          "1pc:222843": "2026-12-02"
+        },
+        "gone_after": {
+          "1pc:222843": "2026-12-04"
+        }
+      }
+    },
+    "model:storage:hdwt860uzsva-s300-6000gb-sata": {
+      "values": {
+        "form_factor": "3.5\""
+      },
+      "evidence": {
+        "last_seen": {
+          "ivory:153016": "2026-11-30"
+        },
+        "gone_after": {
+          "ivory:153016": "2026-12-07"
+        }
+      }
+    },
+    "model:storage:mz-v9v1t0bw-1000gb": {
+      "values": {
+        "form_factor": "M.2-2280"
+      },
+      "listing_keys": [
+        "1pc:222849"
+      ],
+      "evidence": {
+        "listing_key": "1pc:222849",
+        "manufacturer_part_number": "MZ-V9V1T0BW",
+        "current_product_id": "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "current_value": "M.2-2280",
+        "current_source": "vendor"
+      }
+    },
+    "model:case:1x120mm-2x200mm-500-haf-mid-tower-white": {
+      "values": {
+        "color": "White"
+      },
+      "evidence": {
+        "manufacturer_part_number": "H500-WGNN-S00",
+        "verified_value_without_override": "White"
+      }
+    }
+  }
+}

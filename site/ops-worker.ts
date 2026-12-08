@@ -219,16 +219,25 @@ export async function latestNormalizeRun(env: OpsEnv, fetcher: typeof fetch): Pr
 
 async function liveFacts(env: OpsEnv, fetcher: typeof fetch): Promise<LiveFacts> {
   const facts: LiveFacts = { abuseHits: takeAbuseHits() };
-  // The public site, over the network: the same path a visitor takes.
+  // Check the public catalog route instead of reading the packaged asset.
+  const probePath = "/data/site/meta.json";
+  facts.siteOk = false;
+  facts.siteProbeFailure = `GET ${probePath} did not return a response.`;
   try {
-    const res = await fetcher(`${origin(env)}/data/site/meta.json`, { cf: { cacheTtl: 0 } } as RequestInit);
-    facts.siteOk = res.ok;
-    if (res.ok) {
-      const meta = (await res.json()) as { generated_at?: string };
-      facts.deployedCatalogAt = meta.generated_at ?? null;
+    const response = await fetcher(`${origin(env)}${probePath}`, { cf: { cacheTtl: 0 } } as RequestInit);
+    if (response.status === 200) {
+      facts.siteProbeFailure = `GET ${probePath} returned invalid catalog metadata.`;
+      const meta = (await response.json()) as { generated_at?: string } | null;
+      if (typeof meta?.generated_at === "string" && Number.isFinite(Date.parse(meta.generated_at))) {
+        facts.siteOk = true;
+        facts.siteProbeFailure = undefined;
+        facts.deployedCatalogAt = meta.generated_at;
+      }
+    } else {
+      facts.siteProbeFailure = `GET ${probePath} returned HTTP ${response.status}.`;
     }
   } catch {
-    facts.siteOk = false;
+    // Keep the failure detail from the stage that could not complete.
   }
   facts.normalizeRun = await latestNormalizeRun(env, fetcher);
   if (env.LISTS_DB) {

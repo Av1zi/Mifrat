@@ -305,7 +305,7 @@
       }
     },
     {
-      "product_id": "model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb",
+      "product_id": "model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb",
       "category": "gpu",
       "name": "ASUS GeForce RTX 5070 12GB OC",
       "_pins": "GPU chipset canonical form. The board rule for chipset used to reject every multi-word GPU chip, which was 87% of the catalogue. Re-pinned 2026-10-21 to a 3-vendor product (1PC/Ivory/TMS): the previous pins, MSI mpn:gpu:4711377303927 and then mpn:gpu:4711377308175, left the catalogue when their only listings (1PC sold out, then ivory:135057 / 1pc:203118 delisted) disappeared.",
@@ -317,7 +317,8 @@
       "anchors": {
         "ids": [
           "model:gpu:5070-dual-gddr7-geforce-oc-rtx-12gb",
-          "mpn:gpu:90yv0m17m0na00"
+          "mpn:gpu:90yv0m17m0na00",
+          "model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb"
         ],
         "listing_keys": [
           "1pc:205344",

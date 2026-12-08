@@ -36,12 +36,11 @@
     "model:cpu:265f": [
       "ksp:368564"
     ],
-    "model:cpu:265-tray": [
-      "tms:C265T",
-      "1pc:189656"
+    "model:cpu:14900kf": [
+      "ivory:80279"
     ],
-    "model:storage:mz-v9v1t0bw-1000gb": [
-      "1pc:222849"
+    "model:storage:wd60efpx-6000gb-sata": [
+      "ivory:75806"
     ]
   },
   "products": {
@@ -130,9 +129,6 @@
     "model:psu:85f4-afg-c3b0cnp-mpm": {
       "wattage_w": 850
     },
-    "model:psu:a0f4-afg-mpm": {
-      "wattage_w": 1000
-    },
     "model:psu:gme1000gm-gp-ice-pg5": {
       "wattage_w": 1000
     },
@@ -166,14 +162,8 @@
     "model:storage:4tb-hdd-hdwt840uzsva-s300-smr-surveillance-4000gb": {
       "form_factor": "3.5\""
     },
-    "model:storage:hdwt860uzsva-s300-6000gb-sata": {
-      "form_factor": "3.5\""
-    },
     "model:storage:skyhawq-st8000vx010-surveillance-8000gb-sata": {
       "form_factor": "3.5\""
-    },
-    "model:storage:c715-cras-512gb-nvme": {
-      "form_factor": "M.2-2280"
     },
     "model:motherboard:b760bkb-d5-terminator-wifi-miniitx": {
       "socket": "LGA1700"
@@ -444,9 +434,6 @@
     "model:storage:256gr-ault-su680-su680-256gb-sata": {
       "form_factor": "2.5\""
     },
-    "model:storage:mz-v9v1t0bw-1000gb": {
-      "form_factor": "M.2-2280"
-    },
     "model:case:01-c-fd-pop-pos1m-silent-black": {
       "mb_form_factors": [
         "Micro ATX",
@@ -463,9 +450,6 @@
         "1 x USB 3.2 Gen 2 Type-C"
       ]
     },
-    "model:case:1x120mm-2x200mm-500-haf-mid-tower-white": {
-      "color": "White"
-    },
     "model:psu:20th-3000t3-gaming-rog-thor-3000w": {
       "efficiency": "80+ Titanium"
     },
@@ -474,9 +458,6 @@
       "base_clock_ghz": 4.2
     },
     "model:cpu:265": {
-      "generation": "Ultra Series 2"
-    },
-    "model:cpu:265-tray": {
       "generation": "Ultra Series 2"
     },
     "model:cpu:265f": {
@@ -529,7 +510,9 @@
       "form_factor": "3.5\""
     },
     "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black": {
-      "led": "ARGB"
+      "led": "ARGB",
+      "rpm_min": 600,
+      "rpm_max": 2000
     },
     "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb": {
       "dp_outputs": {
