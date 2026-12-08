@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "reviews": [
+    {
+      "id": "xf7-x-j20",
+      "category": "case_fan",
+      "relation": "mixed_group",
+      "critical": true,
+      "reason": "The XF7 ARGB and X-J20 38 mm fan titles give different physical models under one shared code.",
+      "listings": [
+        {"key": "1pc:184587", "title_has": "XF7"},
+        {"key": "tms:X-FAN-1IN1-B", "title_has": "X-J20"}
+      ]
+    },
+    {
+      "id": "cx300-white",
+      "category": "case",
+      "relation": "possible_duplicate",
+      "reason": "Both list a white Antec CX300 ARGB. Verify the two printed codes and included fans.",
+      "listings": [
+        {"key": "tms:CX300ARGB-W", "title_has": "CX300"},
+        {"key": "yahav:9573", "title_has": "CX300"}
+      ]
+    },
+    {
+      "id": "2800x-black",
+      "category": "case",
+      "relation": "possible_duplicate",
+      "reason": "Matching Corsair 2800X RS-R ARGB Black descriptions. Only Ivory states CC-9011347-WW.",
+      "listings": [
+        {"key": "ivory:176272", "title_has": "2800X", "mpn": "CC-9011347-WW"},
+        {"key": "1pc:221842", "title_has": "2800X"}
+      ]
+    },
+    {
+      "id": "2800x-white",
+      "category": "case",
+      "relation": "possible_duplicate",
+      "reason": "Matching Corsair 2800X RS-R ARGB White descriptions. Only Ivory states CC-9011348-WW.",
+      "listings": [
+        {"key": "ivory:176278", "title_has": "2800X", "mpn": "CC-9011348-WW"},
+        {"key": "1pc:221844", "title_has": "2800X"}
+      ]
+    },
+    {
+      "id": "prime-9070-xt-oc",
+      "category": "gpu",
+      "relation": "possible_duplicate",
+      "reason": "Yahav's PRIME-RX9070XT-O16G may match 90YV0L71-M0NA00. The 1PC offer in the latter group omits XT in its title.",
+      "listings": [
+        {"key": "yahav:10443", "title_has": "9070 XT"},
+        {"key": "tms:90YV0L71-M0NA00", "title_has": "9070 XT", "mpn": "90YV0L71-M0NA00"}
+      ]
+    }
+  ]
+}

@@ -320,6 +320,32 @@ def _schema_value(field: str, category: str | None, stated):
     return stated
 
 
+def _independent_sources(claims: list[tuple[str, str]]) -> set[str]:
+    """Count connected groups of vendors and known common origins."""
+    groups: list[tuple[set[str], set[str]]] = []
+    for vendor, origin in claims:
+        vendors, origins = {vendor}, {origin} if origin else set()
+        retained = []
+        for group_vendors, group_origins in groups:
+            if vendors & group_vendors or origins & group_origins:
+                vendors |= group_vendors
+                origins |= group_origins
+            else:
+                retained.append((group_vendors, group_origins))
+        groups = [*retained, (vendors, origins)]
+    return {"/".join(sorted(vendors)) for vendors, _ in groups}
+
+
+def _title_origin(listing: dict) -> str:
+    # An explicit supplier origin is stronger than inference from a long
+    # verbatim title. Short model names recur independently.
+    meta = listing.get("vendor_meta") or {}
+    if origin := meta.get("supplier_statement_id"):
+        return f"supplier:{origin}"
+    title = " ".join(str(listing.get("title_raw") or "").casefold().split())
+    return f"title:{title}" if len(title) >= 40 and len(title.split()) >= 6 else ""
+
+
 def apply_title_witness(category: str | None, specs: dict, sources: dict,
                         listing_facts: list[tuple[dict, dict]],
                         facts: dict, only: set[str] | None = None
@@ -340,11 +366,13 @@ def apply_title_witness(category: str | None, specs: dict, sources: dict,
             continue
         shipped = specs.get(field)
         stated_by: dict[str, set] = {}  # vendor -> stated values
+        title_claims = []
         for listing, _ in listing_facts:
             values = reader(str(listing.get("title_raw") or ""))
             if values:
                 vendor = str(listing.get("vendor_id") or listing.get("listing_key") or "")
                 stated_by.setdefault(vendor, set()).update(values)
+                title_claims.append((vendor, _title_origin(listing), values))
         stated = set().union(*stated_by.values()) if stated_by else set()
         if not stated or shipped is None:
             continue
@@ -357,21 +385,25 @@ def apply_title_witness(category: str | None, specs: dict, sources: dict,
         # Contradicted. Who stands behind each stated alternative?
         support: dict = {}
         for value in stated:
-            backers: set[str] = set()
-            for vendor, values in stated_by.items():
-                if value in values and not any(_agrees(field, key, shipped, v) for v in values):
-                    backers.add(f"vendor:{vendor}")
+            claims: list[tuple[str, str]] = []
+            for vendor, origin, values in title_claims:
+                if value in values and not any(_agrees(field, key, shipped, v) for v in stated_by[vendor]):
+                    claims.append((f"vendor:{vendor}", origin))
             for listing, own in listing_facts:
                 vendor = str(listing.get("vendor_id") or "")
                 for fact in own.get(field) or []:
                     if fact.tier == TIER_VENDOR and fact.value is not None and _agrees(
                             field, key, fact.value, value):
-                        backers.add(f"vendor:{vendor}")
+                        origin = (fact.evidence or {}).get("supplier_origin") or _title_origin(listing)
+                        claims.append((f"vendor:{vendor}", origin))
             for fact in facts.get(field) or []:
                 if fact.tier <= TIER_CATALOG and fact.value is not None and _agrees(
                         field, key, fact.value, value):
-                    backers.add(fact.tier_name)
-            support[value] = backers
+                    evidence = fact.evidence or {}
+                    if evidence.get("scope") == "shared_variants":
+                        continue
+                    claims.append((fact.tier_name, evidence.get("origin") or ""))
+            support[value] = _independent_sources(claims)
         ranked = sorted(support.items(), key=lambda item: (-len(item[1]), str(item[0])))
         best, backers = ranked[0]
         unique = len(ranked) == 1 or len(ranked[1][1]) < len(backers)

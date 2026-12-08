@@ -362,6 +362,9 @@ export function evaluate(status: OpsStatus, now: Date, live: LiveFacts = {}): Fi
       });
     }
   }
+  for (const qa of status.catalog.qa_summary?.critical ?? []) {
+    findings.push({ key: `qa:${qa.key}`, severity: "high", title: qa.title, detail: qa.detail });
+  }
   findings.push(...checkFindings(live.checks));
 
   if (live.abuseHits != null && live.abuseHits >= ABUSE_THRESHOLD) {

@@ -585,11 +585,11 @@ STORAGE = (
     _f("interface", "str", filterable=True, group="storage",
        aliases=("interface", "connection_interface"), he="ממשק", en="Interface"),
     _f("nvme", "bool", filterable=True, group="storage", aliases=("nvme", "nvme_flag"),
-       he="NVMe", en="NVMe"),
+       he="NVMe", en="NVMe", unless=(("form_factor", ("External",)),)),
     # PCIe generation exists only on NVMe drives; a SATA SSD has none.
     _f("pcie_gen", "int", lo=1, hi=6, filterable=True, group="storage",
        aliases=("pcie_gen",), he="דור PCIe", en="PCIe Gen",
-       when=(("nvme", (True,)),)),
+       when=(("nvme", (True,)),), unless=(("form_factor", ("External",)),)),
     _f("cache_mb", "int", lo=0, hi=16384, group="storage", aliases=("cache_mb", "cache", "dram_cache"),
        he="מטמון (MB)", en="Cache (MB)"),
     # Spindle speed: a spinning disk fact (an SSD has no platters).

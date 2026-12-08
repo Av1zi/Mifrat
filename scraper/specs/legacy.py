@@ -30,6 +30,7 @@ import re
 
 from . import schema
 from .derive import derived_extras
+from .values import m2_slot_count
 
 _YES = "Yes"
 _NO = "No"
@@ -117,26 +118,8 @@ def _legacy_shapes(category: str | None, specs: dict) -> dict:
         out["maximum_video_card_length"] = f"{int(specs['max_gpu_length_mm'])}mm"
     if specs.get("volume_l") is not None:
         out["external_volume"] = f"{specs['volume_l']}L"
-    if specs.get("m2_slots"):
-        # Legacy key was the slot COUNT; the schema keeps the slot list
-        # ("M.2 x3" or a bare count like "3"). Read the count out of the first
-        # entry instead of counting the array: counting turned every
-        # one-element list such as ["3"] into 1, which re-ingested as a
-        # phantom "3 vs 1" conflict on every board.
-        entries = (specs["m2_slots"] if isinstance(specs["m2_slots"], list)
-                   else [specs["m2_slots"]])
-        count = None
-        for entry in entries:
-            text = str(entry)
-            match = re.search(r"x\s*(\d+)", text, re.I)
-            if match:
-                count = int(match.group(1))
-                break
-            match = re.match(r"\s*(\d+)\b", text)
-            if match and int(match.group(1)) <= 24:
-                count = int(match.group(1))
-                break
-        out["m2_slots"] = count if count is not None else len(entries)
+    if (count := m2_slot_count(specs.get("m2_slots"))) is not None:
+        out["m2_slots"] = count
     if specs.get("radiator_support"):
         rack = _rack_max(specs["radiator_support"])
         if rack:
@@ -187,6 +170,7 @@ def to_attributes(category: str | None, specs: dict,
     if specs.get("part_numbers"):
         attributes.setdefault("mpn", str(specs["part_numbers"][0]))
 
+    attributes.pop("m2_slots", None)
     attributes.update(_legacy_shapes(category, specs))
     attributes.update(derived_extras(category, specs))
 

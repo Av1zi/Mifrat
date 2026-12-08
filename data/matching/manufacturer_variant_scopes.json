@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "entries": {
+    "https://www.coolermaster.com/en-global/products/haf-500.html": {
+      "keys": [
+        "H500KGNNS00",
+        "H500WGNNS00"
+      ],
+      "shared_fields": {
+        "type": {
+          "label": "Size",
+          "raw": "Mid Tower",
+          "value": "Mid Tower"
+        },
+        "mb_form_factors": {
+          "label": "Motherboard Support",
+          "raw": "ITX, M-ATX, ATX, SSI CEB, E-ATX",
+          "value": [
+            "Mini ITX",
+            "Micro ATX",
+            "ATX",
+            "E-ATX"
+          ]
+        },
+        "max_gpu_length_mm": {
+          "label": "Clearance - GFX",
+          "raw": "410 mm",
+          "unit": "mm",
+          "value": 410
+        },
+        "max_cooler_height_mm": {
+          "label": "Clearance - CPU Cooler",
+          "raw": "167 mm",
+          "unit": "mm",
+          "value": 167
+        },
+        "side_panel": {
+          "label": "Materials - Left Side Panel",
+          "raw": "Tempered Glass, Steel",
+          "value": "Windowed"
+        },
+        "expansion_slots": {
+          "label": "Expansion Slots",
+          "raw": "7",
+          "value": "7"
+        },
+        "front_usb": {
+          "label": "I/O Panel - USB Ports",
+          "raw": "2x USB 3.2 Gen 1, 1x USB 3.2 Gen 2 Type-C",
+          "value": [
+            "USB 3.2",
+            "USB 3.0",
+            "USB Type-C"
+          ]
+        },
+        "drive_bays_25": {
+          "label": "2.5-inch Drive Bays",
+          "raw": "2",
+          "value": 2
+        },
+        "dimensions_mm": {
+          "label": "Dimensions (L x W x H)",
+          "raw": "516 x 224 x 510 mm, including protrusions",
+          "value": "W=224 H=510 D=516mm"
+        },
+        "radiator_support": {
+          "label": "Radiator Support - Top",
+          "raw": "120 / 140 / 240 / 280 / 360 mm",
+          "value": {
+            "120 mm": 1,
+            "140 mm": 1,
+            "240 mm": 1,
+            "280 mm": 1,
+            "360 mm": 1
+          }
+        },
+        "fan_front": {
+          "label": "Fan Support - Front",
+          "raw": "3x 120 mm / 2x 140 mm / 2x 200 mm",
+          "value": "3 x 120 mm, 2 x 140 mm, 2 x 200 mm"
+        },
+        "fan_top": {
+          "label": "Fan Support - Top",
+          "raw": "3x 120 mm / 2x 140 mm / 2x 200 mm",
+          "value": "3 x 120 mm, 2 x 140 mm, 2 x 200 mm"
+        },
+        "fan_rear": {
+          "label": "Fan Support - Rear",
+          "raw": "1x 120 mm",
+          "value": "1 x 120 mm"
+        },
+        "lighting": {
+          "label": "Pre-installed Fans - Front",
+          "raw": "2x 200 mm ARGB fans",
+          "value": "ARGB"
+        }
+      }
+    }
+  }
+}

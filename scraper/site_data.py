@@ -51,6 +51,7 @@ except ImportError:
     from image_score import blocklist as _image_blocklist  # type: ignore[no-redef]
 
 try:
+    from scraper import qa_reporting
     from scraper.specs.report import case_id as qa_case_id
     from scraper.specs.report import qa_cases as spec_qa_cases
 except ImportError:
@@ -59,6 +60,7 @@ except ImportError:
     # site_data loads as a top-level module): import via the top-level
     # `specs` package instead. A bare relative `from .specs...` breaks that
     # path with "attempted relative import with no known parent package".
+    import qa_reporting  # type: ignore[no-redef]
     from specs.report import case_id as qa_case_id
     from specs.report import qa_cases as spec_qa_cases
 
@@ -79,6 +81,7 @@ PUBLIC_OPEN_CAP_PER_KIND = {
     "packaging_conflict": 3,
     "variant_conflict": 3,
     "identity_merge": 3,
+    "identity_review": 3,
     "duplicate_vendor": 3,
     "split_candidate": 3,
     "core_gap": 3,
@@ -762,6 +765,7 @@ def _trim_spec_report(report: dict) -> dict:
                 "filled": percent,
                 "null": round(slot.get("null", products - slot.get("filled", 0))
                               * 100 / products),
+                "inapplicable": round(slot.get("inapplicable", 0) * 100 / products),
                 "tier0": round(slot.get("tier0", 0) * 100 / products),
                 "sources": dict(slot.get("source_distribution") or {}),
                 "unknown_reasons": dict(slot.get("unknown_reasons") or {}),
@@ -817,7 +821,13 @@ def _trim_spec_report(report: dict) -> dict:
             "schema_misses": len(misses),
         },
         "invalid_reasons": invalid_reasons,
-        "conflicts": (report.get("conflicts") or [])[:500],
+        "conflicts": [
+            {**row, **{side: {k: v for k, v in row[side].items()
+                              if k != "listing_key" and not
+                              (k == "evidence" and (v.get("match_method") == "projection" or "raw" in v))}
+                       for side in ("kept", "dropped") if isinstance(row.get(side), dict)}}
+            for row in (report.get("conflicts") or [])[:500]
+        ],
         "issues": (report.get("issues") or [])[:500],
     }
 
@@ -851,96 +861,12 @@ def _cap_open_cases(cases: list[dict], cap: int) -> list[dict]:
     return kept
 
 
-def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
-                    spec_report: dict | None = None,
-                    qa_dismissed: frozenset[str] | None = None) -> dict:
-    """
-    Writes data/site/<category>.json + data/site/meta.json from an
-    already-built catalog dict (as returned by normalize_and_match.build_catalog).
-    Returns the meta dict that was written, mainly so callers can log a
-    summary without re-reading the file.
-
-    `spec_report` (scraper/specs/report.py) adds data/site/spec_report.json —
-    the spec coverage dashboard — and its conflict cases to qa.json.
-    """
-    _DROPPED_REMOTES.clear()
-    if qa_dismissed is None:
-        qa_dismissed = _load_qa_dismissed()
-    qa_dismissed = follow_aliases(qa_dismissed, catalog.get("pid_aliases"))
-    by_category: dict[str, list[dict]] = defaultdict(list)
-
-    for product in catalog["products"]:
-        by_category[site_category(product["category"])].append(_trim_product(product))
-
-    site_dir.mkdir(parents=True, exist_ok=True)
-
-    categories_meta = []
-    cover_overrides = _load_cover_overrides()
-
-    for category, items in by_category.items():
-        items.sort(key=lambda x: (x["min_price"] is None, x["min_price"]))
-
-        out_path = site_dir / f"{category}.json"
-        _write_json_atomic(out_path, items)
-
-        prices = [x["min_price"] for x in items if x["min_price"] is not None]
-        cover_product = _pick_category_cover(category, items, cover_overrides.get(category))
-        categories_meta.append(
-            {
-                "id": category,
-                "count": len(items),
-                "min_price": min(prices) if prices else None,
-                "max_price": max(prices) if prices else None,
-                "cover": _cover_256_path(cover_product.get("image")) if cover_product else None,
-            }
-        )
-
-    categories_meta.sort(key=lambda c: c["id"])
-
-    # Lightweight global lookup (Phase 6): [id, category, min_price,
-    # brand, name] per product (~500KB minified vs ~4.4MB of category
-    # JSON). Powers instant global search (match on id/brand/category/
-    # name without fetching any category file) and build-part resolution
-    # (group wanted ids by category, fetch only those files). Built from
-    # the trimmed rows so min_price matches the site exactly.
-    index_rows: list[list] = []
-    for category, items in by_category.items():
-        for item in items:
-            index_rows.append([
-                item["id"],
-                category,
-                item["min_price"],
-                item.get("brand"),
-                item.get("name"),
-                # Cheapest Eilat price (scraper/eilat.py), null when none.
-                item.get("eilat_min_price"),
-            ])
-    index_rows.sort(key=lambda row: str(row[0]))
-    _write_json_atomic(site_dir / "index.json", index_rows)
-
-    meta = {
-        "vendor_updated_at": snapshot_times(catalog.get("listings", [])),
-        "generated_at": catalog["generated_at"],
-        "skipped_vendors": catalog.get("skipped_vendors", []),
-        "categories": categories_meta,
-        # §3.6: old product id -> surviving id. A bookmarked or saved-build
-        # pid resolves through this map (site/src/state.ts); index.json stays
-        # the search-row list it always was.
-        "pid_aliases": dict(catalog.get("pid_aliases") or {}),
-        # Per-vendor Eilat data state: fresh / stale / partial / missing /
-        # no_store (scraper/eilat.py). The site tells "not sold in Eilat"
-        # from "no data" with it.
-        "eilat": catalog.get("eilat") or {"vendors": {}},
-    }
-
-    if catalog.get("source_revision"):
-        meta["source_revision"] = catalog["source_revision"]
-    _write_json_atomic(site_dir / "meta.json", meta)
-
-    # Public QA list for the #/qa page: duplicate same-vendor listings under
-    # review. Built from the trimmed products (not review_queue.json, which
-    # is never shipped to the site). copy-data.mjs copies the whole
-    # directory, so no script change is needed.
+def collect_qa(catalog: dict, spec_report: dict | None,
+               qa_dismissed: frozenset[str] | None = None,
+               *, decisions: list[dict] | None = None) -> dict:
+    """Collect finalized cases once for operations, the workbench and the site."""
+    ledger = _load_qa_dismissed() if qa_dismissed is None else qa_dismissed
+    qa_dismissed = follow_aliases(ledger, catalog.get("pid_aliases"))
     qa_cases: list[dict] = []
     for product in catalog["products"]:
         dup_vendors = product.get("duplicate_vendors") or []
@@ -1043,7 +969,7 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
                     key: case[key]
                     for key in ("merged_from", "manufacturer_pn", "resolved",
                                 "reason", "moved", "product_ids", "auto_resolved", "resolution",
-                                "packaging_basis")
+                                "packaging_basis", "review_id", "relation")
                     if key in case
                 },
                 "offers": [
@@ -1058,77 +984,129 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
             }
         )
 
-    qa_cases.sort(
-        key=lambda c: (str(c.get("category") or ""), str(c.get("product_id") or ""))
-    )
-
-    # Spec-QA: cross-tier/equal-tier spec conflicts and cross-field drops from
-    # the spec merge (scraper/specs/report.py). Same public page, new kind.
     if spec_report:
-        # A full rebuild carries thousands of representation-level merge
-        # disagreements. The public page is a triage sample (owner decision
-        # 2026-12-03): at most SPEC_CASES_PER_CATEGORY open spec cases per
-        # category, enough to show QA is live without turning the page into
-        # the work queue. Closed cases are always kept so the dismissal ledger
-        # still resolves every active key; the normalizer's full report keeps
-        # every conflict, and spec_report.json keeps the totals plus a bounded
-        # sample of the list.
-        all_spec_cases = spec_qa_cases(spec_report, limit=None, dismissed=qa_dismissed)
-        conflict_cases: dict[str, list[dict]] = {}
-        for case in all_spec_cases:
-            if case.get("kind") == "core_gap":
-                continue
-            conflict_cases.setdefault(str(case.get("category") or ""), []).append(case)
-        for category in sorted(conflict_cases):
-            qa_cases.extend(_cap_open_cases(
-                _prefer_independent(conflict_cases[category]),
-                SPEC_CASES_PER_CATEGORY))
-        qa_cases.extend(_cap_open_cases(
-            [c for c in all_spec_cases if c.get("kind") == "core_gap"],
-            PUBLIC_OPEN_CAP_PER_KIND["core_gap"]))
-        qa_cases.sort(
-            key=lambda c: (str(c.get("category") or ""), str(c.get("product_id") or ""))
-        )
-        _write_json_atomic(site_dir / "spec_report.json", _trim_spec_report(spec_report))
-    # One sampling pass for every remaining kind (identity decisions and the
-    # catalog-built duplicate/naming/deal cases). Spec conflicts were already
-    # capped per category above. Closed history stays in the payload for the
-    # ledger and the workbench; open cases past the cap do not, because the
-    # public page is a triage sample, not the work queue (owner decision
-    # 2026-12-03).
-    capped_cases: list[dict] = []
-    open_by_kind: dict[str, int] = {}
+        qa_cases.extend(spec_qa_cases(spec_report, limit=None, dismissed=qa_dismissed))
     for case in qa_cases:
         if qa_case_id(case) in qa_dismissed:
             case["dismissed"] = True
-        kind = str(case.get("kind") or "")
-        closed = (case.get("dismissed") or case.get("fixed")
-                  or case.get("auto_resolved"))
-        if kind != "spec_conflict" and not closed:
-            cap = PUBLIC_OPEN_CAP_PER_KIND.get(kind, 1)
-            if open_by_kind.get(kind, 0) >= cap:
-                continue
-            open_by_kind[kind] = open_by_kind.get(kind, 0) + 1
-        capped_cases.append(case)
-    qa_cases = capped_cases
-    # Per-kind totals for the page's filter buttons: exactly the open cases
-    # this run renders. Hidden work is intentionally not advertised here;
-    # counting only identity kinds made "duplicate_vendor (1)" sit over 80
-    # rendered cases (2026-11-13).
-    kind_counts: dict[str, int] = {}
+    qa_cases = qa_reporting.distinct_cases(qa_cases)
+
+    checked = qa_reporting.reconcile(qa_cases, spec_report or {}, catalog, decisions or [])
+    # Preserve closed history and give each category its own open spec sample.
+    spec_by_category: dict[str, list[dict]] = defaultdict(list)
+    other_by_kind: dict[str, list[dict]] = defaultdict(list)
     for case in qa_cases:
-        if case.get("dismissed") or case.get("fixed") or case.get("auto_resolved"):
-            continue
-        kind_counts[case["kind"]] = kind_counts.get(case["kind"], 0) + 1
-    _write_json_atomic(
-        site_dir / "qa.json",
-        {
-            "generated_at": catalog["generated_at"],
-            "cases": qa_cases,
-            # Open cases of each kind among the rendered sample.
-            "identity_counts": kind_counts,
-        },
-    )
+        if case["kind"] == "spec_conflict":
+            spec_by_category[str(case.get("category") or "")].append(case)
+        else:
+            other_by_kind[case["kind"]].append(case)
+    sampled = []
+    for group in spec_by_category.values():
+        sampled.extend(_cap_open_cases(_prefer_independent(group), SPEC_CASES_PER_CATEGORY))
+    for kind, group in other_by_kind.items():
+        sampled.extend(_cap_open_cases(group, PUBLIC_OPEN_CAP_PER_KIND.get(kind, 1)))
+    sampled.sort(key=qa_reporting.case_order)
+    counts = qa_reporting.open_counts(sampled)
+    return {
+        "cases": qa_cases,
+        "reviews": checked,
+        "summary": qa_reporting.summarize(qa_cases, counts, spec_report or {}, checked),
+        "sample": {"generated_at": catalog["generated_at"], "cases": sampled,
+                   "identity_counts": counts,
+                   "open_caps": {"spec_conflict_per_category": SPEC_CASES_PER_CATEGORY,
+                                 "by_kind": PUBLIC_OPEN_CAP_PER_KIND, "default": 1}},
+    }
+
+
+def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
+                    spec_report: dict | None = None,
+                    qa_dismissed: frozenset[str] | None = None,
+                    *, qa_result: dict | None = None) -> dict:
+    """
+    Writes data/site/<category>.json + data/site/meta.json from an
+    already-built catalog dict (as returned by normalize_and_match.build_catalog).
+    Returns the meta dict that was written, mainly so callers can log a
+    summary without re-reading the file.
+
+    `spec_report` (scraper/specs/report.py) adds data/site/spec_report.json —
+    the spec coverage dashboard — and its conflict cases to qa.json.
+    """
+    _DROPPED_REMOTES.clear()
+    by_category: dict[str, list[dict]] = defaultdict(list)
+
+    for product in catalog["products"]:
+        by_category[site_category(product["category"])].append(_trim_product(product))
+
+    site_dir.mkdir(parents=True, exist_ok=True)
+
+    categories_meta = []
+    cover_overrides = _load_cover_overrides()
+
+    for category, items in by_category.items():
+        items.sort(key=lambda x: (x["min_price"] is None, x["min_price"]))
+
+        out_path = site_dir / f"{category}.json"
+        _write_json_atomic(out_path, items)
+
+        prices = [x["min_price"] for x in items if x["min_price"] is not None]
+        cover_product = _pick_category_cover(category, items, cover_overrides.get(category))
+        categories_meta.append(
+            {
+                "id": category,
+                "count": len(items),
+                "min_price": min(prices) if prices else None,
+                "max_price": max(prices) if prices else None,
+                "cover": _cover_256_path(cover_product.get("image")) if cover_product else None,
+            }
+        )
+
+    categories_meta.sort(key=lambda c: c["id"])
+
+    # Lightweight global lookup (Phase 6): [id, category, min_price,
+    # brand, name] per product (~500KB minified vs ~4.4MB of category
+    # JSON). Powers instant global search (match on id/brand/category/
+    # name without fetching any category file) and build-part resolution
+    # (group wanted ids by category, fetch only those files). Built from
+    # the trimmed rows so min_price matches the site exactly.
+    index_rows: list[list] = []
+    for category, items in by_category.items():
+        for item in items:
+            index_rows.append([
+                item["id"],
+                category,
+                item["min_price"],
+                item.get("brand"),
+                item.get("name"),
+                # Cheapest Eilat price (scraper/eilat.py), null when none.
+                item.get("eilat_min_price"),
+            ])
+    index_rows.sort(key=lambda row: str(row[0]))
+    _write_json_atomic(site_dir / "index.json", index_rows)
+
+    meta = {
+        "vendor_updated_at": snapshot_times(catalog.get("listings", [])),
+        "generated_at": catalog["generated_at"],
+        "skipped_vendors": catalog.get("skipped_vendors", []),
+        "categories": categories_meta,
+        # §3.6: old product id -> surviving id. A bookmarked or saved-build
+        # pid resolves through this map (site/src/state.ts); index.json stays
+        # the search-row list it always was.
+        "pid_aliases": dict(catalog.get("pid_aliases") or {}),
+        # Per-vendor Eilat data state: fresh / stale / partial / missing /
+        # no_store (scraper/eilat.py). The site tells "not sold in Eilat"
+        # from "no data" with it.
+        "eilat": catalog.get("eilat") or {"vendors": {}},
+    }
+
+    if catalog.get("source_revision"):
+        meta["source_revision"] = catalog["source_revision"]
+    _write_json_atomic(site_dir / "meta.json", meta)
+
+    if qa_result is None:
+        qa_result = collect_qa(catalog, spec_report, qa_dismissed)
+    _write_json_atomic(site_dir / "qa.json", qa_result["sample"])
+    if spec_report:
+        _write_json_atomic(site_dir / "spec_report.json", _trim_spec_report(spec_report))
 
     # Categories that existed before this run but no longer do (e.g. a
     # category emptied out) would otherwise leave a stale, orphaned file

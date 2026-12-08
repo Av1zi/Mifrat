@@ -44,6 +44,13 @@ on:
       - 'scraper/normalize_and_match.py'
       - 'scraper/matching.py'
       - 'scraper/site_data.py'
+      - 'scraper/qa_reporting.py'
+      - 'scraper/qa_metrics.py'
+      - 'data/matching/spec_audits.json'
+      - 'data/matching/manufacturer_variant_scopes.json'
+      - 'scraper/identity_review.py'
+      - 'data/matching/identity_review.json'
+      - 'data/matching/qa_dismissal_evidence.json'
       - 'scripts/check_image_files.py'
   workflow_run:
     # Fires when scrape-cloud.yml finishes, success or failure — one

@@ -331,6 +331,50 @@ def parse_range(value) -> tuple[float, float] | None:
     return None
 
 
+# A slot count is an integer under a count label, or a quantity attached
+# directly to M.2. PCIe generations, lane widths and drive lengths are not counts.
+_M2_NUMBER = re.compile(r"^\s*(\d{1,2}(?:\s*\+\s*\d{1,2})*)\s*(?:\(|$)")
+_M2_SLOT_COUNT_LABEL = re.compile(r"^\s*(?:(\d{1,2})\s+(?:slots?|חריצים|חריצי|חריץ)\b|חריץ\s+אחד\b)", re.I)
+_M2_LEADING_QUANTITY = re.compile(r"^\s*(\d{1,2})\s*[x×]\s*M\.?2\b", re.I)
+_M2_TRAILING_QUANTITY = re.compile(r"^\s*M\.?2\s*[x×]\s*(\d{1,2})(?![\w.])", re.I)
+_M2_SLOT_TYPE = re.compile(r"^\s*(PCIe\s*\d\.\d|SATA)\b", re.I)
+
+
+def m2_slot_count(value) -> int | None:
+    """Project a labelled total, an explicit sum or disjoint counted slot types."""
+    entries = value if isinstance(value, (list, tuple)) else [value]
+    explicit_totals = set()
+    typed_slots = {}
+    for entry in entries:
+        cell = str(entry).strip()
+        if match := _M2_NUMBER.match(cell):
+            parts = [int(part) for part in match[1].split("+")]
+            explicit_totals.add(sum(parts))
+        elif match := _M2_SLOT_COUNT_LABEL.match(cell):
+            explicit_totals.add(int(match[1] or 1))
+        elif match := _M2_TRAILING_QUANTITY.match(cell):
+            explicit_totals.add(int(match[1]))
+        elif match := _M2_LEADING_QUANTITY.match(cell):
+            slot_type = _M2_SLOT_TYPE.match(cell[match.end():])
+            kind = "".join(slot_type[1].lower().split()) if slot_type else ""
+            typed_slots[cell.casefold()] = (kind, int(match[1]))
+    kinds = {kind for kind, _ in typed_slots.values() if kind}
+    if len(typed_slots) > 1 and len(kinds) != len(typed_slots):
+        return None
+    typed_total = sum(count for _, count in typed_slots.values())
+    if len(explicit_totals) > 1:
+        return None
+    if explicit_totals:
+        result = next(iter(explicit_totals))
+        if typed_total > result:
+            return None
+    elif typed_slots:
+        result = typed_total
+    else:
+        return None
+    return result if 0 <= result <= 24 else None
+
+
 def coerce(field: FieldSpec, value, category: str | None = None):
     """Convert `value` to the field's declared type, applying canonical
     forms and enum checks. Raises InvalidValue so callers drop + count."""

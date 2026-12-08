@@ -23,13 +23,16 @@ Order inside the product pass matters and is deliberate:
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
+from dataclasses import replace
 
-from . import legacy
+from . import legacy, schema
 from . import text as text_module
 from . import witness
 from .derive import infer_specs
-from .merge import TIER_REFERENCE, Fact, merge_facts
+from .merge import TIER_REFERENCE, Fact, _fact_payload, merge_facts, same_value
 from .resolvers import reference, title_parse, vendor_struct, weak_vendor
 from .validate import cross_check, fill_derived, revalidate_derived
 
@@ -188,6 +191,30 @@ def _identity_uncertain(product: dict) -> bool:
     return bool(product.get("identity_uncertain"))
 
 
+def _listing_evidence(fact: Fact, listing: dict, field: str, unit) -> Fact:
+    key = listing.get("listing_key")
+    evidence = fact.evidence
+    if evidence:
+        origin = f"{key}:{fact.source}"
+        claim = {"origin": origin, "source_url": listing.get("url"), "meaning": field,
+                 "unit": unit, "listed_mpn": listing.get("mpn"), **evidence}
+        content = [claim.get("label"), claim.get("raw"), fact.value, origin]
+        claim["fingerprint"] = hashlib.sha256(
+            json.dumps(content, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+        evidence = claim
+    return replace(fact, listing_key=key, evidence=evidence)
+
+
+def _projection_evidence(fact: Fact, inputs: list[Fact], field: str) -> Fact:
+    # Keep the matching bridge's rank. Its input observations remain the
+    # witnesses, even if matching reformatted or combined their values.
+    seen = [claim for claim in inputs if claim.listing_key]
+    linked = [claim for claim in seen if same_value(claim.value, fact.value, field=field)]
+    evidence = {"match_method": "projection",
+                "inputs": [_fact_payload(claim) for claim in linked or seen]}
+    return replace(fact, evidence=evidence)
+
+
 def build_product_specs(products: list[dict], listings: list[dict] | None = None,
                         *, report=None, verbose: bool = True) -> dict:
     """Merge and validate specs for every product (mutates `products`)."""
@@ -208,11 +235,16 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
     for product in products:
         category = product.get("category")
         facts: dict[str, list[Fact]] = {}
+        fields = schema.field_map(category)
 
         label_gaps: dict[str, int] = {}
         per_listing: list[tuple[dict, dict[str, list[Fact]]]] = []
         for listing in by_product.get(str(product.get("product_id")), []):
             own = listing_facts(category, listing, gaps=label_gaps)
+            if listing.get("listing_key"):
+                own = {key: [_listing_evidence(fact, listing, key, fields[key].unit)
+                             for fact in observations]
+                       for key, observations in own.items()}
             per_listing.append((listing, own))
             for key, value in own.items():
                 facts.setdefault(key, []).extend(value)
@@ -221,7 +253,8 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
         # model, mpn, accessory_type, product-level merges).
         for key, value in vendor_struct.ingest_computed_attributes(
                 category, product.get("attributes")).items():
-            facts.setdefault(key, []).extend(value)
+            inputs = facts.setdefault(key, [])
+            inputs.extend([_projection_evidence(fact, inputs, key) for fact in value])
 
         provisional = merge_facts(category, facts).specs
         offers = by_product.get(str(product.get("product_id")), [])
@@ -331,6 +364,10 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
                        "name": (reference_row or {}).get("name")},
             issues=issues,
             identity_uncertain=_identity_uncertain(product),
+            selected_evidence={field: _fact_payload(fact) for field, fact in merged.selected.items()
+                               if fact.evidence and fact.evidence.get("match_method") != "projection"
+                               and merged.sources.get(field) == fact.tier_name
+                               and same_value(merged.specs.get(field), fact.value, field=field)},
             label_gaps=[{"label": label, "count": count} for label, count
                         in sorted(label_gaps.items(), key=lambda item: -item[1])],
         )

@@ -112,10 +112,14 @@ class InvalidFact:
     tier: str
     source: str
     reason: str
+    listing_key: str | None = None
+    evidence: dict | None = None
 
     def as_dict(self) -> dict:
         return {"field": self.field, "value": self.value, "tier": self.tier,
-                "source": self.source, "reason": self.reason}
+                "source": self.source, "reason": self.reason,
+                **({"listing_key": self.listing_key} if self.listing_key else {}),
+                **({"evidence": self.evidence} if self.evidence else {})}
 
 
 @dataclass
@@ -124,6 +128,7 @@ class MergeResult:
     sources: dict[str, str] = _dc_field(default_factory=dict)
     conflicts: list[Conflict] = _dc_field(default_factory=list)
     invalid: list[InvalidFact] = _dc_field(default_factory=list)
+    selected: dict[str, Fact] = _dc_field(default_factory=dict)
 
     def conflicts_as_dicts(self) -> list[dict]:
         return [c.as_dict() for c in self.conflicts]
@@ -183,6 +188,8 @@ def model_number_preference(fact: "Fact") -> int:
 def _fact_payload(fact: Fact) -> dict:
     payload = {"value": fact.value, "tier": fact.tier_name,
                "rank": fact.tier, "source": fact.source}
+    if fact.listing_key is not None:
+        payload["listing_key"] = fact.listing_key
     if fact.evidence is not None:
         payload["evidence"] = fact.evidence
     return payload
@@ -270,7 +277,8 @@ def merge_facts(category: str | None, facts: dict[str, list[Fact]],
                 if reason:
                     result.invalid.append(InvalidFact(
                         field=name, value=fact.value, tier=fact.tier_name,
-                        source=fact.source, reason=reason))
+                        source=fact.source, reason=reason,
+                        listing_key=fact.listing_key, evidence=fact.evidence))
                     continue
             accepted.append(fact)
 
@@ -301,6 +309,13 @@ def merge_facts(category: str | None, facts: dict[str, list[Fact]],
             accepted.sort(key=lambda fact: (fact.tier != TIER_OVERRIDE,
                                             _bare_affirmative_rank(fact)))
 
+        if name == "height_mm" and category in {"cooler_air", "aio"}:
+            def estimated_height(fact: Fact) -> bool:
+                inputs = (fact.evidence or {}).get("inputs") or []
+                return (fact.source == "ivory:cut-label"
+                        or bool(inputs) and all(c["source"] == "ivory:cut-label" for c in inputs))
+            accepted.sort(key=estimated_height)
+
         # GPU VRAM: a vendor page row can be wrong (Yahav listed 48GB on a
         # 96GB card whose title says 96GB; two of three vendors gave 12GB
         # for a 16GB RX 9070 XT while every title said 16GB). The explicit
@@ -314,6 +329,7 @@ def merge_facts(category: str | None, facts: dict[str, list[Fact]],
         winner = accepted[0]
         result.specs[name] = winner.value
         result.sources[name] = winner.tier_name
+        result.selected[name] = winner
 
         for loser in accepted[1:]:
             if same_value(winner.value, loser.value, field=name):

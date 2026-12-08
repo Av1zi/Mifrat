@@ -699,17 +699,26 @@ def parse_storage(text_input: str) -> list[tuple]:
     if capacities:
         pairs.append(("capacity_gb", max(capacities), 0.9))
 
+    external = (re.search(r"\b(?:external|portable)\b|כונן.*(?:חיצוני|נייד)", text_input, re.I)
+                and re.search(r"\bUSB(?:[ -]?4)?\b|\bThunderbolt\b", text_value, re.I))
+    heatsink = (not capacities and re.search(r"\b(?:heat sink|heatsink)\b", text_value, re.I)
+                and not re.search(r"\bwith\s+(?:a\s+)?(?:heat sink|heatsink)\b", text_value, re.I))
+    if heatsink:
+        return pairs
+    if external:
+        pairs.append(("form_factor", "External", 0.9))
+
     kind = text.STORAGE_TYPE_RE.search(text_value)
     if kind:
         pairs.append(("type", kind.group(1), 0.9))
-    elif re.search(r"\bM\.2\b", text_value, re.I):
+    elif not external and re.search(r"\bM\.2\b", text_value, re.I):
         pairs.append(("type", "SSD", 0.7))
 
     form = text.FORM_FACTOR_STORAGE_RE.search(text_value)
-    if form:
+    if form and not external:
         pairs.append(("form_factor", form.group(1), 0.9))
 
-    nvme = bool(re.search(r"\bNVME\b|\bM\.2\b", text_value, re.I))
+    nvme = not external and bool(re.search(r"\bNVME\b|\bM\.2\b", text_value, re.I))
     if nvme:
         pairs.append(("nvme", True, 0.9))
 
@@ -731,18 +740,18 @@ def parse_storage(text_input: str) -> list[tuple]:
 
     generation = text.PCIE_GEN_RE.search(text_value)
     gen = (generation.group(1) or generation.group(2)) if generation else None
-    if generation and gen and (generation.group(1) or nvme):
+    if not external and generation and gen and (generation.group(1) or nvme):
         pairs.append(("pcie_gen", int(gen), 0.9))
         pairs.append(("interface", f"M.2 PCIe {gen}.0 x4"
                       if re.search(r"\bM\.2\b", text_value, re.I) else f"PCIe {gen}.0 x4", 0.9))
     elif nvme:
         pairs.append(("interface", "M.2 PCIe NVMe" if re.search(r"\bM\.2\b", text_value, re.I)
                       else "NVMe", 0.8))
-    elif re.search(r"\bSATA\b", text_value, re.I):
+    elif not external and re.search(r"\bSATA\b", text_value, re.I):
         pairs.append(("interface", "SATA 6.0 Gb/s", 0.8))
     elif re.search(r"\bSAS\b", text_value, re.I):
         pairs.append(("interface", "SAS", 0.9))
-    elif re.search(r"\bPCI\s?E\b", text_value, re.I):
+    elif not external and re.search(r"\bPCI\s?E\b", text_value, re.I):
         pairs.append(("interface", "PCIe", 0.6))
 
     # Sequential speeds are NOT read from titles: listing text prints read and

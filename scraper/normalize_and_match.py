@@ -52,12 +52,12 @@ try:
         suggest_fuzzy_matches,
     )
     from scraper.specs import build_product_specs, extract_attributes, schema
-    from scraper.site_data import write_site_data
+    from scraper.site_data import _write_json_atomic, collect_qa, write_site_data
     from scraper.build_price_history import build_price_history
     from scraper.image_urls import best_of, candidate_urls
     from scraper.text_hygiene import clean_tree
     from scraper.night import STALE_LOOKBACK_DAYS, scrape_night
-    from scraper import eilat
+    from scraper import eilat, qa_reporting
     from scraper import identity
 except ImportError:
     from matching import (
@@ -77,11 +77,12 @@ except ImportError:
         suggest_fuzzy_matches,
     )
     from specs import build_product_specs, extract_attributes, schema
-    from site_data import write_site_data
+    from site_data import _write_json_atomic, collect_qa, write_site_data
     from image_urls import best_of, candidate_urls  # type: ignore[no-redef]
     from build_price_history import build_price_history
     from text_hygiene import clean_tree  # type: ignore[no-redef]
     from night import STALE_LOOKBACK_DAYS, scrape_night  # type: ignore[no-redef]
+    import qa_reporting  # type: ignore[no-redef]
     import eilat  # type: ignore[no-redef]
     import identity  # type: ignore[no-redef]
 
@@ -1123,6 +1124,8 @@ def build_catalog(today: datetime):
     identity_cases += find_cross_product_twin_cases(match_result["products"])
     # Titles of one product stating two colours / lighting / GPU chips (A2).
     identity_cases += flag_title_axis_conflicts(match_result["products"], identity_cases)
+    from scraper.identity_review import candidates as identity_review_candidates
+    identity_cases += identity_review_candidates(enriched, MANUAL_PATH)
     review_queue = list(review_queue) + identity_cases
 
     catalog = {
@@ -1215,6 +1218,7 @@ def main():
         pass
     today = datetime.now(timezone.utc)
 
+    input_hashes = qa_reporting.input_hashes()
     catalog, review_queue, spec_report = build_catalog(today)
 
     # Resolve earlier builds' product ids before anything is written: the
@@ -1227,6 +1231,12 @@ def main():
         except (OSError, json.JSONDecodeError):
             previous = None
     _carry_pid_aliases(catalog, previous)
+
+    catalog["source_revision"] = qa_reporting.source_revision()
+    qa_result = collect_qa(catalog, spec_report, decisions=qa_reporting.read_decisions())
+    from scraper.qa_metrics import add_metrics
+    add_metrics(qa_result, catalog, previous, spec_report)
+    catalog["qa_summary"] = qa_result["summary"]
 
     DATA_DIR.mkdir(exist_ok=True)
     MANUAL_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1275,7 +1285,7 @@ def main():
 
     # Sharded, client-optimized data for the static site (data/site/*.json)
     # — see scraper/site_data.py for why this is separate from catalog.json.
-    site_meta = write_site_data(catalog, SITE_DIR, spec_report=spec_report)
+    site_meta = write_site_data(catalog, SITE_DIR, spec_report=spec_report, qa_result=qa_result)
     print(
         f"[ok] wrote site data: {len(site_meta['categories'])} category files "
         f"to {SITE_DIR}"
@@ -1284,6 +1294,8 @@ def main():
     # Per-category price history for the product pages' charts
     # (data/site/history/*.json) — see scraper/build_price_history.py.
     build_price_history(catalog)
+    qa_reporting.write_artifact(catalog, spec_report, qa_result, input_hashes, _write_json_atomic)
+
 
 
 if __name__ == "__main__":

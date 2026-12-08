@@ -554,5 +554,517 @@ class ResolutionTests(unittest.TestCase):
             self.assertEqual(qa_tool.build_cases()[0]['state'], 'dismissed')
 
 
+
+class IdentityReviewTests(unittest.TestCase):
+    def test_pinned_candidates_surface_without_regrouping_and_keep_prior_decisions(self):
+        from scraper.identity_review import candidates
+
+        path = ROOT / "data/matching/identity_review.json"
+        probes = json.loads(path.read_text(encoding="utf-8"))["reviews"]
+        rows = []
+        for watch in probes:
+            for i, evidence in enumerate(watch["listings"]):
+                k = evidence["key"]
+                pid = watch["id"] if watch["relation"] == "mixed_group" else f"{watch['id']}-{i}"
+                rows.append({"listing_key": k, "vendor_id": k.split(":")[0], "mpn": evidence.get("mpn"),
+                             "title_raw": evidence["title_has"], "category_normalized": watch["category"],
+                             "product_id": pid})
+        left, right = [r["listing_key"] for r in rows[:2]]
+        with tempfile.TemporaryDirectory() as tmp:
+            manual = Path(tmp) / "manual.json"
+            manual.write_text(json.dumps({"products": [{"product_id": "curated", "listing_keys": [left]}],
+                                          "blocked_pairs": [[left, right]]}), encoding="utf-8")
+            original = copy.deepcopy(rows)
+            cases = candidates(rows, manual, probes)
+        self.assertEqual(rows, original)
+        self.assertEqual({c["review_id"] for c in cases}, {w["id"] for w in probes})
+        mixed = next(c for c in cases if c["review_id"] == "xf7-x-j20")
+        self.assertEqual(mixed["blocked_pairs"], [[left, right]])
+        self.assertEqual(mixed["offers"][0]["curated_product"], "curated")
+        for case in cases:
+            report = {"conflicts": [{"product_id": pid, "auto_resolved": True}
+                                    for pid in case["product_ids"]]}
+            resolution.reopen_uncertain(report, [case])
+            self.assertTrue(all("auto_resolved" not in row for row in report["conflicts"]))
+
+    def test_shared_number_cannot_merge_or_recommend_opposite_physical_axes(self):
+        from scraper.identity_review import candidates
+
+        for category, brand, titles in (("gpu", "ASUS", ("ASUS PRIME RX 9070 OC", "ASUS PRIME RX 9070 XT OC")),
+                                        ("cpu", "Intel", ("Intel Core Ultra 5 245K Box", "Intel Core Ultra 5 245K Tray")),
+                                        ("case", "ASUS", ("ASUS ProArt PA602 Tempered Glass", "ASUS ProArt PA602 Metal Panel"))):
+            rows = [{"listing_key": f"{vendor}:a", "vendor_id": vendor, "mpn": "MAKER-123456",
+                     "product_id": vendor, "brand": brand, "model_code": "same",
+                     "category_normalized": category, "title_raw": title}
+                    for vendor, title in zip(("tms", "ivory"), titles)]
+            self.assertEqual(candidates(rows, None, []), [], (category, titles))
+
+
+class QaTrendTests(unittest.TestCase):
+    def test_alias_recurrence_expiry_unknown_and_audited_error_rates(self):
+        from scraper.qa_metrics import add_metrics
+
+        def product(pid, slots, clearance):
+            return {"product_id": pid, "category": "case",
+                    "specs": {"expansion_slots": slots, "max_cooler_height_mm": clearance}}
+        def disagree(pid, field, **extra):
+            return {"kind": "spec_conflict", "product_id": pid, "category": "case",
+                    "field": field, **extra}
+        previous = {"generated_at": "past", "qa_open_product_fields": [
+            ["retired", "expansion_slots"], ["expired", "expansion_slots"]],
+            "products": [product("retired", "7", 167), product("new", "7", 167)]}
+        catalog = {"pid_aliases": {"retired": "current"}, "listings": [
+            {"listing_key": "tms:a", "mpn": "CASE-A", "product_id": "current"}],
+            "products": [product("current", "7", 166), product("new", None, 167)]}
+        qa = {"cases": [disagree("current", "expansion_slots"), disagree("new", "expansion_slots"),
+                        disagree("current", "max_cooler_height_mm", auto_resolved=True)],
+              "summary": {}, "reviews": {"scoped": []}}
+        spec_report = {"categories": {"case": {"fields": {
+            "expansion_slots": {"filled": 1, "null": 1}, "max_cooler_height_mm": {"filled": 2}}}}}
+        audits = {"version": 1, "specs": [{"listing_key": "tms:a", "printed_mpn": "CASE-A",
+                  "source": "https://manufacturer.example", "expected": {"max_cooler_height_mm": 167}}]}
+        add_metrics(qa, catalog, previous, spec_report, audits=audits)
+        by_field = {f["field"]: f for f in qa["summary"]["trends"]["families"]}
+        self.assertEqual(by_field["expansion_slots"]["counts"],
+                         {"open": 2, "new": 1, "recurring": 1, "reopened": 0, "newly_unknown": 1})
+        self.assertEqual(by_field["expansion_slots"]["per_1000"]["new"], 500)
+        self.assertEqual(by_field["max_cooler_height_mm"]["audited"], 1)
+        self.assertEqual(qa["summary"]["audit"]["false_closures"], 1)
+        self.assertEqual(catalog["qa_open_product_fields"],
+                         [("current", "expansion_slots"), ("new", "expansion_slots")])
+        add_metrics(qa, catalog, {}, spec_report, audits={})
+        self.assertIsNone(qa["summary"]["trends"]["families"][0]["counts"]["new"])
+        self.assertIsNone(qa["summary"]["confirmed_wrong_shipped"])
+
+
+class PhysicalEvidenceTests(unittest.TestCase):
+    def test_cooler_measurement_beats_a_cut_estimate_without_closing_a_real_conflict(self):
+        from scraper.specs.resolvers.vendor_struct import parse_detail_specs
+
+        facts = parse_detail_specs("cooler_air", {"גובה": "157 mm"})
+        facts["height_mm"] += [
+            Fact(160, TIER_VENDOR, "ivory:cut-label"),
+            Fact(160, TIER_VENDOR, "matching:computed",
+                 evidence={"inputs": [{"source": "ivory:cut-label"}]}),
+            Fact(159, TIER_VENDOR, "vendor:detail", confidence=0.7),
+        ]
+        result = merge_facts("cooler_air", facts)
+        self.assertEqual(result.specs["height_mm"], 157)
+        self.assertIn(159, [c.dropped.value for c in result.conflicts])
+        case = parse_detail_specs("case", {"גובה קירור מקסימלי": "167 mm"})
+        self.assertEqual(case["max_cooler_height_mm"][0].value, 167)
+        self.assertNotIn("height_mm", case)
+
+    def test_connector_shape_and_included_fans_do_not_invent_counts(self):
+        from scraper.specs.resolvers.vendor_struct import _emit_connector_count, _emit_fan_mount_cell
+
+        for text in ("4+4-pin", "24-pin", "12VHPWR", "12 VHPWR", "6+2-pin"):
+            facts = {}
+            _emit_connector_count(facts, "psu", "eps8_connectors", text, "vendor:detail")
+            self.assertFalse(facts, text)
+        _emit_connector_count(facts, "psu", "eps8_connectors", "2 × 4+4-pin", "vendor:detail")
+        self.assertEqual(facts["eps8_connectors"][0].value, 2)
+        self.assertEqual(facts["eps8_connectors"][0].evidence["raw"], "2 × 4+4-pin")
+        _emit_fan_mount_cell(facts, "case", "fan_front", "1 x 120 mm pre-installed", "vendor:detail")
+        self.assertNotIn("fan_front", facts)
+        _emit_fan_mount_cell(facts, "case", "fan_front", "Support 3 x 120 mm", "vendor:detail")
+        self.assertEqual(facts["fan_front"][0].value, "3 x 120 mm")
+
+    def test_lighting_presence_and_efficiency_keep_their_actual_metrics(self):
+        facts = parse_detail_specs("case_fan", {"led": "Yes"})
+        self.assertEqual(merge_facts("case_fan", facts).specs["led"], "Yes")
+        self.assertFalse(_wording_only("efficiency", "80+ Gold", "80+ Platinum"))
+        self.assertFalse(_wording_only("led", "RGB", "ARGB"))
+
+    def test_external_drive_and_heatsink_do_not_infer_an_internal_form_factor(self):
+        from scraper.specs.derive import _infer_storage
+
+        for specs, title in (({"interface": "M.2 PCIe | USB 3.2"}, "External portable SSD"),
+                             ({"interface": "M.2 PCIe"}, "M.2 NVMe heatsink")):
+            _infer_storage(specs, {}, {"title": title})
+            self.assertNotEqual(specs.get("form_factor"), "M.2")
+        external = {"interface": "M.2 PCIe | USB 3.2", "form_factor": "External"}
+        self.assertFalse(schema.applies("storage", "pcie_gen", external))
+        self.assertTrue(schema.applies("storage", "pcie_gen", {}))
+        report = CoverageReport()
+        report.add_product(product_id="external", category="storage", specs=external, sources={},
+                           conflicts=[], invalid=[], reference={}, issues=[])
+        self.assertEqual(report.to_dict()["categories"]["storage"]["fields"]["pcie_gen"]["inapplicable"], 1)
+
+
+class MetricEvidenceTests(unittest.TestCase):
+    def test_225_and_245_split_threads_replace_the_bad_vendor_candidate(self):
+        from scraper.specs.validate import cross_check
+
+        for efficient in (4, 8):
+            total = 6 + efficient
+            raw = f"Performance 6 | Efficient {efficient}"
+            facts = parse_detail_specs("cpu", {"Threads #": raw})
+            fact = facts["thread_count"][0]
+            self.assertEqual(fact.value, total)
+            self.assertEqual(fact.evidence["raw"], raw)
+            self.assertEqual(fact.evidence["components"], {"performance_core": 6, "efficient_core": efficient})
+            bad = {"thread_count": 6, "core_count": total}
+            issues = cross_check("cpu", bad, {"thread_count": "vendor", "core_count": "vendor"})
+            self.assertEqual(next(i for i in issues if i["field"] == "thread_count")["dropped"], 6)
+            fixed = {"thread_count": total, "core_count": total}
+            self.assertFalse(cross_check("cpu", fixed, {"thread_count": "vendor", "core_count": "vendor"}))
+        self.assertNotIn("thread_count", parse_detail_specs("cpu", {"Threads #": "Performance 6"}))
+
+    def test_cpu_clock_limits_keep_core_labels_and_override_precedence(self):
+        from scraper.specs.measurements import hybrid_clocks
+        from scraper.site_data import _trim_product
+
+        hybrid = hybrid_clocks("Performance: 2.1GHz - 4.9GHz Efficient: 1.6GHz - 3.6GHz")
+        self.assertEqual(hybrid, {"performance_core_base": 2.1, "performance_core_turbo": 4.9,
+                                  "efficient_core_base": 1.6, "efficient_core_turbo": 3.6})
+        raw = ("Max Turbo Frequency 5.20 GHz Performance-core Base 3.2 GHz "
+               "Performance-core Max Turbo Frequency 5.10 GHz Efficient-core Max Turbo Frequency 4.30 GHz")
+        facts = parse_detail_specs("cpu", {"מהירות מעבד": raw})
+        self.assertEqual(facts["base_clock_ghz"][0].evidence["metric"], "performance_core_base")
+        self.assertEqual(facts["boost_clock_ghz"][0].evidence["metric"], "overall_turbo")
+        self.assertEqual(facts["boost_clock_ghz"][0].value, 5.2)
+        self.assertNotIn("base_clock_ghz", parse_detail_specs(
+            "cpu", {"מהירות מעבד": "Efficient-core Base Frequency 2.4 GHz"}))
+        listing = {"listing_key": "cpu:fixture", "product_id": "fixture", "vendor_id": "fixture",
+                   "category_normalized": "cpu", "vendor_meta": {"detail_specs": {"מהירות מעבד": raw}}}
+        product = {"category": "cpu", "product_id": "fixture", "offers": [listing]}
+        override = {"boost_clock_ghz": [Fact(5.3, TIER_OVERRIDE, "override:cited")]}
+        with patch.object(build.reference, "match_reference_row", return_value=None), \
+                patch.object(build.reference, "overrides_for", return_value=override):
+            build.build_product_specs([product], [listing], verbose=False)
+        self.assertEqual(product["specs"]["boost_clock_ghz"], 5.3)
+        self.assertEqual(product["spec_sources"]["boost_clock_ghz"], "override")
+        self.assertEqual(_trim_product(product)["specs"]["boost_clock_ghz"], 5.3)
+
+    def test_memory_profiles_preserve_tested_values_without_using_spd_as_rating(self):
+        facts = parse_detail_specs("memory", {
+            "Capacity": "2×24 GB", "Speed": "SPD 4800 MT/s | Tested XMP 6000 MT/s",
+            "Voltage": "JEDEC 1.1V | XMP 1.35V", "ECC": "unknown"})
+        product = merge_facts("memory", facts).specs
+        self.assertEqual((product["module_count"], product["module_size_gb"], product["total_gb"]),
+                         (2, 24, 48))
+        self.assertEqual((product["speed_mhz"], product["voltage_v"]), (6000, 1.35))
+        self.assertIsNone(product["ecc"])
+        self.assertEqual(facts["voltage_v"][0].evidence["components"],
+                         {"jedec": ["1.1"], "xmp": ["1.35"]})
+        for row, rated in (("1.4V (DDR5-6400 CL32 XMP/EXPO); 1.1V JEDEC DDR5-4800 CL40", 1.4),
+                           ("1.35 XMP", 1.35)):
+            facts = parse_detail_specs("memory", {"מתח זיכרון": row})
+            self.assertEqual(facts["voltage_v"][0].value, rated)
+        self.assertNotIn("speed_mhz", parse_detail_specs("memory", {"SPD Speed": "4800 MT/s"}))
+        self.assertNotIn("speed_mhz", parse_detail_specs("memory", {"Speed": "XMP 6000 MHz | EXPO 5600 MHz"}))
+
+
+class PortEvidenceTests(unittest.TestCase):
+    def test_board_storage_refuses_unrelated_rear_network_and_display_claims(self):
+        storage = Fact(["M.2 PCIe", "SATA3"], TIER_TITLE, "title:listing")
+        for value in (["HDMI"], ["USB 3.2"], ["Wi-Fi 7", "Bluetooth 5.4"],
+                      ["HDMI", "PCIe 5.0 x16"]):
+            with self.subTest(value=value):
+                result = merge_facts("motherboard", {"storage_interface": [
+                    Fact(value, TIER_VENDOR, "vendor:detail"), storage]})
+                self.assertEqual(result.specs["storage_interface"], storage.value)
+                self.assertEqual(result.invalid[0].value, value)
+        detail = ["M.2 PCIe 4.0 x4", "SATA3", "USB-C"]
+        result = merge_facts("motherboard", {"storage_interface": [
+            Fact(detail, TIER_VENDOR, "vendor:detail"), storage]})
+        self.assertEqual(result.specs["storage_interface"], detail)
+
+    def test_video_outputs_keep_explicit_counts_and_roles(self):
+        raw = "2x Display Port, HDMI 2.1, 2x USB Type-C, 1x USB Type-C (DP Alt Mode)"
+        facts = parse_detail_specs("motherboard", {"חיבורי תצוגה": raw})
+        video = facts["onboard_video"][0]
+        self.assertEqual(video.value, "2 x DisplayPort | HDMI 2.1 | 1 x USB Type-C (DisplayPort Alt Mode)")
+        self.assertEqual(video.evidence["raw"], raw)
+        for a, b in (("2 x HDMI | DisplayPort", "DisplayPort | HDMI"),
+                     ("2 x HDMI | DisplayPort", "HDMI | HDMI | DisplayPort"),
+                     ("USB Type-C | HDMI", "USB Type-C (DisplayPort Alt Mode) | HDMI"),
+                     ("Front HDMI | Rear HDMI", "HDMI | HDMI"),
+                     ("HDMI 2.1 | DisplayPort", "HDMI 2.0 | DisplayPort")):
+            self.assertFalse(_wording_only("onboard_video", a, b))
+        self.assertTrue(_wording_only("expansion_slots",
+                                     "PCIe 4.0 x16, mode x4 | PCIe 5.0 x16 slot",
+                                     "PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x4"))
+        self.assertFalse(_wording_only("expansion_slots", "PCIe 4.0 x16, mode x4",
+                                      "PCIe 4.0 x16"))
+
+    def test_egpu_keeps_host_and_internal_roles(self):
+        from scraper.specs.ports import gpu_bus
+
+        self.assertEqual(gpu_bus("Thunderbolt 4, PCIe 4.0 x16, HDMI 2.1"),
+                         "Host Thunderbolt 4 | Internal PCIe 4.0 x16")
+        self.assertEqual(gpu_bus("Internal PCI Express 4.0 x16, DisplayPort"),
+                         "PCI Express 4.0 x16")
+        self.assertIsNone(gpu_bus("HDMI 2.1 and DisplayPort 1.4"))
+
+
+class SourceScopeTests(unittest.TestCase):
+    def test_haf_shared_scope_ships_clearance_with_exact_proof_and_keeps_colour_own(self):
+        from scraper.site_data import _trim_product
+
+        for pn, color in (("H500-KGNN-S00", "Black"), ("H500-WGNN-S00", "White")):
+            with self.subTest(pn=pn):
+                resolved = store.facts_for("case", "Cooler Master", [pn], "HAF 500")
+                self.assertNotIn("color", resolved)
+                claim = resolved["max_gpu_length_mm"][0]
+                self.assertEqual(claim.value, 410)
+                self.assertEqual(claim.evidence["match_method"], "exact_key")
+                self.assertEqual(claim.evidence["scope"], "shared_variants")
+                self.assertEqual(claim.evidence["unit"], "mm")
+                self.assertFalse(store.facts_for("case", "Cooler Master", [], "HAF 500"))
+                listing = {"listing_key": "test:" + pn, "product_id": pn, "vendor_id": "test",
+                           "url": "https://example.com/case", "category_normalized": "case",
+                           "title_raw": f"Cooler Master HAF 500 {color} {pn}", "brand": "Cooler Master",
+                           "mpn": pn, "vendor_meta": {"detail_specs": {"color": color,
+                                                                     "max gpu length mm": 400}}}
+                product = {"category": "case", "brand": "Cooler Master", "product_id": pn,
+                           "offers": [listing], "attributes": {"brand": "Cooler Master",
+                                                              "max_gpu_length_mm": 400}}
+                with patch.object(build.reference, "match_reference_row", return_value=None), \
+                        patch.object(build.reference, "overrides_for", return_value={}):
+                    report = build.build_product_specs([product], [listing], verbose=False)
+                self.assertEqual(product["specs"]["max_gpu_length_mm"], 410)
+                self.assertEqual(product["specs"]["color"], color)
+                self.assertEqual(_trim_product(product)["specs"]["max_gpu_length_mm"], 410)
+                self.assertEqual(report["selected_evidence"][pn]["max_gpu_length_mm"]["evidence"],
+                                 claim.evidence)
+                odds = [c for c in report["conflicts"] if c["field"] == "max_gpu_length_mm"]
+                projection = next(c["dropped"] for c in odds if c["dropped"]["source"] == "matching:computed")
+                self.assertEqual(projection["evidence"]["inputs"][0]["listing_key"], listing["listing_key"])
+                with patch.dict(resolution.RULE_MODES, {"manufacturer_case_clearance": "enabled"}):
+                    result = resolution.case_clearance_resolution("case", "max_gpu_length_mm",
+                                                                  410, "manufacturer", odds)
+                    self.assertEqual(result["state"], "auto_resolved")
+                    wrong = copy.deepcopy(odds)
+                    wrong[0]["kept"]["evidence"].pop("label")
+                    self.assertIsNone(resolution.case_clearance_resolution("case", "max_gpu_length_mm",
+                                                                         410, "manufacturer", wrong))
+                    self.assertIsNone(resolution.case_clearance_resolution("case", "max_gpu_length_mm",
+                                                                         410, "manufacturer", odds,
+                                                                         uncertain=True))
+
+    def test_shared_supplier_only_counts_once_for_title_witnesses(self):
+        from scraper.specs.witness import apply_title_witness
+
+        title = "Vendor catalog example motherboard series model DDR5"
+        listings = [({"vendor_id": vendor, "title_raw": title,
+                      "vendor_meta": {"supplier_statement_id": "supplier-a-row"}}, {})
+                    for vendor in ("a", "b")]
+        for metadata in (True, False):
+            if not metadata:
+                for listing, _ in listings:
+                    listing.pop("vendor_meta", None)
+            specs, sources = {"memory_type": "DDR4"}, {"memory_type": "vendor"}
+            cases, _ = apply_title_witness("motherboard", specs, sources, listings, {})
+            self.assertEqual(specs["memory_type"], "DDR4")
+            self.assertIn("vendor:a/vendor:b", cases[0]["detail"])
+        listings[1][0]["title_raw"] = "A different independently described board with DDR5"
+        specs, sources = {"memory_type": "DDR4"}, {"memory_type": "vendor"}
+        apply_title_witness("motherboard", specs, sources, listings, {})
+        self.assertEqual(specs["memory_type"], "DDR5")
+
+
+class QaPreventionTests(unittest.TestCase):
+    def board(self, pid="board", slots=None):
+        return {"product_id": pid, "category": "motherboard",
+                "specs": {"m2_slots": slots or ["3"]},
+                "spec_sources": {"m2_slots": "vendor"},
+                "offers": [{"listing_key": "onepc:board"}]}
+
+    def conflict(self, pid, dropped, key="ivory:board"):
+        return {"product_id": pid, "category": "motherboard", "field": "m2_slots",
+                "kept": {"value": ["3"], "source": "vendor:detail", "rank": 1,
+                         "listing_key": "onepc:board"},
+                "dropped": {"value": [str(dropped)], "source": "vendor:detail", "rank": 1,
+                            "listing_key": key}}
+
+    def inputs(self, pid="board"):
+        products = [self.board(p) for p in (pid, "second", "third", "good")]
+        catalog = {"products": products, "listings": [{"listing_key": "onepc:board"}],
+                   "generated_at": "2026-12-06T07:30:00+00:00", "source_revision": "fixture",
+                   "identity_cases": [{"kind": "variant_conflict", "product_id": pid,
+                                       "category": "motherboard"}]}
+        conflicts = [self.conflict(pid, value) for value in (1, 2, 4)]
+        conflicts += [self.conflict("second", 5), self.conflict("third", 2)]
+        # A second source supplies the same disagreement but no second case.
+        conflicts += [self.conflict("third", 2, "tms:third")]
+        return catalog, {"conflicts": conflicts}
+
+    def test_uncapped_reconciliation_and_through_workbench(self):
+        from scraper import qa_reporting as qa
+        from scraper.ops.report import catalog_facts
+        from scraper.site_data import collect_qa, write_site_data
+
+        catalog, report = self.inputs()
+        legacy = frozenset({"spec_conflict|second|m2_slots"})
+        seed = collect_qa(catalog, report, legacy)
+        case = next(c for c in seed["cases"] if c.get("dropped") == ["1"])
+        record = qa.review_record(case, catalog, qa.evidence_by_field(report),
+                                  catalog["products"][0])
+        full = collect_qa(catalog, report, legacy, decisions=[record])
+        summary = full["summary"]
+        self.assertEqual(summary["raw_spec_observations"]["conflicts"], 6)
+        self.assertEqual(summary["distinct_disagreements"], 5)
+        self.assertEqual(summary["distinct_product_fields"], 3)
+        self.assertEqual(summary["open_product_fields"], 2)
+        self.assertEqual(summary["open_by_kind"], {"spec_conflict": 3, "variant_conflict": 1})
+        self.assertEqual(summary["sampled_open_by_kind"],
+                         {"spec_conflict": 2, "variant_conflict": 1})
+        self.assertEqual(summary["legacy_unverified"], 1)
+        self.assertIsNone(summary["confirmed_wrong_shipped"])
+        self.assertEqual(sum(c.get("dismissed", False) for c in full["sample"]["cases"]), 2)
+        shuffled = {"conflicts": list(reversed(report["conflicts"]))}
+        self.assertEqual(full, collect_qa(catalog, shuffled, legacy, decisions=[record]))
+        self.assertEqual(catalog_facts(catalog | {"qa_summary": summary})["qa"],
+                         summary["open_by_kind"])
+
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            site = root / "site"
+            artifact = root / "qa-replay.json"
+            matching = root / "matching"
+            decisions = matching / "qa_dismissal_evidence.json"
+            catalog_path = root / "catalog.json"
+            dismissed = matching / "qa_dismissed.json"
+            write_site_data(catalog, site, report, qa_result=full)
+            self.assertEqual(qa.read_json(site / "qa.json", {}), full["sample"])
+            qa_tool._write(catalog_path, catalog)
+            qa_tool._write(dismissed, {key: True for key in legacy})
+            qa_tool._write(artifact, {"schema": qa.VERSION, "generated_at": catalog["generated_at"],
+                                      "source_revision": "fixture", "qa": full, "spec_report": report})
+            with (patch.object(qa, "ARTIFACT", artifact), patch.object(qa, "DECISIONS", decisions),
+                  patch.object(qa_tool, "CATALOG", catalog_path), patch.object(qa_tool, "DISMISSED", dismissed)):
+                spec_cases = [c for c in qa_tool.build_cases() if c["kind"] == "spec_conflict"]
+                self.assertEqual(len(spec_cases), 5)
+                self.assertEqual(len({c["id"] for c in spec_cases}), 5)
+                target = next(c for c in spec_cases if c["dropped"] == ["1"])
+                qa_tool.act({"action": "dismiss", "id": target["id"]})
+                states = {c["id"]: c["state"] for c in qa_tool.build_cases()}
+                self.assertEqual(states[target["id"]], "dismissed")
+                self.assertEqual(sum(state == "dismissed" for state in states.values()), 2)
+                qa_tool.act({"action": "undismiss", "id": target["id"]})
+                self.assertEqual(qa.read_decisions(), [])
+                self.assertEqual(qa.read_json(dismissed, {}), {key: True for key in legacy})
+
+    def test_review_receipt_rekeys_and_reopens_on_new_evidence(self):
+        from scraper import qa_reporting as qa
+        from scraper.site_data import collect_qa
+
+        old, report = self.inputs("old")
+        target = next(c for c in collect_qa(old, report, frozenset())["cases"]
+                      if c.get("dropped") == ["1"])
+        record = qa.review_record(target, old, qa.evidence_by_field(report), old["products"][0])
+        unchanged = collect_qa(old, report, frozenset(), decisions=[record])
+        self.assertEqual(unchanged["reviews"]["scoped"][0]["reason"], "unchanged")
+        current, report = self.inputs("new")
+        current["pid_aliases"] = {"old": "new"}
+        rekey = collect_qa(current, report, frozenset(), decisions=[record])
+        self.assertEqual(rekey["reviews"]["scoped"][0]["reason"], "rekeyed")
+        for claim in (self.conflict("new", 1, "tms:new-witness"), self.conflict("new", 6)):
+            changed = {"conflicts": report["conflicts"] + [claim]}
+            result = collect_qa(current, changed, frozenset(), decisions=[record])
+            self.assertEqual(result["reviews"]["scoped"][0]["status"], "reopened")
+            self.assertEqual(result["summary"]["reopened_reviews"], 1)
+            self.assertTrue(all(not c.get("dismissed") for c in result["cases"]))
+            reopened = next(c for c in result["cases"] if c.get("dropped") == ["1"])
+            renewed = qa.review_record(reopened, current, qa.evidence_by_field(changed),
+                                       current["products"][0])
+            reviewed_again = collect_qa(current, changed, frozenset(), decisions=[record, renewed])
+            self.assertEqual(reviewed_again["reviews"]["scoped"][0]["status"], "superseded")
+            self.assertEqual(reviewed_again["summary"]["reopened_reviews"], 0)
+        different = {"conflicts": [r for r in report["conflicts"] if r["dropped"]["value"] != ["1"]]}
+        self.assertEqual(collect_qa(current, different, frozenset(), decisions=[record])
+                         ["reviews"]["scoped"][0]["reason"], "different_values")
+        current["listings"] = []
+        self.assertEqual(collect_qa(current, different, frozenset(), decisions=[record])
+                         ["reviews"]["scoped"][0]["status"], "inactive")
+
+    def test_canonical_disagreement_has_one_action_and_keeps_every_raw_claim(self):
+        from scraper import qa_reporting as qa
+        from scraper.site_data import collect_qa
+
+        catalog, report = self.inputs()
+        different_format = self.conflict("board", " 1 ", "tms:board")
+        report["conflicts"].append(different_format)
+        result = collect_qa(catalog, report, frozenset())
+        self.assertEqual(result["summary"]["raw_spec_observations"]["conflicts"], 7)
+        self.assertEqual(result["summary"]["distinct_disagreements"], 5)
+        board_cases = [case for case in result["cases"]
+                       if case["kind"] == "spec_conflict" and case["product_id"] == "board"]
+        self.assertEqual(len({qa.disagreement_id(case) for case in board_cases}), 3)
+        self.assertEqual(len(board_cases), 3)
+        self.assertEqual(collect_qa(catalog, {"conflicts": list(reversed(report["conflicts"]))},
+                                    frozenset()), result)
+        first = next(case for case in board_cases if case["dropped"][0].strip() == "1")
+        evidence = qa.evidence_by_field(report)
+        receipt = qa.review_record(first, catalog, evidence, catalog["products"][0])
+        self.assertIn("tms:board", [claim.get("listing_key") for claim in receipt["reviewed_scope"]])
+        result = collect_qa(catalog, report, frozenset(), decisions=[receipt])
+        dismissed = [case for case in result["cases"] if case.get("dismissed")]
+        self.assertEqual([qa.disagreement_id(case) for case in dismissed], [qa.disagreement_id(first)])
+
+    def test_expired_listing_does_not_reopen_a_review_on_the_remaining_disagreement(self):
+        from scraper import qa_reporting as qa
+        from scraper.site_data import collect_qa
+
+        catalog, report = self.inputs()
+        first = next(c for c in collect_qa(catalog, report, frozenset())["cases"]
+                     if c.get("dropped") == ["1"])
+        receipt = qa.review_record(first, catalog, qa.evidence_by_field(report), catalog["products"][0])
+        catalog["listings"] = []
+        result = collect_qa(catalog, report, frozenset(), decisions=[receipt])
+        self.assertEqual(result["reviews"]["scoped"][0]["reason"], "listing_absent")
+        self.assertEqual(result["summary"]["reopened_reviews"], 0)
+        self.assertTrue(all(not case.get("dismissed") for case in result["cases"]))
+
+    def test_older_public_sample_cannot_reopen_scoped_review_without_evidence(self):
+        from scraper import qa_reporting as qa
+
+        timestamp = "2026-12-06T07:30:00+00:00"
+        catalog = {"generated_at": timestamp, "products": [self.board("p")]}
+        sample = {"generated_at": timestamp, "cases": [{"kind": "spec_conflict",
+                  "product_id": "p", "field": "m2_slots", "dismissed": True}]}
+        data = {qa_tool.CATALOG: catalog, qa_tool.QA: sample}
+        with patch.object(qa_tool, "_read", side_effect=lambda path, default: data.get(path, default)), \
+                patch.object(qa, "read_json", return_value={}), patch.object(qa_tool, "_write") as write:
+            with self.assertRaisesRegex(ValueError, "Rebuild data"):
+                qa_tool.act({"action": "undismiss", "id": "spec_conflict|p|m2_slots"})
+            write.assert_not_called()
+
+
+    def test_m2_count_rejects_dimensions_generation_and_lane_width(self):
+        from scraper.site_data import _trim_product
+        from scraper.specs.legacy import to_attributes
+        from scraper.specs.values import m2_slot_count
+
+        for raw, expected in ((None, None), ("0", 0), ("0 slots", 0),
+                              ("22110", None), ("4.0", None), ("PCIe 4.0 x4", None),
+                              ("1 (PCIe 4.0 x4 and SATA modes)", 1),
+                              ("2 + 1 (supports 22110)", 3),
+                              ("3 חריצים: M.2_1 PCIe 5.0 x4", 3),
+                              ("חריץ אחד PCIe 4.0 x4, תמיכה בכוננים בגודל 2280", 1),
+                              (["1 x M.2 PCIe 5.0", "2 x M.2 PCIe 4.0"], 3),
+                              (["1 x M.2 slot", "2 x M.2 slot (from chipset)"], None),
+                              (["3", "4"], None)):
+            with self.subTest(raw=raw):
+                self.assertEqual(m2_slot_count(raw), expected)
+        bad = parse_detail_specs("motherboard", {"מפרט": "M.2 PCIe: 4.0 x4", "M.2": "22110"})
+        good = parse_detail_specs("motherboard", {
+            "מפרט": "HDMI: 1; m.2: 3 חריצים: אחד PCIe 5.0 x4 ושניים PCIe 4.0 x4",
+            "m.2": "3 חריצים: אחד PCIe 5.0 x4 ושניים PCIe 4.0 x4",
+        })
+        result = merge_facts("motherboard", {"m2_slots": bad["m2_slots"] + good["m2_slots"]})
+        self.assertEqual(result.specs["m2_slots"], ["3"])
+        self.assertEqual(result.sources["m2_slots"], "vendor")
+        self.assertEqual(len(result.invalid), 2)
+        self.assertIn("m.2: 3 חריצים", good["m2_slots"][0].evidence["raw"])
+        self.assertEqual(to_attributes("motherboard", result.specs)["m2_slots"], 3)
+        self.assertNotIn("m2_slots", to_attributes("motherboard", {"m2_slots": ["PCIe 4.0 x4"]}))
+        product = self.board(slots=result.specs["m2_slots"])
+        product["attributes"] = to_attributes("motherboard", result.specs)
+        self.assertEqual(_trim_product(product)["specs"]["m2_slots"], ["3"])
+
+
 if __name__ == '__main__':
     unittest.main()

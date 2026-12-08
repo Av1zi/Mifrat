@@ -143,6 +143,25 @@ Nano scrape unit ──OnFailure / ExecStartPost──► nano/ops_notify.sh ─
 
 ### Addressing open check warnings
 
+Operations counts the full catalog QA backlog from the latest normalize.
+The public QA page shows a bounded sample. To review the full backlog
+locally, run normalize and open the QA workbench in the same checkout.
+It reads the matching run's ignored `tmp/qa-replay.json`, with build inputs,
+raw conflicts, rejected values, open and closed cases, and dismissal evidence.
+Copy that file to an ignored path before a rebuild to keep the previous replay.
+
+New spec dismissals record the displayed disagreement, its field evidence,
+and the published value in `data/matching/qa_dismissal_evidence.json`. A
+changed disagreement reopens for review. Existing spec dismissals retain
+their effect, and the workbench flags their missing evidence. Review the
+field before reopening a legacy dismissal, which covers all its disagreements.
+
+The private quality panel shows new, recurring and reopened product–field
+decisions and newly unknown applicable fields. Counts are paired with their
+applicable-product denominators and rates per 1,000. Audit totals apply to
+the reviewed sample. Critical identity or compatibility findings appear
+with the usual findings and in the existing daily report.
+
 Read the full detail in `data/ops/checks.json`, then reproduce it using the
 named check under `scripts/`. Fix the source rule or the affected data,
 not the check level, budget or alert state. A quality warning does not stop

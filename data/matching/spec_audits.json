@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "specs": [
+    {
+      "listing_key": "tms:H500-KGNN-S00",
+      "printed_mpn": "H500-KGNN-S00",
+      "expected": {"max_cooler_height_mm": 167, "max_gpu_length_mm": 410},
+      "source": "https://www.coolermaster.com/en-global/products/haf-500.html"
+    },
+    {
+      "listing_key": "yahav:7364",
+      "printed_mpn": "H500-WGNN-S00",
+      "expected": {"max_cooler_height_mm": 167, "max_gpu_length_mm": 410},
+      "source": "https://www.coolermaster.com/en-global/products/haf-500.html"
+    }
+  ],
+  "identities": [
+    {
+      "review_id": "xf7-x-j20",
+      "listing_keys": ["1pc:184587", "tms:X-FAN-1IN1-B"],
+      "expected": "distinct",
+      "sources": [
+        "https://1stplayer.com/product/case-fan-xf7/",
+        "https://cd-log.co.il/category/case-fans?tf_m0%5B0%5D=10200"
+      ]
+    }
+  ]
+}

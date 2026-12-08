@@ -134,12 +134,16 @@ def catalog_facts(catalog: dict) -> dict:
     for entry in detail.values():
         entry["by_vendor"] = dict(sorted(entry["by_vendor"].items()))
     qa = _read_json(SITE / "qa.json", {})
-    qa_counts: dict[str, int] = {}
-    for case in qa.get("cases") or []:
-        if case.get("dismissed") or case.get("fixed") or case.get("auto_resolved"):
-            continue
-        kind = str(case.get("kind") or "other")
-        qa_counts[kind] = qa_counts.get(kind, 0) + 1
+    full_qa = catalog.get("qa_summary")
+    qa_counts = (full_qa or {}).get("open_by_kind")
+    if qa_counts is None:
+        qa_counts = {}
+        if qa.get("generated_at") == catalog.get("generated_at"):
+            for case in qa.get("cases") or []:
+                if case.get("dismissed") or case.get("fixed") or case.get("auto_resolved"):
+                    continue
+                kind = str(case.get("kind") or "other")
+                qa_counts[kind] = qa_counts.get(kind, 0) + 1
     spec = _read_json(SITE / "spec_report.json", {})
     return {
         "generated_at": catalog.get("generated_at"),
@@ -151,6 +155,7 @@ def catalog_facts(catalog: dict) -> dict:
         "categories": dict(sorted(categories.items())),
         "category_detail": dict(sorted(detail.items())),
         "qa": dict(sorted(qa_counts.items())),
+        "qa_summary": full_qa,
         "spec_counts": spec.get("counts") or {},
         "eilat": eilat.site_meta((catalog.get("eilat") or {}).get("vendors") or {})["vendors"],
     }

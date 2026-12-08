@@ -17,6 +17,7 @@ on:
     paths:
       - 'site/**'
       - 'scraper/identity.py'
+      - 'scraper/identity_review.py'
       - 'scraper/matching.py'
       - 'scraper/specs/**'
       - 'requirements.txt'
@@ -27,6 +28,8 @@ on:
       - 'scraper/eilat.py'
       - 'scraper/normalize_and_match.py'
       - 'scraper/site_data.py'
+      - 'scraper/qa_reporting.py'
+      - 'scraper/qa_metrics.py'
       - 'scraper/run_spider.py'
       - 'scraper/crawl_outcome.py'
       - 'scraper/run_cloud_detail.py'
@@ -50,6 +53,7 @@ on:
     paths:
       - 'site/**'
       - 'scraper/identity.py'
+      - 'scraper/identity_review.py'
       - 'scraper/matching.py'
       - 'scraper/specs/**'
       - 'requirements.txt'
@@ -60,6 +64,8 @@ on:
       - 'scraper/eilat.py'
       - 'scraper/normalize_and_match.py'
       - 'scraper/site_data.py'
+      - 'scraper/qa_reporting.py'
+      - 'scraper/qa_metrics.py'
       - 'scraper/run_spider.py'
       - 'scraper/crawl_outcome.py'
       - 'scraper/run_cloud_detail.py'

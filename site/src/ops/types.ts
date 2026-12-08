@@ -63,6 +63,33 @@ export interface OpsCatalog {
   /** Added in the Nov 13 report; absent in older status files. */
   category_detail?: Record<string, OpsCategoryDetail>;
   qa: Record<string, number>;
+  qa_summary?: {
+    open_product_fields: number;
+    reopened_reviews: number;
+    legacy_unverified: number;
+    sampled_open_by_kind: Record<string, number>;
+    trends?: {
+      previous_generated_at: string | null;
+      families: {
+        category: string;
+        field: string;
+        applicable: number;
+        audited: number;
+        counts: Partial<Record<string, number | null>>;
+        per_1000: Partial<Record<string, number | null>>;
+      }[];
+    };
+    audit?: {
+      published_decisions: number;
+      wrong_published: number | null;
+      automatic_closures: number;
+      false_closures: number | null;
+      identity_pairs: number;
+      incorrect_merges: number | null;
+      missed_merges: number | null;
+    };
+    critical?: { key: string; title: string; detail: string }[];
+  } | null;
   spec_counts: Record<string, number>;
   /** Optional channels are distinct from regular listing health. */
   eilat?: Record<

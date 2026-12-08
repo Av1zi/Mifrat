@@ -97,6 +97,7 @@ export interface QaCase {
     | "spec_conflict"
     | "core_gap"
     | "identity_merge"
+    | "identity_review"
     | "packaging_conflict"
     | "variant_conflict"
     | "split_candidate"
@@ -118,6 +119,8 @@ export interface QaCase {
   fields?: string[];
   /** Identity decisions (scraper/identity.py): the model code involved. */
   model_code?: string | null;
+  review_id?: string;
+  relation?: "mixed_group" | "possible_duplicate";
   /** identity_merge: the retired product id whose listings moved here. */
   merged_from?: string | null;
   /** variant_conflict: the disagreeing manufacturer part numbers. */
@@ -155,8 +158,13 @@ export interface QaCase {
 export interface QaFile {
   generated_at: string;
   cases: QaCase[];
-  /** Identity cases per kind before the per-kind display cap. */
+  /** Open examples in this build's public sample, by kind. */
   identity_counts?: Record<string, number>;
+  open_caps?: {
+    spec_conflict_per_category: number;
+    by_kind: Record<string, number>;
+    default: number;
+  };
 }
 
 /**
@@ -176,6 +184,7 @@ interface SpecReportCategory {
     {
       filled: number;
       null?: number;
+      inapplicable?: number;
       tier0: number;
       sources?: Record<string, number>;
       unknown_reasons?: Record<string, number>;

@@ -27,6 +27,7 @@ from .common import base_mpn, norm_mpn, norm_upc, strict_name
 
 DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "mfr"
 SOURCE = "manufacturer"
+SCOPES_PATH = DATA_DIR.parent / "matching/manufacturer_variant_scopes.json"
 
 
 def alt_key(value) -> str:
@@ -101,12 +102,24 @@ def _entry_key(entry: dict) -> str:
                       sort_keys=True, ensure_ascii=False)
 
 
+@lru_cache(maxsize=1)
+def _variant_scopes() -> dict:
+    """Reviewed field scopes are separate from refreshable source caches."""
+    try:
+        data = json.loads(SCOPES_PATH.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+    if data.get("version") != 1:
+        raise ValueError("unsupported manufacturer variant scope version")
+    return data["entries"]
+
+
 def facts_for(category: str | None, brand: str | None, part_numbers,
               name: str | None) -> dict[str, list[Fact]]:
     """Tier-0.5 facts for one product ({} when no manufacturer page matched)."""
     return facts_from(_index(), category, brand, part_numbers, name,
                       tier=TIER_MANUFACTURER, source=SOURCE,
-                      refuse_alt=_shared_alt_keys())
+                      refuse_alt=_shared_alt_keys(), scopes=_variant_scopes())
 
 
 @lru_cache(maxsize=1)
@@ -146,7 +159,8 @@ def _shared_alt_keys() -> frozenset:
 def facts_from(index: dict, category: str | None, brand: str | None, part_numbers,
                name: str | None, *, tier: float, source: str,
                confidence: float = 0.9,
-               refuse_alt: frozenset = frozenset()) -> dict[str, list[Fact]]:
+               refuse_alt: frozenset = frozenset(),
+               scopes: dict | None = None) -> dict[str, list[Fact]]:
     """Facts from one entry index (data/mfr or data/icecat) for one product."""
     if not brand:
         return {}
@@ -161,7 +175,10 @@ def facts_from(index: dict, category: str | None, brand: str | None, part_number
         entry = index.get((brand_key, key))
         if entry is not None:
             last_match = (entry, method, key[2:])
-            matches.setdefault(_entry_key(entry), (entry, method, key[2:]))
+            entry_id = _entry_key(entry)
+            previous = matches.get(entry_id)
+            if previous is None or (method == "exact_key" and previous[1] != "exact_key"):
+                matches[entry_id] = (entry, method, key[2:])
 
     for value in part_numbers or []:
         for key, method in ((norm_mpn(value), "exact_key"),
@@ -187,10 +204,20 @@ def facts_from(index: dict, category: str | None, brand: str | None, part_number
         method = "ambiguous_legacy"
     if entry.get("category") != category:
         return {}
-    fingerprint = hashlib.sha256(_entry_key(entry).encode("utf-8")).hexdigest()
+    scope = (scopes or {}).get(entry.get("url"))
+    if scope and (len(matches) != 1 or method != "exact_key"
+                  or matched_key not in scope["keys"]):
+        return {}
+    reviewed = _entry_key(entry)
+    if scope:
+        reviewed += json.dumps(scope, ensure_ascii=False, sort_keys=True)
+    fingerprint = hashlib.sha256(reviewed.encode("utf-8")).hexdigest()
     fields = schema.field_map(category)
     facts: dict[str, list[Fact]] = {}
     for field, value in (entry.get("specs") or {}).items():
+        shared = scope["shared_fields"].get(field) if scope else None
+        if scope and (not shared or shared.get("value") != value):
+            continue
         if field in fields and value is not None:
             facts.setdefault(field, []).append(Fact(
                 value=value, tier=tier,
@@ -198,7 +225,10 @@ def facts_from(index: dict, category: str | None, brand: str | None, part_number
                 evidence={"match_method": method, "matched_key": matched_key,
                           "source_url": entry.get("url"), "fingerprint": fingerprint,
                           "sku_keys": sorted(entry.get("keys") or []),
-                          "meaning": field, "unit": fields[field].unit,
+                          "meaning": field, "unit": (shared or {}).get("unit", fields[field].unit),
                           "origin": f"{source}:{entry.get('url')}",
-                          "complete": True}))
+                          "complete": True,
+                          **({"label": shared["label"], "raw": shared["raw"],
+                              "scope": "shared_variants", "variants": scope["keys"]}
+                             if shared else {})}))
     return facts

@@ -20,6 +20,8 @@ from __future__ import annotations
 
 import re
 
+from .ports import has_board_storage_interface
+from .values import m2_slot_count
 from . import schema
 from .derive import expected_microarchitecture, zen_generation
 from .witness import GPU_MEMORY_TYPES
@@ -82,9 +84,6 @@ _DISPLAY_CONNECTOR = re.compile(r"\b(?:HDMI|Display\s*Port|DVI(?:-[DI])?|VGA)\b"
 _GPU_BUS = re.compile(
     r"\b(?:PCI(?:[- ]?E(?:xpress)?| Express)?|AGP|ISA|Thunderbolt|USB\s*4|OCuLink)\b", re.I
 )
-_BOARD_STORAGE_BUS = re.compile(
-    r"\b(?:M\.?2|U\.?2|m?SATA\w*|SAS|NVMe|PCI[- ]?e|PCI Express|SlimSAS|IDE|eMMC)\b", re.I
-)
 
 # The reference dataset occasionally leaks a GPU architecture into a CPU's
 # microarchitecture ("RDNA 2, Codename", "Xe-LPG / Gen 12.7").
@@ -125,6 +124,8 @@ def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
         return f"{value!r} not in {field.enum}"
 
     # ---- semantic guards (the good parts of the old extractors heuristics) --
+    if field.name == "m2_slots" and m2_slot_count(value) is None:
+        return "no explicit M.2 slot count"
     if field.name == "socket" and isinstance(value, str):
         if not (category == "motherboard" and value == "On-board") and not _SOCKET_SHAPE.match(value.strip()):
             return f"socket {value!r} has an implausible shape"
@@ -174,8 +175,8 @@ def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
             return "GPU bus interface contains only display connector evidence"
     if category == "motherboard" and field.name == "storage_interface" and isinstance(value, list):
         text = " | ".join(str(part) for part in value)
-        if _DISPLAY_CONNECTOR.search(text) and not _BOARD_STORAGE_BUS.search(text):
-            return "board storage interface contains display connectors without a storage interface"
+        if not has_board_storage_interface(text):
+            return "board storage interface contains only peripheral or display evidence"
     if field.name == "microarchitecture" and category == "cpu" and isinstance(value, str):
         if _GPU_ARCH.search(value):
             return f"microarchitecture {value!r} is a GPU architecture"

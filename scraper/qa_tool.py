@@ -3,15 +3,16 @@
 Run from the repository root:
     python -m scraper.qa_tool        # then open http://127.0.0.1:8766
 
-Cases come from data/site/qa.json (spec conflicts, core gaps, naming
-conflicts, duplicate-vendor listings) and data/review_queue.json (fuzzy
-"same product?" pairs). Fixes are written straight to the committed ledgers:
+Cases come from the matching normalize run's tmp/qa-replay.json, with
+the public sample as a fallback, plus fuzzy pairs from data/review_queue.json.
+Fixes are written to the tracked ledgers:
 
 - spec value            -> data/specs/overrides.json (tier -1, always wins)
 - different products    -> data/matching/manual_products.json blocked_pairs
 - same product (fuzzy)  -> data/matching/review_decisions.json, then promoted
                            into manual_products.json (scraper.promote_decisions)
-- "looks fine"          -> data/matching/qa_dismissed.json
+- spec "looks fine"     -> data/matching/qa_dismissal_evidence.json
+- other "looks fine"    -> data/matching/qa_dismissed.json
 
 Nothing changes on the site until the pipeline is rebuilt (button on the
 page runs scraper/normalize_and_match.py).
@@ -32,11 +33,15 @@ import sys
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import combinations
+
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+from scraper import qa_reporting
+from scraper.site_data import _write_json_atomic, follow_aliases
 
 CATALOG = ROOT / "data" / "catalog.json"
 QA = ROOT / "data" / "site" / "qa.json"
@@ -74,6 +79,26 @@ def _offer(o: dict) -> dict:
     }
 
 
+def _catalog_cases(catalog: dict, dismissed_ids: frozenset[str]) -> tuple[list[dict], dict, dict]:
+    artifact = qa_reporting.read_json(qa_reporting.ARTIFACT, {})
+    if not qa_reporting.artifact_matches(artifact, catalog):
+        sample = _read(QA, {})
+        if sample.get("generated_at") != catalog.get("generated_at"):
+            return [], {}, {}
+        return qa_reporting.distinct_cases(sample.get("cases", [])), {}, {}
+    cases = artifact["qa"]["cases"]
+    for case in cases:
+        # Re-evaluate human decisions so the open workbench reflects edits
+        # immediately, even before the next normalize.
+        case.pop("dismissed", None)
+        if qa_reporting.case_id(case) in dismissed_ids:
+            case["dismissed"] = True
+    cases = qa_reporting.distinct_cases(cases)
+    spec = artifact["spec_report"]
+    reviews = qa_reporting.reconcile(cases, spec, catalog, qa_reporting.read_decisions())
+    return cases, qa_reporting.evidence_by_field(spec), reviews
+
+
 def build_cases() -> list[dict]:
     catalog = _read(CATALOG, {})
     products = {p["product_id"]: p for p in catalog.get("products", [])}
@@ -84,18 +109,22 @@ def build_cases() -> list[dict]:
     blocked = {frozenset(p) for p in manual.get("blocked_pairs", [])}
     decisions = _read(DECISIONS, {})
     dismissed = _read(DISMISSED, {})
-    from scraper.site_data import follow_aliases
     from scraper.specs.resolvers.reference import override_entry_for
     dismissed_ids = follow_aliases(
         frozenset(key for key, active in dismissed.items() if active),
         catalog.get("pid_aliases"))
     cases: list[dict] = []
+    catalog_cases, evidence, reviews = _catalog_cases(catalog, dismissed_ids)
+    reopened_fields = {(r["current_product_id"], r["record"]["metric"])
+                       for r in reviews.get("scoped", []) if r["status"] == "reopened"}
 
-    for c in _read(QA, {}).get("cases", []):
+    identity_reviews = {c["review_id"]: c for c in catalog.get("identity_cases", [])
+                        if c.get("review_id")}
+    for c in catalog_cases:
         pid = c.get("product_id")
         product = products.get(pid, {})
         kind = c["kind"]
-        extra = c.get("field") or c.get("vendor") or ""
+        extra = c.get("field") or c.get("review_id") or c.get("vendor") or ""
         cid = f"{kind}|{pid}|{extra}"
         offers = [_offer(o) for o in product.get("offers", [])]
         case = {
@@ -104,7 +133,19 @@ def build_cases() -> list[dict]:
             "offers": offers, "state": "open", "specs": product.get("specs") or {},
         }
         if kind == "spec_conflict":
-            case.update(field=c["field"], kept=c.get("kept"), dropped=c.get("dropped"))
+            field = c["field"]
+            case.update(field=field, kept=c.get("kept"), dropped=c.get("dropped"),
+                        published=(product.get("specs") or {}).get(field),
+                        published_source=(product.get("spec_sources") or {}).get(field),
+                        legacy_unverified=cid in reviews.get("legacy_unverified", []),
+                        reopened=(pid, field) in reopened_fields)
+            case["legacy_dismissal"] = cid in dismissed_ids
+            if evidence.get((pid, field)):
+                receipt = qa_reporting.review_record(c, catalog, evidence, product)
+                # Include the reviewed scope in the action id so a click on
+                # stale evidence cannot authorize a newer disagreement.
+                case["id"] = qa_reporting.disagreement_id(c) + "|" + qa_reporting.digest(receipt)
+                case["receipt"] = receipt
             _, entry = override_entry_for(
                 product, overrides=overrides, aliases=catalog.get("pid_aliases") or {})
             from scraper.specs.merge import same_value
@@ -112,6 +153,19 @@ def build_cases() -> list[dict]:
                     and (product.get("spec_sources") or {}).get(c["field"]) == "override"
                     and same_value((product.get("specs") or {}).get(c["field"]), c.get("kept"), field=c["field"])):
                 case["state"], case["fixed_value"] = "fixed", entry[c["field"]]
+        elif kind == "identity_review":
+            review = identity_reviews.get(c.get("review_id")) or {}
+            case["offers"] = [_offer(listings.get(o["listing_key"], {}))
+                              for o in review.get("offers", [])]
+            case["identity_evidence"] = {
+                "reason": review.get("reason"),
+                "relation": review.get("relation"),
+                "products": review.get("product_ids") or [],
+                "listings": [{k: o.get(k) for k in
+                              ("listing_key", "listed_mpn", "printed_model_code", "axes", "curated_product")}
+                             for o in review.get("offers", [])],
+                "blocked_pairs": review.get("blocked_pairs") or [],
+            }
         elif kind == "core_gap":
             fields = c.get("fields") or []
             case["fields"] = fields
@@ -178,6 +232,43 @@ def _coerce_value(category: str, field: str, raw: Any) -> Any:
     except InvalidValue as exc:
         raise ValueError(f"invalid value for {field}: {exc}") from exc
     return raw
+
+
+def _dismiss(cid: str, dismiss: bool) -> None:
+    if not cid.startswith("spec_conflict|"):
+        ledger = _read(DISMISSED, {})
+        if dismiss:
+            ledger[cid] = True
+        else:
+            ledger.pop(cid, None)
+        _write(DISMISSED, ledger)
+        return
+
+    current = next((case for case in build_cases() if case["id"] == cid), None)
+    if current is None:
+        raise ValueError("The disagreement changed. Reload the workbench.")
+    receipt = current.get("receipt")
+    aliases = _read(CATALOG, {}).get("pid_aliases") or {}
+    if not dismiss and current.get("legacy_dismissal"):
+        legacy = _read(DISMISSED, {})
+        field_key = "|".join(cid.split("|")[:3])
+        for key in list(legacy):
+            if field_key in follow_aliases(frozenset({key}), aliases):
+                legacy.pop(key)
+        _write(DISMISSED, legacy)
+        return
+
+    if receipt is None:
+        raise ValueError("Rebuild data before reviewing this disagreement.")
+    records = qa_reporting.read_decisions()
+    if dismiss:
+        if receipt not in records:
+            records.append(receipt)
+    else:
+        records = [old for old in records
+                   if receipt["case_id"] not in follow_aliases(frozenset({old["case_id"]}), aliases)
+                   or not qa_reporting.same_review(old, receipt)]
+    _write_json_atomic(qa_reporting.DECISIONS, {"version": qa_reporting.VERSION, "decisions": records})
 
 
 def act(body: dict) -> dict:
@@ -270,14 +361,8 @@ def act(body: dict) -> dict:
             _write(DECISIONS, decisions)
             subprocess.run([sys.executable, "-m", "scraper.promote_decisions"],
                            cwd=ROOT, capture_output=True, check=False)
-        elif kind == "dismiss":
-            data = _read(DISMISSED, {})
-            data[cid] = True
-            _write(DISMISSED, data)
-        elif kind == "undismiss":
-            data = _read(DISMISSED, {})
-            data.pop(cid, None)
-            _write(DISMISSED, data)
+        elif kind in ("dismiss", "undismiss"):
+            _dismiss(cid, kind == "dismiss")
         else:
             raise ValueError("unknown action")
     return {"ok": True}
@@ -327,12 +412,13 @@ main{padding:10px 14px;max-width:1250px}
 <select id="state"><option value="open">open</option><option value="fixed">human-fixed</option><option value="auto_resolved">auto-resolved</option><option value="dismissed">human-dismissed</option><option value="">all</option></select>
 <input id="q" placeholder="search name / title / id" size="28">
 <span id="count"></span>
+<button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
 <button id="rebuild" title="runs normalize_and_match.py (~3 min)">Rebuild data</button><span id="rb" class="dim"></span>
 <span id="msg"></span>
 </header>
 <main id="list"></main>
 <script nonce="__NONCE__">
-let cases=[];const $=id=>document.getElementById(id);
+let cases=[],page=0;const $=id=>document.getElementById(id);
 const TOKEN='__QA_TOKEN__',HDRS={'content-type':'application/json','x-qa-token':TOKEN};
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const show=v=>typeof v==='string'?v:JSON.stringify(v);
@@ -351,6 +437,15 @@ function acts(c){
  let h='';
  if(c.kind==='spec_conflict'){
   h+=`kept <span class="val">${esc(show(c.kept))}</span> · dropped <span class="val">${esc(show(c.dropped))}</span><br>`;
+  h+=`published <span class="val">${esc(show(c.published))}</span> · ${esc(c.published_source||'unknown')}<br>`;
+  if(c.legacy_unverified)h+='<span class="dim">Legacy dismissal needs evidence review</span><br>';
+  if(c.reopened)h+='<span class="dim">Reviewed evidence changed</span><br>';
+  if(c.receipt)h+=`<details><summary>Evidence for this field</summary>
+    <ul>${c.receipt.reviewed_scope.map(v=>`<li>${esc(show(v.value??v.consistency))}
+      · ${esc(v.source??'consistency check')}${v.listing_key?' · '+esc(v.listing_key):''}
+      ${v.evidence?`<code>${esc(show(v.evidence))}</code>`:''}</li>`).join('')}</ul>
+    <span class="dim">Product listings · ${esc(c.receipt.listing_keys.join(', '))}</span>
+  </details>`;
   h+=`<div class="acts"><button class="go" data-a="set" data-id="${esc(c.id)}" data-v="kept">Use kept</button>
    <button class="go" data-a="set" data-id="${esc(c.id)}" data-v="dropped">Use dropped</button>
    <input data-in="${esc(c.id)}" placeholder="other value (JSON ok)"><button data-a="setin" data-id="${esc(c.id)}">Set</button>`;
@@ -358,6 +453,10 @@ function acts(c){
   h+=`missing: <b>${esc(c.fields.join(', '))}</b><div class="acts">`;
   for(const f of c.fields)h+=`<input data-in="${esc(c.id)}|${esc(f)}" placeholder="${esc(f)} value (JSON ok)">`;
   h+=`<button class="go" data-a="setgap" data-id="${esc(c.id)}">Set</button>`;
+ }else if(c.kind==='identity_review'){
+  h+=`<p>${esc(c.identity_evidence?.reason)}</p>
+    <details><summary>Listings and prior decisions</summary>
+    <code>${esc(show(c.identity_evidence))}</code></details><div class="acts">`;
  }else if(c.kind==='fuzzy'){
   h+=`<div class="acts">${d('Same product','match','go')}${d('Different','not_match','no')}`;
  }else{
@@ -365,16 +464,24 @@ function acts(c){
  }
   if(c.state==='fixed'&&c.kind==='spec_conflict')h+=` ${d('Undo override','clear')} <span class="dim">now ${esc(show(c.fixed_value))}</span>`;
   if(c.state==='auto_resolved')h+=` <span class="dim">${esc(c.resolution?.reason||'')} · ${esc(c.resolution?.rule||'')} · proof ${esc(c.resolution?.evidence_ref||'')}</span>`;
- h+=c.state==='dismissed'?d('Reopen','undismiss'):d('Looks fine','dismiss');
+ if(c.kind==='spec_conflict'&&!c.receipt&&!c.legacy_dismissal){
+  h+='<span class="dim">Rebuild data to review this disagreement.</span>';
+ }else{
+  h+=c.state==='dismissed'?d(c.legacy_dismissal?'Reopen legacy field dismissal':'Reopen','undismiss')
+   :c.kind!=='spec_conflict'||c.receipt?d('Looks fine','dismiss'):'';
+ }
+
  return h+'</div>'}
 function render(){const k=$('kind').value,cat=$('cat').value,f=$('field').value,st=$('state').value,q=$('q').value.toLowerCase();
  const rows=cases.filter(c=>(!k||c.kind===k)&&(!cat||c.category===cat)&&(!f||c.field===f||(c.fields||[]).includes(f))&&(!st||c.state===st)
   &&(!q||(c.name+c.product_id+c.offers.map(o=>o.title).join(' ')).toLowerCase().includes(q)));
- $('count').textContent=rows.length+' / '+cases.length;
- $('list').innerHTML=rows.slice(0,150).map(c=>`<div class="card ${esc(c.state)}">
+ const size=150,last=Math.max(0,Math.ceil(rows.length/size)-1);
+ page=Math.min(page,last);
+ $('prev').disabled=page===0;$('next').disabled=page===last;
+ $('count').textContent=rows.length+' / '+cases.length+(last?' · page '+(page+1)+' / '+(last+1):'');
+ $('list').innerHTML=rows.slice(page*size,(page+1)*size).map(c=>`<div class="card ${esc(c.state)}">
   <div class="top"><span class="tag k-${esc(c.kind)}">${esc(c.kind)}${c.field?': '+esc(c.field):''}</span><b>${esc(c.name)}</b>
-  <span class="dim">${esc(c.category||'')} ${c.kind==='fuzzy'?'':esc(c.product_id||'')}</span></div>${offers(c)}${acts(c)}</div>`).join('')
-  +(rows.length>150?'<p class="dim">showing first 150 – filter to narrow</p>':'')}
+  <span class="dim">${esc(c.category||'')} ${c.kind==='fuzzy'?'':esc(c.product_id||'')}</span></div>${offers(c)}${acts(c)}</div>`).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;
  const c=cases.find(x=>x.id===b.dataset.id);const a=b.dataset.a;let body={action:a,id:c.id,category:c.category,product_id:c.product_id};
  const inp=n=>document.querySelector(`[data-in="${CSS.escape(n)}"]`);
@@ -385,7 +492,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button[dat
  else if(a==='match'||a==='not_match'){body.index=c.index}
  else if(a==='split'){body.keys=c.kind==='duplicate_vendor'?c.offers.filter(o=>o.vendor===c.vendor).map(o=>o.key):c.offers.map(o=>o.key)}
  if(await post(body))await load()});
-for(const id of['kind','cat','field','state'])$(id).onchange=render;$('q').oninput=render;
+const resetPage=()=>{page=0;render()};
+for(const id of['kind','cat','field','state'])$(id).onchange=resetPage;$('q').oninput=resetPage;
+$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 $('rebuild').onclick=async()=>{await fetch('/api/rebuild',{method:'POST',headers:HDRS,body:'{}'});poll()};
 async function poll(){const s=await (await fetch('/api/status')).json();$('rb').textContent=s.running?'rebuilding…':s.log.split('\n')[0];
  if(s.running)setTimeout(poll,3000);else if(s.log.startsWith('done'))load()}

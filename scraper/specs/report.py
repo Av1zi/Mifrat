@@ -18,7 +18,8 @@ import re
 
 from . import schema
 from .merge import same_value
-from .resolution import fan_resolution
+from .ports import same_port_list
+from .resolution import case_clearance_resolution, fan_resolution
 
 CORE_FIELDS = ("socket", "chipset", "memory_type", "wattage_w", "form_factor")
 
@@ -30,6 +31,7 @@ class CoverageReport:
         self.conflicts: list[dict] = []
         self.invalid: list[dict] = []
         self.issues: list[dict] = []
+        self.selected_evidence: dict[str, dict] = {}
         self.reference: dict[str, int] = {"exact-name": 0, "fuzzy+anchor": 0,
                                           "identity+anchor": 0,
                                           "other": 0, "unmatched": 0}
@@ -50,8 +52,11 @@ class CoverageReport:
                     sources: dict, conflicts: list[dict], invalid: list[dict],
                     reference: dict, issues: list[dict],
                     label_gaps: list[dict] | None = None,
-                    identity_uncertain: bool = False) -> None:
+                    identity_uncertain: bool = False,
+                    selected_evidence: dict | None = None) -> None:
         self.total += 1
+        if selected_evidence:
+            self.selected_evidence[product_id] = selected_evidence
         category = category or ""
         bucket = self.per_category.setdefault(
             category, {"products": 0, "fields": {}, "tier0": 0, "core": {},
@@ -68,11 +73,14 @@ class CoverageReport:
         invalid_fields = {str(item.get("field")) for item in invalid}
         issue_fields = {str(item.get("field")) for item in issues if item.get("field")}
         for field in schema.field_names(category):
-            if not schema.applies(category, field, specs) or schema.answered(category, field, specs):
+            if schema.answered(category, field, specs):
                 continue
             slot = bucket["fields"].setdefault(
-                field, {"filled": 0, "null": 0, "tier0": 0,
+                field, {"filled": 0, "null": 0, "tier0": 0, "inapplicable": 0,
                         "source_distribution": {}, "unknown_reasons": {}})
+            if not schema.applies(category, field, specs):
+                slot["inapplicable"] += 1
+                continue
             source = sources.get(field)
             if specs.get(field) is None:
                 slot["null"] += 1
@@ -124,8 +132,9 @@ class CoverageReport:
         for conflict in conflicts:
             by_field.setdefault(str(conflict.get("field") or ""), []).append(conflict)
         for name, claims in by_field.items():
-            decision = fan_resolution(category, name, specs.get(name), sources.get(name), claims,
-                                      uncertain=identity_uncertain or name in invalid_fields or name in issue_fields)
+            resolve = case_clearance_resolution if category == "case" else fan_resolution
+            decision = resolve(category, name, specs.get(name), sources.get(name), claims,
+                               uncertain=identity_uncertain or name in invalid_fields or name in issue_fields)
             if decision:
                 decisions[name] = decision
 
@@ -178,6 +187,7 @@ class CoverageReport:
             "conflicts": self.conflicts,
             "invalid": self.invalid,
             "issues": self.issues,
+            "selected_evidence": self.selected_evidence,
             "label_gaps": sorted(self.label_gaps.values(),
                                  key=lambda slot: -slot["count"]),
             "schema_misses": self.schema_misses,
@@ -295,7 +305,6 @@ def _same_model_without_brand(brand, kept, dropped) -> bool:
 
 _WIFI_STANDARD = re.compile(r"wi-fi (?:[4-7]|6e)", re.I)
 _LAN_SPEED = re.compile(r"lan (?:10|5|2\.5|1) gb/s", re.I)
-_VIDEO_CONNECTORS = {"hdmi", "displayport", "usb type-c", "vga", "d-sub", "dvi-d", "dvi-i"}
 _PCIE_INTERFACE = re.compile(r"pci(?:[ -]?e|\s+express)(?:\s+(\d\.\d))?(?:\s+x(1|2|4|8|16|32))?", re.I)
 _AUDIO_CODEC = re.compile(r"\b(?:codec|realtek\s+alc\d+[a-z]*)\b", re.I)
 _AUDIO_PORT_COUNT = re.compile(r"\d+ ports?(?:\s*\+\s*s/pdif)?", re.I)
@@ -324,10 +333,8 @@ def _wording_only(field, kept, dropped) -> bool:
     if field == "ethernet" and isinstance(kept, str) and isinstance(dropped, str):
         return (bool(_LAN_SPEED.fullmatch(kept.strip()))
                 and dropped.strip().casefold() in {"yes", "ethernet"})
-    if field == "onboard_video" and isinstance(kept, str) and isinstance(dropped, str):
-        left, right = (sorted(part.strip().casefold() for part in value.split("|"))
-                       for value in (kept, dropped))
-        return left == right and all(part in _VIDEO_CONNECTORS for part in left)
+    if field in ("onboard_video", "expansion_slots") and isinstance(kept, str) and isinstance(dropped, str):
+        return same_port_list(field, kept, dropped)
     if field == "interface" and isinstance(kept, str) and isinstance(dropped, str):
         left, right = (_PCIE_INTERFACE.fullmatch(value.strip()) for value in (kept, dropped))
         return bool(left and right and all(b is None or a == b for a, b in zip(left.groups(), right.groups())))
@@ -355,7 +362,7 @@ def _case_key(case: dict) -> str:
 
 def case_id(case: dict) -> str:
     """The key `data/matching/qa_dismissed.json` stores a case under."""
-    return f"{case.get('kind')}|{case.get('product_id')}|{case.get('field') or case.get('vendor') or ''}"
+    return f"{case.get('kind')}|{case.get('product_id')}|{case.get('field') or case.get('review_id') or case.get('vendor') or ''}"
 
 
 def qa_cases(report_dict: dict, limit: int | None = 200,

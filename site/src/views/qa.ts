@@ -4,7 +4,7 @@ import { attributeLabel, categoryLabel, resultsCount, t, vendorLabel } from "../
 import { openQaCases } from "../qaCases";
 import { categoryHash, productHash } from "../state";
 import { setPageTitle } from "../titles";
-import type { Currency, Lang, QaCase, SpecReport } from "../types";
+import type { Currency, Lang, QaCase, QaFile, SpecReport } from "../types";
 import { card } from "../ui/card";
 import { chip } from "../ui/chip";
 import { emptyValue } from "../ui/empty";
@@ -24,11 +24,13 @@ export async function renderQa(
   let cases: QaCase[];
   let specReport: SpecReport | null;
   let identityCounts: Record<string, number> = {};
+  let caps: QaFile["open_caps"];
   try {
     const [qa, report] = await Promise.all([loadQa(), loadSpecReport()]);
     cases = openQaCases(qa.cases ?? []);
     specReport = report;
     identityCounts = qa.identity_counts ?? {};
+    caps = qa.open_caps;
   } catch (err) {
     mount(container, errorState(lang, err));
     return;
@@ -67,6 +69,8 @@ export async function renderQa(
         return "qaKindSpec";
       case "core_gap":
         return "qaKindCore";
+      case "identity_review":
+        return "qaKindIdentityReview";
       case "identity_merge":
         return "qaKindIdentity";
       case "packaging_conflict":
@@ -107,6 +111,7 @@ export async function renderQa(
         ${c.kind === "core_gap" && c.fields && c.fields.length > 0
           ? html`<p class="qa-note">${t(lang, "qaMissingFields")} ${c.fields.map((f) => html`${chip(attributeLabel(f, lang))} `)}</p>`
           : ""}
+        ${c.kind === "identity_review" && c.reason ? html`<p class="qa-note">${c.reason}</p>` : ""}
         ${c.model_code
           ? html`<p class="qa-note"><code>${c.model_code}</code>${c.merged_from ? html` · ${c.merged_from}` : ""}${c.manufacturer_pn && c.manufacturer_pn.length > 0 ? html` · ${c.manufacturer_pn.join(", ")}` : ""}${c.reason ? html` · ${c.reason}` : ""}</p>`
           : ""}
@@ -119,7 +124,9 @@ export async function renderQa(
     )
   );
 
-  const shownTotal = identityCounts[kindParam] ?? shown.length;
+  const sampleNote = caps && kindParam && kindParam !== "spec_conflict"
+    ? t(lang, "qaSampleKind").replace("{cap}", String(caps.by_kind[kindParam] ?? caps.default))
+    : caps && t(lang, "qaSample").replace("{spec}", String(caps.spec_conflict_per_category));
 
   mount(
     container,
@@ -127,10 +134,8 @@ export async function renderQa(
       <div class="qa-list">
         ${reportPanel}
         ${kindFilter}
-        ${kindParam && shownTotal > shown.length
-          ? html`<p class="qa-note">${t(lang, "qaCapped").replace("{n}", String(shown.length)).replace("{total}", String(shownTotal))}</p>`
-          : ""}
-        ${shown.length === 0 ? emptyState(t(lang, "qaEmpty")) : rows}
+        ${sampleNote ? html`<p class="qa-note">${sampleNote}</p>` : ""}
+        ${shown.length === 0 ? emptyState(t(lang, "qaEmptySample")) : rows}
       </div>`
   );
 }

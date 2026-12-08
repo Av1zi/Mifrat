@@ -571,6 +571,7 @@ const CATEGORY_NAMES: Record<string, string> = {
 };
 
 const QA_NAMES: Record<string, string> = {
+  identity_review: "Product identity review",
   variant_conflict: "Variant conflicts", spec_conflict: "Spec conflicts", identity_merge: "Identity merges",
   packaging_conflict: "Box / tray conflicts", duplicate_vendor: "Vendor listed twice", core_gap: "Core spec gaps",
   split_candidate: "Split candidates", unflagged_deal: "Unflagged deals",
@@ -599,7 +600,7 @@ export function catalogView(d: Data): Html {
     <div class="tile"><span class="tile__v">${n(cat.listings)}</span><span class="tile__k">offers from ${vendors.length} vendors</span></div>
     <div class="tile"><span class="tile__v">${cat.products ? Math.round((100 * multi) / cat.products) : 0}%</span><span class="tile__k">sold by 2+ vendors (comparable)</span></div>
     <div class="tile${stale ? " tile--warn" : ""}"><span class="tile__v">${n(stale)}</span><span class="tile__k">stale offers</span></div>
-    <div class="tile"><span class="tile__v">${n(qaTotal)}</span><span class="tile__k">open quality cases</span></div>
+    <div class="tile"><span class="tile__v">${n(qaTotal)}</span><span class="tile__k">${cat.qa_summary ? "open quality cases" : "open examples in sample"}</span></div>
   </section>`;
 
   const maxListings = Math.max(1, ...vendors.map((v) => cat.vendors[v.id]?.listings ?? 0));
@@ -645,6 +646,12 @@ export function catalogView(d: Data): Html {
     </article>`;
   });
 
+  const audit = cat.qa_summary?.audit;
+  const trends = cat.qa_summary?.trends;
+  const trendColumns = [
+    ["open", "Open"], ["new", "New"], ["recurring", "Recurring"], ["reopened", "Reopened"],
+    ["newly_unknown", "Newly unknown"],
+  ];
   const qa = Object.entries(cat.qa).sort((a, b) => b[1] - a[1]);
   const maxQa = Math.max(1, ...qa.map(([, v]) => v));
   const qaRows = qa.map(([k, v]) => html`<li class="hrow">
@@ -668,8 +675,32 @@ export function catalogView(d: Data): Html {
     ${checksPanel(d.checks)}
     <section class="panel">
       <h2 class="panel__title">Quality queue</h2>
-      <p class="panel__lede"><a href="/#/qa" target="_blank" rel="noopener">Open the QA page</a>, or run <code>python -m scraper.qa_tool</code> locally to fix cases.</p>
+      <p class="panel__lede"><a href="/#/qa" target="_blank" rel="noopener">Open the public QA sample</a>, or run <code>python -m scraper.qa_tool</code> locally to review cases.</p>
+      ${cat.qa_summary ? html`<p class="panel__lede">${n(cat.qa_summary.open_product_fields)} product–field decisions open
+        · ${n(cat.qa_summary.reopened_reviews)} reopened
+        · ${n(cat.qa_summary.legacy_unverified)} legacy dismissals awaiting evidence review</p>` : ""}
       <ul class="hbars">${qaRows}</ul>
+      ${audit ? html`<p class="panel__lede">
+        Audit coverage · Published decisions ${n(audit.published_decisions)} · Automatic closures ${n(audit.automatic_closures)} ·
+        Identity pairs ${n(audit.identity_pairs)}. Wrong values ${audit.wrong_published ?? "unmeasured"} ·
+        false closures ${audit.false_closures ?? "unmeasured"} ·
+        incorrect merges ${audit.incorrect_merges ?? "unmeasured"} · missed merges ${audit.missed_merges ?? "unmeasured"}.
+      </p>` : ""}
+      ${trends?.families.length ? html`<details>
+        <summary>Product-field trends</summary>
+        <p class="panel__lede">Each count includes its rate per 1,000 applicable products in parentheses.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Category and field</th><th>Applicable</th>
+            ${trendColumns.map(([, label]) => html`<th>${label}</th>`)}<th>Audited</th></tr></thead>
+          <tbody>${trends.families.map((row) => html`<tr>
+            <th scope="row">${row.category} · ${row.field}</th>
+            <td>${n(row.applicable)}</td>
+            ${trendColumns.map(([key]) => html`<td>${row.counts[key] ?? "—"}
+              ${row.per_1000[key] == null ? "" : `(${row.per_1000[key]})`}</td>`)}
+            <td>${n(row.audited)}</td>
+          </tr>`)}</tbody>
+        </table></div>
+      </details>` : ""}
     </section>`;
 }
 

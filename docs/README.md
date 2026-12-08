@@ -27,6 +27,11 @@ private backup/history must remain local-only.
 
 ## Plans and evidence
 
+- [QA prevention plan — Dec 5](qa-prevention-plan-2026-12-05.md) turns the
+  resolution reports into proposed pipeline changes, regression fixtures and
+  release criteria for catalog accuracy. See the
+  [first implementation replay](qa-resolution/2026-12-06-prevention-replay.md) and
+  [remaining stages and final replay](qa-resolution/2026-12-07-prevention-completion.md).
 - [Identity design](merge-identity-plan.md): shipped Nov 6 proposal. Later
   packaging, alias and evidence-connectivity refinements supersede parts of it;
   use the current overview and `scraper/identity.py` for present behaviour.

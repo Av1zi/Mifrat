@@ -26,9 +26,9 @@ import json
 import re
 from pathlib import Path
 
-from .. import canon, labels, schema
+from .. import canon, labels, measurements, ports, schema
 from ..merge import TIER_VENDOR, Fact, add_fact
-from ..values import (InvalidValue, coerce, first_number, memory_kit_dimensions,
+from ..values import (InvalidValue, coerce, first_number, m2_slot_count, memory_kit_dimensions,
                       parse_range, to_int)
 
 SOURCE_DETAIL = "vendor:detail"
@@ -79,7 +79,7 @@ SCHEMA_MISSES: dict[tuple[str, str, str], int] = {}
 
 
 def _emit(facts: dict, category: str, name: str, value, source: str,
-          confidence: float = 0.9) -> None:
+          confidence: float = 0.9, *, evidence: dict | None = None) -> None:
     field = schema.field_map(category).get(name)
     if field is None or value is None:
         return
@@ -91,11 +91,11 @@ def _emit(facts: dict, category: str, name: str, value, source: str,
             SCHEMA_MISSES[key] = SCHEMA_MISSES.get(key, 0) + 1
         return
     add_fact(facts, name, Fact(value=typed, tier=TIER_VENDOR, source=source,
-                               confidence=confidence))
+                               confidence=confidence, evidence=evidence))
 
 
 def _emit_by_key(facts: dict, category: str, key: str, value, source: str,
-                 confidence: float = 0.9, gaps=None) -> None:
+                 confidence: float = 0.9, gaps=None, original_label=None) -> None:
     """Emit one vendor (key, value) row through the schema alias map.
 
     A key that resolves to no field is recorded in `gaps` (coverage evidence)
@@ -108,10 +108,13 @@ def _emit_by_key(facts: dict, category: str, key: str, value, source: str,
         return
     # Hebrew unit words / color words / "ללא" are cleaned here; a value that is
     # still Hebrew prose afterwards is dropped (never half-read).
+    raw_value = value
     value = labels.clean_detail_value(value)
-    if value is None or is_junk_text(str(value)):
+    if value is None:
         return
     field = schema.field_for_key(category, key)
+    if is_junk_text(str(value)) and (field is None or field.name != "m2_slots"):
+        return
     if field is None:
         _record_gap(gaps, key)
         return
@@ -130,6 +133,41 @@ def _emit_by_key(facts: dict, category: str, key: str, value, source: str,
         # field keeps every token, a scalar field keeps the whole string and
         # lets canon pick the meaningful part.
         value = [part.strip() for part in value.split("|") if part.strip()]
+    if field.name == "thread_count":
+        groups = measurements.thread_groups(str(raw_value))
+        if groups is not None:
+            if groups:
+                _emit(facts, category, field.name, sum(groups.values()), source, confidence,
+                      evidence={"label": str(original_label or key), "raw": raw_value,
+                                "metric": "total_threads", "components": groups})
+            return
+    if category == "memory" and field.name in {"speed_mhz", "voltage_v"}:
+        label = str(original_label or key)
+        profiles = measurements.memory_profiles(field.name, label, str(raw_value))
+        if profiles is not None:
+            components, rated = profiles
+            if rated is not None:
+                _emit(facts, category, field.name, rated, source, confidence,
+                      evidence={"label": label, "raw": raw_value, "metric": "tested_profile",
+                                "components": components})
+            return
+    if category == "cpu" and field.name in {"base_clock_ghz", "boost_clock_ghz"}:
+        label = str(original_label or key)
+        hybrid = measurements.hybrid_clocks(f"{label}: {raw_value}")
+        if hybrid is not None:
+            _emit_hybrid_clocks(facts, category, hybrid, raw_value, source, label, only=field.name)
+            return
+    if field.name == "m2_slots":
+        count = m2_slot_count(value)
+        _emit(facts, category, field.name, value if count is None else count,
+              source, confidence, evidence={"label": str(original_label or key), "raw": raw_value})
+        return
+    if field.name in {"height_mm", "max_cooler_height_mm", "max_gpu_length_mm",
+                      "external_power", "efficiency", "lighting", "led"}:
+        unit = "mm" if field.name.endswith("_mm") else field.unit
+        _emit(facts, category, field.name, value, source, confidence,
+              evidence={"label": str(original_label or key), "raw": raw_value, "unit": unit})
+        return
     if field.name.endswith("_w"):
         value = _range_max(value)
     _emit(facts, category, field.name, value, source, confidence)
@@ -209,9 +247,26 @@ def _range_max(value):
         return value
 
 
+def _emit_hybrid_clocks(facts: dict, category: str, clocks: dict, raw, source: str,
+                        label: str, *, only: str | None = None) -> None:
+    for field, choices in (("base_clock_ghz", ("overall_base", "performance_core_base")),
+                           ("boost_clock_ghz", ("overall_turbo", "performance_core_turbo"))):
+        if only is not None and only != field:
+            continue
+        metric = next((role for role in choices if role in clocks), None)
+        if metric is not None:
+            _emit(facts, category, field, clocks[metric], source, 0.85,
+                  evidence={"label": label, "raw": raw, "metric": metric, "unit": "GHz",
+                            "components": clocks})
+
+
 def _emit_clock_range(facts: dict, category: str, value, source: str) -> None:
     """'Base 2.7GHz | Max. 4.1GHz' / '3.6GHz - 4GHz' -> base + boost."""
     text = str(value or "")
+    hybrid = measurements.hybrid_clocks(text)
+    if hybrid is not None:
+        _emit_hybrid_clocks(facts, category, hybrid, value, source, "clock range")
+        return
     base = _NAMED_BASE_RE.search(text)
     boost = _NAMED_BOOST_RE.search(text)
     if base:
@@ -672,20 +727,25 @@ def _emit_dims_cell(facts: dict, category: str, value, source: str) -> None:
             _emit(facts, category, "dimensions_mm", " ".join(parts) + "mm", source, 0.8)
         return
     if "H" in dims:
-        _emit(facts, category, "height_mm", dims["H"], source, 0.8)
+        _emit(facts, category, "height_mm", dims["H"], source, 0.8,
+              evidence={"label": "dimensions (height)", "raw": value, "unit": "mm"})
 
 
 def _emit_length_mm(facts: dict, category: str, field: str, value, source: str) -> None:
     """'31 ס"מ' / '160 מ"מ' / '400' -> int mm in the named field."""
     size = _mm_from_text(value, lo=50, hi=800)
     if size is not None:
-        _emit(facts, category, field, size, source, 0.85)
+        _emit(facts, category, field, size, source, 0.85,
+              evidence={"label": field, "raw": value, "unit": "mm"})
 
 
 def _emit_fan_mount_cell(facts: dict, category: str, field: str, value, source: str) -> None:
     """'2 מאווררי 12 ס\"מ ARGB' -> '2 x 120 mm'; 'ללא' -> 'None'."""
     text = str(value or "").strip()
     if not text:
+        return
+    if (re.search(r"\b(?:pre[ -]?installed|included|supplied)\b|מותקנ(?:ים|ות)|כלול(?:ים|ות)", text, re.I)
+            and not re.search(r"\b(?:support(?:s|ed)?|mounts?)\b|ניתן להוסיף|תמיכה", text, re.I)):
         return
     count = _fan_count_from_text(text)
     size = _mm_from_text(text)
@@ -1101,18 +1161,11 @@ def _emit_usb_summary(facts: dict, category: str, value, source: str) -> None:
 
 
 def _emit_rear_outputs(facts: dict, category: str, value, source: str) -> None:
-    """Rear video ports -> onboard_video ('HDMI | DisplayPort')."""
-    text = str(value or "")
-    found: list[str] = []
-    # "Display Port" (two words) is YahavPC's spelling of DisplayPort and
-    # would otherwise be missed entirely (Oct 2026).
-    for pattern, label in ((r"Display\s?Port", "DisplayPort"),
-                           (r"HDMI", "HDMI"),
-                           (r"DVI", "DVI"), (r"VGA", "VGA")):
-        if re.search(pattern, text, re.I) and label not in found:
-            found.append(label)
-    if found:
-        _emit(facts, category, "onboard_video", " | ".join(found), source, 0.75)
+    """Read dedicated video and explicitly video-capable USB-C ports."""
+    out = ports.video_outputs(str(value or ""))
+    if out:
+        _emit(facts, category, "onboard_video", " | ".join(out), source, 0.75,
+              evidence={"label": "rear outputs", "raw": value})
 
 
 def _emit_internal_headers(facts: dict, category: str, value, source: str) -> None:
@@ -1262,9 +1315,10 @@ def _emit_interface_connectivity(facts: dict, category: str, value, source: str)
         return
     if category == "gpu":
         _emit_gpu_outputs(facts, category, text, source)
-        match = re.search(r"PCI-?e\s*[\d.]*\s*x\d+", text, re.I)
-        if match:
-            _emit(facts, category, "interface", match.group(0), source, 0.7)
+        bus = ports.gpu_bus(text)
+        if bus:
+            _emit(facts, category, "interface", bus, source, 0.7,
+                  evidence={"label": "interface/connectivity", "raw": value})
         return
 
 
@@ -1306,12 +1360,16 @@ def _emit_connector_count(facts: dict, category: str, field: str, value, source:
     if re.match(r"^(?:ללא|אין|none|no)\b", text, re.I):
         _emit(facts, category, field, 0, source, 0.75)
         return
-    match = re.match(r"\s*(\d{1,2})\s*(?:חיבורי|×|x\b)?", text)
+    evidence = {"label": field, "raw": value, "unit": "connectors"}
+    match = re.match(r"^(\d{1,2})(?:$|\s*[x×]\s*|\s+(?!VHPWR|V[- ]?2x6)(?=[A-Za-zא-ת]))",
+                     text, re.I)
     if match and int(match.group(1)) <= 24:
-        _emit(facts, category, field, int(match.group(1)), source, 0.8)
+        _emit(facts, category, field, int(match.group(1)), source, 0.8,
+              evidence=evidence)
         return
-    if re.search(r"חיבור\b", text):
-        _emit(facts, category, field, 1, source, 0.7)
+    if re.search(r"חיבור\b|\bone connector\b", text, re.I):
+        _emit(facts, category, field, 1, source, 0.7, evidence=evidence)
+
 
 
 # --------------------------------------------------------------------------
@@ -1476,14 +1534,16 @@ def _emit_psu_pcie_cell(facts: dict, category: str, value, source: str) -> None:
         _emit(facts, category, field, count, source, 0.8)
 
 
-_M2_COUNT_RE = re.compile(r"m\.?2(?:\s*(?:pcie|nvme))?\s*:[\s\u200e\u200f]*(\d{1,2})\b", re.I)
+_M2_SPEC_LABEL = re.compile(r"\bm\.?2(?:\s*(?:pcie|nvme))?\s*:[\s\u200e\u200f]*([^;|\n]+)", re.I)
 
 
 def _emit_m2_spec_cell(facts: dict, category: str, value, source: str) -> None:
-    """1PC board "מפרט" cell: only an explicit 'M.2 ...: N' count is a fact."""
-    match = _M2_COUNT_RE.search(str(value or ""))
-    if match and 0 <= int(match.group(1)) <= 12:
-        _emit(facts, category, "m2_slots", int(match.group(1)), source, 0.8)
+    """1PC board "מפרט" cell: require a quantity under the M.2 label."""
+    matches = _M2_SPEC_LABEL.findall(str(value or ""))
+    if matches:
+        count = m2_slot_count(matches)
+        _emit(facts, category, "m2_slots", matches if count is None else count, source, 0.8,
+              evidence={"label": "מפרט", "raw": value})
 
 
 _DISPLAY_COUNT_RE = re.compile(r"(?<![\d.])(\d{1,2})(?![.\d])")
@@ -1900,6 +1960,14 @@ def parse_detail_specs(category: str | None, detail_specs,
         if cat == "memory":
             _emit_memory_ecc(facts, cat, value, SOURCE_DETAIL)
         token = labels.translate_vendor_label(key, cat)
+        if token is None and cat == "memory":
+            key_text = str(key).strip()
+            for label_test, field_name in ((r"\b(?:speed|frequency|data rate)\b", "speed_mhz"),
+                                           (r"\bvoltage\b", "voltage_v")):
+                if re.search(label_test, key_text, re.I) and measurements.memory_profiles(
+                        field_name, key_text, str(value)) is not None:
+                    token = field_name
+                    break
         if token is None:
             # Unknown Hebrew label: reported, never guessed at (the old code
             # passed it through as a key, where it silently mapped to nothing).
@@ -1907,7 +1975,7 @@ def parse_detail_specs(category: str | None, detail_specs,
             continue
         if _apply_special(facts, cat, token, value, SOURCE_DETAIL, state):
             continue
-        _emit_by_key(facts, cat, token, value, SOURCE_DETAIL, gaps=gaps)
+        _emit_by_key(facts, cat, token, value, SOURCE_DETAIL, gaps=gaps, original_label=key)
 
     usb = state.get("usb")
     if usb and "usb_ports" not in facts:

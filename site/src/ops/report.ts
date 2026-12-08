@@ -82,7 +82,10 @@ export function dailyReport(status: OpsStatus, findings: Finding[], now: Date): 
   const gone = tonight.reduce((n, c) => n + (c?.gone ?? 0), 0);
   body.push(`Listings: +${added} new, −${gone} gone`);
   const qa = Object.values(cat.qa).reduce((a, b) => a + b, 0);
-  if (qa) body.push(`QA cases: ${count(qa)}`);
+  if (qa) body.push(`QA ${cat.qa_summary ? "backlog" : "sample"}: ${count(qa)} open cases`);
+  if (cat.qa_summary?.reopened_reviews) {
+    body.push(`QA reviews reopened: ${count(cat.qa_summary.reopened_reviews)}`);
+  }
 
   // Findings that are not already a vendor line (site, deploy, pipeline).
   const vendorKeys = new Set(health.map((h) => h.vendor.id));

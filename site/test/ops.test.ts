@@ -473,6 +473,42 @@ function checks(rows: OpsCheck[]): OpsChecks {
   };
 }
 
+describe("catalog QA findings", () => {
+  it("includes critical identity and compatibility findings in the daily report", () => {
+    const s = status(
+      {},
+      {
+        catalog: catalog({
+          qa_summary: {
+            open_product_fields: 2,
+            reopened_reviews: 1,
+            legacy_unverified: 0,
+            sampled_open_by_kind: {},
+            critical: [
+              {
+                key: "mixed",
+                title: "Mixed product needs identity review",
+                detail: "Different fan models",
+              },
+              {
+                key: "core-compatibility",
+                title: "A product has a core compatibility gap",
+                detail: "Socket unknown",
+              },
+            ],
+          },
+        }),
+      }
+    );
+    const findings = evaluate(s, TEN_AM);
+    expect(findings.filter((f) => f.key.startsWith("qa:"))).toHaveLength(2);
+    const report = dailyReport(s, findings, TEN_AM);
+    expect(report.message).toContain("Mixed product needs identity review");
+    expect(report.message).toContain("A product has a core compatibility gap");
+    expect(report.priority).toBe(3);
+  });
+});
+
 describe("check warnings (scripts/run_checks.py)", () => {
   it("passing checks and no checks file add nothing", () => {
     expect(checkFindings(null)).toEqual([]);

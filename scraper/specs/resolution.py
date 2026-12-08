@@ -1,8 +1,7 @@
 """Recomputed QA proof decisions, never permanent dismissal-ledger entries.
 
-Only exact-key manufacturer fan-performance evidence is eligible in this
-rollout. CPU metrics, partial model descriptions and identity changes stay
-open until their own corpus and full-catalog gates exist.
+Eligible families are exact-key manufacturer fan performance and reviewed
+case clearances shared by explicitly matched variants.
 """
 from __future__ import annotations
 
@@ -12,8 +11,40 @@ import re
 from . import schema
 from .merge import TIER_MANUFACTURER, same_value
 
-RULE_MODES = {"manufacturer_fan_performance": "enabled"}
+RULE_MODES = {"manufacturer_fan_performance": "enabled",
+              "manufacturer_case_clearance": "enabled"}
+CASE_CLEARANCES = frozenset({"max_gpu_length_mm", "max_cooler_height_mm"})
 FAN_FIELDS = frozenset({"rpm_max", "airflow_cfm", "noise_db", "static_pressure_mmh2o"})
+
+
+def case_clearance_resolution(category: str, field: str, selected, source: str | None,
+                              conflicts: list[dict], *, uncertain: bool = False) -> dict | None:
+    """A reviewed exact shared sheet can support a physical clearance."""
+    rule = "manufacturer_case_clearance"
+    mode = RULE_MODES[rule]
+    if (mode == "off" or uncertain or category != "case" or field not in CASE_CLEARANCES
+            or selected is None or source != "manufacturer" or not conflicts):
+        return None
+    proofs = []
+    for conflict in conflicts:
+        kept = conflict["kept"]
+        loser = conflict["dropped"]
+        evidence = kept.get("evidence") or {}
+        if (kept.get("tier") != source or not same_value(kept.get("value"), selected, field=field)
+                or evidence.get("match_method") != "exact_key" or evidence.get("scope") != "shared_variants"
+                or evidence.get("meaning") != field or evidence.get("unit") != "mm"
+                or evidence.get("matched_key") not in (evidence.get("variants") or [])
+                or not (evidence.get("label") and evidence.get("raw") and evidence.get("complete"))
+                or not str(evidence.get("source_url") or "").startswith("https://")
+                or not re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("fingerprint") or ""))
+                or not isinstance(loser.get("rank"), (int, float))
+                or loser["rank"] <= TIER_MANUFACTURER):
+            return None
+        proofs.append(evidence["fingerprint"])
+    if len(set(proofs)) != 1:
+        return None
+    return {"state": "auto_resolved" if mode == "enabled" else "shadow",
+            "reason": "exact_manufacturer_clearance", "rule": rule, "evidence_ref": proofs[0]}
 
 
 def fan_resolution(category: str, field: str, selected, source: str | None,

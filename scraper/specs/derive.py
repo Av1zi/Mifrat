@@ -534,10 +534,16 @@ def _infer_storage(specs: dict, sources: dict, context: dict | None = None) -> l
     filled: list[str] = []
     interface = str(specs.get("interface") or "")
     title = str((context or {}).get("title") or "")
-    if (re.search(r"\busb\b|thunderbolt", interface, re.I)
-            and re.search(r"\b(?:external|portable)\b|כונן.*(?:חיצוני|נייד)", title, re.I)):
-        filled += _fill(specs, sources, "form_factor", "External",
-                        "storage.explicit_external")
+    external = (specs.get("form_factor") == "External"
+                or (re.search(r"\busb(?:[ -]?4)?\b|thunderbolt", interface, re.I)
+                    and re.search(r"\b(?:external|portable)\b|כונן.*(?:חיצוני|נייד)", title, re.I)))
+    if external:
+        return _fill(specs, sources, "form_factor", "External", "storage.explicit_external")
+    heatsink = (re.search(r"\b(?:heatsink|heat sink)\b", title, re.I)
+                and not re.search(r"\bwith\s+(?:a\s+)?(?:heatsink|heat sink)\b", title, re.I)
+                and specs.get("capacity_gb") is None)
+    if heatsink:
+        return filled
     # A spinning disk is never NVMe, and neither is a drive whose only bus is
     # SATA (NVMe is a PCIe protocol). USB enclosures stay unknown: the drive
     # inside may be either.
