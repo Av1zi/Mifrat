@@ -9609,7 +9609,7 @@
 "tms:WUS4BA176DSP3X3":"model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25",
 "tms:X-360-BK":"model:aio:360-bk-x-360mm",
 "tms:X-360-WH":"model:aio:360-wh-x-360mm-white",
-"tms:X-FAN-1IN1-B":"model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black",
+"tms:X-FAN-1IN1-B":"case_fan:1stplayer:x-j20",
 "tms:X12SPA-TF":"model:motherboard:mb-tf-x12spa-eatx",
 "tms:X12SPI-TF":"model:motherboard:mb-tf-x12spi-atx",
 "tms:X12SPM-TF":"model:motherboard:mb-tf-x12spm-microatx",
@@ -11072,6 +11072,10 @@
 "case:plonter:plonter-z10":[
 "Z10 Black",
 "case"
+],
+"case_fan:1stplayer:x-j20":[
+"1stPlayer X-J20 120 mm Black",
+"case_fan"
 ],
 "case_fan:ksp:ksp-381249":[
 "Corsair RS120 120mm PWM White",

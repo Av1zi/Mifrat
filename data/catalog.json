@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T17:01:39.697132+00:00",
+  "generated_at": "2026-12-08T18:06:45.071440+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -425738,7 +425738,7 @@
       "eilat_bundle_only": false,
       "eilat_in_stock": true,
       "eilat_price_ils": 75,
-      "product_id": "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
+      "product_id": "case_fan:1stplayer:x-j20"
     },
     {
       "vendor_id": "tms",
@@ -490765,6 +490765,164 @@
         "lighting": "vendor",
         "fan_rear": "manufacturer",
         "rackmount": "derived:case.type_rack"
+      }
+    },
+    {
+      "product_id": "case_fan:1stplayer:x-j20",
+      "canonical_name": "1stPlayer X-J20 120 mm Black",
+      "description": null,
+      "category": "case_fan",
+      "brand": "1stPlayer",
+      "model": "X-J20",
+      "attributes": {
+        "manufacturer": "1stPlayer",
+        "brand": "1stPlayer",
+        "maker": "1stPlayer",
+        "vendor_brand": "1stPlayer",
+        "part_numbers": "X-FAN-1IN1-B",
+        "part_number": "X-FAN-1IN1-B",
+        "mpn": "X-FAN-1IN1-B",
+        "size_mm": 120,
+        "fan_size_mm": 120,
+        "size": 120,
+        "rpm_max": 4000,
+        "rpm": 4000,
+        "pwm": "Yes",
+        "connector": "4-pin",
+        "power_connector": "4-pin",
+        "led": "No",
+        "lighting": "No",
+        "color": "Black",
+        "colour": "Black"
+      },
+      "matched_by": "manual",
+      "vendor_count": 1,
+      "offers": [
+        {
+          "vendor_id": "tms",
+          "vendor_sku": "X-FAN-1IN1-B",
+          "listing_key": "tms:X-FAN-1IN1-B",
+          "url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
+          "price_ils": 89,
+          "in_stock": true,
+          "last_seen": "2026-12-05",
+          "seen_day": "2026-12-04",
+          "stale": true,
+          "title_raw": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
+          "category_guess": "case fans",
+          "category_normalized": "case_fan",
+          "brand": "1stPlayer",
+          "mpn": "X-FAN-1IN1-B",
+          "image_url": "https://tms.co.il/image/catalog/products/X-FAN-1IN1-B/d2DdPM0GD4.jpg",
+          "bundle_only": false,
+          "attributes": {
+            "manufacturer": "1stPlayer",
+            "brand": "1stPlayer",
+            "maker": "1stPlayer",
+            "vendor_brand": "1stPlayer",
+            "part_numbers": "X-FAN-1IN1-B",
+            "part_number": "X-FAN-1IN1-B",
+            "mpn": "X-FAN-1IN1-B",
+            "size_mm": 120,
+            "fan_size_mm": 120,
+            "size": 120,
+            "rpm_max": 4000,
+            "rpm": 4000,
+            "pwm": "Yes",
+            "connector": "4-pin",
+            "power_connector": "4-pin",
+            "led": "No",
+            "lighting": "No",
+            "color": "Black",
+            "colour": "Black"
+          },
+          "model_code": null,
+          "eilat_price_ils": 75,
+          "eilat_presence": true,
+          "eilat_in_stock": true,
+          "eilat_stale": true,
+          "eilat_fresh_until": 1796418000,
+          "eilat_last_seen": "2026-12-04",
+          "eilat_url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
+          "eilat_bundle_only": false
+        }
+      ],
+      "image_url": "https://tms.co.il/image/catalog/products/X-FAN-1IN1-B/d2DdPM0GD4.jpg",
+      "best_offer": {
+        "vendor_id": "tms",
+        "vendor_sku": "X-FAN-1IN1-B",
+        "listing_key": "tms:X-FAN-1IN1-B",
+        "url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
+        "price_ils": 89,
+        "in_stock": true,
+        "last_seen": "2026-12-05",
+        "seen_day": "2026-12-04",
+        "stale": true,
+        "title_raw": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
+        "category_guess": "case fans",
+        "category_normalized": "case_fan",
+        "brand": "1stPlayer",
+        "mpn": "X-FAN-1IN1-B",
+        "image_url": "https://tms.co.il/image/catalog/products/X-FAN-1IN1-B/d2DdPM0GD4.jpg",
+        "bundle_only": false,
+        "attributes": {
+          "manufacturer": "1stPlayer",
+          "brand": "1stPlayer",
+          "maker": "1stPlayer",
+          "vendor_brand": "1stPlayer",
+          "part_numbers": "X-FAN-1IN1-B",
+          "part_number": "X-FAN-1IN1-B",
+          "mpn": "X-FAN-1IN1-B",
+          "size_mm": 120,
+          "fan_size_mm": 120,
+          "size": 120,
+          "rpm_max": 4000,
+          "rpm": 4000,
+          "pwm": "Yes",
+          "connector": "4-pin",
+          "power_connector": "4-pin",
+          "led": "No",
+          "lighting": "No",
+          "color": "Black",
+          "colour": "Black"
+        },
+        "model_code": null,
+        "eilat_price_ils": 75,
+        "eilat_presence": true,
+        "eilat_in_stock": true,
+        "eilat_stale": true,
+        "eilat_fresh_until": 1796418000,
+        "eilat_last_seen": "2026-12-04",
+        "eilat_url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
+        "eilat_bundle_only": false
+      },
+      "specs": {
+        "manufacturer": "1stPlayer",
+        "model": null,
+        "part_numbers": [
+          "X-FAN-1IN1-B"
+        ],
+        "size_mm": 120,
+        "quantity": null,
+        "rpm_min": null,
+        "rpm_max": 4000,
+        "airflow_cfm": null,
+        "noise_db": null,
+        "static_pressure_mmh2o": null,
+        "pwm": true,
+        "connector": "4-pin",
+        "led": "No",
+        "color": "Black"
+      },
+      "spec_sources": {
+        "size_mm": "vendor",
+        "led": "vendor",
+        "rpm_max": "vendor",
+        "color": "vendor",
+        "pwm": "vendor",
+        "connector": "vendor",
+        "part_numbers": "vendor",
+        "manufacturer": "vendor"
       }
     },
     {
@@ -570077,7 +570235,7 @@
         "lighting": "manufacturer",
         "type": "manufacturer",
         "side_panel": "manufacturer",
-        "color": "override",
+        "color": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "max_gpu_length_mm": "reference",
@@ -715541,8 +715699,9 @@
         "size_mm": 120,
         "fan_size_mm": 120,
         "size": 120,
-        "rpm_max": 4000,
-        "rpm": 4000,
+        "rpm_min": 600,
+        "rpm_max": 2000,
+        "rpm": 2000,
         "pwm": "Yes",
         "connector": "4-pin",
         "power_connector": "4-pin",
@@ -715552,7 +715711,7 @@
         "colour": "Black"
       },
       "matched_by": "identity",
-      "vendor_count": 2,
+      "vendor_count": 1,
       "offers": [
         {
           "vendor_id": "1pc",
@@ -715595,79 +715754,33 @@
             "colour": "Black"
           },
           "model_code": null
-        },
-        {
-          "vendor_id": "tms",
-          "vendor_sku": "X-FAN-1IN1-B",
-          "listing_key": "tms:X-FAN-1IN1-B",
-          "url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
-          "price_ils": 89,
-          "in_stock": true,
-          "last_seen": "2026-12-05",
-          "seen_day": "2026-12-04",
-          "stale": true,
-          "title_raw": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
-          "category_guess": "case fans",
-          "category_normalized": "case_fan",
-          "brand": "1stPlayer",
-          "mpn": "X-FAN-1IN1-B",
-          "image_url": "https://tms.co.il/image/catalog/products/X-FAN-1IN1-B/d2DdPM0GD4.jpg",
-          "bundle_only": false,
-          "attributes": {
-            "manufacturer": "1stPlayer",
-            "brand": "1stPlayer",
-            "maker": "1stPlayer",
-            "vendor_brand": "1stPlayer",
-            "part_numbers": "X-FAN-1IN1-B",
-            "part_number": "X-FAN-1IN1-B",
-            "mpn": "X-FAN-1IN1-B",
-            "size_mm": 120,
-            "fan_size_mm": 120,
-            "size": 120,
-            "rpm_max": 4000,
-            "rpm": 4000,
-            "pwm": "Yes",
-            "connector": "4-pin",
-            "power_connector": "4-pin",
-            "led": "No",
-            "lighting": "No",
-            "color": "Black",
-            "colour": "Black"
-          },
-          "model_code": null,
-          "eilat_price_ils": 75,
-          "eilat_presence": true,
-          "eilat_in_stock": true,
-          "eilat_stale": true,
-          "eilat_fresh_until": 1796418000,
-          "eilat_last_seen": "2026-12-04",
-          "eilat_url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
-          "eilat_bundle_only": false
         }
       ],
-      "image_url": "https://tms.co.il/image/catalog/products/X-FAN-1IN1-B/d2DdPM0GD4.jpg",
+      "image_url": "https://1pc.co.il/media/catalog/v1/e0ac1ef60339a3ff7fb82ec2514d62d0bfa4a7e9ea89f85c0620f1a44bcd5288.webp",
       "best_offer": {
-        "vendor_id": "tms",
+        "vendor_id": "1pc",
         "vendor_sku": "X-FAN-1IN1-B",
-        "listing_key": "tms:X-FAN-1IN1-B",
-        "url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
-        "price_ils": 89,
+        "listing_key": "1pc:184587",
+        "url": "https://1pc.co.il/web/product/184587",
+        "price_ils": 92,
         "in_stock": true,
-        "last_seen": "2026-12-05",
-        "seen_day": "2026-12-04",
-        "stale": true,
-        "title_raw": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
-        "category_guess": "case fans",
+        "last_seen": "2026-12-08",
+        "seen_day": "2026-12-08",
+        "stale": false,
+        "title_raw": "1St Player מאוורר שחור 1StPlayer XF7 120 מ\"מ ARGB PWM X-FAN-1IN1-B",
+        "category_guess": "case_fans",
         "category_normalized": "case_fan",
         "brand": "1stPlayer",
         "mpn": "X-FAN-1IN1-B",
-        "image_url": "https://tms.co.il/image/catalog/products/X-FAN-1IN1-B/d2DdPM0GD4.jpg",
+        "image_url": "https://1pc.co.il/media/catalog/v1/e0ac1ef60339a3ff7fb82ec2514d62d0bfa4a7e9ea89f85c0620f1a44bcd5288.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "1stPlayer",
           "brand": "1stPlayer",
           "maker": "1stPlayer",
           "vendor_brand": "1stPlayer",
+          "model": "1St Player XF7 120 PWM X-FAN-1IN1-B",
+          "model_name": "1St Player XF7 120 PWM X-FAN-1IN1-B",
           "part_numbers": "X-FAN-1IN1-B",
           "part_number": "X-FAN-1IN1-B",
           "mpn": "X-FAN-1IN1-B",
@@ -715684,15 +715797,7 @@
           "color": "Black",
           "colour": "Black"
         },
-        "model_code": null,
-        "eilat_price_ils": 75,
-        "eilat_presence": true,
-        "eilat_in_stock": true,
-        "eilat_stale": true,
-        "eilat_fresh_until": 1796418000,
-        "eilat_last_seen": "2026-12-04",
-        "eilat_url": "https://tms.co.il/case-fans/1stplayer-x-fan-1in1-b",
-        "eilat_bundle_only": false
+        "model_code": null
       },
       "specs": {
         "manufacturer": "1stPlayer",
@@ -715702,8 +715807,8 @@
         ],
         "size_mm": 120,
         "quantity": null,
-        "rpm_min": null,
-        "rpm_max": 4000,
+        "rpm_min": 600,
+        "rpm_max": 2000,
         "airflow_cfm": null,
         "noise_db": null,
         "static_pressure_mmh2o": null,
@@ -715716,12 +715821,13 @@
         "color": "vendor",
         "led": "override",
         "size_mm": "vendor",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "pwm": "vendor",
         "connector": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
-        "manufacturer": "vendor"
+        "manufacturer": "vendor",
+        "rpm_min": "override"
       }
     },
     {
@@ -1332872,13 +1332978,13 @@
       },
       "spec_sources": {
         "color": "vendor",
+        "atx_version": "vendor",
         "sata_connectors": "vendor",
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
         "wattage_w": "vendor",
         "pcie16_connectors": "vendor",
         "type": "vendor",
-        "atx_version": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1333140,13 +1333246,13 @@
       },
       "spec_sources": {
         "color": "vendor",
+        "atx_version": "vendor",
         "sata_connectors": "vendor",
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
         "wattage_w": "vendor",
         "pcie16_connectors": "vendor",
         "type": "vendor",
-        "atx_version": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1468882,54 +1468988,9 @@
         }
       ],
       "blocked_pairs": []
-    },
-    {
-      "kind": "identity_review",
-      "review_id": "xf7-x-j20",
-      "relation": "mixed_group",
-      "product_id": "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black",
-      "product_ids": [
-        "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
-      ],
-      "category": "case_fan",
-      "reason": "The XF7 ARGB and X-J20 38 mm fan titles give different physical models under one shared code.",
-      "critical": true,
-      "offers": [
-        {
-          "listing_key": "1pc:184587",
-          "vendor_sku": "X-FAN-1IN1-B",
-          "title": "1St Player מאוורר שחור 1StPlayer XF7 120 מ\"מ ARGB PWM X-FAN-1IN1-B",
-          "price": 92,
-          "listed_mpn": "X-FAN-1IN1-B",
-          "printed_model_code": null,
-          "axes": {
-            "size_mm": "120",
-            "quantity": null,
-            "led": "no",
-            "color": "black"
-          },
-          "curated_product": null
-        },
-        {
-          "listing_key": "tms:X-FAN-1IN1-B",
-          "vendor_sku": "X-FAN-1IN1-B",
-          "title": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
-          "price": 89,
-          "listed_mpn": "X-FAN-1IN1-B",
-          "printed_model_code": null,
-          "axes": {
-            "size_mm": "120",
-            "quantity": null,
-            "led": "no",
-            "color": "black"
-          },
-          "curated_product": null
-        }
-      ],
-      "blocked_pairs": []
     }
   ],
-  "review_queue_count": 681,
+  "review_queue_count": 680,
   "skipped_vendors": [
     "ksp"
   ],
@@ -1474948,7 +1475009,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "b87145a3b78b040f41ac12ffcc7fbc0a98e7d6a5",
+  "source_revision": "4f9aca4cf74548d7f1160e7abfe31c29bbb2750b",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1492505,17 +1492566,17 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16800,
+      "conflicts": 16802,
       "issues": 85,
       "invalid": 1351
     },
-    "distinct_disagreements": 6924,
-    "distinct_product_fields": 5406,
+    "distinct_disagreements": 6925,
+    "distinct_product_fields": 5407,
     "open_product_fields": 4388,
     "confirmed_wrong_shipped": 0,
     "open_by_kind": {
       "identity_merge": 2,
-      "identity_review": 5,
+      "identity_review": 4,
       "packaging_conflict": 40,
       "spec_conflict": 5646,
       "split_candidate": 1,
@@ -1492685,13 +1492746,6 @@
         "field": "",
         "disposition": "open",
         "count": 3
-      },
-      {
-        "kind": "identity_review",
-        "category": "case_fan",
-        "field": "",
-        "disposition": "open",
-        "count": 1
       },
       {
         "kind": "identity_review",
@@ -1493294,6 +1493348,13 @@
         "field": "rpm_max",
         "disposition": "dismissed",
         "count": 5
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "case_fan",
+        "field": "rpm_max",
+        "disposition": "fixed",
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1494995,64 +1495056,64 @@
         "category": "case_fan",
         "field": "color",
         "decisions": 20,
-        "applicable": 459,
-        "per_1000": 43.57
+        "applicable": 460,
+        "per_1000": 43.48
       },
       {
         "category": "case_fan",
         "field": "connector",
         "decisions": 2,
-        "applicable": 459,
-        "per_1000": 4.36
+        "applicable": 460,
+        "per_1000": 4.35
       },
       {
         "category": "case_fan",
         "field": "led",
         "decisions": 89,
-        "applicable": 459,
-        "per_1000": 193.9
+        "applicable": 460,
+        "per_1000": 193.48
       },
       {
         "category": "case_fan",
         "field": "manufacturer",
         "decisions": 1,
-        "applicable": 459,
-        "per_1000": 2.18
+        "applicable": 460,
+        "per_1000": 2.17
       },
       {
         "category": "case_fan",
         "field": "model",
         "decisions": 160,
-        "applicable": 459,
-        "per_1000": 348.58
+        "applicable": 460,
+        "per_1000": 347.83
       },
       {
         "category": "case_fan",
         "field": "noise_db",
         "decisions": 2,
-        "applicable": 459,
-        "per_1000": 4.36
+        "applicable": 460,
+        "per_1000": 4.35
       },
       {
         "category": "case_fan",
         "field": "rpm_max",
         "decisions": 10,
-        "applicable": 459,
-        "per_1000": 21.79
+        "applicable": 460,
+        "per_1000": 21.74
       },
       {
         "category": "case_fan",
         "field": "rpm_min",
         "decisions": 1,
-        "applicable": 459,
-        "per_1000": 2.18
+        "applicable": 460,
+        "per_1000": 2.17
       },
       {
         "category": "case_fan",
         "field": "size_mm",
         "decisions": 6,
-        "applicable": 459,
-        "per_1000": 13.07
+        "applicable": 460,
+        "per_1000": 13.04
       },
       {
         "category": "cooler_air",
@@ -1495747,11 +1495808,11 @@
       "automatic_closures": 1,
       "false_closures": 0,
       "identity_pairs": 1,
-      "incorrect_merges": 1,
+      "incorrect_merges": 0,
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-08T16:52:53.806036+00:00",
+      "previous_generated_at": "2026-12-08T17:01:39.697132+00:00",
       "families": [
         {
           "category": "aio",
@@ -1496356,7 +1496417,7 @@
         {
           "category": "case_fan",
           "field": "color",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 20,
@@ -1496366,9 +1496427,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 43.57,
+            "open": 43.48,
             "new": 0.0,
-            "recurring": 43.57,
+            "recurring": 43.48,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496376,7 +1496437,7 @@
         {
           "category": "case_fan",
           "field": "connector",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 2,
@@ -1496386,9 +1496447,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.36,
+            "open": 4.35,
             "new": 0.0,
-            "recurring": 4.36,
+            "recurring": 4.35,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496396,7 +1496457,7 @@
         {
           "category": "case_fan",
           "field": "led",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 89,
@@ -1496406,9 +1496467,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 193.9,
+            "open": 193.48,
             "new": 0.0,
-            "recurring": 193.9,
+            "recurring": 193.48,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496416,7 +1496477,7 @@
         {
           "category": "case_fan",
           "field": "manufacturer",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1496426,9 +1496487,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 2.18,
+            "open": 2.17,
             "new": 0.0,
-            "recurring": 2.18,
+            "recurring": 2.17,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496436,7 +1496497,7 @@
         {
           "category": "case_fan",
           "field": "model",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 160,
@@ -1496446,9 +1496507,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 348.58,
+            "open": 347.83,
             "new": 0.0,
-            "recurring": 348.58,
+            "recurring": 347.83,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496456,7 +1496517,7 @@
         {
           "category": "case_fan",
           "field": "noise_db",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 2,
@@ -1496466,9 +1496527,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.36,
+            "open": 4.35,
             "new": 0.0,
-            "recurring": 4.36,
+            "recurring": 4.35,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496476,7 +1496537,7 @@
         {
           "category": "case_fan",
           "field": "rpm_max",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 10,
@@ -1496486,9 +1496547,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 21.79,
+            "open": 21.74,
             "new": 0.0,
-            "recurring": 21.79,
+            "recurring": 21.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496496,7 +1496557,7 @@
         {
           "category": "case_fan",
           "field": "rpm_min",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1496506,9 +1496567,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 2.18,
+            "open": 2.17,
             "new": 0.0,
-            "recurring": 2.18,
+            "recurring": 2.17,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496516,7 +1496577,7 @@
         {
           "category": "case_fan",
           "field": "size_mm",
-          "applicable": 459,
+          "applicable": 460,
           "audited": 0,
           "counts": {
             "open": 6,
@@ -1496526,9 +1496587,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 13.07,
+            "open": 13.04,
             "new": 0.0,
-            "recurring": 13.07,
+            "recurring": 13.04,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498495,12 +1498556,6 @@
         }
       ]
     },
-    "critical": [
-      {
-        "key": "xf7-x-j20",
-        "title": "Mixed product needs identity review",
-        "detail": "The XF7 ARGB and X-J20 38 mm fan titles give different physical models under one shared code."
-      }
-    ]
+    "critical": []
   }
 }

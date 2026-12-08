@@ -16881,50 +16881,5 @@
       }
     ],
     "blocked_pairs": []
-  },
-  {
-    "kind": "identity_review",
-    "review_id": "xf7-x-j20",
-    "relation": "mixed_group",
-    "product_id": "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black",
-    "product_ids": [
-      "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
-    ],
-    "category": "case_fan",
-    "reason": "The XF7 ARGB and X-J20 38 mm fan titles give different physical models under one shared code.",
-    "critical": true,
-    "offers": [
-      {
-        "listing_key": "1pc:184587",
-        "vendor_sku": "X-FAN-1IN1-B",
-        "title": "1St Player מאוורר שחור 1StPlayer XF7 120 מ\"מ ARGB PWM X-FAN-1IN1-B",
-        "price": 92,
-        "listed_mpn": "X-FAN-1IN1-B",
-        "printed_model_code": null,
-        "axes": {
-          "size_mm": "120",
-          "quantity": null,
-          "led": "no",
-          "color": "black"
-        },
-        "curated_product": null
-      },
-      {
-        "listing_key": "tms:X-FAN-1IN1-B",
-        "vendor_sku": "X-FAN-1IN1-B",
-        "title": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
-        "price": 89,
-        "listed_mpn": "X-FAN-1IN1-B",
-        "printed_model_code": null,
-        "axes": {
-          "size_mm": "120",
-          "quantity": null,
-          "led": "no",
-          "color": "black"
-        },
-        "curated_product": null
-      }
-    ],
-    "blocked_pairs": []
   }
 ]
