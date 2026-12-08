@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T16:52:53.806036+00:00",
+  "generated_at": "2026-12-08T17:01:39.697132+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -490826,8 +490826,8 @@
         "rated_power": 170,
         "total_power": 170,
         "watt": 170,
-        "integrated_graphics": "Radeon",
-        "graphics": "Radeon",
+        "integrated_graphics": "AMD Radeon Graphics",
+        "graphics": "AMD Radeon Graphics",
         "max_memory_gb": 256,
         "max_memory": 256,
         "maximum_memory": 256,
@@ -491011,7 +491011,7 @@
         "l2_cache_mb": 16.0,
         "l3_cache_mb": 128.0,
         "tdp_w": 170,
-        "integrated_graphics": "Radeon",
+        "integrated_graphics": "AMD Radeon Graphics",
         "max_memory_gb": 256,
         "ecc_support": true,
         "includes_cooler": false,
@@ -491030,7 +491030,7 @@
         "l2_cache_mb": "manufacturer",
         "l3_cache_mb": "manufacturer",
         "max_memory_gb": "manufacturer",
-        "integrated_graphics": "reference",
+        "integrated_graphics": "override",
         "thread_count": "reference",
         "part_numbers": "vendor",
         "generation": "vendor",
@@ -523724,8 +523724,8 @@
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
-        "model": "Corsair iCUE LINK TITAN RX 360 LCD",
-        "model_name": "Corsair iCUE LINK TITAN RX 360 LCD",
+        "model": "iCUE LINK TITAN 360 RX LCD",
+        "model_name": "iCUE LINK TITAN 360 RX LCD",
         "part_numbers": "CW-9061023-WW",
         "part_number": "CW-9061023-WW",
         "mpn": "CW-9061023-WW",
@@ -524079,7 +524079,7 @@
       },
       "specs": {
         "manufacturer": "Corsair",
-        "model": "Corsair iCUE LINK TITAN RX 360 LCD",
+        "model": "iCUE LINK TITAN 360 RX LCD",
         "part_numbers": [
           "CW-9061023-WW"
         ],
@@ -524112,7 +524112,7 @@
         "fan_count": "vendor",
         "sockets": "manufacturer",
         "radiator_size_mm": "manufacturer",
-        "model": "vendor",
+        "model": "override",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "color": "manufacturer",
@@ -922582,8 +922582,8 @@
         "directx_version": "12 Ultimate",
         "opengl": "4.6",
         "opengl_version": "4.6",
-        "interface": "PCIe 5.0 x16",
-        "bus_interface": "PCIe 5.0 x16",
+        "interface": "PCIe 5.0 x16 (uses x8)",
+        "bus_interface": "PCIe 5.0 x16 (uses x8)",
         "max_displays": 4,
         "maximum_displays": 4,
         "multi_display": 4,
@@ -922726,7 +922726,7 @@
         "boost_clock_mhz": null,
         "directx": "12 Ultimate",
         "opengl": "4.6",
-        "interface": "PCIe 5.0 x16",
+        "interface": "PCIe 5.0 x16 (uses x8)",
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 226,
@@ -922749,7 +922749,7 @@
         "memory_gb": "title",
         "chipset": "vendor",
         "color": "vendor",
-        "interface": "catalog",
+        "interface": "override",
         "model": "vendor",
         "length_mm": "vendor",
         "fan_count": "catalog",
@@ -922812,8 +922812,8 @@
         "directx_version": "12 Ultimate",
         "opengl": "4.6",
         "opengl_version": "4.6",
-        "interface": "PCIe 5.0 x16",
-        "bus_interface": "PCIe 5.0 x16",
+        "interface": "PCIe 5.0 x16 (uses x8)",
+        "bus_interface": "PCIe 5.0 x16 (uses x8)",
         "max_displays": 4,
         "maximum_displays": 4,
         "multi_display": 4,
@@ -922956,7 +922956,7 @@
         "boost_clock_mhz": null,
         "directx": "12 Ultimate",
         "opengl": "4.6",
-        "interface": "PCIe 5.0 x16",
+        "interface": "PCIe 5.0 x16 (uses x8)",
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 227,
@@ -922978,7 +922978,7 @@
       "spec_sources": {
         "chipset": "vendor",
         "color": "vendor",
-        "interface": "catalog",
+        "interface": "override",
         "model": "vendor",
         "length_mm": "vendor",
         "memory_gb": "title",
@@ -1093185,9 +1093185,9 @@
         "supported_memory_speed": "5100, 4866, 4666, 4600, 4466, 4400, 4333, 4266, 4200, 4133, 4000, 3866, 3733, 3600, 3466, 3400",
         "pcie_x16_slots": 1,
         "pcie_x1_slots": 2,
-        "m_2_slots": "1",
-        "m2_slot_details": "1",
-        "m_2_slot_details": "1",
+        "m_2_slots": "1 (PCIe 3.0 x4 and SATA modes)",
+        "m2_slot_details": "1 (PCIe 3.0 x4 and SATA modes)",
+        "m_2_slot_details": "1 (PCIe 3.0 x4 and SATA modes)",
         "sata_ports": 4,
         "sata_connections": 4,
         "storage_interface": "M.2 PCIe, SATA3",
@@ -1093563,7 +1093563,7 @@
         "pcie_x4_slots": null,
         "pcie_x1_slots": 2,
         "m2_slots": [
-          "1"
+          "1 (PCIe 3.0 x4 and SATA modes)"
         ],
         "sata_ports": 4,
         "storage_interface": [
@@ -1093589,7 +1093589,7 @@
         "socket": "reference",
         "chipset": "reference",
         "form_factor": "reference",
-        "m2_slots": "manufacturer",
+        "m2_slots": "override",
         "usb_ports": "manufacturer",
         "onboard_video": "vendor",
         "ethernet": "manufacturer",
@@ -1429250,7 +1429250,7 @@
     },
     {
       "product_id": "model:storage:ironwolf-nas-st6000vn006-6000gb-sata",
-      "canonical_name": "Seagate Ironwolf NAS ST6000VN006 6TB Hdd",
+      "canonical_name": "Seagate Ironwolf NAS ST6000VN006 6TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1429271,6 +1429271,9 @@
         "total_capacity_gb": 6000,
         "type": "HDD",
         "drive_type": "HDD",
+        "form_factor": "3.5\"",
+        "drive_form_factor": "3.5\"",
+        "storage_form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
@@ -1429397,7 +1429400,7 @@
         ],
         "capacity_gb": 6000,
         "type": "HDD",
-        "form_factor": null,
+        "form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "nvme": false,
         "pcie_gen": null,
@@ -1429426,12 +1429429,13 @@
         "mtbf_hours": "catalog",
         "weight_g": "catalog",
         "dimensions_mm": "catalog",
+        "form_factor": "override",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
     },
     {
       "product_id": "model:storage:ironwolf-st10000vn000-10000gb-sata",
-      "canonical_name": "Seagate 10TB",
+      "canonical_name": "Seagate 10TB 3.5\"",
       "description": "דיסק קשיח Seagate Ironwolf – נפח 10TB – מטמון 256MB – סל''ד 7200RPM – דגם ST10000VN000",
       "category": "storage",
       "brand": "Seagate",
@@ -1429450,6 +1429454,9 @@
         "capacity": "10TB",
         "drive_capacity": 10000,
         "total_capacity_gb": 10000,
+        "form_factor": "3.5\"",
+        "drive_form_factor": "3.5\"",
+        "storage_form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
@@ -1429573,7 +1429580,7 @@
         ],
         "capacity_gb": 10000,
         "type": null,
-        "form_factor": null,
+        "form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "nvme": false,
         "pcie_gen": null,
@@ -1429597,6 +1429604,7 @@
         "rpm": "vendor",
         "capacity_gb": "vendor",
         "part_numbers": "vendor",
+        "form_factor": "override",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
     },
@@ -1437740,7 +1437748,7 @@
     },
     {
       "product_id": "model:storage:wd20earz-2000gb-sata",
-      "canonical_name": "Western Digital WD20EARZ 2TB",
+      "canonical_name": "Western Digital WD20EARZ 2TB 3.5\"",
       "description": "דיסק קשיח Western Digital WD Blue – נפח 2TB – מטמון 64MB – מהירות 5400 סל''ד – דגם WD20EARZ",
       "category": "storage",
       "brand": "Western Digital",
@@ -1437759,6 +1437767,9 @@
         "capacity": "2TB",
         "drive_capacity": 2000,
         "total_capacity_gb": 2000,
+        "form_factor": "3.5\"",
+        "drive_form_factor": "3.5\"",
+        "storage_form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
@@ -1437891,7 +1437902,7 @@
         ],
         "capacity_gb": 2000,
         "type": null,
-        "form_factor": null,
+        "form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "nvme": false,
         "pcie_gen": null,
@@ -1437916,6 +1437927,7 @@
         "rpm": "vendor",
         "capacity_gb": "vendor",
         "part_numbers": "vendor",
+        "form_factor": "override",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
     },
@@ -1438243,7 +1438255,7 @@
     },
     {
       "product_id": "model:storage:wd40efpx-4000gb-sata",
-      "canonical_name": "Western Digital WD40EFPX 4TB",
+      "canonical_name": "Western Digital WD40EFPX 4TB 3.5\"",
       "description": "דיסק קשיח Western Digital WD Red Plus – נפח 4TB – מטמון 256MB – דגם WD40EFPX",
       "category": "storage",
       "brand": "Western Digital",
@@ -1438262,6 +1438274,9 @@
         "capacity": "4TB",
         "drive_capacity": 4000,
         "total_capacity_gb": 4000,
+        "form_factor": "3.5\"",
+        "drive_form_factor": "3.5\"",
+        "storage_form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
@@ -1438394,7 +1438409,7 @@
         ],
         "capacity_gb": 4000,
         "type": null,
-        "form_factor": null,
+        "form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "nvme": false,
         "pcie_gen": null,
@@ -1438419,6 +1438434,7 @@
         "rpm": "vendor",
         "capacity_gb": "vendor",
         "part_numbers": "vendor",
+        "form_factor": "override",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
     },
@@ -1474932,12 +1474948,8 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "3dd9e0eb9b9da1d72d0ce72f8b20ab9564748bcb",
+  "source_revision": "b87145a3b78b040f41ac12ffcc7fbc0a98e7d6a5",
   "qa_open_product_fields": [
-    [
-      "cpu:amd:ryzen-9-9950x3d",
-      "integrated_graphics"
-    ],
     [
       "cpu:amd:ryzen-9-9950x3d",
       "max_memory_gb"
@@ -1474985,10 +1474997,6 @@
     [
       "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
       "lighting"
-    ],
-    [
-      "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
-      "model"
     ],
     [
       "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-white",
@@ -1482848,15 +1482856,7 @@
     ],
     [
       "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb",
-      "interface"
-    ],
-    [
-      "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb",
       "model"
-    ],
-    [
-      "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
-      "interface"
     ],
     [
       "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
@@ -1492505,25 +1492505,23 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16790,
+      "conflicts": 16800,
       "issues": 85,
       "invalid": 1351
     },
-    "distinct_disagreements": 6920,
-    "distinct_product_fields": 5405,
-    "open_product_fields": 4392,
+    "distinct_disagreements": 6924,
+    "distinct_product_fields": 5406,
+    "open_product_fields": 4388,
     "confirmed_wrong_shipped": 0,
     "open_by_kind": {
-      "core_gap": 4,
       "identity_merge": 2,
       "identity_review": 5,
       "packaging_conflict": 40,
-      "spec_conflict": 5653,
+      "spec_conflict": 5646,
       "split_candidate": 1,
       "variant_conflict": 8
     },
     "sampled_open_by_kind": {
-      "core_gap": 3,
       "identity_merge": 2,
       "identity_review": 3,
       "packaging_conflict": 3,
@@ -1492534,13 +1492532,6 @@
     "reopened_reviews": 0,
     "legacy_unverified": 917,
     "by_scope": [
-      {
-        "kind": "core_gap",
-        "category": "storage",
-        "field": "",
-        "disposition": "open",
-        "count": 4
-      },
       {
         "kind": "duplicate_vendor",
         "category": "aio",
@@ -1492812,14 +1492803,14 @@
         "category": "aio",
         "field": "model",
         "disposition": "fixed",
-        "count": 2
+        "count": 5
       },
       {
         "kind": "spec_conflict",
         "category": "aio",
         "field": "model",
         "disposition": "open",
-        "count": 61
+        "count": 59
       },
       {
         "kind": "spec_conflict",
@@ -1493575,14 +1493566,14 @@
         "category": "cpu",
         "field": "integrated_graphics",
         "disposition": "fixed",
-        "count": 7
+        "count": 10
       },
       {
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "integrated_graphics",
         "disposition": "open",
-        "count": 91
+        "count": 88
       },
       {
         "kind": "spec_conflict",
@@ -1493771,14 +1493762,14 @@
         "category": "gpu",
         "field": "interface",
         "disposition": "fixed",
-        "count": 2
+        "count": 6
       },
       {
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "interface",
         "disposition": "open",
-        "count": 20
+        "count": 18
       },
       {
         "kind": "spec_conflict",
@@ -1494129,6 +1494120,13 @@
         "field": "form_factor",
         "disposition": "open",
         "count": 26
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "motherboard",
+        "field": "m2_slots",
+        "disposition": "fixed",
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1494821,9 +1494819,9 @@
       {
         "category": "aio",
         "field": "model",
-        "decisions": 56,
+        "decisions": 55,
         "applicable": 236,
-        "per_1000": 237.29
+        "per_1000": 233.05
       },
       {
         "category": "aio",
@@ -1495157,9 +1495155,9 @@
       {
         "category": "cpu",
         "field": "integrated_graphics",
-        "decisions": 58,
+        "decisions": 57,
         "applicable": 213,
-        "per_1000": 272.3
+        "per_1000": 267.61
       },
       {
         "category": "cpu",
@@ -1495262,9 +1495260,9 @@
       {
         "category": "gpu",
         "field": "interface",
-        "decisions": 20,
+        "decisions": 18,
         "applicable": 239,
-        "per_1000": 83.68
+        "per_1000": 75.31
       },
       {
         "category": "gpu",
@@ -1495753,7 +1495751,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-08T06:47:43.187724+00:00",
+      "previous_generated_at": "2026-12-08T16:52:53.806036+00:00",
       "families": [
         {
           "category": "aio",
@@ -1495762,15 +1495760,15 @@
           "audited": 0,
           "counts": {
             "open": 10,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 10,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 42.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 42.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495782,15 +1495780,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 16.95,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 16.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495802,15 +1495800,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.24,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.24,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495822,15 +1495820,15 @@
           "audited": 0,
           "counts": {
             "open": 20,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 20,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 84.75,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 84.75,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495842,15 +1495840,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.24,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.24,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495861,16 +1495859,16 @@
           "applicable": 236,
           "audited": 0,
           "counts": {
-            "open": 56,
-            "new": null,
-            "recurring": null,
+            "open": 55,
+            "new": 0,
+            "recurring": 55,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 237.29,
-            "new": null,
-            "recurring": null,
+            "open": 233.05,
+            "new": 0.0,
+            "recurring": 233.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495882,15 +1495880,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.24,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.24,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495902,15 +1495900,15 @@
           "audited": 0,
           "counts": {
             "open": 12,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 12,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 50.85,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 50.85,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495922,15 +1495920,15 @@
           "audited": 0,
           "counts": {
             "open": 36,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 36,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 59.5,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 59.5,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495942,15 +1495940,15 @@
           "audited": 0,
           "counts": {
             "open": 50,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 50,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 82.64,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 82.64,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495962,15 +1495960,15 @@
           "audited": 0,
           "counts": {
             "open": 27,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 27,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 44.63,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 44.63,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1495982,15 +1495980,15 @@
           "audited": 0,
           "counts": {
             "open": 10,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 10,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 16.53,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 16.53,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496002,15 +1496000,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.65,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 1.65,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496022,15 +1496020,15 @@
           "audited": 0,
           "counts": {
             "open": 28,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 28,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 46.28,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 46.28,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496042,15 +1496040,15 @@
           "audited": 0,
           "counts": {
             "open": 56,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 56,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 92.56,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 92.56,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496062,15 +1496060,15 @@
           "audited": 0,
           "counts": {
             "open": 41,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 41,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 67.77,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 67.77,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496082,15 +1496080,15 @@
           "audited": 0,
           "counts": {
             "open": 25,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 25,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 41.32,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 41.32,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496102,15 +1496100,15 @@
           "audited": 0,
           "counts": {
             "open": 53,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 53,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 87.6,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 87.6,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496122,15 +1496120,15 @@
           "audited": 0,
           "counts": {
             "open": 174,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 174,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 287.6,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 287.6,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496142,15 +1496140,15 @@
           "audited": 0,
           "counts": {
             "open": 69,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 69,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 114.05,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 114.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496162,15 +1496160,15 @@
           "audited": 0,
           "counts": {
             "open": 13,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 13,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 21.49,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 21.49,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496182,15 +1496180,15 @@
           "audited": 2,
           "counts": {
             "open": 24,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 24,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 39.67,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 39.67,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496202,15 +1496200,15 @@
           "audited": 2,
           "counts": {
             "open": 6,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 9.92,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 9.92,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496222,15 +1496220,15 @@
           "audited": 0,
           "counts": {
             "open": 117,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 117,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 193.39,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 193.39,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496242,15 +1496240,15 @@
           "audited": 0,
           "counts": {
             "open": 207,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 207,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 342.15,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 342.15,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496262,15 +1496260,15 @@
           "audited": 0,
           "counts": {
             "open": 15,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 15,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 24.79,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 24.79,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496282,15 +1496280,15 @@
           "audited": 0,
           "counts": {
             "open": 113,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 113,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 186.78,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 186.78,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496302,15 +1496300,15 @@
           "audited": 0,
           "counts": {
             "open": 82,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 82,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 135.54,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 135.54,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496322,15 +1496320,15 @@
           "audited": 0,
           "counts": {
             "open": 54,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 54,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 89.26,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 89.26,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496342,15 +1496340,15 @@
           "audited": 0,
           "counts": {
             "open": 68,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 68,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 112.4,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 112.4,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496362,15 +1496360,15 @@
           "audited": 0,
           "counts": {
             "open": 20,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 20,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 43.57,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 43.57,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496382,15 +1496380,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.36,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.36,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496402,15 +1496400,15 @@
           "audited": 0,
           "counts": {
             "open": 89,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 89,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 193.9,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 193.9,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496422,15 +1496420,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.18,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 2.18,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496442,15 +1496440,15 @@
           "audited": 0,
           "counts": {
             "open": 160,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 160,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 348.58,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 348.58,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496462,15 +1496460,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.36,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.36,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496482,15 +1496480,15 @@
           "audited": 0,
           "counts": {
             "open": 10,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 10,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 21.79,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 21.79,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496502,15 +1496500,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.18,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 2.18,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496522,15 +1496520,15 @@
           "audited": 0,
           "counts": {
             "open": 6,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 13.07,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 13.07,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496542,15 +1496540,15 @@
           "audited": 0,
           "counts": {
             "open": 12,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 12,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 50.42,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 50.42,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496562,15 +1496560,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 16.95,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 16.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496582,15 +1496580,15 @@
           "audited": 0,
           "counts": {
             "open": 40,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 40,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 168.07,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 168.07,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496602,15 +1496600,15 @@
           "audited": 0,
           "counts": {
             "open": 10,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 10,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 42.02,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 42.02,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496622,15 +1496620,15 @@
           "audited": 0,
           "counts": {
             "open": 8,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 8,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 33.61,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 33.61,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496642,15 +1496640,15 @@
           "audited": 0,
           "counts": {
             "open": 68,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 68,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 285.71,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 285.71,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496662,15 +1496660,15 @@
           "audited": 0,
           "counts": {
             "open": 5,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 5,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 21.01,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 21.01,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496682,15 +1496680,15 @@
           "audited": 0,
           "counts": {
             "open": 12,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 12,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 50.42,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 50.42,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496702,15 +1496700,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.4,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.4,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496722,15 +1496720,15 @@
           "audited": 0,
           "counts": {
             "open": 15,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 15,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 70.42,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 70.42,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496742,15 +1496740,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 18.78,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 18.78,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496762,15 +1496760,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 14.08,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 14.08,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496782,15 +1496780,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.69,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.69,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496802,15 +1496800,15 @@
           "audited": 0,
           "counts": {
             "open": 7,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 32.86,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 32.86,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496821,16 +1496819,16 @@
           "applicable": 213,
           "audited": 0,
           "counts": {
-            "open": 58,
-            "new": null,
-            "recurring": null,
+            "open": 57,
+            "new": 0,
+            "recurring": 57,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 272.3,
-            "new": null,
-            "recurring": null,
+            "open": 267.61,
+            "new": 0.0,
+            "recurring": 267.61,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496842,15 +1496840,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 18.78,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 18.78,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496862,15 +1496860,15 @@
           "audited": 0,
           "counts": {
             "open": 17,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 17,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 79.81,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 79.81,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496882,15 +1496880,15 @@
           "audited": 0,
           "counts": {
             "open": 16,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 16,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 75.12,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 75.12,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496902,15 +1496900,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 18.78,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 18.78,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496922,15 +1496920,15 @@
           "audited": 0,
           "counts": {
             "open": 7,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 32.86,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 32.86,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496942,15 +1496940,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.69,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.69,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496962,15 +1496960,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496982,15 +1496980,15 @@
           "audited": 0,
           "counts": {
             "open": 7,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 29.29,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 29.29,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497002,15 +1497000,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497022,15 +1497020,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497042,15 +1497040,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497062,15 +1497060,15 @@
           "audited": 0,
           "counts": {
             "open": 41,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 41,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 171.55,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 171.55,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497082,15 +1497080,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497102,15 +1497100,15 @@
           "audited": 0,
           "counts": {
             "open": 8,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 8,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 33.47,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 33.47,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497121,16 +1497119,16 @@
           "applicable": 239,
           "audited": 0,
           "counts": {
-            "open": 20,
-            "new": null,
-            "recurring": null,
+            "open": 18,
+            "new": 0,
+            "recurring": 18,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 83.68,
-            "new": null,
-            "recurring": null,
+            "open": 75.31,
+            "new": 0.0,
+            "recurring": 75.31,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497142,15 +1497140,15 @@
           "audited": 0,
           "counts": {
             "open": 8,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 8,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 33.47,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 33.47,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497162,15 +1497160,15 @@
           "audited": 0,
           "counts": {
             "open": 10,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 10,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 41.84,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 41.84,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497182,15 +1497180,15 @@
           "audited": 0,
           "counts": {
             "open": 7,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 29.29,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 29.29,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497202,15 +1497200,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.37,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497222,15 +1497220,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 16.74,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 16.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497242,15 +1497240,15 @@
           "audited": 0,
           "counts": {
             "open": 57,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 57,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 238.49,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 238.49,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497262,15 +1497260,15 @@
           "audited": 0,
           "counts": {
             "open": 23,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 23,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 96.23,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 96.23,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497282,15 +1497280,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 12.55,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 12.55,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497302,15 +1497300,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 5.36,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 5.36,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497322,15 +1497320,15 @@
           "audited": 0,
           "counts": {
             "open": 19,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 19,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 50.94,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 50.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497342,15 +1497340,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.68,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 2.68,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497362,15 +1497360,15 @@
           "audited": 0,
           "counts": {
             "open": 88,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 88,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 235.92,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 235.92,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497382,15 +1497380,15 @@
           "audited": 0,
           "counts": {
             "open": 217,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 217,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 581.77,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 581.77,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497402,15 +1497400,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.68,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 2.68,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497422,15 +1497420,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 5.36,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 5.36,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497442,15 +1497440,15 @@
           "audited": 0,
           "counts": {
             "open": 67,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 67,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 179.62,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 179.62,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497462,15 +1497460,15 @@
           "audited": 0,
           "counts": {
             "open": 16,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 16,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 42.9,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 42.9,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497482,15 +1497480,15 @@
           "audited": 0,
           "counts": {
             "open": 25,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 25,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 67.02,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 67.02,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497502,15 +1497500,15 @@
           "audited": 0,
           "counts": {
             "open": 36,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 36,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 60.3,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 60.3,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497522,15 +1497520,15 @@
           "audited": 0,
           "counts": {
             "open": 83,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 83,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 139.03,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 139.03,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497542,15 +1497540,15 @@
           "audited": 0,
           "counts": {
             "open": 6,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 10.05,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 10.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497562,15 +1497560,15 @@
           "audited": 0,
           "counts": {
             "open": 5,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 5,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.38,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 8.38,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497582,15 +1497580,15 @@
           "audited": 0,
           "counts": {
             "open": 47,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 47,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 78.73,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 78.73,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497602,15 +1497600,15 @@
           "audited": 0,
           "counts": {
             "open": 14,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 14,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 23.45,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 23.45,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497622,15 +1497620,15 @@
           "audited": 0,
           "counts": {
             "open": 96,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 96,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 160.8,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 160.8,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497642,15 +1497640,15 @@
           "audited": 0,
           "counts": {
             "open": 84,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 84,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 140.7,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 140.7,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497662,15 +1497660,15 @@
           "audited": 0,
           "counts": {
             "open": 26,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 26,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 43.55,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 43.55,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497682,17 +1497680,17 @@
           "audited": 0,
           "counts": {
             "open": 13,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 13,
             "reopened": 0,
-            "newly_unknown": 2
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 21.78,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 21.78,
             "reopened": 0.0,
-            "newly_unknown": 3.35
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1497702,15 +1497700,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 5.03,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 5.03,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497722,15 +1497720,15 @@
           "audited": 0,
           "counts": {
             "open": 34,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 34,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 56.95,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 56.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497742,15 +1497740,15 @@
           "audited": 0,
           "counts": {
             "open": 6,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 10.05,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 10.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497762,15 +1497760,15 @@
           "audited": 0,
           "counts": {
             "open": 24,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 24,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 40.2,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 40.2,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497782,15 +1497780,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.35,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.35,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497802,15 +1497800,15 @@
           "audited": 0,
           "counts": {
             "open": 155,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 155,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 259.63,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 259.63,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497822,15 +1497820,15 @@
           "audited": 0,
           "counts": {
             "open": 138,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 138,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 231.16,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 231.16,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497842,15 +1497840,15 @@
           "audited": 0,
           "counts": {
             "open": 69,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 69,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 115.58,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 115.58,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497862,15 +1497860,15 @@
           "audited": 0,
           "counts": {
             "open": 25,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 25,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 41.88,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 41.88,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497882,15 +1497880,15 @@
           "audited": 0,
           "counts": {
             "open": 11,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 11,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 18.43,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 18.43,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497902,15 +1497900,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.68,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 1.68,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497922,15 +1497920,15 @@
           "audited": 0,
           "counts": {
             "open": 7,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 11.73,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 11.73,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497942,15 +1497940,15 @@
           "audited": 0,
           "counts": {
             "open": 7,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 11.73,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 11.73,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497962,17 +1497960,17 @@
           "audited": 0,
           "counts": {
             "open": 44,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 44,
             "reopened": 0,
-            "newly_unknown": 8
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 73.7,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 73.7,
             "reopened": 0.0,
-            "newly_unknown": 13.4
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1497982,15 +1497980,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.35,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.35,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498002,15 +1498000,15 @@
           "audited": 0,
           "counts": {
             "open": 158,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 158,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 264.66,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 264.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498022,15 +1498020,15 @@
           "audited": 0,
           "counts": {
             "open": 84,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 84,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 140.7,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 140.7,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498042,15 +1498040,15 @@
           "audited": 0,
           "counts": {
             "open": 8,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 8,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 26.14,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 26.14,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498062,15 +1498060,15 @@
           "audited": 0,
           "counts": {
             "open": 8,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 8,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 26.14,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 26.14,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498082,15 +1498080,15 @@
           "audited": 0,
           "counts": {
             "open": 83,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 83,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 271.24,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 271.24,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498102,15 +1498100,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.27,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.27,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498122,15 +1498120,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 6.54,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 6.54,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498142,15 +1498140,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 9.8,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 9.8,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498162,15 +1498160,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 10.1,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 10.1,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498182,15 +1498180,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.95,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 4.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498202,15 +1498200,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 6.54,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 6.54,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498222,15 +1498220,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.27,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.27,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498242,15 +1498240,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.94,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498262,15 +1498260,15 @@
           "audited": 0,
           "counts": {
             "open": 21,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 21,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 82.68,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 82.68,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498282,15 +1498280,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.94,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498302,15 +1498300,15 @@
           "audited": 0,
           "counts": {
             "open": 97,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 97,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 381.89,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 381.89,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498322,15 +1498320,15 @@
           "audited": 0,
           "counts": {
             "open": 112,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 112,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 440.94,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 440.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498342,15 +1498340,15 @@
           "audited": 0,
           "counts": {
             "open": 13,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 13,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 51.18,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 51.18,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498362,15 +1498360,15 @@
           "audited": 0,
           "counts": {
             "open": 146,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 146,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 574.8,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 574.8,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498382,15 +1498380,15 @@
           "audited": 0,
           "counts": {
             "open": 19,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 19,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 100.0,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 100.0,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498402,15 +1498400,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 11.81,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 11.81,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498422,15 +1498420,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 7.09,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 7.09,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498442,15 +1498440,15 @@
           "audited": 0,
           "counts": {
             "open": 82,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 82,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 322.83,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 322.83,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498462,15 +1498460,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 15.75,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 15.75,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498482,15 +1498480,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": null,
-            "recurring": null,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.94,
-            "new": null,
-            "recurring": null,
+            "new": 0.0,
+            "recurring": 3.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498502,11 +1498500,6 @@
         "key": "xf7-x-j20",
         "title": "Mixed product needs identity review",
         "detail": "The XF7 ARGB and X-J20 38 mm fan titles give different physical models under one shared code."
-      },
-      {
-        "key": "core-compatibility",
-        "title": "4 products have a core compatibility gap",
-        "detail": "Required compatibility facts are unknown. See the private QA workbench."
       }
     ]
   }
