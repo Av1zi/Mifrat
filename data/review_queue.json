@@ -55,17 +55,6 @@
     "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
   },
   {
-    "score": 94,
-    "category": "gpu",
-    "brand": "Inno3D",
-    "listing_a": "1pc:189286",
-    "listing_b": "1pc:189289",
-    "title_a": "כרטיס מסך Inno3D RTX 5060 Ti 8GB TWIN X2 N506T2-08D7-193075N",
-    "title_b": "כרטיס מסך Inno3D RTX 5060 Ti 8GB TWIN X2 OC דגם N506T2-08D7X-193075N",
-    "match_text_a": "189286 Inno3D RTX 5060 Ti 8GB TWIN X2 N506T2-08D7-193075N",
-    "match_text_b": "189289 Inno3D RTX 5060 Ti 8GB TWIN X2 OC N506T2-08D7X-193075N"
-  },
-  {
     "score": 93,
     "category": "storage",
     "brand": "Kingston",
@@ -185,17 +174,6 @@
     "title_b": "כונן SSD חברת Kingston דגם NV3 Series 1TB 1024GB Gen4 6000MB\\s M.2 NVMe",
     "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
     "match_text_b": "SNV3S/1000G SSD Kingston NV3 Series 1TB 1024GB Gen4 6000MB s M.2 NVMe"
-  },
-  {
-    "score": 89,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "ivory:178270",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 5500 | תושבת AM4 | בעל 6 ליבות | אריזת Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 6 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 89,
@@ -1139,28 +1117,6 @@
         "title": "ספק כוח CORSAIR RM1000e מודולרי מלא בצבע לבן",
         "price": 793,
         "alias_of": "1pc:206389"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:storage:2280-5-t710-2000gb-m2pcie-m22280",
-    "category": "storage",
-    "vendor": "yahav",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "yahav:11458",
-        "vendor_sku": "CT2000T710SSD8-PC",
-        "title": "כונן SSD חברת Crucial דגם T710 Series Gen 5 14,500MB/s 2TB M.2 NVMe NO Heatsink - מבצע ברכישת מחשב שלם בלבד",
-        "price": 1390,
-        "alias_of": "yahav:11457"
-      },
-      {
-        "listing_key": "yahav:11457",
-        "vendor_sku": "CT2000T710SSD8",
-        "title": "כונן SSD חברת Crucial דגם T710 Series Gen 5 14,500MB/s 2TB M.2 NVMe NO Heatsink",
-        "price": 1450
       }
     ]
   },
@@ -6725,13 +6681,6 @@
         "price": 350
       },
       {
-        "listing_key": "ivory:178270",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000457",
-        "title": "מעבד AMD Ryzen 5 5500 | תושבת AM4 | בעל 6 ליבות | אריזת Tray",
-        "price": 385
-      },
-      {
         "listing_key": "tms:100-000000457",
         "vendor": "tms",
         "vendor_sku": "100-000000457",
@@ -6955,6 +6904,13 @@
         "vendor_sku": "100-000000597",
         "title": "מעבד חברת AMD דגם Ryzen 5 7500F Boost 5Ghz 32MB Cache AM5 Tray",
         "price": 600
+      },
+      {
+        "listing_key": "ivory:126060",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000597",
+        "title": "מעבד AMD Ryzen 5 7500F Tray",
+        "price": 540
       }
     ],
     "model_code": "7500f"
@@ -7287,6 +7243,13 @@
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
         "price": 830
+      },
+      {
+        "listing_key": "ivory:109058",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001405",
+        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
+        "price": 757
       }
     ],
     "model_code": "9600x"
@@ -8211,6 +8174,29 @@
       }
     ],
     "model_code": "2x16gb-6000-bolt-cl30-v"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "memory",
+    "product_id": "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:KD5AGUA80-60A300J",
+        "vendor": "tms",
+        "vendor_sku": "KD5AGUA80-60A300J",
+        "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
+        "price": 2638
+      },
+      {
+        "listing_key": "1pc:221535",
+        "vendor": "1pc",
+        "vendor_sku": "221535",
+        "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
+        "price": 2703
+      }
+    ],
+    "model_code": "2x16gb-6000-cl30-cras-v"
   },
   {
     "kind": "identity_merge",
@@ -9644,13 +9630,6 @@
         "price": 1053
       },
       {
-        "listing_key": "ivory:131358",
-        "vendor": "ivory",
-        "vendor_sku": "MZ-VAP1T0BW",
-        "title": "כונן Samsung 9100 PRO NVMe M.2 SSD 1TB",
-        "price": 1065
-      },
-      {
         "listing_key": "tms:MZ-VAP1T0BW",
         "vendor": "tms",
         "vendor_sku": "MZ-VAP1T0BW",
@@ -9840,20 +9819,6 @@
         "vendor_sku": "CT2000T710SSD8",
         "title": "Crucial T710 2TB PCIe Gen5 NVMe M.2 SSD",
         "price": 1803
-      },
-      {
-        "listing_key": "yahav:11457",
-        "vendor": "yahav",
-        "vendor_sku": "CT2000T710SSD8",
-        "title": "כונן SSD חברת Crucial דגם T710 Series Gen 5 14,500MB/s 2TB M.2 NVMe NO Heatsink",
-        "price": 1450
-      },
-      {
-        "listing_key": "yahav:11458",
-        "vendor": "yahav",
-        "vendor_sku": "CT2000T710SSD8-PC",
-        "title": "כונן SSD חברת Crucial דגם T710 Series Gen 5 14,500MB/s 2TB M.2 NVMe NO Heatsink - מבצע ברכישת מחשב שלם בלבד",
-        "price": 1390
       }
     ],
     "model_code": "2280-5-t710",
@@ -10468,6 +10433,13 @@
         "vendor_sku": "100-000000597",
         "title": "מעבד חברת AMD דגם Ryzen 5 7500F Boost 5Ghz 32MB Cache AM5 Tray",
         "price": 600
+      },
+      {
+        "listing_key": "ivory:126060",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000597",
+        "title": "מעבד AMD Ryzen 5 7500F Tray",
+        "price": 540
       }
     ],
     "model_code": "7500f",
@@ -10609,6 +10581,13 @@
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
         "price": 830
+      },
+      {
+        "listing_key": "ivory:109058",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001405",
+        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
+        "price": 757
       }
     ],
     "model_code": "9600x",
@@ -11371,6 +11350,37 @@
       }
     ],
     "model_code": "7700x",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:9600x",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:105818",
+        "vendor": "ivory",
+        "vendor_sku": "100-100001405WOF",
+        "title": "מעבד AMD Ryzen 5 9600X Box",
+        "price": 899
+      },
+      {
+        "listing_key": "ivory:109058",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001405",
+        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
+        "price": 757
+      }
+    ],
+    "model_code": "9600x",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,

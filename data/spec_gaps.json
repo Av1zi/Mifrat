@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T00:24:34.575960+00:00",
+  "generated_at": "2026-12-08T06:47:43.187724+00:00",
   "gaps": [
     {
       "category": "case",
@@ -52,6 +52,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 42,
+      "products": [
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
+      ]
+    },
+    {
       "category": "case",
       "label": "מפרט",
       "count": 38,
@@ -59,16 +69,6 @@
         "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
         "model:case:01-7-c-compact-def7c-define-fd-black"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 38,
-      "products": [
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
       ]
     },
     {
@@ -104,7 +104,7 @@
     {
       "category": "storage",
       "label": "מהירות קריאה אקראית",
-      "count": 25,
+      "count": 24,
       "products": [
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
@@ -114,7 +114,7 @@
     {
       "category": "storage",
       "label": "מהירות כתיבה אקראית",
-      "count": 25,
+      "count": 24,
       "products": [
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
@@ -134,7 +134,7 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 23,
+      "count": 21,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
@@ -144,7 +144,7 @@
     {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
-      "count": 20,
+      "count": 19,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "model:cpu:225",
@@ -242,6 +242,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 17,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "חריצים פנויים",
       "count": 17,
@@ -297,8 +307,8 @@
       "count": 15,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:5500-tray",
-        "model:cpu:8400f-tray"
+        "model:cpu:8400f-tray",
+        "model:cpu:8700g-tray"
       ]
     },
     {
@@ -422,6 +432,26 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 14,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ממשק זיכרון",
+      "count": 14,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "תאימות INTEL/AMD",
       "count": 14,
@@ -502,16 +532,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "ממשק זיכרון",
-      "count": 13,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "נפח זיכרון מודול",
       "count": 13,
@@ -519,6 +539,26 @@
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
         "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "נפח אחסון",
+      "count": 13,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "RAM",
+      "count": 13,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
       ]
     },
     {
@@ -649,36 +689,6 @@
         "model:cpu:14600kf-tray-2",
         "model:cpu:14700f-tray",
         "model:cpu:14700k"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 12,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb",
-        "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "נפח אחסון",
-      "count": 12,
-      "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "RAM",
-      "count": 12,
-      "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
       ]
     },
     {
@@ -862,6 +872,16 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "צבע",
+      "count": 11,
+      "products": [
+        "model:storage:1tb-2-5-iii-sata-ssd-x8-1000gb-sata-25",
+        "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
+        "model:storage:2280-5-t710-2000gb-m2pcie-m22280"
+      ]
+    },
+    {
       "category": "aio",
       "label": "רזולוציה",
       "count": 10,
@@ -889,16 +909,6 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 10,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-        "model:gpu:16gb-1xhdmi-3xdp-5060ti-eagle-gddr7-geforce-ice-oc-rtx-16gb"
       ]
     },
     {
@@ -1042,13 +1052,13 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "צבע",
+      "category": "psu",
+      "label": "הספק נקוב",
       "count": 10,
       "products": [
-        "model:storage:1tb-2-5-iii-sata-ssd-x8-1000gb-sata-25",
-        "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
-        "model:storage:2280-5-t710-2000gb-m2pcie-m22280"
+        "model:psu:500-e1-helios-pro-black",
+        "model:psu:600-e1-helios-pro-black",
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
       ]
     },
     {
@@ -1279,16 +1289,6 @@
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "הספק נקוב",
-      "count": 9,
-      "products": [
-        "model:psu:500-e1-helios-pro-black",
-        "model:psu:600-e1-helios-pro-black",
-        "model:psu:a1000gl-mag-pcie5-white"
       ]
     },
     {
@@ -1772,6 +1772,16 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "מהירות קריאה רציפה",
+      "count": 6,
+      "products": [
+        "model:storage:5100-optimus-500gb-pcie4-m22280",
+        "model:storage:960gb-s270-spatium-960gb-sata",
+        "model:storage:lnq100x002t-nq100-rnnng-2000gb-sata-25"
+      ]
+    },
+    {
       "category": "accessories",
       "label": "סוג תאורה",
       "count": 6,
@@ -1829,6 +1839,16 @@
         "model:cpu:10700kf",
         "model:cpu:14600kf-tray",
         "model:cpu:3200g-tray"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "יציאות תצוגה",
+      "count": 5,
+      "products": [
+        "model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb",
+        "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
       ]
     },
     {
@@ -1912,6 +1932,16 @@
       ]
     },
     {
+      "category": "psu",
+      "label": "תקן ספק הכוח",
+      "count": 5,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black",
+        "model:psu:edge-v2-1000w-black",
+        "model:psu:edge-v2-1000w-white"
+      ]
+    },
+    {
       "category": "storage",
       "label": "מהירות",
       "count": 5,
@@ -1959,16 +1989,6 @@
         "model:storage:1tcs-710-710-aleg-legend-1000gb-pciegen3x4",
         "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280",
         "model:storage:2tcs-710-710-aleg-legend-2000gb-pciegen3x4"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה רציפה",
-      "count": 5,
-      "products": [
-        "model:storage:5100-optimus-500gb-pcie4-m22280",
-        "model:storage:960gb-s270-spatium-960gb-sata",
-        "model:storage:lns100-1000gb-sata-25"
       ]
     },
     {
@@ -2199,6 +2219,16 @@
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:9060-dual-gddr6-rx-xt-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תדר Boost",
+      "count": 4,
+      "products": [
+        "model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb",
+        "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
       ]
     },
     {
@@ -2469,16 +2499,6 @@
         "model:psu:a1000g-mpg-1000w",
         "model:psu:a750bn-mag-pcie5-750w",
         "model:psu:a850gl-mag-pcie5-850w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תקן ספק הכוח",
-      "count": 4,
-      "products": [
-        "model:psu:edge-v2-1000w-black",
-        "model:psu:edge-v2-1000w-white",
-        "model:psu:edge-v2-1350w-black"
       ]
     },
     {
@@ -2783,6 +2803,36 @@
     },
     {
       "category": "gpu",
+      "label": "זיכרון וידאו",
+      "count": 3,
+      "products": [
+        "model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb",
+        "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ממשק הרחבה",
+      "count": 3,
+      "products": [
+        "model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb",
+        "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ספק כוח וחיבור מתח מומלצים",
+      "count": 3,
+      "products": [
+        "model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb",
+        "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "HDMI ports quantity",
       "count": 3,
       "products": [
@@ -2993,6 +3043,16 @@
     },
     {
       "category": "motherboard",
+      "label": "חריץ PCI-E x16 (x4)",
+      "count": 3,
+      "products": [
+        "model:motherboard:a-b760m-ii-prime-wifi-microatx",
+        "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
+        "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "קדמיים",
       "count": 3,
       "products": [
@@ -3159,6 +3219,16 @@
         "model:motherboard:b760m-gaming-wifi-microatx",
         "model:motherboard:b860m-p-pro-wifi6e-microatx",
         "model:motherboard:h810i-pro-wifi-miniitx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "קוטר המאוורר",
+      "count": 3,
+      "products": [
+        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+        "model:psu:1-3-9020329-cp-cx750-eu-750w-white",
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
       ]
     },
     {
@@ -3895,6 +3965,15 @@
     },
     {
       "category": "gpu",
+      "label": "CUDA Cores",
+      "count": 2,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb",
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "SFF ready",
       "count": 2,
       "products": [
@@ -3941,15 +4020,6 @@
     {
       "category": "gpu",
       "label": "מידות הכרטיס",
-      "count": 2,
-      "products": [
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
-        "model:gpu:a400-pny-rtx-4gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "יציאות תצוגה",
       "count": 2,
       "products": [
         "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
@@ -4777,6 +4847,33 @@
     },
     {
       "category": "motherboard",
+      "label": "תצורה",
+      "count": 2,
+      "products": [
+        "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
+        "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי הרחבה ל־Thunderbolt",
+      "count": 2,
+      "products": [
+        "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
+        "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "USB-C אחורי",
+      "count": 2,
+      "products": [
+        "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
+        "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "core ultra",
       "count": 2,
       "products": [
@@ -5079,6 +5176,51 @@
       "products": [
         "model:motherboard:crosshair-hero-rog-x870e-atx",
         "model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "אספקת חשמל ללוח האם",
+      "count": 2,
+      "products": [
+        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תכנון הכבלים",
+      "count": 2,
+      "products": [
+        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מידות (רוחב × עומק × גובה)",
+      "count": 2,
+      "products": [
+        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "אספקת חשמל למעבד",
+      "count": 2,
+      "products": [
+        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "PCIe",
+      "count": 2,
+      "products": [
+        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
       ]
     },
     {
@@ -5438,6 +5580,70 @@
       "count": 1,
       "products": [
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תושבות AMD",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מאווררי הרדיאטור",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תושבות Intel",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "אורך הצינורות",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מחברי המשאבה",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "גודל הרדיאטור",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מידות הרדיאטור",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "צג LCD",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black"
       ]
     },
     {
@@ -6042,6 +6248,70 @@
     },
     {
       "category": "gpu",
+      "label": "Bar Code",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Base Clock",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "TGP",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "DRAM Amount",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "DRAM Type",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "DRAM Clock",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "DRAM Bandwidth",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Output",
+      "count": 1,
+      "products": [
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "פקטור צורה",
       "count": 1,
       "products": [
@@ -6059,14 +6329,6 @@
     {
       "category": "gpu",
       "label": "קצב העברת נתונים",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "CUDA Cores",
       "count": 1,
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
@@ -6166,6 +6428,70 @@
       "count": 1,
       "products": [
         "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מנוע גרפי",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מהירות מעבד ב-MHZ",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "כמה מסכים ניתן לחבר בו זמנית",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מק\"ט יצרן",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "חיבורים לספק כוח",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מינימום דרישת ספק כוח",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "אורך כרטיס (במ\"מ)",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "יציאות Display Port",
+      "count": 1,
+      "products": [
+        "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb"
       ]
     },
     {
@@ -6403,14 +6729,6 @@
     {
       "category": "gpu",
       "label": "טכנולוגיית גיימינג",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תדר Boost",
       "count": 1,
       "products": [
         "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
@@ -7422,14 +7740,6 @@
       "count": 1,
       "products": [
         "model:motherboard:a-b550m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חריץ PCI-E x16 (x4)",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-b760m-ii-prime-wifi-microatx"
       ]
     },
     {
@@ -8558,6 +8868,70 @@
       "count": 1,
       "products": [
         "model:psu:600-e1-helios-pro-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מתח ל-CPU",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מידות (עומק × רוחב × גובה)",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "אישור נצילות",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מתח לכרטיס מסך",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מתח ללוח האם",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מתח לאחסון ולציוד היקפי",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "כבל חשמל AC",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תצורת הכבלים",
+      "count": 1,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
       ]
     },
     {

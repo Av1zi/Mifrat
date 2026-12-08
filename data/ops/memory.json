@@ -1209,7 +1209,7 @@
 "1pc:198604":"model:memory:5-dual-elite-pver532g62c42kw-ram-viper-32gb-6200mhz-rgb",
 "1pc:198605":"model:memory:5-elite-pver532g66c36kw-ram-viper-32gb-6600mhz-rgb",
 "1pc:198606":"model:memory:elite-gaming-pver532g60c36kt-ram-viper-32gb-rgb",
-"1pc:198609":"model:memory:sp008gxlzu320bsd-udimm-8gb-rgb",
+"1pc:198609":"model:memory:sp008gxlzu320bsd-udimm-8gb-3200mhz-cl16-rgb-dimm",
 "1pc:198611":"model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2",
 "1pc:198620":"model:storage:24-7-nas-purple-wd-12000gb-sata-35",
 "1pc:198761":"model:storage:lite-vp4300-vp4300l4tbm28h-x4-4000gb-gen4x4-m22280",
@@ -1863,7 +1863,7 @@
 "1pc:214270":"mpn:memory:cmh16gx5m2e6000z36",
 "1pc:214271":"mpn:memory:cmh32gx5m2b6000z38",
 "1pc:214326":"model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm",
-"1pc:214329":"model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+"1pc:214329":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
 "1pc:214330":"model:case:130r-mag-midi-pano-pz-tower-white",
 "1pc:214350":"model:case:bv7-white",
 "1pc:214352":"model:case:bv7-black",
@@ -2564,11 +2564,11 @@
 "1pc:223646":"model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
 "1pc:223647":"model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black",
 "1pc:223677":"model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1",
-"1pc:223683":"model:psu:1-3-9020328-cp-cx650-eu-650w",
-"1pc:223684":"model:psu:1-3-9020329-cp-cx750-eu-750w",
+"1pc:223683":"model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+"1pc:223684":"model:psu:1-3-9020329-cp-cx750-eu-750w-white",
 "1pc:223685":"model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black",
-"1pc:223686":"model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w",
-"1pc:223688":"model:storage:lnq100x002t-nq100-rnnng-2000gb",
+"1pc:223686":"model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black",
+"1pc:223688":"model:storage:lnq100x002t-nq100-rnnng-2000gb-sata-25",
 "1pc:223693":"model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb",
 "1pc:223694":"model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb",
 "1pc:223695":"model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
@@ -3103,6 +3103,7 @@
 "ivory:136257":"model:psu:850w-gm-vita-850w-full-black",
 "ivory:136260":"model:psu:750w-gm-vita-white-750w-full-white",
 "ivory:136263":"model:psu:750w-gm-vita-750w-full-black",
+"ivory:136266":"model:psu:850w-gd-vita-850w-no-black",
 "ivory:136269":"model:psu:750w-gd-vita-750w-no-black",
 "ivory:136272":"mpn:psu:hp2800mgen5",
 "ivory:136299":"model:case:argb-black-p1-black",
@@ -3123,7 +3124,7 @@
 "ivory:138984":"model:memory:cl46-elite-ted532g5600c4601-32gb-5600mhz-cl46-black",
 "ivory:139062":"model:memory:2x32gb-5600mhz-cl38-ddr5-delta-force-rgb-t-64gb-x2-5600mhz-cl38-rgb-white",
 "ivory:140189":"model:psu:1-1000w-atx3-g-hydro-pro-white-1000w-full-white",
-"ivory:140366":"model:gpu:5060-geforce-ghost-rtx-8gb",
+"ivory:140366":"model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb",
 "ivory:140375":"model:gpu:5060-geforce-iii-python-rtx-ti-16gb",
 "ivory:140378":"model:gpu:5070-geforce-iii-python-rtx-12gb",
 "ivory:140384":"model:gpu:5070-geforce-gs-phoenix-rtx-s-ti-16gb",
@@ -3469,7 +3470,7 @@
 "ivory:169318":"motherboard:asus:b860m-max-gaming-ax",
 "ivory:169390":"mpn:case_fan:12rslin1w3w",
 "ivory:169456":"model:gpu:16g-5070-geforce-oc-rtx-ti-v2-windforce-16gb",
-"ivory:169777":"model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+"ivory:169777":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
 "ivory:169813":"model:gpu:arc-b50-pro-16gb",
 "ivory:169864":"model:gpu:5080-geforce-gs-phoenix-rtx-16gb",
 "ivory:169912":"model:gpu:16gb-1xhdmi-3xdp-5070ti-epic-fan-gddr7-gpu-overclocked-rgb-rtx-triple-x-16gb",
@@ -7632,7 +7633,7 @@
 "tms:90YV0N12-M0NA00":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
 "tms:90YV0N15-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
 "tms:90YV0N60-M0NA00":"mpn:gpu:90yv0n60m0na00",
-"tms:90YV0NR0-M0NA00":"model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb",
+"tms:90YV0NR0-M0NA00":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
 "tms:A10-9700T":"manual:cpu:1pc-107265-tms-a10-9700t",
 "tms:A30-1700":"model:cooler_air:1700-1700-a30-a30-125mm-92mm",
 "tms:A35FRGB":"model:cooler_air:a35-cooler-cpu-frgb-130mm-120mm",
@@ -8164,8 +8165,8 @@
 "tms:CP-9020309-EU":"manual:psu:1pc-206390-1pc-222424",
 "tms:CP-9020312-EU":"model:psu:1-3-fully-modular-ws3000-3000w-full",
 "tms:CP-9020316-EU":"model:psu:1-atx3-rm1200e-1200w-full",
-"tms:CP-9020328-EU":"model:psu:1-3-9020328-cp-cx650-eu-650w",
-"tms:CP-9020329-EU":"model:psu:1-3-9020329-cp-cx750-eu-750w",
+"tms:CP-9020328-EU":"model:psu:1-3-9020328-cp-cx650-eu-650w-white",
+"tms:CP-9020329-EU":"model:psu:1-3-9020329-cp-cx750-eu-750w-white",
 "tms:CP-9020336-EU":"model:psu:1-3-cybenetics-rm850e-850w-full",
 "tms:CP-9020337-EU":"model:psu:1-3-9020337-cp-cybenetics-eu-rm1000e-1000w-full",
 "tms:CP-9020338-EU":"model:psu:1-3-cybenetics-rm850e-850w-full-2",
@@ -10188,7 +10189,7 @@
 "yahav:11671":"model:case:1000w-4f-4x120mm-argb-argb-black-black-cg530-core-csk-fans-ii-infinity-mater-mid-mirror-pro-tower-black",
 "yahav:11672":"model:case:1000w-4f-4x120mm-argb-argb-cg530-core-csk-fans-ii-infinity-mater-mid-mirror-pro-tower-white-white-white",
 "yahav:11673":"model:memory:0-2x32gb-3-6000-cl36-expo-flare-x5-xmp-64gb-x2-6000mhz-cl36-black",
-"yahav:11674":"model:storage:2-2048gb-2tb-7300mb-basic-exceria-gen4-m-nvme-retail-series-ssd-2000gb-m2pcie-m2",
+"yahav:11674":"model:storage:2-2048gb-2tb-7300mb-basic-exceria-formerly-gen4-m-nvme-retail-series-ssd-2000gb-m2pcie-m2",
 "yahav:11675":"model:memory:2nd-2x32gb-6000mhz-64gb-amd-black-cl40-ddr5-dual-expo-heatsink-intel-packs-single-support-thor-xmp-64gb-x2-6000mhz-cl40-black",
 "yahav:11677":"model:case:5000d-frame-rs-white",
 "yahav:11678":"model:psu:fully-modular-rm1000x-shift-1000w-full-black",
@@ -10257,7 +10258,7 @@
 "yahav:11806":"model:case_fan:120mm-3-3x-fans-led-pack-pwm-r-reverse-rgb-rs120-support-120mm-3-rgb-white",
 "yahav:11807":"model:aio:360-elite-liquid-tdp-360mm-black",
 "yahav:11809":"model:memory:16gb-6000mhz-amd-cl38-ddr5-expo-intel-nox-pack-rgb-single-support-xmp-16gb-6000mhz-cl38-rgb-black",
-"yahav:11812":"model:storage:10-exceria-g4-series-2000gb-m2pcie-m2",
+"yahav:11812":"model:storage:000mb-10-2-2048gb-2tb-exceria-formerly-g4-gen5-m-nvme-plus-series-ssd-2000gb-m2pcie-m2",
 "yahav:11813":"model:motherboard:am5-b850-hdmi-ii-mag-max-tomahawk-wifi-atx",
 "yahav:11814":"model:storage:14-800mbps-fury-g5-renegade-series-4000gb-pciem2-m2",
 "yahav:11815":"model:gpu:16gb-1xhdmi-3xdp-9070xt-amd-fan-gddr6-radeon-rx-swift-triple-16gb",
@@ -19725,11 +19726,11 @@
 "gpu"
 ],
 "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb":[
-"Inno3D Twin X2 GeForce RTX 5060 Ti 8GB TWIN",
+"Inno3D Twin X2 GeForce RTX 5060 Ti 8GB TWIN (N506T2-08D7-193075N)",
 "gpu"
 ],
 "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb":[
-"Inno3D Twin X2 GeForce RTX 5060 Ti 8GB TWIN",
+"Inno3D Twin X2 GeForce RTX 5060 Ti 8GB TWIN (N506T2-08D7X-193075N)",
 "gpu"
 ],
 "model:gpu:08d7x-195071n-5060-8gb-geforce-n50602-oc-rtx-twin-v2-x2-8gb":[
@@ -20074,10 +20075,6 @@
 ],
 "model:gpu:16gb-5070-gaming-gddr7-geforce-oc-rtx-ti-tuf-white-16gb":[
 "ASUS TUF Gaming GeForce RTX 5070 Ti 16GB",
-"gpu"
-],
-"model:gpu:16gb-5070-gddr7-geforce-oc-proart-rtx-ti-16gb":[
-"ASUS ProArt GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:16gb-5080-amp-extreme-gaming-gddr7-infinity-rtx-16gb":[
@@ -20628,10 +20625,6 @@
 "PNY GeForce RTX 5060 Ti 8GB",
 "gpu"
 ],
-"model:gpu:5060-geforce-ghost-rtx-8gb":[
-"Gainward Ghost GeForce RTX 5060 8GB",
-"gpu"
-],
 "model:gpu:5060-geforce-ghost-rtx-ti-8gb":[
 "Gainward Ghost GeForce RTX 5060 Ti 8GB",
 "gpu"
@@ -20666,6 +20659,10 @@
 ],
 "model:gpu:5070-gddr7-oc-prime-rtx-ti-16gb":[
 "ASUS Prime GeForce RTX 5070 Ti 16GB OC",
+"gpu"
+],
+"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb":[
+"ASUS ProArt GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:5070-gddr7-oc-rtx-t1-12gb":[
@@ -21917,7 +21914,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300H)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-black":[
@@ -21945,15 +21942,15 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL28 (KD5AGUA80-60B280V)",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL28",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL28 (KD5AGUA80-60B280M)",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL30",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300J)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black":[
@@ -23244,8 +23241,8 @@
 "G.Skill Ripjaws DDR4 64GB (2x32GB) 4000MHz CL18",
 "memory"
 ],
-"model:memory:sp008gxlzu320bsd-udimm-8gb-rgb":[
-"DDR4 RGB UDIMM 8GB Silicon Power",
+"model:memory:sp008gxlzu320bsd-udimm-8gb-3200mhz-cl16-rgb-dimm":[
+"Silicon Power RGB 8GB DDR4 3200MHz CL16",
 "memory"
 ],
 "model:memory:udimm-jm3200hle-16g-16gb-3200mhz-cl22":[
@@ -26316,11 +26313,11 @@
 "SilverStone 850W Triton 850Rx Gold ATX 3.1",
 "psu"
 ],
-"model:psu:1-3-9020328-cp-cx650-eu-650w":[
+"model:psu:1-3-9020328-cp-cx650-eu-650w-white":[
 "Corsair CX650 3.1 650W 80 PLUS Gold White",
 "psu"
 ],
-"model:psu:1-3-9020329-cp-cx750-eu-750w":[
+"model:psu:1-3-9020329-cp-cx750-eu-750w-white":[
 "Corsair CX750 ATX 3.1 Low Noise 80+ Gold",
 "psu"
 ],
@@ -27036,6 +27033,10 @@
 "Seasonic G12 GM 850W 80PLUS Gold",
 "psu"
 ],
+"model:psu:850w-gd-vita-850w-no-black":[
+"850W FSP VITA GD 80 PLUS GOLD",
+"psu"
+],
 "model:psu:850w-gm-vita-850w-full-black":[
 "850W FSP VITA GM 80 PLUS GOLD (VITA-850GM)",
 "psu"
@@ -27068,7 +27069,7 @@
 "Cooler Master MPW-A001-Afag-BWO 1000W 80 PLUS Gold",
 "psu"
 ],
-"model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w":[
+"model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black":[
 "Cooler Master Elite MPE-A0F1-AFP-C3B0CNP 1000W 80 PLUS Platinum Black",
 "psu"
 ],
@@ -27668,6 +27669,10 @@
 "WD Blue SN5000 2.0TB NVMe Gen4.0 M.2 SSD",
 "storage"
 ],
+"model:storage:000mb-10-2-2048gb-2tb-exceria-formerly-g4-gen5-m-nvme-plus-series-ssd-2000gb-m2pcie-m2":[
+"Kioxia by Toshiba Formerly Exceria Plus G4 2TB NVMe Gen5 M.2",
+"storage"
+],
 "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35":[
 "Seagate 6TB 256MB SATA3 Skyhawk HDD",
 "storage"
@@ -27726,10 +27731,6 @@
 ],
 "model:storage:1-3-external-g2-usb-vx500-480gb-usb":[
 "Verbatim VX500 External USB G2 480GB External Ssd",
-"storage"
-],
-"model:storage:10-exceria-g4-series-2000gb-m2pcie-m2":[
-"Kioxia by Toshiba Exceria Plus G4 000MB 2TB NVMe Gen5 M.2",
 "storage"
 ],
 "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280":[
@@ -27864,8 +27865,8 @@
 "ADATA XPG AGAMMIXS70B-2T-CS Gammix S70 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
-"model:storage:2-2048gb-2tb-7300mb-basic-exceria-gen4-m-nvme-retail-series-ssd-2000gb-m2pcie-m2":[
-"Kioxia by Toshiba Exceria Basic 7300MB 2TB NVMe Gen4 M.2",
+"model:storage:2-2048gb-2tb-7300mb-basic-exceria-formerly-gen4-m-nvme-retail-series-ssd-2000gb-m2pcie-m2":[
+"Kioxia by Toshiba Formerly Exceria Basic 7300MB 2TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:2-256gb-5-sata3-ssd-256gb-sata-25":[
@@ -28057,11 +28058,11 @@
 "storage"
 ],
 "model:storage:2280-5-t710-2000gb-m2pcie-m22280":[
-"Crucial T710 2TB PCIe Gen5 NVMe M.2 SSD",
+"Crucial T710 2TB NVMe Gen5 M.2-2280 (CT2000T710SSD8)",
 "storage"
 ],
 "model:storage:2280-5-t710-2000gb-pciegen50-m22280":[
-"Crucial T710 2TB NVMe Gen5 M.2-2280",
+"Crucial T710 2TB NVMe Gen5 M.2-2280 (CT2000T710SSD5)",
 "storage"
 ],
 "model:storage:2280-790-gen4x4-lnq-lnq790x512g-rnnng-512gb-pciegen4x4-m22280":[
@@ -28860,8 +28861,8 @@
 "Lexar LNM790 7400MB 4TB NVMe Gen4 M.2",
 "storage"
 ],
-"model:storage:lnq100x002t-nq100-rnnng-2000gb":[
-"Lexar NQ100 LNQ100X002T-Rnnng 2TB Ssd",
+"model:storage:lnq100x002t-nq100-rnnng-2000gb-sata-25":[
+"SSD Lexar NQ100 2TB",
 "storage"
 ],
 "model:storage:lns100-1000gb-sata-25":[
