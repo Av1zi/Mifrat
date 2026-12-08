@@ -86,6 +86,13 @@ touch "$TMP/state/pc-parts-il/ksp-2026-11-18.success"
 run "optional failure does not undo listing publication" pc-parts-il-ksp.service "" \
   "ksp blocked the Eilat crawl" exit-code '"vendor":"ksp","outcome":"ok"'
 rm "$TMP/state/pc-parts-il/ksp-2026-11-18.success"
+printf '%s\n' '{"outcome":"partial","items":2225,"validation_failure":"/fixture-category page 2 repeated_product_cards"}' > "$TMP/state/pc-parts-il/tms-2026-11-18.listing.json"
+run "TMS validation detail reaches the admin panel" pc-parts-il-tms.service "" \
+  "[error] TMS partial" exit-code 'listing crawl: partial (/fixture-category page 2 repeated_product_cards)'
+printf '%s\n' '{"outcome":"partial","items":2225,"validation_failure":"https://example.test/?unexpected=value"}' > "$TMP/state/pc-parts-il/tms-2026-11-18.listing.json"
+run "unsafe TMS validation detail is omitted" pc-parts-il-tms.service "" \
+  "[error] TMS partial" exit-code '"detail":"listing crawl: partial"'
+rm "$TMP/state/pc-parts-il/tms-2026-11-18.listing.json"
 run "partial" pc-parts-il-ksp.service "" \
   "[ksp] category 2: 43 of 53
 ksp incomplete - item floor" exit-code '"outcome":"partial"'

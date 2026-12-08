@@ -134,6 +134,8 @@ def main():
             "stock_disagreements": stats.get("tms/stock_disagreements", 0),
             "run_id": os.environ.get("MIFRAT_TMS_RUN_ID", ""),
         })
+        if failure := stats.get("tms/validation_failure"):
+            metrics["validation_failure"] = failure
     elif spider_name in {"onepc", "ivory", "yahav"}:
         metrics.update({
             "expected_sections": stats.get("crawl/expected_sections", 0),

@@ -302,6 +302,7 @@ class TmsSpider(scrapy.Spider):
         self._page_keys = {}
         self._category_ranges = {}
         self._incomplete = False
+        self._validation_failure: str | None = None
 
     # ------------------------------------------------------------------ #
     # Start requests – async style (Scrapy 2.13+), yields category URLs
@@ -335,12 +336,23 @@ class TmsSpider(scrapy.Spider):
         parsed = urlparse(url)
         return parsed.path.rstrip("/"), int(parse_qs(parsed.query).get("page", ["1"])[0])
 
+    def _reject_page(self, page: tuple[str, int], reason: str) -> None:
+        self._incomplete = True
+        if self._validation_failure is None:
+            category, number = page
+            self._validation_failure = f"{category} page {number} {reason}"
+
     def closed(self, reason):
+        missing = self._expected_pages - self._parsed_pages
+        if missing:
+            self._reject_page(min(missing), "page_not_parsed")
         complete = bool(self._expected_pages) and self._expected_pages == self._parsed_pages and not self._incomplete
         self.crawler.stats.set_value("tms/expected_pages", len(self._expected_pages))
         self.crawler.stats.set_value("tms/parsed_pages", len(self._parsed_pages))
         if not complete:
             self.crawler.stats.set_value("crawl/incomplete", True)
+        if self._validation_failure:
+            self.crawler.stats.set_value("tms/validation_failure", self._validation_failure)
 
     async def parse(self, response, category_guess, expected_page):
         self._check_block(response)
@@ -355,7 +367,7 @@ class TmsSpider(scrapy.Spider):
             return
         if (response.status != 200 or not same_page or regional != (self.region == "eilat")
                 or actual_page in self._parsed_pages):
-            self._incomplete = True
+            self._reject_page(expected_page, "unexpected_category_response")
             return
         for output in self._parse_page(response, category_guess):
             if isinstance(output, scrapy.Request) and output.method == "POST":
@@ -534,21 +546,28 @@ class TmsSpider(scrapy.Spider):
         elif page_range:
             first, last, total = (int(n.replace(",", "")) for n in page_range.groups())
             last_seen, previous_total = self._category_ranges.get(category, (0, total))
-            if (total != previous_total or first != last_seen + 1 or last > total
-                    or last - first + 1 != len(tiles) or bool(next_url) != (last < total)):
-                self._incomplete = True
+            if total != previous_total:
+                self._reject_page((category, page), "changed_result_total")
+            elif first != last_seen + 1 or last > total:
+                self._reject_page((category, page), "noncontiguous_result_range")
+            elif last - first + 1 != len(tiles):
+                self._reject_page((category, page), "product_card_count_mismatch")
+            elif bool(next_url) != (last < total):
+                self._reject_page((category, page), "pagination_range_mismatch")
             self._category_ranges[category] = (last, total)
         elif not tiles or (not next_url and not PAGE_COUNT_RE.search(visible)
                            and not response.css("ul.pagination li.active")):
-            self._incomplete = True
-        if len(page_keys) != len(tiles) or seen.intersection(page_keys):
-            self._incomplete = True
+            self._reject_page((category, page), "missing_results_or_pagination")
+        if len(page_keys) != len(tiles):
+            self._reject_page((category, page), "duplicate_or_malformed_product_card")
+        if seen.intersection(page_keys):
+            self._reject_page((category, page), "repeated_product_cards")
         seen.update(page_keys)
         self._parsed_pages.add((category, page))
         if next_url:
             next_url = self._mode_url(response.urljoin(next_url))
             if urlparse(next_url).hostname != "tms.co.il" or self._page_id(next_url) != (category, page + 1):
-                self._incomplete = True
+                self._reject_page((category, page), "unexpected_pagination_link")
                 return
             yield self._category_request(next_url, category_guess, referer=response.url)
 

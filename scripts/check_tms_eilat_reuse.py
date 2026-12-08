@@ -146,6 +146,10 @@ class ReuseTests(unittest.TestCase):
         self.assertEqual(outcome(good.stats.get_stats(), len(items)), "ok")
         self.assertEqual(outcome(repeated.stats.get_stats(), 1), "partial")
         self.assertEqual(outcome(lost.stats.get_stats(), 1), "partial")
+        self.assertEqual(repeated.stats.get_value("tms/validation_failure"),
+                         "/repeat page 2 repeated_product_cards")
+        self.assertEqual(lost.stats.get_value("tms/validation_failure"),
+                         "/lost page 2 page_not_parsed")
         self.assertEqual(outcome(wrong_mode.stats.get_stats(), 0), "partial")
         for route, status, baseline, expected, probe in probe_runs:
             with self.subTest(route=route, status=status, baseline=baseline):

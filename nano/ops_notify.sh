@@ -118,10 +118,19 @@ elif [ "$PHASE" = listing ] && [ "$BASE_VENDOR" = ksp ] && [ -f "$STATE_DIR/ksp.
     OUTCOME=blocked
     DETAIL="KSP remains paused after a block; owner review required"
 elif [ -r "$RESULT_FILE" ]; then
-    STRUCTURED="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); o=d.get("outcome"); n=d.get("items"); print(o, n if isinstance(n,int) and n>=0 else "null") if o in ("ok","blocked","failed","partial") else None' "$RESULT_FILE" 2>/dev/null || true)"
+    STRUCTURED="$(python3 -c '
+import json, re, sys
+result = json.load(open(sys.argv[1]))
+outcome, items = result.get("outcome"), result.get("items")
+failure = result.get("validation_failure") if outcome == "partial" and sys.argv[2] == "tms" else None
+if not isinstance(failure, str) or len(failure) > 120 or not re.fullmatch(r"/[a-z0-9/_-]+ page [1-9][0-9]* [a-z_]+", failure):
+    failure = ""
+if outcome in ("ok", "blocked", "failed", "partial"):
+    print(outcome, items if isinstance(items, int) and items >= 0 else "null", failure)
+' "$RESULT_FILE" "$BASE_VENDOR" 2>/dev/null || true)"
     if [ -n "$STRUCTURED" ]; then
-        read -r OUTCOME ITEMS <<< "$STRUCTURED"
-        DETAIL="$PHASE crawl: $OUTCOME"
+        read -r OUTCOME ITEMS VALIDATION_FAILURE <<< "$STRUCTURED"
+        DETAIL="$PHASE crawl: $OUTCOME${VALIDATION_FAILURE:+ ($VALIDATION_FAILURE)}"
         if [ "$RESULT" != success ] && [ "$OUTCOME" = ok ]; then
             OUTCOME=failed
             DETAIL="$PHASE crawled but publication/service failed ($RESULT)"
