@@ -153,7 +153,7 @@ START_CATEGORIES = [
     ("gpu", "https://tms.co.il/nvidia-cards"),
     ("gpu", "https://tms.co.il/amd-cards"),
     ("gpu", f"https://tms.co.il{INTEL_GPU_CATEGORY}"),
-    ("gpu", "https://tms.co.il/professional-video-cards"),
+    ("gpu", "https://tms.co.il/computer-hardware-components/video-cards/professional-video-cards"),
     ("motherboard", "https://tms.co.il/computer-hardware-components/motherboards"),
     ("psu", "https://tms.co.il/desktop-psu"),
     ("psu", "https://tms.co.il/server-psu"),
@@ -555,9 +555,10 @@ class TmsSpider(scrapy.Spider):
             elif bool(next_url) != (last < total):
                 self._reject_page((category, page), "pagination_range_mismatch")
             self._category_ranges[category] = (last, total)
-        elif not tiles or (not next_url and not PAGE_COUNT_RE.search(visible)
-                           and not response.css("ul.pagination li.active")):
-            self._reject_page((category, page), "missing_results_or_pagination")
+        elif not tiles:
+            self._reject_page((category, page), "missing_product_cards")
+        elif not next_url and not PAGE_COUNT_RE.search(visible) and not response.css("ul.pagination li.active"):
+            self._reject_page((category, page), "missing_pagination_evidence")
         if len(page_keys) != len(tiles):
             self._reject_page((category, page), "duplicate_or_malformed_product_card")
         if seen.intersection(page_keys):

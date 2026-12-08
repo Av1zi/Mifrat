@@ -19,6 +19,8 @@ from scraper.eilat import tms_lookup_counts
 from scraper.spiders.tms import CLARIS_AVAILABILITY_URL, TmsSpider
 from scraper.spiders.tms_eilat import TmsEilatSpider, load_regular_eilat_stock
 
+PROFESSIONAL_GPU_PATH = "/computer-hardware-components/video-cards/professional-video-cards"
+
 
 def tile(code: str, price: int) -> str:
     return f"""
@@ -89,11 +91,21 @@ class FixtureTms(TmsSpider):
 
 class ReuseTests(unittest.TestCase):
     def test_main_and_eilat_request_both_gpu_category_routes(self):
-        for spider in (TmsSpider(), TmsEilatSpider()):
-            routes = {spider._page_id(request.url)[0] for request in spider.start_requests()}
-            self.assertTrue({"/nvidia-cards", "/amd-cards"} <= routes)
-            self.assertTrue({"/intel-video-cards", "/professional-video-cards"} <= routes)
+        for spider, suffix in ((TmsSpider(), ""), (TmsEilatSpider(), "?eilat=1")):
+            routes = {spider._page_id(request.url)[0]: request.url for request in spider.start_requests()}
+            self.assertTrue({"/nvidia-cards", "/amd-cards", "/intel-video-cards"} <= routes.keys())
+            self.assertEqual(routes[PROFESSIONAL_GPU_PATH], f"https://tms.co.il{PROFESSIONAL_GPU_PATH}{suffix}")
             self.assertNotIn("/professional-cards", routes)
+            self.assertNotIn("/professional-video-cards", routes)
+
+    def test_category_without_results_or_pagination_has_specific_diagnostics(self):
+        for cards, failure in (("", "missing_product_cards"), (tile("GPU", 100), "missing_pagination_evidence")):
+            with self.subTest(failure=failure):
+                spider = TmsSpider()
+                response = HtmlResponse("https://tms.co.il/test", body=f"<body>{cards}</body>".encode(),
+                                        encoding="utf-8")
+                list(spider._parse_page(response, "gpu"))
+                self.assertEqual(spider._validation_failure, f"/test page 1 {failure}")
 
     def test_scrapy_keeps_both_pages_when_widget_requests_have_identical_bodies(self):
         from scrapy.settings import Settings
@@ -112,8 +124,8 @@ class ReuseTests(unittest.TestCase):
             ("intel-video-cards", 404, "none", "partial"),
             ("intel-video-cards", 200, "empty", "ok"),
             ("intel-video-cards", 503, "empty", "partial"),
-            ("professional-video-cards", 200, "empty", "ok"),
-            ("professional-video-cards", 404, "empty", "partial"),
+            (PROFESSIONAL_GPU_PATH.lstrip("/"), 200, "empty", "ok"),
+            (PROFESSIONAL_GPU_PATH.lstrip("/"), 404, "empty", "partial"),
         ]
         probe_runs = []
         items = []
@@ -128,7 +140,7 @@ class ReuseTests(unittest.TestCase):
         process.crawl(wrong_mode, category="wrong-mode")
         with tempfile.TemporaryDirectory() as tmp:
             for route, status, baseline, expected in cases:
-                prior = Path(tmp) / f"{route}-{status}-{baseline}_test.jsonl"
+                prior = Path(tmp) / f"{Path(route).name}-{status}-{baseline}_test.jsonl"
                 row = {"vendor_id": "tms", "url": "https://tms.co.il/p/fixture"}
                 if baseline == "tagged":
                     row["vendor_meta"] = {"tms_category_path": "/intel-video-cards"}
