@@ -16703,5 +16703,228 @@
         "white"
       ]
     }
+  },
+  {
+    "kind": "identity_review",
+    "review_id": "2800x-black",
+    "relation": "possible_duplicate",
+    "product_id": "model:case:2800x-argb-r-rs-black",
+    "product_ids": [
+      "model:case:2800x-argb-r-rs-black",
+      "model:case:2800x-r-rs-black"
+    ],
+    "category": "case",
+    "reason": "Matching Corsair 2800X RS-R ARGB Black descriptions. Only Ivory states CC-9011347-WW.",
+    "critical": false,
+    "offers": [
+      {
+        "listing_key": "ivory:176272",
+        "vendor_sku": "CC-9011347-WW",
+        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX שחור",
+        "price": 289,
+        "listed_mpn": "CC-9011347-WW",
+        "printed_model_code": null,
+        "axes": {
+          "type": "smalltower",
+          "color": "black",
+          "rackmount": null
+        },
+        "curated_product": null
+      },
+      {
+        "listing_key": "1pc:221842",
+        "vendor_sku": "221842",
+        "title": "מארז מחשב דגם 2800X RS-R ARGB Micro-ATX בצבע שחור מבית CORSAIR",
+        "price": 297,
+        "listed_mpn": null,
+        "printed_model_code": null,
+        "axes": {
+          "type": "atx",
+          "color": "black",
+          "rackmount": null
+        },
+        "curated_product": null
+      }
+    ],
+    "blocked_pairs": []
+  },
+  {
+    "kind": "identity_review",
+    "review_id": "2800x-white",
+    "relation": "possible_duplicate",
+    "product_id": "model:case:2800x-argb-r-rs-white",
+    "product_ids": [
+      "model:case:2800x-argb-r-rs-white",
+      "model:case:2800x-r-rs-white"
+    ],
+    "category": "case",
+    "reason": "Matching Corsair 2800X RS-R ARGB White descriptions. Only Ivory states CC-9011348-WW.",
+    "critical": false,
+    "offers": [
+      {
+        "listing_key": "ivory:176278",
+        "vendor_sku": "CC-9011348-WW",
+        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX לבן",
+        "price": 289,
+        "listed_mpn": "CC-9011348-WW",
+        "printed_model_code": null,
+        "axes": {
+          "type": "smalltower",
+          "color": "white",
+          "rackmount": null
+        },
+        "curated_product": null
+      },
+      {
+        "listing_key": "1pc:221844",
+        "vendor_sku": "221844",
+        "title": "מארז מחשב דגם 2800X RS-R ARGB Micro-ATX בצבע לבן מבית CORSAIR",
+        "price": 297,
+        "listed_mpn": null,
+        "printed_model_code": null,
+        "axes": {
+          "type": "atx",
+          "color": "white",
+          "rackmount": null
+        },
+        "curated_product": null
+      }
+    ],
+    "blocked_pairs": []
+  },
+  {
+    "kind": "identity_review",
+    "review_id": "cx300-white",
+    "relation": "possible_duplicate",
+    "product_id": "model:case:cx300-white",
+    "product_ids": [
+      "model:case:cx300-white",
+      "model:case:cx300-white-2"
+    ],
+    "category": "case",
+    "reason": "Both list a white Antec CX300 ARGB. Verify the two printed codes and included fans.",
+    "critical": false,
+    "offers": [
+      {
+        "listing_key": "tms:CX300ARGB-W",
+        "vendor_sku": "CX300ARGB-W",
+        "title": "מארז מחשב Antec CX300 ARGB White",
+        "price": 242,
+        "listed_mpn": "CX300ARGB-W",
+        "printed_model_code": null,
+        "axes": {
+          "type": "midtower",
+          "color": "white",
+          "rackmount": null
+        },
+        "curated_product": null
+      },
+      {
+        "listing_key": "yahav:9573",
+        "vendor_sku": "CX300-ARGB-WHITE",
+        "title": "מארז חברת Antec דגם CX Series CX300 ARGB 4X120MM Mid Tower צבע לבן",
+        "price": 290,
+        "listed_mpn": "CX300-ARGB-WHITE",
+        "printed_model_code": null,
+        "axes": {
+          "type": "midtower",
+          "color": "white",
+          "rackmount": null
+        },
+        "curated_product": null
+      }
+    ],
+    "blocked_pairs": []
+  },
+  {
+    "kind": "identity_review",
+    "review_id": "prime-9070-xt-oc",
+    "relation": "possible_duplicate",
+    "product_id": "model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
+    "product_ids": [
+      "model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
+      "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
+    ],
+    "category": "gpu",
+    "reason": "Yahav's PRIME-RX9070XT-O16G may match 90YV0L71-M0NA00. The 1PC offer in the latter group omits XT in its title.",
+    "critical": false,
+    "offers": [
+      {
+        "listing_key": "yahav:10443",
+        "vendor_sku": "PRIME-RX9070XT-O16G",
+        "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP",
+        "price": 4300,
+        "listed_mpn": "PRIME-RX9070XT-O16G",
+        "printed_model_code": null,
+        "axes": {
+          "chipset": "radeonrx9070xt",
+          "memory_gb": "16",
+          "memory_type": "gddr6",
+          "color": null
+        },
+        "curated_product": null
+      },
+      {
+        "listing_key": "tms:90YV0L71-M0NA00",
+        "vendor_sku": "90YV0L71-M0NA00",
+        "title": "כרטיס מסך Asus Prime RX 9070 XT 16GB GDDR6 OC Edition",
+        "price": 4748,
+        "listed_mpn": "90YV0L71-M0NA00",
+        "printed_model_code": null,
+        "axes": {
+          "chipset": "radeonrx9070xt",
+          "memory_gb": "16",
+          "memory_type": "gddr6",
+          "color": null
+        },
+        "curated_product": null
+      }
+    ],
+    "blocked_pairs": []
+  },
+  {
+    "kind": "identity_review",
+    "review_id": "xf7-x-j20",
+    "relation": "mixed_group",
+    "product_id": "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black",
+    "product_ids": [
+      "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
+    ],
+    "category": "case_fan",
+    "reason": "The XF7 ARGB and X-J20 38 mm fan titles give different physical models under one shared code.",
+    "critical": true,
+    "offers": [
+      {
+        "listing_key": "1pc:184587",
+        "vendor_sku": "X-FAN-1IN1-B",
+        "title": "1St Player מאוורר שחור 1StPlayer XF7 120 מ\"מ ARGB PWM X-FAN-1IN1-B",
+        "price": 92,
+        "listed_mpn": "X-FAN-1IN1-B",
+        "printed_model_code": null,
+        "axes": {
+          "size_mm": "120",
+          "quantity": null,
+          "led": "no",
+          "color": "black"
+        },
+        "curated_product": null
+      },
+      {
+        "listing_key": "tms:X-FAN-1IN1-B",
+        "vendor_sku": "X-FAN-1IN1-B",
+        "title": "1StPlayer X-J20 120x38mm dual Ball bearing 4Krpm PWM Black",
+        "price": 89,
+        "listed_mpn": "X-FAN-1IN1-B",
+        "printed_model_code": null,
+        "axes": {
+          "size_mm": "120",
+          "quantity": null,
+          "led": "no",
+          "color": "black"
+        },
+        "curated_product": null
+      }
+    ],
+    "blocked_pairs": []
   }
 ]
