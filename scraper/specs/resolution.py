@@ -30,11 +30,17 @@ def case_clearance_resolution(category: str, field: str, selected, source: str |
         kept = conflict["kept"]
         loser = conflict["dropped"]
         evidence = kept.get("evidence") or {}
+        shared_proof = (evidence.get("scope") == "shared_variants"
+                        and evidence.get("matched_key") in (evidence.get("variants") or [])
+                        and evidence.get("label") and evidence.get("raw"))
+        exact_proof = (evidence.get("scope") != "shared_variants"
+                       and evidence.get("match_method") in {"exact_key", "barcode"}
+                       and evidence.get("matched_key") in (evidence.get("sku_keys") or []))
         if (kept.get("tier") != source or not same_value(kept.get("value"), selected, field=field)
-                or evidence.get("match_method") != "exact_key" or evidence.get("scope") != "shared_variants"
+                or evidence.get("match_method") != "exact_key" and not exact_proof
                 or evidence.get("meaning") != field or evidence.get("unit") != "mm"
-                or evidence.get("matched_key") not in (evidence.get("variants") or [])
-                or not (evidence.get("label") and evidence.get("raw") and evidence.get("complete"))
+                or not (shared_proof or exact_proof)
+                or not evidence.get("complete")
                 or not str(evidence.get("source_url") or "").startswith("https://")
                 or not re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("fingerprint") or ""))
                 or not isinstance(loser.get("rank"), (int, float))

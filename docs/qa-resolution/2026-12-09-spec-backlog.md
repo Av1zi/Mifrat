@@ -70,6 +70,10 @@ part number, the maker's own copy takes precedence over its syndicated copy.
 The rule requires the expected field/units and current selected value. A different
 part number, competing primary source or unresolved identity stops the decision.
 Fan performance and case clearances retain their specialized proof rules.
+A clearance may also close on an exact-key manufacturer sheet (complete,
+fingerprinted, correct meaning/unit, matched key among the sheet’s SKU keys)
+without the reviewed shared-variant scope; shared-scope sheets still require
+their label/raw proof, and identity uncertainty still vetoes.
 
 `1pc:164070` states “16GB” under memory capacity and “DDR5” under memory size.
 The second row gives memory type; the `5` is not a capacity. Combined `DDR5 32GB`

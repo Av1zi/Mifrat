@@ -536,6 +536,24 @@ class ResolutionTests(unittest.TestCase):
                             for case in report['conflicts'][:2]))
         self.assertTrue(report['conflicts'][2]['auto_resolved'])
 
+    def test_exact_key_manufacturer_clearance_needs_no_shared_scope_label(self):
+        proof = {"match_method": "exact_key", "matched_key": "CASE1", "sku_keys": ["CASE1"],
+                 "meaning": "max_cooler_height_mm", "unit": "mm", "complete": True,
+                 "source_url": "https://example.com/case-1", "fingerprint": "b" * 64}
+        conflict = {"kept": {"value": 167, "tier": "manufacturer", "rank": 0.5,
+                             "source": "manufacturer:fixture", "evidence": proof},
+                    "dropped": {"value": 165, "tier": "vendor", "rank": 1,
+                                "source": "vendor:detail", "listing_key": "tms:case"}}
+        result = resolution.case_clearance_resolution(
+            "case", "max_cooler_height_mm", 167, "manufacturer", [conflict])
+        self.assertEqual(result["state"], "auto_resolved")
+        self.assertIsNone(resolution.case_clearance_resolution(
+            "case", "max_cooler_height_mm", 167, "manufacturer", [conflict], uncertain=True))
+        wrong = copy.deepcopy(conflict)
+        wrong["kept"]["evidence"]["match_method"] = "name"
+        self.assertIsNone(resolution.case_clearance_resolution(
+            "case", "max_cooler_height_mm", 167, "manufacturer", [wrong]))
+
     def test_contradictory_memory_kit_does_not_turn_into_an_automatic_answer(self):
         from scraper.specs.resolvers.vendor_struct import parse_detail_specs
         facts = parse_detail_specs('memory', {'נפח': '96GB (2×24GB)'})
