@@ -559,6 +559,51 @@
     },
     "model:gpu:6000-96g-blackwell-pro-rtx-server": {
       "memory_type": "GDDR7"
+    },
+    "model:motherboard:a-b760m-csm-prime-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:a-b760m-csm-prime-microatx-2": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650-e-gaming-tuf-wifi-atx-2": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650-gaming-tuf-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650-gaming-tuf-wifi-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650m-gaming-tuf-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650m-gaming-tuf-wifi-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850-gaming-plus-tuf-wifi-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850m-gaming-tuf-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:gaming-pro-tuf-wifi-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:gaming-tuf-wifi-x870-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:gaming-tuf-wifi-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:p-p-prime-prime-z890-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:p-prime-wifi-x670-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:p-prime-x870-atx": {
+      "memory_max_gb": 256
     }
   }
 }

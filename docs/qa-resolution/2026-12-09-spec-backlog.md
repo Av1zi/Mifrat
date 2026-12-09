@@ -194,6 +194,24 @@ verified wattage and colour (“VITA GM 1000W White” versus “VITA GM”).
 - A series may repeat or omit the manufacturer prefix, as in “Crucial E100”
   versus “E100”, or “Core Ultra 7” versus “Ultra 7”. Removing only that known
   prefix is spelling; changing capacity, model number or suffix is not.
+Storage series values also arrive as title fragments (“Series 500GB”,
+“III 256MB”, a bare capacity or RPM). After removing the manufacturer name,
+generic descriptors (SSD/HDD/NAS/Series/III) and numeric unit tokens, a
+dropped fragment that only abbreviates the kept series — or reduces to
+nothing — is audit evidence. A kept side that itself reduces to nothing
+against a real dropped name (“Toshiba 18TB” vs “Toshiba X300”) stays open,
+as do two different real series names. Drive model fields follow the same
+shape: a vendor short name inside the fuller printed name, or a verified
+printed part number on either side, is one product’s naming variation.
+CPU part-number lists from listing-derived codes (a retailer code beside an
+Intel CM/AT/BX ordering code, or AMD 100-… tray/box spellings) name the same
+already-grouped CPU in different identifier systems. Both codes stay as
+audit evidence; the identity tier has already decided the grouping.
+Fifteen ASUS boards carried a stale reference memory maximum (128 or
+192 GB) against ASUS’s own exact-key techspec value of **256 GB** (for
+example [Prime B760M-A: “4 x DIMM slots, max. 256GB, DDR5”](https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a/techspec/)).
+The manufacturer value is recorded as a per-product override in
+`data/specs/overrides.json`; the reference figure does not survive.
 - Ivory’s builder filter can round a cooler height to a 160 mm bucket. When
   the same Ivory listing’s detail table gives the exact dimensions and the
   matching projection carries that exact measurement, the rounded filter is

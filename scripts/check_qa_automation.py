@@ -987,7 +987,26 @@ class QaPreventionTests(unittest.TestCase):
              "compatible_series"),
             ("cpu", "series", "Core Ultra 7", "Ultra 7", {"manufacturer": "Intel"},
              "compatible_series"),
-            ("storage", "series", "9100 PRO", "Samsung 9100", {"manufacturer": "Samsung"}, None),
+            ("storage", "series", "9100 PRO", "Samsung 9100", {"manufacturer": "Samsung"},
+             "compatible_series"),
+            ("storage", "series", "Skyhawk 20TB", "Seagate 20TB", {"manufacturer": "Seagate"},
+             "compatible_series"),
+            ("storage", "series", "NV3", "Series 500GB", {"manufacturer": "Kingston"},
+             "compatible_series"),
+            ("storage", "series", "WD Purple Pro", "Pro 12TB", {"manufacturer": "Western Digital"},
+             "compatible_series"),
+            ("storage", "series", "NM610 PRO", "Lexar NM610PRO", {"manufacturer": "Lexar"},
+             "compatible_series"),
+            ("storage", "series", "Toshiba 18TB", "Toshiba X300", {"manufacturer": "Toshiba"}, None),
+            ("storage", "series", "BarraCuda", "IronWolf", {"manufacturer": "Seagate"}, None),
+            ("storage", "model", "ST6000VX009 Skyhawk CACHE 6.0GBPS", "SkyHawk",
+             {"manufacturer": "Seagate"}, "compatible_model"),
+            ("storage", "model", "WD122PURP", "NAS 24/7 | WD Purple",
+             {"manufacturer": "Western Digital", "part_numbers": ["WD122PURP"]},
+             "compatible_model"),
+            ("storage", "model", "Toshiba N300 Cache", "NAS 24/7",
+             {"manufacturer": "Toshiba"}, "compatible_model"),
+            ("storage", "model", "WD 5640", "WD Blue", {"manufacturer": "Western Digital"}, None),
             ("memory", "model", "FURY Beast 5600 CL36 EXPO XMP 3.0", "FURY",
              {"speed_mhz": 5600, "cas_latency": 36}, "model_repeats_kit_specs"),
             ("memory", "model", "3200 CL22 Pristine Edition", "Pristine",
@@ -1114,6 +1133,23 @@ class QaPreventionTests(unittest.TestCase):
                         "kept": reference, "dropped": maker}],
             invalid=[], issues=[], reference={})
         self.assertIsNone(qa_cases(report.to_dict())[0].get("audit_only"))
+
+        def pn_report(kept_source, dropped_source):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="cpu", specs={"part_numbers": ["C14600KT"]},
+                sources={"part_numbers": "vendor"},
+                conflicts=[{"field": "part_numbers", "kind": "same_tier",
+                            "kept": {"value": ["C14600KT"], "tier": "vendor", "rank": 1,
+                                     "source": kept_source, "listing_key": "1pc:1"},
+                            "dropped": {"value": ["CM8071504821015"], "tier": "vendor", "rank": 1,
+                                        "source": dropped_source, "listing_key": "tms:1"}}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(pn_report("matching:computed", "matching:computed"),
+                         "listing_identifiers")
+        self.assertIsNone(pn_report("matching:computed", "vendor:detail"))
 
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",

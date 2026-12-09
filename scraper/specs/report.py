@@ -389,6 +389,19 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
     return None
 
 
+_SERIES_GENERIC = {"ssd", "hdd", "nas", "series", "iii", "ii", "i", "cache",
+                   "enterprise", "video", "sas", "sata", "pcie", "24", "7"}
+
+
+def _series_tokens(value: str, manufacturer: str | None) -> list[str]:
+    tokens = re.findall(r"[a-z0-9]+", value.casefold())
+    remove = set(_SERIES_GENERIC)
+    if manufacturer:
+        remove.update(re.findall(r"[a-z0-9]+", manufacturer.casefold()))
+    return [token for token in tokens
+            if token not in remove and not re.fullmatch(r"\d+(gb|tb|mb|rpm|gbps|g)", token)]
+
+
 def _same_series(left: str, right: str, manufacturer: str | None) -> bool:
     values = [" ".join(value.strip().casefold().split()) for value in (left, right)]
     if values[0] == values[1]:
@@ -404,7 +417,13 @@ def _same_series(left: str, right: str, manufacturer: str | None) -> bool:
             return True
         if values[1].removeprefix(head) == values[0] and values[1].startswith(head):
             return True
-    return False
+    # Title fragments parsed as a series (“Series 500GB”, “III 256MB”) carry no
+    # series claim; an abbreviated real name is a subset of the fuller one.
+    kept_tokens = _series_tokens(left, manufacturer)
+    dropped_tokens = _series_tokens(right, manufacturer)
+    if set(dropped_tokens) <= set(kept_tokens):
+        return True
+    return "".join(dropped_tokens) == "".join(kept_tokens) and bool(kept_tokens)
 
 
 def _part_number_key(value: str) -> str:
@@ -483,6 +502,22 @@ def _memory_model_tokens(value: str, specs: dict) -> set[str]:
     return found - remove
 
 
+def _storage_model_tokens(value: str, specs: dict) -> set[str]:
+    """Name tokens left after generic drive descriptors are removed."""
+    def tokens(text) -> set[str]:
+        return set(re.findall(r"[a-z0-9]+", str(text or "").casefold()))
+
+    found = tokens(value)
+    remove = set(_SERIES_GENERIC)
+    remove.update(tokens(specs.get("manufacturer")))
+    for part in specs.get("part_numbers") or []:
+        remove.update(tokens(part))
+    return {token for token in found
+            if token not in remove
+            and not token.isdigit()
+            and not re.fullmatch(r"\d+(gbps|gb|tb|mb|rpm|g|k)", token)}
+
+
 def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
@@ -519,6 +554,11 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
         # unless the kept side is nothing but a verified part number.
         if right <= left or not left:
             return "model_repeats_kit_specs"
+    if category == "storage":
+        left = _storage_model_tokens(kept, specs)
+        right = _storage_model_tokens(dropped, specs)
+        if right <= left or not left:
+            return "compatible_model"
     return None
 
 
@@ -598,6 +638,16 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         dropped_keys = {_part_number_key(part) for part in dropped["value"]}
         if dropped_keys and dropped_keys <= final_keys:
             return "part_number_spelling"
+        if (category == "cpu" and kept.get("source") == "matching:computed"
+                and dropped.get("source") == "matching:computed"
+                and isinstance(dropped.get("value"), list) and dropped["value"]
+                and all(isinstance(code, str)
+                        and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9-]{4,}", code.strip())
+                        for code in dropped["value"])):
+            # Retailer codes and maker ordering codes name the same grouped
+            # CPU in different identifier systems; identity already decided
+            # the grouping, so both codes stay as audit evidence.
+            return "listing_identifiers"
     if (review_required or final_value is None or final_source != kept.get("tier")
             or not same_value(final_value, kept.get("value"), field=field)):
         return None
