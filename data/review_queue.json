@@ -1043,14 +1043,14 @@
         "listing_key": "yahav:11552",
         "vendor_sku": "KF556C36BBEAK2-128-PC",
         "title": "זיכרון חברת Kingston דגם Fury Beast RGB DRAM Module 128GB 2X64GB DDR5 5600Mhz CL36 - מבצע ברכישת מחשב שלם בלבד - זמין במלאי מיידי",
-        "price": 9700,
+        "price": 10890,
         "alias_of": "yahav:11125"
       },
       {
         "listing_key": "yahav:11125",
         "vendor_sku": "KF556C36BBEAK2-128",
         "title": "זיכרון חברת Kingston דגם Fury Beast RGB DRAM Module 128GB 2X64GB DDR5 5600Mhz CL36 - זמין במלאי מיידי",
-        "price": 9800
+        "price": 10990
       }
     ]
   },
@@ -1873,7 +1873,7 @@
         "vendor": "ivory",
         "vendor_sku": "CW-9061005-WW",
         "title": "קירור נוזלי למעבד CORSAIR iCUE LINK H100i RGB 240mm בצבע לבן",
-        "price": 299
+        "price": 550
       },
       {
         "listing_key": "tms:CW-9061005-WW",
@@ -3672,40 +3672,6 @@
     "manufacturer_pn": []
   },
   {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:a70-vision-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:155107",
-        "vendor": "ivory",
-        "vendor_sku": "81425602232-3",
-        "title": "מארז מחשב THERMALRIGHT A70 VISION – עם מסך מורכב – פס תאורה ARGB – חלון צד – צבע לבן",
-        "price": 599
-      }
-    ],
-    "model_code": "a70-vision",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:a70-vision-white-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:173815",
-        "vendor": "ivory",
-        "vendor_sku": "81425602359-7",
-        "title": "מארז מחשב THERMALRIGHT A70 VISION – עם מסך ומאווררים מורכבים – פס תאורה ARGB – חלון צד – צבע לבן",
-        "price": 799
-      }
-    ],
-    "model_code": "a70-vision",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:argb-chimera-tg-black",
@@ -4169,7 +4135,7 @@
         "vendor": "ivory",
         "vendor_sku": "CC-H52FW-01",
         "title": "מארז מחשב NZXT H5 Flow בצבע לבן",
-        "price": 360
+        "price": 460
       }
     ],
     "model_code": "flow-h5",
@@ -6961,13 +6927,6 @@
         "price": 790
       },
       {
-        "listing_key": "ivory:85182",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000592",
-        "title": "מעבד AMD Ryzen 7 7700 | ארכיטקטורת Zen 4 | בעל 8 ליבות | אריזת Tray",
-        "price": 790
-      },
-      {
         "listing_key": "tms:100-000000592",
         "vendor": "tms",
         "vendor_sku": "100-000000592",
@@ -7215,13 +7174,6 @@
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
         "price": 830
-      },
-      {
-        "listing_key": "ivory:109058",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001405",
-        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
-        "price": 757
       }
     ],
     "model_code": "9600x"
@@ -10553,13 +10505,6 @@
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
         "price": 830
-      },
-      {
-        "listing_key": "ivory:109058",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001405",
-        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
-        "price": 757
       }
     ],
     "model_code": "9600x",
@@ -11179,37 +11124,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:270k-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:161242",
-        "vendor": "ivory",
-        "vendor_sku": "ULTRA-7-270K",
-        "title": "מעבד Intel Core Ultra 7 270K Plus | מהירות עד 5.50GHz | זיכרון מטמון 36MB | גרסת Tray ללא קירור",
-        "price": 1490
-      },
-      {
-        "listing_key": "ivory:161245",
-        "vendor": "ivory",
-        "vendor_sku": "ULTRA-7-270KB",
-        "title": "מעבד Intel Core Ultra 7 270K Plus | מהירות עד 5.50GHz | זיכרון מטמון 36MB | אריזת Box",
-        "price": 1469
-      }
-    ],
-    "model_code": "270k",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:285k-tray",
     "vendor": "ivory",
     "offers": [
@@ -11272,37 +11186,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:7700-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:85182",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000592",
-        "title": "מעבד AMD Ryzen 7 7700 | ארכיטקטורת Zen 4 | בעל 8 ליבות | אריזת Tray",
-        "price": 790
-      },
-      {
-        "listing_key": "ivory:89571",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000592BOX",
-        "title": "מעבד AMD Ryzen 7 7700 up to 5.3GHz 32MB Cache 8 Cores Box",
-        "price": 1085
-      }
-    ],
-    "model_code": "7700",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:7700x",
     "vendor": "ivory",
     "offers": [
@@ -11322,37 +11205,6 @@
       }
     ],
     "model_code": "7700x",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:9600x",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:105818",
-        "vendor": "ivory",
-        "vendor_sku": "100-100001405WOF",
-        "title": "מעבד AMD Ryzen 5 9600X Box",
-        "price": 899
-      },
-      {
-        "listing_key": "ivory:109058",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001405",
-        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
-        "price": 757
-      }
-    ],
-    "model_code": "9600x",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -15569,6 +15421,65 @@
     "model_code": "b650e-gaming-max-wifi",
     "manufacturer_pn": [
       "90MB1LD0M0EAY0"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:am5-gaming-max-wifi7-x870-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:195912",
+        "vendor": "1pc",
+        "vendor_sku": "90MB1LZ0-M0EAY0",
+        "title": "לוח אם גיימינג ASUS X870 MAX GAMING WIFI7 לתושבת AM5",
+        "price": 1708
+      },
+      {
+        "listing_key": "tms:90MB1LZ0-M0EAY0",
+        "vendor": "tms",
+        "vendor_sku": "90MB1LZ0-M0EAY0",
+        "title": "Asus X870 MAX GAMING WiFi7 W",
+        "price": null
+      }
+    ],
+    "model_code": "am5-gaming-max-wifi7-x870",
+    "manufacturer_pn": [
+      "90MB1LZ0M0EAY0"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:gaming-max-wifi7-x870-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:194029",
+        "vendor": "1pc",
+        "vendor_sku": "90MB1LY0-M0EAY0",
+        "title": "לוח אם ASUS X870 MAX GAMING WIFI7",
+        "price": 1613
+      },
+      {
+        "listing_key": "ivory:134865",
+        "vendor": "ivory",
+        "vendor_sku": "90MB1LY0-M0EAY0",
+        "title": "לוח אם ASUS X870 MAX GAMING WIFI7 DDR5 ATX AM5 AMD",
+        "price": 1415
+      },
+      {
+        "listing_key": "tms:90MB1LY0-M0EAY0",
+        "vendor": "tms",
+        "vendor_sku": "90MB1LY0-M0EAY0",
+        "title": "Asus X870 MAX GAMING WiFi7",
+        "price": null
+      }
+    ],
+    "model_code": "gaming-max-wifi7-x870",
+    "manufacturer_pn": [
+      "90MB1LY0M0EAY0"
     ]
   },
   {

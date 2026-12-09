@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T00:09:39.235664+00:00",
+  "generated_at": "2026-12-09T04:28:42.851490+00:00",
   "gaps": [
     {
       "category": "case",
@@ -36,9 +36,9 @@
       "label": "נפח זיכרון",
       "count": 49,
       "products": [
-        "manual:motherboard:ivory-134868-ksp-393815",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx"
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b850m-prime-wifi-microatx"
       ]
     },
     {
@@ -77,8 +77,8 @@
       "count": 33,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
-        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
-        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white"
+        "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white",
+        "model:aio:240-a24-alpha2-se-240mm-white"
       ]
     },
     {
@@ -102,26 +102,6 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 24,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 24,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
       "category": "aio",
       "label": "הספק תרמי מירבי",
       "count": 24,
@@ -129,6 +109,26 @@
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
         "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 23,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 23,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
       ]
     },
     {
@@ -144,7 +144,7 @@
     {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
-      "count": 19,
+      "count": 18,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "model:cpu:225",
@@ -262,16 +262,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 15,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:8400f-tray",
-        "model:cpu:8700g-tray"
-      ]
-    },
-    {
       "category": "case",
       "label": "תמיכה בספק mm",
       "count": 15,
@@ -339,6 +329,16 @@
         "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
         "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
         "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 14,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:8400f-tray",
+        "model:cpu:8700g-tray"
       ]
     },
     {
@@ -702,16 +702,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "יכולות AI",
-      "count": 11,
-      "products": [
-        "model:cpu:225",
-        "model:cpu:225-tray",
-        "model:cpu:225f-tray"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "צריכת חשמל",
       "count": 11,
@@ -909,6 +899,16 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "יכולות AI",
+      "count": 10,
+      "products": [
+        "model:cpu:225",
+        "model:cpu:225-tray",
+        "model:cpu:225f-tray"
       ]
     },
     {
@@ -1757,8 +1757,8 @@
       "count": 6,
       "products": [
         "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280"
+        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2413,26 +2413,6 @@
     },
     {
       "category": "storage",
-      "label": "גובה",
-      "count": 4,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 4,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:nm990-1000gb-pciecard-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מידע על המוצר",
       "count": 4,
       "products": [
@@ -2459,6 +2439,26 @@
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "גובה",
+      "count": 4,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מק\"ט יצרן",
+      "count": 4,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb",
+        "model:storage:nm990-1000gb-pciecard-m22280"
       ]
     },
     {
@@ -3203,26 +3203,6 @@
     },
     {
       "category": "storage",
-      "label": "רוחב",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "עומק",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מבנה",
       "count": 3,
       "products": [
@@ -3319,6 +3299,26 @@
         "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280",
         "model:storage:lns100-1000gb-sata-25",
         "model:storage:pm883-960gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "רוחב",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "עומק",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {
@@ -4039,7 +4039,7 @@
       "count": 2,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -4057,7 +4057,7 @@
       "count": 2,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -5214,24 +5214,6 @@
     },
     {
       "category": "storage",
-      "label": "קבוצת נפח",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה מקסימלית ב- MB/s",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "קירור",
       "count": 2,
       "products": [
@@ -5381,6 +5363,24 @@
       "products": [
         "model:storage:512rb-lns100-lns100-512gb-sata-25",
         "model:storage:lnm620-lnm620x256g-pcie3-rnnng-256gb-pcie3-m2"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "קבוצת נפח",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {
@@ -6672,7 +6672,7 @@
       "label": "תושבת / ממשק חיבור",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -6680,7 +6680,7 @@
       "label": "מערכת קירור",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -6688,7 +6688,7 @@
       "label": "עיצוב",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -6696,7 +6696,7 @@
       "label": "טכנולוגיות נוספות",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -6704,7 +6704,7 @@
       "label": "מיסבים",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -9125,14 +9125,6 @@
     },
     {
       "category": "storage",
-      "label": "הערה",
-      "count": 1,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מידות עם גוף הקירור",
       "count": 1,
       "products": [
@@ -9465,6 +9457,14 @@
       "count": 1,
       "products": [
         "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "הערה",
+      "count": 1,
+      "products": [
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {

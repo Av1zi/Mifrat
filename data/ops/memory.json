@@ -1146,7 +1146,7 @@
 "1pc:191774":"model:gpu:1xhdmi-3xdp-5060-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "1pc:191775":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
 "1pc:191776":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
-"1pc:191954":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
+"1pc:191954":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
 "1pc:192334":"mpn:gpu:9005g1332240000",
 "1pc:192554":"other:1pc:1pc-192554",
 "1pc:192555":"other:1pc:1pc-192555",
@@ -1181,7 +1181,7 @@
 "1pc:194029":"model:motherboard:gaming-max-wifi7-x870-atx",
 "1pc:194054":"model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
 "1pc:194055":"mpn:gpu:4711377301541",
-"1pc:195912":"manual:motherboard:ivory-134868-ksp-393815",
+"1pc:195912":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "1pc:195913":"model:motherboard:am5-b850-prime-wifi-atx",
 "1pc:195915":"model:motherboard:b850m-k-prime-microatx",
 "1pc:195916":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb",
@@ -2442,7 +2442,7 @@
 "1pc:222840":"model:memory:2-cmp32gx5m2b6400c32-32gb-cl32-rgb-black",
 "1pc:222843":"model:storage:c715-cras-512gb-nvme",
 "1pc:222848":"model:storage:c715-cras-1000gb-nvme",
-"1pc:222849":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"1pc:222849":"model:storage:mz-v9v1t0bw-1000gb",
 "1pc:222852":"model:case:0-0-10236-761345",
 "1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "1pc:222854":"model:case:801",
@@ -2786,7 +2786,7 @@
 "1pc:94263":"mpn:psu:mpe8501afaagwo",
 "1pc:94881":"model:psu:80-850w-fully-gold-modular-pfc-psu-850w-full",
 "1pc:94884":"model:cooler_air:csb01-freezer-p0900-ucaco-xtreme-140mm-120mm-black",
-"1pc:95432":"model:memory:crucial-ct32g4sfd832a-32gb-sodimm",
+"1pc:95432":"model:memory:ct32g4sfd832a-32gb-sodimm",
 "1pc:95750":"model:case:bu-cobalt-era-era-itx-itx-tg",
 "1pc:95757":"model:cooler_air:coolermaster-ma610p-masterair-170mm-120mm-black",
 "1pc:96015":"model:case_fan:0-75287-761345-9-f12-120mm-rgb-black",
@@ -3059,7 +3059,7 @@
 "ivory:133413":"model:motherboard:am5-b850-prime-wifi-atx",
 "ivory:133494":"model:motherboard:a-b550m-csm-prime-microatx",
 "ivory:133662":"mpn:motherboard:b860maeltwf6eice",
-"ivory:133680":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
+"ivory:133680":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
 "ivory:133686":"model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
 "ivory:133689":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
 "ivory:133692":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
@@ -3073,7 +3073,7 @@
 "ivory:133836":"model:gpu:16gb-5060-dual-gddr7-geforce-oc-rtx-ti-16gb",
 "ivory:134835":"model:memory:cl46-elite-tpbd532g5600hc4601-32gb-5600mhz-cl46-black",
 "ivory:134865":"model:motherboard:gaming-max-wifi7-x870-atx",
-"ivory:134868":"manual:motherboard:ivory-134868-ksp-393815",
+"ivory:134868":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "ivory:134937":"model:aio:360-frozen-pro-warframe-360mm-black",
 "ivory:134943":"model:cooler_air:120-assassin-peerless-se-155mm-120mm-blacksilver",
 "ivory:134946":"model:cooler_air:120-argb-assassin-peerless-se-155mm-120mm-black",
@@ -3485,7 +3485,7 @@
 "ivory:170248":"mpn:gpu:sb580g12g",
 "ivory:171049":"model:storage:2-480gb-e100-gen4-m-nvme-pcie-ssd-480gb-pciegen4x4-m22280",
 "ivory:171628":"mpn:case_fan:12rslin1w3b",
-"ivory:171700":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"ivory:171700":"model:storage:mz-v9v1t0bw-1000gb",
 "ivory:172309":"model:storage:exceria-g3-2000gb-pciegen40-m22280",
 "ivory:172312":"model:storage:exceria-g4-1000gb-pciegen50-m22280",
 "ivory:172729":"model:storage:exceria-g3-2000gb-pciegen50-m22280",
@@ -4316,7 +4316,7 @@
 "ksp:393712":"model:motherboard:gaming-max-wifi7-x870-atx",
 "ksp:393732":"model:motherboard:b850m-k-prime-microatx",
 "ksp:393750":"model:motherboard:gaming-plus-tuf-wifi-x670e-atx",
-"ksp:393815":"manual:motherboard:ivory-134868-ksp-393815",
+"ksp:393815":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "ksp:393818":"model:psu:1000w-gaming-tuf-white-1000w-white",
 "ksp:393842":"model:psu:1000g-gaming-gaming-tuf-tuf-1000w-black",
 "ksp:393914":"model:psu:1000p-gaming-rog-strix-1000w-black",
@@ -6470,7 +6470,7 @@
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
 "plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
-"plonter:MZ-V9V1T0BW":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "plonter:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
@@ -7580,7 +7580,7 @@
 "tms:90MB1LT0-M0EAY0":"model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
 "tms:90MB1LV0-M0EAY0":"model:motherboard:b850m-k-prime-microatx",
 "tms:90MB1LY0-M0EAY0":"model:motherboard:gaming-max-wifi7-x870-atx",
-"tms:90MB1LZ0-M0EAY0":"manual:motherboard:ivory-134868-ksp-393815",
+"tms:90MB1LZ0-M0EAY0":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "tms:90MB1M00-M0EAY0":"model:motherboard:am5-b650e-gaming-max-wifi-atx",
 "tms:90MB1M10-M0EAY0":"model:motherboard:b850-gaming-max-w-wifi-atx",
 "tms:90MB1M20-M0EAY0":"model:motherboard:am5-b650e-gaming-tuf-wifi-atx",
@@ -7633,7 +7633,7 @@
 "tms:90YV0MQ0-M0NA00":"model:gpu:9070-evo-gddr6-oc-prime-rx-16gb",
 "tms:90YV0N00-M0NA00":"mpn:gpu:90yv0n00m0na00",
 "tms:90YV0N10-M0NA00":"mpn:gpu:90yv0n10m0na00",
-"tms:90YV0N12-M0NA00":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
+"tms:90YV0N12-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
 "tms:90YV0N15-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
 "tms:90YV0N60-M0NA00":"mpn:gpu:90yv0n60m0na00",
 "tms:90YV0NR0-M0NA00":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
@@ -9895,7 +9895,7 @@
 "yahav:10768":"model:motherboard:1851-atx-b860-ddr5-displayport-hdmi-lga-plus-prime-wifi-atx",
 "yahav:10769":"model:motherboard:b850-displayport-gaming-hdmi-max-w-wifi-atx",
 "yahav:10771":"model:psu:1-atx3-leadex-pro-vii-1200w-full-black",
-"yahav:10778":"model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-360mm",
+"yahav:10778":"model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black",
 "yahav:10779":"model:cooler_air:620-cooler-cpu-frost-mage-pwm-155mm-120mm",
 "yahav:10783":"model:case_fan:3-3x120mm-c120-connect-pwm-reverse-120mm-3-rgb-white",
 "yahav:10802":"model:motherboard:1851-1xhdmi-2xdisplayport-a-atx-b860m-ddr5-fi-lga-micro-prime-wi-microatx",
@@ -11292,10 +11292,6 @@
 "Gigabyte B550 Aorus Elite WIFI7",
 "motherboard"
 ],
-"manual:motherboard:ivory-134868-ksp-393815":[
-"ASUS X870 MAX Gaming W WIFI7",
-"motherboard"
-],
 "manual:motherboard:ksp-338414-yahav-10002":[
 "MSI Z890 MPG Carbon LGA 1XHDMI WiFi",
 "motherboard"
@@ -11776,12 +11772,8 @@
 "CoolerMaster PL360 Flux 30th Anniversary Edition",
 "aio"
 ],
-"model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-360mm":[
-"ARCTIC Liquid Freezer III PRO 360mm ARGB Black",
-"aio"
-],
 "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black":[
-"ARCTIC Liquid Freezer III PRO A-RGB 360mm Black",
+"ARCTIC Liquid Freezer III PRO 360mm ARGB Black",
 "aio"
 ],
 "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-white":[
@@ -20544,6 +20536,10 @@
 "Palit Dual GeForce RTX 5060 8GB",
 "gpu"
 ],
+"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb":[
+"ASUS Dual GeForce RTX 5060 8GB OC (90YV0N12-M0NA00)",
+"gpu"
+],
 "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb":[
 "ASUS Dual GeForce RTX 5060 8GB",
 "gpu"
@@ -20598,10 +20594,6 @@
 ],
 "model:gpu:5060-dual-fan-rtx-8gb":[
 "PNY GeForce RTX 5060 8GB (VCG50608DFXPB1)",
-"gpu"
-],
-"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb":[
-"ASUS Dual GeForce RTX 5060 8GB OC (90YV0N12-M0NA00)",
 "gpu"
 ],
 "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb":[
@@ -23036,16 +23028,16 @@
 "Crucial DDR4 32GB",
 "memory"
 ],
-"model:memory:crucial-ct32g4sfd832a-32gb-sodimm":[
-"Crucial DDR4 32GB",
-"memory"
-],
 "model:memory:ct2k16g56c46s5-32gb-x2-5600mhz-cl46-sodimm":[
 "Crucial 32GB DDR5 (2x16GB) 5600MHz CL46 (TD-CT2K16G56C46S5)",
 "memory"
 ],
 "model:memory:ct32g4dfd832a-dimm-32gb-3200mhz-black-dimm":[
 "Crucial 32GB DDR4 (1x32GB) 3200MHz",
+"memory"
+],
+"model:memory:ct32g4sfd832a-32gb-sodimm":[
+"Crucial DDR4 32GB",
 "memory"
 ],
 "model:memory:ct8g4dfra32a-8gb-dimm":[
@@ -24118,6 +24110,10 @@
 ],
 "model:motherboard:am5-gaming-max-s-wifi-x870e-atx":[
 "MSI X870E Gaming Plus MAX S WiFi",
+"motherboard"
+],
+"model:motherboard:am5-gaming-max-wifi7-x870-atx":[
+"ASUS X870 MAX Gaming W WIFI7",
 "motherboard"
 ],
 "model:motherboard:aorus-atx-ax-b760m-ddr5-displayport-elite-hdmi-lga1700-micro-microatx":[
@@ -27568,10 +27564,6 @@
 "Samsung 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
-"model:storage:0-4-990-1000gb-pciegen40-m22280":[
-"SSD SAMSUNG MZ",
-"storage"
-],
 "model:storage:0-4-990-evo-1000gb-pcie4-m22280":[
 "Samsung EVO Plus 1TB NVMe Gen4 M.2-2280",
 "storage"
@@ -28914,6 +28906,10 @@
 ],
 "model:storage:mvme-p31-p31s2tbm-2000gb-m2pcie-m22280":[
 "Hynix SSD 2.0TB Gold P31 MVMe M.2",
+"storage"
+],
+"model:storage:mz-v9v1t0bw-1000gb":[
+"Samsung MZ-V9V1T0BW 1TB Ssd",
 "storage"
 ],
 "model:storage:n300-pro-14000gb-sata-35":[
