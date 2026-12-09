@@ -97,8 +97,10 @@ credentials/session state are not.
 
 Permanent six-character `/list/<id>` links need a server-side lookup; the codec
 in `src/lists.ts` validates/canonicalizes builds and D1 stores insert-only
-snapshots. API security covers same-origin JSON, body/id bounds, rate limiting,
-dedupe and daily/lifetime growth caps. Fixed short ids do not replace legacy
+snapshots. The builder sends the parts list to the API when the visitor selects
+**Create short link**. The full URL is generated in the browser and can be copied
+without creating a D1 record. API security covers same-origin JSON, body/id
+bounds, rate limiting, dedupe and daily/lifetime growth caps. Fixed short ids do not replace legacy
 long links or shorten product ids.
 
 To provision a new environment, from `site/` with the owner's Wrangler login:

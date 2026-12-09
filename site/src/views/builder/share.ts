@@ -13,7 +13,7 @@ const SLOT_ORDER = BUILD_SLOTS.map((slot) => slot.id);
 /** Short links already known this session, by share key: an unchanged build is never POSTed again. */
 const knownLinks = new Map<string, string>();
 
-/** Link creations in flight, by share key: a re-rendered page joins the pending POST. */
+/** Explicit requests for the same build share one pending POST. */
 const inflight = new Map<string, Promise<string>>();
 
 /** The Worker's dedup key: slot order, id order and repeats do not change the link. */
@@ -43,63 +43,19 @@ function shortLinkFor(key: string, build: BuildMap): Promise<string> {
   return request;
 }
 
-/**
- * The short link generates itself (debounced POST, deduped server-side): the
- * input shows the short URL once known and falls back to the long URL while
- * pending or offline. A link is a permanent snapshot, so a changed build
- * gets a new one.
- */
-function ensureShortLink(ctx: BuilderCtx, key: string): void {
-  const { share, container, lang } = ctx;
-  if (buildItemCount(ctx.build) === 0 || knownLinks.has(key) || share.pendingKey === key) return;
-  share.pendingKey = key;
-  // While the short link is made, the box itself says "loading"; the real
-  // (long) URL stays in data-url so Copy still works.
-  const field = container.querySelector<HTMLInputElement>('[data-role="share-link"]');
-  if (field) {
-    field.dataset.url = field.value;
-    field.value = t(lang, "loading");
-  }
-  window.clearTimeout(share.timer);
-  share.timer = window.setTimeout(() => {
-    const clear = (): void => {
-      share.pendingKey = null;
-      if (field?.dataset.url) field.value = field.dataset.url;
-    };
-    // The build moved on while waiting: the next render reschedules.
-    if (shareKey(ctx.build) !== key) {
-      clear();
-      return;
-    }
-    shortLinkFor(key, ctx.build).then(
-      (url) => {
-        clear();
-        if (shareKey(ctx.build) !== key) return;
-        const input = container.querySelector<HTMLInputElement>('[data-role="share-link"]');
-        if (input) {
-          input.value = url;
-          input.dataset.url = url;
-        }
-      },
-      // API unreachable (offline, `vite dev` without the Worker): the long
-      // URL already in the input still shares fine.
-      clear
-    );
-  }, 900);
-}
-
 export function shareCard(ctx: BuilderCtx): Html {
   const { lang, build } = ctx;
   const longUrl = `${appUrl()}${buildHash(build)}`;
-  const shown = knownLinks.get(shareKey(build)) ?? longUrl;
+  const shortUrl = knownLinks.get(shareKey(build));
   const empty = buildItemCount(build) === 0;
   const saved = !empty && findSavedBuild(build) !== undefined;
   return html`<div class="build-share">
       <label class="search-field build-share__link">
         ${icon("link", 16)}
-        <input class="ltr" data-role="share-link" type="text" readonly value="${shown}" aria-label="${t(lang, "shareLinkAria")}">
+        <input class="ltr" data-role="share-link" type="text" readonly value="${shortUrl ?? longUrl}" aria-label="${t(lang, "shareLinkAria")}">
       </label>
       ${button({ label: t(lang, "copyLink"), icon: icon("copy", 16), variant: "primary", data: { role: "copy-link" }, disabled: empty })}
+      <button class="btn btn--ghost btn--md" type="button" data-role="create-short-link" aria-describedby="short-link-notice"${empty || shortUrl ? html` disabled` : ""}>${t(lang, "createShortLink")}</button>
       ${button({ label: saved ? t(lang, "buildSaved") : t(lang, "saveBuild"), icon: icon(saved ? "check" : "save", 16), data: { role: "save-build" }, disabled: empty || saved, className: saved ? "is-done" : "" })}
       ${button({ label: t(lang, "startNew"), icon: icon("plus", 16), data: { role: "start-new" }, disabled: empty })}
       <details class="export-menu">
@@ -110,7 +66,8 @@ export function shareCard(ctx: BuilderCtx): Html {
         </div>
       </details>
     </div>
-    <p class="fineprint build-share__status" data-role="short-status" role="status" aria-live="polite"></p>`;
+    <p id="short-link-notice" class="fineprint build-share__status">${t(lang, "shortLinkNotice")}</p>
+    <p class="fineprint build-share__status" data-role="short-status" role="status"></p>`;
 }
 
 async function copyText(text: string, btn: HTMLButtonElement, doneLabel: string): Promise<void> {
@@ -178,7 +135,26 @@ export function bindShare(ctx: BuilderCtx): void {
   }
   const input = root.querySelector<HTMLInputElement>('[data-role="share-link"]');
   input?.addEventListener("click", () => input.select());
-  on("copy-link", (btn) => void copyText(input?.dataset.url || input?.value || "", btn, t(lang, "linkCopied")));
+  on("copy-link", (btn) => void copyText(input?.value ?? "", btn, t(lang, "linkCopied")));
+  on("create-short-link", (btn) => {
+    const status = root.querySelector('[data-role="short-status"]');
+    const build = canonicalizeListBuild(ctx.build, SLOT_ORDER);
+    const key = JSON.stringify(build);
+    btn.disabled = true;
+    if (status) status.textContent = t(lang, "loading");
+    void shortLinkFor(key, build).then(
+      (url) => {
+        if (!btn.isConnected || shareKey(ctx.build) !== key) return;
+        if (input) input.value = url;
+        if (status) status.textContent = t(lang, "shortLinkReady");
+      },
+      () => {
+        if (!btn.isConnected || shareKey(ctx.build) !== key) return;
+        btn.disabled = false;
+        if (status) status.textContent = t(lang, "shortLinkFailed");
+      }
+    );
+  });
   on("export-md", (btn) => void copyText(exportLines(ctx, "markdown"), btn, t(lang, "markupTableCopied")));
   on("export-text", (btn) => void copyText(exportLines(ctx, "text"), btn, t(lang, "markupTextCopied")));
   on("save-build", (btn) => {
@@ -188,6 +164,4 @@ export function bindShare(ctx: BuilderCtx): void {
     btn.classList.add("is-done");
     btn.innerHTML = html`${icon("check", 16)}<span>${t(lang, "buildSaved")}</span>`.value;
   });
-  // The input always shows the short link: start (debounced) creation for this render's build.
-  ensureShortLink(ctx, shareKey(ctx.build));
 }

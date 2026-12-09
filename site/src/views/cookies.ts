@@ -1,68 +1,53 @@
 import { t } from "../i18n";
-import { privacyHash, termsHash } from "../state";
+import { privacyHash } from "../state";
 import { setPageTitle } from "../titles";
 import type { Lang } from "../types";
 import { renderLegalPage } from "./legal";
 
-/**
- * Cookie Policy. The short version is the whole story: this site sets zero
- * cookies of its own, keeps only functional localStorage, and shows no
- * consent banner because there is nothing to consent to. If any
- * non essential storage ever appears, this page gains a banner section.
- */
 export function renderCookies(container: HTMLElement, lang: Lang): void {
   const he = lang === "he";
-  setPageTitle(lang, he ? "מדיניות עוגיות" : "Cookie Policy");
+  const title = t(lang, "cookiesTitle");
+  setPageTitle(lang, title);
 
   const body = he
     ? `
-      <h2>התשובה הקצרה. אין עוגיות ואין באנר</h2>
-      <p>האתר אינו מציב עוגיות משלו כלל. לא מעקב, לא פרסום ולא העדפות. לכן אין באנר הסכמה. דיני הפרטיות דורשים הסכמה לעוגיות ולמעקבים שאינם הכרחיים, וכאן אין כאלה. אם זה ישתנה אי פעם, נוסיף באנר לפני, לא אחרי.</p>
-
-      <h2>מה כן נשמר. אחסון מקומי תפקודי</h2>
-      <p>רק אחסון מקומי בדפדפן שלך. הוא נשאר במכשיר ולא נשלח אלינו. הוא הכרחי לתפקוד האתר:</p>
+      <h2>אחסון מקומי בדפדפן</h2>
+      <p>מפרט משתמש באחסון המקומי של הדפדפן כדי לזכור העדפות ועבודה בין ביקורים.</p>
       <ul>
         <li><code>mifrat:lang</code> שפה</li>
         <li><code>mifrat:currency</code> מטבע</li>
-        <li><code>mifrat:build</code> טיוטה</li>
-        <li><code>mifrat:theme</code> ערכת נושא</li>
+        <li><code>mifrat:region</code> תצוגת מחירים רגילה או אילת</li>
+        <li><code>mifrat:build</code> טיוטת בנייה</li>
+        <li><code>mifrat:theme</code> מצב בהיר או כהה</li>
         <li><code>mifrat:view</code> תצוגת רשימה</li>
-        <li><code>mifrat:compare</code> המוצרים שסומנו להשוואה</li>
-        <li><code>mifrat:saved</code> המוצרים השמורים שלכם</li>
-        <li><code>mifrat:builds</code> רשימות החלקים השמורות שלכם</li>
-        <li><code>mifrat:fx:ils-usd</code> שער ליום, רק במצב דולרים</li>
+        <li><code>mifrat:compare</code> מוצרים שסומנו להשוואה</li>
+        <li><code>mifrat:saved</code> מוצרים שמורים</li>
+        <li><code>mifrat:builds</code> רשימות חלקים שמורות</li>
+        <li><code>mifrat:fx:ils-usd</code> שער חליפין לשימוש חוזר עד סוף יום העדכון לפי UTC</li>
       </ul>
-      <p>אחסון מסוג זה אינו דורש הסכמה. אפשר למחוק אותו בכל עת דרך הגדרות הדפדפן, בניקוי נתוני האתר. האתר ימשיך לעבוד. רק ההעדפות יתאפסו.</p>
+      <p>אפשר לנקות את נתוני האתר דרך הגדרות הדפדפן. הניקוי מסיר העדפות, טיוטות, סימוני השוואה ורשימות שמורות במכשיר.</p>
 
-      <h2>עוגיות של התשתית</h2>
-      <p>האתר מתארח אצל Cloudflare, שעשויה להציב עוגיות אבטחה טכניות כמו <code>__cf_bm</code> לצורך הגנה מפני בוטים. אלו עוגיות אבטחה הכרחיות, ולכן אינן דורשות הסכמה. אין לנו גישה לתוכנן ואין לנו שליטה עליהן מעבר לבחירת הספק.</p>
-
-      <h2>צדדים שלישיים ומדידות</h2>
-      <p>אין מדידות מכל סוג, אין פיקסלים ואין הטמעות חוץ. הבקשה החיצונית היחידה היא שער החליפין במצב דולרים. פרטים נוספים ב<a href="${privacyHash()}">מדיניות הפרטיות</a>. הכללים המלאים ב<a href="${termsHash()}">תנאי השימוש</a>.</p>`
+      <h2>עוגיות תשתית</h2>
+      <p>ממשק האתר אינו מגדיר עוגיות ואינו כולל סקריפטים למעקב פרסומי או למדידת קהל. Cloudflare, ספקית האירוח והאבטחה, עשויה להציב עוגיות אבטחה כמו <code>__cf_bm</code> כאשר מופעלת הגנה מפני בוטים. מידע על בקשות רשת ויומני תפעול מופיע ב<a href="${privacyHash()}">מדיניות הפרטיות</a>.</p>`
     : `
-      <h2>Short version. No cookies and no banner</h2>
-      <p>This site sets zero cookies of its own. No tracking, no ads and no preferences. That is why there is no consent banner. Privacy law asks for consent for cookies and trackers that are not essential, and there are none here. If that ever changes, a banner will come first, not after.</p>
-
-      <h2>What is stored. Functional local storage</h2>
-      <p>Only local storage in your browser. It stays on your device and is never sent to us. It is strictly needed for the site to work:</p>
+      <h2>Browser storage</h2>
+      <p>Mifrat uses your browser's local storage to remember preferences and work between visits.</p>
       <ul>
         <li><code>mifrat:lang</code> language</li>
         <li><code>mifrat:currency</code> currency</li>
-        <li><code>mifrat:build</code> draft</li>
-        <li><code>mifrat:theme</code> theme</li>
-        <li><code>mifrat:view</code> list view</li>
-        <li><code>mifrat:compare</code> parts ticked for comparison</li>
-        <li><code>mifrat:saved</code> your saved parts</li>
-        <li><code>mifrat:builds</code> your saved parts lists</li>
-        <li><code>mifrat:fx:ils-usd</code> daily rate, USD mode only</li>
+        <li><code>mifrat:region</code> regular or Eilat price view</li>
+        <li><code>mifrat:build</code> build draft</li>
+        <li><code>mifrat:theme</code> light or dark mode</li>
+        <li><code>mifrat:view</code> list layout</li>
+        <li><code>mifrat:compare</code> parts marked for comparison</li>
+        <li><code>mifrat:saved</code> saved parts</li>
+        <li><code>mifrat:builds</code> saved parts lists</li>
+        <li><code>mifrat:fx:ils-usd</code> exchange rate reused through the end of its UTC update day</li>
       </ul>
-      <p>Storage of this kind does not need consent. You can delete it at any time in browser settings by clearing site data. The site will keep working. Only preferences will reset.</p>
+      <p>You can clear site data in your browser settings. This removes preferences, drafts, comparison selections and saved lists from this device.</p>
 
       <h2>Infrastructure cookies</h2>
-      <p>The site runs on Cloudflare, which may set technical security cookies such as <code>__cf_bm</code> for bot protection. These are security cookies that are strictly needed, so they do not need consent. We cannot read their content and we control them only through our choice of provider.</p>
+      <p>The site interface sets no cookies and includes no advertising or audience-measurement scripts. Cloudflare, our hosting and security provider, may set security cookies such as <code>__cf_bm</code> when bot protection is enabled. See the <a href="${privacyHash()}">Privacy Policy</a> for details on network requests and operational logs.</p>`;
 
-      <h2>Third parties and analytics</h2>
-      <p>There is no analytics of any kind, no pixels and no outside embeds. The only outside request is the exchange rate in USD mode. You can read more in the <a href="${privacyHash()}">Privacy Policy</a>. The full rules are in the <a href="${termsHash()}">Terms of Use</a>.</p>`;
-
-  renderLegalPage(container, lang, t(lang, "cookiesTitle"), he ? "כל הסיפור בשפה פשוטה. אין מה לאשר" : "The full story in plain language. There is nothing to consent to", body);
+  renderLegalPage(container, lang, title, he ? "אחסון בדפדפן ועוגיות אבטחה" : "Browser storage and security cookies", body);
 }

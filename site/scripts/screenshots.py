@@ -85,6 +85,7 @@ ROUTES = {
     "privacy": ("#/privacy", None),
     "terms": ("#/terms", None),
     "cookies": ("#/cookies", None),
+    "accessibility": ("#/accessibility", None),
     "notfound": ("#/nope/nothing", None),
 }
 

@@ -199,6 +199,7 @@ type Route =
   | { view: "privacy" }
   | { view: "terms" }
   | { view: "cookies" }
+  | { view: "accessibility" }
   | { view: "qa" }
   | { view: "compare"; ids: string[] }
   | { view: "saved" }
@@ -242,6 +243,10 @@ export function parseRoute(): Route {
 
   if (path === "/cookies" || path === "/cookies/") {
     return { view: "cookies" };
+  }
+
+  if (path === "/accessibility" || path === "/accessibility/") {
+    return { view: "accessibility" };
   }
 
   if (path === "/qa" || path === "/qa/") {
@@ -422,10 +427,8 @@ export function productHash(category: string, productId: string): string {
 }
 
 /**
- * Legacy shareable build URL (#/build?...). Still fully supported: it is the
- * offline fallback when the short-link API is unreachable, and old links
- * keep working forever. New shares should use short /list/<id> links
- * (see src/lists.ts) — same build, ~6 chars instead of ~300.
+ * Full shareable build URL (#/build?...), generated in the browser. Existing
+ * full links still work, and visitors can create a short /list/<id> link instead.
  */
 export function buildHash(build: BuildMap): string {
   const search = new URLSearchParams();
@@ -472,6 +475,10 @@ export function termsHash(): string {
 
 export function cookiesHash(): string {
   return "#/cookies";
+}
+
+export function accessibilityHash(): string {
+  return "#/accessibility";
 }
 
 export function qaHash(): string {

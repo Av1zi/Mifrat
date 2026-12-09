@@ -35,13 +35,6 @@ export interface BuilderCtx {
    * first edit, which makes it theirs.
    */
   ownDraft: boolean;
-  share: ShareState;
-}
-
-/** Short-link bookkeeping for the exact build currently shown. */
-interface ShareState {
-  pendingKey: string | null;
-  timer: number | undefined;
 }
 
 /**

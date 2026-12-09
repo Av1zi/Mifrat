@@ -47,11 +47,18 @@
   letter-spacing: 0.04em;
 }
 
-.site-footer__col a {
+.site-footer__col a,
+.site-footer__contact {
   color: var(--ink-text-1);
 }
 
-.site-footer__col a:hover {
+.site-footer__contact {
+  align-self: flex-start;
+  text-decoration: underline;
+}
+
+.site-footer__col a:hover,
+.site-footer__contact:hover {
   color: var(--ink-white);
 }
 

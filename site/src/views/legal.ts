@@ -1,9 +1,12 @@
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "../contact";
 import type { Lang } from "../types";
 import { card } from "../ui/card";
 import { html, mount, raw } from "../ui/html";
 import { pageHero } from "../ui/pageHero";
 
-/** Shared frame for the privacy, terms and cookie pages. `body` is trusted static markup. */
+export const legalContact = `<a href="${CONTACT_MAILTO}"><bdi dir="ltr">${CONTACT_EMAIL}</bdi></a>`;
+
+/** Shared frame for policy pages. `body` is trusted static markup. */
 export function renderLegalPage(
   container: HTMLElement,
   lang: Lang,

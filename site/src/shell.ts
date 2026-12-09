@@ -1,8 +1,10 @@
 import { loadMeta } from "./api";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "./contact";
 import { ACTIVE_VENDORS, categoryLabel, storesCount, t, updatedText } from "./i18n";
 import { CATEGORY_ICONS, icon } from "./icons";
 import { bindSearch, closeSearchResults } from "./search";
 import {
+  accessibilityHash,
   categoriesHash,
   categoryHash,
   cookiesHash,
@@ -169,6 +171,7 @@ function footerMarkup(lang: Lang): Html {
       <div class="site-footer__brand">
         <a class="brand" href="${homeHash()}"><span class="brand__mark">${icon("chip", 16)}</span><span class="brand__name">${t(lang, "appName")}</span></a>
         <p>${t(lang, "footerDesc")}</p>
+        <a class="site-footer__contact" href="${CONTACT_MAILTO}">${t(lang, "contactByEmail")} <bdi dir="ltr">${CONTACT_EMAIL}</bdi></a>
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerProductsHead")}</h3>
@@ -190,6 +193,7 @@ function footerMarkup(lang: Lang): Html {
         <a href="${privacyHash()}">${t(lang, "privacyTitle")}</a>
         <a href="${termsHash()}">${t(lang, "termsTitle")}</a>
         <a href="${cookiesHash()}">${t(lang, "cookiesTitle")}</a>
+        <a href="${accessibilityHash()}">${t(lang, "accessibilityTitle")}</a>
         <a href="https://github.com/Av1zi/Mifrat" target="_blank" rel="noopener noreferrer">${t(lang, "sourceLinkLabel")}</a>
       </div>
     </div>

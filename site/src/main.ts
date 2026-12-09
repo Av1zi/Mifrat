@@ -25,6 +25,7 @@ import type { Currency, Lang } from "./types";
 import { mount } from "./ui/html";
 import { bindPickControls } from "./ui/pick";
 import { errorState } from "./ui/state";
+import { renderAccessibility } from "./views/accessibility";
 import { renderBuilder, renderListRoute } from "./views/builder";
 import { renderCategories } from "./views/categories";
 import { renderCompare } from "./views/compare";
@@ -108,6 +109,9 @@ function renderRoute(): void {
         break;
       case "cookies":
         renderCookies(main, lang);
+        break;
+      case "accessibility":
+        renderAccessibility(main, lang);
         break;
       case "notfound":
         renderNotFound(main, lang, currency);

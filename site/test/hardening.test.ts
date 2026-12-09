@@ -125,6 +125,7 @@ function install(
 
 interface FakeEl {
   innerHTML: string;
+  isConnected: boolean;
   hidden: boolean;
   id: string;
   clientWidth: number;
@@ -133,7 +134,8 @@ interface FakeEl {
   contains(): boolean;
   querySelector(selector: string): FakeEl | null;
   querySelectorAll(): FakeEl[];
-  addEventListener(): void;
+  addEventListener(event: string, listener: () => void): void;
+  click(): void;
   setAttribute(): void;
   focus(): void;
   getBoundingClientRect(): { left: number; top: number; width: number; height: number };
@@ -142,8 +144,10 @@ interface FakeEl {
 /** Records innerHTML; with `children`, hands out one child fake per selector. */
 function fakeEl(children = false): FakeEl {
   const kids = new Map<string, FakeEl>();
+  const listeners = new Map<string, () => void>();
   return {
     innerHTML: "",
+    isConnected: true,
     hidden: true,
     id: "",
     clientWidth: 900,
@@ -156,7 +160,12 @@ function fakeEl(children = false): FakeEl {
       return kids.get(selector) ?? null;
     },
     querySelectorAll: () => [],
-    addEventListener() {},
+    addEventListener(event, listener) {
+      listeners.set(event, listener);
+    },
+    click() {
+      listeners.get("click")?.();
+    },
     setAttribute() {},
     focus() {},
     getBoundingClientRect: () => ({ left: 0, top: 0, width: 900, height: 300 }),
@@ -172,7 +181,6 @@ function builderCtx(build: BuildMap, extra: Partial<BuilderCtx> = {}): BuilderCt
     parts: new Map(),
     activeListId: null,
     ownDraft: true,
-    share: { pendingKey: null, timer: undefined },
     ...extra,
   };
 }
@@ -457,45 +465,73 @@ describe("B-4: stored part refs are fully typed", () => {
   });
 });
 
-describe("B-6: short links are created once per build", () => {
+describe("B-6: short links are created on request and deduplicated per build", () => {
   const posts = (env: Env): Sent[] => env.requests.filter((r) => r.method === "POST");
+  const shareCtx = (build: BuildMap) => {
+    const root = fakeEl(true);
+    return {
+      ctx: builderCtx(build, { container: root as unknown as HTMLElement }),
+      requestShortLink: () => root.querySelector('[data-role="create-short-link"]')!.click(),
+    };
+  };
 
-  it("re-rendering the same build (any key order) POSTs once, as same-origin JSON", async () => {
+  it("opening or editing a build sends nothing until a visitor requests a short link", async () => {
     const env = install();
     vi.useFakeTimers();
     const { bindShare } = await import("../src/views/builder/share");
-    bindShare(builderCtx({ cpu: ["cpu:a"], gpu: ["gpu:b"] }));
+    bindShare(shareCtx({ cpu: ["cpu:a"] }).ctx);
+    bindShare(shareCtx({ cpu: ["cpu:a"], gpu: ["gpu:b"] }).ctx);
     await vi.advanceTimersByTimeAsync(1000);
-    const again = builderCtx({ gpu: ["gpu:b"], cpu: ["cpu:a"] });
-    bindShare(again);
-    bindShare(again);
-    await vi.advanceTimersByTimeAsync(1000);
+    expect(posts(env)).toEqual([]);
+  });
+
+  it("explicit requests for the same build POST once as same-origin JSON", async () => {
+    const env = install();
+    vi.useFakeTimers();
+    const { bindShare } = await import("../src/views/builder/share");
+    const first = shareCtx({ cpu: ["cpu:a"], gpu: ["gpu:b"] });
+    bindShare(first.ctx);
+    first.requestShortLink();
+    await vi.advanceTimersByTimeAsync(0);
+    const again = shareCtx({ gpu: ["gpu:b"], cpu: ["cpu:a"] });
+    bindShare(again.ctx);
+    again.requestShortLink();
+    await vi.advanceTimersByTimeAsync(0);
     expect(posts(env)).toHaveLength(1);
     expect(posts(env)[0]).toMatchObject({
       url: "/api/lists",
       headers: { "content-type": "application/json" },
+      body: JSON.stringify({ cpu: ["cpu:a"], gpu: ["gpu:b"] }),
     });
 
-    bindShare(builderCtx({ cpu: ["cpu:a"] }));
-    await vi.advanceTimersByTimeAsync(1000);
+    const changed = shareCtx({ cpu: ["cpu:a"] });
+    bindShare(changed.ctx);
+    changed.requestShortLink();
+    await vi.advanceTimersByTimeAsync(0);
     expect(posts(env)).toHaveLength(2);
   });
 
-  it("a page re-entered while the first POST is pending joins it", async () => {
+  it("an explicit request on a re-entered page joins a pending POST", async () => {
     const env = install();
     vi.useFakeTimers();
     const { bindShare } = await import("../src/views/builder/share");
-    bindShare(builderCtx({ cpu: ["cpu:a"] }));
-    bindShare(builderCtx({ cpu: ["cpu:a"] }));
-    await vi.advanceTimersByTimeAsync(1000);
+    const first = shareCtx({ cpu: ["cpu:a"] });
+    const second = shareCtx({ cpu: ["cpu:a"] });
+    bindShare(first.ctx);
+    first.requestShortLink();
+    bindShare(second.ctx);
+    second.requestShortLink();
+    await vi.advanceTimersByTimeAsync(0);
     expect(posts(env)).toHaveLength(1);
   });
 
   it("an empty build never POSTs", async () => {
     const env = install();
     vi.useFakeTimers();
-    const { bindShare } = await import("../src/views/builder/share");
-    bindShare(builderCtx({}));
+    const { bindShare, shareCard } = await import("../src/views/builder/share");
+    const empty = shareCtx({}).ctx;
+    expect(shareCard(empty).value).toMatch(/data-role="create-short-link"[^>]* disabled/);
+    bindShare(empty);
     await vi.advanceTimersByTimeAsync(1000);
     expect(posts(env)).toEqual([]);
   });
@@ -503,9 +539,12 @@ describe("B-6: short links are created once per build", () => {
   it("a build opened from its short link is not POSTed again", async () => {
     const env = install();
     vi.useFakeTimers();
-    const { bindShare, rememberShortLink } = await import("../src/views/builder/share");
+    const { bindShare, rememberShortLink, shareCard } = await import("../src/views/builder/share");
     rememberShortLink({ cpu: ["cpu:a"] }, "aB3xQ9");
-    bindShare(builderCtx({ cpu: ["cpu:a", "cpu:a"] }));
+    const shared = shareCtx({ cpu: ["cpu:a", "cpu:a"] }).ctx;
+    expect(shareCard(shared).value).toContain("/list/aB3xQ9");
+    expect(shareCard(shared).value).toMatch(/data-role="create-short-link"[^>]* disabled/);
+    bindShare(shared);
     await vi.advanceTimersByTimeAsync(1000);
     expect(posts(env)).toEqual([]);
   });

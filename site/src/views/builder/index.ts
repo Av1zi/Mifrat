@@ -97,7 +97,6 @@ export async function renderBuilder(
     // so reloads stop refetching the snapshot.
     activeListId: listId,
     ownDraft: shared === null,
-    share: { pendingKey: null, timer: undefined },
   };
 
   mount(container, html`${hero(lang)}${loadingState(lang)}`);
