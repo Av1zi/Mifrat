@@ -107,6 +107,37 @@ class ReuseTests(unittest.TestCase):
                 list(spider._parse_page(response, "gpu"))
                 self.assertEqual(spider._validation_failure, f"/test page 1 {failure}")
 
+    def test_short_workstation_gpu_landing_page_without_pagination(self):
+        for spider, body_class in ((TmsSpider(), "main"), (TmsEilatSpider(), "eilat")):
+            with self.subTest(region=spider.region):
+                cards = (tile("GPU-A", 100) + tile("GPU-B", 200)).replace("data-claris-code", "data-fixture-code")
+                response = HtmlResponse(spider._mode_url(f"https://tms.co.il{PROFESSIONAL_GPU_PATH}"),
+                                        body=f'<body class="{body_class}">{cards}</body>'.encode(),
+                                        encoding="utf-8")
+                rows = list(spider._parse_page(response, "gpu"))
+                self.assertEqual([(row["vendor_sku"], row["price_ils"]) for row in rows],
+                                 [("GPU-A", 100), ("GPU-B", 200)])
+                self.assertIsNone(spider._validation_failure)
+
+    def test_workstation_gpu_route_still_rejects_incomplete_pages(self):
+        for count, page, extra, reason in (
+            (0, 1, "", "missing_product_cards"),
+            (30, 1, "", "missing_pagination_evidence"),
+            (2, 2, "", "missing_pagination_evidence"),
+            (2, 1, '<ul class="pagination"><li><a href="?page=2">2</a></li></ul>',
+             "missing_pagination_evidence"),
+            (2, 1, "<footer>תוצאות 1 - 2 מתוך 3</footer>", "pagination_range_mismatch"),
+            (2, 1, tile("GPU-0", 100), "duplicate_or_malformed_product_card"),
+        ):
+            with self.subTest(count=count, page=page, extra=extra):
+                cards = "".join(tile(f"GPU-{i}", 100) for i in range(count))
+                spider = TmsSpider()
+                suffix = f"?page={page}" if page > 1 else ""
+                response = HtmlResponse(f"https://tms.co.il{PROFESSIONAL_GPU_PATH}{suffix}",
+                                        body=f"<body>{cards}{extra}</body>".encode(), encoding="utf-8")
+                list(spider._parse_page(response, "gpu"))
+                self.assertEqual(spider._validation_failure, f"{PROFESSIONAL_GPU_PATH} page {page} {reason}")
+
     def test_scrapy_keeps_both_pages_when_widget_requests_have_identical_bodies(self):
         from scrapy.settings import Settings
         from scraper.crawl_outcome import outcome

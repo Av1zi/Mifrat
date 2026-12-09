@@ -106,6 +106,7 @@ CLARIS_AVAILABILITY_URL = (
 
 EILAT_BRANCH = "אילת"
 INTEL_GPU_CATEGORY = "/intel-video-cards"
+PROFESSIONAL_GPU_CATEGORY = "/computer-hardware-components/video-cards/professional-video-cards"
 
 
 def _intel_category_was_empty(snapshot: str | Path | None) -> bool:
@@ -153,7 +154,7 @@ START_CATEGORIES = [
     ("gpu", "https://tms.co.il/nvidia-cards"),
     ("gpu", "https://tms.co.il/amd-cards"),
     ("gpu", f"https://tms.co.il{INTEL_GPU_CATEGORY}"),
-    ("gpu", "https://tms.co.il/computer-hardware-components/video-cards/professional-video-cards"),
+    ("gpu", f"https://tms.co.il{PROFESSIONAL_GPU_CATEGORY}"),
     ("motherboard", "https://tms.co.il/computer-hardware-components/motherboards"),
     ("psu", "https://tms.co.il/desktop-psu"),
     ("psu", "https://tms.co.il/server-psu"),
@@ -219,12 +220,13 @@ def parse_tile_prices(sticker_text: str, normal_text: str | None,
 
 
 # TMS's own results footer, e.g. "תוצאות 1 - 30 מתוך 205 (7 עמודים)"
-# ("results 1-30 of 205 (7 pages)") — plain visible text, present on every
-# category page regardless of pagination-widget markup details.
+# ("results 1-30 of 205 (7 pages)") — visible text independent of the
+# pagination widget's markup.
 # FIXED: Group 1 is now strictly the digits.
 PAGE_COUNT_RE = re.compile(r"(\d+)\s*עמודים")
 PAGE_RANGE_RE = re.compile(r"([\d,]+)\s*[-–]\s*([\d,]+)\s+מתוך\s+([\d,]+)")
 EMPTY_CATEGORY_RE = re.compile(r"(?:אין מוצרים(?: להצגה)? בקטגוריה|לא נמצאו מוצרים|0\s*[-–]\s*0\s+מתוך\s+0)")
+CARDS_PER_PAGE = 30
 
 BLOCK_STATUS_CODES = {403, 429}
 
@@ -558,7 +560,11 @@ class TmsSpider(scrapy.Spider):
         elif not tiles:
             self._reject_page((category, page), "missing_product_cards")
         elif not next_url and not PAGE_COUNT_RE.search(visible) and not response.css("ul.pagination li.active"):
-            self._reject_page((category, page), "missing_pagination_evidence")
+            # TMS omits the footer on the short workstation GPU landing page.
+            # A full page could hide a second page and still needs pagination evidence.
+            if not (category == PROFESSIONAL_GPU_CATEGORY and page == 1
+                    and len(tiles) < CARDS_PER_PAGE and not response.css("ul.pagination")):
+                self._reject_page((category, page), "missing_pagination_evidence")
         if len(page_keys) != len(tiles):
             self._reject_page((category, page), "duplicate_or_malformed_product_card")
         if seen.intersection(page_keys):
