@@ -470,6 +470,7 @@ function acts(c){
     exact_primary_source:'Direct maker specification for the exact printed part number',
     compatible_video_scope:'Graphics device or connector presence, rather than a different port count',
     compatible_ethernet:'Compatible network presence, speed or controller information',
+    wrong_brand_filter:'Builder filter names the other CPU vendor’s graphics',
     compatible_case_roles:'Enclosure size versus supported motherboard format',
     compatible_side_panel:'Windowed panel described by its tempered-glass material',
     compatible_series:'Same series with or without its manufacturer prefix',

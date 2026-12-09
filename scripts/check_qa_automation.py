@@ -909,12 +909,15 @@ class QaPreventionTests(unittest.TestCase):
             ("motherboard", "bios", "256 Mb Flash ROM, UEFI AMI BIOS", "128 Mb Flash ROM, UEFI AMI BIOS", None),
             ("cpu", "integrated_graphics", "Radeon 740M", "AMD Radeon Graphics", "compatible_graphics"),
             ("cpu", "integrated_graphics", "Radeon 740M", "Radeon 760M", None),
-            ("cpu", "integrated_graphics", "Radeon", "Intel Graphics", None),
+            ("cpu", "integrated_graphics", "Radeon", "Ryzen 7000 Graphics", "compatible_graphics"),
+            ("cpu", "integrated_graphics", "Radeon Vega 8", "Radeon RX Vega 8", "compatible_graphics"),
+            ("cpu", "integrated_graphics", "Radeon Vega 8", "Radeon™ Vega 8 Graphics", "compatible_graphics"),
             ("cpu", "integrated_graphics", "No", "Intel Graphics", None),
             ("case", "type", "Mini Tower", "ATX", "compatible_case_roles"),
             ("case", "type", "Mini Tower", "Full Tower", None),
             ("motherboard", "ethernet", "LAN 2.5 Gb/s", "Realtek 2.5Gb Ethernet", "compatible_ethernet"),
             ("motherboard", "ethernet", "Gigabit Ethernet", "Yes", "compatible_ethernet"),
+            ("motherboard", "ethernet", "LAN 1 Gb/s", "REALTEK 8111M LAN (10/100/1000Mbit)", "compatible_ethernet"),
             ("motherboard", "ethernet", "LAN 2.5 Gb/s", "Realtek 1Gb Ethernet", None),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA III", "M.2"], "compatible_storage"),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["M.2 SATA", "SATA3"], None),
@@ -975,6 +978,31 @@ class QaPreventionTests(unittest.TestCase):
                                        "kept": projected, "dropped": estimated}],
                            invalid=[], issues=[], reference={})
         self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), "estimated_filter")
+
+        wrong_brand = CoverageReport()
+        wrong_brand.add_product(
+            product_id="p", category="cpu",
+            specs={"manufacturer": "AMD", "integrated_graphics": "Radeon"},
+            sources={"integrated_graphics": "reference"},
+            conflicts=[{"field": "integrated_graphics", "kind": "cross_tier",
+                        "kept": {"value": "Radeon", "tier": "reference", "rank": 0,
+                                 "source": "reference:pcpartdb"},
+                        "dropped": {"value": "Intel Graphics", "tier": "vendor", "rank": 1,
+                                    "source": "ivory:cut-label", "listing_key": "ivory:57251"}}],
+            invalid=[], issues=[], reference={})
+        self.assertEqual(qa_cases(wrong_brand.to_dict())[0].get("audit_only"), "wrong_brand_filter")
+
+        same_listing_lan = CoverageReport()
+        same_listing_lan.add_product(
+            product_id="p", category="motherboard",
+            specs={"ethernet": "Realtek RTL8111H"}, sources={"ethernet": "vendor"},
+            conflicts=[{"field": "ethernet", "kind": "same_tier",
+                        "kept": {"value": "Realtek RTL8111H", "tier": "vendor", "rank": 1,
+                                 "source": "vendor:detail", "listing_key": "1pc:222509"},
+                        "dropped": {"value": "Gigabit Ethernet", "tier": "vendor", "rank": 1,
+                                    "source": "vendor:detail", "listing_key": "1pc:222509"}}],
+            invalid=[], issues=[], reference={})
+        self.assertEqual(qa_cases(same_listing_lan.to_dict())[0].get("audit_only"), "compatible_ethernet")
 
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",

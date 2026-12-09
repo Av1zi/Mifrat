@@ -280,7 +280,7 @@ _AMI_UEFI = re.compile(r"uefi\s+ami(?:\s+bios)?", re.I)
 _AMI_ROM = re.compile(r"\d[\d()+x ]*mb(?:it)?(?:\s*\(\d+\s*mb(?:it)?\))?\s+flash\s+rom,?\s+uefi\s+ami\s+bios"
                       r"(?:\s*\(text-based\))?", re.I)
 _RADEON_GRAPHICS = re.compile(r"(?:amd\s+)?radeon(?:\s+graphics)?"
-                             r"(?:\s+(vega(?:\s+\d+)?|\d{3,4}m))?(?:\s+graphics)?", re.I)
+                             r"(?:\s+(?:rx\s+)?(vega(?:\s+\d+)?|\d{3,4}m))?(?:\s+graphics)?", re.I)
 _INTEL_GRAPHICS = re.compile(r"intel(?:\s+(hd|uhd|iris(?:\s+xe)?|xe)(?:\s+graphics)?"
                             r"(?:\s+(\d{3,4}))?|\s+graphics)", re.I)
 _MEMORY_MODEL_DETAIL = re.compile(
@@ -288,14 +288,18 @@ _MEMORY_MODEL_DETAIL = re.compile(
     r"\s+cl\s*(\d{1,3})(?:\s+(?:xmp|expo)(?:\s+\d(?:\.\d)?)?)?", re.I)
 _CASE_BOARD_SIZE = frozenset({"atx", "e-atx", "micro atx", "mini itx", "mini-itx", "xl-atx", "flex atx"})
 _CASE_ENCLOSURE = frozenset({"mini tower", "small tower", "mid tower", "full tower", "super tower", "rackmount"})
-_LAN_NAMES = re.compile(r"(?:realtek(?:®)?|intel)\s+(rtl\d+[a-z0-9]*|i\d{3}[a-z0-9-]*)", re.I)
+_LAN_NAMES = re.compile(r"(?:realtek(?:®)?|intel)\s+((?:rtl)?\d{4}[a-z0-9]*|i\d{3}[a-z0-9-]*)", re.I)
 _LAN_MEASURED = re.compile(
-    r"(?:(?:realtek(?:®)?|intel)\s+)?(?:(rtl\d+[a-z0-9]*|i\d{3}[a-z0-9-]*)\s+)?"
+    r"(?:(?:realtek(?:®)?|intel)\s+)?(?:((?:rtl)?\d{4}[a-z0-9]*|i\d{3}[a-z0-9-]*)\s+)?"
     r"(?:lan\s+)?(?:(1|2\.5|5|10)\s*(?:gb/s|gbps|gbe|gb|gigabit)|(gigabit))(?:\s+(?:lan|ethernet))?", re.I)
 
 
 def _compatible_wired_network(left: str, right: str) -> bool:
-    left, right = left.strip().casefold(), right.strip().casefold()
+    def normalize(value: str) -> str:
+        return re.sub(r"\(?\b(?:10\s*/\s*)?100\s*/\s*1000\s*mb(?:it)?\b\)?", "1 Gb/s",
+                      value.strip().casefold()).strip()
+
+    left, right = normalize(left), normalize(right)
     for summary, explicit in ((left, right), (right, left)):
         if summary in {"yes", "ethernet"} and (_LAN_NAMES.fullmatch(explicit) or _LAN_MEASURED.fullmatch(explicit)):
             return True
@@ -305,6 +309,11 @@ def _compatible_wired_network(left: str, right: str) -> bool:
 
 
 def _compatible_graphics(kept: str, dropped: str) -> bool:
+    kept, dropped = kept.replace("™", ""), dropped.replace("™", "")
+    ryzen = re.compile(r"ryzen\s+\d{4}\s+graphics", re.I)
+    if (ryzen.fullmatch(kept.strip()) and _RADEON_GRAPHICS.fullmatch(dropped.strip())
+            or ryzen.fullmatch(dropped.strip()) and _RADEON_GRAPHICS.fullmatch(kept.strip())):
+        return True
     for family in (_RADEON_GRAPHICS, _INTEL_GRAPHICS):
         left, right = family.fullmatch(kept.casefold()), family.fullmatch(dropped.casefold())
         if left and right:
@@ -484,6 +493,17 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
 
     if reason := _compatible_description(category, field, final_value, dropped.get("value")):
         return reason
+    if field == "integrated_graphics" and dropped.get("source") == "ivory:cut-label":
+        maker = str((specs or {}).get("manufacturer") or "").casefold()
+        value = str(dropped.get("value") or "").casefold()
+        if (maker == "amd" and "intel" in value) or (maker == "intel" and ("radeon" in value or "amd" in value)):
+            return "wrong_brand_filter"
+    if (field == "ethernet" and kept.get("listing_key") and kept.get("listing_key") == dropped.get("listing_key")):
+        values = [str(kept.get("value") or ""), str(dropped.get("value") or "")]
+        chip = next((value for value in values if _LAN_NAMES.fullmatch(value.strip())), None)
+        summary = next((value for value in values if value is not chip), "")
+        if chip and summary.strip().casefold() in {"yes", "ethernet", "gigabit ethernet", "lan 1 gb/s"}:
+            return "compatible_ethernet"
     if category == "motherboard" and field == "onboard_video" and _compatible_video_scope(kept, dropped):
         return "compatible_video_scope"
     if field == "model" and (reason := _model_description(final_value, dropped.get("value"), specs or {}, category)):

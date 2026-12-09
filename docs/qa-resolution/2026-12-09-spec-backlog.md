@@ -113,6 +113,12 @@ an internal interface. Compare storage lists only when their entries pair
 unambiguously; a different bus or a missing interface stays visible.
 “Realtek 2.5Gb Ethernet” and “LAN 2.5 Gb/s” state the same rate. An exact
 different speed or a different explicitly identified controller still conflicts.
+A multi-speed string such as “10/100/1000Mbit” is the 1 Gb/s class, and a
+chip name beside a speed/presence row on the same listing describes the same NIC.
+Ivory builder filters can name the other CPU vendor’s graphics (for example
+“Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
+is AMD, that filter cannot describe the product; the reverse holds for Intel.
+“Ryzen 7000 Graphics” is the family name for the same Radeon graphics.
 
 ### Exact-SKU decisions from the remaining queue
 
@@ -197,6 +203,7 @@ different speed or a different explicitly identified controller still conflicts.
 | `abd5ae65` | Published, with Lian Li proof, exact GPU review and the confirmed CPU split | 1,732 | 1,592 | 1,797 |
 | `57abcabc` replay | Colour order, side-panel material, series prefixes, estimated height filters and identity merges | 1,622 | 1,489 | 1,687 |
 | Final local replay | Identifier-list inclusion and generalized memory-kit model names, plus the identity dismissals above | 1,527 | 1,394 | 1,567 |
+| `8dd21137` (CI) | Published `94a34070`: dismissed identity flags no longer veto manufacturer-backed closures | 1,149 | 1,078 | 1,189 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
@@ -234,8 +241,8 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target remains unmet: **1,567 catalog cases are open**
-(1,527 spec comparisons and 40 packaging conflicts; no identity, variant,
+The under-50 target remains unmet: **1,189 catalog cases are open**
+(1,149 spec comparisons and 40 packaging conflicts; no identity, variant,
 merge, review or split case remains open). Among
 them, 38 CPU packaging cases still lack a stated package or recognized maker
 ordering code; retailer C-codes cannot establish what the customer receives.
