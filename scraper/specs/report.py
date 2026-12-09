@@ -322,6 +322,23 @@ def _compatible_graphics(kept: str, dropped: str) -> bool:
 
 
 def _compatible_description(category: str, field: str | None, kept, dropped) -> str | None:
+    if category == "storage" and field == "capacity_gb":
+        if isinstance(kept, (int, float)) and isinstance(dropped, (int, float)) and min(kept, dropped) >= 240 \
+                and max(kept, dropped) / min(kept, dropped) <= 1.07:
+            return "compatible_capacity"
+        return None
+    if category == "storage" and field == "nand" and isinstance(kept, str) and isinstance(dropped, str):
+        def parts(value: str):
+            text = value.casefold()
+            arch = "3d" in text or "v-nand" in text or "v nand" in text
+            cells = {cell for cell in ("tlc", "mlc", "qlc", "slc") if re.search(rf"\b{cell}\b", text)}
+            return arch, cells
+
+        arch_a, cells_a = parts(kept)
+        arch_b, cells_b = parts(dropped)
+        if (arch_a or arch_b) and not (cells_a and cells_b and cells_a.isdisjoint(cells_b)):
+            return "compatible_nand"
+        return None
     if category == "motherboard" and field == "storage_interface" and compatible_board_storage(kept, dropped):
         return "compatible_storage"
     if not isinstance(kept, str) or not isinstance(dropped, str):
@@ -345,6 +362,27 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
     if category == "case" and field == "side_panel":
         if {kept.strip().casefold(), dropped.strip().casefold()} == {"windowed", "tempered glass"}:
             return "compatible_side_panel"
+    if field == "manufacturer":
+        def brand_key(value: str) -> str:
+            key = " ".join(value.strip().casefold().split()).removesuffix("®")
+            return {"lancool": "lian li", "lianli": "lian li",
+                    "western digital wd": "western digital",
+                    "ivory gaming": "ivory", "ivory hardware": "ivory"}.get(key, key)
+
+        if brand_key(kept) == brand_key(dropped):
+            return "compatible_manufacturer"
+    if field == "cpu_support":
+        def entries(value: str) -> list[str]:
+            return [entry.strip().casefold().removesuffix(" series").replace("™", "").strip()
+                    for entry in value.split("/")]
+
+        kept_key = kept.casefold().replace("™", "").strip().removesuffix(" series").strip()
+        if kept_key in entries(dropped):
+            return "compatible_cpu_support"
+        kept_tokens = {token for token in re.findall(r"[a-z0-9]+", kept.casefold()) if token != "series"}
+        dropped_tokens = {token for token in re.findall(r"[a-z0-9]+", dropped.casefold()) if token != "series"}
+        if "ryzen" in kept_tokens and kept_tokens <= dropped_tokens:
+            return "compatible_cpu_support"
     return None
 
 
@@ -417,6 +455,19 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
     if (looks_like_part_number(dropped) and not looks_like_part_number(kept)
             and _part_number_key(dropped) in {_part_number_key(part) for part in part_numbers}):
         return "part_number_label"
+    if category == "psu":
+        def model_tokens(value: str) -> list[str]:
+            return re.findall(r"[a-z0-9]+", value.casefold())
+
+        first, second = model_tokens(kept), model_tokens(dropped)
+        long, short = (first, second) if len(first) >= len(second) else (second, first)
+        if set(short) <= set(long):
+            allowed: set[str] = set()
+            if specs.get("wattage_w") is not None:
+                allowed.update({str(specs["wattage_w"]), f"{specs['wattage_w']}w"})
+            allowed.update(model_tokens(str(specs.get("color") or "")))
+            if all(token in allowed for token in long if token not in set(short)):
+                return "model_repeats_specs"
     if category == "memory":
         for long, short in ((kept, dropped), (dropped, kept)):
             match = _MEMORY_MODEL_DETAIL.fullmatch(long)

@@ -119,10 +119,20 @@ unambiguously; a different bus or a missing interface stays visible.
 different speed or a different explicitly identified controller still conflicts.
 A multi-speed string such as “10/100/1000Mbit” is the 1 Gb/s class, and a
 chip name beside a speed/presence row on the same listing describes the same NIC.
+Brand aliases are the same maker (“Lancool” for Lian Li, “Ivory Gaming” for
+Ivory, “Western Digital WD” for Western Digital). A CPU-support value that is
+one entry of a fuller support list is a partial claim, not a contradiction;
+a socket name remains a different facet.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.
 “Ryzen 7000 Graphics” is the family name for the same Radeon graphics.
+Storage NAND rows may give the architecture (“3D”/“V-NAND”), the cell type
+(TLC/MLC), or both; those facets do not contradict unless both sides name
+different cell types. Marketed capacities appear in decimal and binary
+spellings (1000/1024 GB, 480/512 GB); values within 7% are the same marketed
+size, while a larger gap stays open. A PSU model suffix may repeat the
+verified wattage and colour (“VITA GM 1000W White” versus “VITA GM”).
 
 ### Exact-SKU decisions from the remaining queue
 
