@@ -205,6 +205,40 @@ def _rear_usb(lines: list[str]) -> str | None:
     return " | ".join(out) or None
 
 
+_VIDEO_COUNT = re.compile(r"(\d+)\s*x\s*(Display\s*Ports?|HDMI|DVI-[DI]|DVI|D-?Sub|VGA)", re.I)
+_VIDEO_ORDER = {"displayport": 0, "hdmi": 1, "dvi-d": 2, "dvi-i": 2, "dvi": 2, "vga": 3, "d-sub": 3}
+
+
+def _video_ports(lines: list[str]) -> str | None:
+    """Counted display outputs from a Graphics (or rear-panel) section."""
+    counts: dict[str, int] = {}
+    usb_c_alt = 0
+    for line in lines:
+        text = line.replace("®", "").replace("™", "")
+        for match in _VIDEO_COUNT.finditer(text):
+            kind = re.sub(r"\s+", "", match.group(2)).casefold()
+            label = {"displayport": "DisplayPort", "d-sub": "D-Sub"}.get(kind, kind.upper())
+            counts[label] = counts.get(label, 0) + int(match.group(1))
+        alt = re.search(r"(\d+)\s*x\s*USB\s*Type-C[^\n]*(?:Display\s*Port|DP\s*Alt)", text, re.I)
+        if alt:
+            usb_c_alt += int(alt.group(1))
+        thunderbolt = re.search(r"(\d+)\s*x\s*(?:Intel\s*)?Thunderbolt[^\n]*support", text, re.I)
+        if thunderbolt:
+            usb_c_alt += int(thunderbolt.group(1))
+        usb4 = re.search(r"(\d+)\s*x\s*USB4[^\n]*display", text, re.I)
+        if usb4 and not alt and not thunderbolt:
+            usb_c_alt += int(usb4.group(1))
+    if not counts and not usb_c_alt:
+        return None
+    out = [f"{counts[label]} x {label}" for label in
+           sorted(counts, key=lambda label: _VIDEO_ORDER.get(
+               re.sub(r"\s+", "", label).casefold(), 4))]
+    if usb_c_alt:
+        out.append(f"{usb_c_alt} x USB Type-C (DisplayPort Alt Mode)" if usb_c_alt != 1
+                   else "USB Type-C (DisplayPort Alt Mode)")
+    return " | ".join(out) or None
+
+
 def parse(page: str, category: str) -> dict:
     sections = _sections(page)
     if category != "motherboard" or len(sections) < 8:
@@ -280,6 +314,9 @@ def parse(page: str, category: str) -> dict:
         put("audio", re.sub(r"[*\s]+$", "", audio[0]))
 
     rear = sections.get("back panel i/o ports") or sections.get("back i/o ports") or []
+    video = _video_ports(sections.get("graphics", [])) or _video_ports(rear)
+    if video:
+        put("onboard_video", video)
     usb = _rear_usb(rear)
     if usb:
         put("usb_ports", usb)

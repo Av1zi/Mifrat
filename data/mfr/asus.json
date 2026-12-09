@@ -2,8 +2,119 @@
  "brand": "ASUS",
  "schema_version": 3,
  "source": "manufacturer",
- "generated": "2026-10-20",
+ "generated": "2026-12-09",
  "entries": {
+  "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-dark-hero/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-dark-hero/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1NT0M0EAY0"
+   ],
+   "names": [
+    "x870e rog crosshair dark hero wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "X870E",
+    "socket": "AM5"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-extreme/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-extreme/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1LB0M0EAY0"
+   ],
+   "names": [
+    "x870e rog crosshair extreme wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "X870E",
+    "socket": "AM5"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-e-gaming-wifi/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-e-gaming-wifi/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1J60M0EAY0"
+   ],
+   "names": [
+    "rog strix b850-e gaming wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "B850",
+    "socket": "AM5"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-a-gaming-wifi7-neo/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-a-gaming-wifi7-neo/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1P30M0EAY0"
+   ],
+   "names": [
+    "rog strix x870e-a gaming wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "X870E",
+    "socket": "AM5"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi7-neo/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi7-neo/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1P20M0EAY0"
+   ],
+   "names": [
+    "rog strix x870e-e gaming wifi7 90mb1p20-m0eay0"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "X870E",
+    "socket": "AM5"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1I90M0EAY0"
+   ],
+   "names": [
+    "rog strix z890-a gaming wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "Z890"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1I40M0EAY0"
+   ],
+   "names": [
+    "rog strix z890-f gaming wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "Z890",
+    "socket": "LGA1851"
+   }
+  },
   "https://www.asus.com/motherboards-components/motherboards/csm/b850-max-gaming-wifi-csm/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/csm/b850-max-gaming-wifi-csm/techspec/",
    "fetched": "2026-10-20",
@@ -656,7 +767,7 @@
   },
   "https://www.asus.com/motherboards-components/motherboards/csm/prime-x870-p-csm/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/csm/prime-x870-p-csm/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1IT0M0EAY0",
@@ -698,12 +809,13 @@
     "wireless": "No",
     "bluetooth": "No",
     "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/csm/prime-x870-p-wifi-csm/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/csm/prime-x870-p-wifi-csm/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1IS0M0EAY0",
@@ -745,12 +857,13 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/csm/prime-z890-p-wifi-csm/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/csm/prime-z890-p-wifi-csm/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1I70M0EAY0",
@@ -790,12 +903,13 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x DisplayPort | 1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/csm/prime-z890m-plus-wifi-csm/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/csm/prime-z890m-plus-wifi-csm/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1J80M0EAY0",
@@ -834,7 +948,8 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "Micro-ATX"
+    "form_factor": "Micro-ATX",
+    "onboard_video": "1 x DisplayPort | 1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/others/b650e-max-gaming-wifi-w/techspec/": {
@@ -1019,17 +1134,38 @@
     "form_factor": "Micro-ATX"
    }
   },
+  "https://www.asus.com/motherboards-components/motherboards/others/b860m-max-gaming-ax/techspec/": {
+   "url": "https://www.asus.com/motherboards-components/motherboards/others/b860m-max-gaming-ax/techspec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1JZ0M0EAY0",
+    "b860m-max-gaming-ax",
+    "B860MMAXGAMINGAX"
+   ],
+   "names": [
+    "b860m max gaming ax 90mb1jz0-m0eay0"
+   ],
+   "specs": {
+    "onboard_video": "1 x DisplayPort",
+    "chipset": "B860"
+   }
+  },
   "https://www.asus.com/motherboards-components/motherboards/others/x870-max-gaming-wifi7-w/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/others/x870-max-gaming-wifi7-w/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1LZ0M0EAY0",
     "gaming|max|w|x870#wifi",
-    "GAMINGMAXWX870WIFI"
+    "GAMINGMAXWX870WIFI",
+    "90MB1LY0M0EAY0",
+    "x870-max-gaming-wifi7-w",
+    "X870MAXGAMINGWIFI7W"
    ],
    "names": [
-    "x870 max gaming w wifi7"
+    "x870 max gaming w wifi7",
+    "x870 max gaming wifi7"
    ],
    "specs": {
     "socket": "AM5",
@@ -1061,7 +1197,8 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/others/x870-max-gaming-wifi7/techspec/": {
@@ -1293,12 +1430,14 @@
   },
   "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB19X0M0EAY0",
     "a|b550m|ii|prime#wifi",
-    "AB550MIIPRIMEWIFI"
+    "AB550MIIPRIMEWIFI",
+    "prime-b550m-a-wifi-ii",
+    "PRIMEB550MAWIFIII"
    ],
    "names": [
     "prime b550m-a ii wifi6"
@@ -1346,7 +1485,8 @@
     "wireless": "Wi-Fi 6",
     "bluetooth": "Bluetooth 5.2",
     "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "Micro-ATX"
+    "form_factor": "Micro-ATX",
+    "onboard_video": "1 x HDMI | 1 x DVI-D | 1 x D-Sub"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a/techspec/": {
@@ -2365,6 +2505,42 @@
     "form_factor": "ATX"
    }
   },
+  "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/": {
+   "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1IS0M0EAY0",
+    "prime-x870-p-wifi",
+    "PRIMEX870PWIFI"
+   ],
+   "names": [
+    "prime x870-p wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI",
+    "chipset": "X870",
+    "socket": "AM5"
+   }
+  },
+  "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p/techspec/": {
+   "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p/techspec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1IT0M0EAY0",
+    "prime-x870-p",
+    "PRIMEX870P"
+   ],
+   "names": [
+    "prime x870-p"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI",
+    "chipset": "X870",
+    "socket": "AM5"
+   }
+  },
   "https://www.asus.com/motherboards-components/motherboards/prime/prime-z790-p-wifi-csm/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z790-p-wifi-csm/techspec/",
    "fetched": "2026-10-20",
@@ -2420,6 +2596,23 @@
     "form_factor": "ATX"
    }
   },
+  "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/": {
+   "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1I70M0EAY0",
+    "prime-z890-p-wifi",
+    "PRIMEZ890PWIFI"
+   ],
+   "names": [
+    "prime z890-p wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x DisplayPort | 1 x HDMI",
+    "chipset": "Z890"
+   }
+  },
   "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p/techspec/",
    "fetched": "2026-10-20",
@@ -2462,6 +2655,23 @@
     "bluetooth": "No",
     "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
     "form_factor": "ATX"
+   }
+  },
+  "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890m-plus-wifi/techspec/": {
+   "url": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890m-plus-wifi/techspec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1J80M0EAY0",
+    "prime-z890m-plus-wifi",
+    "PRIMEZ890MPLUSWIFI"
+   ],
+   "names": [
+    "prime z890m-plus wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x DisplayPort | 1 x HDMI",
+    "chipset": "Z890"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/proart/proart-b850-creator-wifi-neo/techspec/": {
@@ -2515,12 +2725,13 @@
   },
   "https://www.asus.com/motherboards-components/motherboards/proart/proart-x870e-creator-wifi/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/proart/proart-x870e-creator-wifi/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1IG0M0EAY0",
     "creator|proart|x870e#wifi",
-    "CREATORPROARTX870EWIFI"
+    "CREATORPROARTX870EWIFI",
+    "proart-x870e-creator-wifi"
    ],
    "names": [
     "proart x870e-creator wifi7"
@@ -2555,7 +2766,8 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-a520m-plus-ii/techspec/": {
@@ -3858,13 +4070,14 @@
   },
   "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860-plus-wifi/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1JL0M0EAY0",
     "TUFGAMINGB860PLUSWIFI",
     "b860|gaming|plus|tuf#wifi",
-    "B860GAMINGPLUSTUFWIFI"
+    "B860GAMINGPLUSTUFWIFI",
+    "tuf-gaming-b860-plus-wifi"
    ],
    "names": [
     "tuf gaming b860-plus wifi7",
@@ -3897,23 +4110,26 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "2 x 128 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x DisplayPort | 1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860m-plus-wifi/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b860m-plus-wifi/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1JV0M0EAY0",
     "90MB1JW0M0EAY0",
     "TUFGAMINGB860MPLUSWIFI",
     "b860m|gaming|plus|tuf#wifi",
-    "B860MGAMINGPLUSTUFWIFI"
+    "B860MGAMINGPLUSTUFWIFI",
+    "tuf-gaming-b860m-plus-wifi"
    ],
    "names": [
     "tuf gaming b860m-plus wifi7",
-    "tuf gaming b860m-plus lga wifi7"
+    "tuf gaming b860m-plus lga wifi7",
+    "tuf gaming b860m-plus wifi7 90mb1jw0-m0eay0"
    ],
    "specs": {
     "chipset": "B860",
@@ -3942,7 +4158,8 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "2 x 128 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "Micro-ATX"
+    "form_factor": "Micro-ATX",
+    "onboard_video": "1 x DisplayPort | 1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/": {
@@ -3992,14 +4209,34 @@
     "form_factor": "ATX"
    }
   },
+  "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-pro-wifi7-w-neo/techspec/": {
+   "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-pro-wifi7-w-neo/techspec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1NY0M0EAY0",
+    "tuf-gaming-x870-pro-wifi7-w-neo",
+    "TUFGAMINGX870PROWIFI7WNEO"
+   ],
+   "names": [
+    "tuf gaming x870-pro w wifi7"
+   ],
+   "specs": {
+    "onboard_video": "1 x HDMI",
+    "chipset": "X870",
+    "socket": "AM5"
+   }
+  },
   "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870e-plus-wifi7/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870e-plus-wifi7/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1M70M0EAY0",
     "gaming|plus|tuf|x870e#wifi",
-    "GAMINGPLUSTUFX870EWIFI"
+    "GAMINGPLUSTUFX870EWIFI",
+    "tuf-gaming-x870e-plus-wifi7",
+    "TUFGAMINGX870EPLUSWIFI7"
    ],
    "names": [
     "tuf gaming x870e-plus wifi7"
@@ -4034,7 +4271,8 @@
     "wireless": "Wi-Fi 7",
     "bluetooth": "Bluetooth 5.4",
     "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x HDMI"
    }
   },
   "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z890-plus-wifi/techspec/": {
@@ -4238,12 +4476,14 @@
   },
   "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-z890-ace-se/techspec/": {
    "url": "https://www.asus.com/motherboards-components/motherboards/workstation/pro-ws-z890-ace-se/techspec/",
-   "fetched": "2026-10-20",
+   "fetched": "2026-12-09",
    "category": "motherboard",
    "keys": [
     "90MB1JC0M0EAY0",
     "ace|pro|se|ws|z890",
-    "ACEPROSEWSZ890"
+    "ACEPROSEWSZ890",
+    "pro-ws-z890-ace-se",
+    "PROWSZ890ACESE"
    ],
    "names": [
     "pro ws z890-ace se"
@@ -4276,7 +4516,8 @@
     "wireless": "No",
     "bluetooth": "No",
     "bios": "256 Mb Flash ROM UEFI AMI BIOS(text-based)",
-    "form_factor": "ATX"
+    "form_factor": "ATX",
+    "onboard_video": "1 x HDMI | 1 x VGA"
    }
   }
  }

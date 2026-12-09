@@ -282,23 +282,27 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
             facts.setdefault(key, []).extend(value)
 
         # Tier 0.5 - the brand's own product page (data/mfr/<brand>.json).
+        # Join on the product brand matching computed, not the provisional
+        # manufacturer spec: a vendor detail row can name the chip maker
+        # (AMD/Intel) in that column, which would miss the board maker's page.
+        join_brand = product.get("brand") or provisional.get("manufacturer")
         if mfr_store is not None:
             for key, value in mfr_store.facts_for(
-                    category, provisional.get("manufacturer") or product.get("brand"),
+                    category, join_brand,
                     provisional.get("part_numbers"), product.get("canonical_name")).items():
                 facts.setdefault(key, []).extend(value)
 
         # Tier 0.75 - the brand's sheet as Open Icecat syndicates it.
         if icecat_store is not None:
             for key, value in icecat_store.facts_for(
-                    category, provisional.get("manufacturer") or product.get("brand"),
+                    category, join_brand,
                     provisional.get("part_numbers")).items():
                 facts.setdefault(key, []).extend(value)
 
         # Tier 1 - foreign retailers' spec tables (scraper/xref), exact MPN/EAN.
         if xref_store is not None:
             for key, value in xref_store.facts_for(
-                    category, provisional.get("manufacturer") or product.get("brand"),
+                    category, join_brand,
                     provisional.get("part_numbers")).items():
                 facts.setdefault(key, []).extend(value)
 

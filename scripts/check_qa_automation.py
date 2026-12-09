@@ -1314,6 +1314,58 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(cpu_generation("Intel Core Ultra 5 245KF"), "Ultra Series 2")
         self.assertEqual(cpu_generation("Intel Core Ultra 5 125H"), "Ultra Series")
 
+    def test_manufacturer_join_uses_product_brand_over_chip_maker_row(self):
+        listing = {"listing_key": "tms:90MB1P30-M0EAY0", "product_id": "fixture-board",
+                   "vendor_id": "tms", "category_normalized": "motherboard",
+                   "mpn": "90MB1P30-M0EAY0", "title_raw": "ASUS ROG Strix X870E-A Gaming WIFI7",
+                   "vendor_meta": {"detail_specs": {"Manufacturer": "AMD",
+                                                    "חיבורי תצוגה": "HDMI"}}}
+        product = {"category": "motherboard", "product_id": "fixture-board", "brand": "ASUS",
+                   "canonical_name": "ASUS ROG Strix X870E-A Gaming WIFI7",
+                   "offers": [listing], "attributes": {}}
+        with patch.object(build.reference, "match_reference_row", return_value=None):
+            build.build_product_specs([product], [listing], verbose=False)
+        self.assertEqual(product["specs"]["onboard_video"],
+                         "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)")
+        self.assertEqual(product["spec_sources"]["onboard_video"], "manufacturer")
+
+    def test_asus_techspec_graphics_section_supplies_onboard_video(self):
+        from scraper.mfr import asus as asus_mfr
+
+        def page(graphics_lines, rear_lines):
+            sections = [("CPU", ["Socket AM5"]), ("Chipset", ["AMD B850"]),
+                        ("Memory", ["4 x DIMM slots, max. 256GB, DDR5"]),
+                        ("Storage", ["1 x M.2 slot"]), ("Expansion Slots", ["1 x PCIe 5.0 x16 slot"]),
+                        ("Audio", ["Realtek 7.1 Surround Sound High Definition Audio CODEC"]),
+                        ("Graphics", graphics_lines), ("Back Panel I/O Ports", rear_lines),
+                        ("BIOS", ["32MB (256Mb) Flash ROM, UEFI AMI BIOS"]),
+                        ("Form Factor", ["ATX Form Factor"])]
+            body = "".join(
+                f'<div class="rowTableTitle">{title}</div>' +
+                "".join(f"<p>{line}</p>" for line in lines)
+                for title, lines in sections)
+            return f"<html>{body}</html>"
+
+        parsed = asus_mfr.parse(page(
+            ["1 x DisplayPort**", "2 x HDMI™ port****", "*Graphics specifications may vary"],
+            ["2 x USB 10Gbps ports (2 x Type-A )"]), "motherboard")
+        self.assertEqual(parsed["onboard_video"], "1 x DisplayPort | 2 x HDMI")
+        parsed = asus_mfr.parse(page(
+            ["1 x HDMI™ port", "1 x USB Type-C (DisplayPort Alt Mode)"],
+            ["2 x USB 10Gbps ports (2 x Type-A )"]), "motherboard")
+        self.assertEqual(parsed["onboard_video"],
+                         "1 x HDMI | USB Type-C (DisplayPort Alt Mode)")
+        parsed = asus_mfr.parse(page(
+            ["1 x DisplayPort*", "1 x HDMI™ port**",
+             "2 x Intel® Thunderbolt™ 4 support DisplayPort and Thunderbolt communications"],
+            ["2 x USB 10Gbps ports (2 x Type-A )"]), "motherboard")
+        self.assertEqual(parsed["onboard_video"],
+                         "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)")
+        parsed = asus_mfr.parse(page(
+            ["*Graphics specifications may vary between CPU types"],
+            ["1 x DisplayPort", "2 x HDMI™ port"]), "motherboard")
+        self.assertEqual(parsed["onboard_video"], "1 x DisplayPort | 2 x HDMI")
+
     def test_exact_key_clearance_accepts_the_schema_unit(self):
         evidence = {"match_method": "exact_key", "matched_key": "B4X", "sku_keys": ["B4X"],
                     "meaning": "max_cooler_height_mm", "unit": None, "complete": True,

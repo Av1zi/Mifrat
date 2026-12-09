@@ -147,7 +147,23 @@ A derived chipset-table CPU-support value and a vendor partial entry that
 both sit inside the fuller vendor support list do not contradict it; a
 socket name still does. On graphics cards, the chip maker (NVIDIA/AMD)
 beside the board maker (PNY/MSI/PowerColor) in the manufacturer field names
-the same card’s two roles, not two makers. Board storage lists pair by
+the same card’s two roles, not two makers. ASUS techspec pages now supply
+onboard video to the manufacturer cache: the parser reads the Graphics
+section (falling back to the rear-panel list), counting DisplayPort/HDMI/
+DVI/VGA outputs and USB4 or Thunderbolt ports stated to carry display
+output. The cache was refreshed for the matched ASUS boards, and the
+remaining ROG Strix/Crosshair/ProArt onboard-video boards (whose pages
+live on rog.asus.com outside the global sitemap index or failed the strict
+name match) were fetched individually, verified by chipset and socket,
+and registered under their printed part numbers. (A full cache refresh was
+tried first and reverted: the 80 refreshed pages added more manufacturer
+conflicts than they settled, so only the targeted onboard-video entries —
+trimmed to onboard/chipset/socket — were merged into the previous cache.)
+The manufacturer join itself now keys on the product brand matching
+computed rather than the provisional manufacturer spec, because a vendor
+detail row can name the chip maker (AMD/Intel) in that column and silently
+miss the board maker's page for those products.)
+Board storage lists pair by
 best match: a shorter entry prefers the longer entry sharing the most
 facts (a generation-exact SATA row over a bare M.2 SATA row), exact-token
 matches (including counted spellings such as “4x SATA”) win outright, and
@@ -341,6 +357,10 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Published `53644ba2`: clearance proof schema-unit fix | 637 | 612 | 677 |
 | local replay | Published `cd93873d`: screen panels, PSU model tokens, slot/form-factor subsets, front-USB facets, Bluetooth presence, Gigabyte code abbreviations, storage punctuation, SFF, Corsair RGB name | 553 | 537 | 593 |
 | local replay | Published `99a93378`: parsed LAN chips, lighting inclusion, fan-mount partials, colour subsets, form-factor precedence | 460 | 450 | 500 |
+| `a4b8134e` (CI) | Bot catalog for `99a93378`, verified on origin and the Cloudflare edge | 460 | 450 | 500 |
+| local replay | Published `3108a43f`: storage best-match pairing, audio wording symmetry, memory typo tokens, GPU/CPU model generics, dimension rounding, Ultra Series 2 derive fix | 433 | 425 | 473 |
+| `45da1219` (CI) | Bot catalog for `3108a43f`, verified on origin and the Cloudflare edge | 433 | 425 | 473 |
+| local replay | ASUS manufacturer onboard-video cache (targeted entries) + brand-first join fix | 427 | 417 | 467 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
@@ -378,9 +398,10 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target remains unmet: **1,027 catalog cases are open**
-(987 spec comparisons and 40 packaging conflicts; no identity, variant,
-merge, review or split case remains open). Among
+The under-50 target remains unmet: **500 catalog cases are open** in the
+served catalog `a4b8134e` (460 spec comparisons and 40 packaging conflicts;
+no identity, variant, merge, review or split case remains open), verified
+on origin and on the Cloudflare edge. Among
 them, 38 CPU packaging cases still lack a stated package or recognized maker
 ordering code; retailer C-codes cannot establish what the customer receives.
 For example, `1pc:218804` prints 16 GB and 1×64 GB on the same listing. The
