@@ -19,12 +19,14 @@ import argparse
 import json
 import re
 import sys
+from io import TextIOWrapper
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if isinstance(sys.stdout, TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from scraper.text_hygiene import (  # noqa: E402
     _SKIP_KEY_RE,

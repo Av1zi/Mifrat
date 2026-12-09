@@ -407,20 +407,22 @@ class Extractor:
         return self._client
 
     def _anthropic(self, model: str, category: str, fields: list[str], text: str):
-        request = dict(
-            model=model,
-            max_tokens=4000,
-            system=SYSTEM,
-            messages=[{"role": "user", "content": prompt(category, fields, text)}],
-            output_config={"effort": "low",
-                           "format": {"type": "json_schema", "schema": output_schema(fields)}},
-        )
+        user = prompt(category, fields, text)
+        schema = output_schema(fields)
         client = self._api()
         if model.startswith("claude-opus-5"):
             # Opus declines on its classifiers re-run on the recommended model.
             return client.beta.messages.create(
-                betas=["server-side-fallback-2026-07-01"], fallbacks="default", **request)
-        return client.messages.create(**request)
+                model=model, max_tokens=4000, system=SYSTEM,
+                messages=[{"role": "user", "content": user}],
+                output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+                betas=["server-side-fallback-2026-07-01"], fallbacks="default",
+            )
+        return client.messages.create(
+            model=model, max_tokens=4000, system=SYSTEM,
+            messages=[{"role": "user", "content": user}],
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+        )
 
     def facts(self, category: str, fields: list[str], text: str) -> list[dict] | None:
         """[{field, value, quote}] as the model claimed them (unverified), or
@@ -434,8 +436,8 @@ class Extractor:
                 return json.loads(path.read_text(encoding="utf-8")).get("facts")
         if self.offline:
             return None
-        response = self._create(category, fields, text)
-        model = getattr(response, "model_used", None) or self.model
+        response, requested_model = self._create(category, fields, text)
+        model = requested_model or self.model
         self.last_model = model
         path = self._cache_path(model, category, fields, text)
         self.requests += 1
@@ -495,8 +497,7 @@ class Extractor:
                 self._say(f"skipping {name} for this run: {error}")
                 problems.append(str(error))
                 continue
-            response.model_used = model
-            return response
+            return response, model
         if problems and all("is not set" in p or "not accepted" in p or "unknown provider" in p
                             or "was rejected" in p for p in problems):
             raise NoKey("; ".join(problems))

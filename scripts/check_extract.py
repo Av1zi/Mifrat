@@ -166,9 +166,10 @@ class FakeAPI:
 
     def create(self, category, fields, text):
         self.calls += 1
-        return SimpleNamespace(stop_reason=self.stop,
-                               content=[SimpleNamespace(type="text", text=self.body)],
-                               usage=SimpleNamespace(input_tokens=10, output_tokens=5))
+        response = SimpleNamespace(stop_reason=self.stop,
+                                   content=[SimpleNamespace(type="text", text=self.body)],
+                                   usage=SimpleNamespace(input_tokens=10, output_tokens=5))
+        return response, None
 
 
 with tempfile.TemporaryDirectory() as tmp:

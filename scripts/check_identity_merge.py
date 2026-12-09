@@ -299,11 +299,8 @@ def check_i3_catalog(catalog: dict) -> int:
         if product.get("category") != "cpu":
             continue
         pid = str(product.get("product_id"))
-        codes = {
-            identity.model_code("cpu", offer)
-            for offer in product.get("offers") or []
-        }
-        codes.discard(None)
+        codes = {code for offer in product.get("offers") or []
+                 if (code := identity.model_code("cpu", offer)) is not None}
         checked += 1
         if not codes:
             continue
@@ -360,8 +357,7 @@ def check_i4(catalog: dict) -> int:
         seen: dict[tuple, set[str]] = defaultdict(set)
         for offer in offers:
             code = identity._listing_code(offer)
-            kind = code and identity._code_kind(code, product.get("category"))
-            if kind:
+            if code and (kind := identity._code_kind(code, product.get("category"))):
                 seen[(offer.get("vendor_id"), kind)].add(code)
         for (vendor, kind), codes in sorted(seen.items()):
             if len(codes) > 1:

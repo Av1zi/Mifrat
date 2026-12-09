@@ -118,8 +118,10 @@ def add_metrics(qa: dict, catalog: dict, previous: dict | None,
     for category, field in sorted({family for family, _ in groups} | audited.keys()):
         slot = (spec_report.get("categories", {}).get(category, {}).get("fields", {}).get(field) or {})
         applicable = slot.get("filled", 0) + slot.get("null", 0)
-        counts = {state: groups[(category, field), state]
-                  for state in ("open", "new", "recurring", "reopened", "newly_unknown")}
+        counts: dict[str, int | None] = {
+            state: groups[(category, field), state]
+            for state in ("open", "new", "recurring", "reopened", "newly_unknown")
+        }
         if old_index is None:
             counts["new"] = counts["recurring"] = None
         if not prior_by_pid:

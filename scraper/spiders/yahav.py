@@ -355,10 +355,12 @@ class YahavSpider(scrapy.Spider):
             yield request
 
     def closed(self, reason):
-        self.crawler.stats.set_value("crawl/expected_sections", len(SCOPED_SLOTS))
-        self.crawler.stats.set_value("crawl/completed_sections", len(self._completed))
+        stats = self.crawler.stats
+        assert stats is not None  # Scrapy attaches the collector before opening the spider.
+        stats.set_value("crawl/expected_sections", len(SCOPED_SLOTS))
+        stats.set_value("crawl/completed_sections", len(self._completed))
         if self._completed != SCOPED_SLOTS.keys():
-            self.crawler.stats.set_value("crawl/incomplete", True)
+            stats.set_value("crawl/incomplete", True)
 
     def _to_listing(self, raw, guess):
         if not isinstance(raw, dict):

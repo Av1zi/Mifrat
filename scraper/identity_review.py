@@ -60,22 +60,24 @@ def _case(review_id: str, category: str, members: list[dict], relation: str, rea
 def candidates(listings: list[dict], manual_path: Path | None,
                watched: list[dict] | None = None) -> list[dict]:
     """Surface current pairs without changing their assignments or ledgers."""
-    if watched is None:
-        watched = (json.loads(REVIEW_PATH.read_text(encoding="utf-8"))["reviews"]
-                   if REVIEW_PATH.is_file() else [])
+    if watched is None and REVIEW_PATH.is_file():
+        watched = json.loads(REVIEW_PATH.read_text(encoding="utf-8"))["reviews"]
     curated, _, blocked = load_manual(manual_path)
     by_key = {row["listing_key"]: row for row in listings
               if row.get("listing_key") and row.get("product_id")}
     review = []
     watched_keys = set()
-    for watch in watched:
-        members = [by_key.get(evidence["key"]) for evidence in watch["listings"]]
+    for watch in watched or []:
+        evidence_rows = watch["listings"]
+        if not evidence_rows or any(evidence["key"] not in by_key for evidence in evidence_rows):
+            continue
+        members = [by_key[evidence["key"]] for evidence in evidence_rows]
         category = watch["category"]
-        if any(not row or row.get("category_normalized") != category
+        if any(row.get("category_normalized") != category
                or evidence["title_has"].casefold() not in str(row.get("title_raw") or "").casefold()
                or (evidence.get("mpn") and identity.part_number_key(row.get("mpn")) !=
                    identity.part_number_key(evidence["mpn"]))
-               for row, evidence in zip(members, watch["listings"])):
+               for row, evidence in zip(members, evidence_rows)):
             continue
         mixed = watch["relation"] == "mixed_group"
         if mixed != (len({row["product_id"] for row in members}) == 1):

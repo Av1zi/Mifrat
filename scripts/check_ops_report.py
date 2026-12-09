@@ -28,6 +28,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from io import TextIOWrapper
 import tempfile
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -35,7 +36,8 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if isinstance(sys.stdout, TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from scraper.ops import lifecycle, report  # noqa: E402
 from scraper.ops.snapshots import load_crawls, split_crawls  # noqa: E402
@@ -263,7 +265,7 @@ def self_test() -> int:
         out = _replay(raw)
         ret = _types(out, "returned")
         check("7 returned", len(ret) == 1 and ret[0]["key"] == f"tms:{big[0]}", f"{ret}")
-        check("7 gone days", ret and ret[0]["gone_days"] == 4, f"{ret}")
+        check("7 gone days", bool(ret) and ret[0]["gone_days"] == 4, f"{ret}")
         check("7 active again", out.listings[f"tms:{big[0]}"].state == "active", "")
     finally:
         raw.close()

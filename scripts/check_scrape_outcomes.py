@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import logging
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -42,6 +43,12 @@ class Engine:
         self.closed.append(reason)
 
 
+class RequestFailure(Failure):
+    def __init__(self, request):
+        super().__init__()
+        self.request = request
+
+
 def main() -> int:
     logging.disable(logging.CRITICAL)
     failures = []
@@ -55,9 +62,7 @@ def main() -> int:
             try:
                 middleware.process_spider_input(response)
             except Exception:
-                failure = Failure()
-                failure.request = request
-                spider._request_failed(failure)
+                spider._request_failed(RequestFailure(request))
             else:
                 list(spider.parse_page(response, **request.cb_kwargs))
         except CloseSpider as exc:
@@ -75,25 +80,28 @@ def main() -> int:
         for status in (403, 429):
             crawler, spider = make_crawler(cls)
             engine = Engine()
-            crawler.engine = engine
             middleware = StopOnBlockMiddleware(crawler)
-            for url in ("https://ksp.co.il/robots.txt", "https://ksp.co.il/m_action/api/category/2?page=1"):
-                request = Request(url)
-                try:
-                    middleware.process_response(request, Response(url, status=status, request=request))
-                    failures.append(f"{cls.name} HTTP {status} was not rejected")
-                except IgnoreRequest:
-                    pass
-                try:
-                    middleware.process_request(Request("https://ksp.co.il/next"))
-                    failures.append(f"{cls.name} allowed a request after a block")
-                except IgnoreRequest:
-                    pass
-            if not engine.closed or not crawler.stats.get_value("crawl/blocked"):
+            with patch.object(crawler, "engine", engine):
+                for url in ("https://ksp.co.il/robots.txt", "https://ksp.co.il/m_action/api/category/2?page=1"):
+                    request = Request(url)
+                    try:
+                        middleware.process_response(request, Response(url, status=status, request=request))
+                        failures.append(f"{cls.name} HTTP {status} was not rejected")
+                    except IgnoreRequest:
+                        pass
+                    try:
+                        middleware.process_request(Request("https://ksp.co.il/next"))
+                        failures.append(f"{cls.name} allowed a request after a block")
+                    except IgnoreRequest:
+                        pass
+            stats = crawler.stats
+            assert stats is not None
+            if not engine.closed or not stats.get_value("crawl/blocked"):
                 failures.append(f"{cls.name} did not close/record the block")
-            if status in cls.custom_settings.get("RETRY_HTTP_CODES", []):
+            settings = cls.custom_settings or {}
+            if status in settings.get("RETRY_HTTP_CODES", []):
                 failures.append(f"{cls.name} retries HTTP {status}")
-            configured = cls.custom_settings.get("DOWNLOADER_MIDDLEWARES", {})
+            configured = settings.get("DOWNLOADER_MIDDLEWARES", {})
             if "scraper.crawl_outcome.StopOnBlockMiddleware" not in configured:
                 failures.append(f"{cls.name} has no downloader block stop")
     cases = [
@@ -111,7 +119,6 @@ def main() -> int:
     # KSP covers must stop after the first blocked image, not the shared
     # downloader's legacy two-response threshold. No actual image fetch.
     from scraper import download_images as images
-    from unittest.mock import patch
     with tempfile.TemporaryDirectory() as tmp:
         old_cwd = Path.cwd()
         os.chdir(tmp)
@@ -229,16 +236,22 @@ if __name__ == "__main__":
                                             headers={"cf-mitigated": "challenge"} if case == "challenge" and not is_robots else {}))
 
         cls = KspDetailSpider if case == "detail" else KspSpider
-        class FixtureSpider(cls):
-            custom_settings = {**cls.custom_settings, "DOWNLOAD_HANDLERS": {
-                "http": "__main__.FakeHandler", "https": "__main__.FakeHandler"},
-                "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False,
-                "TELNETCONSOLE_ENABLED": False, "LOG_LEVEL": "ERROR"}
+        settings = {**(cls.custom_settings or {}), "DOWNLOAD_HANDLERS": {
+            "http": "__main__.FakeHandler", "https": "__main__.FakeHandler"},
+            "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False,
+            "TELNETCONSOLE_ENABLED": False, "LOG_LEVEL": "ERROR"}
+        class FixtureDetail(KspDetailSpider):
+            custom_settings = settings
+
+        class FixtureListing(KspSpider):
+            custom_settings = settings
+
+        fixture_spider = FixtureDetail if case == "detail" else FixtureListing
 
         class FixtureProcess(CrawlerProcess):
             def create_crawler(self, spider):
                 from scraper.spiders.ksp_stream import KspStreamSpider
-                return super().create_crawler(FixtureSpider if isinstance(spider, str) or spider is KspStreamSpider else spider)
+                return super().create_crawler(fixture_spider if isinstance(spider, str) or spider is KspStreamSpider else spider)
 
         with tempfile.TemporaryDirectory() as tmp:
             temp = Path(tmp)
@@ -263,7 +276,6 @@ if __name__ == "__main__":
                 final.write_text('{"existing": true}\n')
                 sys.argv = ["run_spider.py", "ksp"]
                 try:
-                    from unittest.mock import patch
                     with patch("scraper.ksp_schedule.ready", return_value=True):
                         run_spider.main()
                     code = 0

@@ -206,8 +206,10 @@ class IvorySpider(scrapy.Spider):
         )
 
     def closed(self, reason):
+        stats = self.crawler.stats
+        assert stats is not None  # Scrapy attaches the collector before opening the spider.
         expected = {parent for _, _, parent in CATEGORIES}
-        self.crawler.stats.set_value("crawl/expected_sections", len(expected))
-        self.crawler.stats.set_value("crawl/completed_sections", len(self._completed))
+        stats.set_value("crawl/expected_sections", len(expected))
+        stats.set_value("crawl/completed_sections", len(self._completed))
         if self._completed != expected:
-            self.crawler.stats.set_value("crawl/incomplete", True)
+            stats.set_value("crawl/incomplete", True)

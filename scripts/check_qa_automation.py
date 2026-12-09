@@ -702,6 +702,7 @@ class MetricEvidenceTests(unittest.TestCase):
             facts = parse_detail_specs("cpu", {"Threads #": raw})
             fact = facts["thread_count"][0]
             self.assertEqual(fact.value, total)
+            assert fact.evidence is not None
             self.assertEqual(fact.evidence["raw"], raw)
             self.assertEqual(fact.evidence["components"], {"performance_core": 6, "efficient_core": efficient})
             bad = {"thread_count": 6, "core_count": total}
@@ -721,8 +722,11 @@ class MetricEvidenceTests(unittest.TestCase):
         raw = ("Max Turbo Frequency 5.20 GHz Performance-core Base 3.2 GHz "
                "Performance-core Max Turbo Frequency 5.10 GHz Efficient-core Max Turbo Frequency 4.30 GHz")
         facts = parse_detail_specs("cpu", {"מהירות מעבד": raw})
-        self.assertEqual(facts["base_clock_ghz"][0].evidence["metric"], "performance_core_base")
-        self.assertEqual(facts["boost_clock_ghz"][0].evidence["metric"], "overall_turbo")
+        base = facts["base_clock_ghz"][0].evidence
+        boost = facts["boost_clock_ghz"][0].evidence
+        assert base is not None and boost is not None
+        self.assertEqual(base["metric"], "performance_core_base")
+        self.assertEqual(boost["metric"], "overall_turbo")
         self.assertEqual(facts["boost_clock_ghz"][0].value, 5.2)
         self.assertNotIn("base_clock_ghz", parse_detail_specs(
             "cpu", {"מהירות מעבד": "Efficient-core Base Frequency 2.4 GHz"}))
@@ -746,7 +750,9 @@ class MetricEvidenceTests(unittest.TestCase):
                          (2, 24, 48))
         self.assertEqual((product["speed_mhz"], product["voltage_v"]), (6000, 1.35))
         self.assertIsNone(product["ecc"])
-        self.assertEqual(facts["voltage_v"][0].evidence["components"],
+        evidence = facts["voltage_v"][0].evidence
+        assert evidence is not None
+        self.assertEqual(evidence["components"],
                          {"jedec": ["1.1"], "xmp": ["1.35"]})
         for row, rated in (("1.4V (DDR5-6400 CL32 XMP/EXPO); 1.1V JEDEC DDR5-4800 CL40", 1.4),
                            ("1.35 XMP", 1.35)):
@@ -783,6 +789,7 @@ class PortEvidenceTests(unittest.TestCase):
         facts = parse_detail_specs("motherboard", {"חיבורי תצוגה": raw})
         video = facts["onboard_video"][0]
         self.assertEqual(video.value, "2 x DisplayPort | HDMI 2.1 | 1 x USB Type-C (DisplayPort Alt Mode)")
+        assert video.evidence is not None
         self.assertEqual(video.evidence["raw"], raw)
         for a, b in (("2 x HDMI | DisplayPort", "DisplayPort | HDMI"),
                      ("2 x HDMI | DisplayPort", "HDMI | HDMI | DisplayPort"),
@@ -816,6 +823,7 @@ class SourceScopeTests(unittest.TestCase):
                 self.assertNotIn("color", resolved)
                 claim = resolved["max_gpu_length_mm"][0]
                 self.assertEqual(claim.value, 410)
+                assert claim.evidence is not None
                 self.assertEqual(claim.evidence["match_method"], "exact_key")
                 self.assertEqual(claim.evidence["scope"], "shared_variants")
                 self.assertEqual(claim.evidence["unit"], "mm")
@@ -842,6 +850,7 @@ class SourceScopeTests(unittest.TestCase):
                 with patch.dict(resolution.RULE_MODES, {"manufacturer_case_clearance": "enabled"}):
                     result = resolution.case_clearance_resolution("case", "max_gpu_length_mm",
                                                                   410, "manufacturer", odds)
+                    assert result is not None
                     self.assertEqual(result["state"], "auto_resolved")
                     wrong = copy.deepcopy(odds)
                     wrong[0]["kept"]["evidence"].pop("label")
@@ -1124,7 +1133,9 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(result.specs["m2_slots"], ["3"])
         self.assertEqual(result.sources["m2_slots"], "vendor")
         self.assertEqual(len(result.invalid), 2)
-        self.assertIn("m.2: 3 חריצים", good["m2_slots"][0].evidence["raw"])
+        evidence = good["m2_slots"][0].evidence
+        assert evidence is not None
+        self.assertIn("m.2: 3 חריצים", evidence["raw"])
         self.assertEqual(to_attributes("motherboard", result.specs)["m2_slots"], 3)
         self.assertNotIn("m2_slots", to_attributes("motherboard", {"m2_slots": ["PCIe 4.0 x4"]}))
         product = self.board(slots=result.specs["m2_slots"])

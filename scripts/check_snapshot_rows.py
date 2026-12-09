@@ -29,13 +29,15 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+from io import TextIOWrapper
 import tempfile
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+if isinstance(sys.stdout, TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from scraper import build_price_history  # noqa: E402
 from scraper.matching import (  # noqa: E402

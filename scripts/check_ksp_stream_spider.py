@@ -19,6 +19,7 @@ from scrapy.exceptions import CloseSpider
 from scraper.spiders.ksp_stream import KspStreamSpider
 from scraper.spiders.ksp_stream import load_category_routes
 from scraper.spiders.ksp import CATEGORIES, CLIENT_HINTS, IMPERSONATE, KspSpider, USER_AGENT
+from scraper.items import ListingItem
 from tempfile import TemporaryDirectory
 
 FIXTURE = ROOT / "scraper/fixtures/ksp/cpu_stream.json"
@@ -90,7 +91,9 @@ def main():
         bms = deepcopy(fixture["prices"])
         first_uin = str(listing["data"]["result"]["items"][0]["uin"])
         bms["data"]["result"][first_uin]["price"] = 351
-        rows = list(spider.parse_stream_prices(response(price_request[0], [("partial", bms), ("done", fixture["done"])]), **price_request[0].cb_kwargs))
+        outputs = list(spider.parse_stream_prices(response(price_request[0], [("partial", bms), ("done", fixture["done"])]), **price_request[0].cb_kwargs))
+        rows = [row for row in outputs if isinstance(row, ListingItem)]
+        assert len(rows) == len(outputs), "unexpected request after the final price batch"
         assert len(rows) == 12
         assert rows[0]["vendor_sku"] == first_uin
         assert rows[0]["price_ils"] == 351, "live regular price not used"

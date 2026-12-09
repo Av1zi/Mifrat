@@ -57,7 +57,11 @@ def main():
     equal("follows response page", data["next"], 2)
     equal("uin differs from printed SKU", (data["items"][0]["uin"], data["items"][0]["uinsql"]), (505073, "445612"))
     spider = KspSpider()
-    rows = [dict(spider._map_item(item, "cpu")) for item in data["items"]]
+    rows = []
+    for item in data["items"]:
+        row = spider._map_item(item, "cpu")
+        assert row is not None, "expected the saved listing to map"
+        rows.append(row)
     equal("real listing mapper reused", len(rows), 12)
     equal("identity stays uin", rows[0]["vendor_sku"], "505073")
     equal("price from feed", rows[0]["price_ils"], 349)

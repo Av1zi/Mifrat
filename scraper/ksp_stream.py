@@ -205,7 +205,7 @@ def shape_summary(value, depth: int = 0) -> dict:
     helper. Arbitrary dictionary keys can themselves contain credentials;
     never copy them, product ids, text or header values into diagnostics.
     """
-    summary = {"type": _shape_type(value)}
+    summary: dict[str, object] = {"type": _shape_type(value)}
     if depth >= MAX_SHAPE_DEPTH:
         return {**summary, "truncated": True}
     if isinstance(value, str):

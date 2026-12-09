@@ -167,8 +167,9 @@ class TmsEilatSpider(TmsSpider):
                                    and stock_by_code[code] != cached[code] for code in shared)
         metrics["direct_unknown"] = sum(stock_by_code.get(code) is None for code in shared)
         if metrics["disagreed"]:
-            if getattr(self, "crawler", None) is not None:
-                self.crawler.stats.inc_value("tms/stock_disagreements", metrics["disagreed"])
+            crawler = getattr(self, "crawler", None)
+            if crawler is not None and crawler.stats is not None:
+                crawler.stats.inc_value("tms/stock_disagreements", metrics["disagreed"])
             self._reuse = False
             if self._reused_pages:
                 # Earlier reused results no longer have sufficient evidence

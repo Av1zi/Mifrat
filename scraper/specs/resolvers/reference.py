@@ -755,6 +755,7 @@ def reference_facts(category: str | None, row: dict,
     'Antec CSK' row turned a white unit black).
     """
     exact = method == "exact-name"
+    variant_fields = _FUZZY_VARIANT_FIELDS | _FUZZY_CATEGORY_FIELDS.get(category or "", frozenset())
     facts: dict[str, list[Fact]] = {}
     for key, value in (row.get("specs") or {}).items():
         field = schema.field_map(category).get(key) or schema.field_for_key(category, key)
@@ -764,7 +765,6 @@ def reference_facts(category: str | None, row: dict,
             typed = coerce(field, value, category)
         except InvalidValue:
             continue
-        variant_fields = _FUZZY_VARIANT_FIELDS | _FUZZY_CATEGORY_FIELDS.get(category, frozenset())
         tier = (TIER_REFERENCE if exact or field.name not in variant_fields
                 else TIER_REFERENCE_FUZZY)
         add_fact(facts, field.name, Fact(value=typed, tier=tier,

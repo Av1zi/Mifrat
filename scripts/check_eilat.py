@@ -27,7 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[attr-defined]
+if isinstance(sys.stdout, io.TextIOWrapper):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 from scrapy.http import HtmlResponse, Request  # noqa: E402
 
@@ -245,7 +246,7 @@ def check_inline() -> None:
     from scraper.normalize_and_match import _attach_eilat
     now = datetime(2026, 11, 21, 4, tzinfo=timezone.utc)
 
-    def regular(price=847, available=True, stale=False):
+    def regular(price: int | str | None = 847, available: bool | None = True, stale=False):
         e = listing("ksp", "123", 1000)
         e.update(scraped_at="2026-11-21T01:00:00+00:00", stale=stale)
         e["vendor_meta"] = {"eilat": {"price_ils": price, "available": available}}

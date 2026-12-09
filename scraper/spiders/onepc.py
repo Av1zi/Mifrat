@@ -279,11 +279,12 @@ class OnePcSpider(scrapy.Spider):
         )
 
     def closed(self, reason):
-        self.crawler.stats.set_value("crawl/expected_sections", len(SLOTS) + len(CAT_PAGES))
-        self.crawler.stats.set_value("crawl/completed_sections",
-                                     len(self._completed_slots) + len(self._completed_categories))
+        stats = self.crawler.stats
+        assert stats is not None  # Scrapy attaches the collector before opening the spider.
+        stats.set_value("crawl/expected_sections", len(SLOTS) + len(CAT_PAGES))
+        stats.set_value("crawl/completed_sections", len(self._completed_slots) + len(self._completed_categories))
         if self._completed_slots != SLOTS.keys() or self._completed_categories != CAT_PAGES.keys():
-            self.crawler.stats.set_value("crawl/incomplete", True)
+            stats.set_value("crawl/incomplete", True)
 
     def _record_page(self, section, listings):
         if any(item is None for item in listings):

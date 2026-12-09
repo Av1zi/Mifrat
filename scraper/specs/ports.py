@@ -48,19 +48,22 @@ def video_outputs(text: str) -> list[str]:
 
 def same_port_list(field: str, left: str, right: str) -> bool:
     """Reorder complete lists while retaining counts, speeds and port roles."""
-    if field == "onboard_video":
-        def canonical(part):
+    def canonical(part: str) -> str | None:
+        if field == "onboard_video":
             match = _VIDEO.fullmatch(part)
             if match:
                 return _video_label(match).casefold()
             return part if _USB_VIDEO.fullmatch(part) else None
-    else:
-        def canonical(part):
-            return part if _EXPANSION.fullmatch(part) else None
+        return part if _EXPANSION.fullmatch(part) else None
 
-    def signature(value):
-        ports = [canonical(" ".join(part.casefold().split())) for part in value.split("|")]
-        return sorted(ports) if ports and all(ports) else None
+    def signature(value: str) -> list[str] | None:
+        ports = []
+        for part in value.split("|"):
+            port = canonical(" ".join(part.casefold().split()))
+            if not port:
+                return None
+            ports.append(port)
+        return sorted(ports)
 
     first = signature(left)
     return first is not None and first == signature(right)
@@ -78,6 +81,5 @@ def gpu_bus(text: str) -> str | None:
     host, card = _HOST.search(text), _CARD.search(text)
     if host and card:
         return f"Host {host[0]} | Internal {card[0]}"
-    if host or card:
-        return (host or card)[0]
-    return None
+    match = host or card
+    return match[0] if match else None

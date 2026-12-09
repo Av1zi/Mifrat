@@ -345,16 +345,18 @@ class TmsSpider(scrapy.Spider):
             self._validation_failure = f"{category} page {number} {reason}"
 
     def closed(self, reason):
+        stats = self.crawler.stats
+        assert stats is not None  # Scrapy attaches the collector before opening the spider.
         missing = self._expected_pages - self._parsed_pages
         if missing:
             self._reject_page(min(missing), "page_not_parsed")
         complete = bool(self._expected_pages) and self._expected_pages == self._parsed_pages and not self._incomplete
-        self.crawler.stats.set_value("tms/expected_pages", len(self._expected_pages))
-        self.crawler.stats.set_value("tms/parsed_pages", len(self._parsed_pages))
+        stats.set_value("tms/expected_pages", len(self._expected_pages))
+        stats.set_value("tms/parsed_pages", len(self._parsed_pages))
         if not complete:
-            self.crawler.stats.set_value("crawl/incomplete", True)
+            stats.set_value("crawl/incomplete", True)
         if self._validation_failure:
-            self.crawler.stats.set_value("tms/validation_failure", self._validation_failure)
+            stats.set_value("tms/validation_failure", self._validation_failure)
 
     async def parse(self, response, category_guess, expected_page):
         self._check_block(response)
@@ -378,6 +380,8 @@ class TmsSpider(scrapy.Spider):
                 pending = output.meta["pending"]
                 try:
                     engine = self.crawler.engine
+                    if engine is None:
+                        raise RuntimeError("Scrapy download engine is unavailable")
                     if hasattr(engine, "download_async"):
                         stock_response = await engine.download_async(output)
                     else:
@@ -478,10 +482,13 @@ class TmsSpider(scrapy.Spider):
             )
             if self.region == "eilat":
                 item["channel"] = "eilat"
+            vendor_meta = {}
             if self._run_id:
-                item["vendor_meta"] = {"tms_run": self._run_id}
+                vendor_meta["tms_run"] = self._run_id
             if category == INTEL_GPU_CATEGORY:
-                item.setdefault("vendor_meta", {})["tms_category_path"] = category
+                vendor_meta["tms_category_path"] = category
+            if vendor_meta:
+                item["vendor_meta"] = vendor_meta
             if price_promo_ils is not None:
                 item["price_promo_ils"] = price_promo_ils
                 item["promo_kind"] = "tms-new-pc"

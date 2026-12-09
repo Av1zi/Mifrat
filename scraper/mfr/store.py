@@ -230,5 +230,5 @@ def facts_from(index: dict, category: str | None, brand: str | None, part_number
                           "complete": True,
                           **({"label": shared["label"], "raw": shared["raw"],
                               "scope": "shared_variants", "variants": scope["keys"]}
-                             if shared else {})}))
+                             if scope and shared else {})}))
     return facts

@@ -2484,8 +2484,9 @@ def flag_title_axis_conflicts(products: list[dict],
                             if identity.title_values_conflict(axis, values[i][axis], values[j][axis])]
                 unstated = identity.TITLE_AXIS_DEFAULTS
                 for axis in axes:
-                    clash.setdefault(axis, set()).update(
-                        (values[i].get(axis, unstated.get(axis)), values[j].get(axis, unstated.get(axis))))
+                    axis_values = (values[i].get(axis, unstated.get(axis)),
+                                   values[j].get(axis, unstated.get(axis)))
+                    clash.setdefault(axis, set()).update(value for value in axis_values if value is not None)
         if not clash:
             continue
         conflicts = {axis: sorted(found) for axis, found in sorted(clash.items())}
@@ -6053,9 +6054,9 @@ def match_listings(
         for key in keys:
             _identity_keys.setdefault(key, []).append(listing_key)
 
-    for keys in _identity_keys.values():
-        for other in keys[1:]:
-            _union(keys[0], other)
+    for listing_keys in _identity_keys.values():
+        for other in listing_keys[1:]:
+            _union(listing_keys[0], other)
 
     _components: dict[str, list[dict]] = {}
     for listing_key in _parent:
@@ -6519,8 +6520,7 @@ def match_listings(
             # A vendor's model text is not stable ("O11 Dynamic V2" vs "O11
             # Dynamic V2 Tower Case"), so a product can carry more than one
             # code. Every code it carries is a way to meet its identity.
-            _codes = {identity.model_code(_category, e) for e in _members}
-            _codes.discard(None)
+            _codes = {code for e in _members if (code := identity.model_code(_category, e)) is not None}
             _targets = sorted({
                 target
                 for code in _codes
@@ -6626,12 +6626,12 @@ def match_listings(
             _lk_cat_eans[enriched["listing_key"]] = {f"{category}|{e}" for e in eans}
 
     _ean_to_pids: dict[str, list[str]] = {}
-    for _lk, keys in _lk_cat_eans.items():
+    for _lk, ean_keys in _lk_cat_eans.items():
         _pid = assignments.get(_lk)
         if not _pid:
             continue
-        for key in keys:
-            bucket = _ean_to_pids.setdefault(key, [])
+        for ean_key in ean_keys:
+            bucket = _ean_to_pids.setdefault(ean_key, [])
             if _pid not in bucket:
                 bucket.append(_pid)
 
@@ -6783,7 +6783,7 @@ def match_listings(
         def _has_consistent_package_title(listing: dict) -> bool:
             if listing.get("packaging_basis") != "title":
                 return False
-            stated = listing_title_packaging(listing.get("title_raw"))
+            stated = listing_title_packaging(listing.get("title_raw") or "")
             return all(part_number_packaging(listing.get(key)) in (None, stated)
                        for key in ("mpn", "vendor_sku"))
 
@@ -7176,8 +7176,7 @@ def collapse_vendor_twins(offers: list[dict], category) -> None:
         codes: dict[str, set[str]] = {}
         for offer in olist:
             code = _offer_code(offer)
-            kind = code and identity._code_kind(code, category)
-            if kind:
+            if code and (kind := identity._code_kind(code, category)):
                 codes.setdefault(kind, set()).add(code)
         if any(len(found) > 1 for found in codes.values()):
             continue
@@ -7234,8 +7233,9 @@ def find_cross_product_twin_cases(products: list[dict]) -> list[dict]:
     cases: list[dict] = []
     seen: set[frozenset] = set()
     for key in sorted(keyed, key=lambda k: (k[0], k[1], str(k[2]))):
-        members = keyed[key] + plain_twins.get(key, [])
-        pids = {p.get("product_id") for p, _ in members}
+        members = [(product, offer) for product, offer in keyed[key] + plain_twins.get(key, [])
+                   if product.get("product_id")]
+        pids = sorted({product["product_id"] for product, _ in members})
         if len(pids) < 2:
             continue
         listing_keys = frozenset(o.get("listing_key") for _, o in members)
@@ -7244,8 +7244,8 @@ def find_cross_product_twin_cases(products: list[dict]) -> list[dict]:
         seen.add(listing_keys)
         cases.append({
             "kind": "duplicate_vendor",
-            "product_id": sorted(pids)[0],
-            "product_ids": sorted(pids),
+            "product_id": pids[0],
+            "product_ids": pids,
             "category": members[0][0].get("category"),
             "vendor": key[0],
             "reason": f"same vendor, same {key[1]} without decoration, {len(pids)} products",

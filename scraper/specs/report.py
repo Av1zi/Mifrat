@@ -271,7 +271,7 @@ def _retailer_claim(fact: dict) -> str:
     return ""
 
 
-def _audit_reason(category: str, field: str, conflict: dict, field_conflicts: list[dict], final_value, final_source,
+def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
                   *, review_required: bool) -> str | None:
     """Identify comparisons that add no unresolved claim to the review queue."""
     kept, dropped = conflict.get("kept"), conflict.get("dropped")
@@ -321,7 +321,7 @@ def _audit_reason(category: str, field: str, conflict: dict, field_conflicts: li
     if len(retailers - {""}) > 1:
         return None  # Corroborating vendor tables can expose a bad source link.
     proof = kept.get("evidence")
-    metric = schema.field_map(category).get(field)
+    metric = schema.field_map(category).get(field) if field is not None else None
     if (isinstance(proof, dict) and metric is not None and proof.get("complete") is True
             and proof.get("match_method") in {"exact_key", "barcode"}
             and proof.get("matched_key") and isinstance(proof.get("sku_keys"), (tuple, list))

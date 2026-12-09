@@ -517,7 +517,7 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     # Same rule as the site build: a dismissal follows its product's pid alias.
     out["qa_dismissed keys with no case"] = stale_dismissals(
         _read(MATCHING / "qa_dismissed.json", {}) or {},
-        qa.get("cases") or [], catalog.get("pid_aliases"))
+        (qa or {}).get("cases") or [], catalog.get("pid_aliases"))
 
     images = [(_image_vendor_key(e.get("vendor_id")), str(e.get("image_url") or ""))
               for e in catalog.get("listings") or []]

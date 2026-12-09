@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scrapy import Request, signals
-from scrapy.crawler import CrawlerProcess
+from scrapy.crawler import Crawler, CrawlerProcess
 from scrapy.exceptions import IgnoreRequest
 from scrapy.http import HtmlResponse, TextResponse
 
@@ -75,15 +75,21 @@ class FixtureTransport:
 
 class FixtureTms(TmsSpider):
     custom_settings = {
-        **TmsSpider.custom_settings,
+        **(TmsSpider.custom_settings or {}),
         "DOWNLOADER_MIDDLEWARES": {"__main__.FixtureTransport": 940},
         "ROBOTSTXT_OBEY": False, "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False,
         "TELNETCONSOLE_ENABLED": False, "LOG_LEVEL": "ERROR",
     }
 
+    def __init__(self, *, category: str, gpu_route: str = "", gpu_status: int | None = None, **kwargs):
+        super().__init__(**kwargs)
+        self.category = category
+        self.gpu_route = gpu_route
+        self.gpu_status = gpu_status
+
     def start_requests(self):
         yield self._category_request(f"https://tms.co.il/{self.category}", "cpu")
-        if hasattr(self, "gpu_status"):
+        if self.gpu_status is not None:
             request = self._category_request(f"https://tms.co.il/{self.gpu_route}", "gpu")
             request.meta["fixture_status"] = self.gpu_status
             yield request
@@ -175,14 +181,16 @@ class ReuseTests(unittest.TestCase):
             items.append(item)
 
         good.signals.connect(record, signal=signals.item_scraped, weak=False)
-        process.crawl(good, category="unique")
-        process.crawl(repeated, category="repeat")
-        process.crawl(lost, category="lost")
-        process.crawl(wrong_mode, category="wrong-mode")
         with tempfile.TemporaryDirectory() as tmp:
+            feed = Path(tmp) / "tms_test.jsonl"
+            good.settings.set("FEEDS", {str(feed): {"format": "jsonlines"}})
+            process.crawl(good, category="unique")
+            process.crawl(repeated, category="repeat")
+            process.crawl(lost, category="lost")
+            process.crawl(wrong_mode, category="wrong-mode")
             for route, status, baseline, expected in cases:
                 prior = Path(tmp) / f"{Path(route).name}-{status}-{baseline}_test.jsonl"
-                row = {"vendor_id": "tms", "url": "https://tms.co.il/p/fixture"}
+                row: dict[str, object] = {"vendor_id": "tms", "url": "https://tms.co.il/p/fixture"}
                 if baseline == "tagged":
                     row["vendor_meta"] = {"tms_category_path": "/intel-video-cards"}
                 elif baseline == "legacy":
@@ -193,19 +201,27 @@ class ReuseTests(unittest.TestCase):
                 process.crawl(probe, category="unique", gpu_route=route, gpu_status=status,
                               prior_snapshot=prior if baseline != "none" else None)
             process.start(install_signal_handlers=False)
+            exported = [json.loads(line) for line in feed.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual({item["vendor_sku"] for item in exported}, {"FIRST", "SECOND"})
         self.assertEqual({item["vendor_sku"] for item in items}, {"FIRST", "SECOND"})
         self.assertTrue(all(item["in_stock"] is None for item in items))
-        self.assertEqual(good.stats.get_value("downloader/request_method_count/POST"), 2)
-        self.assertEqual(outcome(good.stats.get_stats(), len(items)), "ok")
-        self.assertEqual(outcome(repeated.stats.get_stats(), 1), "partial")
-        self.assertEqual(outcome(lost.stats.get_stats(), 1), "partial")
-        self.assertEqual(repeated.stats.get_value("tms/validation_failure"),
+        good_stats, repeated_stats, lost_stats, wrong_mode_stats = (
+            crawler.stats for crawler in (good, repeated, lost, wrong_mode)
+        )
+        assert good_stats is not None and repeated_stats is not None
+        assert lost_stats is not None and wrong_mode_stats is not None
+        self.assertEqual(good_stats.get_value("downloader/request_method_count/POST"), 2)
+        self.assertEqual(outcome(good_stats.get_stats(), len(items)), "ok")
+        self.assertEqual(outcome(repeated_stats.get_stats(), 1), "partial")
+        self.assertEqual(outcome(lost_stats.get_stats(), 1), "partial")
+        self.assertEqual(repeated_stats.get_value("tms/validation_failure"),
                          "/repeat page 2 repeated_product_cards")
-        self.assertEqual(lost.stats.get_value("tms/validation_failure"),
+        self.assertEqual(lost_stats.get_value("tms/validation_failure"),
                          "/lost page 2 page_not_parsed")
-        self.assertEqual(outcome(wrong_mode.stats.get_stats(), 0), "partial")
+        self.assertEqual(outcome(wrong_mode_stats.get_stats(), 0), "partial")
         for route, status, baseline, expected, probe in probe_runs:
             with self.subTest(route=route, status=status, baseline=baseline):
+                assert probe.stats is not None
                 stats = probe.stats.get_stats()
                 self.assertEqual(stats["item_scraped_count"], 3 if status == 200 else 2)
                 self.assertEqual(outcome(stats, stats["item_scraped_count"]), expected)
@@ -239,7 +255,7 @@ class ReuseTests(unittest.TestCase):
             "Code": "region_only", "AvailabilityStatus": "out_of_stock",
             "BranchAvailability": [{"name": "אילת", "inStock": True}],
         }])))
-        self.assertEqual(tms_lookup_counts(items), {
+        self.assertEqual(tms_lookup_counts([dict(item) for item in items]), {
             "codes_reused": 0, "codes_requested": 3, "posts_avoided": 0, "posts_planned": 1,
             "eligible_posts": 0, "control_posts": 0, "compared": 0, "disagreed": 0, "direct_unknown": 2,
         })
@@ -262,7 +278,9 @@ class ReuseTests(unittest.TestCase):
         })
 
     def test_control_disagreement_invalidates_a_run_that_already_reused_stock(self):
-        spider = TmsEilatSpider()
+        crawler = Crawler(TmsEilatSpider)
+        spider = TmsEilatSpider.from_crawler(crawler)
+        self.assertIsNone(crawler.stats)
         now = datetime.now(timezone.utc)
         spider._regular_stock = {"A": (True, now, "A"), "B": (True, now, "B")}
         spider._reuse = True
