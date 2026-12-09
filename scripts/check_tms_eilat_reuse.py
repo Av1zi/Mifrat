@@ -12,6 +12,7 @@ from scrapy import Request, signals
 from scrapy.crawler import Crawler, CrawlerProcess
 from scrapy.exceptions import IgnoreRequest
 from scrapy.http import HtmlResponse, TextResponse
+from scrapy.statscollectors import MemoryStatsCollector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -280,7 +281,8 @@ class ReuseTests(unittest.TestCase):
     def test_control_disagreement_invalidates_a_run_that_already_reused_stock(self):
         crawler = Crawler(TmsEilatSpider)
         spider = TmsEilatSpider.from_crawler(crawler)
-        self.assertIsNone(crawler.stats)
+        stats = MemoryStatsCollector(crawler)
+        crawler.stats = stats
         now = datetime.now(timezone.utc)
         spider._regular_stock = {"A": (True, now, "A"), "B": (True, now, "B")}
         spider._reuse = True
@@ -298,6 +300,7 @@ class ReuseTests(unittest.TestCase):
         self.assertIs(direct["in_stock"], False)
         self.assertTrue(spider._incomplete)
         self.assertFalse(spider._reuse)
+        self.assertEqual(stats.get_value("tms/stock_disagreements"), 1)
 
     def test_loader_uses_only_recent_explicit_unambiguous_same_night_stock(self):
         night = "2026-12-03"

@@ -81,19 +81,19 @@ def main() -> int:
             crawler, spider = make_crawler(cls)
             engine = Engine()
             middleware = StopOnBlockMiddleware(crawler)
-            with patch.object(crawler, "engine", engine):
-                for url in ("https://ksp.co.il/robots.txt", "https://ksp.co.il/m_action/api/category/2?page=1"):
-                    request = Request(url)
-                    try:
-                        middleware.process_response(request, Response(url, status=status, request=request))
-                        failures.append(f"{cls.name} HTTP {status} was not rejected")
-                    except IgnoreRequest:
-                        pass
-                    try:
-                        middleware.process_request(Request("https://ksp.co.il/next"))
-                        failures.append(f"{cls.name} allowed a request after a block")
-                    except IgnoreRequest:
-                        pass
+            crawler.engine = engine
+            for url in ("https://ksp.co.il/robots.txt", "https://ksp.co.il/m_action/api/category/2?page=1"):
+                request = Request(url)
+                try:
+                    middleware.process_response(request, Response(url, status=status, request=request))
+                    failures.append(f"{cls.name} HTTP {status} was not rejected")
+                except IgnoreRequest:
+                    pass
+                try:
+                    middleware.process_request(Request("https://ksp.co.il/next"))
+                    failures.append(f"{cls.name} allowed a request after a block")
+                except IgnoreRequest:
+                    pass
             stats = crawler.stats
             assert stats is not None
             if not engine.closed or not stats.get_value("crawl/blocked"):
