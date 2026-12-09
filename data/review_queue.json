@@ -1034,6 +1034,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
+    "category": "gpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:183298",
+        "vendor_sku": "R9070XTGAMINGOC16GD",
+        "title": "כרטיס מסך Gigabyte Radeon™ RX 9070 XT GAMING OC 16G",
+        "price": 5206
+      },
+      {
+        "listing_key": "1pc:183308",
+        "vendor_sku": "R9070XTGAMINGOC16",
+        "title": "כרטיס מסך Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING-OC-16GD",
+        "price": 5304,
+        "alias_of": "1pc:183298"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:gpu:16gb-1xhdmi-3xdp-5070ti-epic-fan-gddr7-gpu-overclocked-rgb-rtx-triple-x-16gb",
     "category": "gpu",
     "vendor": "yahav",
@@ -2043,6 +2065,93 @@
     "manufacturer_pn": [
       "TULONGW360W"
     ]
+  },
+  {
+    "kind": "identity_merge",
+    "category": "aio",
+    "product_id": "model:aio:coreliquid-e240-light-mag-mystic-240mm-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:169966",
+        "vendor": "1pc",
+        "vendor_sku": "169966",
+        "title": "קירור נוזלי למעבד MSI MAG CORELIQUID E240 לבן",
+        "price": 340
+      },
+      {
+        "listing_key": "yahav:10016",
+        "vendor": "yahav",
+        "vendor_sku": "10016",
+        "title": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E240 White 240mm ARGB Mystic Light 75.04CFM",
+        "price": 450
+      }
+    ],
+    "model_code": "coreliquid-e240-light-mag-mystic"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "aio",
+    "product_id": "model:aio:coreliquid-e360-mag-360mm-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:163231",
+        "vendor": "1pc",
+        "vendor_sku": "163231",
+        "title": "קירור נוזלי למעבד MSI MAG CORELIQUID E360 לבן",
+        "price": 413
+      },
+      {
+        "listing_key": "yahav:9643",
+        "vendor": "yahav",
+        "vendor_sku": "9643",
+        "title": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E360 White 360mm ARGB LGA1700 Mystic Light 78.4CFM",
+        "price": 650
+      }
+    ],
+    "model_code": "coreliquid-e360-mag"
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
+    "product_id": "model:aio:coreliquid-e360-mag-360mm-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:163231",
+        "vendor": "1pc",
+        "vendor_sku": "163231",
+        "title": "קירור נוזלי למעבד MSI MAG CORELIQUID E360 לבן",
+        "price": 413
+      },
+      {
+        "listing_key": "yahav:9643",
+        "vendor": "yahav",
+        "vendor_sku": "9643",
+        "title": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E360 White 360mm ARGB LGA1700 Mystic Light 78.4CFM",
+        "price": 650
+      }
+    ],
+    "model_code": "coreliquid-e360-mag",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
+    "product_id": "model:aio:coreliquid-e360-mag-360mm",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:151938",
+        "vendor": "1pc",
+        "vendor_sku": "151938",
+        "title": "קירור נוזלי למעבד MSI MAG CORELIQUID E360",
+        "price": 407
+      }
+    ],
+    "model_code": "coreliquid-e360-mag",
+    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -8114,6 +8223,51 @@
     ]
   },
   {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:175452",
+        "vendor": "1pc",
+        "vendor_sku": "CMH32GX5M2E6000Z36W",
+        "title": "זיכרון למחשב Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL36 CMH32GX5M2E6000Z36W",
+        "price": 2703
+      },
+      {
+        "listing_key": "tms:CMH32GX5M2E6000Z36W",
+        "vendor": "tms",
+        "vendor_sku": "CMH32GX5M2E6000Z36W",
+        "title": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL36 White EXPO/XMP 3.0",
+        "price": 2638
+      }
+    ],
+    "model_code": "rgb-vengeance",
+    "manufacturer_pn": [
+      "CMH32GX5M2E6000Z36W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:214272",
+        "vendor": "1pc",
+        "vendor_sku": "CMH32GX5M2E6000C36W",
+        "title": "זיכרון CORSAIR Vengeance RGB DDR5 32GB (2x16GB) 6000 CL36 בצבע לבן",
+        "price": 2391
+      }
+    ],
+    "model_code": "rgb-vengeance",
+    "manufacturer_pn": [
+      "CMH32GX5M2E6000C36W"
+    ]
+  },
+  {
     "kind": "identity_merge",
     "category": "motherboard",
     "product_id": "model:motherboard:230h-d4-modt-wifi-microatx",
@@ -8239,6 +8393,29 @@
     "manufacturer_pn": [
       "90MB1CX0M0EAY0"
     ]
+  },
+  {
+    "kind": "identity_merge",
+    "category": "motherboard",
+    "product_id": "model:motherboard:am5-b-b840m-pro-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:211711",
+        "vendor": "1pc",
+        "vendor_sku": "211711",
+        "title": "לוח אם MSI PRO B840M-B AM5",
+        "price": 464
+      },
+      {
+        "listing_key": "ivory:162085",
+        "vendor": "ivory",
+        "vendor_sku": "4711377360166",
+        "title": "לוח אם MSI PRO B840M-B mATX AM5 AMD",
+        "price": 530
+      }
+    ],
+    "model_code": "am5-b-b840m-pro"
   },
   {
     "kind": "variant_conflict",
@@ -9929,7 +10106,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1002
+        "price": 1008
       },
       {
         "listing_key": "tms:49353",
@@ -9978,7 +10155,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2422
+        "price": 2436
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -15252,7 +15429,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5070EAGLEOCICE12GD",
         "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
-        "price": 4494
+        "price": 4557
       },
       {
         "listing_key": "tms:N5070EAGLEOCICE12GD",
@@ -15285,7 +15462,7 @@
         "vendor": "1pc",
         "vendor_sku": "N5070EAGLEOC12GD",
         "title": "כרטיס מסך Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
-        "price": 4325
+        "price": 4417
       },
       {
         "listing_key": "tms:N5070EAGLEOC12GD",
@@ -15305,6 +15482,79 @@
     "model_code": "12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff",
     "manufacturer_pn": [
       "N5070EAGLEOC12GD"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:183298",
+        "vendor": "1pc",
+        "vendor_sku": "R9070XTGAMINGOC16GD",
+        "title": "כרטיס מסך Gigabyte Radeon™ RX 9070 XT GAMING OC 16G",
+        "price": 5206
+      },
+      {
+        "listing_key": "1pc:183308",
+        "vendor": "1pc",
+        "vendor_sku": "R9070XTGAMINGOC16",
+        "title": "כרטיס מסך Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING-OC-16GD",
+        "price": 5304
+      },
+      {
+        "listing_key": "tms:R9070XTGAMINGOC16",
+        "vendor": "tms",
+        "vendor_sku": "R9070XTGAMINGOC16",
+        "title": "Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING OC-16GD",
+        "price": 5144
+      },
+      {
+        "listing_key": "yahav:10446",
+        "vendor": "yahav",
+        "vendor_sku": "GV-R9070XTGAMING-OC-16GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9070XT GAMING OC 16GB GDDR6 2xHDMI 2xDP",
+        "price": 4490
+      }
+    ],
+    "model_code": "16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt",
+    "manufacturer_pn": [
+      "R9070XTGAMINGOC16GD"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "gpu",
+    "product_id": "model:gpu:16g-9070-gaming-ice-oc-radeon-rx-xt-16gb",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:209978",
+        "vendor": "1pc",
+        "vendor_sku": "R907XGAMINGOCICE16GD",
+        "title": "כרטיס מסך Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G",
+        "price": 5256
+      },
+      {
+        "listing_key": "tms:R907XGAMINGOCICE16GD",
+        "vendor": "tms",
+        "vendor_sku": "R907XGAMINGOCICE16GD",
+        "title": "Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G",
+        "price": 5144
+      },
+      {
+        "listing_key": "yahav:11421",
+        "vendor": "yahav",
+        "vendor_sku": "R907XGAMINGOCICE16GD",
+        "title": "כרטיס מסך חברת Gigabyte דגם AMD Radeon RX 9070XT GAMING OC ICE White GDDR6 1xHDMI 3xDP בצבע לבן",
+        "price": 4790
+      }
+    ],
+    "model_code": "16g-9070-gaming-ice-oc-radeon-rx-xt",
+    "manufacturer_pn": [
+      "R907XGAMINGOCICE16GD"
     ]
   },
   {

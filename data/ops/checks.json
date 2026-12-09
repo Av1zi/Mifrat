@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T22:13:42+00:00",
+ "generated_at": "2026-12-09T23:33:31+00:00",
  "night": "2026-12-10",
  "suite": "publish",
  "escalate_nights": 3,
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 1.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.0,
+   "seconds": 2.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.0,
+   "seconds": 2.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP delayed recovery and captured routes",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.9,
+   "seconds": 4.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -243,7 +243,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 10.2,
+   "seconds": 9.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 1.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.4,
+   "seconds": 2.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.7,
+   "seconds": 3.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "Spec golden fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 15.0,
+   "seconds": 15.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 43.5,
+   "seconds": 42.8,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 2,
-   "detail": "...erboard:ax-b650-gaming-v2-x-atx changes no output on model:motherboard:ax-b650-gaming-v2-x-atx (fields ['memory_max_gb']: [256])\n  [fail] override model:motherboard:b760m-bomber-wifi-microatx changes no output on model:motherboard:b760m-bomber-wifi-microatx (fields ['memory_max_gb']: [128])\n  [fail] override model:motherboard:ddr4-e-h610m-pro-microatx changes no output on model:motherboard:ddr4-e-h610m-pro-microatx (fields ['memory_max_gb']: [64])\n  [fail] override model:motherboard:gaming-h810m-wifi6e-microatx changes no output on model:motherboard:gaming-h810m-wifi6e-microatx (fields ['memory_max_gb']: [128])\n  [fail] override model:motherboard:h610m-k-lga1700-microatx-prime-microatx changes no output on model:motherboard:h610m-k-lga1700-microatx-prime-microatx (fields ['memory_max_gb']: [96])\n  [fail] override model:motherboard:b550m-ds3h-r2-microatx changes no output on model:motherboard:b550m-ds3h-r2-microatx (fields ['memory_max_gb']: [128])\n  [fail] override model:motherboard:e-h610m-pro-microatx changes no output on model:motherboard:e-h610m-pro-microatx (fields ['memory_max_gb']: [96])\n  [fail] qa_dismissed keys with no case: 28 > budget 10\n[check-ledgers] 28 failure(s)"
+   "detail": "...erboard:ax-b650-gaming-v2-x-atx changes no output on model:motherboard:ax-b650-gaming-v2-x-atx (fields ['memory_max_gb']: [256])\n  [fail] override model:motherboard:b760m-bomber-wifi-microatx changes no output on model:motherboard:b760m-bomber-wifi-microatx (fields ['memory_max_gb']: [128])\n  [fail] override model:motherboard:ddr4-e-h610m-pro-microatx changes no output on model:motherboard:ddr4-e-h610m-pro-microatx (fields ['memory_max_gb']: [64])\n  [fail] override model:motherboard:gaming-h810m-wifi6e-microatx changes no output on model:motherboard:gaming-h810m-wifi6e-microatx (fields ['memory_max_gb']: [128])\n  [fail] override model:motherboard:h610m-k-lga1700-microatx-prime-microatx changes no output on model:motherboard:h610m-k-lga1700-microatx-prime-microatx (fields ['memory_max_gb']: [96])\n  [fail] override model:motherboard:b550m-ds3h-r2-microatx changes no output on model:motherboard:b550m-ds3h-r2-microatx (fields ['memory_max_gb']: [128])\n  [fail] override model:motherboard:e-h610m-pro-microatx changes no output on model:motherboard:e-h610m-pro-microatx (fields ['memory_max_gb']: [96])\n  [fail] qa_dismissed keys with no case: 29 > budget 10\n[check-ledgers] 28 failure(s)"
   },
   {
    "name": "backtest",
@@ -606,7 +606,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 6.5,
+   "seconds": 7.3,
    "since": null,
    "nights": 0,
    "detail": ""

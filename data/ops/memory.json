@@ -535,7 +535,7 @@
 "1pc:162817":"model:motherboard:h610i-miniitx",
 "1pc:162831":"model:case:4x120mm-c301g-fans-v2-black",
 "1pc:163190":"storage:msi:spatium-s270-480gb",
-"1pc:163231":"model:aio:coreliquid-e360-lga1700-light-mag-mystic-360mm-white",
+"1pc:163231":"model:aio:coreliquid-e360-mag-360mm-white",
 "1pc:163346":"model:case_fan:18npa-b2dn-coolermaster-fan-masterfan-mf120-mfw-s3-s3-120mm-rgb-black",
 "1pc:163357":"model:case:4x120mm-c301g-fans-v2-white",
 "1pc:163358":"model:case:black-coolermaster-kgnn-masterbox-mesh-s00-td300-td300-black",
@@ -647,7 +647,7 @@
 "1pc:169950":"model:case:3-e3-mesh-mid-talos-tower-wh-white",
 "1pc:169955":"model:case:4-aura-gc2-v2",
 "1pc:169956":"model:case:4-aura-elite-gc2-v2-wh-white",
-"1pc:169966":"model:aio:coreliquid-e240-light-mag-mystic-240mm-white",
+"1pc:169966":"model:aio:coreliquid-e240-light-mag-mystic-240mm-black",
 "1pc:169967":"model:aio:240-chione-e4-240mm",
 "1pc:170318":"model:case_fan:120mm-argb-pwm-120mm-rgb-white",
 "1pc:170320":"model:case_fan:120mm-3000rpm-bearing-coolserver-fdb-120mm-black",
@@ -673,7 +673,7 @@
 "1pc:170906":"mpn:storage:skc3000d4096g",
 "1pc:170914":"model:storage:2-evo-mu-ph2t0s-t5-usb3-2000gb-usb",
 "1pc:170997":"model:memory:1600-dimm-psd38g16002s-signature-so-8gb-1600mhz-sodimm",
-"1pc:171353":"model:cooler_air:410-boreas-e1-120mm",
+"1pc:171353":"model:cooler_air:410-boreas-e1-120mm-black",
 "1pc:171358":"model:aio:aura-gl360-v2-360mm-black",
 "1pc:171359":"model:aio:aura-gl360-v2-wh-360mm-white",
 "1pc:171360":"model:aio:360-chione-e4-wh-360mm-white",
@@ -993,9 +993,9 @@
 "1pc:179932":"mpn:motherboard:4711377286565",
 "1pc:179933":"model:motherboard:b860-p-pro",
 "1pc:179934":"model:motherboard:b860-p-pro-wifi",
-"1pc:179936":"model:case:atlas-e1-white",
+"1pc:179936":"model:case:atlas-e1-wh-white",
 "1pc:179937":"mpn:case:4712960139565",
-"1pc:179938":"model:case:atlas-m1-white",
+"1pc:179938":"model:case:atlas-m1-wh-white",
 "1pc:179939":"model:case:atlas-p1",
 "1pc:179941":"model:case:100r-mag-pano-pz",
 "1pc:179942":"model:case:100r-mag-pano-pz-white",
@@ -1158,7 +1158,7 @@
 "1pc:192581":"model:aio:360-a13-coreliquid-mag-360mm-white",
 "1pc:192583":"model:motherboard:b-core-h810m-pro-ultra-microatx",
 "1pc:192584":"model:gpu:2x-5060-8g-geforce-plus-rtx-ti-ventus-8gb",
-"1pc:192587":"mpn:gpu:4711377303927",
+"1pc:192587":"model:gpu:5070-rtx-12gb",
 "1pc:192589":"mpn:gpu:4711377303965",
 "1pc:192625":"mpn:memory:ax5u6000c3016gclanrsg",
 "1pc:193364":"model:motherboard:b550m-k-prime-microatx",
@@ -1307,7 +1307,7 @@
 "1pc:203128":"model:gpu:16g-3x-5070-oc-rtx-ti-ventus-16gb",
 "1pc:203129":"model:gpu:16g-3x-5080-oc-rtx-shadow-16gb",
 "1pc:203133":"model:gpu:5090-rtx-32gb-black",
-"1pc:203138":"motherboard:1pc:1pc-203138",
+"1pc:203138":"model:motherboard:b850-gaming-pro-wifi6e",
 "1pc:203279":"model:gpu:5090-rtx-32gb",
 "1pc:203359":"model:psu:1-atx3-iii-leadex-1300w",
 "1pc:203361":"model:psu:1-atx3-leadex-titanium-2800w",
@@ -1374,6 +1374,7 @@
 "1pc:204078":"mpn:storage:ct1000t710ssd8",
 "1pc:204115":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black",
 "1pc:204118":"model:storage:0-2280-4-e100-2000gb-pcie4-m22280",
+"1pc:204149":"model:gpu:16g-5080-gaming-oc-rtx-trio-16gb",
 "1pc:204175":"model:motherboard:gaming-h810m-wifi6e-microatx",
 "1pc:204181":"mpn:gpu:4711377341394",
 "1pc:204256":"model:motherboard:b850m-p-pro-wifi-microatx",
@@ -1412,6 +1413,7 @@
 "1pc:205725":"model:memory:0-2x32gb-3-5600-cl36-ripjaws-s5-xmp-64gb-x2-5600mhz-cl36-white",
 "1pc:205726":"model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver",
 "1pc:205729":"mpn:memory:5200j4040a16gx2tz5rs",
+"1pc:205755":"model:motherboard:b850m-gaming-wifi6e-microatx",
 "1pc:205919":"model:psu:1-1-3-5-850sfx-active-pfc-ps-series-sfx-850w-black",
 "1pc:205920":"model:psu:1-1-3-5-ack-750w",
 "1pc:205922":"model:aio:360-ts4-360mm",
@@ -1738,7 +1740,7 @@
 "1pc:210674":"mpn:memory:hmcg66agbsa092n",
 "1pc:211275":"model:motherboard:13650hx-13650hx-d5-d5-modt-modt-wifi-wifi-microatx",
 "1pc:211276":"mpn:motherboard:4711377347594",
-"1pc:211711":"mpn:motherboard:4711377360166",
+"1pc:211711":"model:motherboard:am5-b-b840m-pro-microatx",
 "1pc:211712":"model:motherboard:b-h810m-pro-wifi6e-microatx",
 "1pc:212105":"model:case:vcx300-black",
 "1pc:212106":"model:case:flux-rear-black",
@@ -1812,8 +1814,9 @@
 "1pc:213791":"model:gpu:16gb-9070-gddr6-hellhound-radeon-reva-rx-xt-16gb",
 "1pc:213796":"model:storage:32261-usb-m2",
 "1pc:213828":"model:motherboard:b850-gaming-max-plus-wifi-atx",
-"1pc:213829":"mpn:motherboard:4711377412230",
-"1pc:213830":"mpn:motherboard:4711377406727",
+"1pc:213829":"model:motherboard:evo-pro-s-wifi-x870e-atx",
+"1pc:213830":"model:motherboard:gaming-mag-max-wifi-x870e",
+"1pc:213831":"model:motherboard:mag-max-tomahawk-wifi-x870e",
 "1pc:213833":"model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
 "1pc:213835":"mpn:gpu:4711377301060",
 "1pc:213842":"model:storage:2230-lnmplay001t-play-rnnng-1000gb-nvme-m22230",
@@ -1862,6 +1865,7 @@
 "1pc:214268":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
 "1pc:214270":"mpn:memory:cmh16gx5m2e6000z36",
 "1pc:214271":"mpn:memory:cmh32gx5m2b6000z38",
+"1pc:214272":"model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white-2",
 "1pc:214326":"model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm",
 "1pc:214329":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
 "1pc:214330":"model:case:130r-mag-midi-pano-pz-tower-white",
@@ -2086,7 +2090,7 @@
 "1pc:217051":"model:storage:enterprise-exos-30000gb-sata-35",
 "1pc:217052":"model:storage:enterprise-exos-28000gb-sata-35",
 "1pc:217053":"mpn:storage:st10000ve001",
-"1pc:217056":"model:cooler_air:410wh-boreas-e1-120mm-white",
+"1pc:217056":"model:cooler_air:410-boreas-e1-wh-120mm-white",
 "1pc:217079":"model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280",
 "1pc:217085":"model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
 "1pc:217196":"model:memory:2x16gb-32g-3600-4-cl18-ddr-pro-vengeance-32gb-x2-3600mhz-cl18-rgb-black",
@@ -2387,6 +2391,7 @@
 "1pc:222508":"model:case:atlas-m5-black",
 "1pc:222509":"model:motherboard:a-b550m-pro-microatx",
 "1pc:222511":"model:motherboard:b860m-gaming-plus-wifi6e-microatx",
+"1pc:222512":"model:motherboard:b850m-gaming-wifi-microatx",
 "1pc:222535":"model:storage:m461-spatium-1000gb-pciexpress40",
 "1pc:222536":"model:motherboard:a620am-b-evo-pro-microatx",
 "1pc:222538":"model:storage:5100-optimus-500gb-pcie4-m22280",
@@ -2575,6 +2580,10 @@
 "1pc:223695":"model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
 "1pc:223696":"model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
 "1pc:223697":"model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
+"1pc:223712":"model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-white",
+"1pc:223713":"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-white",
+"1pc:223714":"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-grey",
+"1pc:223715":"model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -3411,7 +3420,7 @@
 "ivory:161530":"model:cpu:9950x3d2",
 "ivory:162061":"model:motherboard:evo-pro-s-wifi-x870e-atx",
 "ivory:162082":"model:motherboard:b850-gaming-plus-wifi6e-atx",
-"ivory:162085":"model:motherboard:b-b840m-pro-microatx",
+"ivory:162085":"model:motherboard:am5-b-b840m-pro-microatx",
 "ivory:162139":"model:case:m-o11-vision-black",
 "ivory:162142":"model:case:m-o11-vision-white-midtower",
 "ivory:162145":"model:case:inf-v150-vector-black",
@@ -9644,7 +9653,7 @@
 "yahav:10008":"model:case:aluminum-c8-constellation-full-series-tower-white",
 "yahav:10009":"model:case:4x120mm-ds-mid-p50-tower-black",
 "yahav:10010":"model:case:4x120mm-ds-mid-p50-tower-white",
-"yahav:10016":"model:aio:coreliquid-e240-light-mag-mystic-240mm-white",
+"yahav:10016":"model:aio:coreliquid-e240-light-mag-mystic-240mm-black",
 "yahav:10023":"model:motherboard:1851-1xdp-1xhdmi-2xthunderbolt-atx-ddr5-gaming-lga-pro-tuf-wifi-z890-atx",
 "yahav:10024":"model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-extreme-lga-maximus-rog-wifi-z890-atx",
 "yahav:10025":"model:motherboard:1851-1xdp-1xhdmi-2xthunderbolt-atx-ddr5-f-gaming-lga-rog-strix-wifi-z890-atx",
@@ -10689,7 +10698,7 @@
 "yahav:9621":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
 "yahav:9625":"model:gpu:16gb-2000-4xmini-ada-dp-ecc-gddr6-generation-rtx-16gb",
 "yahav:9631":"model:case_fan:3-bl105-pure-pwm-wings-120mm-black",
-"yahav:9643":"model:aio:coreliquid-e360-lga1700-light-mag-mystic-360mm-white",
+"yahav:9643":"model:aio:coreliquid-e360-mag-360mm-white",
 "yahav:9644":"model:motherboard:aorus-ax-b650e-c-elite-hdmi-ice-type-x-atx",
 "yahav:9645":"model:case:3x120mm-fans-flow-h6-included-mid-tower-white",
 "yahav:9686":"model:aio:240-aio-iii-oled-rog-ryujin-240mm-black",
@@ -12517,16 +12526,12 @@
 "CoolerMaster ML360 SUB ZERO",
 "aio"
 ],
-"model:aio:coreliquid-e240-light-mag-mystic-240mm-white":[
-"MSI MAG Coreliquid E240 White Mystic 240mm ARGB",
+"model:aio:coreliquid-e240-light-mag-mystic-240mm-black":[
+"MSI MAG CORELIQUID E240",
 "aio"
 ],
 "model:aio:coreliquid-e240-mag-240mm":[
 "MSI MAG Coreliquid E240 240mm ARGB Black",
-"aio"
-],
-"model:aio:coreliquid-e360-lga1700-light-mag-mystic-360mm-white":[
-"MSI MAG Coreliquid E360 White Mystic 360mm ARGB",
 "aio"
 ],
 "model:aio:coreliquid-e360-mag-360mm":[
@@ -12535,6 +12540,10 @@
 ],
 "model:aio:coreliquid-e360-mag-360mm-black":[
 "MSI MAG Coreliquid E360 360mm ARGB Black",
+"aio"
+],
+"model:aio:coreliquid-e360-mag-360mm-white":[
+"MSI MAG Coreliquid E360 White Mystic 360mm ARGB",
 "aio"
 ],
 "model:aio:coreliquid-i240-mag-240mm-white":[
@@ -14365,12 +14374,12 @@
 "Antec VX320 ARGB Black",
 "case"
 ],
-"model:case:atlas-e1-white":[
-"GAMDIAS Atlas E1 White",
+"model:case:atlas-e1-wh-white":[
+"GAMDIAS Atlas E1 WH White",
 "case"
 ],
-"model:case:atlas-m1-white":[
-"GAMDIAS Atlas M1 White",
+"model:case:atlas-m1-wh-white":[
+"GAMDIAS Atlas M1 WH White",
 "case"
 ],
 "model:case:atlas-m3m-black":[
@@ -15662,7 +15671,7 @@
 "case_fan"
 ],
 "model:case_fan:1201-argb-notus-120mm-rgb-black":[
-"GAMDIAS Notus 120mm ARGB Black",
+"GAMDIAS Notus M1-1201 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:1203-aeolus-p2-120mm":[
@@ -15670,7 +15679,7 @@
 "case_fan"
 ],
 "model:case_fan:1203-argb-notus-120mm-rgb-white":[
-"GAMDIAS Notus 120mm ARGB White",
+"GAMDIAS Notus M1-1203 WH 120mm ARGB",
 "case_fan"
 ],
 "model:case_fan:1203u-aeolus-p2-120mm-rgb":[
@@ -18185,12 +18194,12 @@
 "Antec Frigusair 400 120mm ARGB Black",
 "cooler_air"
 ],
-"model:cooler_air:410-boreas-e1-120mm":[
-"GAMDIAS Boreas E1-410 ARGB",
+"model:cooler_air:410-boreas-e1-120mm-black":[
+"GAMDIAS Boreas E1-410 ARGB Black",
 "cooler_air"
 ],
-"model:cooler_air:410wh-boreas-e1-120mm-white":[
-"GAMDIAS Boreas E1-410WH ARGB White",
+"model:cooler_air:410-boreas-e1-wh-120mm-white":[
+"GAMDIAS Boreas E1-410 WH ARGB",
 "cooler_air"
 ],
 "model:cooler_air:4u-tdp-ws-xed120-145mm-120mm":[
@@ -19922,7 +19931,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb":[
-"Gigabyte Radeon RX 9070 XT 16GB (GV-R9070XTGAMING-OC-16GD)",
+"Gigabyte Radeon RX 9070 XT 16GB (R9070XTGAMINGOC16GD)",
 "gpu"
 ],
 "model:gpu:16g-2000-blackwell-gddr7-pro-rtx-16gb":[
@@ -19975,6 +19984,10 @@
 ],
 "model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb":[
 "Gigabyte Aorus GeForce RTX 5080 16GB XDP HDMI",
+"gpu"
+],
+"model:gpu:16g-5080-gaming-oc-rtx-trio-16gb":[
+"MSI Gaming Trio GeForce RTX 5080 16GB",
 "gpu"
 ],
 "model:gpu:16g-9060-fan-gaming-oc-rx-swift-triple-white-xt-16gb":[
@@ -20717,6 +20730,10 @@
 "PNY GeForce RTX 5070 Ti 16GB (VCG5070T16TFXPB1-O)",
 "gpu"
 ],
+"model:gpu:5070-rtx-12gb":[
+"MSI GeForce RTX 5070 12GB TRIO OC",
+"gpu"
+],
 "model:gpu:5070-rtx-twin-x2-12gb":[
 "Inno3D Twin X2 GeForce RTX 5070 12GB (N50702-12D7-195064N)",
 "gpu"
@@ -21370,7 +21387,7 @@
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-cl40-vengeance-xmp-64gb-x2-6000mhz-cl40-black":[
-"Corsair Vengeance 64GB DDR5 (2x32GB) 6000MHz CL40",
+"Corsair Vengeance 64GB DDR5 (2x32GB) 6000MHz CL40 (CMK64GX5M2B6000C40)",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6400-64gb-cl32-ddr5-g-royal-silver-trident-xmp-z5-64gb-x2-6400mhz-cl32-rgb-silver":[
@@ -21550,7 +21567,7 @@
 "memory"
 ],
 "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm":[
-"Transcend 16GB DDR5 (1x16GB) 4800MHz CL40",
+"Transcend 16GB DDR5 (1x16GB) 4800MHz CL40 (JM4800ALE-16G)",
 "memory"
 ],
 "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm":[
@@ -21755,6 +21772,14 @@
 ],
 "model:memory:2-cmk32gx5m2b6400z32-32gb-cl32-grey":[
 "Corsair DDR5 32GB",
+"memory"
+],
+"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-grey":[
+"Corsair VENGEANCE DDR5 32 GB (CMK32GX5M2D5600Z40)",
+"memory"
+],
+"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-white":[
+"Corsair VENGEANCE DDR5 32 GB (CMK32GX5M2D5600Z40W)",
 "memory"
 ],
 "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey":[
@@ -22186,7 +22211,7 @@
 "memory"
 ],
 "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm":[
-"Corsair 64GB DDR5 (2x32GB) 6000MHz CL40",
+"Corsair Vengeance 64GB DDR5 (2x32GB) 6000MHz CL40 (CMK64GX5M2D6000Z40)",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-rgb-black":[
@@ -23033,6 +23058,10 @@
 "Corsair RGB 8GB DDR4 (1x8GB) 3200MHz CL16",
 "memory"
 ],
+"model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-white":[
+"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40",
+"memory"
+],
 "model:memory:crucial-cp32g4dfra32a-32gb-black":[
 "Crucial DDR4 32GB",
 "memory"
@@ -23217,6 +23246,10 @@
 "Corsair Vengeance ARGB 32GB DDR5 (2x16GB) 6000MHz CL36 (CMH32GX5M2E6000Z36W)",
 "memory"
 ],
+"model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white-2":[
+"Corsair Vengeance RGB 32GB DDR5 (2x16GB) 6000MHz CL36",
+"memory"
+],
 "model:memory:rgb-vengeance-32gb-x2-7200mhz-cl34-rgb-black":[
 "Corsair Vengeance RGB 32GB DDR5 (2x16GB) 7200MHz CL34",
 "memory"
@@ -23366,7 +23399,7 @@
 "motherboard"
 ],
 "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx":[
-"MSI Z890 Gaming Plus WiFi",
+"MSI Z890 Gaming Plus LGA 1XHDMI WiFi",
 "motherboard"
 ],
 "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-lga-p-prime-wifi-z890-atx":[
@@ -24041,6 +24074,10 @@
 "Gigabyte B650 Gaming X AX (B650-GAMING-X-AX-V2)",
 "motherboard"
 ],
+"model:motherboard:am5-b-b840m-pro-microatx":[
+"MSI PRO B840M-B",
+"motherboard"
+],
 "model:motherboard:am5-b650-dp-gaming-hdmi-wifi-atx":[
 "MSI B650 Gaming Plus DP WiFi",
 "motherboard"
@@ -24090,7 +24127,7 @@
 "motherboard"
 ],
 "model:motherboard:am5-b850-hdmi-ii-mag-max-tomahawk-wifi-atx":[
-"MSI B850 MAG Tomahawk MAX II WiFi",
+"MSI B850 MAG Tomahawk MAX II WiFi (MAG-B850-TOMAHAWK-MAX-WIFI-II)",
 "motherboard"
 ],
 "model:motherboard:am5-b850-prime-wifi-atx":[
@@ -24431,10 +24468,6 @@
 ],
 "model:motherboard:b-b650m-pro-microatx":[
 "MSI PRO B650M-B",
-"motherboard"
-],
-"model:motherboard:b-b840m-pro-microatx":[
-"MSI PRO B840M-B",
 "motherboard"
 ],
 "model:motherboard:b-core-h810m-pro-ultra-microatx":[
@@ -25101,6 +25134,10 @@
 "MSI B850 Gaming Plus WIFI6E",
 "motherboard"
 ],
+"model:motherboard:b850-gaming-pro-wifi6e":[
+"MSI B850 Gaming PRO WIFI6",
+"motherboard"
+],
 "model:motherboard:b850-gaming-tuf-wifi-atx":[
 "ASUS TUF Gaming B850-Plus WIFI7",
 "motherboard"
@@ -25227,6 +25264,10 @@
 ],
 "model:motherboard:b850m-gaming-wifi-microatx":[
 "MSI B850M Gaming WiFi",
+"motherboard"
+],
+"model:motherboard:b850m-gaming-wifi6e-microatx":[
+"MSI B850M Gaming Plus WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b850m-gaming-wifi6e-x-microatx":[
@@ -25701,6 +25742,10 @@
 "ASUS ROG Strix Z890-I Gaming WiFi",
 "motherboard"
 ],
+"model:motherboard:gaming-mag-max-wifi-x870e":[
+"MSI X870E MAG Gaming Plus MAX WIFI7",
+"motherboard"
+],
 "model:motherboard:gaming-max-wifi7-x870-atx":[
 "ASUS X870 MAX Gaming WIFI7",
 "motherboard"
@@ -25899,6 +25944,10 @@
 ],
 "model:motherboard:m12swa-mb-tf-eatx":[
 "Supermicro WRX80 MB M12SWA-TF",
+"motherboard"
+],
+"model:motherboard:mag-max-tomahawk-wifi-x870e":[
+"MSI X870E MAG Tomahawk MAX WiFi",
 "motherboard"
 ],
 "model:motherboard:mag-tomahawk-wifi-x870e-atx":[
@@ -29141,10 +29190,6 @@
 "Toshiba X300 512MB 8TB 3.5\" Hdd",
 "storage"
 ],
-"motherboard:1pc:1pc-203138":[
-"MSI B850 Gaming PRO WIFI6",
-"motherboard"
-],
 "motherboard:asus:b860m-max-gaming-ax":[
 "ASUS B860M MAX GAMING AX (90MB1JZ0-M0EAY0)",
 "motherboard"
@@ -32294,11 +32339,7 @@
 "gpu"
 ],
 "mpn:gpu:4711377301541":[
-"MSI Gaming Trio GeForce RTX 5070 Ti 16GB",
-"gpu"
-],
-"mpn:gpu:4711377303927":[
-"MSI GeForce RTX 5070 12GB TRIO OC",
+"MSI GeForce RTX 5070 Ti 16GB TRIO OC",
 "gpu"
 ],
 "mpn:gpu:4711377303965":[
@@ -34505,24 +34546,12 @@
 "MSI PRO X870E-P WIFI7",
 "motherboard"
 ],
-"mpn:motherboard:4711377360166":[
-"MSI PRO B840-B",
-"motherboard"
-],
 "mpn:motherboard:4711377365338":[
 "MSI PRO B850-S WIFI6E (4711377365338)",
 "motherboard"
 ],
 "mpn:motherboard:4711377369879":[
 "MSI B860M GAMING WIFI7",
-"motherboard"
-],
-"mpn:motherboard:4711377406727":[
-"MSI MAG X870E MAX WiFi",
-"motherboard"
-],
-"mpn:motherboard:4711377412230":[
-"MSI PRO X870E-S EVO WIFI7",
 "motherboard"
 ],
 "mpn:motherboard:521120440g":[

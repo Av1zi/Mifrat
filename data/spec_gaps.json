@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T22:09:41.366271+00:00",
+  "generated_at": "2026-12-09T23:29:28.826543+00:00",
   "gaps": [
     {
       "category": "case",
       "label": "ממשק",
-      "count": 100,
+      "count": 101,
       "products": [
         "case:lian-li:a4-h2o-silver",
         "model:case:0-4-mitx-ridge-white",
@@ -24,11 +24,11 @@
     {
       "category": "motherboard",
       "label": "סוג האחסון",
-      "count": 63,
+      "count": 62,
       "products": [
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx"
+        "model:motherboard:a-b850m-prime-wifi-microatx"
       ]
     },
     {
@@ -37,8 +37,18 @@
       "count": 49,
       "products": [
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b850m-prime-wifi-microatx"
+        "model:motherboard:a-b850m-prime-wifi-microatx",
+        "model:motherboard:a-csm-h810m-prime-microatx"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 45,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
       ]
     },
     {
@@ -52,19 +62,9 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 42,
-      "products": [
-        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
-      ]
-    },
-    {
       "category": "case",
       "label": "מפרט",
-      "count": 36,
+      "count": 38,
       "products": [
         "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
@@ -82,6 +82,16 @@
       ]
     },
     {
+      "category": "case_fan",
+      "label": "ממשק",
+      "count": 30,
+      "products": [
+        "manual:case-fan:1pc-172710-ksp-360488",
+        "manual:case-fan:ksp-453184-tms-co-9051027-ww",
+        "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "רמקולים",
       "count": 30,
@@ -89,16 +99,6 @@
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b860-gaming-rog-strix-wifi-atx"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "ממשק",
-      "count": 28,
-      "products": [
-        "manual:case-fan:1pc-172710-ksp-360488",
-        "manual:case-fan:ksp-453184-tms-co-9051027-ww",
-        "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
       ]
     },
     {
@@ -152,6 +152,76 @@
       ]
     },
     {
+      "category": "case",
+      "label": "תמיכה במאווררים mm",
+      "count": 18,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מאווררים מותקנים mm",
+      "count": 18,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "חיבורים",
+      "count": 18,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "\"2.5/3.5\"",
+      "count": 18,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "דלת צד",
+      "count": 18,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "סוג האחסון",
+      "count": 18,
+      "products": [
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 18,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "ממשק",
       "count": 18,
@@ -166,9 +236,9 @@
       "label": "חריצים פנויים",
       "count": 18,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx"
       ]
     },
     {
@@ -179,6 +249,16 @@
         "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
         "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "תמיכה בספק mm",
+      "count": 17,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
       ]
     },
     {
@@ -193,112 +273,52 @@
     },
     {
       "category": "gpu",
-      "label": "סוג האחסון",
-      "count": 17,
-      "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 17,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
-        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תמיכה במאווררים mm",
+      "label": "ממשק זיכרון",
       "count": 16,
       "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
-      "category": "case",
-      "label": "מאווררים מותקנים mm",
-      "count": 16,
+      "category": "aio",
+      "label": "חיבורי RGB",
+      "count": 15,
       "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
-      "category": "case",
-      "label": "חיבורים",
-      "count": 16,
+      "category": "aio",
+      "label": "זרימת אוויר",
+      "count": 15,
       "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
-      "category": "case",
-      "label": "\"2.5/3.5\"",
-      "count": 16,
+      "category": "aio",
+      "label": "חיבור משאבה",
+      "count": 15,
       "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
       "category": "case",
-      "label": "דלת צד",
-      "count": 16,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תמיכה בספק mm",
+      "label": "שטח תצוגה פעיל (mm)",
       "count": 15,
       "products": [
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מק\"ט יצרן",
-      "count": 15,
-      "products": [
-        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תדר שעון",
-      "count": 15,
-      "products": [
-        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 5.0 x16",
-      "count": 15,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
+        "model:case:130r-mag-midi-pano-pz-tower-white"
       ]
     },
     {
@@ -342,18 +362,18 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
+      "category": "aio",
+      "label": "מאווררים",
       "count": 14,
       "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
-        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
       "category": "gpu",
-      "label": "ממשק זיכרון",
+      "label": "משקל",
       "count": 14,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -363,7 +383,7 @@
     },
     {
       "category": "memory",
-      "label": "תאימות INTEL/AMD",
+      "label": "מק\"ט יצרן",
       "count": 14,
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
@@ -373,42 +393,12 @@
     },
     {
       "category": "memory",
-      "label": "ערוצים",
+      "label": "תדר שעון",
       "count": 14,
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
         "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "DISPLAY PORT",
-      "count": 14,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "D-SUB",
-      "count": 14,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "wifi + BT",
-      "count": 14,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
       ]
     },
     {
@@ -419,6 +409,46 @@
         "model:motherboard:7945hx-9-bd790i-itx-mini-minisforum-motherboard-ryzen-miniitx",
         "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx",
         "model:motherboard:a-a520m-prime-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "DISPLAY PORT",
+      "count": 14,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "D-SUB",
+      "count": 14,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 5.0 x16",
+      "count": 14,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "wifi + BT",
+      "count": 14,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx"
       ]
     },
     {
@@ -452,18 +482,68 @@
       ]
     },
     {
-      "category": "case",
-      "label": "שטח תצוגה פעיל (mm)",
+      "category": "aio",
+      "label": "מידות",
       "count": 13,
       "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:130r-mag-midi-pano-pz-tower-white"
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מהירות משאבה",
+      "count": 13,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תמיכה במעבדים תלוי הוראת יצרן",
+      "count": 13,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "פאנל תצוגה",
+      "count": 13,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "PWM",
+      "count": 13,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
       "category": "gpu",
-      "label": "משקל",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 13,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "צריכת חשמל",
       "count": 13,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -473,7 +553,7 @@
     },
     {
       "category": "memory",
-      "label": "נפח זיכרון מודול",
+      "label": "תאימות INTEL/AMD",
       "count": 13,
       "products": [
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
@@ -482,33 +562,43 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "ערוצים",
+      "count": 13,
+      "products": [
+        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "נפח אחסון",
+      "count": 13,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "RAM",
+      "count": 13,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "SATA III",
       "count": 13,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "HDMI 2.1",
-      "count": 13,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 4.0 x16",
-      "count": 13,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
       ]
     },
     {
@@ -519,36 +609,6 @@
         "model:storage:0-5-9100-pro-1000gb-nvme-m22280",
         "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
         "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "חיבורי RGB",
-      "count": 12,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "זרימת אוויר",
-      "count": 12,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "חיבור משאבה",
-      "count": 12,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
@@ -622,23 +682,23 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "נפח אחסון",
+      "category": "gpu",
+      "label": "ספק כח מומלץ",
       "count": 12,
       "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm5600ase-sodimm-16gb-5600mhz-cl46-sodimm"
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
       "category": "memory",
-      "label": "RAM",
+      "label": "נפח זיכרון מודול",
       "count": 12,
       "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm5600ase-sodimm-16gb-5600mhz-cl46-sodimm"
+        "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
       ]
     },
     {
@@ -663,17 +723,37 @@
     },
     {
       "category": "motherboard",
-      "label": "PCIe 3.0 x1",
+      "label": "HDMI 2.1",
       "count": 12,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 4.0 x16",
+      "count": 12,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
       ]
     },
     {
       "category": "aio",
-      "label": "מאווררים",
+      "label": "אורח חיים",
+      "count": 11,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "זמן עבודה למשאבה",
       "count": 11,
       "products": [
         "model:aio:240-a13-coreliquid-mag-240mm-white",
@@ -703,7 +783,7 @@
     },
     {
       "category": "gpu",
-      "label": "צריכת חשמל",
+      "label": "HDMI",
       "count": 11,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -713,7 +793,67 @@
     },
     {
       "category": "gpu",
-      "label": "ספק כח מומלץ",
+      "label": "DisplayPort",
+      "count": 11,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ממשק חיבור",
+      "count": 11,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "D-SUB",
+      "count": 11,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ליבות מעבד גרפי",
+      "count": 11,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תמיכה ב G-SYNC",
+      "count": 11,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תמיכה ברזולוציה",
+      "count": 11,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "dvi",
       "count": 11,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -766,19 +906,19 @@
       "label": "HDMI",
       "count": 11,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
       "category": "motherboard",
-      "label": "HD 7.1",
+      "label": "PCIe 3.0 x1",
       "count": 11,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -843,62 +983,12 @@
     },
     {
       "category": "aio",
-      "label": "מידות",
+      "label": "אורך כבל PWM",
       "count": 10,
       "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מהירות משאבה",
-      "count": 10,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "תמיכה במעבדים תלוי הוראת יצרן",
-      "count": 10,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "פאנל תצוגה",
-      "count": 10,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "PWM",
-      "count": 10,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "צבע מארז",
-      "count": 10,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
+        "model:aio:360-chione-e4-360mm",
+        "model:aio:360-chione-e4-wh-360mm-white"
       ]
     },
     {
@@ -909,6 +999,16 @@
         "model:cpu:225",
         "model:cpu:225-tray",
         "model:cpu:225f-tray"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "חיבור לספק כח",
+      "count": 10,
+      "products": [
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
+        "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
       ]
     },
     {
@@ -953,22 +1053,12 @@
     },
     {
       "category": "motherboard",
-      "label": "קירור",
+      "label": "HD 7.1",
       "count": 10,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תמיכה ב AMD® CrossFire",
-      "count": 10,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -1053,192 +1143,12 @@
     },
     {
       "category": "case",
-      "label": "רוחב",
+      "label": "צבע מארז",
       "count": 9,
       "products": [
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מק\"ט יצרן",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 3.5 פנימיים",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 2.5 פנימיים",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל לוח נתמך",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "אורך במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מקום לקירור נוזלי",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מיקום ספק כוח",
-      "count": 9,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "HDMI",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "DisplayPort",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ממשק חיבור",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "D-SUB",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות מעבד גרפי",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה ב G-SYNC",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה ברזולוציה",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "dvi",
-      "count": 9,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+        "model:case:3200d-argb-rs-white"
       ]
     },
     {
@@ -1263,37 +1173,147 @@
     },
     {
       "category": "motherboard",
+      "label": "קירור",
+      "count": 9,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "TPM-HEADER",
       "count": 9,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
-      "category": "aio",
-      "label": "אורח חיים",
-      "count": 8,
+      "category": "motherboard",
+      "label": "תמיכה ב AMD® CrossFire",
+      "count": 9,
       "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "זמן עבודה למשאבה",
-      "count": 8,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-a13-coreliquid-mag-360mm"
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
       "category": "case",
       "label": "חיבור",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "רוחב",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מק\"ט יצרן",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 3.5 פנימיים",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 2.5 פנימיים",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל לוח נתמך",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה במ\"מ",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "אורך במ\"מ",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מקום לקירור נוזלי",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
+      "count": 8,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מיקום ספק כוח",
       "count": 8,
       "products": [
         "model:case:0-0-10236-761345",
@@ -1312,16 +1332,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "חיבור לספק כח",
-      "count": 8,
-      "products": [
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
-        "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "מפרט",
       "count": 8,
@@ -1333,12 +1343,22 @@
     },
     {
       "category": "motherboard",
-      "label": "נפח אחסון",
+      "label": "רוחב",
       "count": 8,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:b860-gaming-wifi6e-x-atx",
-        "model:motherboard:b860m-ds3h-wifi6e-microatx"
+        "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
+        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
+        "model:motherboard:a-b550m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "עומק",
+      "count": 8,
+      "products": [
+        "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
+        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
+        "model:motherboard:a-b550m-pro-microatx"
       ]
     },
     {
@@ -1383,16 +1403,6 @@
     },
     {
       "category": "aio",
-      "label": "אורך כבל PWM",
-      "count": 7,
-      "products": [
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:360-chione-e4-360mm",
-        "model:aio:360-chione-e4-wh-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
       "label": "קצב רענון",
       "count": 7,
       "products": [
@@ -1409,16 +1419,6 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מאווררים 12 ס\"מ במארז",
-      "count": 7,
-      "products": [
-        "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black",
-        "model:case:3200d-argb-rs-white"
       ]
     },
     {
@@ -1473,22 +1473,12 @@
     },
     {
       "category": "motherboard",
-      "label": "רוחב",
+      "label": "נפח אחסון",
       "count": 7,
       "products": [
-        "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
-        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
-        "model:motherboard:a-b550m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "עומק",
-      "count": 7,
-      "products": [
-        "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
-        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
-        "model:motherboard:a-b550m-pro-microatx"
+        "model:motherboard:b860-gaming-wifi6e-x-atx",
+        "model:motherboard:b860m-ds3h-wifi6e-microatx",
+        "model:motherboard:b860m-gaming-wifi6e-x-microatx"
       ]
     },
     {
@@ -1633,20 +1623,10 @@
     },
     {
       "category": "case",
-      "label": "מקום לתוספת מאוררים 120/140",
+      "label": "מאווררים 12 ס\"מ במארז",
       "count": 6,
       "products": [
         "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black",
-        "model:case:3200d-argb-rs-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תמיכה בחיבור כבלי חשמל ללוח אחוריים BACK CONNECT",
-      "count": 6,
-      "products": [
-        "model:case:3200d-argb-rs-black",
         "model:case:3200d-argb-rs-white",
         "model:case:9011349-cc-ww"
       ]
@@ -1659,6 +1639,16 @@
         "model:case_fan:12-3-dynamic-120mm-rgb-black",
         "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
         "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "זרימת אוויר",
+      "count": 6,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
       ]
     },
     {
@@ -1689,6 +1679,16 @@
         "model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
         "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
         "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "זיכרון",
+      "count": 6,
+      "products": [
+        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b-h810m-pro-wifi6e-microatx"
       ]
     },
     {
@@ -1753,16 +1753,6 @@
     },
     {
       "category": "storage",
-      "label": "סוג זכרון",
-      "count": 6,
-      "products": [
-        "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:2-2000gm-p31-shgp31-2000gb-m2pcie-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מהירות קריאה רציפה",
       "count": 6,
       "products": [
@@ -1803,12 +1793,22 @@
     },
     {
       "category": "case",
-      "label": "חיבורי 2.0 USB",
+      "label": "מקום לתוספת מאוררים 120/140",
       "count": 5,
       "products": [
-        "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
-        "model:case:3200d-argb-rs-black"
+        "model:case:3200d-argb-rs-white",
+        "model:case:801"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "תמיכה בחיבור כבלי חשמל ללוח אחוריים BACK CONNECT",
+      "count": 5,
+      "products": [
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww",
+        "model:case:9011350-cc-ww"
       ]
     },
     {
@@ -1863,7 +1863,27 @@
     },
     {
       "category": "motherboard",
+      "label": "מידות",
+      "count": 5,
+      "products": [
+        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
+        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "מחברי USB 3.2 Gen 1 (3.1 Gen 1)",
+      "count": 5,
+      "products": [
+        "model:motherboard:a-b550m-pro-microatx",
+        "model:motherboard:a620am-b-evo-pro-microatx",
+        "model:motherboard:b550-eagle-x-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מספר יציאות HDMI",
       "count": 5,
       "products": [
         "model:motherboard:a-b550m-pro-microatx",
@@ -1922,6 +1942,16 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "אודיו",
+      "count": 5,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b-h810m-pro-wifi6e-microatx",
+        "model:motherboard:b850-gaming-max-plus-wifi-atx"
+      ]
+    },
+    {
       "category": "psu",
       "label": "הגנות",
       "count": 5,
@@ -1939,6 +1969,16 @@
         "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black",
         "model:psu:edge-v2-1000w-black",
         "model:psu:edge-v2-1000w-white"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "סוג זכרון",
+      "count": 5,
+      "products": [
+        "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
+        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2033,6 +2073,16 @@
     },
     {
       "category": "case",
+      "label": "חיבורי 2.0 USB",
+      "count": 4,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:0-10232-2-761345-black",
+        "model:case:3200d-argb-rs-white"
+      ]
+    },
+    {
+      "category": "case",
       "label": "תאימות לוח אם",
       "count": 4,
       "products": [
@@ -2053,12 +2103,72 @@
     },
     {
       "category": "case_fan",
-      "label": "זרימת אוויר",
+      "label": "תכולת החבילה",
       "count": 4,
       "products": [
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
         "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1203-aeolus-p2-120mm"
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מספר מאוורים",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מידות מאוורר",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מספר נורות LED",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "לחץ אוויר",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מתח נומינלי",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "חיווי LED",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
       ]
     },
     {
@@ -2069,6 +2179,36 @@
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
         "model:case_fan:1201-aeolus-p2-wh-120mm-white",
         "model:case_fan:1203-aeolus-p2-120mm"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "חיבור",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "סוג מיסב",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "אפקט תאורה",
+      "count": 4,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1201-argb-notus-120mm-rgb-black"
       ]
     },
     {
@@ -2213,32 +2353,12 @@
     },
     {
       "category": "motherboard",
-      "label": "זיכרון",
-      "count": 4,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
-        "model:motherboard:b-h810m-pro-wifi6e-microatx",
-        "model:motherboard:b860m-e-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מידות",
+      "label": "אחסון",
       "count": 4,
       "products": [
         "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
         "model:motherboard:b850-gaming-max-plus-wifi-atx",
         "model:motherboard:e-h810m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מספר יציאות HDMI",
-      "count": 4,
-      "products": [
-        "model:motherboard:a-b550m-pro-microatx",
-        "model:motherboard:a620am-b-evo-pro-microatx",
-        "model:motherboard:b550-eagle-x-atx"
       ]
     },
     {
@@ -2339,6 +2459,46 @@
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:a620am-b-evo-pro-microatx",
         "model:motherboard:b550-eagle-x-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מספר יציאות USB 3.2 Gen 1 (3.1 Gen 1) Type-A",
+      "count": 4,
+      "products": [
+        "model:motherboard:a620am-b-evo-pro-microatx",
+        "model:motherboard:b550-eagle-x-atx",
+        "model:motherboard:b550-gaming-mpg-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מערכות הפעלה נתמכות",
+      "count": 4,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b-h810m-pro-wifi6e-microatx",
+        "model:motherboard:b860m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תמיכה במעבד",
+      "count": 4,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b860m-e-pro-microatx",
+        "model:motherboard:b860m-gaming-plus-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "IO",
+      "count": 4,
+      "products": [
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b850-gaming-pro-wifi6e",
+        "model:motherboard:b850m-p-pro-wifi-microatx"
       ]
     },
     {
@@ -2503,6 +2663,16 @@
     },
     {
       "category": "aio",
+      "label": "מעבד גרפי",
+      "count": 3,
+      "products": [
+        "model:aio:360-chione-e4-wh-360mm-white",
+        "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white",
+        "model:aio:coreliquid-e240-light-mag-mystic-240mm-black"
+      ]
+    },
+    {
+      "category": "aio",
       "label": "גודל משאבה במ\"מ",
       "count": 3,
       "products": [
@@ -2539,16 +2709,6 @@
         "model:case:2500x-black",
         "model:case:3x120mm-fans-flow-h6-included-mid-tower-white",
         "model:case:cx200m-cx200mrgbelitew-elite-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חיבור USB 3.2",
-      "count": 3,
-      "products": [
-        "model:case:3200d-argb-rs-black",
-        "model:case:3200d-argb-rs-white",
-        "model:case:9011350-cc-ww"
       ]
     },
     {
@@ -2603,6 +2763,16 @@
     },
     {
       "category": "cooler_air",
+      "label": "זרימת אוויר",
+      "count": 3,
+      "products": [
+        "model:cooler_air:0761345400848-argb-f600-white-white",
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
       "label": "חיבור התצוגה",
       "count": 3,
       "products": [
@@ -2648,6 +2818,16 @@
       "products": [
         "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
         "model:cooler_air:360-matrix-omni-white",
+        "model:cooler_air:aa13-corefrozr-mag-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מידות",
+      "count": 3,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white",
         "model:cooler_air:aa13-corefrozr-mag-white"
       ]
     },
@@ -2749,6 +2929,26 @@
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
         "model:gpu:9060-dual-gddr6-rx-xt-16gb",
         "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "נפח אחסון",
+      "count": 3,
+      "products": [
+        "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
+        "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb",
+        "mpn:gpu:4711377301541"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Spec / Specifications / SKU",
+      "count": 3,
+      "products": [
+        "model:gpu:5070-rtx-12gb",
+        "model:gpu:5090-rtx-32gb",
+        "model:gpu:5090-rtx-32gb-black"
       ]
     },
     {
@@ -2863,32 +3063,12 @@
     },
     {
       "category": "motherboard",
-      "label": "Intel® Core™ Ultra",
-      "count": 3,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:b860-p-pro",
-        "model:motherboard:b860-p-pro-wifi"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "סוג חריצי זיכרון",
       "count": 3,
       "products": [
         "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
         "model:motherboard:b550-eagle-x-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "אחסון",
-      "count": 3,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
-        "model:motherboard:b850-gaming-max-plus-wifi-atx",
-        "model:motherboard:e-h810m-pro-microatx"
       ]
     },
     {
@@ -3053,12 +3233,22 @@
     },
     {
       "category": "motherboard",
-      "label": "מספר יציאות USB 3.2 Gen 1 (3.1 Gen 1) Type-A",
+      "label": "גרסת HDMI",
+      "count": 3,
+      "products": [
+        "model:motherboard:a620am-b-evo-pro-microatx",
+        "model:motherboard:b550m-pro-vdh-microatx",
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "לוח אם צ'יפסט",
       "count": 3,
       "products": [
         "model:motherboard:a620am-b-evo-pro-microatx",
         "model:motherboard:b550-eagle-x-atx",
-        "model:motherboard:b550-gaming-mpg-atx"
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
       ]
     },
     {
@@ -3073,21 +3263,31 @@
     },
     {
       "category": "motherboard",
-      "label": "IO",
+      "label": "תצורה",
       "count": 3,
       "products": [
-        "model:motherboard:b-core-h810m-pro-ultra-microatx",
-        "model:motherboard:b850m-p-pro-wifi-microatx",
-        "model:motherboard:gaming-h810m-wifi6e-microatx"
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
+        "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
       ]
     },
     {
       "category": "motherboard",
-      "label": "אודיו",
+      "label": "USB 2.0 / Front",
       "count": 3,
       "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-h810m-pro-wifi6e-microatx",
-        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:b860m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "USB 2.0 / Rear",
+      "count": 3,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b-h810m-pro-wifi6e-microatx",
         "model:motherboard:b860m-e-pro-microatx"
       ]
     },
@@ -3119,6 +3319,16 @@
         "model:motherboard:b760m-gaming-wifi-microatx",
         "model:motherboard:b860m-p-pro-wifi6e-microatx",
         "model:motherboard:h810i-pro-wifi-miniitx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חיבורים פנימיים",
+      "count": 3,
+      "products": [
+        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:e-h810m-pro-microatx",
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
       ]
     },
     {
@@ -3342,11 +3552,11 @@
     },
     {
       "category": "aio",
-      "label": "מעבד גרפי",
+      "label": "מעבד",
       "count": 2,
       "products": [
         "model:aio:360-chione-e4-wh-360mm-white",
-        "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white"
+        "model:aio:coreliquid-e360-mag-360mm-white"
       ]
     },
     {
@@ -3477,6 +3687,15 @@
     },
     {
       "category": "case",
+      "label": "חיבור USB 3.2",
+      "count": 2,
+      "products": [
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011350-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
       "label": "האורך המרבי של כרטיס גרפי",
       "count": 2,
       "products": [
@@ -3594,97 +3813,7 @@
     },
     {
       "category": "case_fan",
-      "label": "תכולת החבילה",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מספר מאוורים",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מידות מאוורר",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מספר נורות LED",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "לחץ אוויר",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מתח נומינלי",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
       "label": "תאימות RGB",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "חיווי LED",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "חיבור",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "סוג מיסב",
-      "count": 2,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "אפקט תאורה",
       "count": 2,
       "products": [
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
@@ -3836,6 +3965,60 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "גודל רדיאטור",
+      "count": 2,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מאווררים",
+      "count": 2,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "חיבורי RGB",
+      "count": 2,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מהירות משאבה",
+      "count": 2,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תמיכה במעבדים תלוי הוראת יצרן",
+      "count": 2,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "חיבור משאבה",
+      "count": 2,
+      "products": [
+        "model:cooler_air:410-boreas-e1-120mm-black",
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "מפרט",
       "count": 2,
@@ -3909,29 +4092,11 @@
     },
     {
       "category": "gpu",
-      "label": "נפח אחסון",
-      "count": 2,
-      "products": [
-        "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
-        "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "יציאות וידאו",
       "count": 2,
       "products": [
         "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb",
         "model:gpu:5060-8gb-a-advanced-dual-dual-gddr7-geforce-o8g-oc-rtx-rtx5060-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות CUDA®",
-      "count": 2,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
       ]
     },
     {
@@ -4058,15 +4223,6 @@
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
         "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Spec / Specifications / SKU",
-      "count": 2,
-      "products": [
-        "model:gpu:5090-rtx-32gb",
-        "model:gpu:5090-rtx-32gb-black"
       ]
     },
     {
@@ -4269,24 +4425,6 @@
     },
     {
       "category": "motherboard",
-      "label": "USB",
-      "count": 2,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:b850m-p-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "Internal IO",
-      "count": 2,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:b860m-e-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "PCI-E x8",
       "count": 2,
       "products": [
@@ -4422,11 +4560,38 @@
     },
     {
       "category": "motherboard",
+      "label": "גרסת Bluetooth",
+      "count": 2,
+      "products": [
+        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תקני Wi-Fi",
+      "count": 2,
+      "products": [
+        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "USB אחורי",
       "count": 2,
       "products": [
         "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
         "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי תאורה",
+      "count": 2,
+      "products": [
+        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
       ]
     },
     {
@@ -4692,11 +4857,11 @@
     },
     {
       "category": "motherboard",
-      "label": "גרסת HDMI",
+      "label": "תקן ה-Wi-Fi המתקדם ביותר",
       "count": 2,
       "products": [
         "model:motherboard:a620am-b-evo-pro-microatx",
-        "model:motherboard:b550m-pro-vdh-microatx"
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
       ]
     },
     {
@@ -4711,15 +4876,6 @@
     {
       "category": "motherboard",
       "label": "HDMI version",
-      "count": 2,
-      "products": [
-        "model:motherboard:a620am-b-evo-pro-microatx",
-        "model:motherboard:b550-eagle-x-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "לוח אם צ'יפסט",
       "count": 2,
       "products": [
         "model:motherboard:a620am-b-evo-pro-microatx",
@@ -4764,11 +4920,29 @@
     },
     {
       "category": "motherboard",
-      "label": "תצורה",
+      "label": "Internal IO",
       "count": 2,
       "products": [
-        "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
-        "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b860m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "Back Panel Ports",
+      "count": 2,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b860m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "נורות",
+      "count": 2,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b-h810m-pro-wifi6e-microatx"
       ]
     },
     {
@@ -4796,15 +4970,6 @@
       "products": [
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:gaming-h810m-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מערכות הפעלה נתמכות",
-      "count": 2,
-      "products": [
-        "model:motherboard:b-h810m-pro-wifi6e-microatx",
-        "model:motherboard:b860m-e-pro-microatx"
       ]
     },
     {
@@ -4837,24 +5002,6 @@
     {
       "category": "motherboard",
       "label": "USB 10Gbps Type-C / Front",
-      "count": 2,
-      "products": [
-        "model:motherboard:b-h810m-pro-wifi6e-microatx",
-        "model:motherboard:b860m-e-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "USB 2.0 / Front",
-      "count": 2,
-      "products": [
-        "model:motherboard:b-h810m-pro-wifi6e-microatx",
-        "model:motherboard:b860m-e-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "USB 2.0 / Rear",
       "count": 2,
       "products": [
         "model:motherboard:b-h810m-pro-wifi6e-microatx",
@@ -4922,6 +5069,15 @@
       "products": [
         "model:motherboard:b550-gaming-mpg-atx",
         "model:motherboard:b550m-pro-vdh-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "צבע המוצר",
+      "count": 2,
+      "products": [
+        "model:motherboard:b550-gaming-mpg-atx",
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
       ]
     },
     {
@@ -5043,16 +5199,43 @@
     },
     {
       "category": "motherboard",
-      "label": "חיבורים פנימיים",
+      "label": "חיבורים אחוריים",
       "count": 2,
       "products": [
         "model:motherboard:b850-gaming-max-plus-wifi-atx",
-        "model:motherboard:e-h810m-pro-microatx"
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "AMD Ryzen™",
+      "count": 2,
+      "products": [
+        "model:motherboard:b850-gaming-pro-wifi6e",
+        "model:motherboard:b850m-p-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "USB",
+      "count": 2,
+      "products": [
+        "model:motherboard:b850-gaming-pro-wifi6e",
+        "model:motherboard:b850m-p-pro-wifi-microatx"
       ]
     },
     {
       "category": "motherboard",
       "label": "חיבורים",
+      "count": 2,
+      "products": [
+        "model:motherboard:b860-p-pro",
+        "model:motherboard:b860-p-pro-wifi"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "Intel® Core™ Ultra",
       "count": 2,
       "products": [
         "model:motherboard:b860-p-pro",
@@ -5079,20 +5262,29 @@
     },
     {
       "category": "motherboard",
-      "label": "תמיכה במעבד",
-      "count": 2,
-      "products": [
-        "model:motherboard:b860m-e-pro-microatx",
-        "model:motherboard:b860m-gaming-plus-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "Spec / Specifications / Graphic connection",
       "count": 2,
       "products": [
         "model:motherboard:crosshair-hero-rog-x870e-atx",
         "model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חיווי LED",
+      "count": 2,
+      "products": [
+        "model:motherboard:e-h810m-pro-microatx",
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "פקטור צורה",
+      "count": 2,
+      "products": [
+        "model:motherboard:e-h810m-pro-microatx",
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
       ]
     },
     {
@@ -5605,14 +5797,6 @@
     },
     {
       "category": "aio",
-      "label": "מעבד",
-      "count": 1,
-      "products": [
-        "model:aio:360-chione-e4-wh-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
       "label": "Spec / Specifications / Lighting type",
       "count": 1,
       "products": [
@@ -5845,14 +6029,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "זרימת אוויר",
-      "count": 1,
-      "products": [
-        "model:cooler_air:0761345400848-argb-f600-white-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "מהירות המאווררים",
       "count": 1,
       "products": [
@@ -5973,18 +6149,34 @@
     },
     {
       "category": "cooler_air",
-      "label": "Spec / Specifications / Cooling type",
+      "label": "מעבד",
       "count": 1,
       "products": [
-        "model:cooler_air:77-l12sx77-nh-77mm-120mm"
+        "model:cooler_air:410-boreas-e1-120mm-black"
       ]
     },
     {
       "category": "cooler_air",
-      "label": "מידות",
+      "label": "מעבד גרפי",
       "count": 1,
       "products": [
-        "model:cooler_air:aa13-corefrozr-mag-white"
+        "model:cooler_air:410-boreas-e1-120mm-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "ערכת שבבים",
+      "count": 1,
+      "products": [
+        "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "Spec / Specifications / Cooling type",
+      "count": 1,
+      "products": [
+        "model:cooler_air:77-l12sx77-nh-77mm-120mm"
       ]
     },
     {
@@ -6277,6 +6469,14 @@
     },
     {
       "category": "gpu",
+      "label": "סוללה",
+      "count": 1,
+      "products": [
+        "model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "פקטור צורה",
       "count": 1,
       "products": [
@@ -6337,62 +6537,6 @@
       "count": 1,
       "products": [
         "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכת DirectX",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכת OpenGL",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מספר מסכים מקסימלי",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "פורטים",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "צריכת כוח",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מחברי כוח",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מידות כרטיס (מ״מ)",
-      "count": 1,
-      "products": [
-        "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb"
       ]
     },
     {
@@ -6518,6 +6662,14 @@
     {
       "category": "gpu",
       "label": "רזולוציה דיגיטלית מרבית",
+      "count": 1,
+      "products": [
+        "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ליבות CUDA®",
       "count": 1,
       "products": [
         "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb"
@@ -7437,14 +7589,6 @@
     },
     {
       "category": "motherboard",
-      "label": "Thunderbolt Type-C DisplayPort",
-      "count": 1,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "יציאות אוזניות",
       "count": 1,
       "products": [
@@ -7477,14 +7621,6 @@
     },
     {
       "category": "motherboard",
-      "label": "גרסת Bluetooth",
-      "count": 1,
-      "products": [
-        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "יציאות USB-C 3.2 Gen 2",
       "count": 1,
       "products": [
@@ -7494,14 +7630,6 @@
     {
       "category": "motherboard",
       "label": "מתאם רשת אלחוטי",
-      "count": 1,
-      "products": [
-        "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תקני Wi-Fi",
       "count": 1,
       "products": [
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx"
@@ -7574,14 +7702,6 @@
     {
       "category": "motherboard",
       "label": "מחברי מאווררים",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מחברי תאורה",
       "count": 1,
       "products": [
         "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
@@ -7789,14 +7909,6 @@
     },
     {
       "category": "motherboard",
-      "label": "תקן ה-Wi-Fi המתקדם ביותר",
-      "count": 1,
-      "products": [
-        "model:motherboard:a620am-b-evo-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מיועד ל",
       "count": 1,
       "products": [
@@ -7837,6 +7949,22 @@
     },
     {
       "category": "motherboard",
+      "label": "USB 5Gbps / Front",
+      "count": 1,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "USB 5Gbps / Rear",
+      "count": 1,
+      "products": [
+        "model:motherboard:am5-b-b840m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "Spec / Specifications / Graphics Card",
       "count": 1,
       "products": [
@@ -7849,14 +7977,6 @@
       "count": 1,
       "products": [
         "model:motherboard:ax-d-z790-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "נורות",
-      "count": 1,
-      "products": [
-        "model:motherboard:b-h810m-pro-wifi6e-microatx"
       ]
     },
     {
@@ -8173,14 +8293,6 @@
     },
     {
       "category": "motherboard",
-      "label": "צבע המוצר",
-      "count": 1,
-      "products": [
-        "model:motherboard:b550-gaming-mpg-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "נפח זיכרון גרפי מרבי של כרטיס מסך",
       "count": 1,
       "products": [
@@ -8413,10 +8525,226 @@
     },
     {
       "category": "motherboard",
-      "label": "חיבורים אחוריים",
+      "label": "sata III",
       "count": 1,
       "products": [
-        "model:motherboard:b850-gaming-max-plus-wifi-atx"
+        "model:motherboard:b850-gaming-pro-wifi6e"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מספר יציאות Ethernet LAN (RJ-45)",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מיועד עבור",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מערכות הפעלה נתמכות של Windows",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תאימות למעבדים",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "שיתוף נתיבים",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מערכי RAID ל-NVMe",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "יציאת HDMI",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "יציאות USB-A אחוריות",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "יציאות USB-C אחוריות",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תמיכה ב-USB קדמי",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "בקר Ethernet",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מודול אלחוטי",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מגבלות אלחוטיות",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תכונות שמע",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "נפח זיכרון מרבי",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי קירור",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי חשמל",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תכונות אבחון והתקנה",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "התקנת M.2 וכרטיס גרפי",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מעגל מודפס ותכנון אספקת חשמל",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "פרופילי זיכרון",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "קיבולת ROM של BIOS",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חריצי הרחבה PCIe",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חריץ גרפי התלוי במעבד",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "אחסון M.2",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "גדלים נתמכים לכונני M.2",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "אחסון SATA",
+      "count": 1,
+      "products": [
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
       ]
     },
     {
@@ -8429,23 +8757,7 @@
     },
     {
       "category": "motherboard",
-      "label": "AMD Ryzen™",
-      "count": 1,
-      "products": [
-        "model:motherboard:b850m-p-pro-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "תצורת לוח אם",
-      "count": 1,
-      "products": [
-        "model:motherboard:b860m-e-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "Back Panel Ports",
       "count": 1,
       "products": [
         "model:motherboard:b860m-e-pro-microatx"
@@ -8605,14 +8917,6 @@
     },
     {
       "category": "motherboard",
-      "label": "חיווי LED",
-      "count": 1,
-      "products": [
-        "model:motherboard:e-h810m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מערכת הפעלה נתמכת",
       "count": 1,
       "products": [
@@ -8653,10 +8957,66 @@
     },
     {
       "category": "motherboard",
-      "label": "פקטור צורה",
+      "label": "פורטים אחוריים",
       "count": 1,
       "products": [
-        "model:motherboard:e-h810m-pro-microatx"
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "גודל זיכרון (RAM)",
+      "count": 1,
+      "products": [
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "סדרת מעבד (CPU)",
+      "count": 1,
+      "products": [
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "Max Overclocking",
+      "count": 1,
+      "products": [
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "Memory Features",
+      "count": 1,
+      "products": [
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "LED Features",
+      "count": 1,
+      "products": [
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "כניסות בחלק האחורי",
+      "count": 1,
+      "products": [
+        "model:motherboard:evo-pro-s-wifi-x870e-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "Spec / Specifications / SKU",
+      "count": 1,
+      "products": [
+        "model:motherboard:gaming-mag-max-wifi-x870e"
       ]
     },
     {
