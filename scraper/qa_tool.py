@@ -470,7 +470,10 @@ function acts(c){
     exact_primary_source:'Direct maker specification for the exact printed part number',
     compatible_video_scope:'Graphics device or connector presence, rather than a different port count',
     compatible_ethernet:'Compatible network presence, speed or controller information',
-    compatible_case_roles:'Enclosure size versus supported motherboard format'};
+    compatible_case_roles:'Enclosure size versus supported motherboard format',
+    compatible_side_panel:'Windowed panel described by its tempered-glass material',
+    compatible_series:'Same series with or without its manufacturer prefix',
+    estimated_filter:'Rounded builder filter beside the same listing’s exact detail'};
    return h+`<p class="dim">Audit only · ${esc(why[c.audit_only]||'Spec comparison')}</p>`;
   }
   h+=`<div class="acts"><button class="go" data-a="set" data-id="${esc(c.id)}" data-v="kept">Use kept</button>

@@ -38,6 +38,11 @@ class ComparisonTests(unittest.TestCase):
         self.assertTrue(same_value(['AM5', 'LGA 1700'], ['LGA1700', 'AM5'], field='sockets'))
         self.assertFalse(same_value(['AM5'], ['AM5', 'AM5'], field='dimensions_mm'))
 
+    def test_two_tone_colour_token_order_is_not_a_conflict(self):
+        self.assertTrue(same_value('Black / Silver', 'Silver / Black', field='color'))
+        self.assertTrue(same_value('Gray / Black', 'Black/Grey', field='color'))
+        self.assertFalse(same_value('Black / Silver', 'Black', field='color'))
+
     def test_supported_feature_sets_keep_legitimate_representation_equivalence(self):
         for field, values in (
                 ('memory_speeds', ['DDR5-5600', 'DDR5-6000']),
@@ -504,6 +509,13 @@ class ResolutionTests(unittest.TestCase):
         resolution.reopen_uncertain(report, [{'product_id': 'p', 'kind': 'variant_conflict'}])
         self.assertNotIn('auto_resolved', report['conflicts'][0])
 
+    def test_dismissed_identity_flag_no_longer_vetoes_resolution(self):
+        report = {'conflicts': [{'product_id': 'p', 'auto_resolved': True,
+                                 'resolution': {'state': 'auto_resolved'}}]}
+        resolution.reopen_uncertain(report, [{'product_id': 'p', 'kind': 'variant_conflict'}],
+                                    dismissed={'variant_conflict|p|'})
+        self.assertTrue(report['conflicts'][0]['auto_resolved'])
+
     def test_cross_product_twin_flag_reopens_every_implicated_product(self):
         from scraper.matching import find_cross_product_twin_cases
         products = [
@@ -917,6 +929,53 @@ class QaPreventionTests(unittest.TestCase):
                                    invalid=[], issues=[], reference={})
                 self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
 
+    def test_identifier_panels_and_estimated_height_filters_have_clear_scopes(self):
+        comparisons = (
+            ("gpu", "part_numbers", ["N507TEAGLEOC"], ["GV-N507TEAGLEOC"], {},
+             "part_number_spelling"),
+            ("gpu", "part_numbers", ["N507TEAGLEOC", "0-761345-12345-6"], ["N507TEAGLEOC"], {},
+             "part_number_spelling"),
+            ("gpu", "part_numbers", ["N507TEAGLEOC"], ["GV-N507TEAGLEOC"],
+             {"part_numbers": ["N507TEAGLEOC", "GV-N507TEAGLEOC"]}, "part_number_spelling"),
+            ("memory", "model", "Vengeance 2x24G 6000 CL30", "Vengeance",
+             {"module_count": 2, "module_size_gb": 24, "total_gb": 48, "speed_mhz": 6000,
+              "cas_latency": 30}, "model_repeats_kit_specs"),
+            ("case", "side_panel", "Windowed", "Tempered Glass", {}, "compatible_side_panel"),
+            ("case", "side_panel", "Windowed", "Mesh", {}, None),
+            ("storage", "series", "E100", "Crucial E100", {"manufacturer": "Crucial"},
+             "compatible_series"),
+            ("cpu", "series", "Core Ultra 7", "Ultra 7", {"manufacturer": "Intel"},
+             "compatible_series"),
+            ("storage", "series", "9100 PRO", "Samsung 9100", {"manufacturer": "Samsung"}, None),
+        )
+        for category, field, kept, dropped, extra_specs, reason in comparisons:
+            with self.subTest(field=field, kept=kept, dropped=dropped):
+                merged = merge_facts(category, {field: [Fact(kept, TIER_VENDOR, "vendor:detail"),
+                                                        Fact(dropped, TIER_VENDOR, "vendor:meta")]})
+                specs = {**merged.specs, **extra_specs}
+                report = CoverageReport()
+                report.add_product(product_id="p", category=category, specs=specs,
+                                   sources=merged.sources, conflicts=merged.conflicts_as_dicts(),
+                                   invalid=[], issues=[], reference={})
+                self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
+
+        direct = {"value": 155, "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                  "listing_key": "ivory:134946",
+                  "evidence": {"origin": "ivory:134946:vendor:detail",
+                               "label": "dimensions (height)", "raw": "155 mm"}}
+        projected = {"value": 155, "tier": "vendor", "rank": 1, "source": "matching:computed",
+                     "evidence": {"match_method": "projection", "inputs": [direct]}}
+        estimated = {"value": 160, "tier": "vendor", "rank": 1, "source": "ivory:cut-label",
+                     "evidence": {"origin": "ivory:134946:ivory:cut-label",
+                                  "label": "cooler_height_mm", "raw": 160}}
+        report = CoverageReport()
+        report.add_product(product_id="p", category="cooler_air", specs={"height_mm": 155},
+                           sources={"height_mm": "vendor"},
+                           conflicts=[{"field": "height_mm", "kind": "same_tier",
+                                       "kept": projected, "dropped": estimated}],
+                           invalid=[], issues=[], reference={})
+        self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), "estimated_filter")
+
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",
                    "vendor_meta": {"cuts": [8747, 8755, 8754, 8753]}}
@@ -1040,6 +1099,22 @@ class QaPreventionTests(unittest.TestCase):
                                    sources=conflict.sources, conflicts=conflict.conflicts_as_dicts(),
                                    invalid=[], issues=[], reference={})
                 self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
+
+    def test_listing_successor_overrides_a_crossed_run_alias(self):
+        catalog = {
+            "listings": [{"listing_key": "a:1", "product_id": "manual:black"},
+                         {"listing_key": "a:2", "product_id": "manual:white"}],
+            "products": [{"product_id": "manual:black"}, {"product_id": "manual:white"}],
+            "pid_aliases": {"old:black": "manual:white", "old:white": "manual:black"},
+        }
+        previous = {
+            "listings": [{"listing_key": "a:1", "product_id": "old:black"},
+                         {"listing_key": "a:2", "product_id": "old:white"}],
+            "pid_aliases": {},
+        }
+        normalize._carry_pid_aliases(catalog, previous)
+        self.assertEqual(catalog["pid_aliases"],
+                         {"old:black": "manual:black", "old:white": "manual:white"})
 
     def test_audit_comparisons_do_not_fill_the_review_queue(self):
         from scraper.ops.report import catalog_facts

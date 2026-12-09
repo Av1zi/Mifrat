@@ -1116,6 +1116,95 @@
         "1pc:163190",
         "yahav:11270"
       ]
+    },
+    {
+      "product_id": "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
+      "category": "case",
+      "brand": "Antec",
+      "canonical_name": "Antec CX300 ARGB White",
+      "model": "CX300 ARGB",
+      "attributes": {
+        "color": "white"
+      },
+      "listing_keys": [
+        "1pc:176905",
+        "tms:CX300ARGB-W",
+        "yahav:9573"
+      ]
+    },
+    {
+      "product_id": "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+      "category": "cpu",
+      "brand": "Intel",
+      "canonical_name": "Intel Core i5-14600K Tray",
+      "model": "Core i5-14600K",
+      "attributes": {
+        "packaging": "tray"
+      },
+      "listing_keys": [
+        "1pc:152181",
+        "1pc:199729",
+        "tms:C14600KT",
+        "yahav:8753"
+      ]
+    },
+    {
+      "product_id": "manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
+      "category": "gpu",
+      "brand": "Gigabyte",
+      "canonical_name": "Gigabyte Radeon RX 9060 XT GAMING OC 16G",
+      "model": "Radeon RX 9060 XT GAMING OC 16G",
+      "attributes": {},
+      "listing_keys": [
+        "1pc:199758",
+        "tms:R9060XTGAMINGOC16GD",
+        "yahav:10631",
+        "ivory:175555"
+      ]
+    },
+    {
+      "product_id": "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+      "category": "gpu",
+      "brand": "ASUS",
+      "canonical_name": "ASUS Prime Radeon RX 9070 XT OC Edition 16GB",
+      "model": "Prime Radeon RX 9070 XT OC Edition",
+      "attributes": {},
+      "listing_keys": [
+        "1pc:195916",
+        "ivory:128658",
+        "tms:90YV0L71-M0NA00",
+        "yahav:10443",
+        "yahav:11828"
+      ]
+    },
+    {
+      "product_id": "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+      "category": "cpu",
+      "brand": "Intel",
+      "canonical_name": "Intel Core i5-14600KF Tray",
+      "model": "Core i5-14600KF",
+      "attributes": {
+        "packaging": "tray"
+      },
+      "listing_keys": [
+        "1pc:199732",
+        "tms:C14600KFT",
+        "yahav:8755"
+      ]
+    },
+    {
+      "product_id": "manual:gpu:1pc-222751-tms-90yv0l75-m0na00",
+      "category": "gpu",
+      "brand": "ASUS",
+      "canonical_name": "ASUS Prime Radeon RX 9070 XT OC Edition 16GB White",
+      "model": "Prime Radeon RX 9070 XT OC Edition",
+      "attributes": {
+        "color": "white"
+      },
+      "listing_keys": [
+        "1pc:222751",
+        "tms:90YV0L75-M0NA00"
+      ]
     }
   ],
   "blocked_pairs": [

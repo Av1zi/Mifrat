@@ -232,6 +232,11 @@ def same_value(a, b, *, field: str | None = None) -> bool:
         return len(a) == len(b) and all(same_value(x, y) for x, y in zip(a, b))
     if isinstance(a, (dict, list, tuple)) or isinstance(b, (dict, list, tuple)):
         return False
+    if field == "color" and isinstance(a, str) and isinstance(b, str) and "/" in a and "/" in b:
+        def colours(value: str) -> set[str]:
+            return {"gray" if token == "grey" else token
+                    for token in (part.strip().casefold() for part in value.split("/")) if token}
+        return colours(a) == colours(b)
     if field in ("model", "series"):
         # Hyphens between model words are formatting; words, suffixes, dots
         # and digits remain meaningful. No token-subset comparisons.

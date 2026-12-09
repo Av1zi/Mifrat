@@ -129,6 +129,63 @@ different speed or a different explicitly identified controller still conflicts.
   contradicts its own title. The published 96 GB stays, with a scoped receipt
   that reopens if the compared claims or selected value change.
 
+### Identifier spelling, panel material, series prefixes, and estimated height filters
+
+- Two-tone colour names use slash-separated tokens. “Black / Silver” and
+  “Silver / Black” are the same finish; dropping one colour is not.
+- Gigabyte identifiers may or may not carry the `GV-` prefix. Compare the
+  identity key used by matching, and treat a losing identifier already present
+  in the published identifier list as included rather than contradicted. The
+  published list may append the model code after the merge, so this check runs
+  against the final list. A UPC, retailer SKU or different manufacturer number
+  remains a separate claim.
+- Memory model names may repeat the verified kit metrics around the short
+  family name, in either order (“Vengeance 2x24G 6000 CL30” versus
+  “Vengeance”). Close only when every extra token is accounted for by the
+  verified module count, module size, total, speed, CAS latency, memory type,
+  profile or manufacturer; an extra edition, lighting or model token reopens it.
+- “Windowed” describes the presence of a side-panel window. “Tempered Glass”
+  describes that window’s material, so those two values do not contradict.
+  “Mesh” remains different.
+- A series may repeat or omit the manufacturer prefix, as in “Crucial E100”
+  versus “E100”, or “Core Ultra 7” versus “Ultra 7”. Removing only that known
+  prefix is spelling; changing capacity, model number or suffix is not.
+- Ivory’s builder filter can round a cooler height to a 160 mm bucket. When
+  the same Ivory listing’s detail table gives the exact dimensions and the
+  matching projection carries that exact measurement, the rounded filter is
+  audit evidence, not a competing measurement. Explicit measurements from
+  different listings still conflict.
+
+### Identity merges and correct distinctions verified in the browser
+
+- Corsair’s official product pages identify `CC-9011347-WW` as black and
+  `CC-9011348-WW` as white. The matching 1PC titles name the same 2800X
+  RS-R ARGB model and colour, so those two identity reviews close.
+- Antec’s official CX300 ARGB page confirms the white model, its UPC and
+  four included 120 mm ARGB fans. TMS and 1PC print `CX300ARGB-W`; Yahav
+  prints the descriptive `CX300-ARGB-WHITE` and the same 4×120 mm fan set.
+  Those three listings form one manual product.
+- Intel’s ordering page lists `CM8071504821015` as the Tray ordering code
+  and `SRN43` as its spec code. The `...1015S RN43` listing is therefore the
+  same Tray CPU as the plain ordering-code and retailer-code Tray listings;
+  they form one manual product. The 14600KF Tray listings follow the same
+  ordering-code/spec-code pattern (`CM8071504821014` / `SRN42`) and form the
+  analogous manual product.
+- Gigabyte’s official RX 9060 XT GAMING OC code is
+  `GV-R9060XTGAMING OC-16GD`. The Ivory code omits only the final `GD`;
+  its title still says GAMING OC. It joins the existing OC listings manually.
+- ASUS maps `PRIME-RX9070XT-O16G` to part number `90YV0L71-M0NA00`.
+  The Yahav model-name listings and the 1PC/Ivory/TMS part-number listings
+  are one manual product. The white `90YV0L75-M0NA00` listings form their own
+  manual product so the vacated black product id is not reused for white.
+- Other dismissed flags already separate the physical variants correctly:
+  black/white Corsair RX140 fans, RGB/non-RGB Trident Z kits, the two ASUS
+  X870 MAX GAMING WIFI7 SKUs, black/white Antec GSK power supplies, the ASUS
+  Dual RTX 5060 Ti OC (`90YV0MP2-M0NA00`) versus non-OC
+  (`90YV0MP3-M0NA00`) cards, and Maxsun’s separate SATA X8 and X5 series.
+  The B850 EAGLE listings already share one product and differ only by
+  hyphens in the same Gigabyte code.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -138,6 +195,8 @@ different speed or a different explicitly identified controller still conflicts.
 | `e8fae839` | Exact part-number proof and new partial TMS input | 1,844 | 1,691 | 1,912 |
 | `9217a1a7` | Published, including the board-role fixes and both core-gap corrections | 1,777 | 1,626 | 1,843 |
 | `abd5ae65` | Published, with Lian Li proof, exact GPU review and the confirmed CPU split | 1,732 | 1,592 | 1,797 |
+| `57abcabc` replay | Colour order, side-panel material, series prefixes, estimated height filters and identity merges | 1,622 | 1,489 | 1,687 |
+| Final local replay | Identifier-list inclusion and generalized memory-kit model names, plus the identity dismissals above | 1,527 | 1,394 | 1,567 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
@@ -175,7 +234,9 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target remains unmet: **1,797 catalog cases are open**. Among
+The under-50 target remains unmet: **1,567 catalog cases are open**
+(1,527 spec comparisons and 40 packaging conflicts; no identity, variant,
+merge, review or split case remains open). Among
 them, 38 CPU packaging cases still lack a stated package or recognized maker
 ordering code; retailer C-codes cannot establish what the customer receives.
 For example, `1pc:218804` prints 16 GB and 1×64 GB on the same listing. The

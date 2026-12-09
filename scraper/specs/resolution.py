@@ -93,8 +93,18 @@ def fan_resolution(category: str, field: str, selected, source: str | None,
             "evidence_ref": proof["fingerprint"]}
 
 
-def reopen_uncertain(report: dict, identity_cases: list[dict]) -> None:
-    """Final grouping flags are computed after specs; they veto resolution."""
+def reopen_uncertain(report: dict, identity_cases: list[dict],
+                     dismissed: frozenset[str] | set[str] = frozenset()) -> None:
+    """Final grouping flags are computed after specs; they veto resolution.
+
+    A grouping flag a human already dismissed no longer vetoes: the reviewer
+    settled that grouping, so manufacturer-backed spec proof may proceed.
+    """
+    def case_key(case: dict) -> str:
+        extra = case.get("field") or case.get("review_id") or case.get("vendor") or ""
+        return f"{case.get('kind')}|{case.get('product_id')}|{extra}"
+
+    identity_cases = [case for case in identity_cases if case_key(case) not in dismissed]
     uncertain = {case.get("product_id") for case in identity_cases}
     for case in identity_cases:
         # Cross-product findings name a representative AND every implicated

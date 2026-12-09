@@ -1191,8 +1191,10 @@ def build_catalog(today: datetime):
     source_revision = os.environ.get("MIFRAT_CATALOG_SOURCE_REV")
     if source_revision:
         catalog["source_revision"] = source_revision
+    from scraper.site_data import _load_qa_dismissed, follow_aliases
     from scraper.specs.resolution import reopen_uncertain
-    reopen_uncertain(spec_report, identity_cases)
+    dismissed = follow_aliases(_load_qa_dismissed(), catalog.get("pid_aliases"))
+    reopen_uncertain(spec_report, identity_cases, dismissed)
     return catalog, review_queue, spec_report
 
 
@@ -1221,7 +1223,10 @@ def _carry_pid_aliases(catalog: dict, previous: dict | None) -> None:
                 moves.setdefault(str(old_pid), set()).add(str(new_pid))
         for old_pid, targets in moves.items():
             if len(targets) == 1:
-                aliases.setdefault(old_pid, next(iter(targets)))
+                # The previous listings themselves are ground truth for their
+                # successor; a stale intermediate run alias must not cross
+                # black/white (or Box/Tray) successors.
+                aliases[old_pid] = next(iter(targets))
         live = {str(p.get("product_id")) for p in catalog.get("products") or []}
         for old_pid, target in (previous.get("pid_aliases") or {}).items():
             # A pid that ships again is no longer retired: its old alias
