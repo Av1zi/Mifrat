@@ -20,7 +20,10 @@ job, one checkout without `persist-credentials: false`), so this pins it:
      download-artifact, and none of its lines (comments aside) installs or
      runs third-party code or reads a secret;
   5. every other job's checkout sets `persist-credentials: false`;
-  6. no `pull_request_target` trigger.
+  6. no `pull_request_target` trigger;
+  7. normalize-and-deploy's push triggers cover its whole
+     NORMALIZE_INPUTS set — a racing push touching an uncovered input
+     would strand the catalog unpublished (2026-12-09 failure).
 
 Line-based on purpose: PyYAML is not a pinned dependency, and the workflows
 keep a plain two-space layout. Exit 0 = all workflows pass; exit 1 = a trip
@@ -159,10 +162,51 @@ def _steps(body: list[tuple[int, str]]) -> list[list[tuple[int, str]]]:
     return steps
 
 
+def check_normalize_trigger_coverage(path: Path, text: str) -> list[str]:
+    """normalize-and-deploy only: push `paths:` must cover NORMALIZE_INPUTS.
+
+    The publish guard rejects a bundle built from inputs that advanced
+    upstream mid-build; that rejection is only recoverable if the racing
+    push queued a successor run, which needs a trigger path for every
+    input directory (`<dir>/**`) and file (exact path).
+    """
+    inputs: list[str] = []
+    paths: list[str] = []
+    in_paths = False
+    for raw in text.splitlines():
+        code = _code(raw)
+        m = re.match(r"^\s*NORMALIZE_INPUTS:\s*(.+?)\s*$", code)
+        if m:
+            inputs = m.group(1).split()
+            continue
+        if re.match(r"^\s*paths:\s*$", code):
+            in_paths = True
+            continue
+        if in_paths:
+            stripped = code.strip()
+            if stripped.startswith("- "):
+                paths.append(stripped[2:].strip("'\""))
+                continue
+            if stripped:
+                in_paths = False
+    trips = []
+    for inp in inputs:
+        expected = inp if Path(inp).suffix else f"{inp}/**"
+        if expected not in paths:
+            trips.append(
+                f"{path.name}: push paths do not cover NORMALIZE_INPUTS entry "
+                f"{inp} (missing '{expected}') — a racing push there would "
+                "strand the catalog unpublished"
+            )
+    return trips
+
+
 def check_workflow(path: Path, text: str) -> list[str]:
     trips: list[str] = []
     lines = text.splitlines()
     name = path.name
+    if name == "normalize-and-deploy.yml":
+        trips.extend(check_normalize_trigger_coverage(path, text))
 
     for no, raw in enumerate(lines, 1):
         code = _code(raw)
@@ -276,6 +320,33 @@ def _self_test() -> int:
         ("no permissions at all", GOOD.replace("    permissions:\n      contents: read\n", ""), "no permissions"),
         ("pull_request_target", GOOD.replace("  push: {}", "  pull_request_target: {}"), "pull_request_target"),
     ]
+    coverage_cases = [
+        (
+            "aligned normalize triggers pass",
+            "env:\n  NORMALIZE_INPUTS: data/raw scraper requirements.txt\n"
+            "on:\n  push:\n    paths:\n      - 'data/raw/**'\n      - 'scraper/**'\n      - 'requirements.txt'\n",
+            None,
+        ),
+        (
+            "uncovered input trips",
+            "env:\n  NORMALIZE_INPUTS: data/raw scraper requirements.txt\n"
+            "on:\n  push:\n    paths:\n      - 'data/raw/**'\n",
+            "missing 'scraper/**'",
+        ),
+        (
+            "uncovered input file trips",
+            "env:\n  NORMALIZE_INPUTS: scraper/x.py\n"
+            "on:\n  push:\n    paths:\n      - 'scraper/**'\n",
+            "missing 'scraper/x.py'",
+        ),
+    ]
+    for label, text, expect in coverage_cases:
+        trips = check_normalize_trigger_coverage(Path("normalize-and-deploy.yml"), text)
+        ok = not trips if expect is None else any(expect in t for t in trips)
+        if not ok:
+            print(f"[workflows] self-test FAIL {label}: {trips}")
+            return 1
+
     failed = 0
     for label, text, expect in cases:
         trips = check_workflow(Path("t.yml"), text)

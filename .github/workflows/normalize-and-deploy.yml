@@ -19,10 +19,15 @@ name: normalize-and-deploy
 # (workflow_run fires once when the whole run finishes), which the
 # concurrency block below was only approximating before.
 #
-# Trigger on new raw input and selected catalog code changes. The input gate
-# skips when the last normalize already included every relevant change.
-# The generated catalog commit touches none of the paths below, so it
-# cannot self-trigger.
+# Trigger on every catalog input (NORMALIZE_INPUTS below): the trigger
+# list must cover the whole input set, or a push that races a running
+# normalize and changes an input nobody listed leaves the catalog
+# unpublished with no queued successor (2026-12-09: the publish guard
+# rejected a stale catalog after scraper/specs/report.py changed under
+# it, and that push matched no trigger path). The input gate still skips
+# when the last normalize already included every relevant change. The
+# generated catalog commit touches only PUBLISH_PATHS, which disjointly
+# sit outside the trigger list, so it cannot self-trigger.
 #
 # Build / publish split (Nov 2026, see decisions.md): `normalize` installs
 # packages, downloads vendor images and runs the normalizer with a READ-ONLY
@@ -34,27 +39,23 @@ name: normalize-and-deploy
 on:
   push:
     branches: [main]
+    # Exactly NORMALIZE_INPUTS below: every directory as `<dir>/**`, every
+    # file as itself (scripts/check_workflows.py pins this coverage). The
+    # normalize commit writes only PUBLISH_PATHS, none of which match.
     paths:
       - 'data/raw/**'
+      - 'data/matching/**'
+      - 'data/specs/**'
+      - 'data/mfr/**'
+      - 'data/icecat/**'
+      - 'data/extract/**'
+      - 'data/pckombo/**'
+      - 'data/xref/**'
+      - 'scraper/**'
+      - 'requirements.txt'
       - '.github/workflows/normalize-and-deploy.yml'
-      - 'data/matching/image_dark_ok.json'
-      - 'data/specs/overrides.json'
-      - 'data/matching/manual_products.json'
-      - 'data/matching/qa_dismissed.json'
-      - 'scraper/download_images.py'
-      - 'scraper/image_quality.py'
-      - 'scraper/eilat.py'
-      - 'scraper/normalize_and_match.py'
-      - 'scraper/matching.py'
-      - 'scraper/site_data.py'
-      - 'scraper/qa_reporting.py'
-      - 'scraper/qa_metrics.py'
-      - 'data/matching/spec_audits.json'
-      - 'data/matching/manufacturer_variant_scopes.json'
-      - 'scraper/identity_review.py'
-      - 'data/matching/identity_review.json'
-      - 'data/matching/qa_dismissal_evidence.json'
       - 'scripts/check_image_files.py'
+      - 'scripts/git_commit_push.sh'
   workflow_run:
     # Fires when scrape-cloud.yml finishes, success or failure — one
     # vendor failing shouldn't block normalizing the others' fresh data
@@ -235,9 +236,12 @@ jobs:
   publish:
     # The only job here that can push. No installs, no vendor content, no
     # normalizer: it applies the bundle onto the same commit, re-checks the
-    # publish set (stdlib only) and pushes.
+    # publish set (stdlib only) and pushes. `actions: write` exists only
+    # to dispatch a fresh run on current main when the stale-input guard
+    # rejects this bundle (see the push step) — it never runs code itself.
     permissions:
       contents: write
+      actions: write
     needs: normalize
     if: needs.normalize.outputs.packed == 'true'
     runs-on: ubuntu-latest
@@ -257,10 +261,32 @@ jobs:
           bash scripts/ci_bundle.sh unpack "$RUNNER_TEMP/bundle" "${paths[@]}"
       - name: Publish set coherence (on what is about to be pushed)
         run: python scripts/check_publish_set.py
+      # A push that lands during the build and touches a catalog input
+      # makes this bundle stale: git_commit_push.sh refuses to publish it
+      # ("Catalog inputs advanced upstream"). That push normally queues
+      # its own run via the trigger list above, but a token-pushed commit
+      # may not — so dispatch a fresh run on current main (never this
+      # checkout) and let this superseded run finish green. Any other
+      # failure still fails the run unchanged.
       - run: |
           git config user.email "bot@users.noreply.github.com"
           git config user.name "pc-parts-il-bot"
           read -ra paths <<< "$PUBLISH_PATHS"
-          REQUIRE_CLEAN_TREE=1 REQUIRE_UNCHANGED_INPUTS="$NORMALIZE_INPUTS $PUBLISH_PATHS" \
+          set +e
+          out="$(REQUIRE_CLEAN_TREE=1 REQUIRE_UNCHANGED_INPUTS="$NORMALIZE_INPUTS $PUBLISH_PATHS" \
             bash scripts/git_commit_push.sh \
-            "normalize: catalog for $(date -u +%F)" "${paths[@]}"
+            "normalize: catalog for $(date -u +%F)" "${paths[@]}" 2>&1)"
+          status=$?
+          set -e
+          printf '%s\n' "$out"
+          if [ "$status" -eq 0 ]; then
+            exit 0
+          fi
+          if printf '%s\n' "$out" | grep -q "Catalog inputs advanced upstream"; then
+            echo "::warning::main advanced during this build; dispatching a fresh normalize on current main instead of publishing a stale catalog"
+            gh workflow run normalize-and-deploy.yml --ref main --repo "${{ github.repository }}"
+            exit 0
+          fi
+          exit "$status"
+        env:
+          GH_TOKEN: ${{ github.token }}
