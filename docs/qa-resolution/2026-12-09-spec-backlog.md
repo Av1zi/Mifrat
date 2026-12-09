@@ -245,6 +245,9 @@ bit-width value in the interface column never counts as a bus claim
 regardless of which row won. Three more ASUS boards (B850-A/B850-F/X870E-E
 Gaming NEO) carried the stale 192 GB reference maximum against ASUS’s own
 256 GB techspec; those are recorded as overrides like the earlier fifteen.
+Two more boards kept the reference 256 GB against title-derived 192 GB
+claims (ROG Strix Z890-A, ProArt X870E-Creator); ASUS’s own pages state
+256 GB for both, so they carry the same override.
 Storage-interface audit closures are no longer vetoed by unrelated invalid
 rear-I/O rows on the same field (those rows never entered the merge and
 stay in the invalid list); identity uncertainty still vetoes. A stated

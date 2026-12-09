@@ -129,7 +129,8 @@
    ],
    "specs": {
     "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
-    "chipset": "Z890"
+    "chipset": "Z890",
+    "memory_max_gb": 256
    }
   },
   "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-f-gaming-wifi/spec/": {
