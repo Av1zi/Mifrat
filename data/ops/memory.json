@@ -9575,7 +9575,7 @@
 "tms:VCG5070T16TFXXPB1-O":"model:gpu:16gb-1xhdmi-3xdp-5070ti-epic-fan-gddr7-gpu-overclocked-rgb-rtx-triple-x-16gb",
 "tms:VCNRTXA2000-SB":"model:gpu:a2000-gddr6-rtx-6gb",
 "tms:VCNRTXA4500-SB":"model:gpu:20g-a4500-gddr6-rtx-20gb",
-"tms:VCQPQUADROSYNC2-PB":"model:gpu:ii-pny-quadro-sync",
+"tms:VCQPQUADROSYNC2-PB":"mpn:accessories:vcqpquadrosync2pb",
 "tms:VCX300ARGB":"model:case:vcx300-black",
 "tms:VISION120ARGB_3PK":"model:case_fan:120-3x-fans-vision-120mm-3-rgb-black",
 "tms:VISION120RARGB_3PK":"model:case_fan:120r-fans-pwm-reverse-vision-x3-120mm-3-rgb-black",
@@ -21005,10 +21005,6 @@
 "Gigabyte Windforce GeForce RTX 5080 16GB (GV-N5080WF3-16GD)",
 "gpu"
 ],
-"model:gpu:ii-pny-quadro-sync":[
-"PNY QUADRO SYNC",
-"gpu"
-],
 "model:gpu:lp-o6g-rtx3050-6gb":[
 "ASUS Dual GeForce RTX 3050 6GB (90YV0KQ0-M0NA00)",
 "gpu"
@@ -23338,7 +23334,7 @@
 "motherboard"
 ],
 "model:motherboard:13650hx-13650hx-d5-d5-modt-modt-wifi-wifi-microatx":[
-"Maxsun HM770 Modt 13650HX D5 WIFI6",
+"Maxsun HM770 Modt 13650HX D5 WiFi",
 "motherboard"
 ],
 "model:motherboard:16c-8945hx-9-bd895i-minisforum-ryzen-se-miniitx":[
@@ -23582,7 +23578,7 @@
 "motherboard"
 ],
 "model:motherboard:230h-d4-modt-wifi-microatx":[
-"Maxsun SOC Modt 230H D4 WIFI6",
+"Maxsun SOC Modt 230H D4 WiFi",
 "motherboard"
 ],
 "model:motherboard:2l2t-asrockrack-turind8-ssiceb":[
@@ -23650,7 +23646,7 @@
 "motherboard"
 ],
 "model:motherboard:6e-b760m-d5-terminator-v2-wifi-microatx":[
-"Maxsun Terminator B760M D5 6E WIFI6",
+"Maxsun Terminator B760M D5 6E WIFI6E",
 "motherboard"
 ],
 "model:motherboard:7-ai-am5-b850-hdmi-top-wifi-atx":[
@@ -23674,7 +23670,7 @@
 "motherboard"
 ],
 "model:motherboard:7945hx-9-bd790i-itx-mini-minisforum-motherboard-ryzen-miniitx":[
-"MInisForum BD790i Ryzen 9 7945HX Mini ITX",
+"Minis Forum Minisforum BD790I 7945HX WiFi",
 "motherboard"
 ],
 "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx":[
@@ -23854,7 +23850,7 @@
 "motherboard"
 ],
 "model:motherboard:a-terminator-wifi-z890-atx":[
-"Maxsun Terminator Z890-A WIFI6",
+"Maxsun Terminator Z890-A WiFi",
 "motherboard"
 ],
 "model:motherboard:a-terminator-z890-atx":[
@@ -23878,11 +23874,11 @@
 "motherboard"
 ],
 "model:motherboard:a520m-challenger-k-wifi-microatx":[
-"Maxsun Challenger A520M-K ARGB WIFI6",
+"Maxsun Challenger A520M-K ARGB WiFi",
 "motherboard"
 ],
 "model:motherboard:a520m-ds3h-wifi6e-microatx":[
-"Gigabyte A520M DS3H WIFI6",
+"Gigabyte A520M DS3H WIFI6E",
 "motherboard"
 ],
 "model:motherboard:a520m-e-microatx":[
@@ -23958,7 +23954,7 @@
 "motherboard"
 ],
 "model:motherboard:ace-b760m-d4-gaming-wifi-microatx":[
-"Maxsun B760M Gaming ACE D4 WIFI6",
+"Maxsun B760M Gaming ACE D4 WiFi",
 "motherboard"
 ],
 "model:motherboard:ace-b760m-gaming-ii-wifi-microatx":[
@@ -23978,7 +23974,7 @@
 "motherboard"
 ],
 "model:motherboard:aero-b650-g-atx":[
-"Gigabyte B650 Aero G WIFI6",
+"Gigabyte B650 Aero G WiFi",
 "motherboard"
 ],
 "model:motherboard:aero-dark-wood-x3d-x870e-atx":[
@@ -24318,11 +24314,11 @@
 "motherboard"
 ],
 "model:motherboard:aorus-gz490aorusm-master-z490-atx":[
-"Gigabyte Z490 Aorus Master WIFI6",
+"Gigabyte Z490 Aorus Master WiFi",
 "motherboard"
 ],
 "model:motherboard:aorus-gz490aorusxt-xtreme-z490-eatx":[
-"Gigabyte Z490 Aorus Xtreme WIFI6",
+"Gigabyte Z490 Aorus Xtreme WiFi",
 "motherboard"
 ],
 "model:motherboard:aorus-gz590aorusu-ultra-z590-atx":[
@@ -24494,7 +24490,7 @@
 "motherboard"
 ],
 "model:motherboard:b550-eagle-wifi6e-x-atx":[
-"Gigabyte B550 X Eagle WIFI6",
+"Gigabyte B550 X Eagle WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b550-eagle-x-atx":[
@@ -24582,7 +24578,7 @@
 "motherboard"
 ],
 "model:motherboard:b650-e-gaming-tuf-wifi-atx-2":[
-"ASUS TUF Gaming B650-E WIFI6",
+"ASUS TUF Gaming B650-E WiFi",
 "motherboard"
 ],
 "model:motherboard:b650-eagle-atx":[
@@ -24790,7 +24786,7 @@
 "motherboard"
 ],
 "model:motherboard:b760-gaming-wifi6e-x-atx":[
-"Gigabyte B760 Gaming X GEN5 WIFI6",
+"Gigabyte B760 Gaming X GEN5 WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b760-gaming-x-atx":[
@@ -24814,7 +24810,7 @@
 "motherboard"
 ],
 "model:motherboard:b760bkb-d5-terminator-wiifi-miniitx":[
-"Maxsun Terminator B760BKB D5 Wiifi WIFI6",
+"Maxsun Terminator B760BKB D5 Wiifi WiFi",
 "motherboard"
 ],
 "model:motherboard:b760itx-challenger-d5-wifi-miniitx":[
@@ -24886,7 +24882,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-d4-terminator-v2-wifi6e-microatx":[
-"Maxsun Terminator B760M D4 WIFI6",
+"Maxsun Terminator B760M D4 WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b760m-d5l-milestone-v2-microatx":[
@@ -24966,7 +24962,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-gkd5-terminator-wifi-microatx":[
-"Maxsun Terminator B760M GKD5 WIFI6",
+"Maxsun Terminator B760M GKD5 WiFi",
 "motherboard"
 ],
 "model:motherboard:b760m-h-microatx":[
@@ -25006,7 +25002,7 @@
 "motherboard"
 ],
 "model:motherboard:b840-gaming-wifi6e-x-atx":[
-"Gigabyte B840 Gaming X WIFI6",
+"Gigabyte B840 Gaming X WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b840m-d2h-microatx":[
@@ -25034,7 +25030,7 @@
 "motherboard"
 ],
 "model:motherboard:b840m-gaming-wifi6e-microatx":[
-"Gigabyte B840M Gaming Plus WIFI6",
+"Gigabyte B840M Gaming Plus WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b840m-gaming-wifi6e-x-microatx":[
@@ -25174,11 +25170,11 @@
 "motherboard"
 ],
 "model:motherboard:b850m-dark-pro-terminator-wifi-microatx":[
-"Maxsun Terminator B850M PRO Dark WIFI6",
+"Maxsun Terminator B850M PRO Dark WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b850m-dark-terminator-wifi-microatx":[
-"Maxsun Terminator B850M Dark WIFI6",
+"Maxsun Terminator B850M Dark WiFi",
 "motherboard"
 ],
 "model:motherboard:b850m-displayport-gaming-hdmi-tuf-wifi-microatx":[
@@ -25194,7 +25190,7 @@
 "motherboard"
 ],
 "model:motherboard:b850m-eagle-ice-wifi6e-microatx":[
-"Gigabyte B850M Eagle ICE WIFI6",
+"Gigabyte B850M Eagle ICE WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b850m-eagle-wifi7-microatx":[
@@ -25206,7 +25202,7 @@
 "motherboard"
 ],
 "model:motherboard:b850m-esport-wifi6e-microatx":[
-"Maxsun Esport B850M WIFI6",
+"Maxsun Esport B850M WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b850m-f-prime-microatx":[
@@ -25458,7 +25454,7 @@
 "motherboard"
 ],
 "model:motherboard:c9z790-cgw-atx":[
-"Supermicro C9Z790 CGW WIFI6",
+"Supermicro C9Z790 CGW WiFi",
 "motherboard"
 ],
 "model:motherboard:carbon-max-mpg-wifi-x870e-atx":[
@@ -25502,7 +25498,7 @@
 "motherboard"
 ],
 "model:motherboard:challenger-ice-wifi-z890m-microatx":[
-"Maxsun Challenger Z890M ICE WIFI6",
+"Maxsun Challenger Z890M ICE WiFi",
 "motherboard"
 ],
 "model:motherboard:challenger-wifi-z890m-microatx":[
@@ -25758,7 +25754,7 @@
 "motherboard"
 ],
 "model:motherboard:gaming-tuf-wifi-z790-atx":[
-"ASUS TUF Gaming Z790-Plus WIFI6",
+"ASUS TUF Gaming Z790-Plus WiFi",
 "motherboard"
 ],
 "model:motherboard:gaming-tuf-wifi-z890-atx":[
@@ -29515,6 +29511,10 @@
 ],
 "mpn:accessories:tgkryonaut1g":[
 "Thermal Grizzly Kryonaut 1G",
+"accessories"
+],
+"mpn:accessories:vcqpquadrosync2pb":[
+"PNY NVIDIA Quadro Sync II",
 "accessories"
 ],
 "mpn:accessories:x243105g":[

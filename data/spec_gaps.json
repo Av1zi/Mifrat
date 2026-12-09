@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:03:34.717998+00:00",
+  "generated_at": "2026-12-09T15:23:21.774380+00:00",
   "gaps": [
     {
       "category": "case",
@@ -6836,14 +6836,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "חיבורים",
-      "count": 1,
-      "products": [
-        "model:gpu:ii-pny-quadro-sync"
-      ]
-    },
-    {
       "category": "memory",
       "label": "Spec / Specifications / RAM",
       "count": 1,
@@ -9673,6 +9665,14 @@
       "count": 1,
       "products": [
         "mpn:accessories:mgzndsgn15mr2"
+      ]
+    },
+    {
+      "category": "accessories",
+      "label": "חיבורים",
+      "count": 1,
+      "products": [
+        "mpn:accessories:vcqpquadrosync2pb"
       ]
     },
     {

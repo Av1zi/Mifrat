@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T15:07:35+00:00",
+ "generated_at": "2026-12-09T15:27:17+00:00",
  "night": "2026-12-09",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.1,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.1,
+   "seconds": 4.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.7,
+   "seconds": 9.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 14.9,
+   "seconds": 15.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 39.9,
+   "seconds": 40.1,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 1,
-   "detail": "      spec_conflict|model:memory:0-2x16gb-3-6000-cl28-ripjaws-s5-xmp-32gb-x2-6000mhz-cl28-black|speed_mhz\n      spec_conflict|model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black|speed_mhz\n      spec_conflict|model:memory:0-2x16gb-3-6000-cl30-trident-xmp-z5-32gb-x2-6000mhz-cl30-rgb-black|speed_mhz\n      spec_conflict|model:memory:0-2x16gb-3-6000-cl36-expo-m5-ripjaws-xmp-32gb-x2-6000mhz-cl36-rgb-black|speed_mhz\n      spec_conflict|model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black|speed_mhz\n      spec_conflict|model:memory:0-2x16gb-3-6400-cl32-ripjaws-s5-xmp-32gb-x2-6400mhz-cl32-black|speed_mhz\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1600 (budget 1700)\n  detail ledger drift                          10 (budget 40)\n  cover files no listing uses                 357 (budget 900)\n  [fail] qa_dismissed keys with no case: 12 > budget 10\n[check-ledgers] 1 failure(s)"
+   "detail": "...sting reaches      1600 (budget 1700)\n  detail ledger drift                          10 (budget 40)\n  cover files no listing uses                 357 (budget 900)\n  [fail] override model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb changes no output on model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb (fields ['dp_outputs', 'hdmi_outputs', 'interface']: [{'DisplayPort': 2}, {'HDMI': 2}, 'PCIe 5.0 x16'])\n  [fail] override model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb changes no output on model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb (fields ['dp_outputs', 'hdmi_outputs', 'interface']: [{'DisplayPort': 2}, {'HDMI': 2}, 'PCIe 5.0 x16'])\n  [fail] override model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb changes no output on model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb (fields ['dp_outputs', 'hdmi_outputs']: [{'DisplayPort': 3}, {'HDMI': 2}])\n  [fail] override model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb changes no output on model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb (fields ['dp_outputs', 'hdmi_outputs']: [{'DisplayPort': 2}, {'HDMI': 2}])\n  [fail] qa_dismissed keys with no case: 17 > budget 10\n[check-ledgers] 5 failure(s)"
   },
   {
    "name": "backtest",
@@ -606,7 +606,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 7.3,
+   "seconds": 7.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -628,7 +628,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
