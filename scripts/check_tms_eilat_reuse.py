@@ -100,7 +100,8 @@ class ReuseTests(unittest.TestCase):
     def test_main_and_eilat_request_both_gpu_category_routes(self):
         for spider, suffix in ((TmsSpider(), ""), (TmsEilatSpider(), "?eilat=1")):
             routes = {spider._page_id(request.url)[0]: request.url for request in spider.start_requests()}
-            self.assertTrue({"/nvidia-cards", "/amd-cards", "/intel-video-cards"} <= routes.keys())
+            self.assertTrue({"/nvidia-cards", "/amd-cards"} <= routes.keys())
+            self.assertNotIn("/intel-video-cards", routes)
             self.assertEqual(routes[PROFESSIONAL_GPU_PATH], f"https://tms.co.il{PROFESSIONAL_GPU_PATH}{suffix}")
             self.assertNotIn("/professional-cards", routes)
             self.assertNotIn("/professional-video-cards", routes)
@@ -166,12 +167,6 @@ class ReuseTests(unittest.TestCase):
         lost = process.create_crawler(FixtureTms)
         wrong_mode = process.create_crawler(FixtureTms)
         cases = [
-            ("intel-video-cards", 404, "empty", "ok"),
-            ("intel-video-cards", 404, "tagged", "partial"),
-            ("intel-video-cards", 404, "legacy", "partial"),
-            ("intel-video-cards", 404, "none", "partial"),
-            ("intel-video-cards", 200, "empty", "ok"),
-            ("intel-video-cards", 503, "empty", "partial"),
             (PROFESSIONAL_GPU_PATH.lstrip("/"), 200, "empty", "ok"),
             (PROFESSIONAL_GPU_PATH.lstrip("/"), 404, "empty", "partial"),
         ]
@@ -190,17 +185,9 @@ class ReuseTests(unittest.TestCase):
             process.crawl(lost, category="lost")
             process.crawl(wrong_mode, category="wrong-mode")
             for route, status, baseline, expected in cases:
-                prior = Path(tmp) / f"{Path(route).name}-{status}-{baseline}_test.jsonl"
-                row: dict[str, object] = {"vendor_id": "tms", "url": "https://tms.co.il/p/fixture"}
-                if baseline == "tagged":
-                    row["vendor_meta"] = {"tms_category_path": "/intel-video-cards"}
-                elif baseline == "legacy":
-                    row["url"] = "https://tms.co.il/intel-video-cards/fixture"
-                prior.write_text(json.dumps(row), encoding="utf-8")
                 probe = process.create_crawler(FixtureTms)
                 probe_runs.append((route, status, baseline, expected, probe))
-                process.crawl(probe, category="unique", gpu_route=route, gpu_status=status,
-                              prior_snapshot=prior if baseline != "none" else None)
+                process.crawl(probe, category="unique", gpu_route=route, gpu_status=status)
             process.start(install_signal_handlers=False)
             exported = [json.loads(line) for line in feed.read_text(encoding="utf-8").splitlines()]
             self.assertEqual({item["vendor_sku"] for item in exported}, {"FIRST", "SECOND"})

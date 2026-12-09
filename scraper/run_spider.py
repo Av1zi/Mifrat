@@ -104,16 +104,7 @@ def main():
         process.crawl(crawler, routes=str(Path(__file__).with_name("ksp_category_routes.json")))
     else:
         crawler = process.create_crawler(spider_name)
-        if spider_name in {"tms", "tms_eilat"}:
-            raw_dir = output_path.parent.parent
-            prior_snapshot = max(
-                (path for path in raw_dir.glob(f"????-??-??/{spider_name}.jsonl")
-                 if path.parent.name <= run_date),
-                default=None,
-            )
-            process.crawl(crawler, prior_snapshot=prior_snapshot)
-        else:
-            process.crawl(crawler)
+        process.crawl(crawler)
     process.start()  # blocks until the crawl finishes
 
     stats = crawler.stats.get_stats() if crawler.stats else {}

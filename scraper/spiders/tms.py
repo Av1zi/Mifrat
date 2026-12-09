@@ -91,7 +91,6 @@ import json
 import os
 import re
 from datetime import datetime, timezone
-from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 import scrapy
 from scrapy.exceptions import CloseSpider
@@ -105,31 +104,7 @@ CLARIS_AVAILABILITY_URL = (
 )
 
 EILAT_BRANCH = "אילת"
-INTEL_GPU_CATEGORY = "/intel-video-cards"
 PROFESSIONAL_GPU_CATEGORY = "/computer-hardware-components/video-cards/professional-video-cards"
-
-
-def _intel_category_was_empty(snapshot: str | Path | None) -> bool:
-    """Use the latest snapshot for this mode to protect prior Intel listings."""
-    if snapshot is None:
-        return False
-    found_listings = False
-    try:
-        with Path(snapshot).open(encoding="utf-8") as stream:
-            for line in stream:
-                if not line.strip():
-                    continue
-                row = json.loads(line)
-                url = row["url"]
-                if row.get("vendor_id") != VENDOR_ID or not isinstance(url, str) or not url:
-                    return False
-                category = (row.get("vendor_meta") or {}).get("tms_category_path")
-                if category == INTEL_GPU_CATEGORY or urlparse(url).path.startswith(INTEL_GPU_CATEGORY + "/"):
-                    return False
-                found_listings = True
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return False
-    return found_listings
 
 
 def eilat_branch_stock(row: dict) -> bool | None:
@@ -148,12 +123,12 @@ def eilat_branch_stock(row: dict) -> bool | None:
 # duplicate keys, which is exactly what bit us with gpu/psu/ram/case.
 # No ?limit=100 — see the robots.txt fix in the module docstring. These are
 # plain category landing pages; pagination is followed from the page's own
-# links, never constructed.
+# links, never constructed. TMS stopped selling Intel GPUs (owner,
+# 2026-12-09; the old /intel-video-cards category 404s) — not requested.
 START_CATEGORIES = [
     ("cpu", "https://tms.co.il/computer-hardware-components/processor"),
     ("gpu", "https://tms.co.il/nvidia-cards"),
     ("gpu", "https://tms.co.il/amd-cards"),
-    ("gpu", f"https://tms.co.il{INTEL_GPU_CATEGORY}"),
     ("gpu", f"https://tms.co.il{PROFESSIONAL_GPU_CATEGORY}"),
     ("motherboard", "https://tms.co.il/computer-hardware-components/motherboards"),
     ("psu", "https://tms.co.il/desktop-psu"),
@@ -294,9 +269,8 @@ class TmsSpider(scrapy.Spider):
     capture_eilat_stock = True
     region = "main"
 
-    def __init__(self, *args, prior_snapshot: str | Path | None = None, **kwargs):
+    def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self._intel_category_was_empty = _intel_category_was_empty(prior_snapshot)
         self._seen = set()
         self._run_id = os.environ.get("MIFRAT_TMS_RUN_ID")
         self._expected_pages = set()
@@ -329,7 +303,6 @@ class TmsSpider(scrapy.Spider):
             url,
             callback=self.parse,
             headers={"Referer": referer} if referer else None,
-            meta={"handle_httpstatus_list": [404]} if page == (INTEL_GPU_CATEGORY, 1) else None,
             cb_kwargs={"category_guess": category_guess, "expected_page": page},
         )
 
@@ -363,12 +336,6 @@ class TmsSpider(scrapy.Spider):
         regional = "eilat" in (response.css("body::attr(class)").get() or "").split()
         actual_page = self._page_id(response.url)
         same_page = urlparse(response.url).hostname == "tms.co.il" and actual_page == expected_page
-        if (response.status == 404 and same_page and actual_page == (INTEL_GPU_CATEGORY, 1)
-                and self._intel_category_was_empty and not response.meta.get("redirect_times")):
-            self.logger.warning("[tms] Intel GPU category returned 404. Last %s snapshot had no listings from it",
-                                self.region)
-            self._parsed_pages.add(actual_page)
-            return
         if (response.status != 200 or not same_page or regional != (self.region == "eilat")
                 or actual_page in self._parsed_pages):
             self._reject_page(expected_page, "unexpected_category_response")
@@ -485,8 +452,6 @@ class TmsSpider(scrapy.Spider):
             vendor_meta = {}
             if self._run_id:
                 vendor_meta["tms_run"] = self._run_id
-            if category == INTEL_GPU_CATEGORY:
-                vendor_meta["tms_category_path"] = category
             if vendor_meta:
                 item["vendor_meta"] = vendor_meta
             if price_promo_ils is not None:
