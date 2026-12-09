@@ -201,6 +201,10 @@ verified wattage and colour (“VITA GM 1000W White” versus “VITA GM”).
   The Yahav model-name listings and the 1PC/Ivory/TMS part-number listings
   are one manual product. The white `90YV0L75-M0NA00` listings form their own
   manual product so the vacated black product id is not reused for white.
+- Box/Tray packaging conflicts where both listing titles explicitly state
+  opposite packaging are grouping errors, not ambiguous evidence. Block each
+  such pair so the Box listing leaves the Tray product (or vice versa) on the
+  next build. Pairs where one side states no packaging stay open.
 - Other dismissed flags already separate the physical variants correctly:
   black/white Corsair RX140 fans, RGB/non-RGB Trident Z kits, the two ASUS
   X870 MAX GAMING WIFI7 SKUs, black/white Antec GSK power supplies, the ASUS
