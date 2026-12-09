@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:04:36.208381+00:00",
+  "generated_at": "2026-12-09T20:12:41.521610+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1323128,7 +1323128,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1490372,7 +1490372,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "e642eb35798e35a3028fe3b4e387b94ea19fe473",
+  "source_revision": "0e4f92d464b0d6f8906a9ca16c0b53d3a1dc1da7",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1490471,22 +1490471,6 @@
       "side_panel"
     ],
     [
-      "model:case:21-3l-b4-case-compact-mesh-black",
-      "volume_l"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-mesh-white",
-      "volume_l"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-wood-black",
-      "volume_l"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-wood-white",
-      "volume_l"
-    ],
-    [
       "model:case:216-case-mesh-mid-tower-black",
       "side_panel"
     ],
@@ -1490501,14 +1490485,6 @@
     [
       "model:case:2800x-r-rs-white",
       "type"
-    ],
-    [
-      "model:case:2u-case-performance-rackmount",
-      "volume_l"
-    ],
-    [
-      "model:case:2u-case-performance-rackmount-2",
-      "volume_l"
     ],
     [
       "model:case:3500x-black",
@@ -1490565,10 +1490541,6 @@
     [
       "model:case:500fx-base-pure-black",
       "model"
-    ],
-    [
-      "model:case:500fx-base-pure-black",
-      "volume_l"
     ],
     [
       "model:case:600-base-dx-light-black",
@@ -1490653,10 +1490625,6 @@
     [
       "model:case:compact-o11-vision-white",
       "part_numbers"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
-      "volume_l"
     ],
     [
       "model:case:coolermaster-h500m-mastercase-black",
@@ -1491651,10 +1491619,6 @@
       "pcie_x16_slots"
     ],
     [
-      "model:motherboard:p-prime-wifi-z790-atx",
-      "memory_max_gb"
-    ],
-    [
       "model:motherboard:p-prime-wifi-z890-atx",
       "onboard_video"
     ],
@@ -1491867,10 +1491831,10 @@
     },
     "distinct_disagreements": 6134,
     "distinct_product_fields": 5064,
-    "open_product_fields": 371,
-    "audit_only_spec_comparisons": 4508,
+    "open_product_fields": 362,
+    "audit_only_spec_comparisons": 4516,
     "audit_only_by_reason": {
-      "calculated_volume": 1,
+      "calculated_volume": 9,
       "compatible_bios": 78,
       "compatible_capacity": 20,
       "compatible_case_roles": 139,
@@ -1491904,10 +1491868,10 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 418,
+    "open_total": 409,
     "open_by_kind": {
       "packaging_conflict": 40,
-      "spec_conflict": 378
+      "spec_conflict": 369
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1492635,7 +1492599,7 @@
         "category": "case",
         "field": "volume_l",
         "disposition": "audit_only",
-        "count": 60
+        "count": 68
       },
       {
         "kind": "spec_conflict",
@@ -1492643,13 +1492607,6 @@
         "field": "volume_l",
         "disposition": "dismissed",
         "count": 13
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "case",
-        "field": "volume_l",
-        "disposition": "open",
-        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1493832,14 +1493789,14 @@
         "category": "motherboard",
         "field": "memory_max_gb",
         "disposition": "fixed",
-        "count": 20
+        "count": 21
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "memory_max_gb",
         "disposition": "open",
-        "count": 14
+        "count": 13
       },
       {
         "kind": "spec_conflict",
@@ -1494733,13 +1494690,6 @@
         "per_1000": 21.63
       },
       {
-        "category": "case",
-        "field": "volume_l",
-        "decisions": 8,
-        "applicable": 601,
-        "per_1000": 13.31
-      },
-      {
         "category": "case_fan",
         "field": "color",
         "decisions": 11,
@@ -1495106,9 +1495056,9 @@
       {
         "category": "motherboard",
         "field": "memory_max_gb",
-        "decisions": 14,
+        "decisions": 13,
         "applicable": 598,
-        "per_1000": 23.41
+        "per_1000": 21.74
       },
       {
         "category": "motherboard",
@@ -1495317,7 +1495267,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T19:22:13.112791+00:00",
+      "previous_generated_at": "2026-12-09T20:04:36.208381+00:00",
       "families": [
         {
           "category": "aio",
@@ -1495775,26 +1495725,6 @@
             "open": 21.63,
             "new": 0.0,
             "recurring": 21.63,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case",
-          "field": "volume_l",
-          "applicable": 601,
-          "audited": 0,
-          "counts": {
-            "open": 8,
-            "new": 0,
-            "recurring": 8,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 13.31,
-            "new": 0.0,
-            "recurring": 13.31,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1496845,16 +1496775,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 14,
+            "open": 13,
             "new": 0,
-            "recurring": 14,
+            "recurring": 13,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 23.41,
+            "open": 21.74,
             "new": 0.0,
-            "recurring": 23.41,
+            "recurring": 21.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
