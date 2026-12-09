@@ -467,7 +467,8 @@ function acts(c){
     compatible_graphics:'Same graphics family, different detail',compatible_lighting:'RGB in title only states presence',
     calculated_volume:'Volume calculated from outer dimensions',part_number_label:'Part number printed in model field',
     part_number_spelling:'Same identifier with different separators',model_repeats_kit_specs:'Model text repeats verified kit specs',
-    exact_primary_source:'Direct maker specification for the exact printed part number'};
+    exact_primary_source:'Direct maker specification for the exact printed part number',
+    compatible_video_scope:'Graphics device or connector presence, rather than a different port count'};
    return h+`<p class="dim">Audit only · ${esc(why[c.audit_only]||'Spec comparison')}</p>`;
   }
   h+=`<div class="acts"><button class="go" data-a="set" data-id="${esc(c.id)}" data-v="kept">Use kept</button>

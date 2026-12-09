@@ -1199,6 +1199,11 @@ def canonical_category(
     if re.search(r"\bFD-A-BRKT-001\b", f"{raw_title} {sku}", re.I):
         return "accessories"
 
+    # Quadro Sync is a synchronization add-in board, not a GPU. Keep the
+    # match to the named board so cards that mention Sync compatibility stay GPUs.
+    if re.fullmatch(r"(?:(?:pny|nvidia)\s+)*quadro\s+sync\s+ii", title_clean):
+        return "accessories"
+
     # GPU holders / brackets / anti-sag stands are accessories, never GPUs —
     # re-routed before the vendor guess can win. Bare holder/bracket needs
     # GPU context so cooler mounting brackets are not hijacked.
@@ -2253,6 +2258,17 @@ def identity_pid_suffix(category: str, members: list[dict]) -> str:
         if token:
             tokens.append(token)
     return "".join(f"-{token}" for token in tokens)
+
+
+def _confirmed_cpu_packaging(members: list[dict]) -> str | None:
+    """The listing's title and maker ordering code must agree for each offer."""
+    stated = {listing_title_packaging(str(member.get("title_raw") or "")) for member in members}
+    if len(stated) != 1:
+        return None
+    packaging = next(iter(stated))
+    if packaging and all(part_number_packaging(member.get("mpn")) == packaging for member in members):
+        return packaging
+    return None
 
 
 def _identity_qr_case(category: str, members: list[dict], *,
@@ -6582,10 +6598,19 @@ def match_listings(
                 continue
             # Same code, evidence that cannot be reconciled: both products
             # stay, and the pair is worth a human look (D3).
+            extra: dict[str, object] = {"model_code": sorted(_codes)[0] if _codes else None}
+            if _category == "cpu":
+                target_members = [_e_by_lk[lk] for lk in _rec_members.get(_targets[0], []) if lk in _e_by_lk]
+                packages = {_confirmed_cpu_packaging(_members), _confirmed_cpu_packaging(target_members)}
+                if packages == {"boxed", "tray"}:
+                    extra.update(auto_resolved=True, resolution={
+                        "state": "auto_resolved", "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+                        "rule": "distinct_cpu_packages",
+                    })
             _identity_cases.append(_identity_qr_case(
                 str(_category), _members,
                 kind="split_candidate", pid=_targets[0],
-                extra={"model_code": sorted(_codes)[0] if _codes else None},
+                extra=extra,
             ))
 
     # 5. Singletons.

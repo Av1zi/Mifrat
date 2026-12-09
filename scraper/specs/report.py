@@ -18,7 +18,7 @@ import re
 
 from . import schema
 from .merge import TIER_CATALOG, TIER_MANUFACTURER, TIER_VENDOR, same_value
-from .ports import compatible_storage_description, includes_usb_facets, same_port_list
+from .ports import compatible_storage_description, includes_usb_facets, same_port_list, video_port_kinds
 from .resolution import CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution, fan_resolution
 from .values import looks_like_part_number
 
@@ -355,6 +355,24 @@ def _exclusive_primary_source(category: str, field: str | None, kept: dict, riva
                for rival in rivals)
 
 
+def _compatible_video_scope(kept: dict, dropped: dict) -> bool:
+    for scope, detailed in ((kept, dropped), (dropped, kept)):
+        metric = (scope.get("evidence") or {}).get("metric")
+        scoped_value, detailed_value = scope.get("value"), detailed.get("value")
+        if not isinstance(scoped_value, str) or not isinstance(detailed_value, str):
+            continue
+        detailed_kinds = video_port_kinds(detailed_value)
+        if metric == "video_port_presence":
+            stated = video_port_kinds(scoped_value, presence_only=True)
+            if stated and stated <= detailed_kinds:
+                return True
+        if metric == "graphics_device" and detailed_kinds:
+            if re.fullmatch(r"(?:amd\s+(?:apu|radeon(?:\s+graphics)?)|intel\s+(?:uhd|hd)\s+graphics)",
+                            scoped_value.strip(), re.I):
+                return True
+    return False
+
+
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
                   *, review_required: bool, specs: dict | None = None,
                   listing_identifiers: dict[str, set[str]] | None = None) -> str | None:
@@ -377,6 +395,8 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
 
     if reason := _compatible_description(category, field, final_value, dropped.get("value")):
         return reason
+    if category == "motherboard" and field == "onboard_video" and _compatible_video_scope(kept, dropped):
+        return "compatible_video_scope"
     if field == "model" and (reason := _model_description(final_value, dropped.get("value"), specs or {}, category)):
         return reason
     if field == "part_numbers" and isinstance(final_value, list) and isinstance(dropped.get("value"), list):

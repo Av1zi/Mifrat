@@ -936,6 +936,47 @@ class QaPreventionTests(unittest.TestCase):
         rated = parse_detail_specs("memory", {"גודל זיכרון (RAM)": "DDR5 32GB"})
         self.assertEqual(rated["total_gb"][0].value, 32)
 
+    def test_network_summary_does_not_select_between_wifi6_and_6e(self):
+        facts = parse_detail_specs("motherboard", {
+            "חיבורי תקשורת": "Wi-Fi 6/6E (802.11ax) | LAN 2.5 Gb/s | Bluetooth 5.3",
+            "קישוריות Wi-Fi": "Wi-Fi 6E",
+        })
+        result = merge_facts("motherboard", facts)
+        self.assertEqual(result.specs["wireless"], "Wi-Fi 6E")
+        self.assertEqual(result.specs["ethernet"], "LAN 2.5 Gb/s")
+        self.assertEqual({fact.value for fact in facts["wireless"]}, {"Wi-Fi 6E", "Yes"})
+
+    def test_board_graphics_summary_is_not_a_different_quantity(self):
+        scopes = (("חיבור גרפי", "DisplayPort | HDMI", "compatible_video_scope"),
+                  ("חיבור גרפי", "3 x DisplayPort | HDMI", None),
+                  ("חיבור גרפי", "VGA", None),
+                  ("כרטיס מסך", "AMD APU", "compatible_video_scope"))
+        for label, summary, reason in scopes:
+            with self.subTest(summary=summary):
+                facts = parse_detail_specs("motherboard", {label: summary, "חיבורי תצוגה": "2X Display Port, HDMI"})
+                result = merge_facts("motherboard", facts)
+                report = CoverageReport()
+                report.add_product(product_id="p", category="motherboard", specs=result.specs,
+                                   sources=result.sources, conflicts=result.conflicts_as_dicts(),
+                                   invalid=[], issues=[], reference={})
+                self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
+
+    def test_sync_board_is_an_accessory_without_recategorizing_compatible_gpus(self):
+        from scraper.matching import canonical_category
+
+        self.assertEqual(canonical_category("gpu", "PNY NVIDIA Quadro Sync II"), "accessories")
+        self.assertEqual(canonical_category("gpu", "PNY NVIDIA RTX A6000 GPU compatible with Quadro Sync II"), "gpu")
+
+    def test_closed_cpu_split_needs_own_title_and_maker_number_on_both_sides(self):
+        from scraper.matching import _confirmed_cpu_packaging
+
+        boxed = {"title_raw": "AMD Ryzen 9 9950X3D Box", "mpn": "100-100000719WOF"}
+        tray = {"title_raw": "AMD Ryzen 9 9950X3D AM5 Tray", "mpn": "100-000000719"}
+        self.assertEqual(_confirmed_cpu_packaging([boxed]), "boxed")
+        self.assertEqual(_confirmed_cpu_packaging([tray]), "tray")
+        self.assertIsNone(_confirmed_cpu_packaging([tray | {"mpn": "C9950X3DT"}]))
+        self.assertIsNone(_confirmed_cpu_packaging([boxed, tray]))
+
     def test_exclusive_maker_spec_can_settle_identical_retail_sku_claims(self):
         category, field = "case", "color"
         proof = {"match_method": "exact_key", "matched_key": "CASE1", "sku_keys": ["CASE1"],
@@ -1025,6 +1066,8 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(result["summary"]["raw_spec_observations"]["conflicts"], 8)
         self.assertEqual(result["summary"]["open_product_fields"], 4)
         self.assertEqual(result["summary"]["audit_only_spec_comparisons"], 2)
+        self.assertEqual(result["summary"]["audit_only_by_reason"],
+                         {"matching_projection": 1, "ranked_source": 1})
         self.assertEqual(catalog_facts(catalog | {"qa_summary": result["summary"]})["qa"]["spec_conflict"], 4)
         self.assertEqual({c["product_id"] for c in result["sample"]["cases"]
                           if c["kind"] == "spec_conflict"}, {"corroborated", "fallback"})

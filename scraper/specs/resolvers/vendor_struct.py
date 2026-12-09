@@ -180,6 +180,16 @@ def _emit_by_key(facts: dict, category: str, key: str, value, source: str,
         _emit(facts, category, field.name, value, source, confidence,
               evidence={"label": str(original_label or key), "raw": raw_value, "unit": unit})
         return
+    if category == "motherboard" and field.name == "onboard_video" and source == SOURCE_DETAIL:
+        label = labels.normalize_label(original_label or key)
+        if label == "חיבור גרפי":
+            _emit(facts, category, field.name, value, source, 0.7,
+                  evidence={"label": label, "raw": raw_value, "metric": "video_port_presence"})
+            return
+        if label in {"כרטיס מסך", "גרפיקה משולבת"} and not ports.video_outputs(str(value)):
+            _emit(facts, category, field.name, value, source, 0.65,
+                  evidence={"label": label, "raw": raw_value, "metric": "graphics_device"})
+            return
     if field.name.endswith("_w"):
         value = _range_max(value)
     _emit(facts, category, field.name, value, source, confidence)
@@ -532,6 +542,7 @@ def _emit_raid(facts: dict, category: str, value, source: str) -> None:
 
 _LAN_RE = re.compile(r"\bLAN\s*([\d.]+)\s*Gb/s", re.I)
 _WIFI_RE = re.compile(r"\bWi-?Fi\s*([67])\s?(E)?\b", re.I)
+_WIFI_6_OR_6E = re.compile(r"\bWi-?Fi\s*6\s*/\s*6E\b", re.I)
 _BT_RE = re.compile(r"\bBluetooth(?:®)?\s*(?:v(?:ersion)?\s*)?(\d(?:\.\d)?)\b", re.I)
 _BT_SHORT_RE = re.compile(r"\bBT\s?(\d\.\d)\b", re.I)
 
@@ -555,8 +566,9 @@ def _emit_connectivity(facts: dict, category: str, value, source: str) -> None:
         # raw cells) ship the same shape, so the field stays uniform.
         _emit(facts, category, "ethernet", lan.group(0), source, 0.85)
     if wifi:
-        _emit(facts, category, "wireless", f"Wi-Fi {wifi.group(1)}"
-              f"{(wifi.group(2) or '').upper()}", source, 0.85)
+        wireless = ("Yes" if _WIFI_6_OR_6E.search(text)
+                    else f"Wi-Fi {wifi[1]}{(wifi[2] or '').upper()}")
+        _emit(facts, category, "wireless", wireless, source, 0.85)
     bluetooth = _BT_RE.search(text)
     if bluetooth:
         _emit(facts, category, "bluetooth", f"Bluetooth {bluetooth.group(1)}",
@@ -1197,7 +1209,7 @@ def _emit_rear_outputs(facts: dict, category: str, value, source: str) -> None:
     out = ports.video_outputs(str(value or ""))
     if out:
         _emit(facts, category, "onboard_video", " | ".join(out), source, 0.75,
-              evidence={"label": "rear outputs", "raw": value})
+              evidence={"label": "rear outputs", "raw": value, "metric": "video_ports"})
 
 
 def _emit_internal_headers(facts: dict, category: str, value, source: str) -> None:

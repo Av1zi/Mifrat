@@ -75,3 +75,60 @@ Fan performance and case clearances retain their specialized proof rules.
 The second row gives memory type; the `5` is not a capacity. Combined `DDR5 32GB`
 cells provide the explicit 32 GB. A genuine conflict such as `1pc:218804`'s
 16 GB and 1×64 GB remains open.
+
+### Motherboard radios and video output roles
+
+The TMS networking cell “Wi-Fi 6/6E (802.11ax)” describes an ambiguous radio
+generation; it cannot prove the absence or presence of 6 GHz support. Its LAN
+and Bluetooth measurements stay intact. Select an exact Wi-Fi version when a
+separate source supplies one. A motherboard graphics-device name such as
+“AMD APU” describes something other than its outputs. A product listing's
+positive port-kind summary can omit a count; two explicit different counts
+or a documented additional connector remain open.
+
+### Two new compatibility gaps and an already-separated CPU pair
+
+- `tms:900-2G153-0000-000` names the RTX PRO 6000 Blackwell **Server** Edition.
+  [NVIDIA's exact Server Edition page](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/)
+  specifies “96 GB of ultra-fast GDDR7 memory.” The listing receives that
+  memory-type value with its own listing anchor.
+- `tms:VCQPQUADROSYNC2-PB` is the Quadro Sync II synchronization board.
+  [NVIDIA's Sync documentation](https://www.nvidia.com/en-us/design-visualization/solutions/quadro-sync/)
+  describes its role in multi-GPU display synchronization. It belongs under
+  accessories; the GPU memory requirement does not apply.
+- The Ryzen 9 9950X3D Box listing `ivory:128577` already ships separately
+  from the Tray listings. Box is supported by its title and
+  `100-100000719WOF`; Tray by the other titles and `100-000000719`. The split
+  can close automatically only when both sides have this direct agreement.
+
+## Replay evidence
+
+| Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
+| --- | --- | ---: | ---: | ---: |
+| `94122cb0` | Original Dec 9 build after initial cleanup | 3,250 | 2,637 | 3,311 |
+| `ce19aea1` | Same vendor inputs, corrected port parsers and compatible claims | 2,095 | 1,942 | 2,155 |
+| `e8fae839` | Exact part-number proof and new partial TMS input | 1,844 | 1,691 | 1,912 |
+
+The same-input replay retired **1,233** existing comparison pairs and raised
+**78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
+for 268 retentions as audit evidence; lighting, BIOS and graphics for 255;
+part-number and kit detail for 114; computed copies, port filters and volume
+for 66. Another 530 pairs stopped being regenerated after parser/selection
+changes. A changed pair can leave its product field in review. The second
+replay recorded 204 additional retirements under the exact primary-source
+rule and included a changed TMS snapshot, so its net reduction cannot all be
+attributed to the new rules.
+
+All 5,965 listings, 3,554 products and their assignments matched the baseline
+in the same-input replay. It changed 183 connector values (78 case front-panel,
+37 GPU DisplayPort, 32 motherboard video, 30 motherboard USB, six GPU HDMI).
+Nine GPU DisplayPort totals became unknown because they previously came from
+contradictory filters with no corroborating count. The added partial TMS
+snapshot changes the later catalog to 6,011 listings and 3,585 products.
+
+Preserve each build's `tmp/qa-replay.json` before rebuilding. Compare product,
+field and value pair, keep both sets of raw field evidence, and count new
+pairs alongside retired ones. The generated QA summary's
+`audit_only_by_reason` counts each distinct audit comparison under its current
+rule. Check replay input hashes before attributing count changes to code.
+Neither replay met the goal of fewer than 50 open cases.

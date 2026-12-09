@@ -46,6 +46,25 @@ def video_outputs(text: str) -> list[str]:
     return out
 
 
+def video_port_kinds(text: str, *, presence_only: bool = False) -> set[str]:
+    """Compare connector kinds; only a designated presence list may omit quantities."""
+    kinds: set[str] = set()
+    for token in text.split("|"):
+        token = token.strip()
+        if not token:
+            continue
+        match = _VIDEO.fullmatch(token)
+        if match and (not presence_only or not (match["count"] or match["version"])):
+            kinds.add(re.sub(r"\s+", "", match["kind"]).casefold().rstrip("s"))
+        elif not presence_only and _USB_VIDEO.fullmatch(token):
+            kinds.add("usb-c")
+        elif re.fullmatch(r"usb[ -](?:type[ -])?c", token, re.I):
+            kinds.add("usb-c")
+        else:
+            return set()
+    return kinds
+
+
 def same_port_list(field: str, left: str, right: str) -> bool:
     """Reorder complete lists while retaining counts, speeds and port roles."""
     def canonical(part: str) -> str | None:
