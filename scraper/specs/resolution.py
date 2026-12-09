@@ -36,9 +36,12 @@ def case_clearance_resolution(category: str, field: str, selected, source: str |
         exact_proof = (evidence.get("scope") != "shared_variants"
                        and evidence.get("match_method") in {"exact_key", "barcode"}
                        and evidence.get("matched_key") in (evidence.get("sku_keys") or []))
+        metric_unit = schema.field_map(category)[field].unit
+        unit_ok = (evidence.get("unit") == metric_unit
+                   or (metric_unit is None and evidence.get("unit") == "mm"))
         if (kept.get("tier") != source or not same_value(kept.get("value"), selected, field=field)
                 or evidence.get("match_method") != "exact_key" and not exact_proof
-                or evidence.get("meaning") != field or evidence.get("unit") != "mm"
+                or evidence.get("meaning") != field or not unit_ok
                 or not (shared_proof or exact_proof)
                 or not evidence.get("complete")
                 or not str(evidence.get("source_url") or "").startswith("https://")

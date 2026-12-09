@@ -73,7 +73,11 @@ Fan performance and case clearances retain their specialized proof rules.
 A clearance may also close on an exact-key manufacturer sheet (complete,
 fingerprinted, correct meaning/unit, matched key among the sheet’s SKU keys)
 without the reviewed shared-variant scope; shared-scope sheets still require
-their label/raw proof, and identity uncertainty still vetoes.
+their label/raw proof, and identity uncertainty still vetoes. The unit check
+compares against the schema unit: clearance fields carry no separate unit
+metadata, so a sheet stating “mm” and the schema’s empty unit agree, while a
+sheet stating a different unit still fails. (Exact-key sheets store no unit;
+requiring the literal “mm” rejected every exact-key clearance proof.)
 
 `1pc:164070` states “16GB” under memory capacity and “DDR5” under memory size.
 The second row gives memory type; the `5` is not a capacity. Combined `DDR5 32GB`

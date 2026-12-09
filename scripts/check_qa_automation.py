@@ -1195,6 +1195,23 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(qa_cases(support.to_dict())[0].get("audit_only"),
                          "compatible_cpu_support")
 
+    def test_exact_key_clearance_accepts_the_schema_unit(self):
+        evidence = {"match_method": "exact_key", "matched_key": "B4X", "sku_keys": ["B4X"],
+                    "meaning": "max_cooler_height_mm", "unit": None, "complete": True,
+                    "source_url": "https://example.com/b4", "fingerprint": "a" * 64}
+        conflicts = [{"kept": {"value": 159, "tier": "manufacturer", "rank": 0.5,
+                               "source": "manufacturer:lian li", "evidence": evidence},
+                      "dropped": {"value": 155, "tier": "vendor", "rank": 1,
+                                  "source": "vendor:detail"}}]
+        result = resolution.case_clearance_resolution(
+            "case", "max_cooler_height_mm", 159, "manufacturer", conflicts)
+        self.assertEqual(result["reason"], "exact_manufacturer_clearance")
+        for unit, expected in (("mm", True), ("cm", False)):
+            conflicts[0]["kept"] = {**conflicts[0]["kept"], "evidence": {**evidence, "unit": unit}}
+            resolved = resolution.case_clearance_resolution(
+                "case", "max_cooler_height_mm", 159, "manufacturer", conflicts)
+            self.assertEqual(resolved is not None, expected, unit)
+
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",
                    "vendor_meta": {"cuts": [8747, 8755, 8754, 8753]}}
