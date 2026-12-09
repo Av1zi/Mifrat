@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:23:21.774380+00:00",
+  "generated_at": "2026-12-09T15:34:42.853863+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -18214,9 +18214,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
-        "storage_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
-        "drive_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
+        "storage_interface": "PCIe 4.0, M.2, SATA 6 Gbps",
+        "storage_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps",
+        "drive_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -18329,9 +18329,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 6,
         "sata_connections": 6,
-        "storage_interface": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
-        "storage_interfaces": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
-        "drive_interfaces": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
+        "storage_interface": "PCIe® 4.0, SATA 6 Gbps",
+        "storage_interfaces": "PCIe® 4.0, SATA 6 Gbps",
+        "drive_interfaces": "PCIe® 4.0, SATA 6 Gbps",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -18450,9 +18450,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 6,
         "sata_connections": 6,
-        "storage_interface": "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
-        "storage_interfaces": "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
-        "drive_interfaces": "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
+        "storage_interface": "SATA 6 Gbps",
+        "storage_interfaces": "SATA 6 Gbps",
+        "drive_interfaces": "SATA 6 Gbps",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -18696,9 +18696,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
-        "storage_interfaces": "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
-        "drive_interfaces": "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
+        "storage_interface": "D-Sub, SATA 6 Gbps",
+        "storage_interfaces": "D-Sub, SATA 6 Gbps",
+        "drive_interfaces": "D-Sub, SATA 6 Gbps",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -18808,9 +18808,9 @@
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
-        "storage_interface": "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
-        "storage_interfaces": "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
-        "drive_interfaces": "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
+        "storage_interface": "SATA 6 Gbps",
+        "storage_interfaces": "SATA 6 Gbps",
+        "drive_interfaces": "SATA 6 Gbps",
         "wireless": "Yes",
         "wifi": "Yes",
         "wifi_standard": "Yes",
@@ -22847,9 +22847,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
-        "storage_interfaces": "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
-        "drive_interfaces": "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
+        "storage_interface": "PCIe 4.0",
+        "storage_interfaces": "PCIe 4.0",
+        "drive_interfaces": "PCIe 4.0",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -23854,9 +23854,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
-        "storage_interfaces": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
-        "drive_interfaces": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
+        "storage_interface": "PCIe, M.2, SATA",
+        "storage_interfaces": "PCIe, M.2, SATA",
+        "drive_interfaces": "PCIe, M.2, SATA",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -25222,9 +25222,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
-        "storage_interfaces": "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
-        "drive_interfaces": "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
+        "storage_interface": "PCIe 5.0, 6 Gbps",
+        "storage_interfaces": "PCIe 5.0, 6 Gbps",
+        "drive_interfaces": "PCIe 5.0, 6 Gbps",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -29438,9 +29438,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe, USB, SATA",
-        "storage_interfaces": "PCIe, USB, SATA",
-        "drive_interfaces": "PCIe, USB, SATA",
+        "storage_interface": "PCIe, SATA",
+        "storage_interfaces": "PCIe, SATA",
+        "drive_interfaces": "PCIe, SATA",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -47903,9 +47903,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
-        "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
-        "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
+        "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
+        "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
+        "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -48018,9 +48018,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
-        "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
-        "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
+        "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
+        "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
+        "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -48128,9 +48128,9 @@
         "m_2_slot_details": "6",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
-        "storage_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
-        "drive_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
+        "storage_interface": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
+        "storage_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
+        "drive_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
         "ethernet": "LAN 5 Gb/s",
         "lan": "LAN 5 Gb/s",
         "network": "LAN 5 Gb/s",
@@ -49632,9 +49632,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 2,
         "sata_connections": 2,
-        "storage_interface": "HDMI, USB4, USB-C, PCIe 5.0 x16",
-        "storage_interfaces": "HDMI, USB4, USB-C, PCIe 5.0 x16",
-        "drive_interfaces": "HDMI, USB4, USB-C, PCIe 5.0 x16",
+        "storage_interface": "PCIe 5.0 x16",
+        "storage_interfaces": "PCIe 5.0 x16",
+        "drive_interfaces": "PCIe 5.0 x16",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -50729,9 +50729,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
-        "storage_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
-        "drive_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
+        "storage_interface": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
+        "storage_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
+        "drive_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -53495,9 +53495,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
-        "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
-        "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -53868,9 +53868,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -53995,9 +53995,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -54124,9 +54124,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -54239,9 +54239,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -54365,9 +54365,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -157520,9 +157520,9 @@
         "m_2_slot_details": "1",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
-        "storage_interfaces": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
-        "drive_interfaces": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
+        "storage_interface": "SATA 6 Gbps",
+        "storage_interfaces": "SATA 6 Gbps",
+        "drive_interfaces": "SATA 6 Gbps",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -676842,8 +676842,8 @@
         "max_gpu_length_mm": 408,
         "maximum_video_card_length": "408mm",
         "gpu_max_length_mm": 408,
-        "max_cooler_height_mm": 165,
-        "cooler_max_height_mm": 165,
+        "max_cooler_height_mm": 167,
+        "cooler_max_height_mm": 167,
         "drive_bays_35": 2,
         "internal_35_bays": 2,
         "drive_bays_25": 4,
@@ -677206,7 +677206,7 @@
           "Mini ITX"
         ],
         "max_gpu_length_mm": 408,
-        "max_cooler_height_mm": 165,
+        "max_cooler_height_mm": 167,
         "drive_bays_35": 2,
         "drive_bays_25": 4,
         "expansion_slots": "7",
@@ -677238,11 +677238,11 @@
         "color": "vendor",
         "type": "vendor",
         "mb_form_factors": "vendor",
-        "max_cooler_height_mm": "vendor",
+        "max_cooler_height_mm": "manufacturer",
         "front_usb": "vendor",
         "dimensions_mm": "vendor",
-        "drive_bays_35": "vendor",
-        "drive_bays_25": "vendor",
+        "drive_bays_35": "manufacturer",
+        "drive_bays_25": "manufacturer",
         "volume_l": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -677252,7 +677252,7 @@
         "fan_bottom": "vendor",
         "fan_side": "vendor",
         "side_panel": "vendor",
-        "max_gpu_length_mm": "vendor",
+        "max_gpu_length_mm": "manufacturer",
         "expansion_slots": "vendor",
         "radiator_support": "vendor",
         "psu_included": "vendor",
@@ -677290,8 +677290,8 @@
         "max_gpu_length_mm": 408,
         "maximum_video_card_length": "408mm",
         "gpu_max_length_mm": 408,
-        "max_cooler_height_mm": 160,
-        "cooler_max_height_mm": 160,
+        "max_cooler_height_mm": 167,
+        "cooler_max_height_mm": 167,
         "drive_bays_35": 2,
         "internal_35_bays": 2,
         "drive_bays_25": 4,
@@ -677693,7 +677693,7 @@
           "Mini ITX"
         ],
         "max_gpu_length_mm": 408,
-        "max_cooler_height_mm": 160,
+        "max_cooler_height_mm": 167,
         "drive_bays_35": 2,
         "drive_bays_25": 4,
         "expansion_slots": "6+1",
@@ -677725,7 +677725,7 @@
         "mb_form_factors": "vendor",
         "expansion_slots": "vendor",
         "front_usb": "vendor",
-        "max_cooler_height_mm": "vendor",
+        "max_cooler_height_mm": "manufacturer",
         "dimensions_mm": "vendor",
         "volume_l": "vendor",
         "model": "vendor",
@@ -677735,10 +677735,10 @@
         "fan_top": "vendor",
         "fan_bottom": "vendor",
         "fan_side": "vendor",
-        "drive_bays_35": "vendor",
-        "drive_bays_25": "vendor",
+        "drive_bays_35": "manufacturer",
+        "drive_bays_25": "manufacturer",
         "side_panel": "vendor",
-        "max_gpu_length_mm": "vendor",
+        "max_gpu_length_mm": "manufacturer",
         "radiator_support": "vendor",
         "lighting": "vendor",
         "psu_included": "vendor",
@@ -1106527,9 +1106527,9 @@
         "m_2_slot_details": "1",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
-        "storage_interfaces": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
-        "drive_interfaces": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
+        "storage_interface": "SATA 6 Gbps",
+        "storage_interfaces": "SATA 6 Gbps",
+        "drive_interfaces": "SATA 6 Gbps",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -1106623,9 +1106623,9 @@
             "m_2_slot_details": "1",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
-            "storage_interfaces": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
-            "drive_interfaces": "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
+            "storage_interface": "SATA 6 Gbps",
+            "storage_interfaces": "SATA 6 Gbps",
+            "drive_interfaces": "SATA 6 Gbps",
             "ethernet": "LAN 1 Gb/s",
             "lan": "LAN 1 Gb/s",
             "network": "LAN 1 Gb/s",
@@ -1106742,15 +1106742,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB14Z0-M0EAY0/FL7OqlRGfF.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
+          "SATA 6 Gbps",
           "SATA3, M.2 PCIe, M.2 SATA"
         ],
         "storage_interfaces": [
-          "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
+          "SATA 6 Gbps",
           "SATA3, M.2 PCIe, M.2 SATA"
         ],
         "drive_interfaces": [
-          "SATA 6 Gbps, USB 3.2 Gen 1 Type-A",
+          "SATA 6 Gbps",
           "SATA3, M.2 PCIe, M.2 SATA"
         ],
         "onboard_video": [
@@ -1106893,8 +1106893,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "SATA 6 Gbps",
-          "USB 3.2 Gen 1 Type-A"
+          "SATA 6 Gbps"
         ],
         "ethernet": "LAN 1 Gb/s",
         "onboard_video": "VGA | DVI | HDMI",
@@ -1108005,9 +1108004,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
-            "storage_interfaces": "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
-            "drive_interfaces": "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
+            "storage_interface": "D-Sub, SATA 6 Gbps",
+            "storage_interfaces": "D-Sub, SATA 6 Gbps",
+            "drive_interfaces": "D-Sub, SATA 6 Gbps",
             "ethernet": "LAN 1 Gb/s",
             "lan": "LAN 1 Gb/s",
             "network": "LAN 1 Gb/s",
@@ -1108237,15 +1108236,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB19X0-M0EAY0/LSmpbmoofv.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
+          "D-Sub, SATA 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
+          "D-Sub, SATA 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "Wi-Fi 6, 1 Gb Ethernet, HDMI, DVI-D, D-Sub, SATA 6 Gbps, USB 3.2 Gen 2 Type-A",
+          "D-Sub, SATA 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "ethernet": [
@@ -1155146,9 +1155145,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
-        "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
-        "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "1x Realtek 2.5GbE LAN (2.5 Gbps/1 Gbps/100 Mbps)",
         "lan": "1x Realtek 2.5GbE LAN (2.5 Gbps/1 Gbps/100 Mbps)",
         "network": "1x Realtek 2.5GbE LAN (2.5 Gbps/1 Gbps/100 Mbps)",
@@ -1155240,9 +1155239,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
-            "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
-            "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
+            "storage_interface": "SATA 6Gb/s",
+            "storage_interfaces": "SATA 6Gb/s",
+            "drive_interfaces": "SATA 6Gb/s",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1155601,15 +1155600,15 @@
           "2 port + S/PDIF"
         ],
         "storage_interface": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 7, Bluetooth 5.4",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "expansion_slots": [
@@ -1155737,16 +1155736,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "USB4",
-          "HDMI",
-          "DisplayPort",
-          "SATA 6Gb/s",
-          "USB 3.2 Gen 2",
-          "USB 3.2 Gen 1",
-          "USB 2.0",
-          "Ethernet",
-          "Wi-Fi 7",
-          "Bluetooth 5.4"
+          "SATA 6Gb/s"
         ],
         "ethernet": "1x Realtek 2.5GbE LAN (2.5 Gbps/1 Gbps/100 Mbps)",
         "onboard_video": "DisplayPort | HDMI",
@@ -1156323,9 +1156313,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1156417,9 +1156407,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-            "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-            "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+            "storage_interface": "SATA 6Gb/s",
+            "storage_interfaces": "SATA 6Gb/s",
+            "drive_interfaces": "SATA 6Gb/s",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1156658,15 +1156648,15 @@
           "HDMI | DisplayPort | USB Type-C"
         ],
         "storage_interface": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1156772,16 +1156762,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "USB4",
-          "HDMI",
-          "DisplayPort",
-          "SATA 6Gb/s",
-          "USB 3.2 Gen 2x2",
-          "USB 3.2 Gen 1",
-          "USB 2.0",
-          "Ethernet",
-          "Wi-Fi 6E",
-          "Bluetooth 5.3"
+          "SATA 6Gb/s"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "DisplayPort | HDMI",
@@ -1165908,9 +1165889,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 2,
         "sata_connections": 2,
-        "storage_interface": "SATA3, M.2 PCIe",
-        "storage_interfaces": "SATA3, M.2 PCIe",
-        "drive_interfaces": "SATA3, M.2 PCIe",
+        "storage_interface": "PCIe 5.0 x16",
+        "storage_interfaces": "PCIe 5.0 x16",
+        "drive_interfaces": "PCIe 5.0 x16",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1165999,9 +1165980,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 2,
             "sata_connections": 2,
-            "storage_interface": "HDMI, USB4, USB-C, PCIe 5.0 x16",
-            "storage_interfaces": "HDMI, USB4, USB-C, PCIe 5.0 x16",
-            "drive_interfaces": "HDMI, USB4, USB-C, PCIe 5.0 x16",
+            "storage_interface": "PCIe 5.0 x16",
+            "storage_interfaces": "PCIe 5.0 x16",
+            "drive_interfaces": "PCIe 5.0 x16",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1166235,15 +1166216,15 @@
           "HDMI | USB Type-C"
         ],
         "storage_interface": [
-          "HDMI, USB4, USB-C, PCIe 5.0 x16",
+          "PCIe 5.0 x16",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "HDMI, USB4, USB-C, PCIe 5.0 x16",
+          "PCIe 5.0 x16",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "HDMI, USB4, USB-C, PCIe 5.0 x16",
+          "PCIe 5.0 x16",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1166345,8 +1166326,7 @@
         ],
         "sata_ports": 2,
         "storage_interface": [
-          "SATA3",
-          "M.2 PCIe"
+          "PCIe 5.0 x16"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI",
@@ -1173929,9 +1173909,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe, USB, SATA",
-        "storage_interfaces": "PCIe, USB, SATA",
-        "drive_interfaces": "PCIe, USB, SATA",
+        "storage_interface": "PCIe, SATA",
+        "storage_interfaces": "PCIe, SATA",
+        "drive_interfaces": "PCIe, SATA",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -1174025,9 +1174005,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe, USB, SATA",
-            "storage_interfaces": "PCIe, USB, SATA",
-            "drive_interfaces": "PCIe, USB, SATA",
+            "storage_interface": "PCIe, SATA",
+            "storage_interfaces": "PCIe, SATA",
+            "drive_interfaces": "PCIe, SATA",
             "ethernet": "LAN 1 Gb/s",
             "lan": "LAN 1 Gb/s",
             "network": "LAN 1 Gb/s",
@@ -1174156,15 +1174136,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/GB650EAGLEAX/4WOVVb3dnK.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe, USB, SATA",
+          "PCIe, SATA",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "PCIe, USB, SATA",
+          "PCIe, SATA",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "PCIe, USB, SATA",
+          "PCIe, SATA",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1174302,7 +1174282,6 @@
         "sata_ports": 4,
         "storage_interface": [
           "PCIe",
-          "USB",
           "SATA"
         ],
         "ethernet": "LAN 1 Gb/s",
@@ -1182294,9 +1182273,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 6,
         "sata_connections": 6,
-        "storage_interface": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
-        "storage_interfaces": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
-        "drive_interfaces": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
+        "storage_interface": "PCIe® 4.0, SATA 6 Gbps",
+        "storage_interfaces": "PCIe® 4.0, SATA 6 Gbps",
+        "drive_interfaces": "PCIe® 4.0, SATA 6 Gbps",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1182390,9 +1182369,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 6,
             "sata_connections": 6,
-            "storage_interface": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
-            "storage_interfaces": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
-            "drive_interfaces": "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
+            "storage_interface": "PCIe® 4.0, SATA 6 Gbps",
+            "storage_interfaces": "PCIe® 4.0, SATA 6 Gbps",
+            "drive_interfaces": "PCIe® 4.0, SATA 6 Gbps",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1182512,15 +1182491,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB14S0-M0EAY0/GkFl7mMZRo.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
+          "PCIe® 4.0, SATA 6 Gbps",
           "M.2 SATA, M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
+          "PCIe® 4.0, SATA 6 Gbps",
           "M.2 SATA, M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "PCIe® 4.0, Intel® 2.5Gb Ethernet, SATA 6 Gbps, USB 3.2 Gen 2",
+          "PCIe® 4.0, SATA 6 Gbps",
           "M.2 SATA, M.2 PCIe, SATA3"
         ],
         "onboard_video": [
@@ -1182666,9 +1182645,7 @@
         "sata_ports": 6,
         "storage_interface": [
           "PCIe® 4.0",
-          "Intel® 2.5Gb Ethernet",
-          "SATA 6 Gbps",
-          "USB 3.2 Gen 2"
+          "SATA 6 Gbps"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI | DisplayPort | USB Type-C",
@@ -1185057,9 +1185034,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 6,
             "sata_connections": 6,
-            "storage_interface": "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
-            "storage_interfaces": "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
-            "drive_interfaces": "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
+            "storage_interface": "SATA 6 Gbps",
+            "storage_interfaces": "SATA 6 Gbps",
+            "drive_interfaces": "SATA 6 Gbps",
             "ethernet": "LAN 1 Gb/s",
             "lan": "LAN 1 Gb/s",
             "network": "LAN 1 Gb/s",
@@ -1185289,15 +1185266,15 @@
           "2"
         ],
         "storage_interface": [
-          "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
+          "SATA 6 Gbps",
           "M.2 SATA, M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
+          "SATA 6 Gbps",
           "M.2 SATA, M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "1 Gb Ethernet, DisplayPort/HDMI, SATA 6 Gbps, USB 3.2 Gen 2 Type-A and Type-C",
+          "SATA 6 Gbps",
           "M.2 SATA, M.2 PCIe, SATA3"
         ],
         "ethernet": [
@@ -1186620,9 +1186597,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
-            "storage_interfaces": "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
-            "drive_interfaces": "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
+            "storage_interface": "PCIe 4.0",
+            "storage_interfaces": "PCIe 4.0",
+            "drive_interfaces": "PCIe 4.0",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1186750,15 +1186727,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB19Y0-M0EAY0/eDepdVjcku.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
+          "PCIe 4.0",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
+          "PCIe 4.0",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "PCIe 4.0, Wi-Fi 6, Ethernet 2.5 Gb",
+          "PCIe 4.0",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1187825,9 +1187802,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
-        "storage_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
-        "drive_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
+        "storage_interface": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
+        "storage_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
+        "drive_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -1187921,9 +1187898,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
-            "storage_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
-            "drive_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
+            "storage_interface": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
+            "storage_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
+            "drive_interfaces": "4x SATA3, 2x M.2 PCIe 4.0/3.0",
             "ethernet": "LAN 1 Gb/s",
             "lan": "LAN 1 Gb/s",
             "network": "LAN 1 Gb/s",
@@ -1188182,15 +1188159,15 @@
           "USB 3.2 | USB 2.0"
         ],
         "storage_interface": [
-          "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
+          "4x SATA3, 2x M.2 PCIe 4.0/3.0",
           "SATA3, M.2 PCIe"
         ],
         "storage_interfaces": [
-          "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
+          "4x SATA3, 2x M.2 PCIe 4.0/3.0",
           "SATA3, M.2 PCIe"
         ],
         "drive_interfaces": [
-          "4x SATA3, 2x M.2 PCIe 4.0/3.0, 6x USB 3.2, 6x USB 2.0",
+          "4x SATA3, 2x M.2 PCIe 4.0/3.0",
           "SATA3, M.2 PCIe"
         ]
       },
@@ -1188305,9 +1188282,7 @@
         "sata_ports": 4,
         "storage_interface": [
           "4x SATA3",
-          "2x M.2 PCIe 4.0/3.0",
-          "6x USB 3.2",
-          "6x USB 2.0"
+          "2x M.2 PCIe 4.0/3.0"
         ],
         "ethernet": "LAN 1 Gb/s",
         "onboard_video": "DisplayPort | HDMI",
@@ -1198812,9 +1198787,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
-        "storage_interfaces": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
-        "drive_interfaces": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
+        "storage_interface": "PCIe, M.2, SATA",
+        "storage_interfaces": "PCIe, M.2, SATA",
+        "drive_interfaces": "PCIe, M.2, SATA",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1198908,9 +1198883,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
-            "storage_interfaces": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
-            "drive_interfaces": "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
+            "storage_interface": "PCIe, M.2, SATA",
+            "storage_interfaces": "PCIe, M.2, SATA",
+            "drive_interfaces": "PCIe, M.2, SATA",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1199137,15 +1199112,15 @@
           "HDMI | DisplayPort"
         ],
         "storage_interface": [
-          "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
+          "PCIe, M.2, SATA",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
+          "PCIe, M.2, SATA",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "HDMI, DisplayPorts, USB, PCIe, M.2, SATA",
+          "PCIe, M.2, SATA",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1199273,9 +1199248,6 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "HDMI",
-          "DisplayPorts",
-          "USB",
           "PCIe",
           "M.2",
           "SATA"
@@ -1200839,9 +1200811,9 @@
             "memory_type": "DDR5",
             "memory_support": "DDR5",
             "ram_type": "DDR5",
-            "storage_interface": "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
-            "storage_interfaces": "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
-            "drive_interfaces": "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
+            "storage_interface": "SATA 6 Gbps",
+            "storage_interfaces": "SATA 6 Gbps",
+            "drive_interfaces": "SATA 6 Gbps",
             "wireless": "Yes",
             "wifi": "Yes",
             "wifi_standard": "Yes",
@@ -1200953,15 +1200925,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB1BF0-M0EAY0/hK1x6RgiX1.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
+          "SATA 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
+          "SATA 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "Realtek 2.5Gb Ethernet, WIFI 6, DisplayPort, HDMI, SATA 6 Gbps, USB 3.2 Gen 2x2 Type-C, front USB 3.2 Gen 1 Type-C",
+          "SATA 6 Gbps",
           "M.2 PCIe, SATA3"
         ]
       },
@@ -1203139,9 +1203111,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
-            "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
-            "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
+            "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
+            "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
+            "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1203256,15 +1203228,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB1H30-M0EAY0/SQTZGghLJ9.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
+          "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
           "SATA3, M.2 PCIe"
         ],
         "storage_interfaces": [
-          "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
+          "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
           "SATA3, M.2 PCIe"
         ],
         "drive_interfaces": [
-          "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4), USB 3.2 (3), USB 2.0 (6), USB Type-C",
+          "PCIe 4.0 x16, PCIe 4.0 x1, M.2 PCIe (2), SATA3 (4)",
           "SATA3, M.2 PCIe"
         ],
         "usb_ports": [
@@ -1205054,9 +1205026,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
-            "storage_interfaces": "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
-            "drive_interfaces": "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
+            "storage_interface": "PCIe 5.0, 6 Gbps",
+            "storage_interfaces": "PCIe 5.0, 6 Gbps",
+            "drive_interfaces": "PCIe 5.0, 6 Gbps",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1205173,15 +1205145,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB1CW0-M1EAY0/xHAYnRqamg.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
+          "PCIe 5.0, 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
+          "PCIe 5.0, 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "PCIe 5.0, USB 3.2 Gen 2x2 Type-C®, USB4® Thunderbolt™ support, 6 Gbps",
+          "PCIe 5.0, 6 Gbps",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1217840,9 +1217812,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
-            "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
-            "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
+            "storage_interface": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
+            "storage_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
+            "drive_interfaces": "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1217957,15 +1217929,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB1HA0-M0EAY0/kwLG6DamPr.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
+          "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
+          "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4), USB 5Gbps (4), USB 2.0 (4)",
+          "PCIe 4.0 x16, PCIe 4.0 x1 (2), M.2 PCIe (2), SATA3 (4)",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1228442,9 +1228414,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
-            "storage_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
-            "drive_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
+            "storage_interface": "PCIe 4.0, M.2, SATA 6 Gbps",
+            "storage_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps",
+            "drive_interfaces": "PCIe 4.0, M.2, SATA 6 Gbps",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1228558,15 +1228530,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB1FI0-M0EAY0/90mb1fi0-m0eay0_1.png",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
+          "PCIe 4.0, M.2, SATA 6 Gbps",
           "SATA3, M.2 PCIe"
         ],
         "storage_interfaces": [
-          "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
+          "PCIe 4.0, M.2, SATA 6 Gbps",
           "SATA3, M.2 PCIe"
         ],
         "drive_interfaces": [
-          "PCIe 4.0, M.2, SATA 6 Gbps, USB 3.2 Gen 1",
+          "PCIe 4.0, M.2, SATA 6 Gbps",
           "SATA3, M.2 PCIe"
         ],
         "usb_ports": [
@@ -1263174,9 +1263146,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1263269,9 +1263241,9 @@
             "m_2_slot_details": "3",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-            "storage_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-            "drive_interfaces": "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+            "storage_interface": "SATA 6Gb/s",
+            "storage_interfaces": "SATA 6Gb/s",
+            "drive_interfaces": "SATA 6Gb/s",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1263516,15 +1263488,15 @@
           "HDMI | DisplayPort | USB Type-C"
         ],
         "storage_interface": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "USB4, HDMI, DisplayPort, SATA 6Gb/s, USB 3.2 Gen 2x2, USB 3.2 Gen 1, USB 2.0, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1263632,16 +1263604,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "USB4",
-          "HDMI",
-          "DisplayPort",
-          "SATA 6Gb/s",
-          "USB 3.2 Gen 2x2",
-          "USB 3.2 Gen 1",
-          "USB 2.0",
-          "Ethernet",
-          "Wi-Fi 6E",
-          "Bluetooth 5.3"
+          "SATA 6Gb/s"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "DisplayPort | HDMI",
@@ -1266227,9 +1266190,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -1266325,9 +1266288,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-            "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-            "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+            "storage_interface": "SATA 6Gb/s",
+            "storage_interfaces": "SATA 6Gb/s",
+            "drive_interfaces": "SATA 6Gb/s",
             "ethernet": "LAN 1 Gb/s",
             "lan": "LAN 1 Gb/s",
             "network": "LAN 1 Gb/s",
@@ -1266555,15 +1266518,15 @@
           "HDMI | DisplayPort"
         ],
         "storage_interface": [
-          "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+          "SATA 6Gb/s",
           "SATA3, M.2 PCIe"
         ],
         "storage_interfaces": [
-          "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+          "SATA 6Gb/s",
           "SATA3, M.2 PCIe"
         ],
         "drive_interfaces": [
-          "HDMI, DisplayPort, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+          "SATA 6Gb/s",
           "SATA3, M.2 PCIe"
         ],
         "usb_ports": [
@@ -1266690,12 +1266653,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "HDMI",
-          "DisplayPort",
-          "USB 3.2 Gen 1",
-          "USB 2.0",
-          "SATA 6Gb/s",
-          "Ethernet"
+          "SATA 6Gb/s"
         ],
         "ethernet": "LAN 1 Gb/s",
         "onboard_video": "DisplayPort | HDMI",
@@ -1267240,9 +1267198,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-        "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1267337,9 +1267295,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-            "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
-            "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+            "storage_interface": "SATA 6Gb/s",
+            "storage_interfaces": "SATA 6Gb/s",
+            "drive_interfaces": "SATA 6Gb/s",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1267565,15 +1267523,15 @@
           "HDMI | DisplayPort"
         ],
         "storage_interface": [
-          "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1267672,13 +1267630,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "HDMI",
-          "DisplayPort",
-          "USB 3.2 Gen 2",
-          "USB 3.2 Gen 1",
-          "USB 2.0",
-          "SATA 6Gb/s",
-          "Ethernet"
+          "SATA 6Gb/s"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "2 x DisplayPort | HDMI",
@@ -1267777,9 +1267729,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-        "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+        "storage_interface": "SATA 6Gb/s",
+        "storage_interfaces": "SATA 6Gb/s",
+        "drive_interfaces": "SATA 6Gb/s",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1267874,9 +1267826,9 @@
             "m_2_slot_details": "2",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-            "storage_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
-            "drive_interfaces": "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+            "storage_interface": "SATA 6Gb/s",
+            "storage_interfaces": "SATA 6Gb/s",
+            "drive_interfaces": "SATA 6Gb/s",
             "ethernet": "LAN 2.5 Gb/s",
             "lan": "LAN 2.5 Gb/s",
             "network": "LAN 2.5 Gb/s",
@@ -1268120,15 +1268072,15 @@
           "HDMI | DisplayPort"
         ],
         "storage_interface": [
-          "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "HDMI, DisplayPort, USB 3.2 Gen 2, USB 3.2 Gen 1, USB 2.0, SATA 6Gb/s, Ethernet, Wi-Fi 6E, Bluetooth 5.3",
+          "SATA 6Gb/s",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1268236,15 +1268188,7 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "HDMI",
-          "DisplayPort",
-          "USB 3.2 Gen 2",
-          "USB 3.2 Gen 1",
-          "USB 2.0",
-          "SATA 6Gb/s",
-          "Ethernet",
-          "Wi-Fi 6E",
-          "Bluetooth 5.3"
+          "SATA 6Gb/s"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "2 x DisplayPort | HDMI",
@@ -1316213,9 +1316157,9 @@
         "m_2_slot_details": "6",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
-        "storage_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
-        "drive_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
+        "storage_interface": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
+        "storage_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
+        "drive_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1316307,9 +1316251,9 @@
             "m_2_slot_details": "6",
             "sata_ports": 4,
             "sata_connections": 4,
-            "storage_interface": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
-            "storage_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
-            "drive_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
+            "storage_interface": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
+            "storage_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
+            "drive_interfaces": "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
             "ethernet": "LAN 5 Gb/s",
             "lan": "LAN 5 Gb/s",
             "network": "LAN 5 Gb/s",
@@ -1316441,15 +1316385,15 @@
       "image_url": "https://tms.co.il/image/catalog/products/90MB1ID0-M0EAY0/hXQjhARcYu.jpg",
       "attribute_conflicts": {
         "storage_interface": [
-          "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
+          "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
           "M.2 PCIe, SATA3"
         ],
         "storage_interfaces": [
-          "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
+          "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
           "M.2 PCIe, SATA3"
         ],
         "drive_interfaces": [
-          "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4), Thunderbolt™ 4 (2), USB 20Gbps Type-C",
+          "PCIe 5.0 x16 (1), PCIe 4.0 x16 (1), PCIe 4.0 x1 (1), M.2 PCIe 5.0 (3), M.2 PCIe 4.0 (3), SATA 6Gb/s (4)",
           "M.2 PCIe, SATA3"
         ],
         "usb_ports": [
@@ -1316593,9 +1316537,7 @@
           "PCIe 4.0 x1 (1)",
           "M.2 PCIe 5.0 (3)",
           "M.2 PCIe 4.0 (3)",
-          "SATA 6Gb/s (4)",
-          "Thunderbolt™ 4 (2)",
-          "USB 20Gbps Type-C"
+          "SATA 6Gb/s (4)"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI | USB Type-C | Thunderbolt",
@@ -1478982,7 +1478924,13 @@
           "price": 2910
         }
       ],
-      "model_code": "9950x3d"
+      "model_code": "9950x3d",
+      "auto_resolved": true,
+      "resolution": {
+        "state": "auto_resolved",
+        "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+        "rule": "distinct_cpu_packages"
+      }
     },
     {
       "kind": "split_candidate",
@@ -1479058,7 +1479006,13 @@
           "price": null
         }
       ],
-      "model_code": "7975wx"
+      "model_code": "7975wx",
+      "auto_resolved": true,
+      "resolution": {
+        "state": "auto_resolved",
+        "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+        "rule": "distinct_cpu_packages"
+      }
     },
     {
       "kind": "split_candidate",
@@ -1479074,7 +1479028,13 @@
           "price": null
         }
       ],
-      "model_code": "7985wx"
+      "model_code": "7985wx",
+      "auto_resolved": true,
+      "resolution": {
+        "state": "auto_resolved",
+        "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+        "rule": "distinct_cpu_packages"
+      }
     },
     {
       "kind": "identity_merge",
@@ -1479176,7 +1479136,13 @@
           "price": null
         }
       ],
-      "model_code": "7965wx"
+      "model_code": "7965wx",
+      "auto_resolved": true,
+      "resolution": {
+        "state": "auto_resolved",
+        "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+        "rule": "distinct_cpu_packages"
+      }
     },
     {
       "kind": "identity_merge",
@@ -1479230,7 +1479196,13 @@
           "price": 14643
         }
       ],
-      "model_code": "7980x"
+      "model_code": "7980x",
+      "auto_resolved": true,
+      "resolution": {
+        "state": "auto_resolved",
+        "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+        "rule": "distinct_cpu_packages"
+      }
     },
     {
       "kind": "split_candidate",
@@ -1479246,7 +1479218,13 @@
           "price": 7389
         }
       ],
-      "model_code": "7960x"
+      "model_code": "7960x",
+      "auto_resolved": true,
+      "resolution": {
+        "state": "auto_resolved",
+        "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+        "rule": "distinct_cpu_packages"
+      }
     },
     {
       "kind": "identity_merge",
@@ -1491610,7 +1491588,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "5fd6a1226f89cdc1d608b32154b04b310f46fb9a",
+  "source_revision": "69fed86e5fac4f8254d2b0dd8831599ef304f2c7",
   "qa_open_product_fields": [
     [
       "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black",
@@ -1491741,14 +1491719,6 @@
       "max_gpu_length_mm"
     ],
     [
-      "model:case:1-m-performance-black",
-      "type"
-    ],
-    [
-      "model:case:1-m-performance-black-2",
-      "type"
-    ],
-    [
       "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-white",
       "side_panel"
     ],
@@ -1491846,10 +1491816,6 @@
     ],
     [
       "model:case:21-3l-b4-case-compact-mesh-black",
-      "type"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-mesh-black",
       "volume_l"
     ],
     [
@@ -1491858,23 +1491824,11 @@
     ],
     [
       "model:case:21-3l-b4-case-compact-mesh-white",
-      "type"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-mesh-white",
       "volume_l"
     ],
     [
       "model:case:21-3l-b4-case-compact-wood-black",
-      "type"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-wood-black",
       "volume_l"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-wood-white",
-      "type"
     ],
     [
       "model:case:21-3l-b4-case-compact-wood-white",
@@ -1491949,10 +1491903,6 @@
       "radiator_support"
     ],
     [
-      "model:case:2800x-argb-r-rs-black",
-      "type"
-    ],
-    [
       "model:case:2800x-argb-r-rs-white",
       "fan_side"
     ],
@@ -1491967,10 +1491917,6 @@
     [
       "model:case:2800x-argb-r-rs-white",
       "radiator_support"
-    ],
-    [
-      "model:case:2800x-argb-r-rs-white",
-      "type"
     ],
     [
       "model:case:2800x-r-rs-black",
@@ -1492845,14 +1492791,6 @@
       "color"
     ],
     [
-      "model:case:a3-wood-black",
-      "type"
-    ],
-    [
-      "model:case:a3-wood-black-2",
-      "type"
-    ],
-    [
       "model:case:a3-wood-white",
       "type"
     ],
@@ -1492878,10 +1492816,6 @@
     ],
     [
       "model:case:aluminum-case-pc-tg-tu150-silver",
-      "type"
-    ],
-    [
-      "model:case:aluminum-itx-mini-pc-solid-tu150-windowless",
       "type"
     ],
     [
@@ -1492935,10 +1492869,6 @@
     [
       "model:case:br-ca-h510-h510b-blackred",
       "color"
-    ],
-    [
-      "model:case:bu-cobalt-era-era-itx-itx-tg",
-      "type"
     ],
     [
       "model:case:bw-cs-y60-black",
@@ -1493001,14 +1492931,6 @@
       "color"
     ],
     [
-      "model:case:chp-era-era-gold-itx-itx-tg-gold",
-      "type"
-    ],
-    [
-      "model:case:compact-o11-vision-black",
-      "drive_bays_25"
-    ],
-    [
       "model:case:compact-o11-vision-black",
       "fan_top"
     ],
@@ -1493018,19 +1492940,11 @@
     ],
     [
       "model:case:compact-o11-vision-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:compact-o11-vision-black",
       "mb_form_factors"
     ],
     [
       "model:case:compact-o11-vision-white",
       "dimensions_mm"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
-      "drive_bays_25"
     ],
     [
       "model:case:compact-o11-vision-white",
@@ -1493046,19 +1492960,11 @@
     ],
     [
       "model:case:compact-o11-vision-white",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
       "mb_form_factors"
     ],
     [
       "model:case:compact-o11-vision-white",
       "part_numbers"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
-      "type"
     ],
     [
       "model:case:compact-o11-vision-white",
@@ -1494573,10 +1494479,6 @@
       "manufacturer"
     ],
     [
-      "model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-96gb",
-      "memory_gb"
-    ],
-    [
       "model:gpu:4xmini-8gb-a1000-bulk-dp-gddr6-low-profile-rtx-8gb",
       "manufacturer"
     ],
@@ -1495370,10 +1495272,6 @@
     ],
     [
       "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
       "usb_ports"
     ],
     [
@@ -1495423,10 +1495321,6 @@
     [
       "model:motherboard:a-b760m-csm-prime-microatx-2",
       "color"
-    ],
-    [
-      "model:motherboard:a-b760m-csm-prime-microatx-2",
-      "ethernet"
     ],
     [
       "model:motherboard:a-b760m-csm-prime-microatx-2",
@@ -1495542,10 +1495436,6 @@
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
       "manufacturer"
     ],
     [
@@ -1495591,10 +1495481,6 @@
     [
       "model:motherboard:a520m-pro-s-microatx",
       "form_factor"
-    ],
-    [
-      "model:motherboard:a620am-b-evo-pro-microatx",
-      "ethernet"
     ],
     [
       "model:motherboard:a620am-b-evo-pro-microatx",
@@ -1495873,6 +1495759,10 @@
       "part_numbers"
     ],
     [
+      "model:motherboard:aorus-ice-pro-x870i-miniitx",
+      "storage_interface"
+    ],
+    [
       "model:motherboard:aorus-ice-pro-z890",
       "part_numbers"
     ],
@@ -1495914,10 +1495804,6 @@
     ],
     [
       "model:motherboard:apex-crosshair-rog-x870e-atx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:apex-crosshair-rog-x870e-atx",
       "m2_slots"
     ],
     [
@@ -1495931,10 +1495817,6 @@
     [
       "model:motherboard:apex-maximus-rog-z890-atx",
       "memory_slots"
-    ],
-    [
-      "model:motherboard:ax-b650-eagle-atx",
-      "storage_interface"
     ],
     [
       "model:motherboard:ax-b650-gaming-v2-x-atx",
@@ -1496007,10 +1495889,6 @@
     [
       "model:motherboard:b450m-gaming-wifi-microatx",
       "expansion_slots"
-    ],
-    [
-      "model:motherboard:b550-eagle-x-atx",
-      "ethernet"
     ],
     [
       "model:motherboard:b550-eagle-x-atx",
@@ -1496198,10 +1496076,6 @@
     ],
     [
       "model:motherboard:b650m-b650mwifiice-cha-challenger-ice-ms-wifi-microatx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:b650m-b650mwifiice-cha-challenger-ice-ms-wifi-microatx",
       "expansion_slots"
     ],
     [
@@ -1496239,10 +1496113,6 @@
     [
       "model:motherboard:b650m-s2h-microatx",
       "part_numbers"
-    ],
-    [
-      "model:motherboard:b760-ds3h-atx-2",
-      "ethernet"
     ],
     [
       "model:motherboard:b760-ds3h-atx-2",
@@ -1496454,10 +1496324,6 @@
     ],
     [
       "model:motherboard:b850-gaming-max-w-wifi-atx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:b850-gaming-max-w-wifi-atx",
       "expansion_slots"
     ],
     [
@@ -1496495,10 +1496361,6 @@
     [
       "model:motherboard:b850-gaming-plus-wifi6e-atx",
       "color"
-    ],
-    [
-      "model:motherboard:b850-gaming-wifi6-atx",
-      "ethernet"
     ],
     [
       "model:motherboard:b850-gaming-wifi6-atx",
@@ -1496658,10 +1496520,6 @@
     ],
     [
       "model:motherboard:b850m-gaming-max-wifi-microatx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:b850m-gaming-max-wifi-microatx",
       "usb_ports"
     ],
     [
@@ -1496671,10 +1496529,6 @@
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx",
       "cpu_support"
-    ],
-    [
-      "model:motherboard:b850m-gaming-tuf-wifi7-microatx",
-      "ethernet"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx",
@@ -1496691,10 +1496545,6 @@
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
       "cpu_support"
-    ],
-    [
-      "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
-      "ethernet"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -1496867,10 +1496717,6 @@
     [
       "model:motherboard:challenger-h810m-k-microatx",
       "usb_ports"
-    ],
-    [
-      "model:motherboard:challenger-wifi-z890m-microatx",
-      "ethernet"
     ],
     [
       "model:motherboard:creator-proart-wifi-x870e-atx",
@@ -1497107,10 +1496953,6 @@
     [
       "model:motherboard:gaming-max-wifi7-x870-atx",
       "cpu_support"
-    ],
-    [
-      "model:motherboard:gaming-max-wifi7-x870-atx",
-      "ethernet"
     ],
     [
       "model:motherboard:gaming-max-wifi7-x870-atx",
@@ -1498119,38 +1497961,39 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16376,
+      "conflicts": 16391,
       "issues": 88,
-      "invalid": 1339
+      "invalid": 1327
     },
-    "distinct_disagreements": 6188,
-    "distinct_product_fields": 5114,
-    "open_product_fields": 1626,
-    "audit_only_spec_comparisons": 3184,
+    "distinct_disagreements": 6191,
+    "distinct_product_fields": 5117,
+    "open_product_fields": 1592,
+    "audit_only_spec_comparisons": 3228,
     "audit_only_by_reason": {
       "calculated_volume": 1,
       "compatible_bios": 82,
+      "compatible_case_roles": 31,
+      "compatible_ethernet": 42,
       "compatible_filter": 133,
       "compatible_graphics": 46,
       "compatible_lighting": 158,
-      "compatible_storage": 307,
+      "compatible_storage": 309,
       "compatible_video_scope": 24,
-      "exact_primary_source": 203,
+      "exact_primary_source": 201,
       "inferred_model": 1052,
-      "matching_projection": 526,
+      "matching_projection": 530,
       "model_repeats_kit_specs": 15,
       "part_number_label": 81,
       "part_number_spelling": 20,
-      "ranked_source": 536
+      "ranked_source": 503
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 1843,
+    "open_total": 1797,
     "open_by_kind": {
       "identity_merge": 2,
       "identity_review": 4,
       "packaging_conflict": 41,
-      "spec_conflict": 1777,
-      "split_candidate": 1,
+      "spec_conflict": 1732,
       "variant_conflict": 18
     },
     "sampled_open_by_kind": {
@@ -1498158,7 +1498001,6 @@
       "identity_review": 3,
       "packaging_conflict": 3,
       "spec_conflict": 20,
-      "split_candidate": 1,
       "variant_conflict": 3
     },
     "reopened_reviews": 0,
@@ -1498547,7 +1498389,7 @@
         "category": "case",
         "field": "drive_bays_25",
         "disposition": "audit_only",
-        "count": 16
+        "count": 18
       },
       {
         "kind": "spec_conflict",
@@ -1498561,7 +1498403,7 @@
         "category": "case",
         "field": "drive_bays_25",
         "disposition": "open",
-        "count": 11
+        "count": 9
       },
       {
         "kind": "spec_conflict",
@@ -1498749,6 +1498591,13 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "max_cooler_height_mm",
+        "disposition": "auto_resolved",
+        "count": 3
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "case",
+        "field": "max_cooler_height_mm",
         "disposition": "dismissed",
         "count": 64
       },
@@ -1498757,7 +1498606,7 @@
         "category": "case",
         "field": "max_cooler_height_mm",
         "disposition": "open",
-        "count": 25
+        "count": 22
       },
       {
         "kind": "spec_conflict",
@@ -1498904,7 +1498753,7 @@
         "category": "case",
         "field": "type",
         "disposition": "audit_only",
-        "count": 23
+        "count": 41
       },
       {
         "kind": "spec_conflict",
@@ -1498918,7 +1498767,7 @@
         "category": "case",
         "field": "type",
         "disposition": "open",
-        "count": 38
+        "count": 20
       },
       {
         "kind": "spec_conflict",
@@ -1499681,14 +1499530,14 @@
         "category": "gpu",
         "field": "memory_gb",
         "disposition": "dismissed",
-        "count": 1
+        "count": 2
       },
       {
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "memory_gb",
         "disposition": "open",
-        "count": 3
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1500038,7 +1499887,7 @@
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "audit_only",
-        "count": 58
+        "count": 78
       },
       {
         "kind": "spec_conflict",
@@ -1500052,7 +1499901,7 @@
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "open",
-        "count": 55
+        "count": 35
       },
       {
         "kind": "spec_conflict",
@@ -1500325,14 +1500174,14 @@
         "category": "motherboard",
         "field": "storage_interface",
         "disposition": "audit_only",
-        "count": 13
+        "count": 17
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "storage_interface",
         "disposition": "open",
-        "count": 32
+        "count": 31
       },
       {
         "kind": "spec_conflict",
@@ -1500772,15 +1500621,15 @@
         "kind": "split_candidate",
         "category": "cpu",
         "field": "",
-        "disposition": "dismissed",
-        "count": 7
+        "disposition": "auto_resolved",
+        "count": 1
       },
       {
         "kind": "split_candidate",
         "category": "cpu",
         "field": "",
-        "disposition": "open",
-        "count": 1
+        "disposition": "dismissed",
+        "count": 7
       },
       {
         "kind": "split_candidate",
@@ -1500997,9 +1500846,9 @@
       {
         "category": "case",
         "field": "drive_bays_25",
-        "decisions": 11,
+        "decisions": 9,
         "applicable": 602,
-        "per_1000": 18.27
+        "per_1000": 14.95
       },
       {
         "category": "case",
@@ -1501074,9 +1500923,9 @@
       {
         "category": "case",
         "field": "max_cooler_height_mm",
-        "decisions": 24,
+        "decisions": 22,
         "applicable": 602,
-        "per_1000": 39.87
+        "per_1000": 36.54
       },
       {
         "category": "case",
@@ -1501123,9 +1500972,9 @@
       {
         "category": "case",
         "field": "type",
-        "decisions": 33,
+        "decisions": 19,
         "applicable": 602,
-        "per_1000": 54.82
+        "per_1000": 31.56
       },
       {
         "category": "case",
@@ -1501410,9 +1501259,9 @@
       {
         "category": "gpu",
         "field": "memory_gb",
-        "decisions": 3,
+        "decisions": 2,
         "applicable": 256,
-        "per_1000": 11.72
+        "per_1000": 7.81
       },
       {
         "category": "gpu",
@@ -1501536,9 +1501385,9 @@
       {
         "category": "motherboard",
         "field": "ethernet",
-        "decisions": 42,
+        "decisions": 28,
         "applicable": 598,
-        "per_1000": 70.23
+        "per_1000": 46.82
       },
       {
         "category": "motherboard",
@@ -1501648,9 +1501497,9 @@
       {
         "category": "motherboard",
         "field": "storage_interface",
-        "decisions": 31,
+        "decisions": 30,
         "applicable": 598,
-        "per_1000": 51.84
+        "per_1000": 50.17
       },
       {
         "category": "motherboard",
@@ -1501810,7 +1501659,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T15:03:34.717998+00:00",
+      "previous_generated_at": "2026-12-09T15:23:21.774380+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502018,16 +1501867,16 @@
           "applicable": 602,
           "audited": 0,
           "counts": {
-            "open": 11,
+            "open": 9,
             "new": 0,
-            "recurring": 11,
+            "recurring": 9,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 18.27,
+            "open": 14.95,
             "new": 0.0,
-            "recurring": 18.27,
+            "recurring": 14.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502238,16 +1502087,16 @@
           "applicable": 602,
           "audited": 2,
           "counts": {
-            "open": 24,
+            "open": 22,
             "new": 0,
-            "recurring": 24,
+            "recurring": 22,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 39.87,
+            "open": 36.54,
             "new": 0.0,
-            "recurring": 39.87,
+            "recurring": 36.54,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502378,16 +1502227,16 @@
           "applicable": 602,
           "audited": 0,
           "counts": {
-            "open": 33,
+            "open": 19,
             "new": 0,
-            "recurring": 33,
+            "recurring": 19,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 54.82,
+            "open": 31.56,
             "new": 0.0,
-            "recurring": 54.82,
+            "recurring": 31.56,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1503094,26 +1502943,6 @@
         },
         {
           "category": "gpu",
-          "field": "dp_outputs",
-          "applicable": 256,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 9
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 35.16
-          }
-        },
-        {
-          "category": "gpu",
           "field": "external_power",
           "applicable": 256,
           "audited": 0,
@@ -1503218,16 +1503047,16 @@
           "applicable": 256,
           "audited": 0,
           "counts": {
-            "open": 3,
+            "open": 2,
             "new": 0,
-            "recurring": 3,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 11.72,
+            "open": 7.81,
             "new": 0.0,
-            "recurring": 11.72,
+            "recurring": 7.81,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1503539,17 +1503368,17 @@
           "audited": 0,
           "counts": {
             "open": 50,
-            "new": 4,
-            "recurring": 46,
+            "new": 0,
+            "recurring": 50,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 83.61,
-            "new": 6.69,
-            "recurring": 76.92,
+            "new": 0.0,
+            "recurring": 83.61,
             "reopened": 0.0,
-            "newly_unknown": 1.67
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1503578,16 +1503407,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 42,
+            "open": 28,
             "new": 0,
-            "recurring": 42,
+            "recurring": 28,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 70.23,
+            "open": 46.82,
             "new": 0.0,
-            "recurring": 70.23,
+            "recurring": 46.82,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1503679,17 +1503508,17 @@
           "audited": 0,
           "counts": {
             "open": 34,
-            "new": 3,
-            "recurring": 31,
+            "new": 0,
+            "recurring": 34,
             "reopened": 0,
-            "newly_unknown": 2
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 56.86,
-            "new": 5.02,
-            "recurring": 51.84,
+            "new": 0.0,
+            "recurring": 56.86,
             "reopened": 0.0,
-            "newly_unknown": 3.34
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1503898,16 +1503727,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 31,
-            "new": 0,
-            "recurring": 31,
+            "open": 30,
+            "new": 1,
+            "recurring": 29,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 51.84,
-            "new": 0.0,
-            "recurring": 51.84,
+            "open": 50.17,
+            "new": 1.67,
+            "recurring": 48.49,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }

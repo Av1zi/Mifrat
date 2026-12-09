@@ -10355,7 +10355,13 @@
         "price": 2910
       }
     ],
-    "model_code": "9950x3d"
+    "model_code": "9950x3d",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "split_candidate",
@@ -10431,7 +10437,13 @@
         "price": null
       }
     ],
-    "model_code": "7975wx"
+    "model_code": "7975wx",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "split_candidate",
@@ -10447,7 +10459,13 @@
         "price": null
       }
     ],
-    "model_code": "7985wx"
+    "model_code": "7985wx",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "identity_merge",
@@ -10549,7 +10567,13 @@
         "price": null
       }
     ],
-    "model_code": "7965wx"
+    "model_code": "7965wx",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "identity_merge",
@@ -10603,7 +10627,13 @@
         "price": 14643
       }
     ],
-    "model_code": "7980x"
+    "model_code": "7980x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "split_candidate",
@@ -10619,7 +10649,13 @@
         "price": 7389
       }
     ],
-    "model_code": "7960x"
+    "model_code": "7960x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "identity_merge",
