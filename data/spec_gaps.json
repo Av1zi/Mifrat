@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T15:34:42.853863+00:00",
+  "generated_at": "2026-12-09T16:37:52.910455+00:00",
   "gaps": [
     {
       "category": "case",
@@ -56,9 +56,9 @@
       "label": "רזולוציה",
       "count": 42,
       "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb"
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
       ]
     },
     {
@@ -442,6 +442,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "דור מעבד",
+      "count": 13,
+      "products": [
+        "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+        "model:cpu:14700f-tray"
+      ]
+    },
+    {
       "category": "case",
       "label": "שטח תצוגה פעיל (mm)",
       "count": 13,
@@ -449,16 +459,6 @@
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
         "model:case:130r-mag-midi-pano-pz-tower-white"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "דור מעבד",
-      "count": 13,
-      "products": [
-        "model:cpu:14600k-tray-2",
-        "model:cpu:14600kf-tray-2",
-        "model:cpu:14700f-tray"
       ]
     },
     {
@@ -1532,6 +1532,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "מפרט",
+      "count": 6,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+        "model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb",
+        "model:gpu:32g-32gd-5090-gaming-geforce-gv-n5090gaming-oc-oc-rtx-32gb"
+      ]
+    },
+    {
       "category": "aio",
       "label": "יבואן",
       "count": 6,
@@ -1672,16 +1682,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "מפרט",
-      "count": 6,
-      "products": [
-        "model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb",
-        "model:gpu:32g-32gd-5090-gaming-geforce-gv-n5090gaming-oc-oc-rtx-32gb",
-        "model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "יבואן",
       "count": 6,
@@ -1783,22 +1783,32 @@
     },
     {
       "category": "case",
+      "label": "תצורת לוח",
+      "count": 5,
+      "products": [
+        "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
+        "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black",
+        "model:case:case-elite-nx500m-black"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "יבואן",
+      "count": 5,
+      "products": [
+        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+        "model:cpu:10700kf",
+        "model:cpu:3200g-tray"
+      ]
+    },
+    {
+      "category": "case",
       "label": "חיבורי 2.0 USB",
       "count": 5,
       "products": [
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-black"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "תצורת לוח",
-      "count": 5,
-      "products": [
-        "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black",
-        "model:case:case-elite-nx500m-black",
-        "model:case:cx300-white"
       ]
     },
     {
@@ -1819,16 +1829,6 @@
         "model:case:atlas-m3m-black",
         "model:case:aura-elite-gc107-black",
         "model:case:aura-gc101m-black"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "יבואן",
-      "count": 5,
-      "products": [
-        "model:cpu:10700kf",
-        "model:cpu:14600kf-tray",
-        "model:cpu:3200g-tray"
       ]
     },
     {
@@ -5492,6 +5492,38 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "Stream Processors",
+      "count": 1,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "NVlink/ Crossfire Support",
+      "count": 1,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Accessories",
+      "count": 1,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Slot",
+      "count": 1,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha"
+      ]
+    },
+    {
       "category": "aio",
       "label": "Bearing Type",
       "count": 1,
@@ -6745,38 +6777,6 @@
       "count": 1,
       "products": [
         "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Stream Processors",
-      "count": 1,
-      "products": [
-        "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "NVlink/ Crossfire Support",
-      "count": 1,
-      "products": [
-        "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Accessories",
-      "count": 1,
-      "products": [
-        "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Slot",
-      "count": 1,
-      "products": [
-        "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
       ]
     },
     {

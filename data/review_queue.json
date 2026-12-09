@@ -639,6 +639,50 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:199729",
+        "vendor_sku": "CM8071504821015S RN43",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 904
+      },
+      {
+        "listing_key": "1pc:152181",
+        "vendor_sku": "C14600KT",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 1155,
+        "alias_of": "1pc:199729"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+    "category": "gpu",
+    "vendor": "yahav",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "yahav:11828",
+        "vendor_sku": "PRIME-RX9070XT-O16G-PC",
+        "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP - מבצע ברכישת מחשב שלם בלבד",
+        "price": 4200,
+        "alias_of": "yahav:10443"
+      },
+      {
+        "listing_key": "yahav:10443",
+        "vendor_sku": "PRIME-RX9070XT-O16G",
+        "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP",
+        "price": 4300
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "manual:psu:1pc-206390-1pc-222424",
     "category": "psu",
     "vendor": "1pc",
@@ -1007,28 +1051,6 @@
         "vendor_sku": "VCG5070T16TFXXPB1-O",
         "title": "כרטיס מסך חברת PNY דגם EPIC-X RGB™ Overclocked Triple Fan GPU RTX 5070Ti 16GB GDDR7 1xHDMI 3xDP",
         "price": 5950
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
-    "category": "gpu",
-    "vendor": "yahav",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "yahav:11828",
-        "vendor_sku": "PRIME-RX9070XT-O16G-PC",
-        "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP - מבצע ברכישת מחשב שלם בלבד",
-        "price": 4200,
-        "alias_of": "yahav:10443"
-      },
-      {
-        "listing_key": "yahav:10443",
-        "vendor_sku": "PRIME-RX9070XT-O16G",
-        "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP",
-        "price": 4300
       }
     ]
   },
@@ -4009,49 +4031,6 @@
     "model_code": "chp-era-era-gold-itx-itx-tg"
   },
   {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:cx300-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:176905",
-        "vendor": "1pc",
-        "vendor_sku": "CX300ARGB-W",
-        "title": "מארז מחשב Antec CX300 ARGB בצבע לבן",
-        "price": 293
-      },
-      {
-        "listing_key": "tms:CX300ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "CX300ARGB-W",
-        "title": "מארז מחשב Antec CX300 ARGB White",
-        "price": 242
-      }
-    ],
-    "model_code": "cx300",
-    "manufacturer_pn": [
-      "CX300ARGBW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:cx300-white-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:9573",
-        "vendor": "yahav",
-        "vendor_sku": "CX300-ARGB-WHITE",
-        "title": "מארז חברת Antec דגם CX Series CX300 ARGB 4X120MM Mid Tower צבע לבן",
-        "price": 290
-      }
-    ],
-    "model_code": "cx300",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:cx800-black",
@@ -6434,89 +6413,6 @@
     "model_code": "13900k"
   },
   {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:corei514600k-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:8753",
-        "vendor": "yahav",
-        "vendor_sku": "CM8071504821015",
-        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600K Turbo 5.3Ghz 24MB Cache Tray",
-        "price": 980
-      }
-    ],
-    "model_code": "14600k",
-    "manufacturer_pn": [
-      "CM8071504821015"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14600k-tray-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199729",
-        "vendor": "1pc",
-        "vendor_sku": "CM8071504821015S RN43",
-        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 904
-      }
-    ],
-    "model_code": "14600k",
-    "manufacturer_pn": [
-      "CM8071504821015SRN43"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14600kf-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:8755",
-        "vendor": "yahav",
-        "vendor_sku": "CM8071504821014",
-        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600KF Turbo 5.3Ghz 24MB Cache Tray",
-        "price": 955
-      },
-      {
-        "listing_key": "tms:C14600KFT",
-        "vendor": "tms",
-        "vendor_sku": "C14600KFT",
-        "title": "Intel Core i5 14600KF / 1700 Tray",
-        "price": 945
-      }
-    ],
-    "model_code": "14600kf",
-    "manufacturer_pn": [
-      "CM8071504821014"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14600kf-tray-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199732",
-        "vendor": "1pc",
-        "vendor_sku": "CM8071504821014S RN42",
-        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 918
-      }
-    ],
-    "model_code": "14600kf",
-    "manufacturer_pn": [
-      "CM8071504821014SRN42"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "cpu",
     "product_id": "model:cpu:14700k",
@@ -7464,58 +7360,6 @@
       }
     ],
     "model_code": "9950x3d2"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199758",
-        "vendor": "1pc",
-        "vendor_sku": "R9060XTGAMINGOC16GD",
-        "title": "כרטיס מסך Gigabyte Radeon™ RX 9060 XT GAMING OC 16G",
-        "price": 3130
-      },
-      {
-        "listing_key": "tms:R9060XTGAMINGOC16GD",
-        "vendor": "tms",
-        "vendor_sku": "R9060XTGAMINGOC16GD",
-        "title": "Gigabyte Radeon RX 9060 XT GAMING OC 16G GV-R9060XTGAMING",
-        "price": 3344
-      },
-      {
-        "listing_key": "yahav:10631",
-        "vendor": "yahav",
-        "vendor_sku": "GV-R9060XTGAMING-OC-16GD",
-        "title": "כרטיס מסך חברת Gigabyte דגם Radeon RX 9060 XT Gaming OC 16GB GDDR6 1xHDMI 2xDP",
-        "price": 3250
-      }
-    ],
-    "model_code": "16g-9060-gaming-oc-radeon-rx-xt",
-    "manufacturer_pn": [
-      "R9060XTGAMINGOC16GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:175555",
-        "vendor": "ivory",
-        "vendor_sku": "GV-R9060XTGAMINGOC-16",
-        "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC 16GB",
-        "price": 3450
-      }
-    ],
-    "model_code": "16g-9060-gaming-oc-radeon-rx-xt",
-    "manufacturer_pn": [
-      "R9060XTGAMINGOC16"
-    ]
   },
   {
     "kind": "variant_conflict",
@@ -10181,6 +10025,73 @@
     "merged_from": "model:cpu:7800x3d-tray"
   },
   {
+    "kind": "split_candidate",
+    "category": "cpu",
+    "product_id": "model:cpu:14600k",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:152181",
+        "vendor": "1pc",
+        "vendor_sku": "C14600KT",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 1155
+      },
+      {
+        "listing_key": "1pc:199729",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821015S RN43",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 904
+      },
+      {
+        "listing_key": "tms:C14600KT",
+        "vendor": "tms",
+        "vendor_sku": "C14600KT",
+        "title": "Intel Core i5 14600K / 1700 Tray",
+        "price": 1032
+      },
+      {
+        "listing_key": "yahav:8753",
+        "vendor": "yahav",
+        "vendor_sku": "CM8071504821015",
+        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600K Turbo 5.3Ghz 24MB Cache Tray",
+        "price": 980
+      }
+    ],
+    "model_code": "14600k"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:cx300-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:176905",
+        "vendor": "1pc",
+        "vendor_sku": "CX300ARGB-W",
+        "title": "מארז מחשב Antec CX300 ARGB בצבע לבן",
+        "price": 293
+      },
+      {
+        "listing_key": "tms:CX300ARGB-W",
+        "vendor": "tms",
+        "vendor_sku": "CX300ARGB-W",
+        "title": "מארז מחשב Antec CX300 ARGB White",
+        "price": 242
+      },
+      {
+        "listing_key": "yahav:9573",
+        "vendor": "yahav",
+        "vendor_sku": "CX300-ARGB-WHITE",
+        "title": "מארז חברת Antec דגם CX Series CX300 ARGB 4X120MM Mid Tower צבע לבן",
+        "price": 290
+      }
+    ],
+    "model_code": "4x120mm-cx-cx300-mid-series-tower"
+  },
+  {
     "kind": "identity_merge",
     "category": "cpu",
     "product_id": "cpu:amd:ryzen-9-9950x3d-tray",
@@ -10233,6 +10144,36 @@
       }
     ],
     "model_code": "265k"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "cpu",
+    "product_id": "model:cpu:14600kf",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:199732",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821014S RN42",
+        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
+        "price": 918
+      },
+      {
+        "listing_key": "tms:C14600KFT",
+        "vendor": "tms",
+        "vendor_sku": "C14600KFT",
+        "title": "Intel Core i5 14600KF / 1700 Tray",
+        "price": 945
+      },
+      {
+        "listing_key": "yahav:8755",
+        "vendor": "yahav",
+        "vendor_sku": "CM8071504821014",
+        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600KF Turbo 5.3Ghz 24MB Cache Tray",
+        "price": 955
+      }
+    ],
+    "model_code": "14600kf"
   },
   {
     "kind": "split_candidate",
@@ -11829,7 +11770,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:corei514600k-tray",
+    "product_id": "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
     "vendor": "yahav",
     "offers": [
       {
@@ -11860,7 +11801,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:14600kf-tray",
+    "product_id": "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
     "vendor": "yahav",
     "offers": [
       {
@@ -12380,6 +12321,35 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:152181",
+        "vendor": "1pc",
+        "vendor_sku": "C14600KT",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 1155
+      },
+      {
+        "listing_key": "1pc:199729",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821015S RN43",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 904
+      }
+    ],
+    "model_code": "14600k",
+    "resolved": false,
+    "reason": "1pc:152181: the title beats its own vendor attribute; 1pc:199729: the title beats its own vendor attribute",
+    "packaging_basis": {
+      "1pc:152181": "title_over_attribute",
+      "1pc:199729": "title_over_attribute"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "manual:cpu:1pc-189657-tms-c265kt",
     "vendor": "",
     "offers": [
@@ -12396,6 +12366,27 @@
     "reason": "1pc:189657: no packaging stated: Box by default (retailer code C265KT not read as packaging)",
     "packaging_basis": {
       "1pc:189657": "default"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:199732",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821014S RN42",
+        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
+        "price": 918
+      }
+    ],
+    "model_code": "14600kf",
+    "resolved": false,
+    "reason": "1pc:199732: the title beats its own vendor attribute",
+    "packaging_basis": {
+      "1pc:199732": "title_over_attribute"
     }
   },
   {
@@ -12480,48 +12471,6 @@
     "reason": "1pc:88496: no packaging stated: Box by default (retailer code C10700KB-A not read as packaging)",
     "packaging_basis": {
       "1pc:88496": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14600k-tray-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199729",
-        "vendor": "1pc",
-        "vendor_sku": "CM8071504821015S RN43",
-        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 904
-      }
-    ],
-    "model_code": "14600k",
-    "resolved": false,
-    "reason": "1pc:199729: the title beats its own vendor attribute",
-    "packaging_basis": {
-      "1pc:199729": "title_over_attribute"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14600kf-tray-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199732",
-        "vendor": "1pc",
-        "vendor_sku": "CM8071504821014S RN42",
-        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 918
-      }
-    ],
-    "model_code": "14600kf",
-    "resolved": false,
-    "reason": "1pc:199732: the title beats its own vendor attribute",
-    "packaging_basis": {
-      "1pc:199732": "title_over_attribute"
     }
   },
   {
@@ -12984,27 +12933,6 @@
     "reason": "tms:EP7763: no packaging stated: Box by default",
     "packaging_basis": {
       "tms:EP7763": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:corei514600k-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:152181",
-        "vendor": "1pc",
-        "vendor_sku": "C14600KT",
-        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1155
-      }
-    ],
-    "model_code": "14600k",
-    "resolved": false,
-    "reason": "1pc:152181: the title beats its own vendor attribute",
-    "packaging_basis": {
-      "1pc:152181": "title_over_attribute"
     }
   },
   {
@@ -15382,32 +15310,6 @@
   {
     "kind": "variant_conflict",
     "category": "gpu",
-    "product_id": "model:gpu:16g-9060-gaming-ice-oc-radeon-rx-xt-16gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:209976",
-        "vendor": "1pc",
-        "vendor_sku": "R906XGAMINGOCICE16GD",
-        "title": "כרטיס מסך Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
-        "price": 3487
-      },
-      {
-        "listing_key": "tms:R906XGAMINGOCICE16GD",
-        "vendor": "tms",
-        "vendor_sku": "R906XGAMINGOCICE16GD",
-        "title": "Gigabyte Radeon RX 9060 XT GAMING OC ICE 16G",
-        "price": 3407
-      }
-    ],
-    "model_code": "16g-9060-gaming-ice-oc-radeon-rx-xt",
-    "manufacturer_pn": [
-      "R906XGAMINGOCICE16GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
     "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
     "vendor": "",
     "offers": [
@@ -16868,96 +16770,6 @@
           "type": "atx",
           "color": "white",
           "rackmount": null
-        },
-        "curated_product": null
-      }
-    ],
-    "blocked_pairs": []
-  },
-  {
-    "kind": "identity_review",
-    "review_id": "cx300-white",
-    "relation": "possible_duplicate",
-    "product_id": "model:case:cx300-white",
-    "product_ids": [
-      "model:case:cx300-white",
-      "model:case:cx300-white-2"
-    ],
-    "category": "case",
-    "reason": "Both list a white Antec CX300 ARGB. Verify the two printed codes and included fans.",
-    "critical": false,
-    "offers": [
-      {
-        "listing_key": "tms:CX300ARGB-W",
-        "vendor_sku": "CX300ARGB-W",
-        "title": "מארז מחשב Antec CX300 ARGB White",
-        "price": 242,
-        "listed_mpn": "CX300ARGB-W",
-        "printed_model_code": null,
-        "axes": {
-          "type": "midtower",
-          "color": "white",
-          "rackmount": null
-        },
-        "curated_product": null
-      },
-      {
-        "listing_key": "yahav:9573",
-        "vendor_sku": "CX300-ARGB-WHITE",
-        "title": "מארז חברת Antec דגם CX Series CX300 ARGB 4X120MM Mid Tower צבע לבן",
-        "price": 290,
-        "listed_mpn": "CX300-ARGB-WHITE",
-        "printed_model_code": null,
-        "axes": {
-          "type": "midtower",
-          "color": "white",
-          "rackmount": null
-        },
-        "curated_product": null
-      }
-    ],
-    "blocked_pairs": []
-  },
-  {
-    "kind": "identity_review",
-    "review_id": "prime-9070-xt-oc",
-    "relation": "possible_duplicate",
-    "product_id": "model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
-    "product_ids": [
-      "model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
-      "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb"
-    ],
-    "category": "gpu",
-    "reason": "Yahav's PRIME-RX9070XT-O16G may match 90YV0L71-M0NA00. The 1PC offer in the latter group omits XT in its title.",
-    "critical": false,
-    "offers": [
-      {
-        "listing_key": "yahav:10443",
-        "vendor_sku": "PRIME-RX9070XT-O16G",
-        "title": "כרטיס מסך חברת ASUS דגם PRIME Radeon RX 9070 XT OC 16GB GDDR6 1xHDMI 3xDP",
-        "price": 4300,
-        "listed_mpn": "PRIME-RX9070XT-O16G",
-        "printed_model_code": null,
-        "axes": {
-          "chipset": "radeonrx9070xt",
-          "memory_gb": "16",
-          "memory_type": "gddr6",
-          "color": null
-        },
-        "curated_product": null
-      },
-      {
-        "listing_key": "tms:90YV0L71-M0NA00",
-        "vendor_sku": "90YV0L71-M0NA00",
-        "title": "כרטיס מסך Asus Prime RX 9070 XT 16GB GDDR6 OC Edition",
-        "price": 5276,
-        "listed_mpn": "90YV0L71-M0NA00",
-        "printed_model_code": null,
-        "axes": {
-          "chipset": "radeonrx9070xt",
-          "memory_gb": "16",
-          "memory_type": "gddr6",
-          "color": null
         },
         "curated_product": null
       }

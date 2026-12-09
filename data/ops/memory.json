@@ -366,7 +366,7 @@
 "1pc:151940":"model:aio:coreliquid-e240-mag-240mm",
 "1pc:151970":"model:storage:lpx-mp600-pro-8000gb-m2pcie-m22280",
 "1pc:151973":"model:memory:0-2x32gb-3-5600-cl40-vengeance-xmp-64gb-x2-5600mhz-cl40-rgb-black",
-"1pc:152181":"model:cpu:corei514600k-tray",
+"1pc:152181":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
 "1pc:152184":"model:cpu:14700k",
 "1pc:152185":"model:cpu:corei714700k-tray",
 "1pc:152187":"model:cpu:corei714700kf-tray",
@@ -886,7 +886,7 @@
 "1pc:176054":"model:storage:990-evo-4000gb-pcie4-m22280",
 "1pc:176071":"model:psu:atom-g850-850w-semi",
 "1pc:176415":"model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black",
-"1pc:176905":"model:case:cx300-white",
+"1pc:176905":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "1pc:176969":"model:case:vx100m-black",
 "1pc:176971":"model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-white",
 "1pc:176975":"model:case:black-mood-black",
@@ -1184,7 +1184,7 @@
 "1pc:195912":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "1pc:195913":"model:motherboard:am5-b850-prime-wifi-atx",
 "1pc:195915":"model:motherboard:b850m-k-prime-microatx",
-"1pc:195916":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb",
+"1pc:195916":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
 "1pc:195917":"model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
 "1pc:195918":"model:motherboard:am5-b650e-gaming-tuf-wifi-atx",
 "1pc:195919":"model:motherboard:am5-b650e-gaming-max-wifi-atx",
@@ -1215,12 +1215,12 @@
 "1pc:198761":"model:storage:lite-vp4300-vp4300l4tbm28h-x4-4000gb-gen4x4-m22280",
 "1pc:199503":"model:storage:0-5-fury-g5-renegade-1000gb-m2pcie-m22280",
 "1pc:199721":"model:cpu:14900kf-tray",
-"1pc:199729":"model:cpu:14600k-tray-2",
-"1pc:199732":"model:cpu:14600kf-tray-2",
+"1pc:199729":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+"1pc:199732":"manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
 "1pc:199754":"model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb",
 "1pc:199755":"model:gpu:5060-8g-8gd-aero-geforce-gv-n5060aero-oc-oc-rtx-8gb",
 "1pc:199757":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
-"1pc:199758":"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
+"1pc:199758":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "1pc:199770":"mpn:storage:ct1000x10ssd9",
 "1pc:200047":"model:case:217-case-mid-tower-black",
 "1pc:200048":"model:case:a3-wood-black-2",
@@ -2395,7 +2395,7 @@
 "1pc:222748":"model:motherboard:a-b760m-ii-prime-wifi-microatx",
 "1pc:222749":"model:gpu:9070-evo-gddr6-oc-prime-rx-16gb",
 "1pc:222750":"model:gpu:5070-gddr7-oc-rtx-t1-12gb",
-"1pc:222751":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt",
+"1pc:222751":"manual:gpu:1pc-222751-tms-90yv0l75-m0na00",
 "1pc:222752":"model:gpu:5060-dual-fan-oc-rtx-ti-16gb",
 "1pc:222754":"model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey",
 "1pc:222765":"model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
@@ -3008,7 +3008,7 @@
 "ivory:128367":"model:gpu:12gb-5070-gddr7-geforce-oc-prime-rtx-12gb",
 "ivory:128574":"model:cpu:ryzen99900x3d",
 "ivory:128577":"cpu:amd:ryzen-9-9950x3d",
-"ivory:128658":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb",
+"ivory:128658":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
 "ivory:128835":"model:case:argb-cx800-white",
 "ivory:128949":"model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb",
 "ivory:128970":"model:storage:sn5000-wd-1000gb-pciegen4x4-m22280",
@@ -3550,7 +3550,7 @@
 "ivory:175546":"model:gpu:16gb-9060-amd-legend-oc-radeon-rx-steel-xt-16gb",
 "ivory:175549":"model:gpu:9060-dual-gddr6-rx-xt-16gb",
 "ivory:175552":"model:gpu:16gb-9060-amd-challenger-oc-radeon-rx-xt-16gb",
-"ivory:175555":"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb-2",
+"ivory:175555":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "ivory:175558":"model:gpu:9060-gddr6-reaper-rx-xt-16gb",
 "ivory:175675":"model:storage:512gb-fa100-512gb-pciegen30-m22280-2",
 "ivory:176272":"model:case:2800x-argb-r-rs-black",
@@ -4207,7 +4207,7 @@
 "ksp:371313":"model:cpu:9950x3d",
 "ksp:371759":"model:gpu:16gb-9070-gaming-gddr6-oc-radeon-rx-tuf-xt-16gb",
 "ksp:371842":"model:gpu:16gb-9070-gaming-gddr6-oc-radeon-rx-tuf-16gb",
-"ksp:371860":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb",
+"ksp:371860":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
 "ksp:371874":"gpu:ksp:ksp-371874",
 "ksp:372105":"model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
 "ksp:372113":"model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb",
@@ -4339,7 +4339,7 @@
 "ksp:395959":"memory:ksp:ksp-395959",
 "ksp:395986":"model:case:glass-pa401-panel-proart-tempered-wood-black",
 "ksp:396264":"model:gpu:5060-aero-gddr7-oc-rtx-ti-8gb",
-"ksp:396276":"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
+"ksp:396276":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "ksp:396308":"model:psu:ai1600t-meg-pcie5-1600w-full",
 "ksp:396383":"manual:accessories:ksp-299721-ksp-396383",
 "ksp:396920":"model:case:pa602-proart-wood-black",
@@ -4510,7 +4510,7 @@
 "ksp:433340":"model:cpu:8400f",
 "ksp:433343":"model:cpu:8600g-tray",
 "ksp:433641":"model:cpu:235-tray",
-"ksp:434288":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt",
+"ksp:434288":"manual:gpu:1pc-222751-tms-90yv0l75-m0na00",
 "ksp:434681":"model:storage:256mb-8tb-iii-purple-sata-surveillance-8000gb-sata-35",
 "ksp:435010":"model:gpu:9060-dual-gddr6-radeon-rx-xt-16gb-2",
 "ksp:435011":"model:gpu:9060-dual-gddr6-rx-xt-16gb-white",
@@ -4769,7 +4769,7 @@
 "ksp:502976":"model:psu:2200p-pro-ws-2200w",
 "ksp:503012":"model:case_fan:3-icue-ii-link-pwm-rx360-rgb-white",
 "ksp:503016":"model:case_fan:3-icue-ii-link-pwm-rx360-rgb-black",
-"ksp:503022":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt",
+"ksp:503022":"manual:gpu:1pc-222751-tms-90yv0l75-m0na00",
 "ksp:503035":"gpu:ksp:ksp-503035",
 "ksp:503065":"model:aio:360mm-aio-icue-ii-link-rgb-rx-titan-360mm-black",
 "ksp:503076":"model:psu:20th-3000t3-gaming-rog-thor-3000w",
@@ -5519,7 +5519,7 @@
 "plonter:CM8071504820816":"model:cpu:corei714700f-tray",
 "plonter:CM8071504820817":"model:cpu:inteluhdgraphics770-tray",
 "plonter:CM8071504821014":"mpn:cpu:cm8071504821014-tray",
-"plonter:CM8071504821015":"model:cpu:corei514600k-tray",
+"plonter:CM8071504821015":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
 "plonter:CM8071504821018":"model:cpu:inteluhdgraphics770-tray",
 "plonter:CM8071505092207":"model:cpu:14100f-tray",
 "plonter:CM8071505093011":"model:cpu:14400f-tray",
@@ -5920,7 +5920,7 @@
 "plonter:GV-N5090GAMING-OC-32GD":"model:gpu:32g-32gd-5090-gaming-geforce-gv-n5090gaming-oc-oc-rtx-32gb",
 "plonter:GV-N5090WF3OC-32GD":"model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb",
 "plonter:GV-R76GAMING-OC-8GD":"model:gpu:7600-8gd-gv-oc-r76gaming-rx-8gb",
-"plonter:GV-R9060XTGAMING-OC-16GD":"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
+"plonter:GV-R9060XTGAMING-OC-16GD":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "plonter:GV-R906XGAMINGOCICE-16GD":"model:gpu:16g-9060-gaming-ice-oc-radeon-rx-xt-16gb",
 "plonter:GV-R9070GAMING-OC-16GD":"model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb",
 "plonter:GV-R9070XTAORUS-E-16GD":"model:gpu:16g-16gd-9070-aorus-e-elite-gv-r9070xtaorus-radeon-rx-xt-16gb",
@@ -7608,8 +7608,8 @@
 "tms:90MB1PP0-M0EAY0":"model:motherboard:2006-crosshair-rog-atx",
 "tms:90MB1PR0-M0EAY0":"model:motherboard:b850-gaming-max-wifi-atx",
 "tms:90YV0L70-M0NA00":"model:gpu:16gb-9070-gaming-gddr6-oc-radeon-rx-tuf-xt-16gb",
-"tms:90YV0L71-M0NA00":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb",
-"tms:90YV0L75-M0NA00":"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt",
+"tms:90YV0L71-M0NA00":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+"tms:90YV0L75-M0NA00":"manual:gpu:1pc-222751-tms-90yv0l75-m0na00",
 "tms:90YV0L76-M0NM00":"model:gpu:9070-bo7-cod-gaming-oc-rx-special-tuf-xt-16gb",
 "tms:90YV0LG2-M0NA00":"model:gpu:9060-dual-gddr6-rx-xt-16gb",
 "tms:90YV0LG3-M0NA00":"model:gpu:9060-dual-gddr6-rx-xt-16gb-white",
@@ -7838,8 +7838,8 @@
 "tms:C14100T":"model:cpu:14100-tray",
 "tms:C14400FT":"model:cpu:14400f-tray",
 "tms:C14400T":"model:cpu:14400-tray",
-"tms:C14600KFT":"model:cpu:14600kf-tray",
-"tms:C14600KT":"model:cpu:corei514600k-tray",
+"tms:C14600KFT":"manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+"tms:C14600KT":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
 "tms:C14700FT":"model:cpu:14700f-tray",
 "tms:C14700KB":"model:cpu:14700k",
 "tms:C14700KFT":"model:cpu:corei714700kf-tray",
@@ -8270,7 +8270,7 @@
 "tms:CX200MARGB":"model:case:cx200m-black",
 "tms:CX200MRGBELITEW":"model:case:cx200m-cx200mrgbelitew-elite-black",
 "tms:CX300ARGB":"model:case:cx300-black",
-"tms:CX300ARGB-W":"model:case:cx300-white",
+"tms:CX300ARGB-W":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "tms:CX300MRGB":"model:case:3x120mm-cx-cx300m-fixed-mini-mode-rgb-rgb-series-tower-black",
 "tms:CX500MARGB":"model:case:cx500m-black",
 "tms:CX500MARGB-W":"model:case:cx500m-white",
@@ -9292,7 +9292,7 @@
 "tms:PS130":"model:cooler_air:130-ps-pwm-160mm-130mm",
 "tms:Q58X4":"model:case:0-4-case-q58-black",
 "tms:R76GAMINGOC8GD":"model:gpu:7600-8gd-gv-oc-r76gaming-rx-8gb",
-"tms:R9060XTGAMINGOC16GD":"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
+"tms:R9060XTGAMINGOC16GD":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "tms:R906XGAMINGOCICE16GD":"model:gpu:16g-9060-gaming-ice-oc-radeon-rx-xt-16gb",
 "tms:R9070GAMING16GD":"model:gpu:16gb-16gd-9070-gaming-gddr6-gv-r9070gaming-radeon-rx-16gb",
 "tms:R9070GAMINGOC16GD":"model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb",
@@ -9783,7 +9783,7 @@
 "yahav:10438":"model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb",
 "yahav:10439":"model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb",
 "yahav:10440":"model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb",
-"yahav:10443":"model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
+"yahav:10443":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
 "yahav:10444":"model:motherboard:0-1xhdmi-2xusb-4-taichi-x870e-atx",
 "yahav:10445":"model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb",
 "yahav:10446":"model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
@@ -9852,7 +9852,7 @@
 "yahav:10623":"model:case_fan:120-nova-pwm-to-to-up-up-120mm-black",
 "yahav:10627":"model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb",
 "yahav:10630":"mpn:gpu:r9060xtgamingoc8gd",
-"yahav:10631":"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb",
+"yahav:10631":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "yahav:10633":"model:case_fan:12tl1w3w-3xfans-led-tl120-uni-white-wireless-120mm-3-rgb-white",
 "yahav:10634":"mpn:gpu:n5090aorusmice32gdpc",
 "yahav:10639":"model:aio:aio-h170i-icue-lcd-link-420mm",
@@ -10268,7 +10268,7 @@
 "yahav:11815":"model:gpu:16gb-1xhdmi-3xdp-9070xt-amd-fan-gddr6-radeon-rx-swift-triple-16gb",
 "yahav:11816":"model:gpu:16g-16gd-5070-eagle-geforce-gv-n507teagle-oc-oc-rtx-sff-ti-16gb",
 "yahav:11817":"model:gpu:16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti-16gb",
-"yahav:11828":"model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb",
+"yahav:11828":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
 "yahav:11829":"model:cooler_air:a35-cooler-cpu-frgb-130mm-120mm",
 "yahav:11830":"model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white",
 "yahav:11832":"model:cpu:7500x3d",
@@ -10535,9 +10535,9 @@
 "yahav:87":"model:cooler_air:am4-l9a-nh-92mm",
 "yahav:8732":"model:psu:active-full-modular-ne850gm-neoeco-pfc-850w-full-white",
 "yahav:8749":"model:case:216r-case-mesh-mid-tower-black",
-"yahav:8753":"model:cpu:corei514600k-tray",
+"yahav:8753":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
 "yahav:8754":"model:cpu:14600k",
-"yahav:8755":"model:cpu:14600kf-tray",
+"yahav:8755":"manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
 "yahav:8756":"model:cpu:14600kf",
 "yahav:8758":"model:cpu:14700k-tray",
 "yahav:8760":"model:cpu:corei714700kf-tray",
@@ -10670,7 +10670,7 @@
 "yahav:9567":"model:case_fan:icue-link-rgb-rx140-140mm-1-rgb-white",
 "yahav:9568":"model:case_fan:icue-link-rgb-rx140-140mm-2-rgb-white",
 "yahav:9572":"model:case:cx300-black",
-"yahav:9573":"model:case:cx300-white-2",
+"yahav:9573":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "yahav:9577":"mpn:accessories:cc8900548",
 "yahav:9580":"model:case:4x120mm-duoface-mid-pro-tower-black",
 "yahav:9582":"model:case:4x120mm-mid-tower-uniface-white",
@@ -11201,6 +11201,10 @@
 "Antec C8 Black",
 "case"
 ],
+"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573":[
+"Antec CX300 ARGB White",
+"case"
+],
 "manual:case:1pc-222407-ksp-448641":[
 "Corsair Frame 4000D LCD RS Black",
 "case"
@@ -11261,8 +11265,16 @@
 "Intel Core i7 13700K Tray",
 "cpu"
 ],
+"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753":[
+"Intel Core i5 14600K Tray",
+"cpu"
+],
 "manual:cpu:1pc-189657-tms-c265kt":[
 "Intel Core Ultra 7 265K Tray (C265KT)",
+"cpu"
+],
+"manual:cpu:1pc-199732-tms-c14600kft-yahav-8755":[
+"Intel Core i5 14600KF Tray",
 "cpu"
 ],
 "manual:cpu:1pc-32632-tms-g4400t":[
@@ -11277,8 +11289,20 @@
 "Intel Core i7 9700F Tray",
 "cpu"
 ],
+"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha":[
+"ASUS Prime Radeon RX 9070 XT 16GB OC",
+"gpu"
+],
+"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631":[
+"Gigabyte Radeon RX 9060 XT 16GB (R9060XTGAMINGOC16GD)",
+"gpu"
+],
 "manual:gpu:1pc-221469-yahav-11053":[
 "PNY GeForce RTX 5060 Ti 8GB OC DUAL",
+"gpu"
+],
+"manual:gpu:1pc-222751-tms-90yv0l75-m0na00":[
+"ASUS Prime Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "manual:gpu:ksp-380080-yahav-11160":[
@@ -14787,14 +14811,6 @@
 ],
 "model:case:cx300-black":[
 "Antec CX CX300 ARGB 4X120MM Black",
-"case"
-],
-"model:case:cx300-white":[
-"Antec CX300 ARGB White",
-"case"
-],
-"model:case:cx300-white-2":[
-"Antec CX CX300 ARGB 4X120MM White",
 "case"
 ],
 "model:case:cx500m-black":[
@@ -18885,20 +18901,8 @@
 "Intel Core i5 14600K Box",
 "cpu"
 ],
-"model:cpu:14600k-tray-2":[
-"Intel Core i5 14600K Tray (CM8071504821015S RN43)",
-"cpu"
-],
 "model:cpu:14600kf":[
 "Intel Core i5 14600KF Box",
-"cpu"
-],
-"model:cpu:14600kf-tray":[
-"Intel Core i5 14600KF Tray (CM8071504821014)",
-"cpu"
-],
-"model:cpu:14600kf-tray-2":[
-"Intel Core i5 14600KF Tray (CM8071504821014)",
 "cpu"
 ],
 "model:cpu:14700-tray":[
@@ -19525,10 +19529,6 @@
 "Intel Core i5 12600K series Core i5 Tray",
 "cpu"
 ],
-"model:cpu:corei514600k-tray":[
-"Intel Core i5 14600K Tray (C14600KT)",
-"cpu"
-],
 "model:cpu:corei59600k":[
 "Intel Core i5 9600K Box",
 "cpu"
@@ -19985,14 +19985,6 @@
 "Gigabyte Radeon RX 9060 XT 16GB (R906XGAMINGOCICE16GD)",
 "gpu"
 ],
-"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb":[
-"Gigabyte Radeon RX 9060 XT 16GB (R9060XTGAMINGOC16GD)",
-"gpu"
-],
-"model:gpu:16g-9060-gaming-oc-radeon-rx-xt-16gb-2":[
-"Gigabyte Radeon RX 9060 XT 16GB (GV-R9060XTGAMINGOC-16)",
-"gpu"
-],
 "model:gpu:16g-9070-gaming-ice-oc-radeon-rx-xt-16gb":[
 "Gigabyte Radeon RX 9070 XT 16GB (R907XGAMINGOCICE16GD)",
 "gpu"
@@ -20031,10 +20023,6 @@
 ],
 "model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb":[
 "PNY GeForce RTX 5080 16GB",
-"gpu"
-],
-"model:gpu:16gb-1xhdmi-3xdp-9070-gddr6-oc-prime-radeon-rx-xt-16gb":[
-"ASUS Prime Radeon RX 9070 XT 16GB (PRIME-RX9070XT-O16G)",
 "gpu"
 ],
 "model:gpu:16gb-1xhdmi-3xdp-9070xt-amd-fan-gddr6-radeon-rx-swift-triple-16gb":[
@@ -20911,14 +20899,6 @@
 ],
 "model:gpu:9070-gaming-radeon-rx-xt-16gb":[
 "Gigabyte Radeon RX 9070 XT 16GB",
-"gpu"
-],
-"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb":[
-"ASUS Prime Radeon RX 9070 XT 16GB OC",
-"gpu"
-],
-"model:gpu:9070-gddr6-oc-prime-rx-xt-16gb-radeonrx9070xt":[
-"ASUS Prime Radeon RX 9070 XT 16GB (90YV0L75-M0NA00)",
 "gpu"
 ],
 "model:gpu:9070-gddr6-oc-pure-radeon-rx-16gb":[
