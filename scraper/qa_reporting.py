@@ -223,6 +223,7 @@ def summarize(cases: list[dict], sample: dict, spec_report: dict, reviews: dict)
     open_fields = Counter((category, field) for category, field, _ in open_decisions)
     audit_reasons = Counter(case["audit_only"] for case in cases
                             if case["kind"] == "spec_conflict" and disposition(case) == "audit_only")
+    open_by_kind = open_counts(cases)
     return {
         "raw_spec_observations": {kind: len(spec_report.get(kind, []))
                                   for kind in ("conflicts", "issues", "invalid")},
@@ -233,7 +234,8 @@ def summarize(cases: list[dict], sample: dict, spec_report: dict, reviews: dict)
         "audit_only_spec_comparisons": sum(audit_reasons.values()),
         "audit_only_by_reason": dict(sorted(audit_reasons.items())),
         "confirmed_wrong_shipped": None,  # Requires independent review.
-        "open_by_kind": open_counts(cases),
+        "open_total": sum(open_by_kind.values()),
+        "open_by_kind": open_by_kind,
         "sampled_open_by_kind": sample,
         "reopened_reviews": len({(review["current_product_id"], review["record"]["metric"])
                                 for review in reviews["scoped"] if review["status"] == "reopened"}),

@@ -266,7 +266,7 @@ PAIR_CASES = [
         },
         "expect_specs": {
             "ethernet": "LAN 2.5 Gb/s",
-            "wireless": "Wi-Fi 6",
+            "wireless": "Yes",  # "6/6E" does not establish which band is available.
         },
         "expect_gaps": (),
     },

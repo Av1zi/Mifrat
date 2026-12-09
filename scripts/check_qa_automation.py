@@ -1065,6 +1065,7 @@ class QaPreventionTests(unittest.TestCase):
         result = collect_qa(catalog, summary_input, frozenset())
         self.assertEqual(result["summary"]["raw_spec_observations"]["conflicts"], 8)
         self.assertEqual(result["summary"]["open_product_fields"], 4)
+        self.assertEqual(result["summary"]["open_total"], 5)
         self.assertEqual(result["summary"]["audit_only_spec_comparisons"], 2)
         self.assertEqual(result["summary"]["audit_only_by_reason"],
                          {"matching_projection": 1, "ranked_source": 1})
