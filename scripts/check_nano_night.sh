@@ -139,6 +139,12 @@ want "TMS can publish observed rows after a block without another request" \
 FAKE_EILAT_OUTCOME=blocked run "TMS Eilat blocks" "2026-11-23T01:00:00Z" 2050 ok 0 0 tms
 want "TMS publishes complete regular and partial Eilat together" \
   'grep -q "data/raw/2026-11-23/tms.jsonl data/raw/2026-11-23/tms_eilat_partial.jsonl" "$TMP/push.log"'
+FAKE_EILAT_OUTCOME=ok run "TMS partial regular with complete Eilat" "2026-11-24T01:00:00Z" 2100 partial 0 0 tms
+want "TMS runs Eilat after a verified non-block regular partial" 'grep -q "^tms_eilat$" "$TMP/crawl.log"'
+want "TMS publishes partial regular with complete Eilat" \
+  'grep -q "data/raw/2026-11-24/tms_partial.jsonl data/raw/2026-11-24/tms_eilat.jsonl" "$TMP/push.log"'
+want "TMS regular still reports partial after a successful Eilat pass" \
+  '[ -e "$TMP/state/pc-parts-il/tms-2026-11-24.partial-published" ] && [ ! -e "$TMP/state/pc-parts-il/tms-2026-11-24.snapshot" ]'
 
 for vendor in onepc tms; do
     FAKE_UPDATE_ENTRYPOINT="$vendor" run "update" "2026-11-20T01:00:00Z" 2000 ok 0 0 "$vendor"

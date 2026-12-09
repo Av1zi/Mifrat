@@ -30,6 +30,7 @@ ATTEMPT_MARKER="$STATE_DIR/tms-$TODAY.attempted"
 LISTING_RESULT="$STATE_DIR/tms-$TODAY.listing.json"
 EILAT_RESULT="$STATE_DIR/tms-$TODAY.eilat.json"
 EILAT_FILE="$OUT_DIR/tms_eilat.jsonl"
+REGULAR_PARTIAL="${OUT_FILE%.jsonl}_partial.jsonl"
 PARTIAL_MARKER="$STATE_DIR/tms-$TODAY.partial-published"
 
 # The night run starts before and finishes after midnight, so "today's marker"
@@ -64,10 +65,11 @@ result, snapshot, attempt = map(Path, sys.argv[1:4])
 if not result.is_file() or not snapshot.is_file() or not attempt.is_file():
     sys.exit(1)
 data = json.loads(result.read_text(encoding="utf-8"))
-partial = sys.argv[4] == "partial"
-outcomes = ("partial", "blocked", "failed") if partial else ("ok",)
+kind = sys.argv[4]
+outcomes = {"complete": ("ok",), "incomplete": ("partial",),
+            "partial": ("partial", "blocked", "failed")}[kind]
 sys.exit(not (data["outcome"] in outcomes and data.get("run_id") == attempt.read_text().strip() and
-              data.get("partial_sha256" if partial else "snapshot_sha256") ==
+              data.get("snapshot_sha256" if kind == "complete" else "partial_sha256") ==
               hashlib.sha256(snapshot.read_bytes()).hexdigest()))
 ' "$1" "$2" "$ATTEMPT_MARKER" "${3:-complete}"
 }
@@ -86,7 +88,8 @@ if [ ! -e "$ATTEMPT_MARKER" ]; then
 
     echo "[run_tms] starting regular crawl at $(date -Iseconds)"
     MIFRAT_CRAWL_RESULT="$LISTING_RESULT" "$PYTHON" scraper/run_spider.py tms || true
-    if validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
+    if validated_snapshot "$LISTING_RESULT" "$OUT_FILE" ||
+       validated_snapshot "$LISTING_RESULT" "$REGULAR_PARTIAL" incomplete; then
         echo "[run_tms] starting Eilat crawl at $(date -Iseconds)"
         MIFRAT_CRAWL_RESULT="$EILAT_RESULT" "$PYTHON" scraper/run_spider.py tms_eilat \
             | sed -E 's/([0-9]+) items/\1 Eilat rows/g' || true
@@ -94,16 +97,14 @@ if [ ! -e "$ATTEMPT_MARKER" ]; then
 fi
 
 REGULAR_PATH="data/raw/$TODAY/tms.jsonl"
+REGULAR_COMPLETE=1
 if ! validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
-    REGULAR_PATH="data/raw/$TODAY/tms_partial.jsonl"
-    if ! validated_snapshot "$LISTING_RESULT" "${OUT_FILE%.jsonl}_partial.jsonl" partial; then
+    if ! validated_snapshot "$LISTING_RESULT" "$REGULAR_PARTIAL" partial; then
         echo "[error] TMS already attempted and has no verified observations to publish" >&2
         exit 1
     fi
-    REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms partial observations $TODAY" "$REGULAR_PATH"
-    touch "$PARTIAL_MARKER"
-    echo "[warn] TMS regular observations published as partial" >&2
-    exit 1
+    REGULAR_PATH="data/raw/$TODAY/tms_partial.jsonl"
+    REGULAR_COMPLETE=0
 fi
 LISTING_PATHS=("$REGULAR_PATH")
 EILAT_COMPLETE=0
@@ -113,14 +114,25 @@ if validated_snapshot "$EILAT_RESULT" "$EILAT_FILE"; then
 elif validated_snapshot "$EILAT_RESULT" "${EILAT_FILE%.jsonl}_partial.jsonl" partial; then
     LISTING_PATHS+=("data/raw/$TODAY/tms_eilat_partial.jsonl")
 fi
-ITEM_COUNT="$(wc -l < "$OUT_FILE")"
-REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms snapshots $TODAY ($ITEM_COUNT items)" "${LISTING_PATHS[@]}"
-touch "$SNAPSHOT_MARKER"
+ITEM_COUNT="$(wc -l < "$REGULAR_PATH")"
+if [ "$REGULAR_COMPLETE" = 1 ]; then
+    REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms snapshots $TODAY ($ITEM_COUNT items)" "${LISTING_PATHS[@]}"
+    touch "$SNAPSHOT_MARKER"
+else
+    REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms partial observations $TODAY ($ITEM_COUNT items)" "${LISTING_PATHS[@]}"
+    touch "$PARTIAL_MARKER"
+fi
 
 if [ "$EILAT_COMPLETE" = 1 ]; then
     bash nano/ops_notify.sh pc-parts-il-tms.service success eilat || true
-else
+elif [ -f "$EILAT_RESULT" ]; then
     bash nano/ops_notify.sh pc-parts-il-tms.service "" eilat failed || true
+fi
+if [ "$REGULAR_COMPLETE" = 0 ]; then
+    echo "[warn] TMS regular observations published as partial" >&2
+    exit 1
+fi
+if [ "$EILAT_COMPLETE" = 0 ]; then
     echo "[warn] no validated Eilat snapshot; regular snapshot published" >&2
     # Continue with optional detail only after a known non-block failure.
     if ! "$PYTHON" -c \
