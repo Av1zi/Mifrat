@@ -247,7 +247,10 @@ Gaming NEO) carried the stale 192 GB reference maximum against ASUS’s own
 256 GB techspec; those are recorded as overrides like the earlier fifteen.
 Two more boards kept the reference 256 GB against title-derived 192 GB
 claims (ROG Strix Z890-A, ProArt X870E-Creator); ASUS’s own pages state
-256 GB for both, so they carry the same override.
+256 GB for both, so they carry the same override. Prime Z790-P WIFI6’s
+192 GB reference value is likewise pinned: the ASUS cache entry for the
+board (CSM page, shared hardware) states 192 GB against a 128 GB vendor
+row.
 Storage-interface audit closures are no longer vetoed by unrelated invalid
 rear-I/O rows on the same field (those rows never entered the merge and
 stay in the invalid list); identity uncertainty still vetoes. A stated
@@ -398,6 +401,8 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Published `014ef9b8`: joined/dual-generation storage rows, curly inch quotes, pre-gate bit-width rule, GPU bus wording, three ASUS 256 GB memory-max overrides | 392 | — | 432 |
 | local replay | Storage audit veto scoped to identity uncertainty, reverse calculated volume, reference GPU lengths, USB Gbps-annotation parsing, chipset-corroborated Type-C facets | 382 | 375 | 422 |
 | local replay | Bounding-box metric found in projection inputs; Gigabyte plain-RGB naming | 380 | 373 | 420 |
+| `dc06bb97` (CI) | Bot catalog for `e642eb35` (batch 13), verified on origin | 378 | 371 | 418 |
+| local replay | Nested bounding-box evidence, Prime Z790-P 192 GB pin | 369 | 362 | 409 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

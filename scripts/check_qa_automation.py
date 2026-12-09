@@ -1409,7 +1409,7 @@ class QaPreventionTests(unittest.TestCase):
             "case", "volume_l", {"volume_l": 23.1}, {"volume_l": "vendor"},
             {"value": 23.1, "tier": "vendor", "rank": 1, "source": "matching:computed",
              "evidence": {"match_method": "projection",
-                          "inputs": [{"metric": "bounding_box_volume"}]}},
+                          "inputs": [{"evidence": {"metric": "bounding_box_volume"}}]}},
             {"value": 21.3, "tier": "title", "rank": 2, "source": "title",
              "listing_key": "yahav:54"}),
             "calculated_volume")

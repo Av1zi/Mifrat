@@ -862,7 +862,10 @@ def _evidence_is_bbox(evidence) -> bool:
         return False
     if evidence.get("metric") == "bounding_box_volume":
         return True
-    return any(isinstance(item, dict) and item.get("metric") == "bounding_box_volume"
+    return any(isinstance(item, dict)
+               and (item.get("metric") == "bounding_box_volume"
+                    or (isinstance(item.get("evidence"), dict)
+                        and item["evidence"].get("metric") == "bounding_box_volume"))
                for item in evidence.get("inputs") or [])
 
 
