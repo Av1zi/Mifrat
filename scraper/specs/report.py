@@ -17,9 +17,10 @@ import json
 import re
 
 from . import schema
-from .merge import TIER_CATALOG, TIER_MANUFACTURER, TIER_VENDOR, same_value
+from .merge import (TIER_CATALOG, TIER_MANUFACTURER, TIER_REFERENCE, TIER_TITLE,
+                    TIER_VENDOR, same_value)
 from .ports import (compatible_board_storage, compatible_storage_description, includes_usb_facets,
-                    same_port_list, video_port_kinds)
+                    same_port_list, usb_facets_compatible, video_port_kinds)
 from .resolution import CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution, fan_resolution
 from .values import looks_like_part_number
 
@@ -354,6 +355,8 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         return "compatible_graphics"
     if category == "motherboard" and field == "ethernet" and _compatible_wired_network(kept, dropped):
         return "compatible_ethernet"
+    if field in {"usb_ports", "front_usb"} and usb_facets_compatible(kept, dropped):
+        return "compatible_usb"
     if category == "case" and field == "type":
         left, right = kept.casefold().strip(), dropped.casefold().strip()
         if ((left in _CASE_BOARD_SIZE and right in _CASE_ENCLOSURE)
@@ -448,6 +451,38 @@ def _memory_model_subset(kept: str, dropped: str, specs: dict) -> bool:
     return all(token in allowed for token in kept_tokens if token not in set(dropped_tokens))
 
 
+def _memory_model_tokens(value: str, specs: dict) -> set[str]:
+    """Model-name tokens left after verified kit facts are removed."""
+    def tokens(text) -> set[str]:
+        return set(re.findall(r"[a-z0-9]+", str(text or "").casefold()))
+
+    found = tokens(value)
+    remove = {"ddr4", "ddr5", "ram", "memory", "gaming", "oc", "edition", "bulk",
+              "amd", "intel", "xmp", "expo", "mt", "mhz", "cl"}
+    remove.update(tokens(specs.get("manufacturer")))
+    remove.update(tokens(specs.get("form_factor")))
+    remove.update(tokens(specs.get("color")))
+    for part in specs.get("part_numbers") or []:
+        remove.update(tokens(part))
+    for field in ("module_count", "module_size_gb", "total_gb", "speed_mhz", "cas_latency"):
+        if specs.get(field) is not None:
+            remove.update({str(specs[field]).casefold(), f"{specs[field]}gb",
+                           f"{specs[field]}g", f"cl{specs[field]}"})
+    count, size = specs.get("module_count"), specs.get("module_size_gb")
+    if count is not None and size is not None:
+        remove.update({f"{count}x{size}gb", f"{count}x{size}g", f"{size}gbx{count}",
+                       f"{size}x{count}", f"{size}x{count}gb"})
+    if "xmp" in found or "expo" in found:
+        remove.update({"3", "0"})
+    lighting = str(specs.get("lighting") or "").casefold()
+    if lighting and lighting not in {"no", "none"}:
+        remove.update(tokens(lighting) & {"rgb", "argb", "lcd", "led"})
+        remove.update({"rgb", "argb"})
+        if "rgb" in lighting:
+            remove.add("rg")
+    return found - remove
+
+
 def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
@@ -477,6 +512,13 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
                 return "model_repeats_kit_specs"
         if _memory_model_subset(kept, dropped, specs):
             return "model_repeats_kit_specs"
+        left = _memory_model_tokens(kept, specs)
+        right = _memory_model_tokens(dropped, specs)
+        # The dropped name may abbreviate the kept one; extra words only on
+        # the dropped side (an edition the kept name lacks) stay a fight,
+        # unless the kept side is nothing but a verified part number.
+        if right <= left or not left:
+            return "model_repeats_kit_specs"
     return None
 
 
@@ -504,16 +546,28 @@ def _exclusive_primary_source(category: str, field: str | None, kept: dict, riva
                for rival in rivals)
 
 
+def _video_kinds(value: str, *, presence_only: bool = False) -> set[str]:
+    """Connector kinds with VGA/D-Sub and the DVI variants folded together."""
+    if presence_only:
+        value = re.sub(r"\s*\((?:with\s+|supports?\s+)?display\s*port[^)]*\)", "", value, flags=re.I)
+        value = re.sub(r"thunderbolt(?:\s*\d)?(?:\s*\(type-c\))?", "USB Type-C", value, flags=re.I)
+        value = re.sub(r"usb4\s+type-c", "USB Type-C", value, flags=re.I)
+    kinds = video_port_kinds(value, presence_only=presence_only)
+    return {{"vga": "vga", "d-sub": "vga", "dvi": "dvi", "dvi-d": "dvi",
+             "dvi-i": "dvi"}.get(kind, kind) for kind in kinds}
+
+
 def _compatible_video_scope(kept: dict, dropped: dict) -> bool:
     for scope, detailed in ((kept, dropped), (dropped, kept)):
         metric = (scope.get("evidence") or {}).get("metric")
         scoped_value, detailed_value = scope.get("value"), detailed.get("value")
         if not isinstance(scoped_value, str) or not isinstance(detailed_value, str):
             continue
-        detailed_kinds = video_port_kinds(detailed_value)
+        detailed_kinds = _video_kinds(detailed_value)
         if metric == "video_port_presence":
-            stated = video_port_kinds(scoped_value, presence_only=True)
-            if stated and stated <= detailed_kinds:
+            stated = _video_kinds(scoped_value, presence_only=True)
+            if stated and detailed_kinds and (stated <= detailed_kinds
+                                              or detailed_kinds <= stated):
                 return True
         if metric == "graphics_device" and detailed_kinds:
             if re.fullmatch(r"(?:amd\s+(?:apu|radeon(?:\s+graphics)?)|intel\s+(?:uhd|hd)\s+graphics)",
@@ -614,6 +668,9 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             facets = {part.strip() for part in observed.split("|")}
             if facets <= {"HDMI", "DisplayPort", "USB Type-C"} and facets <= selected:
                 return "compatible_filter"
+            facet_kinds = _video_kinds(observed, presence_only=True)
+            if facet_kinds and facet_kinds <= _video_kinds(final_value):
+                return "compatible_filter"
 
     rank, losing_rank = kept.get("rank"), dropped.get("rank")
     if (conflict.get("kind") != "cross_tier" or not isinstance(rank, (int, float))
@@ -624,6 +681,10 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             and kept.get("source") in _STRUCTURED_LISTING_SOURCES):
         # An explicit field outranks a parser reading the same listing. The
         # title-witness pass can still raise a separate consistency issue.
+        return "ranked_source"
+    if rank == TIER_REFERENCE and losing_rank >= TIER_TITLE:
+        # A reference value already outranks title fragments and weak
+        # inferences; a manufacturer rival below vendor tier stays a fight.
         return "ranked_source"
     if rank not in {TIER_MANUFACTURER, TIER_CATALOG}:
         return None
@@ -682,7 +743,7 @@ _USB_PORT = re.compile(
 
 def _usb_port_list(value: str) -> list[str] | None:
     """Accept plain, explicit descriptions without positional annotations."""
-    entries = [" ".join(part.casefold().split()) for part in value.split("|")]
+    entries = [" ".join(part.casefold().split()) for part in re.split(r"[|,]", value)]
     if len(entries) < 2 or not all(_USB_PORT.fullmatch(entry) for entry in entries):
         return None
     return sorted(entries)

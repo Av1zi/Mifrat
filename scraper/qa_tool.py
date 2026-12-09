@@ -470,6 +470,7 @@ function acts(c){
     exact_primary_source:'Direct maker specification for the exact printed part number',
     compatible_video_scope:'Graphics device or connector presence, rather than a different port count',
     compatible_ethernet:'Compatible network presence, speed or controller information',
+    compatible_usb:'USB port summaries that state part of the same ports',
     compatible_nand:'NAND architecture described with or without its cell type',
     compatible_manufacturer:'Same maker under an alias or fuller brand name',
     compatible_cpu_support:'One supported CPU family inside the fuller support list',

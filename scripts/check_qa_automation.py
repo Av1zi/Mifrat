@@ -988,6 +988,17 @@ class QaPreventionTests(unittest.TestCase):
             ("cpu", "series", "Core Ultra 7", "Ultra 7", {"manufacturer": "Intel"},
              "compatible_series"),
             ("storage", "series", "9100 PRO", "Samsung 9100", {"manufacturer": "Samsung"}, None),
+            ("memory", "model", "FURY Beast 5600 CL36 EXPO XMP 3.0", "FURY",
+             {"speed_mhz": 5600, "cas_latency": 36}, "model_repeats_kit_specs"),
+            ("memory", "model", "3200 CL22 Pristine Edition", "Pristine",
+             {"speed_mhz": 3200, "cas_latency": 22}, "model_repeats_kit_specs"),
+            ("memory", "model", "SO-DIMM AD4S320032G22-SGN", "SO-DIMM",
+             {"form_factor": "SO-DIMM", "part_numbers": ["AD4S320032G22-SGN"],
+              "module_count": 1, "module_size_gb": 32, "total_gb": 32,
+              "speed_mhz": 3200, "cas_latency": 22}, "model_repeats_kit_specs"),
+            ("memory", "model", "Dominator 2x32GB 6000 CL30 EXPO XMP 3.0", "Dominator Platinum RGB",
+             {"module_count": 2, "module_size_gb": 32, "total_gb": 64,
+              "speed_mhz": 6000, "cas_latency": 30, "lighting": "RGB"}, None),
         )
         for category, field, kept, dropped, extra_specs, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):
@@ -1041,6 +1052,68 @@ class QaPreventionTests(unittest.TestCase):
                                     "source": "vendor:detail", "listing_key": "1pc:222509"}}],
             invalid=[], issues=[], reference={})
         self.assertEqual(qa_cases(same_listing_lan.to_dict())[0].get("audit_only"), "compatible_ethernet")
+
+    def test_partial_port_lists_and_reference_precedence_have_clear_scopes(self):
+        def board_report(kept, dropped, field="onboard_video"):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="motherboard", specs={field: kept["value"]},
+                sources={field: "vendor"},
+                conflicts=[{"field": field, "kind": "same_tier", "kept": kept, "dropped": dropped}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        detail = {"value": "HDMI", "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                  "listing_key": "yahav:1", "evidence": {"metric": "video_ports"}}
+        presence = {"value": "HDMI | USB Type-C", "tier": "vendor", "rank": 1,
+                    "source": "vendor:detail", "listing_key": "tms:1",
+                    "evidence": {"metric": "video_port_presence"}}
+        self.assertEqual(board_report(detail, presence), "compatible_video_scope")
+        crossing = {**presence, "value": "DisplayPort | USB Type-C"}
+        self.assertIsNone(board_report(detail, crossing))
+
+        counted = {"value": "1 x DisplayPort | 1 x HDMI", "tier": "vendor", "rank": 1,
+                   "source": "vendor:detail", "listing_key": "1pc:1",
+                   "evidence": {"metric": "video_ports"}}
+        cut = {"value": "HDMI | DisplayPort", "tier": "vendor", "rank": 1,
+               "source": "ivory:cut-label", "listing_key": "ivory:1"}
+        self.assertEqual(board_report(counted, cut), "compatible_filter")
+        extra_cut = {**cut, "value": "HDMI | DisplayPort | USB Type-C"}
+        self.assertIsNone(board_report(counted, extra_cut))
+
+        usb_kept = {"value": "USB 2.0 | USB 3.2 | USB Type-C", "tier": "vendor", "rank": 1,
+                    "source": "vendor:detail", "listing_key": "1pc:2"}
+        usb_dropped = {"value": "USB 4, USB, USB 3.2 Gen2, USB 3.2 Gen1, USB 2.0",
+                       "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                       "listing_key": "tms:2"}
+        self.assertEqual(board_report(usb_kept, usb_dropped, "usb_ports"), "compatible_usb")
+        gen2 = {"value": "USB 3.2 Gen2 Type-A", "tier": "vendor", "rank": 1,
+                "source": "vendor:detail", "listing_key": "tms:3"}
+        gen1 = {"value": "USB 3.2 Gen1 Type-A", "tier": "vendor", "rank": 1,
+                "source": "vendor:detail", "listing_key": "1pc:3"}
+        self.assertIsNone(board_report(gen1, gen2, "usb_ports"))
+
+        reference = {"value": "Micro-ATX", "tier": "reference", "rank": 0,
+                     "source": "reference:pcpartdb"}
+        title = {"value": "ATX", "tier": "title", "rank": 2, "source": "title"}
+        report = CoverageReport()
+        report.add_product(
+            product_id="p", category="motherboard", specs={"form_factor": "Micro-ATX"},
+            sources={"form_factor": "reference"},
+            conflicts=[{"field": "form_factor", "kind": "cross_tier",
+                        "kept": reference, "dropped": title}],
+            invalid=[], issues=[], reference={})
+        self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), "ranked_source")
+        maker = {"value": "ATX", "tier": "manufacturer", "rank": 0.5,
+                 "source": "manufacturer:asus"}
+        report = CoverageReport()
+        report.add_product(
+            product_id="p", category="motherboard", specs={"form_factor": "Micro-ATX"},
+            sources={"form_factor": "reference"},
+            conflicts=[{"field": "form_factor", "kind": "cross_tier",
+                        "kept": reference, "dropped": maker}],
+            invalid=[], issues=[], reference={})
+        self.assertIsNone(qa_cases(report.to_dict())[0].get("audit_only"))
 
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",

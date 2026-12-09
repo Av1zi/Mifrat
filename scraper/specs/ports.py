@@ -220,6 +220,57 @@ def _usb_facet(text: str) -> tuple[str | None, str | None, set[float], str | Non
     return count or trailing_count, connector, rates, version[0] if version else None
 
 
+def _usb_facet_list(value) -> list[tuple] | None:
+    """Parse every token of a USB list; refuse tokens it cannot read."""
+    if isinstance(value, str):
+        tokens = re.split(r"[|,]", value)
+    elif isinstance(value, list):
+        tokens = value
+    else:
+        return None
+    facets = []
+    for token in tokens:
+        if not isinstance(token, str):
+            return None
+        text = token.strip().casefold()
+        if not text or re.fullmatch(r"usb(?:\s*x\d+)?", text):
+            continue
+        if "thunderbolt" in text:
+            facets.append((None, "c", {40.0}, "4" if "4" in text else None))
+            continue
+        bare = re.fullmatch(r"usb\s*(5|10|20|40|80)", text)
+        if bare:
+            facets.append((None, None, {float(bare[1])}, None))
+            continue
+        facet = _usb_facet(text)
+        if facet is None:
+            return None
+        count, connector, rates, version = facet
+        if version == "4" and connector is None:
+            connector = "c"
+        facets.append((count, connector, rates, version))
+    return facets or None
+
+
+def _usb_facet_matches(wanted: tuple, available: tuple) -> bool:
+    count, connector, rates, _version = wanted
+    q, c, r, _v = available
+    return ((not count or not q or q == count)
+            and (not connector or not c or c == connector)
+            and (not rates or not r or bool(rates & r))
+            and ((connector and c) or (rates and r)))
+
+
+def usb_facets_compatible(left, right) -> bool:
+    """One list may state only part of the other's ports (a summary beside a
+    full rear-panel list); crossing speed or connector claims still conflict."""
+    first, second = _usb_facet_list(left), _usb_facet_list(right)
+    if not first or not second:
+        return False
+    return (all(any(_usb_facet_matches(wanted, facet) for facet in second) for wanted in first)
+            or all(any(_usb_facet_matches(wanted, facet) for facet in first) for wanted in second))
+
+
 def includes_usb_facets(selected, facets) -> bool:
     """Positive builder facets may omit ports, connectors, counts or speeds."""
     if isinstance(selected, str):

@@ -123,6 +123,27 @@ Brand aliases are the same maker (“Lancool” for Lian Li, “Ivory Gaming” 
 Ivory, “Western Digital WD” for Western Digital). A CPU-support value that is
 one entry of a fuller support list is a partial claim, not a contradiction;
 a socket name remains a different facet.
+Port-kind lists are partial claims in either direction: a presence summary
+beside a counted list, or a builder-filter facet beside a structured detail
+row, can omit kinds and counts without contradicting them. VGA and D-Sub name
+the same connector, as do the DVI variants, and a Type-C connector carried by
+USB4 or Thunderbolt text is still a Type-C video kind. Crossing lists (each
+side naming a kind the other lacks), two explicit counts, and a counted
+filter claim stay open. USB facet lists follow the same rule: a generic
+summary (“USB 2.0 | USB 3.2 | USB Type-C”) beside a full rear-panel list
+(“USB 4, USB 3.2 Gen2, USB 3.2 Gen1, USB 2.0”) states part of the same ports,
+with bare “USB 10” read as 10 Gbps and USB4/Thunderbolt implying a Type-C
+connector. Explicitly different speeds or connectors still conflict.
+A reference value already outranks title fragments and weak inferences
+(ranked source); a manufacturer rival below vendor tier remains a real fight.
+Memory model names reduce to their family tokens once verified kit facts are
+removed — module count/size/total, speed, CAS, manufacturer, verified colour
+and form factor, profile words (XMP/EXPO/AMD/Intel editions), a printed part
+number that is already a verified part number of the kit, and verified
+lighting words. The dropped name may abbreviate the kept one, or the kept
+name may be nothing but that verified part number. Extra edition words only
+on the dropped side (a “Platinum” the computed name lacks) stay open, as do
+unverified lighting or colour words and vendor misspellings.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.
