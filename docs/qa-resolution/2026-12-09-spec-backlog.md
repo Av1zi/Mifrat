@@ -137,6 +137,7 @@ different speed or a different explicitly identified controller still conflicts.
 | `ce19aea1` | Same vendor inputs, corrected port parsers and compatible claims | 2,095 | 1,942 | 2,155 |
 | `e8fae839` | Exact part-number proof and new partial TMS input | 1,844 | 1,691 | 1,912 |
 | `9217a1a7` | Published, including the board-role fixes and both core-gap corrections | 1,777 | 1,626 | 1,843 |
+| `abd5ae65` | Published, with Lian Li proof, exact GPU review and the confirmed CPU split | 1,732 | 1,592 | 1,797 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
@@ -166,8 +167,18 @@ retired comparison and the full remaining evidence.
 
 The build before `9217a1a7` had 3,262 spec comparisons on the same TMS input.
 The public catalog retained all 6,011 listings and 3,585 products; the Quadro
-Sync listing is the one intended category correction. The under-50 target
-remains unmet. For example, 38 packaging cases still have no stated package
-or recognized maker ordering code. Retailer C-codes cannot establish what the
-customer receives. Equal-tier conflicting physical measurements still need
-proof tied to the exact product and metric.
+Sync listing is the one intended category correction. The final follow-up
+preserved every assignment, price, stock fact and observation date on those
+same inputs. The retirement receipts show 58 earlier spec comparisons retired
+and 13 new value pairs, a net reduction of 45. The exact-SKU 96 GB decision
+stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
+decisions resolved, and no core gap or pending split candidate remained.
+Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
+
+The under-50 target remains unmet: **1,797 catalog cases are open**. Among
+them, 38 CPU packaging cases still lack a stated package or recognized maker
+ordering code; retailer C-codes cannot establish what the customer receives.
+For example, `1pc:218804` prints 16 GB and 1×64 GB on the same listing. The
+two claims require a capacity specification tied to its exact sold kit. The
+Corsair 2800X identity cases lack 1PC's part numbers for the black and white
+listings; the Ivory part numbers establish only the Ivory side of each pair.
