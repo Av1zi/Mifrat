@@ -221,6 +221,7 @@ verified wattage and colour (“VITA GM 1000W White” versus “VITA GM”).
 | `57abcabc` replay | Colour order, side-panel material, series prefixes, estimated height filters and identity merges | 1,622 | 1,489 | 1,687 |
 | Final local replay | Identifier-list inclusion and generalized memory-kit model names, plus the identity dismissals above | 1,527 | 1,394 | 1,567 |
 | `8dd21137` (CI) | Published `94a34070`: dismissed identity flags no longer veto manufacturer-backed closures | 1,149 | 1,078 | 1,189 |
+| `45301aab` (CI) | Published `45d22ca5`: Ethernet/graphics filters, RGB memory names, exact-key clearances, NAND/capacity/brand aliases | 987 | 930 | 1,027 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
@@ -258,8 +259,8 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target remains unmet: **1,189 catalog cases are open**
-(1,149 spec comparisons and 40 packaging conflicts; no identity, variant,
+The under-50 target remains unmet: **1,027 catalog cases are open**
+(987 spec comparisons and 40 packaging conflicts; no identity, variant,
 merge, review or split case remains open). Among
 them, 38 CPU packaging cases still lack a stated package or recognized maker
 ordering code; retailer C-codes cannot establish what the customer receives.
