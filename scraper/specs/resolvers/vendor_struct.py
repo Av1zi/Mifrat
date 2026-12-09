@@ -129,6 +129,8 @@ def _emit_by_key(facts: dict, category: str, key: str, value, source: str,
             _emit(facts, category, "atx_version", f"ATX {revision[1]}", source, confidence)
             return
     if category == "memory" and field.name == "total_gb":
+        if _read_memory_family(facts, category, value, source):
+            return
         try:
             kit = memory_kit_dimensions(value)
         except InvalidValue:
@@ -417,8 +419,22 @@ def _emit_psu_conn_string(facts: dict, category: str, value, source: str) -> Non
         _emit(facts, category, "recommended_psu_w", int(watts.group(1)), source, 0.7)
 
 
+def _read_memory_family(facts: dict, category: str, value, source: str) -> bool:
+    """A type in a capacity-labelled cell does not turn DDR5 into 5 GB."""
+    text = str(value or "").strip()
+    match = re.fullmatch(r"(DDR[345])(?:[ ,]+(\d+)\s*GB)?", text, re.I)
+    if not match:
+        return False
+    _emit(facts, category, "memory_type", match[1], source, 0.8)
+    if match[2]:
+        _emit(facts, category, "total_gb", int(match[2]), source, 0.8)
+    return True
+
+
 def _emit_memory_kit(facts: dict, category: str, value, source: str) -> None:
     """'2x16GB' -> module_count 2 + module_size_gb 16 + total_gb 32."""
+    if _read_memory_family(facts, category, value, source):
+        return
     try:
         kit = memory_kit_dimensions(value)
     except InvalidValue:

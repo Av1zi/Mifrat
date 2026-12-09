@@ -929,6 +929,36 @@ class QaPreventionTests(unittest.TestCase):
         facts = parse_detail_specs("case", {"יציאות קדמיות": "Earphone/Mic | USB Type-C | RGB Controller | USB 3.2"})
         self.assertEqual(facts["front_usb"][0].value, ["Earphone/Mic", "USB Type-C", "USB 3.2"])
 
+    def test_memory_generation_in_capacity_cell_is_not_a_capacity(self):
+        facts = parse_detail_specs("memory", {"נפח זיכרון": "16GB", "גודל זיכרון (RAM)": "DDR5"})
+        self.assertEqual([claim.value for claim in facts["total_gb"]], [16])
+        self.assertEqual(facts["memory_type"][0].value, "DDR5")
+        rated = parse_detail_specs("memory", {"גודל זיכרון (RAM)": "DDR5 32GB"})
+        self.assertEqual(rated["total_gb"][0].value, 32)
+
+    def test_exclusive_maker_spec_can_settle_identical_retail_sku_claims(self):
+        category, field = "case", "color"
+        proof = {"match_method": "exact_key", "matched_key": "CASE1", "sku_keys": ["CASE1"],
+                 "meaning": field, "unit": schema.field_map(category)[field].unit, "complete": True,
+                 "source_url": "https://example.com/case-1", "fingerprint": "a" * 64}
+        maker = Fact("Black", TIER_MANUFACTURER, "manufacturer:fixture", evidence=proof)
+        vendors = [Fact("White", TIER_VENDOR, "vendor:detail", listing_key=f"{vendor}:part")
+                   for vendor in ("onepc", "tms")]
+        for identities, extra, reason in (
+            ({"onepc:part": {"case1"}, "tms:part": {"case1"}}, [], "exact_primary_source"),
+            ({"onepc:part": {"case1"}, "tms:part": {"case2"}}, [], None),
+            ({"onepc:part": {"case1"}, "tms:part": {"case1"}},
+             [Fact("Red", TIER_MANUFACTURER, "manufacturer:alternate")], None),
+        ):
+            with self.subTest(identities=identities, extra=extra):
+                merged = merge_facts(category, {field: [maker, *vendors, *extra]})
+                report = CoverageReport()
+                report.add_product(product_id="p", category=category, specs=merged.specs,
+                                   sources=merged.sources, conflicts=merged.conflicts_as_dicts(),
+                                   invalid=[], issues=[], reference={}, listing_identifiers=identities)
+                result = next(case for case in qa_cases(report.to_dict()) if case["dropped"] == "White")
+                self.assertEqual(result.get("audit_only"), reason)
+
     def test_retail_filter_scope_does_not_override_or_invent_ports(self):
         from scraper.specs.ports import includes_usb_facets
 

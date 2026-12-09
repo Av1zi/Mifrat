@@ -54,7 +54,8 @@ class CoverageReport:
                     reference: dict, issues: list[dict],
                     label_gaps: list[dict] | None = None,
                     identity_uncertain: bool = False,
-                    selected_evidence: dict | None = None) -> None:
+                    selected_evidence: dict | None = None,
+                    listing_identifiers: dict[str, set[str]] | None = None) -> None:
         self.total += 1
         if selected_evidence:
             self.selected_evidence[product_id] = selected_evidence
@@ -162,6 +163,7 @@ class CoverageReport:
                     category, field, conflict, by_field.get(str(field or ""), []),
                     specs.get(field), sources.get(field),
                     specs=specs,
+                    listing_identifiers=listing_identifiers,
                     review_required=identity_uncertain or field in invalid_fields or field in issue_fields,
                 )
                 if reason:
@@ -329,8 +331,33 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
     return None
 
 
+def _qualified_key(fact: dict, category: str, field: str | None) -> str | None:
+    proof = fact.get("evidence")
+    metric = schema.field_map(category).get(field) if field is not None else None
+    if not isinstance(proof, dict) or metric is None:
+        return None
+    key, sku_keys = proof.get("matched_key"), proof.get("sku_keys")
+    if (proof.get("complete") is True and proof.get("match_method") in {"exact_key", "barcode"}
+            and isinstance(key, str) and key and isinstance(sku_keys, (list, tuple)) and key in sku_keys
+            and proof.get("meaning") == field and proof.get("unit") == metric.unit
+            and str(proof.get("source_url") or "").startswith("https://")
+            and re.fullmatch(r"[0-9a-f]{64}", str(proof.get("fingerprint") or ""))):
+        return key.casefold()
+    return None
+
+
+def _exclusive_primary_source(category: str, field: str | None, kept: dict, rivals: list[dict]) -> bool:
+    if (kept.get("rank") != TIER_MANUFACTURER or not str(kept.get("source") or "").startswith("manufacturer:")
+            or (kept.get("evidence") or {}).get("match_method") != "exact_key"
+            or field in {"model", "series", "manufacturer", "part_numbers"}):
+        return False
+    return all(isinstance(rival.get("rank"), (int, float)) and rival["rank"] > TIER_MANUFACTURER
+               for rival in rivals)
+
+
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
-                  *, review_required: bool, specs: dict | None = None) -> str | None:
+                  *, review_required: bool, specs: dict | None = None,
+                  listing_identifiers: dict[str, set[str]] | None = None) -> str | None:
     """Identify comparisons that add no unresolved claim to the review queue."""
     kept, dropped = conflict.get("kept"), conflict.get("dropped")
     if not isinstance(kept, dict) or not isinstance(dropped, dict):
@@ -392,23 +419,31 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         # An explicit field outranks a parser reading the same listing. The
         # title-witness pass can still raise a separate consistency issue.
         return "ranked_source"
-    if rank not in {TIER_MANUFACTURER, TIER_CATALOG} or losing_rank < TIER_VENDOR:
+    if rank not in {TIER_MANUFACTURER, TIER_CATALOG}:
         return None
-    retailers = {_retailer_claim(row["dropped"]) for row in field_conflicts
-                 if isinstance(row.get("dropped"), dict)
-                 and same_value(row["dropped"].get("value"), dropped.get("value"), field=field)}
-    if len(retailers - {""}) > 1:
-        return None  # Corroborating vendor tables can expose a bad source link.
-    proof = kept.get("evidence")
-    metric = schema.field_map(category).get(field) if field is not None else None
-    if (isinstance(proof, dict) and metric is not None and proof.get("complete") is True
-            and proof.get("match_method") in {"exact_key", "barcode"}
-            and proof.get("matched_key") and isinstance(proof.get("sku_keys"), (tuple, list))
-            and proof["matched_key"] in proof["sku_keys"] and proof.get("meaning") == field
-            and proof.get("unit") == metric.unit and str(proof.get("source_url") or "").startswith("https://")
-            and re.fullmatch(r"[0-9a-f]{64}", str(proof.get("fingerprint") or ""))):
-        return "ranked_source"
-    return None
+    key = _qualified_key(kept, category, field)
+    if key is None:
+        return None
+    rivals = [row["dropped"] for row in field_conflicts if isinstance(row.get("dropped"), dict)]
+    identifiers = listing_identifiers or {}
+    if losing_rank < TIER_VENDOR:
+        # Icecat syndicates the brand's information. On the same printed SKU,
+        # prefer the brand's own copy when no equally authoritative clash exists.
+        issuer = kept["source"].partition(":")[2]
+        if (losing_rank == TIER_CATALOG and dropped.get("source") == f"catalog:icecat:{issuer}"
+                and _qualified_key(dropped, category, field) == key
+                and any(key in codes for codes in identifiers.values())
+                and _exclusive_primary_source(category, field, kept, rivals)):
+            return "exact_primary_source"
+        return None
+    competing = [rival for rival in rivals if _retailer_claim(rival)
+                 and same_value(rival.get("value"), dropped.get("value"), field=field)]
+    if len({_retailer_claim(claim) for claim in competing}) > 1:
+        if (_exclusive_primary_source(category, field, kept, rivals)
+                and all(key in identifiers.get(claim.get("listing_key"), set()) for claim in competing)):
+            return "exact_primary_source"
+        return None
+    return "ranked_source"
 
 
 # A conflict against one of these is the product echoing a value it already

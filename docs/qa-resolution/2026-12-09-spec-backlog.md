@@ -60,3 +60,18 @@ is display detail. The matching pipeline still owns physical variant checks.
 The detail resolver records calculations of case volume from outer dimensions
 as calculated evidence. When a source states its own volume, the calculated
 bounding box does not present another independent volume measurement.
+
+### Exact part numbers and misleading retailer labels
+
+For a physically identified product, a direct maker document can settle an
+alternative repeated in several retailer tables when each retailer prints the
+document's exact part number. If the maker and Icecat matched that same printed
+part number, the maker's own copy takes precedence over its syndicated copy.
+The rule requires the expected field/units and current selected value. A different
+part number, competing primary source or unresolved identity stops the decision.
+Fan performance and case clearances retain their specialized proof rules.
+
+`1pc:164070` states “16GB” under memory capacity and “DDR5” under memory size.
+The second row gives memory type; the `5` is not a capacity. Combined `DDR5 32GB`
+cells provide the explicit 32 GB. A genuine conflict such as `1pc:218804`'s
+16 GB and 1×64 GB remains open.

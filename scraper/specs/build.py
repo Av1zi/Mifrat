@@ -369,6 +369,9 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
                        "name": (reference_row or {}).get("name")},
             issues=issues,
             identity_uncertain=_identity_uncertain(product),
+            listing_identifiers={listing["listing_key"]: {
+                _compact(listing[key]) for key in ("mpn", "vendor_sku") if listing.get(key)
+            } for listing in offers if listing.get("listing_key")},
             selected_evidence={field: _fact_payload(fact) for field, fact in merged.selected.items()
                                if fact.evidence and fact.evidence.get("match_method") != "projection"
                                and merged.sources.get(field) == fact.tier_name
