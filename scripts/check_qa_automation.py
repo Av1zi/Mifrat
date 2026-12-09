@@ -1035,6 +1035,7 @@ class QaPreventionTests(unittest.TestCase):
             ("case", "mb_form_factors", ["ATX"], ["Micro ATX", "Mini ITX"], {}, None),
             ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Corsair"}, "compatible_lighting"),
             ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Lian Li"}, "compatible_lighting"),
+            ("case", "lighting", "RGB", "ARGB", {"manufacturer": "Gigabyte"}, "compatible_lighting"),
             ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Thermalright"}, None),
             ("motherboard", "expansion_slots", "PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x4",
              "PCIe 5.0 x16 slot", {}, "compatible_expansion"),
@@ -1407,7 +1408,8 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(simple_report(
             "case", "volume_l", {"volume_l": 23.1}, {"volume_l": "vendor"},
             {"value": 23.1, "tier": "vendor", "rank": 1, "source": "matching:computed",
-             "evidence": {"metric": "bounding_box_volume"}},
+             "evidence": {"match_method": "projection",
+                          "inputs": [{"metric": "bounding_box_volume"}]}},
             {"value": 21.3, "tier": "title", "rank": 2, "source": "title",
              "listing_key": "yahav:54"}),
             "calculated_volume")

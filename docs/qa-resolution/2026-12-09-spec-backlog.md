@@ -254,7 +254,11 @@ outrank title-derived computed lengths the same way reference clocks do.
 USB facet tokens ignore parenthesised Gbps annotations (“USB4 (40Gbps)
 (Type-C)”), and a filter’s extra Type-C video facet is corroborated by a
 current-generation chipset (USB4/Thunderbolt rear ports carry DisplayPort)
-even when the vendor USB summary omits the port.
+even when the vendor USB summary omits the port. The bounding-box metric
+rides inside projection evidence inputs, so volume comparisons look there
+as well as at the fact’s own metric. Gigabyte joins the plain-RGB makers
+above. (A be quiet! fetch was attempted for the remaining case-type rows
+and stopped at HTTP 429 per the scraping rules; no retry was made.)
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.
@@ -390,6 +394,7 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Published `a1a4d7f4`: storage-list expansion and winner-independent pairing, filter USB-C facets, case-type hyphens, reference clocks, colour facets | 413 | 403 | 453 |
 | local replay | Published `014ef9b8`: joined/dual-generation storage rows, curly inch quotes, pre-gate bit-width rule, GPU bus wording, three ASUS 256 GB memory-max overrides | 392 | — | 432 |
 | local replay | Storage audit veto scoped to identity uncertainty, reverse calculated volume, reference GPU lengths, USB Gbps-annotation parsing, chipset-corroborated Type-C facets | 382 | 375 | 422 |
+| local replay | Bounding-box metric found in projection inputs; Gigabyte plain-RGB naming | 380 | 373 | 420 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

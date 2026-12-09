@@ -857,6 +857,15 @@ def _cpu_support_partial(partial: str, fuller: str) -> bool:
     return "ryzen" in partial_tokens and partial_tokens <= tokens(fuller)
 
 
+def _evidence_is_bbox(evidence) -> bool:
+    if not isinstance(evidence, dict):
+        return False
+    if evidence.get("metric") == "bounding_box_volume":
+        return True
+    return any(isinstance(item, dict) and item.get("metric") == "bounding_box_volume"
+               for item in evidence.get("inputs") or [])
+
+
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
                   *, review_required: bool, specs: dict | None = None,
                   listing_identifiers: dict[str, set[str]] | None = None,
@@ -933,7 +942,7 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             return "compatible_manufacturer"
     if (field in {"lighting", "led"}
             and str((specs or {}).get("manufacturer") or "").casefold()
-            in {"corsair", "be quiet!", "lian li"}
+            in {"corsair", "be quiet!", "lian li", "gigabyte"}
             and {str(final_value).casefold(), str(dropped.get("value") or "").casefold()}
             == {"rgb", "argb"}):
         # These makers sell addressable fans under their own plain RGB name.
@@ -978,10 +987,10 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             and detail.get("metric") == "lighting_presence" and final_value in ("ARGB", "ARGB | LCD")):
         return "compatible_lighting"
     if (field == "volume_l" and detail.get("metric") == "bounding_box_volume"
-            and (kept.get("evidence") or {}).get("metric") != "bounding_box_volume"
+            and not _evidence_is_bbox(kept.get("evidence"))
             and kept.get("source") != "matching:computed"):
         return "calculated_volume"
-    if (field == "volume_l" and (kept.get("evidence") or {}).get("metric") == "bounding_box_volume"
+    if (field == "volume_l" and _evidence_is_bbox(kept.get("evidence"))
             and dropped.get("source") in {"title", "vendor:detail"}):
         # A stated volume and the bounding box of the outer dimensions are
         # different definitions, not two measurements of one quantity.
