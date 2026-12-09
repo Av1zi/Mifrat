@@ -359,6 +359,14 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         if kept_sockets and dropped_sockets and (
                 kept_sockets <= dropped_sockets or dropped_sockets <= kept_sockets):
             return "compatible_sockets"
+    if field == "mb_form_factors" and isinstance(kept, list) and isinstance(dropped, list):
+        kept_roles = {str(value).strip().casefold() for value in kept}
+        dropped_roles = {str(value).strip().casefold() for value in dropped}
+        if kept_roles and dropped_roles and (kept_roles <= dropped_roles
+                                             or dropped_roles <= kept_roles):
+            return "compatible_case_roles"
+    if field == "front_usb" and usb_facets_compatible(kept, dropped):
+        return "compatible_usb"
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
     if category == "storage" and field in {"interface", "form_factor"}:
@@ -374,13 +382,33 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         return "compatible_ethernet"
     if field in {"usb_ports", "front_usb"} and usb_facets_compatible(kept, dropped):
         return "compatible_usb"
+    if field == "expansion_slots":
+        def slot_tokens(value: str) -> set[str]:
+            return {" ".join(token.casefold().split())
+                    for token in re.split(r"[|,]", value) if token.strip()}
+
+        kept_slots, dropped_slots = slot_tokens(kept), slot_tokens(dropped)
+        if kept_slots and dropped_slots and (kept_slots <= dropped_slots
+                                             or dropped_slots <= kept_slots):
+            return "compatible_expansion"
     if category == "case" and field == "type":
         left, right = kept.casefold().strip(), dropped.casefold().strip()
         if ((left in _CASE_BOARD_SIZE and right in _CASE_ENCLOSURE)
                 or (right in _CASE_BOARD_SIZE and left in _CASE_ENCLOSURE)):
             return "compatible_case_roles"
+
+        def role_parts(value: str) -> set[str]:
+            return {part.strip() for part in value.casefold().split("|")}
+
+        mini_itx_roles = {"mini itx", "mini-itx", "mini itx tower", "mini tower"}
+        left_parts, right_parts = role_parts(kept), role_parts(dropped)
+        if (("sff" in left_parts and right_parts and right_parts <= mini_itx_roles)
+                or ("sff" in right_parts and left_parts and left_parts <= mini_itx_roles)):
+            return "compatible_case_roles"
     if category == "case" and field == "side_panel":
-        if {kept.strip().casefold(), dropped.strip().casefold()} == {"windowed", "tempered glass"}:
+        if {kept.strip().casefold(), dropped.strip().casefold()} in (
+                {"windowed", "tempered glass"}, {"includes screen", "windowed"},
+                {"includes screen", "tempered glass"}):
             return "compatible_side_panel"
     if field == "manufacturer":
         def brand_key(value: str) -> str:
@@ -441,6 +469,25 @@ def _same_series(left: str, right: str, manufacturer: str | None) -> bool:
     if set(dropped_tokens) <= set(kept_tokens):
         return True
     return "".join(dropped_tokens) == "".join(kept_tokens) and bool(kept_tokens)
+
+
+def _pn_abbreviation(short: str, long: str) -> bool:
+    """A retailer-abbreviated Gigabyte code keeps the maker's code in order."""
+    def variants(key: str) -> set[str]:
+        out = {key}
+        if key.startswith("gv") and len(key) > 4:
+            out.add(key[2:])
+        if key.startswith("g") and len(key) > 8 and key[1].isalpha():
+            out.add(key[1:])
+        return out
+
+    def subsequence(needle: str, haystack: str) -> bool:
+        chars = iter(haystack)
+        return all(char in chars for char in needle)
+
+    return any(len(short_variant) >= 8 and len(short_variant) <= len(long_variant)
+               and subsequence(short_variant, long_variant)
+               for short_variant in variants(short) for long_variant in variants(long))
 
 
 def _part_number_key(value: str) -> str:
@@ -555,6 +602,28 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
             allowed.update(model_tokens(str(specs.get("color") or "")))
             if all(token in allowed for token in long if token not in set(short)):
                 return "model_repeats_specs"
+
+        def psu_tokens(value: str) -> set[str]:
+            out: set[str] = set()
+            for token in re.findall(r"[a-z0-9]+", value.casefold()):
+                if token.isdigit():
+                    continue
+                stripped = re.sub(r"\d+", "", token)
+                if stripped:
+                    out.add(stripped)
+            remove = {"series"}
+            remove.update(re.findall(r"[a-z0-9]+", str(specs.get("manufacturer") or "").casefold()))
+            remove.update(re.findall(r"[a-z0-9]+", str(specs.get("color") or "").casefold()))
+            if specs.get("wattage_w") is not None:
+                remove.add("w")
+            if "3" in str(specs.get("atx_version") or ""):
+                remove.add("pcie")
+            return out - remove
+
+        left_tokens, right_tokens = psu_tokens(kept), psu_tokens(dropped)
+        if left_tokens and right_tokens and (left_tokens <= right_tokens
+                                             or right_tokens <= left_tokens):
+            return "model_repeats_specs"
     if category == "memory":
         for long, short in ((kept, dropped), (dropped, kept)):
             match = _MEMORY_MODEL_DETAIL.fullmatch(long)
@@ -665,6 +734,10 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         dropped_keys = {_part_number_key(part) for part in dropped["value"]}
         if dropped_keys and dropped_keys <= final_keys:
             return "part_number_spelling"
+        if dropped_keys and final_keys and all(
+                any(_pn_abbreviation(dropped_key, final_key) for final_key in final_keys)
+                for dropped_key in dropped_keys):
+            return "part_number_spelling"
         if (category == "cpu" and kept.get("source") == "matching:computed"
                 and dropped.get("source") == "matching:computed"
                 and isinstance(dropped.get("value"), list) and dropped["value"]
@@ -694,6 +767,12 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         if chip and chip in makers and len(makers) == 2:
             # Chip maker beside board maker names the same card's two roles.
             return "compatible_manufacturer"
+    if (category == "case_fan" and field == "led"
+            and str((specs or {}).get("manufacturer") or "").casefold() == "corsair"
+            and {str(final_value).casefold(), str(dropped.get("value") or "").casefold()}
+            == {"rgb", "argb"}):
+        # Corsair sells these addressable fans under its own plain RGB name.
+        return "compatible_lighting"
     if field == "integrated_graphics" and dropped.get("source") == "ivory:cut-label":
         maker = str((specs or {}).get("manufacturer") or "").casefold()
         value = str(dropped.get("value") or "").casefold()
@@ -894,6 +973,11 @@ def _wording_only(field, kept, dropped) -> bool:
         return ports is not None and ports == _usb_port_list(dropped)
     if field == "wireless" and isinstance(kept, str) and isinstance(dropped, str):
         return bool(_WIFI_STANDARD.fullmatch(kept.strip())) and dropped.strip().casefold() == "yes"
+    if field == "bluetooth" and isinstance(kept, str) and isinstance(dropped, str):
+        for presence, specific in ((kept, dropped), (dropped, kept)):
+            if (presence.strip().casefold() == "yes"
+                    and re.fullmatch(r"(?:bluetooth\s*)?\d\.\d", specific.strip(), re.I)):
+                return True
     if field == "ethernet" and isinstance(kept, str) and isinstance(dropped, str):
         return (bool(_LAN_SPEED.fullmatch(kept.strip()))
                 and dropped.strip().casefold() in {"yes", "ethernet"})

@@ -101,7 +101,9 @@ class ComparisonTests(unittest.TestCase):
                 ('audio', 'Realtek ALC897', '3 port'),
                 ('audio', 'Realtek audio CODEC', '2 ports + S/PDIF'),
                 ('interface', 'PCIe 5.0 x16', 'PCI Express 5.0'),
-                ('interface', 'PCIe 5.0 x16', 'PCIe')):
+                ('interface', 'PCIe 5.0 x16', 'PCIe'),
+                ('bluetooth', 'Bluetooth 5.4', 'Yes'),
+                ('bluetooth', 'Yes', '5.4')):
             self.assertTrue(_wording_only(field, kept, dropped), (kept, dropped))
         for field, kept, dropped in (
                 ('onboard_video', 'HDMI | DisplayPort', 'HDMI'),
@@ -111,7 +113,8 @@ class ComparisonTests(unittest.TestCase):
                 ('audio', '3 port', 'Realtek ALC897'),
                 ('interface', 'PCIe 5.0 x16', 'PCIe 4.0'),
                 ('interface', 'PCIe 5.0 x16', 'PCIe 5.0 x8'),
-                ('interface', 'PCIe 5.0', 'PCIe 5.0 x16')):
+                ('interface', 'PCIe 5.0', 'PCIe 5.0 x16'),
+                ('bluetooth', 'Bluetooth 5.3', 'Bluetooth 5.2')):
             self.assertFalse(_wording_only(field, kept, dropped), (kept, dropped))
 
     def test_usb_qa_accepts_only_literal_port_list_reordering(self):
@@ -983,10 +986,30 @@ class QaPreventionTests(unittest.TestCase):
              {"module_count": 2, "module_size_gb": 16, "total_gb": 32, "speed_mhz": 5600,
               "cas_latency": 40, "lighting": "No"}, None),
             ("case", "side_panel", "Windowed", "Tempered Glass", {}, "compatible_side_panel"),
+            ("case", "side_panel", "Includes Screen", "Windowed", {}, "compatible_side_panel"),
+            ("case", "type", "SFF", "Mini ITX Tower", {}, "compatible_case_roles"),
+            ("case", "type", "SFF | HTPC", "Mini ITX Tower", {}, "compatible_case_roles"),
+            ("case", "mb_form_factors", ["ATX", "Micro ATX", "Mini ITX"], ["Micro ATX", "ATX"], {},
+             "compatible_case_roles"),
+            ("case", "mb_form_factors", ["ATX"], ["Micro ATX", "Mini ITX"], {}, None),
+            ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Corsair"}, "compatible_lighting"),
+            ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Thermalright"}, None),
+            ("motherboard", "expansion_slots", "PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x4",
+             "PCIe 5.0 x16 slot", {}, "compatible_expansion"),
+            ("case", "front_usb", ["USB 3.0", "Earphone/Mic", "USB Type-C"],
+             ["USB 3.1 (Type-C)", "USB 3.0"], {}, "compatible_usb"),
+            ("storage", "interface", "NVMe (PCIe Gen 3 x4)", "M.2 PCIe 3.0 x4", {},
+             "compatible_storage"),
+            ("storage", "interface", "NVMe (PCIe Gen 3 x4)", "PCIe NVMe", {},
+             "compatible_storage"),
             ("case", "side_panel", "Windowed", "Mesh", {}, None),
             ("psu", "model", "VITA GM 1000W White", "VITA GM",
              {"wattage_w": 1000, "color": "White"}, "model_repeats_specs"),
             ("psu", "model", "H3-450", "Hyper 80+ Pro", {"wattage_w": 450}, None),
+            ("psu", "model", "HX1500i SHIFT", "HXi SHIFT", {"wattage_w": 1500},
+             "model_repeats_specs"),
+            ("psu", "model", "RM1000e", "RMe Series", {"wattage_w": 1000},
+             "model_repeats_specs"),
             ("storage", "series", "E100", "Crucial E100", {"manufacturer": "Crucial"},
              "compatible_series"),
             ("cpu", "series", "Core Ultra 7", "Ultra 7", {"manufacturer": "Intel"},
@@ -1194,6 +1217,23 @@ class QaPreventionTests(unittest.TestCase):
             invalid=[], issues=[], reference={})
         self.assertEqual(qa_cases(support.to_dict())[0].get("audit_only"),
                          "compatible_cpu_support")
+
+        def board_pn_report(kept_code, dropped_code):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="motherboard", specs={"part_numbers": [kept_code]},
+                sources={"part_numbers": "vendor"},
+                conflicts=[{"field": "part_numbers", "kind": "same_tier",
+                            "kept": {"value": [kept_code], "tier": "vendor", "rank": 1,
+                                     "source": "vendor:detail", "listing_key": "tms:21"},
+                            "dropped": {"value": [dropped_code], "tier": "vendor", "rank": 1,
+                                        "source": "vendor:detail", "listing_key": "1pc:21"}}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(board_pn_report("GB650GAMINGXAXV2", "B650GAMXAX"),
+                         "part_number_spelling")
+        self.assertIsNone(board_pn_report("GB650GAMINGXAXV2", "B650MDS3H"))
 
     def test_exact_key_clearance_accepts_the_schema_unit(self):
         evidence = {"match_method": "exact_key", "matched_key": "B4X", "sku_keys": ["B4X"],

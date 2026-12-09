@@ -161,7 +161,24 @@ number that is already a verified part number of the kit, and verified
 lighting words. The dropped name may abbreviate the kept one, or the kept
 name may be nothing but that verified part number. Extra edition words only
 on the dropped side (a “Platinum” the computed name lacks) stay open, as do
-unverified lighting or colour words and vendor misspellings.
+unverified lighting or colour words and vendor misspellings. Power-supply
+model names follow the same token shape after removing the wattage: the
+series token with its wattage digits stripped (“HX1500i” → HXi, “RM1000x” →
+RMx) plus verified colour/manufacturer words. A screen side panel is a
+windowed panel with a screen mounted on it. “SFF” against a Mini-ITX tower
+name is the same size class. Case motherboard-format lists and expansion
+slot lists are partial claims when one token set sits inside the other
+(comma and pipe separators read alike). Front-panel USB lists may carry the
+audio tokens beside the ports; the audio tokens are not port claims.
+Bluetooth presence (“Yes”) beside a version (“Bluetooth 5.4”) is a presence
+claim; two different versions still conflict. Corsair sells its addressable
+fans under its own plain “RGB” name, so RGB beside ARGB on a Corsair fan is
+one lighting claim. Retailer-abbreviated Gigabyte board codes keep the
+maker code’s characters in order (“B650GAMXAX” inside
+“GB650GAMINGXAXV2”); a code that is not an in-order abbreviation stays open.
+Storage interface rows written with parentheses or slashes (“NVMe (PCIe
+Gen 3 x4)”, “PCIe Gen5 ×4 / NVMe”) parse to the same bus/generation/lane
+facts as the plain spellings.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.

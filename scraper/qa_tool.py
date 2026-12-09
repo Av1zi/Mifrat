@@ -473,6 +473,7 @@ function acts(c){
     compatible_usb:'USB port summaries that state part of the same ports',
     compatible_model:'Drive model names that abbreviate the same printed name',
     compatible_sockets:'Socket support lists that state part of the same support',
+    compatible_expansion:'Expansion slot lists that state part of the same slots',
     listing_identifiers:'Retailer and maker codes for the same grouped CPU',
     compatible_nand:'NAND architecture described with or without its cell type',
     compatible_manufacturer:'Same maker under an alias or fuller brand name',

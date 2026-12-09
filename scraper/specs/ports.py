@@ -157,7 +157,8 @@ _STORAGE_SATA = re.compile(r"sata\s*(iii|ii|i|[1-3]|6\s*gb(?:ps|/s))?", re.I)
 
 def _storage_link(value: str) -> dict[str, str] | None:
     """Parse only complete, single-interface descriptions; refuse leftovers."""
-    text = " ".join(re.sub(r"[,:]", " ", value.casefold()).split())
+    text = " ".join(re.sub(r"[,:()/]", " ",
+                          value.casefold().replace("×", "x").replace("gb/s", "gbps")).split())
     facts: dict[str, str] = {}
     form = _M2_FORM.search(text)
     if form is not None:
@@ -299,6 +300,8 @@ def _usb_facet_list(value) -> list[tuple] | None:
             return None
         text = token.strip().casefold()
         if not text or re.fullmatch(r"usb(?:\s*x\d+)?", text):
+            continue
+        if "usb" not in text and re.fullmatch(r"(?:earphone|headphone|microphone|mic|audio)[\w /-]*", text):
             continue
         if "thunderbolt" in text:
             facets.append((None, "c", {40.0}, "4" if "4" in text else None))
