@@ -30,6 +30,7 @@ ATTEMPT_MARKER="$STATE_DIR/tms-$TODAY.attempted"
 LISTING_RESULT="$STATE_DIR/tms-$TODAY.listing.json"
 EILAT_RESULT="$STATE_DIR/tms-$TODAY.eilat.json"
 EILAT_FILE="$OUT_DIR/tms_eilat.jsonl"
+PARTIAL_MARKER="$STATE_DIR/tms-$TODAY.partial-published"
 
 # The night run starts before and finishes after midnight, so "today's marker"
 # can be dated the day before the fallback fires. Any marker younger than 18h
@@ -44,6 +45,10 @@ if [ -f "$SUCCESS_MARKER" ] || [ -f "$SNAPSHOT_MARKER" ]; then
     echo "[run_tms] today's listing snapshot already pushed"
     exit 0
 fi
+if [ -f "$PARTIAL_MARKER" ]; then
+    echo "[warn] today's partial TMS observations already pushed" >&2
+    exit 1
+fi
 
 update_repo() {
     git pull --ff-only
@@ -55,14 +60,16 @@ validated_snapshot() {
 import hashlib, json, sys
 from pathlib import Path
 
-result, snapshot, attempt = map(Path, sys.argv[1:])
+result, snapshot, attempt = map(Path, sys.argv[1:4])
 if not result.is_file() or not snapshot.is_file() or not attempt.is_file():
     sys.exit(1)
 data = json.loads(result.read_text(encoding="utf-8"))
-sys.exit(not (data["outcome"] == "ok" and data.get("run_id") == attempt.read_text().strip() and
-              data.get("snapshot_sha256") ==
+partial = sys.argv[4] == "partial"
+outcomes = ("partial", "blocked", "failed") if partial else ("ok",)
+sys.exit(not (data["outcome"] in outcomes and data.get("run_id") == attempt.read_text().strip() and
+              data.get("partial_sha256" if partial else "snapshot_sha256") ==
               hashlib.sha256(snapshot.read_bytes()).hexdigest()))
-' "$1" "$2" "$ATTEMPT_MARKER"
+' "$1" "$2" "$ATTEMPT_MARKER" "${3:-complete}"
 }
 
 if [ ! -e "$ATTEMPT_MARKER" ]; then
@@ -78,30 +85,39 @@ if [ ! -e "$ATTEMPT_MARKER" ]; then
     export MIFRAT_TMS_RUN_ID
 
     echo "[run_tms] starting regular crawl at $(date -Iseconds)"
-    MIFRAT_CRAWL_RESULT="$LISTING_RESULT" "$PYTHON" scraper/run_spider.py tms
-    if ! validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
-        echo "[error] TMS regular snapshot failed validation" >&2
+    MIFRAT_CRAWL_RESULT="$LISTING_RESULT" "$PYTHON" scraper/run_spider.py tms || true
+    if validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
+        echo "[run_tms] starting Eilat crawl at $(date -Iseconds)"
+        MIFRAT_CRAWL_RESULT="$EILAT_RESULT" "$PYTHON" scraper/run_spider.py tms_eilat \
+            | sed -E 's/([0-9]+) items/\1 Eilat rows/g' || true
+    fi
+fi
+
+REGULAR_PATH="data/raw/$TODAY/tms.jsonl"
+if ! validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
+    REGULAR_PATH="data/raw/$TODAY/tms_partial.jsonl"
+    if ! validated_snapshot "$LISTING_RESULT" "${OUT_FILE%.jsonl}_partial.jsonl" partial; then
+        echo "[error] TMS already attempted and has no verified observations to publish" >&2
         exit 1
     fi
-
-    echo "[run_tms] starting Eilat crawl at $(date -Iseconds)"
-    MIFRAT_CRAWL_RESULT="$EILAT_RESULT" "$PYTHON" scraper/run_spider.py tms_eilat \
-        | sed -E 's/([0-9]+) items/\1 Eilat rows/g' || true
-fi
-
-if ! validated_snapshot "$LISTING_RESULT" "$OUT_FILE"; then
-    echo "[error] TMS already attempted and has no validated regular snapshot to publish" >&2
+    REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms partial observations $TODAY" "$REGULAR_PATH"
+    touch "$PARTIAL_MARKER"
+    echo "[warn] TMS regular observations published as partial" >&2
     exit 1
 fi
-LISTING_PATHS=("data/raw/$TODAY/tms.jsonl")
+LISTING_PATHS=("$REGULAR_PATH")
+EILAT_COMPLETE=0
 if validated_snapshot "$EILAT_RESULT" "$EILAT_FILE"; then
     LISTING_PATHS+=("data/raw/$TODAY/tms_eilat.jsonl")
+    EILAT_COMPLETE=1
+elif validated_snapshot "$EILAT_RESULT" "${EILAT_FILE%.jsonl}_partial.jsonl" partial; then
+    LISTING_PATHS+=("data/raw/$TODAY/tms_eilat_partial.jsonl")
 fi
 ITEM_COUNT="$(wc -l < "$OUT_FILE")"
 REQUIRE_CLEAN_TREE=1 bash scripts/git_commit_push.sh "tms snapshots $TODAY ($ITEM_COUNT items)" "${LISTING_PATHS[@]}"
 touch "$SNAPSHOT_MARKER"
 
-if [ "${#LISTING_PATHS[@]}" -eq 2 ]; then
+if [ "$EILAT_COMPLETE" = 1 ]; then
     bash nano/ops_notify.sh pc-parts-il-tms.service success eilat || true
 else
     bash nano/ops_notify.sh pc-parts-il-tms.service "" eilat failed || true
@@ -212,4 +228,4 @@ fi
 
 mkdir -p "$STATE_DIR"
 touch "$SUCCESS_MARKER"
-find "$STATE_DIR" \( -name 'tms-*.success' -o -name 'tms-*.snapshot' -o -name 'tms-*.attempted' -o -name 'tms-*.listing.json' -o -name 'tms-*.eilat.json' \) -type f -mtime +14 -delete
+find "$STATE_DIR" \( -name 'tms-*.success' -o -name 'tms-*.snapshot' -o -name 'tms-*.partial-published' -o -name 'tms-*.attempted' -o -name 'tms-*.listing.json' -o -name 'tms-*.eilat.json' \) -type f -mtime +14 -delete

@@ -23,17 +23,22 @@ cat > "$REPO/scraper/run_spider.py" <<'EOF'
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 
-Path(os.environ["CRAWL_LOG"]).write_text(os.environ["MIFRAT_NIGHT"], encoding="utf-8")
+spider = sys.argv[1]
+with open(os.environ["CRAWL_LOG"], "a", encoding="utf-8") as log:
+    log.write(spider + "\n")
 count = int(os.environ["FAKE_ROWS"])
-outcome = os.environ["FAKE_OUTCOME"]
-result = {"spider": "onepc", "outcome": outcome, "run_id": os.environ["MIFRAT_ONEPC_RUN_ID"]}
-if outcome == "ok":
-    path = Path("data/raw") / os.environ["MIFRAT_NIGHT"] / "onepc.jsonl"
+outcome = os.environ.get("FAKE_EILAT_OUTCOME", os.environ["FAKE_OUTCOME"]) if spider == "tms_eilat" else os.environ["FAKE_OUTCOME"]
+run_id = os.environ["MIFRAT_ONEPC_RUN_ID" if spider == "onepc" else "MIFRAT_TMS_RUN_ID"]
+result = {"spider": spider, "outcome": outcome, "run_id": run_id}
+if outcome == "ok" or (spider.startswith("tms") and count):
+    name = spider if outcome == "ok" else spider + "_partial"
+    path = Path("data/raw") / os.environ["MIFRAT_NIGHT"] / f"{name}.jsonl"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(b'{"x": 1}\n' * count)
-    result["snapshot_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+    result["snapshot_sha256" if outcome == "ok" else "partial_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
 Path(os.environ["MIFRAT_CRAWL_RESULT"]).write_text(json.dumps(result), encoding="utf-8")
 raise SystemExit({"ok": 0, "partial": 1, "blocked": 3}[outcome])
 EOF
@@ -78,7 +83,7 @@ run() {  # name, MIFRAT_NOW, rows, crawl outcome, push exit, fallback, vendor
   : > "$TMP/crawl.log"
   PATH="$TMP/bin:$PATH" XDG_STATE_HOME="$TMP/state" PUSH_LOG="$TMP/push.log" \
     CRAWL_LOG="$TMP/crawl.log" MIFRAT_NOW="$2" FAKE_ROWS="$3" FAKE_OUTCOME="${4:-ok}" \
-    FAKE_PUSH_EXIT="${5:-0}" RUN_ONEPC_FALLBACK="${6:-0}" \
+    FAKE_PUSH_EXIT="${5:-0}" RUN_ONEPC_FALLBACK="${6:-0}" RUN_TMS_FALLBACK="${6:-0}" \
     bash "$TMP/run_${7:-onepc}.sh" > "$TMP/out.log" 2>&1 || true
 }
 want() {  # name, condition
@@ -119,6 +124,21 @@ want "partial attempt is not mistaken for validated output" '[ ! -s "$TMP/push.l
 run "blocked crawl" "2026-11-19T01:00:00Z" 0 blocked
 run "blocked retry" "2026-11-19T03:00:00Z" 100 ok
 want "block suppresses another attempt" '[ ! -s "$TMP/push.log" ] && [ ! -s "$TMP/crawl.log" ]'
+
+run "TMS partial push failure" "2026-11-21T01:00:00Z" 1800 partial 1 0 tms
+want "TMS saves incomplete regular observations separately" \
+  '[ "$(rows "$REPO/data/raw/2026-11-21/tms_partial.jsonl")" = 1800 ] && [ ! -e "$REPO/data/raw/2026-11-21/tms.jsonl" ]'
+run "TMS fallback publishes saved partial" "2026-11-21T03:00:00Z" 0 ok 0 1 tms
+want "TMS partial push retries without crawling" \
+  'grep -q "data/raw/2026-11-21/tms_partial.jsonl" "$TMP/push.log" && [ ! -s "$TMP/crawl.log" ]'
+want "TMS partial stays distinct from complete" \
+  '[ -e "$TMP/state/pc-parts-il/tms-2026-11-21.partial-published" ] && [ ! -e "$TMP/state/pc-parts-il/tms-2026-11-21.snapshot" ]'
+run "TMS blocked with observations" "2026-11-22T01:00:00Z" 1150 blocked 0 0 tms
+want "TMS can publish observed rows after a block without another request" \
+  'grep -q "data/raw/2026-11-22/tms_partial.jsonl" "$TMP/push.log" && [ "$(cat "$TMP/crawl.log")" = tms ]'
+FAKE_EILAT_OUTCOME=blocked run "TMS Eilat blocks" "2026-11-23T01:00:00Z" 2050 ok 0 0 tms
+want "TMS publishes complete regular and partial Eilat together" \
+  'grep -q "data/raw/2026-11-23/tms.jsonl data/raw/2026-11-23/tms_eilat_partial.jsonl" "$TMP/push.log"'
 
 for vendor in onepc tms; do
     FAKE_UPDATE_ENTRYPOINT="$vendor" run "update" "2026-11-20T01:00:00Z" 2000 ok 0 0 "$vendor"

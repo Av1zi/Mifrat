@@ -882,6 +882,35 @@ def _snapshot_freshness(listings: list[dict], snapshot_date: str,
     return seen_day, snapshot_date not in current_folders and seen_day != local_day(today)
 
 
+def _tms_partial_rows(spider: str, after: str | None, today: datetime) -> list[dict]:
+    """Positive observations after the latest complete snapshot in this mode."""
+    night = scrape_night(today)
+    regional = spider == "tms_eilat"
+    channel = "eilat" if regional else "main"
+    observations = []
+    for offset in range(STALE_LOOKBACK_DAYS, -1, -1):
+        date = (night - timedelta(days=offset)).isoformat()
+        if after is not None and date <= after:
+            continue
+        path = RAW_DIR / date / f"{spider}_partial.jsonl"
+        if not path.is_file():
+            continue
+        rows = [row for row in load_listings(path) if row.get("vendor_id") == "tms"
+                and (row.get("channel") or "main") == channel]
+        seen_day, stale = _snapshot_freshness(rows, date, today)
+        disagreed = regional and eilat.tms_lookup_counts(rows).get("disagreed", 0)
+        for row in rows:
+            if regional:
+                row.update(_eilat_stale=date != night.isoformat(), _eilat_snapshot_night=date,
+                           _eilat_seen_day=seen_day)
+                if disagreed:
+                    row["in_stock"] = None
+            else:
+                row.update(last_seen=date, seen_day=seen_day, stale=stale)
+        observations.extend(rows)
+    return observations
+
+
 def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
                   today: datetime) -> tuple[list[dict], dict[str, dict]]:
     """Attach observed inline or separately captured Eilat prices.
@@ -901,7 +930,8 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
                                           vendor_listings, today)
                   if vendor == "ivory" else {})
         found = find_latest_snapshot(source.spider, today)
-        if found is None and not (inline or detail):
+        partial = _tms_partial_rows(source.spider, found[1] if found else None, today) if vendor == "tms" else []
+        if found is None and not (inline or detail or partial):
             states[vendor] = {"state": eilat.MISSING, "last_seen": None}
             if vendor == "ivory":
                 states[vendor]["measurements"] = {
@@ -922,13 +952,15 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             row.setdefault("vendor_id", vendor)
         if vendor == "tms":
             separate_stale = snapshot_date != scrape_night(today).isoformat()
+            separate_seen_day = crawl_local_day(rows) or snapshot_date
         else:
             _, separate_stale = _snapshot_freshness(rows, snapshot_date, today)
         for row in rows:
             row["_eilat_stale"] = separate_stale
             if vendor == "tms":
                 row["_eilat_snapshot_night"] = snapshot_date
-        latest = eilat.newest_rows([*detail.values(), *rows, *inline.values()],
+                row["_eilat_seen_day"] = separate_seen_day
+        latest = eilat.newest_rows([*detail.values(), *rows, *inline.values(), *partial],
                                   lambda row: row.get("listing_key") or listing_key(row))
         selected = list(latest.values())
         seen_day, _ = _snapshot_freshness(selected, snapshot_date, today)
@@ -936,12 +968,13 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         # fresh just because some inline prices were captured tonight.
         is_stale = any(row.get("_eilat_stale", True) for row in selected)
         run_id = eilat.tms_run_id(rows) if vendor == "tms" else None
-        paired = bool(run_id and run_id == main.get("tms_run") and snapshot_date == main.get("snapshot_date"))
+        paired = bool(not partial and run_id and run_id == main.get("tms_run")
+                      and snapshot_date == main.get("snapshot_date"))
         result = eilat.attach(
             vendor, vendor_listings, latest,
             eilat_stale=is_stale, main_stale=bool(main.get("stale", True)),
             seen_day=seen_day, snapshot_day=snapshot_date, paired=paired)
-        if not rows and (detail or (inline and len(inline) < len(vendor_listings))):
+        if partial or (not rows and (detail or (inline and len(inline) < len(vendor_listings)))):
             # Inline null/missing fields are unknown, unlike an explicitly
             # absent item in a verified separate Eilat catalog crawl.
             result.state = eilat.PARTIAL
@@ -974,8 +1007,14 @@ def build_catalog(today: datetime):
 
     for vendor_spider_name in VENDOR_SPIDER_NAMES:
         found = find_latest_snapshot(vendor_spider_name, today)
+        partial = (_tms_partial_rows("tms", found[1] if found else None, today)
+                   if vendor_spider_name == "tms" else [])
+        all_listings.extend(partial)
+        source_listing_keys.update(listing_key(row) for row in partial)
 
         if found is None:
+            if partial:
+                continue
             skipped_vendors.append(vendor_spider_name)
             print(
                 f"[info] {vendor_spider_name}: no snapshot in the last "
@@ -999,6 +1038,9 @@ def build_catalog(today: datetime):
             "stale": is_stale, "snapshot_date": snapshot_date}
         if vendor_spider_name == "tms":
             main_state["tms"]["tms_run"] = eilat.tms_run_id(listings)
+            if partial:
+                refreshed = {listing_key(row) for row in partial}
+                listings = [listing for listing in listings if listing_key(listing) not in refreshed]
 
         for listing in listings:
             listing["last_seen"] = snapshot_date

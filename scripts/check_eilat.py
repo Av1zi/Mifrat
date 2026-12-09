@@ -438,9 +438,48 @@ def check_tms_pair() -> None:
         expect("regional offer survives a missing or stale pair", regional[0]["eilat_price_ils"], 847)
 
 
+def check_tms_partial():
+    from scraper import normalize_and_match as normalize
+
+    today = datetime(2026, 12, 9, 1, tzinfo=timezone.utc)
+
+    def row(sku, day, price, channel="main"):
+        return {"vendor_id": "tms", "vendor_sku": sku, "channel": channel,
+                "title_raw": sku, "url": f"https://tms.co.il/{sku}",
+                "scraped_at": f"{day}T00:30:00+00:00", "price_ils": price}
+
+    with tempfile.TemporaryDirectory() as tmp:
+        raw = Path(tmp)
+
+        def write(day, filename, rows):
+            path = raw / day / f"{filename}.jsonl"
+            path.parent.mkdir(exist_ok=True)
+            path.write_text("\n".join(map(json.dumps, rows)) + "\n", encoding="utf-8")
+
+        write("2026-12-09", "tms_partial", [row("A", "2026-12-09", 1100)])
+        write("2026-12-08", "tms_eilat", [row("B", "2026-12-08", 850, "eilat")])
+        write("2026-12-09", "tms_eilat_partial", [row("A", "2026-12-09", 930, "eilat")])
+        regular = [enrich_listing(row(sku, "2026-12-08", 1100 if sku == "A" else 1000))
+                   for sku in ("A", "B", "C")]
+        with patch.object(normalize, "RAW_DIR", raw), patch.object(build_price_history, "RAW_DIR", raw):
+            partial = normalize._tms_partial_rows("tms", "2026-12-08", today)
+            expect("partial marks observed regular row fresh", (partial[0]["last_seen"], partial[0]["stale"]),
+                   ("2026-12-09", False))
+            expect("complete regular night supersedes partial", normalize._tms_partial_rows("tms", "2026-12-09", today), [])
+            _, states = normalize._attach_eilat(regular, {"tms": {"snapshot_date": "2026-12-08"}}, today)
+            expect("partial regional state", states["tms"]["state"], eilat.PARTIAL)
+            expect("partial regional refresh", (regular[0]["eilat_price_ils"], regular[0]["eilat_stale"]), (930, False))
+            expect("unseen regional price retains its date", (regular[1]["eilat_price_ils"], regular[1]["eilat_last_seen"],
+                                                               regular[1]["eilat_stale"]), (850, "2026-12-08", True))
+            expect("partial regional doesn't imply absence", regular[2].get("eilat_presence"), None)
+            prices, _ = build_price_history._load_snapshot_prices(["2026-12-09"])
+            expect("partial history records only observed prices", prices["2026-12-09"].get(("tms", "sku:A")), 1100)
+            expect("no history from an unseen partial listing", prices["2026-12-09"].get(("tms", "sku:B")), None)
+
+
 def main() -> int:
     for check in (check_ivory, check_ivory_detail, check_ksp, check_tms, check_attach, check_inline, check_site_row, check_matching,
-                  check_history, check_site_meta, check_tms_pair):
+                  check_history, check_site_meta, check_tms_pair, check_tms_partial):
         try:
             check()
         except Exception as exc:  # a crashed case is a failed case

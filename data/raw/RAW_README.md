@@ -17,6 +17,12 @@ folders use the night-ending date; `MIFRAT_NIGHT` pins it in wrappers. A
 second run can replace a snapshot only if it is at least as complete; never
 append nightly listings. None of this authorizes a second crawl after a block.
 
+TMS can publish `tms_partial.jsonl` and `tms_eilat_partial.jsonl` when a
+crawl stops before completion. The catalog refreshes the observed listings
+and retains the dates and prices of unseen listings within the lookback
+window. A complete snapshot supersedes partial observations through its
+scrape night. Partial observations never establish absence or a regional pair.
+
 - `ivory` and `yahav` are written by `scrape-cloud`. The schedule targets
   Israel night hours, with a hard scheduled-start cutoff at 09:00 Israel;
   workflows and `scripts/scrape_window.py` own exact timing.

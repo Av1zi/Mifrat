@@ -144,6 +144,12 @@ def main():
         if spider_name == "onepc":
             metrics["run_id"] = os.environ.get("MIFRAT_ONEPC_RUN_ID", "")
     if result in ("blocked", "failed", "partial"):
+        if (spider_name in {"tms", "tms_eilat"} and metrics.get("run_id") and items
+                and part_path.is_file() and part_path.stat().st_size):
+            partial = output_path.with_name(f"{spider_name}_partial.jsonl")
+            action, _, _ = install(part_path, partial)
+            if action == "installed":
+                metrics["partial_sha256"] = sha256(partial.read_bytes()).hexdigest()
         write_result(spider_name, result, items, **metrics)
         part_path.unlink(missing_ok=True)
         print(f"[error] {spider_name}: {result}; existing snapshot left untouched", file=sys.stderr)

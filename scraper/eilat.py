@@ -332,7 +332,8 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
         listing["eilat_fresh_until"] = _fresh_until(row)
         stamp = _stamp(row)
         if stamp.year != datetime.min.year:
-            listing["eilat_last_seen"] = (seen_day if vendor == "tms" else stamp.date().isoformat())
+            listing["eilat_last_seen"] = (row.get("_eilat_seen_day", seen_day) if vendor == "tms"
+                                          else stamp.date().isoformat())
         if vendor == "tms":
             listing["eilat_url"] = row.get("url")
             listing["eilat_bundle_only"] = "bundle-only" in str(row.get("category_guess") or "")
@@ -366,7 +367,7 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
             only["eilat_in_stock"] = stock if isinstance(stock, bool) else None
             only["eilat_stale"] = row.get("_eilat_stale", eilat_stale)
             only["eilat_fresh_until"] = _fresh_until(row)
-            only["eilat_last_seen"] = seen_day or snapshot_day
+            only["eilat_last_seen"] = row.get("_eilat_seen_day") or seen_day or snapshot_day
             only["eilat_presence"] = True
             only["eilat_only"] = paired
             only["regional_listing"] = True
@@ -376,8 +377,8 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
             only["in_stock"] = False
             for field in ("price_promo_ils", "price_was_ils", "promo_kind", "promo_text_raw"):
                 only.pop(field, None)
-            only["last_seen"] = snapshot_day
-            only["seen_day"] = seen_day or snapshot_day
+            only["last_seen"] = row.get("_eilat_snapshot_night") or snapshot_day
+            only["seen_day"] = only["eilat_last_seen"]
             only["stale"] = only["eilat_stale"]
             out.eilat_only.append(only)
     return out

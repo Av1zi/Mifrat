@@ -62,7 +62,7 @@ def _snapshot_dates(limit: int = 120) -> list[str]:
         name = child.name
         if len(name) != 10 or name[4] != "-" or name[7] != "-":
             continue
-        if any((child / f"{v}.jsonl").exists() for v in SNAPSHOT_VENDORS):
+        if any((child / f"{v}.jsonl").exists() for v in (*SNAPSHOT_VENDORS, "tms_partial")):
             dates.append(name)
     dates.sort()
     return dates[-limit:]
@@ -93,6 +93,8 @@ def _load_snapshot_prices(
 
         for vendor_file in SNAPSHOT_VENDORS:
             path = RAW_DIR / date / f"{vendor_file}.jsonl"
+            if vendor_file == "tms" and not path.exists():
+                path = path.with_name("tms_partial.jsonl")
             if not path.exists():
                 continue
             with path.open(encoding="utf-8") as f:
