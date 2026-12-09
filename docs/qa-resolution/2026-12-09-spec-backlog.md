@@ -114,6 +114,21 @@ unambiguously; a different bus or a missing interface stays visible.
 “Realtek 2.5Gb Ethernet” and “LAN 2.5 Gb/s” state the same rate. An exact
 different speed or a different explicitly identified controller still conflicts.
 
+### Exact-SKU decisions from the remaining queue
+
+- The [Lian Li O11 Vision Compact spec table](https://lian-li.com/product/o11-vision-compact/)
+  lists `O11VPX` Black and `O11VPW` White. It states **167 mm** CPU-cooler and
+  **408 mm** GPU clearance, correcting retailer claims of 160 or 165 mm for
+  cooler height. It also lists two dedicated 2.5-inch mounts and two shared
+  3.5/2.5-inch mounts. The maximums are four 2.5-inch drives or two 3.5-inch
+  drives plus two 2.5-inch drives. The manufacturer cache and reviewed scope
+  record the exact codes and the actual table labels.
+- `tms:900-5G153-2200-000` and `yahav:11626` both print the same RTX PRO 6000
+  Blackwell Max-Q part number and **96 GB** in their titles; TMS's dedicated
+  video-memory row independently confirms 96 GB. Yahav's 48 GB detail row
+  contradicts its own title. The published 96 GB stays, with a scoped receipt
+  that reopens if the compared claims or selected value change.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -121,6 +136,7 @@ different speed or a different explicitly identified controller still conflicts.
 | `94122cb0` | Original Dec 9 build after initial cleanup | 3,250 | 2,637 | 3,311 |
 | `ce19aea1` | Same vendor inputs, corrected port parsers and compatible claims | 2,095 | 1,942 | 2,155 |
 | `e8fae839` | Exact part-number proof and new partial TMS input | 1,844 | 1,691 | 1,912 |
+| `9217a1a7` | Published, including the board-role fixes and both core-gap corrections | 1,777 | 1,626 | 1,843 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
@@ -143,5 +159,15 @@ Preserve each build's `tmp/qa-replay.json` before rebuilding. Compare product,
 field and value pair, keep both sets of raw field evidence, and count new
 pairs alongside retired ones. The generated QA summary's
 `audit_only_by_reason` counts each distinct audit comparison under its current
-rule. Check replay input hashes before attributing count changes to code.
-Neither replay met the goal of fewer than 50 open cases.
+rule. `open_total` is the sum of every open catalog QA kind before sampling.
+Check replay input hashes before attributing count changes to code. The local
+evidence for this pass is in `tmp/qa-evidence-20261209/`, including each
+retired comparison and the full remaining evidence.
+
+The build before `9217a1a7` had 3,262 spec comparisons on the same TMS input.
+The public catalog retained all 6,011 listings and 3,585 products; the Quadro
+Sync listing is the one intended category correction. The under-50 target
+remains unmet. For example, 38 packaging cases still have no stated package
+or recognized maker ordering code. Retailer C-codes cannot establish what the
+customer receives. Equal-tier conflicting physical measurements still need
+proof tied to the exact product and metric.

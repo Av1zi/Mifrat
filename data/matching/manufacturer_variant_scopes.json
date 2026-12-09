@@ -1,6 +1,36 @@
 {
   "version": 1,
   "entries": {
+    "https://lian-li.com/product/o11-vision-compact/": {
+      "keys": [
+        "O11VPW",
+        "O11VPX"
+      ],
+      "shared_fields": {
+        "max_cooler_height_mm": {
+          "label": "CPU COOLER HEIGHT CLEARANCE",
+          "raw": "167mm (Max.)",
+          "unit": "mm",
+          "value": 167
+        },
+        "max_gpu_length_mm": {
+          "label": "GPU LENGTH CLEARANCE",
+          "raw": "408mm (Max.)",
+          "unit": "mm",
+          "value": 408
+        },
+        "drive_bays_25": {
+          "label": "STORAGE",
+          "raw": "Behind MB Tray: 2 x 2.5″ SSD; Hard drive cage: 2 x 3.5″ HDD or 2.5″ SSD",
+          "value": 4
+        },
+        "drive_bays_35": {
+          "label": "STORAGE",
+          "raw": "Hard drive cage: 2 x 3.5″ HDD or 2.5″ SSD",
+          "value": 2
+        }
+      }
+    },
     "https://www.coolermaster.com/en-global/products/haf-500.html": {
       "keys": [
         "H500KGNNS00",

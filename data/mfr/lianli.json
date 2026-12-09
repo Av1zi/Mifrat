@@ -3,8 +3,24 @@
  "schema_version": 3,
  "source": "manufacturer",
  "generated": "2026-10-20",
- "entries": {
-  "https://lian-li.com/product/a3-matx/#0": {
+  "entries": {
+   "https://lian-li.com/product/o11-vision-compact/": {
+    "url": "https://lian-li.com/product/o11-vision-compact/",
+    "fetched": "2026-12-09",
+    "category": "case",
+    "keys": [
+     "O11VPW",
+     "O11VPX"
+    ],
+    "names": [],
+    "specs": {
+     "max_cooler_height_mm": 167,
+     "max_gpu_length_mm": 408,
+     "drive_bays_25": 4,
+     "drive_bays_35": 2
+    }
+   },
+   "https://lian-li.com/product/a3-matx/#0": {
    "url": "https://lian-li.com/product/a3-matx/#0",
    "fetched": "2026-10-20",
    "category": "case",
