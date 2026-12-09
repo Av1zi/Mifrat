@@ -149,6 +149,12 @@ locally, run normalize and open the QA workbench in the same checkout.
 It reads the matching run's ignored `tmp/qa-replay.json`, with build inputs,
 raw conflicts, rejected values, open and closed cases, and dismissal evidence.
 Copy that file to an ignored path before a rebuild to keep the previous replay.
+The workbench's **audit only** filter shows comparisons that do not add an
+open question: a losing copy from matching, an inferred model string, a port
+filter already covered by the list, or a lower-ranked observation where the
+reported spec has qualified source evidence.
+The raw evidence remains in the replay, and the admin panel counts these
+comparisons separately from open cases and audited automatic closures.
 
 New spec dismissals record the displayed disagreement, its field evidence,
 and the published value in `data/matching/qa_dismissal_evidence.json`. A

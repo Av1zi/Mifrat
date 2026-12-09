@@ -755,6 +755,13 @@ class MetricEvidenceTests(unittest.TestCase):
         self.assertNotIn("speed_mhz", parse_detail_specs("memory", {"SPD Speed": "4800 MT/s"}))
         self.assertNotIn("speed_mhz", parse_detail_specs("memory", {"Speed": "XMP 6000 MHz | EXPO 5600 MHz"}))
 
+    def test_default_memory_speed_is_not_a_claim_about_max_speed(self):
+        defaults = {"מהירות זיכרון (Default)": "4800"}
+        self.assertNotIn("speed_mhz", parse_detail_specs("memory", defaults))
+        facts = parse_detail_specs("memory", defaults | {"מהירות זיכרון (Max)": "6000"})
+        self.assertEqual([fact.value for fact in facts["speed_mhz"]], [6000])
+        self.assertFalse(merge_facts("memory", facts).conflicts)
+
 
 class PortEvidenceTests(unittest.TestCase):
     def test_board_storage_refuses_unrelated_rear_network_and_display_claims(self):
@@ -866,6 +873,65 @@ class SourceScopeTests(unittest.TestCase):
 
 
 class QaPreventionTests(unittest.TestCase):
+    def test_audit_comparisons_do_not_fill_the_review_queue(self):
+        from scraper.ops.report import catalog_facts
+        from scraper.site_data import collect_qa
+
+        report = CoverageReport()
+        category, field = "case", "color"
+        proof = {"match_method": "exact_key", "matched_key": "CASE-1", "sku_keys": ["CASE-1"],
+                 "meaning": field, "unit": schema.field_map(category)[field].unit, "complete": True,
+                 "source_url": "https://example.com/case-1", "fingerprint": "a" * 64}
+        maker = Fact("Black", TIER_MANUFACTURER, "manufacturer:fixture", evidence=proof)
+        vendor = Fact("Black", TIER_VENDOR, "vendor:detail", listing_key="onepc:case")
+        other = Fact("White", TIER_VENDOR, "vendor:detail", listing_key="tms:case")
+        projection = Fact("White", TIER_VENDOR, "matching:computed",
+                          evidence={"match_method": "projection", "inputs": []})
+
+        def add(pid, winning, *competing):
+            merged = merge_facts(category, {field: [winning, *competing]})
+            report.add_product(product_id=pid, category=category, specs=merged.specs,
+                               sources=merged.sources, conflicts=merged.conflicts_as_dicts(),
+                               invalid=[], issues=[], reference={})
+            return {"product_id": pid, "category": category, "specs": merged.specs,
+                    "spec_sources": merged.sources}
+
+        products = [add("exact", maker, other), add("projection", vendor, projection),
+                    add("real", vendor, projection, other), add("uncertain", maker, other),
+                    add("fallback", Fact("Black", TIER_MANUFACTURER, "manufacturer:fixture",
+                                         evidence=proof | {"match_method": "name"}), other),
+                    add("corroborated", maker, other,
+                        Fact("White", TIER_VENDOR, "vendor:detail", listing_key="ivory:case"))]
+        summary_input = report.to_dict()
+        identity = [{"kind": "variant_conflict", "product_id": "uncertain", "category": category}]
+        resolution.reopen_uncertain(summary_input, identity)
+        catalog = {"generated_at": "2026-12-06T07:30:00+00:00",
+                   "products": products, "identity_cases": identity}
+        result = collect_qa(catalog, summary_input, frozenset())
+        self.assertEqual(result["summary"]["raw_spec_observations"]["conflicts"], 8)
+        self.assertEqual(result["summary"]["open_product_fields"], 4)
+        self.assertEqual(result["summary"]["audit_only_spec_comparisons"], 2)
+        self.assertEqual(catalog_facts(catalog | {"qa_summary": result["summary"]})["qa"]["spec_conflict"], 4)
+        self.assertEqual({c["product_id"] for c in result["sample"]["cases"]
+                          if c["kind"] == "spec_conflict"}, {"corroborated", "fallback"})
+        self.assertFalse(next(c for c in result["cases"] if c["product_id"] == "real").get("audit_only"))
+        ledger = frozenset({"spec_conflict|projection|color"})
+        with_dismissal = collect_qa(catalog, summary_input, ledger)
+        self.assertTrue(any(c.get("dismissed") for c in with_dismissal["sample"]["cases"]))
+
+    def test_video_filter_is_only_a_presence_claim_when_the_port_is_listed(self):
+        category, field = "motherboard", "onboard_video"
+        detailed = Fact("HDMI | DisplayPort", TIER_VENDOR, "vendor:detail", listing_key="tms:board")
+        for value, reason in (("HDMI", "compatible_filter"), ("2 x HDMI", None), ("USB Type-C", None)):
+            with self.subTest(value=value):
+                filtered = Fact(value, TIER_VENDOR, "ivory:cut-label", listing_key="ivory:board")
+                merged = merge_facts(category, {field: [detailed, filtered]})
+                report = CoverageReport()
+                report.add_product(product_id="board", category=category, specs=merged.specs,
+                                   sources=merged.sources, conflicts=merged.conflicts_as_dicts(),
+                                   invalid=[], issues=[], reference={})
+                self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
+
     def board(self, pid="board", slots=None):
         return {"product_id": pid, "category": "motherboard",
                 "specs": {"m2_slots": slots or ["3"]},

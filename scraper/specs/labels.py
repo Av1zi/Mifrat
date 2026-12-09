@@ -1038,6 +1038,7 @@ _IGNORED_LABELS = frozenset({
         # not its rated speed. Through the `speed` alias it shipped "2133MHz"
         # on DDR4-3200 kits and failed the title backtest.
         "spd speed", "spd voltage",
+        "מהירות זיכרון (default)", "מהירות זכרון (default)",
         "דרישות ותאימות", "תוכנות ואפליקציות", "עמידות",
         "תצוגה ותאורה", "פאנל תצוגה (מסך)", "חיבור סיריאלי com",
         "spec / specifications", "spec / operating system",

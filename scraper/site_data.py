@@ -845,15 +845,16 @@ def _prefer_independent(cases: list[dict]) -> list[dict]:
 def _cap_open_cases(cases: list[dict], cap: int) -> list[dict]:
     """Keep every closed case and at most `cap` open ones.
 
-    Closed means dismissed, fixed or auto-resolved: the public page hides
-    those anyway, but the dismissal ledger check still needs their keys, so
-    they must survive the public sampling cut.
+    The dismissal ledger check still needs closed cases. Audit-only
+    comparisons belong in the private replay and the spec report.
     """
     kept: list[dict] = []
     open_seen = 0
     for case in cases:
-        if (case.get("dismissed") or case.get("fixed")
-                or case.get("auto_resolved")):
+        state = qa_reporting.disposition(case)
+        if state == "audit_only":
+            continue
+        if state != "open":
             kept.append(case)
         elif open_seen < cap:
             kept.append(case)

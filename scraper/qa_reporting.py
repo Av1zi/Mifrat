@@ -83,7 +83,7 @@ def case_order(case: dict) -> tuple:
 
 
 def disposition(case: dict) -> str:
-    for state in ("dismissed", "fixed", "auto_resolved"):
+    for state in ("dismissed", "fixed", "auto_resolved", "audit_only"):
         if case.get(state):
             return state
     return "open"
@@ -91,6 +91,10 @@ def disposition(case: dict) -> str:
 
 def distinct_cases(cases: list[dict]) -> list[dict]:
     """Give each canonical spec disagreement one row and one review action."""
+    def priority(case):
+        state = disposition(case)
+        return (state != "open", state == "audit_only", bool(case.get("derived")))
+
     others: list[dict] = []
     specs: dict[str, dict] = {}
     for case in sorted(cases, key=case_order):
@@ -101,9 +105,7 @@ def distinct_cases(cases: list[dict]) -> list[dict]:
         previous = specs.get(key)
         # Equivalent formats can carry different metadata. Keep open work
         # visible and prefer the version backed by direct observations.
-        priority = (disposition(case) != "open", bool(case.get("derived")))
-        if previous is None or priority < (disposition(previous) != "open",
-                                            bool(previous.get("derived"))):
+        if previous is None or priority(case) < priority(previous):
             specs[key] = case
     return sorted([*others, *specs.values()], key=case_order)
 
@@ -226,6 +228,8 @@ def summarize(cases: list[dict], sample: dict, spec_report: dict, reviews: dict)
         "distinct_product_fields": len({case_id(case) for case in cases
                                          if case["kind"] == "spec_conflict"}),
         "open_product_fields": len(open_decisions),
+        "audit_only_spec_comparisons": sum(case["kind"] == "spec_conflict" and disposition(case) == "audit_only"
+                                           for case in cases),
         "confirmed_wrong_shipped": None,  # Requires independent review.
         "open_by_kind": open_counts(cases),
         "sampled_open_by_kind": sample,

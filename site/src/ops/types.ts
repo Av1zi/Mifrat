@@ -65,6 +65,7 @@ export interface OpsCatalog {
   qa: Record<string, number>;
   qa_summary?: {
     open_product_fields: number;
+    audit_only_spec_comparisons?: number;
     reopened_reviews: number;
     legacy_unverified: number;
     sampled_open_by_kind: Record<string, number>;

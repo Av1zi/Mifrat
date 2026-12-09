@@ -104,3 +104,5 @@ def reopen_uncertain(report: dict, identity_cases: list[dict]) -> None:
         if conflict.get("product_id") in uncertain:
             conflict.pop("resolution", None)
             conflict.pop("auto_resolved", None)
+            if conflict.get("audit_only") in {"ranked_source", "compatible_filter"}:
+                conflict.pop("audit_only")

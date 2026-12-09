@@ -679,6 +679,9 @@ export function catalogView(d: Data): Html {
       ${cat.qa_summary ? html`<p class="panel__lede">${n(cat.qa_summary.open_product_fields)} product–field decisions open
         · ${n(cat.qa_summary.reopened_reviews)} reopened
         · ${n(cat.qa_summary.legacy_unverified)} legacy dismissals awaiting evidence review</p>` : ""}
+      ${cat.qa_summary?.audit_only_spec_comparisons ? html`<p class="panel__lede">
+        ${n(cat.qa_summary.audit_only_spec_comparisons)} spec comparisons kept for audit.
+        View them with the workbench’s “audit only” filter.</p>` : ""}
       <ul class="hbars">${qaRows}</ul>
       ${audit ? html`<p class="panel__lede">
         Audit coverage · Published decisions ${n(audit.published_decisions)} · Automatic closures ${n(audit.automatic_closures)} ·

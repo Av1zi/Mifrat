@@ -185,6 +185,9 @@ def build_cases() -> list[dict]:
         elif case["state"] == "open" and c.get("auto_resolved"):
             case["state"] = "auto_resolved"
             case["resolution"] = c.get("resolution")
+        elif case["state"] == "open" and c.get("audit_only"):
+            case["state"] = "audit_only"
+            case["audit_only"] = c["audit_only"]
         cases.append(case)
 
     queue = _read(QUEUE, [])
@@ -409,7 +412,7 @@ main{padding:10px 14px;max-width:1250px}
 <select id="kind"><option value="">all kinds</option></select>
 <select id="cat"><option value="">all categories</option></select>
 <select id="field"><option value="">all fields</option></select>
-<select id="state"><option value="open">open</option><option value="fixed">human-fixed</option><option value="auto_resolved">auto-resolved</option><option value="dismissed">human-dismissed</option><option value="">all</option></select>
+<select id="state"><option value="open">open</option><option value="fixed">human-fixed</option><option value="auto_resolved">auto-resolved</option><option value="dismissed">human-dismissed</option><option value="audit_only">audit only</option><option value="">all</option></select>
 <input id="q" placeholder="search name / title / id" size="28">
 <span id="count"></span>
 <button id="prev" type="button">Previous</button><button id="next" type="button">Next</button>
@@ -446,6 +449,11 @@ function acts(c){
       ${v.evidence?`<code>${esc(show(v.evidence))}</code>`:''}</li>`).join('')}</ul>
     <span class="dim">Product listings · ${esc(c.receipt.listing_keys.join(', '))}</span>
   </details>`;
+  if(c.state==='audit_only'){
+   const why={matching_projection:'Copy from matching',inferred_model:'Model inferred from title',
+    ranked_source:'Spec source precedence',compatible_filter:'Filter describes one port already listed'};
+   return h+`<p class="dim">Audit only · ${esc(why[c.audit_only]||'Spec comparison')}</p>`;
+  }
   h+=`<div class="acts"><button class="go" data-a="set" data-id="${esc(c.id)}" data-v="kept">Use kept</button>
    <button class="go" data-a="set" data-id="${esc(c.id)}" data-v="dropped">Use dropped</button>
    <input data-in="${esc(c.id)}" placeholder="other value (JSON ok)"><button data-a="setin" data-id="${esc(c.id)}">Set</button>`;
