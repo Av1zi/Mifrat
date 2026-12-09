@@ -538,7 +538,17 @@ class TmsSpider(scrapy.Spider):
                 self._reject_page((category, page), "missing_pagination_evidence")
         if len(page_keys) != len(tiles):
             self._reject_page((category, page), "duplicate_or_malformed_product_card")
-        if seen.intersection(page_keys):
+        repeated = seen.intersection(page_keys)
+        if repeated:
+            # Diagnostic evidence for the overlap decision: which cards repeat
+            # across pages, and whether the footer range still agrees.
+            self.logger.warning(
+                "[tms] repeated_product_cards category=%s page=%d repeated=%d "
+                "example=%s range=%s tiles=%d seen=%d",
+                category, page, len(repeated), sorted(repeated)[:3],
+                page_range.groups() if page_range else None,
+                len(tiles), len(seen),
+            )
             self._reject_page((category, page), "repeated_product_cards")
         seen.update(page_keys)
         self._parsed_pages.add((category, page))

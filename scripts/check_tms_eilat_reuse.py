@@ -115,6 +115,24 @@ class ReuseTests(unittest.TestCase):
                 list(spider._parse_page(response, "gpu"))
                 self.assertEqual(spider._validation_failure, f"/test page 2 {failure}")
 
+    def test_repeated_cards_log_diagnostic_evidence(self):
+        spider = TmsSpider()
+        card = tile("MOBO-A", 500).replace("data-claris-code", "data-fixture-code")
+        page1 = HtmlResponse("https://tms.co.il/motherboards",
+                             body=f"<body>{card}<footer>מציג 1 - 1 מתוך 2 (2 עמודים)</footer></body>".encode(),
+                             encoding="utf-8")
+        list(spider._parse_page(page1, "motherboard"))
+        page2 = HtmlResponse("https://tms.co.il/motherboards?page=2",
+                             body=f"<body>{card}<footer>מציג 2 - 2 מתוך 2 (2 עמודים)</footer></body>".encode(),
+                             encoding="utf-8")
+        with self.assertLogs(level="WARNING") as logs:
+            list(spider._parse_page(page2, "motherboard"))
+        joined = "\n".join(logs.output)
+        self.assertIn("repeated_product_cards", joined)
+        self.assertIn("MOBO-A", joined)
+        self.assertIn("range=", joined)
+        self.assertEqual(spider._validation_failure, "/motherboards page 2 repeated_product_cards")
+
     def test_short_server_psu_landing_page_without_pagination(self):
         for spider in (TmsSpider(), TmsEilatSpider()):
             with self.subTest(region=spider.region):
