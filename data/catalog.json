@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T20:12:41.521610+00:00",
+  "generated_at": "2026-12-09T20:27:39.931450+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1173373,10 +1173373,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "8000",
         "memory_speed_oc": "8000",
         "memory_speed": "8000",
@@ -1173918,7 +1173918,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "8000"
         ],
@@ -1173969,7 +1173969,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "vendor",
         "color": "reference",
         "bios": "catalog",
@@ -1176963,10 +1176963,10 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "memory_max_gb": 96,
-        "memory_max": 96,
-        "max_memory": 96,
-        "internal_memory_capacity": 96,
+        "memory_max_gb": 128,
+        "memory_max": 128,
+        "max_memory": 128,
+        "internal_memory_capacity": 128,
         "memory_speeds": "6800",
         "memory_speed_oc": "6800",
         "memory_speed": "6800",
@@ -1177146,7 +1177146,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 2,
-        "memory_max_gb": 96,
+        "memory_max_gb": 128,
         "memory_speeds": [
           "6800"
         ],
@@ -1177177,7 +1177177,7 @@
         "m2_slots": "vendor",
         "memory_speeds": "vendor",
         "raid_support": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "chipset": "catalog",
         "socket": "reference",
         "form_factor": "reference",
@@ -1184977,7 +1184977,7 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_slots": "reference",
         "memory_type": "reference",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "vendor",
         "ethernet": "catalog",
         "usb_ports": "vendor",
@@ -1211725,7 +1211725,7 @@
         "m2_slots": "vendor",
         "memory_speeds": "vendor",
         "ethernet": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "bluetooth": "vendor",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
@@ -1218979,10 +1218979,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 128,
+        "memory_max": 128,
+        "max_memory": 128,
+        "internal_memory_capacity": 128,
         "m_2_slots": "2",
         "m2_slot_details": "2",
         "m_2_slot_details": "2",
@@ -1219196,7 +1219196,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR4",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 128,
         "memory_speeds": null,
         "pcie_x16_slots": null,
         "pcie_x4_slots": null,
@@ -1219228,7 +1219228,7 @@
         "form_factor": "reference",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_type": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "ethernet": "vendor",
         "audio": "vendor",
         "usb_ports": "vendor",
@@ -1221522,10 +1221522,10 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "memory_max_gb": 96,
-        "memory_max": 96,
-        "max_memory": 96,
-        "internal_memory_capacity": 96,
+        "memory_max_gb": 128,
+        "memory_max": 128,
+        "max_memory": 128,
+        "internal_memory_capacity": 128,
         "memory_speeds": "4800",
         "memory_speed_oc": "4800",
         "memory_speed": "4800",
@@ -1221718,7 +1221718,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR4",
         "memory_slots": 2,
-        "memory_max_gb": 96,
+        "memory_max_gb": 128,
         "memory_speeds": [
           "4800"
         ],
@@ -1221752,7 +1221752,7 @@
         "m2_slots": "vendor",
         "memory_speeds": "vendor",
         "ethernet": "catalog",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
         "color": "reference",
@@ -1224585,10 +1224585,10 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "memory_max_gb": 96,
-        "memory_max": 96,
-        "max_memory": 96,
-        "internal_memory_capacity": 96,
+        "memory_max_gb": 128,
+        "memory_max": 128,
+        "max_memory": 128,
+        "internal_memory_capacity": 128,
         "memory_speeds": "8000",
         "memory_speed_oc": "8000",
         "memory_speed": "8000",
@@ -1224781,7 +1224781,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 2,
-        "memory_max_gb": 96,
+        "memory_max_gb": 128,
         "memory_speeds": [
           "8000"
         ],
@@ -1224812,7 +1224812,7 @@
         "m2_slots": "vendor",
         "memory_speeds": "vendor",
         "raid_support": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "bluetooth": "vendor",
         "chipset": "vendor",
         "socket": "reference",
@@ -1284970,10 +1284970,10 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "memory_max_gb": 96,
-        "memory_max": 96,
-        "max_memory": 96,
-        "internal_memory_capacity": 96,
+        "memory_max_gb": 64,
+        "memory_max": 64,
+        "max_memory": 64,
+        "internal_memory_capacity": 64,
         "m_2_slots": "1",
         "m2_slot_details": "1",
         "m_2_slot_details": "1",
@@ -1285183,7 +1285183,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR4",
         "memory_slots": 2,
-        "memory_max_gb": 96,
+        "memory_max_gb": 64,
         "memory_speeds": null,
         "pcie_x16_slots": null,
         "pcie_x4_slots": null,
@@ -1285215,7 +1285215,7 @@
         "form_factor": "reference",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_type": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "ethernet": "vendor",
         "audio": "vendor",
         "usb_ports": "vendor",
@@ -1285272,10 +1285272,10 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "memory_max_gb": 96,
-        "memory_max": 96,
-        "max_memory": 96,
-        "internal_memory_capacity": 96,
+        "memory_max_gb": 64,
+        "memory_max": 64,
+        "max_memory": 64,
+        "internal_memory_capacity": 64,
         "memory_speeds": "3200",
         "memory_speed_oc": "3200",
         "memory_speed": "3200",
@@ -1285496,7 +1285496,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR4",
         "memory_slots": 2,
-        "memory_max_gb": 96,
+        "memory_max_gb": 64,
         "memory_speeds": [
           "3200"
         ],
@@ -1285531,7 +1285531,7 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_slots": "reference",
         "memory_type": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "vendor",
         "ethernet": "vendor",
         "audio": "vendor",
@@ -1288605,7 +1288605,7 @@
         "raid_support": "catalog",
         "memory_speeds": "vendor",
         "ethernet": "catalog",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
         "form_factor": "reference",
@@ -1299613,7 +1299613,7 @@
         "wireless": "vendor",
         "memory_speeds": "vendor",
         "ethernet": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
         "form_factor": "reference",
@@ -1312753,7 +1312753,7 @@
         "socket": "reference",
         "chipset": "reference",
         "form_factor": "reference",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1324388,10 +1324388,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7000",
         "memory_speed_oc": "7000",
         "memory_speed": "7000",
@@ -1324588,7 +1324588,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7000"
         ],
@@ -1324622,7 +1324622,7 @@
         "m2_slots": "vendor",
         "memory_speeds": "vendor",
         "ethernet": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "bluetooth": "vendor",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
@@ -1490372,7 +1490372,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "0e4f92d464b0d6f8906a9ca16c0b53d3a1dc1da7",
+  "source_revision": "fe6d63a89f56b150e1bad996a76fac31812fe1cb",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1491323,16 +1491323,8 @@
       "bluetooth"
     ],
     [
-      "model:motherboard:ax-b650-gaming-v2-x-atx",
-      "memory_max_gb"
-    ],
-    [
       "model:motherboard:ax-eagle-z790-atx",
       "pcie_x16_slots"
-    ],
-    [
-      "model:motherboard:b-b650m-pro-microatx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:b-h810m-pro-wifi6e-microatx",
@@ -1491353,10 +1491345,6 @@
     [
       "model:motherboard:b550-prime-atx",
       "color"
-    ],
-    [
-      "model:motherboard:b550m-ds3h-r2-microatx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:b550m-k-microatx",
@@ -1491395,28 +1491383,12 @@
       "ethernet"
     ],
     [
-      "model:motherboard:b760m-bomber-wifi-microatx",
-      "memory_max_gb"
-    ],
-    [
       "model:motherboard:b760m-d3hp-microatx-ddr4",
       "sata_ports"
     ],
     [
-      "model:motherboard:b760m-ddr4-p-pro-microatx",
-      "memory_max_gb"
-    ],
-    [
       "model:motherboard:b760m-ds3h-wifi6e-microatx",
       "wireless"
-    ],
-    [
-      "model:motherboard:b760m-e-pro-microatx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b760m-gaming-wifi-microatx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:b760m-gaming-wifi6e-x-microatx",
@@ -1491511,20 +1491483,8 @@
       "usb_ports"
     ],
     [
-      "model:motherboard:ddr4-e-h610m-pro-microatx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:ddr4-g-h610m-pro-microatx",
-      "memory_max_gb"
-    ],
-    [
       "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
       "pcie_x16_slots"
-    ],
-    [
-      "model:motherboard:e-h610m-pro-microatx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:e-h610m-pro-microatx",
@@ -1491545,10 +1491505,6 @@
     [
       "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
       "pcie_x16_slots"
-    ],
-    [
-      "model:motherboard:gaming-h810m-wifi6e-microatx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
@@ -1491587,10 +1491543,6 @@
       "part_numbers"
     ],
     [
-      "model:motherboard:h610m-k-lga1700-microatx-prime-microatx",
-      "memory_max_gb"
-    ],
-    [
       "model:motherboard:h610m-s2h-v2-microatx",
       "ethernet"
     ],
@@ -1491625,10 +1491577,6 @@
     [
       "model:motherboard:p-prime-x870-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:p-pro-wifi-z790-atx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:plus-prime-wifi-z890m-atx",
@@ -1491825,13 +1491773,13 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16298,
+      "conflicts": 16281,
       "issues": 87,
       "invalid": 1326
     },
-    "distinct_disagreements": 6134,
+    "distinct_disagreements": 6137,
     "distinct_product_fields": 5064,
-    "open_product_fields": 362,
+    "open_product_fields": 349,
     "audit_only_spec_comparisons": 4516,
     "audit_only_by_reason": {
       "calculated_volume": 9,
@@ -1491868,10 +1491816,10 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 409,
+    "open_total": 396,
     "open_by_kind": {
       "packaging_conflict": 40,
-      "spec_conflict": 369
+      "spec_conflict": 356
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1493789,14 +1493737,7 @@
         "category": "motherboard",
         "field": "memory_max_gb",
         "disposition": "fixed",
-        "count": 21
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "memory_max_gb",
-        "disposition": "open",
-        "count": 13
+        "count": 37
       },
       {
         "kind": "spec_conflict",
@@ -1495055,13 +1494996,6 @@
       },
       {
         "category": "motherboard",
-        "field": "memory_max_gb",
-        "decisions": 13,
-        "applicable": 598,
-        "per_1000": 21.74
-      },
-      {
-        "category": "motherboard",
         "field": "memory_slots",
         "decisions": 6,
         "applicable": 598,
@@ -1495267,7 +1495201,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T20:04:36.208381+00:00",
+      "previous_generated_at": "2026-12-09T20:12:41.521610+00:00",
       "families": [
         {
           "category": "aio",
@@ -1496765,26 +1496699,6 @@
             "open": 5.02,
             "new": 0.0,
             "recurring": 5.02,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "memory_max_gb",
-          "applicable": 598,
-          "audited": 0,
-          "counts": {
-            "open": 13,
-            "new": 0,
-            "recurring": 13,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 21.74,
-            "new": 0.0,
-            "recurring": 21.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
