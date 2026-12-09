@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T17:37:09.181583+00:00",
+  "generated_at": "2026-12-09T18:33:21.623607+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1109178,10 +1109178,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 128,
-        "memory_max": 128,
-        "max_memory": 128,
-        "internal_memory_capacity": 128,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1109513,7 +1109513,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 128,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7200",
           "7000",
@@ -1109572,7 +1109572,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "pcie_x1_slots": "manufacturer",
@@ -1109629,10 +1109629,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 128,
-        "memory_max": 128,
-        "max_memory": 128,
-        "internal_memory_capacity": 128,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1109869,7 +1109869,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 128,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7200",
           "7000",
@@ -1109919,7 +1109919,7 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_slots": "reference",
         "memory_type": "manufacturer",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "manufacturer",
         "ethernet": "manufacturer",
         "usb_ports": "manufacturer",
@@ -1190473,10 +1190473,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9000, 8000, 7000",
         "memory_speed_oc": "9000, 8000, 7000",
         "memory_speed": "9000, 8000, 7000",
@@ -1190866,7 +1190866,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9000",
           "8000",
@@ -1190920,7 +1190920,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1191412,10 +1191412,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 128,
-        "memory_max": 128,
-        "max_memory": 128,
-        "internal_memory_capacity": 128,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1191759,7 +1191759,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 128,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7600",
           "7200",
@@ -1191822,7 +1191822,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1191876,10 +1191876,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 128,
-        "memory_max": 128,
-        "max_memory": 128,
-        "internal_memory_capacity": 128,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1192140,7 +1192140,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 128,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7600",
           "7200",
@@ -1192205,7 +1192205,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1199352,10 +1199352,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1199699,7 +1199699,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7600",
           "7200",
@@ -1199762,7 +1199762,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1199816,10 +1199816,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1200154,7 +1200154,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7600",
           "7200",
@@ -1200220,7 +1200220,7 @@
         "sata_ports": "manufacturer",
         "pcie_x16_slots": "manufacturer",
         "pcie_x1_slots": "manufacturer",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
         "bios": "manufacturer",
@@ -1240114,10 +1240114,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9000, 8000, 7000",
         "memory_speed_oc": "9000, 8000, 7000",
         "memory_speed": "9000, 8000, 7000",
@@ -1240378,7 +1240378,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9000",
           "8000",
@@ -1240418,7 +1240418,7 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_slots": "reference",
         "memory_type": "reference",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "manufacturer",
         "ethernet": "manufacturer",
         "bluetooth": "manufacturer",
@@ -1252950,10 +1252950,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9000, 8000, 7000",
         "memory_speed_oc": "9000, 8000, 7000",
         "memory_speed": "9000, 8000, 7000",
@@ -1253263,7 +1253263,7 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9000",
           "8000",
@@ -1253314,7 +1253314,7 @@
         "sata_ports": "manufacturer",
         "pcie_x16_slots": "manufacturer",
         "pcie_x1_slots": "manufacturer",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1302580,10 +1302580,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9066",
         "memory_speed_oc": "9066",
         "memory_speed": "9066",
@@ -1302968,7 +1302968,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9066"
         ],
@@ -1303021,7 +1303021,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1303073,10 +1303073,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9000, 8000, 7000",
         "memory_speed_oc": "9000, 8000, 7000",
         "memory_speed": "9000, 8000, 7000",
@@ -1303444,7 +1303444,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9000",
           "8000",
@@ -1303496,7 +1303496,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "pcie_x1_slots": "manufacturer",
@@ -1303911,10 +1303911,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9066",
         "memory_speed_oc": "9066",
         "memory_speed": "9066",
@@ -1304170,7 +1304170,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9066"
         ],
@@ -1304222,7 +1304222,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1321036,10 +1321036,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "8666",
         "memory_speed_oc": "8666",
         "memory_speed": "8666",
@@ -1321403,7 +1321403,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "8666"
         ],
@@ -1321453,7 +1321453,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "color": "reference",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
@@ -1321507,10 +1321507,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed_oc": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
         "memory_speed": "7600, 7200, 7000, 6800, 6600, 6400, 6200, 6000, 5800, 5600, 5400, 5200, 5000, 4800",
@@ -1321891,7 +1321891,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "7600",
           "7200",
@@ -1321957,7 +1321957,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
         "bios": "manufacturer",
@@ -1323916,10 +1323916,10 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 192,
-        "memory_max": 192,
-        "max_memory": 192,
-        "internal_memory_capacity": 192,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
         "memory_speeds": "9000, 8000, 7000",
         "memory_speed_oc": "9000, 8000, 7000",
         "memory_speed": "9000, 8000, 7000",
@@ -1324405,7 +1324405,7 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 192,
+        "memory_max_gb": 256,
         "memory_speeds": [
           "9000",
           "8000",
@@ -1324454,7 +1324454,7 @@
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_slots": "reference",
-        "memory_max_gb": "reference",
+        "memory_max_gb": "override",
         "memory_speeds": "manufacturer",
         "audio": "manufacturer",
         "sata_ports": "manufacturer",
@@ -1490497,7 +1490497,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "fc7555f5a083d768ba8f99713a34d098ba2940b9",
+  "source_revision": "99a933784cbad702306fe185b1800998cf29e23c",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1490520,10 +1490520,6 @@
       "part_numbers"
     ],
     [
-      "manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
-      "part_numbers"
-    ],
-    [
       "manual:gpu:1pc-222751-tms-90yv0l75-m0na00",
       "core_clock_mhz"
     ],
@@ -1490540,28 +1490536,8 @@
       "lighting"
     ],
     [
-      "model:aio:360-alqco360-aorus-gp-360mm-black",
-      "lighting"
-    ],
-    [
-      "model:aio:360-bk-ice-monarch-vision-360mm-black",
-      "sockets"
-    ],
-    [
-      "model:aio:360-ice-monarch-vision-wt-360mm-white",
-      "sockets"
-    ],
-    [
-      "model:aio:360-nautilus-rs-360mm-black-rgb",
-      "fan_rpm_max"
-    ],
-    [
       "model:aio:360-nautilus-rs-360mm-black-rgb",
       "lighting"
-    ],
-    [
-      "model:aio:360-nautilus-rs-360mm-white",
-      "fan_rpm_max"
     ],
     [
       "model:aio:360-nautilus-rs-360mm-white",
@@ -1490572,32 +1490548,12 @@
       "radiator_size_mm"
     ],
     [
-      "model:aio:360-tg-360mm-white",
-      "color"
-    ],
-    [
-      "model:aio:360-th-white-360mm-white",
-      "color"
-    ],
-    [
-      "model:aio:360-ts4-360mm",
-      "sockets"
-    ],
-    [
-      "model:aio:360-wh-x-360mm-white",
-      "sockets"
-    ],
-    [
       "model:aio:360l-core-masterliquid-360mm-white",
       "fan_rpm_min"
     ],
     [
       "model:aio:360mm-70-7cfm-amd-argb-coreliquid-i360-light-mag-mystic-support-white-360mm-white",
       "manufacturer"
-    ],
-    [
-      "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
-      "sockets"
     ],
     [
       "model:aio:42-420-lc1-nl-420mm-blackbrown",
@@ -1490608,24 +1490564,12 @@
       "model"
     ],
     [
-      "model:aio:42-420-lc1-nl-420mm-blackbrown",
-      "sockets"
-    ],
-    [
       "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm",
       "fan_rpm_max"
     ],
     [
       "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white",
       "fan_rpm_max"
-    ],
-    [
-      "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white",
-      "lighting"
-    ],
-    [
-      "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white",
-      "sockets"
     ],
     [
       "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black",
@@ -1490636,15 +1490580,7 @@
       "color"
     ],
     [
-      "model:aio:coolermaster-liquid-ml360p-silver-360mm-silver",
-      "color"
-    ],
-    [
       "model:aio:flux-pl360-360mm-black-2",
-      "color"
-    ],
-    [
-      "model:aio:illusion-ml360-360mm-black",
       "color"
     ],
     [
@@ -1490664,32 +1490600,8 @@
       "side_panel"
     ],
     [
-      "model:case:207-digital-lancool-black",
-      "fan_top"
-    ],
-    [
-      "model:case:207-digital-lancool-black",
-      "front_usb"
-    ],
-    [
-      "model:case:207-digital-lancool-black",
-      "mb_form_factors"
-    ],
-    [
-      "model:case:207-digital-lancool-black",
-      "side_panel"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-mesh-black",
-      "max_cooler_height_mm"
-    ],
-    [
       "model:case:21-3l-b4-case-compact-mesh-black",
       "volume_l"
-    ],
-    [
-      "model:case:21-3l-b4-case-compact-mesh-white",
-      "max_cooler_height_mm"
     ],
     [
       "model:case:21-3l-b4-case-compact-mesh-white",
@@ -1490712,14 +1490624,6 @@
       "side_panel"
     ],
     [
-      "model:case:217-case-mid-tower-black",
-      "fan_front"
-    ],
-    [
-      "model:case:217-case-mid-tower-black",
-      "mb_form_factors"
-    ],
-    [
       "model:case:2800x-r-rs-black",
       "type"
     ],
@@ -1490736,36 +1490640,8 @@
       "volume_l"
     ],
     [
-      "model:case:2x-3x-700-berserker-haf-mastercase-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:2x200mm-h500-iron-mastercase-grey",
-      "color"
-    ],
-    [
-      "model:case:2x200mm-nr200p-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:2x200mm-nr200p-white",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:304-node-black",
-      "type"
-    ],
-    [
-      "model:case:313-fara-black",
-      "max_cooler_height_mm"
-    ],
-    [
       "model:case:3500x-black",
       "drive_bays_25"
-    ],
-    [
-      "model:case:360-4u-chassis-rackmount-rm45-server",
-      "max_cooler_height_mm"
     ],
     [
       "model:case:360-hs-black",
@@ -1490774,14 +1490650,6 @@
     [
       "model:case:360-hs-white",
       "dimensions_mm"
-    ],
-    [
-      "model:case:3x-argb-clear-crystal-fans-masterbox-td500-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:3x-fans-masterbox-mesh-td500-black",
-      "max_cooler_height_mm"
     ],
     [
       "model:case:3x-fans-masterbox-mesh-td500-white",
@@ -1490800,76 +1490668,16 @@
       "max_gpu_length_mm"
     ],
     [
-      "model:case:3x120mm-5000t-fans-icue-mid-series-tower-white",
-      "mb_form_factors"
-    ],
-    [
-      "model:case:3x120mm-fans-flow-h6-included-mid-tower-white",
-      "max_cooler_height_mm"
-    ],
-    [
       "model:case:3x140mm-800-argb-base-bgw64-fans-fx-shadow-white",
       "type"
-    ],
-    [
-      "model:case:4-black-tk-black",
-      "fan_top"
     ],
     [
       "model:case:4-tk-wood-black",
       "color"
     ],
     [
-      "model:case:4000d-frame-lcd-premium-rs-black",
-      "lighting"
-    ],
-    [
-      "model:case:4000d-frame-lcd-premium-rs-white",
-      "lighting"
-    ],
-    [
       "model:case:4000d-frame-mid-tower-white",
       "model"
-    ],
-    [
-      "model:case:4u-chassis-rackmount-rm44-server-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:4x120mm-fans-mid-p7-pwm-s-tower-tower-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:4x140mm-c700m-cosmos-full-tower-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:5-black-tk-black",
-      "fan_top"
-    ],
-    [
-      "model:case:5-coolermaster-masterbox-pro-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:5-tk-white-white",
-      "fan_top"
-    ],
-    [
-      "model:case:500-base-bgw35-case-pure-window-white",
-      "mb_form_factors"
-    ],
-    [
-      "model:case:500-base-light-lx-black",
-      "lighting"
-    ],
-    [
-      "model:case:500-base-light-lx-white",
-      "lighting"
     ],
     [
       "model:case:5000d-frame-rs-black",
@@ -1490897,31 +1490705,11 @@
     ],
     [
       "model:case:500fx-base-pure-black",
-      "front_usb"
-    ],
-    [
-      "model:case:500fx-base-pure-black",
-      "lighting"
-    ],
-    [
-      "model:case:500fx-base-pure-black",
       "model"
     ],
     [
       "model:case:500fx-base-pure-black",
       "volume_l"
-    ],
-    [
-      "model:case:501-base-dx-pure-white",
-      "lighting"
-    ],
-    [
-      "model:case:501-base-lx-pure-black",
-      "lighting"
-    ],
-    [
-      "model:case:501-base-lx-pure-white",
-      "lighting"
     ],
     [
       "model:case:600-base-dx-light-black",
@@ -1490960,36 +1490748,8 @@
       "type"
     ],
     [
-      "model:case:a70-vision-black",
-      "side_panel"
-    ],
-    [
-      "model:case:a70-vision-black-2",
-      "side_panel"
-    ],
-    [
-      "model:case:a70-vision-white",
-      "side_panel"
-    ],
-    [
-      "model:case:aluminum-case-pc-tg-tu150-silver",
-      "type"
-    ],
-    [
       "model:case:argb-omnyx-white",
       "front_usb"
-    ],
-    [
-      "model:case:black-d200-black",
-      "fan_top"
-    ],
-    [
-      "model:case:black-d401-black",
-      "fan_top"
-    ],
-    [
-      "model:case:black-ridge-black",
-      "type"
     ],
     [
       "model:case:black-t7-black",
@@ -1490997,10 +1490757,6 @@
     ],
     [
       "model:case:black-v12-black",
-      "color"
-    ],
-    [
-      "model:case:br-ca-h510-h510b-blackred",
       "color"
     ],
     [
@@ -1491028,10 +1490784,6 @@
       "color"
     ],
     [
-      "model:case:c6-white-white",
-      "front_usb"
-    ],
-    [
       "model:case:c8-curve-wood-blackbrown",
       "color"
     ],
@@ -1491044,36 +1490796,12 @@
       "lighting"
     ],
     [
-      "model:case:compact-o11-vision-black",
-      "fan_top"
-    ],
-    [
-      "model:case:compact-o11-vision-black",
-      "front_usb"
-    ],
-    [
-      "model:case:compact-o11-vision-black",
-      "mb_form_factors"
-    ],
-    [
       "model:case:compact-o11-vision-white",
       "dimensions_mm"
     ],
     [
       "model:case:compact-o11-vision-white",
       "expansion_slots"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
-      "fan_top"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
-      "front_usb"
-    ],
-    [
-      "model:case:compact-o11-vision-white",
-      "mb_form_factors"
     ],
     [
       "model:case:compact-o11-vision-white",
@@ -1491088,16 +1490816,8 @@
       "max_gpu_length_mm"
     ],
     [
-      "model:case:coolermaster-masterbox-nr200",
-      "max_cooler_height_mm"
-    ],
-    [
       "model:case:cs-ww-y70tti-white",
       "front_usb"
-    ],
-    [
-      "model:case:cs-ww-y70tti-white",
-      "side_panel"
     ],
     [
       "model:case:cx-mirror-white-white",
@@ -1491108,14 +1490828,6 @@
       "color"
     ],
     [
-      "model:case:cx200m-cx200mrgbelitew-elite-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:d200-white-white",
-      "fan_top"
-    ],
-    [
       "model:case:d33-white-wood-white",
       "color"
     ],
@@ -1491124,48 +1490836,12 @@
       "type"
     ],
     [
-      "model:case:df800-flux-black",
-      "fan_front"
-    ],
-    [
-      "model:case:dp502-flux-white",
-      "fan_front"
-    ],
-    [
       "model:case:dynamic-o11-v2-black",
       "drive_bays_35"
     ],
     [
-      "model:case:flux-se-black",
-      "mb_form_factors"
-    ],
-    [
-      "model:case:gray-x400-grey",
-      "fan_top"
-    ],
-    [
-      "model:case:h210i-blackred",
-      "color"
-    ],
-    [
       "model:case:m-o11-vision-black",
       "type"
-    ],
-    [
-      "model:case:m10-tl-vision-black",
-      "side_panel"
-    ],
-    [
-      "model:case:m10-tl-vision-black-2",
-      "side_panel"
-    ],
-    [
-      "model:case:m10-tl-vision-white",
-      "side_panel"
-    ],
-    [
-      "model:case:m10-tl-vision-white-2",
-      "side_panel"
     ],
     [
       "model:case:nx200m-black",
@@ -1491174,22 +1490850,6 @@
     [
       "model:case:nx200m-black",
       "type"
-    ],
-    [
-      "model:case:nx290-black",
-      "fan_front"
-    ],
-    [
-      "model:case:nx290-black",
-      "mb_form_factors"
-    ],
-    [
-      "model:case:nx291-black",
-      "fan_front"
-    ],
-    [
-      "model:case:nx291-black",
-      "mb_form_factors"
     ],
     [
       "model:case:nx300-white",
@@ -1491197,18 +1490857,10 @@
     ],
     [
       "model:case:nx410-black",
-      "fan_front"
-    ],
-    [
-      "model:case:nx410-black",
       "max_cooler_height_mm"
     ],
     [
       "model:case:nx410-white",
-      "fan_front"
-    ],
-    [
-      "model:case:nx410-white",
       "max_cooler_height_mm"
     ],
     [
@@ -1491216,28 +1490868,8 @@
       "fan_front"
     ],
     [
-      "model:case:nx800-black",
-      "fan_rear"
-    ],
-    [
-      "model:case:nx800-black",
-      "mb_form_factors"
-    ],
-    [
       "model:case:nx800-white",
       "fan_front"
-    ],
-    [
-      "model:case:nx800-white",
-      "fan_rear"
-    ],
-    [
-      "model:case:nx800-white",
-      "mb_form_factors"
-    ],
-    [
-      "model:case:sg13-sugo-white",
-      "max_cooler_height_mm"
     ],
     [
       "model:case:sg13-sugo-white",
@@ -1491250,14 +1490882,6 @@
     [
       "model:case:v12-white-white",
       "color"
-    ],
-    [
-      "model:case:v12-white-white",
-      "fan_front"
-    ],
-    [
-      "model:case:white-x400-white",
-      "fan_top"
     ],
     [
       "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black",
@@ -1491288,10 +1490912,6 @@
       "rpm_max"
     ],
     [
-      "model:case_fan:140mm-1500-a15-bk-black-ch-chromax-fan-nf-pwm-rpm-s-swap-140mm-blackred",
-      "color"
-    ],
-    [
       "model:case_fan:2000-a14ippc-nf-140mm-blackbrown-2",
       "color"
     ],
@@ -1491316,20 +1490936,12 @@
       "rpm_max"
     ],
     [
-      "model:case_fan:9050103-co-ww-120mm-1-rgb-white",
-      "led"
-    ],
-    [
       "model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white",
       "connector"
     ],
     [
       "model:case_fan:9050169-co-ww-120mm-3-rgb-white",
       "connector"
-    ],
-    [
-      "model:case_fan:9051034-co-ww-120mm-3-rgb-black",
-      "led"
     ],
     [
       "model:case_fan:a-p12-pro-rgb-120mm-1-rgb-black",
@@ -1491360,10 +1490972,6 @@
       "rpm_max"
     ],
     [
-      "model:case_fan:a14pwm-chromax-fan-nf-swap-140mm-blackred",
-      "color"
-    ],
-    [
       "model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black",
       "color"
     ],
@@ -1491380,14 +1490988,6 @@
       "color"
     ],
     [
-      "model:case_fan:bk-ch-nf-pwm-s-s12a-120mm-blackred",
-      "color"
-    ],
-    [
-      "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2",
-      "led"
-    ],
-    [
       "model:case_fan:f140-fan-retail-single-140mm-1-rgb-black",
       "size_mm"
     ],
@@ -1491400,48 +1491000,8 @@
       "led"
     ],
     [
-      "model:case_fan:icue-link-rgb-rx120-120mm-1-rgb-black",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-link-rgb-rx120-120mm-1-rgb-white",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-link-rgb-rx120-120mm-3-rgb-white",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-link-rgb-rx140-140mm-1-rgb-black",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-link-rgb-rx140-140mm-1-rgb-white",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-link-rgb-rx140-140mm-2-rgb-black",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-link-rgb-rx140-140mm-2-rgb-white",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-ql140-series-single-140mm-1-rgb-black",
-      "led"
-    ],
-    [
-      "model:case_fan:icue-ql140-series-single-140mm-1-rgb-white",
-      "led"
-    ],
-    [
       "model:cooler_air:140-black-phantom-spirit-157mm-120mm-black",
       "fan_size_mm"
-    ],
-    [
-      "model:cooler_air:140-black-phantom-spirit-157mm-120mm-black",
-      "sockets"
     ],
     [
       "model:cooler_air:140-d15-nh-170mm-140mm-brown",
@@ -1491452,16 +1491012,8 @@
       "fan_size_mm"
     ],
     [
-      "model:cooler_air:140-phantom-spirit-157mm-120mm-blacksilver",
-      "sockets"
-    ],
-    [
       "model:cooler_air:140-phantom-spirit-white-157mm-120mm-white",
       "fan_size_mm"
-    ],
-    [
-      "model:cooler_air:140-phantom-spirit-white-157mm-120mm-white",
-      "sockets"
     ],
     [
       "model:cooler_air:1700-1851-a4-77mm-90mm-black",
@@ -1491476,22 +1491028,6 @@
       "lighting"
     ],
     [
-      "model:cooler_air:4-argb-assassin-black-classic-se-148mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:4-argb-assassin-black-classic-se-148mm-120mm-blacksilver",
-      "sockets"
-    ],
-    [
-      "model:cooler_air:4-assassin-black-classic-se-148mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:4-assassin-black-classic-se-148mm-120mm-blacksilver",
-      "sockets"
-    ],
-    [
       "model:cooler_air:400-frigusair-160mm-120mm-black",
       "color"
     ],
@@ -1491500,72 +1491036,20 @@
       "part_numbers"
     ],
     [
-      "model:cooler_air:6-assassin-black-classic-se-152mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:6-assassin-black-classic-se-152mm-120mm-blacksilver",
-      "sockets"
-    ],
-    [
       "model:cooler_air:77-l12sx77-nh-77mm-120mm",
       "height_mm"
-    ],
-    [
-      "model:cooler_air:77-l12sx77-nh-77mm-120mm",
-      "sockets"
-    ],
-    [
-      "model:cooler_air:a400-160mm-120mm-black",
-      "sockets"
-    ],
-    [
-      "model:cooler_air:a60-cooler-cpu-etian-155mm-120mm-black",
-      "sockets"
-    ],
-    [
-      "model:cooler_air:a60-cooler-cpu-etian-155mm-120mm-white",
-      "sockets"
-    ],
-    [
-      "model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm",
-      "sockets"
     ],
     [
       "model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
       "lighting"
     ],
     [
-      "model:cooler_air:black-ca40-157mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:black-ca80-159mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:black-ca90-159mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:black-cb40-154mm-120mm-blacksilver",
-      "color"
-    ],
-    [
-      "model:cooler_air:black-cb80-153mm-120mm-blacksilver",
-      "color"
-    ],
-    [
       "model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
       "height_mm"
     ],
     [
       "model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
       "part_numbers"
-    ],
-    [
-      "model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
-      "sockets"
     ],
     [
       "model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
@@ -1491581,10 +1491065,6 @@
     ],
     [
       "model:cooler_air:d15-g2-nh-170mm-140mm-brown",
-      "sockets"
-    ],
-    [
-      "model:cooler_air:d15-g2-nh-170mm-140mm-brown",
       "tdp_w"
     ],
     [
@@ -1491592,20 +1491072,8 @@
       "generation"
     ],
     [
-      "model:cpu:250kf-tray",
-      "part_numbers"
-    ],
-    [
-      "model:cpu:265kf-tray",
-      "part_numbers"
-    ],
-    [
       "model:cpu:270k",
       "model"
-    ],
-    [
-      "model:cpu:270k",
-      "part_numbers"
     ],
     [
       "model:cpu:270k-tray",
@@ -1491614,10 +1491082,6 @@
     [
       "model:cpu:270k-tray",
       "generation"
-    ],
-    [
-      "model:cpu:270k-tray",
-      "part_numbers"
     ],
     [
       "model:cpu:285",
@@ -1491666,10 +1491130,6 @@
     [
       "model:cpu:285k-tray",
       "generation"
-    ],
-    [
-      "model:cpu:285k-tray",
-      "part_numbers"
     ],
     [
       "model:cpu:5755g-tray",
@@ -1491696,20 +1491156,8 @@
       "boost_clock_ghz"
     ],
     [
-      "model:cpu:7600x-tray",
-      "part_numbers"
-    ],
-    [
       "model:cpu:7700-tray",
       "base_clock_ghz"
-    ],
-    [
-      "model:cpu:7700-tray",
-      "part_numbers"
-    ],
-    [
-      "model:cpu:7700x-tray",
-      "part_numbers"
     ],
     [
       "model:cpu:7713",
@@ -1491744,24 +1491192,12 @@
       "model"
     ],
     [
-      "model:cpu:corei512400-tray",
-      "part_numbers"
-    ],
-    [
-      "model:cpu:corei512400f-tray",
-      "part_numbers"
-    ],
-    [
       "model:cpu:corei712700f",
       "base_clock_ghz"
     ],
     [
       "model:cpu:corei712700f",
       "chipset_support"
-    ],
-    [
-      "model:cpu:corei712700f",
-      "part_numbers"
     ],
     [
       "model:cpu:corei714700kf-tray",
@@ -1491776,16 +1491212,8 @@
       "model"
     ],
     [
-      "model:cpu:corei714700kf-tray",
-      "part_numbers"
-    ],
-    [
       "model:cpu:corei914900k-tray",
       "base_clock_ghz"
-    ],
-    [
-      "model:cpu:corei914900k-tray",
-      "part_numbers"
     ],
     [
       "model:cpu:epyc9334-tray",
@@ -1491804,20 +1491232,8 @@
       "tdp_w"
     ],
     [
-      "model:cpu:ryzen77800x3d-tray",
-      "part_numbers"
-    ],
-    [
       "model:cpu:ryzen79800x3d-tray",
       "model"
-    ],
-    [
-      "model:cpu:ryzen79800x3d-tray",
-      "part_numbers"
-    ],
-    [
-      "model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
-      "manufacturer"
     ],
     [
       "model:gpu:128bit-gt740-low-profile-4gb",
@@ -1491836,14 +1491252,6 @@
       "length_mm"
     ],
     [
-      "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
-      "part_numbers"
-    ],
-    [
-      "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
-      "manufacturer"
-    ],
-    [
       "model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
       "memory_gb"
     ],
@@ -1491854,14 +1491262,6 @@
     [
       "model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb",
       "interface"
-    ],
-    [
-      "model:gpu:16gb-2000-4xmini-ada-dp-ecc-gddr6-generation-rtx-16gb",
-      "manufacturer"
-    ],
-    [
-      "model:gpu:16gb-2xdp-9060-gddr6-hdmi-hellhound-radeon-rx-spectral-white-xt-16gb",
-      "manufacturer"
     ],
     [
       "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb",
@@ -1491884,14 +1491284,6 @@
       "memory_gb"
     ],
     [
-      "model:gpu:2000-blackwell-pro-rtx-16gb",
-      "manufacturer"
-    ],
-    [
-      "model:gpu:20g-a4500-gddr6-rtx-20gb",
-      "manufacturer"
-    ],
-    [
       "model:gpu:2270-512m-amd-ex1-firepro-pci",
       "chipset"
     ],
@@ -1491902,10 +1491294,6 @@
     [
       "model:gpu:2270-512m-amd-ex1-firepro-pci",
       "memory_type"
-    ],
-    [
-      "model:gpu:24gb-4000-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-24gb",
-      "manufacturer"
     ],
     [
       "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
@@ -1491922,18 +1491310,6 @@
     [
       "model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb",
       "external_power"
-    ],
-    [
-      "model:gpu:48gb-4xmini-5000-blackwell-dp-ecc-gddr7-pro-rtx-48gb",
-      "manufacturer"
-    ],
-    [
-      "model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-96gb",
-      "manufacturer"
-    ],
-    [
-      "model:gpu:4xmini-8gb-a1000-bulk-dp-gddr6-low-profile-rtx-8gb",
-      "manufacturer"
     ],
     [
       "model:gpu:5060-5060-geforce-nvidia-rtx-rtx-ti-ti-8gb",
@@ -1492024,35 +1491400,7 @@
       "max_displays"
     ],
     [
-      "model:gpu:a2000-gddr6-rtx-6gb",
-      "manufacturer"
-    ],
-    [
-      "model:gpu:a400-pny-rtx-4gb",
-      "manufacturer"
-    ],
-    [
       "model:gpu:arc-b50-pro-16gb",
-      "color"
-    ],
-    [
-      "model:memory:0-2x16gb-3-6400-cl30-trident-xmp-z5-32gb-x2-6400mhz-cl30-rgb-blackwhite",
-      "color"
-    ],
-    [
-      "model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blacksilver",
-      "color"
-    ],
-    [
-      "model:memory:0-2x16gb-3-6400-cl32-trident-xmp-z5-32gb-x2-6400mhz-cl32-rgb-blackwhite",
-      "color"
-    ],
-    [
-      "model:memory:0-2x16gb-3-cl34-trident-xmp-z5-32gb-x2-7200mhz-cl34-rgb-blacksilver",
-      "color"
-    ],
-    [
-      "model:memory:0-2x16gb-3-cl34-trident-xmp-z5-32gb-x2-7200mhz-cl34-rgb-blackwhite",
       "color"
     ],
     [
@@ -1492060,23 +1491408,7 @@
       "model"
     ],
     [
-      "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
-      "model"
-    ],
-    [
       "model:memory:0-3-4x16gb-6400-cl32-dominator-xmp-64gb-x4-6400mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-3-6000-beast-cl30-expo-fury-xmp-16gb-x1-6000mhz-cl30-black",
-      "model"
-    ],
-    [
-      "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
       "model"
     ],
     [
@@ -1492084,52 +1491416,20 @@
       "total_gb"
     ],
     [
-      "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
-      "model"
-    ],
-    [
       "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
       "lighting"
-    ],
-    [
-      "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
-      "model"
     ],
     [
       "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm",
       "total_gb"
     ],
     [
-      "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey",
-      "model"
-    ],
-    [
       "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey",
       "speed_mhz"
     ],
     [
       "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey",
       "speed_mhz"
-    ],
-    [
-      "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-grey",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-blackwhite",
-      "color"
     ],
     [
       "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
@@ -1492137,22 +1491437,6 @@
     ],
     [
       "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
-      "color"
-    ],
-    [
-      "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
       "model"
     ],
     [
@@ -1492164,195 +1491448,19 @@
       "model"
     ],
     [
-      "model:memory:3200-cl22-pristine-16gb-x1-3200mhz-cl22-black",
-      "model"
-    ],
-    [
-      "model:memory:3200-cl22-pristine-8gb-x1-3200mhz-cl22-black",
-      "model"
-    ],
-    [
       "model:memory:3200-cl22-sodimm-16gb-x1-3200mhz-cl22-sodimm",
       "total_gb"
-    ],
-    [
-      "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:5600-amd-cl38-orion-v-16gb-x1-5600mhz-cl38-black",
-      "model"
-    ],
-    [
-      "model:memory:5600-bulk-cl40-force-t-team-16gb-x1-5600mhz-cl40-rgb",
-      "model"
-    ],
-    [
-      "model:memory:6000-beast-cl36-fury-32gb-x1-6000mhz-cl36-white",
-      "model"
-    ],
-    [
-      "model:memory:6000-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm",
-      "model"
-    ],
-    [
-      "model:memory:6000-cl38-vengeance-16gb-x1-6000mhz-cl38-rgb-grey-dimm",
-      "model"
-    ],
-    [
-      "model:memory:6000j3038f16gx2-f5-tz5-32gb-x2-6000mhz-cl30-black",
-      "model"
-    ],
-    [
-      "model:memory:6000j3038f16gx2-f5-tzr-32gb-x2-6000mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:6000j3238f16gx2-f5-fx5-32gb-x2-6000mhz-cl32-black",
-      "model"
     ],
     [
       "model:memory:64-kf432c16bbk2-64gb-x2-3200mhz-cl17-black-dimm",
       "cas_latency"
     ],
     [
-      "model:memory:64-kf432c16bbk2-64gb-x2-3200mhz-cl17-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:64-kf556c40bwak2-64gb-x2-5600mhz-cl40-rgb-white-dimm",
-      "model"
-    ],
-    [
-      "model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm",
-      "model"
-    ],
-    [
       "model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm",
       "speed_mhz"
     ],
     [
-      "model:memory:6400mt-cl32-cp16g64c32u5w-pro-s-16gb-6400mhz-cl32-white-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-cl22-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5s480032g-dimm-s-so-32gb-4800mhz-cl40-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5s560032g-dimm-s-so-32gb-5600mhz-cl46-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5s56008g-dimm-s-so-8gb-sodimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5u480032g-dimm-s-u-32gb-4800mhz-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ad5u560032g-dimm-s-u-32gb-5600mhz-dimm",
-      "model"
-    ],
-    [
-      "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ax4u320016g16a-d35g-spectrix-swhd35g-xpg-16gb-rgb-white-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ax4u32008g16a-d35g-sbkd35g-spectrix-xpg-8gb-rgb-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ax4u32008g16a-d35g-spectrix-swhd35g-xpg-8gb-rgb-white-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ax5u6000c3616g-blade-lancer-slabrbk-xpg-16gb-rgb-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ax5u6000c3616g-blade-lancer-slabrwh-xpg-16gb-rgb-white-dimm",
-      "model"
-    ],
-    [
-      "model:memory:cl40-elite-ted516g4800c4001-16gb-x1-4800mhz-cl40-black",
-      "model"
-    ],
-    [
       "model:memory:cl46-elite-tpbd532g5600hc4601-32gb-5600mhz-cl46-black",
-      "model"
-    ],
-    [
-      "model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm",
-      "model"
-    ],
-    [
-      "model:memory:elite-ted416g3200c2201-16gb-3200mhz-cl22-black",
-      "model"
-    ],
-    [
-      "model:memory:elite-ted432g3200c2201-32gb-3200mhz-cl22-black",
-      "model"
-    ],
-    [
-      "model:memory:elite-ted48g3200c2201-8gb-3200mhz-cl22-black",
-      "model"
-    ],
-    [
-      "model:memory:line-psd532g56002-signature-32gb-dimm",
       "model"
     ],
     [
@@ -1492362,10 +1491470,6 @@
     [
       "model:memory:lpx-vengeance-8gb-x1-3200mhz-cl16-black",
       "model"
-    ],
-    [
-      "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-white",
-      "lighting"
     ],
     [
       "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black",
@@ -1492380,24 +1491484,12 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:7-ai-am5-b850-hdmi-top-wifi-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
       "onboard_video"
     ],
     [
       "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
-      "bluetooth"
-    ],
-    [
-      "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
-      "usb_ports"
     ],
     [
       "model:motherboard:a-a520m-prime-microatx",
@@ -1492412,68 +1491504,20 @@
       "color"
     ],
     [
-      "model:motherboard:a-b550m-csm-prime-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:a-b550m-csm-prime-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:a-b550m-ii-prime-wifi-microatx",
-      "color"
-    ],
-    [
       "model:motherboard:a-b550m-ii-prime-wifi-microatx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:a-b760m-csm-prime-microatx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:a-b760m-csm-prime-microatx-2",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:a-b760m-csm-prime-microatx-2",
       "memory_speeds"
     ],
     [
-      "model:motherboard:a-b760m-csm-prime-microatx-2",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:a-b760m-d4-prime-wifi-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:a-b840m-csm-prime-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:a-b850-gaming-neo-rog-strix-wifi7-atx",
       "memory_max_gb"
     ],
     [
-      "model:motherboard:a-b860m-csm-prime-atx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:a-csm-d4-h610m-prime-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "bluetooth"
-    ],
-    [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
       "color"
-    ],
-    [
-      "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "cpu_support"
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
@@ -1492500,10 +1491544,6 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:a-gaming-rog-strix-wifi-z890-atx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:a520m-h-microatx",
       "memory_slots"
     ],
@@ -1492512,87 +1491552,23 @@
       "color"
     ],
     [
-      "model:motherboard:a520m-prime-r-microatx",
-      "cpu_support"
-    ],
-    [
-      "model:motherboard:a520m-pro-s-microatx",
-      "form_factor"
-    ],
-    [
       "model:motherboard:a620am-b-evo-pro-microatx",
       "memory_slots"
     ],
     [
-      "model:motherboard:a620m-gaming-x-microatx",
-      "color"
-    ],
-    [
       "model:motherboard:a620m-h-microatx",
       "ethernet"
-    ],
-    [
-      "model:motherboard:a620m-h-microatx",
-      "storage_interface"
     ],
     [
       "model:motherboard:a620m-s2h-microatx",
       "ethernet"
     ],
     [
-      "model:motherboard:ac-b550m-ds3h-r2-microatx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:ac-b550m-ds3h-r2-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:aero-amd-d-dp-e-str5-trx50-trx50-eatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:aero-amd-d-dp-e-str5-trx50-trx50-eatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aero-amd-d-dp-e-str5-trx50-trx50-eatx",
-      "socket"
-    ],
-    [
-      "model:motherboard:aero-g-z890-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:aero-wood-x3d-x870e-atx",
       "onboard_video"
     ],
     [
-      "model:motherboard:ai-amd-dp-e-str5-top-trx50-trx50-eatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:ai-amd-dp-e-str5-top-trx50-trx50-eatx",
-      "socket"
-    ],
-    [
       "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:ak-eg-h510m-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:am5-amd-b850m-gaming-ii-tuf-microatx",
-      "cpu_support"
-    ],
-    [
-      "model:motherboard:aorus-ax-b550m-elite-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:aorus-b650m-elite-microatx",
       "form_factor"
     ],
     [
@@ -1492617,51 +1491593,11 @@
     ],
     [
       "model:motherboard:aorus-b860-elite-ice-wifi7-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:aorus-b860-elite-ice-wifi7-atx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:aorus-b860-elite-ice-wifi7-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-b860-elite-ice-wifi7-atx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:aorus-b860-elite-ice-wifi7-atx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:aorus-b860-elite-ice-wifi7-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:aorus-b860m-elite-ice-wifi6e-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-b860m-elite-ice-wifi6e-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
       "onboard_video"
     ],
     [
       "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
       "pcie_x16_slots"
-    ],
-    [
-      "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:aorus-elite-ice-x3d-x870-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:aorus-elite-wifi7-x870-atx",
@@ -1492676,56 +1491612,8 @@
       "usb_ports"
     ],
     [
-      "model:motherboard:aorus-elite-wifi7-x870e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-elite-wifi7-x870m-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-elite-wifi7-x870m-microatx-2",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-gz490aorusxt-xtreme-z490-eatx",
-      "color"
-    ],
-    [
-      "model:motherboard:aorus-ice-master-x3d-x870e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-ice-pro-x3d-x870e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-ice-pro-x870i-miniitx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-ice-pro-x870i-miniitx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:aorus-master-x870e-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:aorus-master-z890-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-pro-x3d-x870e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-pro-x870e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-tachyon-z790-eatx",
-      "color"
     ],
     [
       "model:motherboard:apex-crosshair-rog-x870e-atx",
@@ -1492734,10 +1491622,6 @@
     [
       "model:motherboard:apex-crosshair-rog-x870e-atx",
       "memory_slots"
-    ],
-    [
-      "model:motherboard:apex-crosshair-rog-x870e-atx",
-      "usb_ports"
     ],
     [
       "model:motherboard:apex-maximus-rog-z890-atx",
@@ -1492756,32 +1491640,8 @@
       "memory_max_gb"
     ],
     [
-      "model:motherboard:ax-b650-gaming-v2-x-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:ax-b650-gaming-v2-x-atx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:ax-b650-gaming-v2-x-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:ax-b650m-d3hp-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:ax-b760-ds3h-atx",
-      "color"
-    ],
-    [
       "model:motherboard:ax-d-z790-atx",
       "storage_interface"
-    ],
-    [
-      "model:motherboard:ax-eagle-z790-atx",
-      "expansion_slots"
     ],
     [
       "model:motherboard:ax-eagle-z790-atx",
@@ -1492792,24 +1491652,12 @@
       "storage_interface"
     ],
     [
-      "model:motherboard:ax-eagle-z790-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b-b650m-pro-microatx",
-      "form_factor"
-    ],
-    [
       "model:motherboard:b-b650m-pro-microatx",
       "memory_max_gb"
     ],
     [
       "model:motherboard:b-h810m-pro-wifi6e-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:b450m-gaming-wifi-microatx",
-      "expansion_slots"
     ],
     [
       "model:motherboard:b550-eagle-x-atx",
@@ -1492825,41 +1491673,17 @@
     ],
     [
       "model:motherboard:b550-gaming-gb550gamingxv2-v2-x-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:b550-gaming-gb550gamingxv2-v2-x-atx",
-      "expansion_slots"
-    ],
-    [
-      "model:motherboard:b550-gaming-gb550gamingxv2-v2-x-atx",
       "pcie_x16_slots"
     ],
     [
-      "model:motherboard:b550-gaming-ii-tuf-wifi-atx",
-      "color"
-    ],
-    [
       "model:motherboard:b550-prime-atx",
       "color"
-    ],
-    [
-      "model:motherboard:b550-prime-atx",
-      "usb_ports"
     ],
     [
       "model:motherboard:b550m-ds3h-r2-microatx",
       "memory_max_gb"
     ],
     [
-      "model:motherboard:b550m-ds3h-r2-microatx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:b550m-ds3h-r2-microatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:b550m-k-microatx",
       "color"
     ],
@@ -1492868,108 +1491692,28 @@
       "storage_interface"
     ],
     [
-      "model:motherboard:b550m-k-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b550m-k-prime-microatx",
-      "cpu_support"
-    ],
-    [
-      "model:motherboard:b550m-k-prime-microatx-2",
-      "expansion_slots"
-    ],
-    [
       "model:motherboard:b550m-k-prime-microatx-2",
       "storage_interface"
-    ],
-    [
-      "model:motherboard:b550m-pro-vdh-microatx",
-      "ethernet"
     ],
     [
       "model:motherboard:b550m-pro-vdh-microatx",
       "memory_speeds"
     ],
     [
-      "model:motherboard:b550m-pro-vdh-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
       "chipset"
-    ],
-    [
-      "model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:b650-eagle-atx",
       "storage_interface"
     ],
     [
-      "model:motherboard:b650-gaming-tuf-atx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b650-gaming-tuf-wifi-atx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b650e-eagle-wifi6e-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b650m-b650mwifiice-cha-challenger-ice-ms-wifi-microatx",
-      "expansion_slots"
-    ],
-    [
-      "model:motherboard:b650m-b650mwifiice-cha-challenger-ice-ms-wifi-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b650m-b650mwifiice-cha-challenger-ice-ms-wifi-microatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:b650m-d3hp-microatx",
       "storage_interface"
     ],
     [
-      "model:motherboard:b650m-gaming-tuf-microatx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b650m-gaming-tuf-wifi-microatx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b650m-prime-r-microatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:b650m-s2h-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:b760-ds3h-atx-2",
       "expansion_slots"
-    ],
-    [
-      "model:motherboard:b760-ds3h-atx-2",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b760-ds3h-atx-2",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:b760-ds3h-atx-2",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b760-ds3h-atx-ddr4",
-      "color"
     ],
     [
       "model:motherboard:b760-ds3h-wifi6e-atx",
@@ -1492992,48 +1491736,16 @@
       "memory_max_gb"
     ],
     [
-      "model:motherboard:b760m-challenger-f-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:b760m-d3hp-lga1700-wifi6-microatx",
-      "expansion_slots"
-    ],
-    [
       "model:motherboard:b760m-d3hp-lga1700-wifi6-microatx",
       "storage_interface"
-    ],
-    [
-      "model:motherboard:b760m-d3hp-lga1700-wifi6-microatx",
-      "usb_ports"
     ],
     [
       "model:motherboard:b760m-d3hp-microatx-ddr4",
       "sata_ports"
     ],
     [
-      "model:motherboard:b760m-d4-k-prime-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b760m-d4-prime-r-microatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:b760m-d4-terminator-v2-microatx",
-      "expansion_slots"
-    ],
-    [
-      "model:motherboard:b760m-d4-terminator-v2-wifi-microatx",
-      "expansion_slots"
-    ],
-    [
       "model:motherboard:b760m-ddr4-p-pro-microatx",
       "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b760m-ddr4-p-pro-microatx",
-      "onboard_video"
     ],
     [
       "model:motherboard:b760m-ds3h-wifi6e-microatx",
@@ -1493045,10 +1491757,6 @@
     ],
     [
       "model:motherboard:b760m-gaming-wifi-microatx",
-      "color"
-    ],
-    [
-      "model:motherboard:b760m-gaming-wifi-microatx",
       "memory_max_gb"
     ],
     [
@@ -1493056,24 +1491764,8 @@
       "wireless"
     ],
     [
-      "model:motherboard:b760m-k-prime-microatx-2",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b760m-prime-microatx",
-      "form_factor"
-    ],
-    [
       "model:motherboard:b850-e-gaming-rog-strix-wifi-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:b850-e-gaming-rog-strix-wifi-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b850-e-gaming-tuf-wifi-atx",
-      "cpu_support"
     ],
     [
       "model:motherboard:b850-eagle-wifi6e-atx",
@@ -1493084,31 +1491776,11 @@
       "color"
     ],
     [
-      "model:motherboard:b850-eagle-wifi6e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b850-eagle-wifi6e-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx",
-      "cpu_support"
-    ],
-    [
       "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx",
       "ethernet"
     ],
     [
       "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b850-gaming-plus-tuf-wifi-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:b850-gaming-plus-tuf-wifi-atx",
       "memory_max_gb"
     ],
     [
@@ -1493124,44 +1491796,8 @@
       "color"
     ],
     [
-      "model:motherboard:b850-gaming-wifi6e-x-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b850-gaming-wifi6e-x-atx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:b850-gaming-wifi6e-x-atx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:b850m-d3hp-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:b850m-d3hp-microatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:b850m-d3hp-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b850m-d3hp-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b850m-dark-pro-terminator-wifi-microatx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:b850m-dark-pro-terminator-wifi-microatx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:b850m-dark-pro-terminator-wifi-microatx",
-      "usb_ports"
     ],
     [
       "model:motherboard:b850m-dark-pro-terminator-wifi-microatx",
@@ -1493172,28 +1491808,8 @@
       "color"
     ],
     [
-      "model:motherboard:b850m-ds3h-microatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:b850m-ds3h-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b850m-ds3h-microatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:b850m-e-gaming-tuf-wifi-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:b850m-e-gaming-tuf-wifi-microatx",
-      "cpu_support"
-    ],
-    [
-      "model:motherboard:b850m-e-gaming-tuf-wifi-microatx",
-      "usb_ports"
     ],
     [
       "model:motherboard:b850m-eagle-ice-wifi6e-microatx",
@@ -1493208,24 +1491824,8 @@
       "m2_slots"
     ],
     [
-      "model:motherboard:b850m-f-prime-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b850m-f-prime-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b850m-f-prime-wifi-microatx",
-      "cpu_support"
-    ],
-    [
       "model:motherboard:b850m-f-prime-wifi-microatx",
       "ethernet"
-    ],
-    [
-      "model:motherboard:b850m-f-prime-wifi-microatx",
-      "usb_ports"
     ],
     [
       "model:motherboard:b850m-force-wifi6e-microatx",
@@ -1493237,19 +1491837,7 @@
     ],
     [
       "model:motherboard:b850m-gaming-max-wifi-microatx",
-      "cpu_support"
-    ],
-    [
-      "model:motherboard:b850m-gaming-max-wifi-microatx",
       "usb_ports"
-    ],
-    [
-      "model:motherboard:b850m-gaming-tuf-microatx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:b850m-gaming-tuf-wifi7-microatx",
-      "cpu_support"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -1493268,84 +1491856,20 @@
       "audio"
     ],
     [
-      "model:motherboard:b850m-gaming-wifi6e-x-microatx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:b850m-gaming-wifi6e-x-microatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:b850m-gaming-wifi6e-x-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b850m-gaming-wifi6e-x-microatx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:b850m-gaming-wifi6e-x-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:b850m-k-prime-microatx",
-      "cpu_support"
-    ],
-    [
-      "model:motherboard:b860-gaming-plus-tuf-wifi-atx",
-      "color"
-    ],
-    [
       "model:motherboard:b860-gaming-plus-tuf-wifi-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:b860-gaming-wifi6e-x-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:b860-gaming-wifi6e-x-atx",
-      "storage_interface"
     ],
     [
       "model:motherboard:b860-p-pro",
       "socket"
     ],
     [
-      "model:motherboard:b860m-d3hp-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:b860m-ds3h-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:b860m-ds3h-wifi6e-microatx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:b860m-e-terminator-microatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
       "color"
     ],
     [
       "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:b860m-gaming-wifi6e-x-microatx",
-      "form_factor"
-    ],
-    [
-      "model:motherboard:b860m-gaming-wifi6e-x-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:challenger-h-h610m-v1-wifi-microatx",
-      "expansion_slots"
     ],
     [
       "model:motherboard:challenger-h810itx-wifi-miniitx",
@@ -1493354,10 +1491878,6 @@
     [
       "model:motherboard:challenger-h810m-k-microatx",
       "part_numbers"
-    ],
-    [
-      "model:motherboard:challenger-h810m-k-microatx",
-      "usb_ports"
     ],
     [
       "model:motherboard:creator-proart-wifi-x870e-atx",
@@ -1493369,23 +1491889,11 @@
     ],
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
-      "bluetooth"
-    ],
-    [
-      "model:motherboard:crosshair-extreme-rog-x870e-eatx",
       "color"
     ],
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
       "cpu_support"
-    ],
-    [
-      "model:motherboard:crosshair-extreme-rog-x870e-eatx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:crosshair-extreme-rog-x870e-eatx",
-      "form_factor"
     ],
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
@@ -1493404,10 +1491912,6 @@
       "storage_interface"
     ],
     [
-      "model:motherboard:crosshair-extreme-rog-x870e-eatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:crosshair-hero-rog-x870e-atx",
       "storage_interface"
     ],
@@ -1493416,52 +1491920,24 @@
       "usb_ports"
     ],
     [
-      "model:motherboard:d4-h610m-k-prime-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:ddr4-e-h610m-pro-microatx",
       "memory_max_gb"
     ],
     [
-      "model:motherboard:ddr4-e-h610m-pro-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:ddr4-g-h610m-pro-microatx",
       "memory_max_gb"
-    ],
-    [
-      "model:motherboard:ddr4-g-h610m-pro-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
-      "onboard_video"
     ],
     [
       "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
       "pcie_x16_slots"
     ],
     [
-      "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx",
       "memory_max_gb"
     ],
     [
       "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:e-gaming-rog-strix-wifi-x870e-atx",
-      "usb_ports"
     ],
     [
       "model:motherboard:e-h610m-pro-microatx",
@@ -1493472,10 +1491948,6 @@
       "memory_slots"
     ],
     [
-      "model:motherboard:e-h610m-pro-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:eagle-wifi7-x870-atx",
       "m2_slots"
     ],
@@ -1493484,56 +1491956,24 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:eagle-wifi7-x870-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:edge-mpg-ti-wifi-x870e-atx",
-      "color"
-    ],
-    [
       "model:motherboard:edge-mpg-ti-wifi-x870e-atx",
       "onboard_video"
     ],
     [
       "model:motherboard:edge-mpg-ti-wifi-z890-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:edge-mpg-ti-wifi-z890-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:edge-mpg-ti-wifi-z890-atx",
-      "usb_ports"
     ],
     [
       "model:motherboard:el-h81m-vs-microatx",
       "sata_ports"
     ],
     [
-      "model:motherboard:esport-gank-h810m-wifi-microatx",
-      "part_numbers"
-    ],
-    [
-      "model:motherboard:esport-gank-h810m-wifi-microatx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:f-gaming-rog-strix-wifi-z890-atx",
       "onboard_video"
     ],
     [
-      "model:motherboard:f-gaming-rog-strix-wifi-z890-atx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
       "chipset"
-    ],
-    [
-      "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
-      "expansion_slots"
     ],
     [
       "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
@@ -1493542,10 +1491982,6 @@
     [
       "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
       "storage_interface"
-    ],
-    [
-      "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
-      "usb_ports"
     ],
     [
       "model:motherboard:gaming-h810m-wifi6e-microatx",
@@ -1493557,19 +1491993,7 @@
     ],
     [
       "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
-      "color"
-    ],
-    [
-      "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
       "sata_ports"
-    ],
-    [
-      "model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:gaming-max-wifi7-x870-atx",
-      "cpu_support"
     ],
     [
       "model:motherboard:gaming-max-wifi7-x870-atx",
@@ -1493586,22 +1492010,6 @@
     [
       "model:motherboard:gaming-plus-wifi-z890-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:gaming-plus-wifi-z890-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:gaming-pro-tuf-wifi-z890-atx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:gaming-tuf-wifi-x870-atx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:gaming-tuf-wifi-z890-atx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:gaming-tuf-wifi7-x870e-atx",
@@ -1493636,40 +1492044,12 @@
       "part_numbers"
     ],
     [
-      "model:motherboard:gaming-wifi6-x870-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:gh410ms2h-h410m-s2h-microatx",
-      "color"
-    ],
-    [
-      "model:motherboard:gh410ms2hv2-h410m-s2h-v2-microatx",
-      "color"
-    ],
-    [
-      "model:motherboard:h-h610m-v3-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:h-h610m-v3-microatx",
       "part_numbers"
     ],
     [
-      "model:motherboard:h-h610m-v3-microatx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:h610m-ii-pro-s-microatx",
-      "form_factor"
-    ],
-    [
       "model:motherboard:h610m-k-lga1700-microatx-prime-microatx",
       "memory_max_gb"
-    ],
-    [
-      "model:motherboard:h610m-pro-s-microatx",
-      "form_factor"
     ],
     [
       "model:motherboard:h610m-s2h-v2-microatx",
@@ -1493688,20 +1492068,8 @@
       "sata_ports"
     ],
     [
-      "model:motherboard:icraft-v2-wifi-z790itx-miniitx",
-      "expansion_slots"
-    ],
-    [
-      "model:motherboard:icraft-x870m-microatx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:m12swa-mb-tf-eatx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:mag-tomahawk-wifi-x870e-atx",
-      "color"
     ],
     [
       "model:motherboard:mag-tomahawk-wifi-x870e-atx",
@@ -1493710,18 +1492078,6 @@
     [
       "model:motherboard:o-x10dai-eatx",
       "ethernet"
-    ],
-    [
-      "model:motherboard:p-p-prime-prime-z890-z890-atx",
-      "memory_max_gb"
-    ],
-    [
-      "model:motherboard:p-prime-wifi-x670-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:p-prime-wifi-x670-atx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:p-prime-wifi-x870-atx",
@@ -1493734,10 +1492090,6 @@
     [
       "model:motherboard:p-prime-wifi-z890-atx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:p-prime-x870-atx",
-      "memory_max_gb"
     ],
     [
       "model:motherboard:p-prime-x870-atx",
@@ -1493754,14 +1492106,6 @@
     [
       "model:motherboard:prime-pro-wifi-x670e-atx",
       "chipset"
-    ],
-    [
-      "model:motherboard:prime-pro-wifi-x670e-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:ud-wifi6e-z890-atx",
-      "onboard_video"
     ],
     [
       "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
@@ -1493793,10 +1492137,6 @@
     ],
     [
       "model:psu:650w-g12-gm-650w-semi-black",
-      "color"
-    ],
-    [
-      "model:psu:650w-g12-gm-650w-semi-black",
       "efficiency"
     ],
     [
@@ -1493813,10 +1492153,6 @@
     ],
     [
       "model:psu:750w-g12-gm-750w-semi-black",
-      "color"
-    ],
-    [
-      "model:psu:750w-g12-gm-750w-semi-black",
       "efficiency"
     ],
     [
@@ -1493826,10 +1492162,6 @@
     [
       "model:psu:850w-black-edge-gold-850w-black",
       "efficiency"
-    ],
-    [
-      "model:psu:850w-g12-gm-850w-semi-black",
-      "color"
     ],
     [
       "model:psu:850w-g12-gm-850w-semi-black",
@@ -1493848,28 +1492180,12 @@
       "color"
     ],
     [
-      "model:psu:a750bn-mag-pcie5-750w",
-      "model"
-    ],
-    [
-      "model:psu:fully-hx1500i-modular-shift-1500w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:fully-modular-rm1000x-shift-1000w-full-black",
-      "model"
-    ],
-    [
       "model:psu:fully-modular-rm1000x-shift-1000w-full-black",
       "part_numbers"
     ],
     [
       "model:psu:fully-modular-rm750x-shift-750w-full-black",
       "color"
-    ],
-    [
-      "model:psu:fully-modular-rm850x-shift-850w-full-black",
-      "model"
     ],
     [
       "model:psu:fully-modular-rm850x-shift-850w-full-black",
@@ -1493880,24 +1492196,8 @@
       "efficiency"
     ],
     [
-      "model:psu:hx1200i-1200w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:rm1000e-1000w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:rm1000e-1000w-full-white",
-      "model"
-    ],
-    [
       "model:psu:rm1000e-1000w-full-white",
       "part_numbers"
-    ],
-    [
-      "model:psu:rm1200e-1200w-full-black",
-      "model"
     ],
     [
       "model:psu:sfx-sp750-v2-750w-black",
@@ -1493916,18 +1492216,6 @@
       "model"
     ],
     [
-      "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
-      "interface"
-    ],
-    [
-      "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
-      "series"
-    ],
-    [
-      "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-      "series"
-    ],
-    [
       "model:storage:0-5-9100-pro-4000gb-usb-m22280",
       "interface"
     ],
@@ -1493937,27 +1492225,7 @@
     ],
     [
       "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35",
       "series"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st20000dm001-20000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st2000dm008-2000gb-sata-35",
-      "cache_mb"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st2000dm008-2000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35",
-      "model"
     ],
     [
       "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35",
@@ -1493965,74 +1492233,10 @@
     ],
     [
       "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35",
       "series"
-    ],
-    [
-      "model:storage:10k-6g-sas-900gb-sas-25",
-      "model"
-    ],
-    [
-      "model:storage:10tb-iii-sata-10000gb-sata-35",
-      "model"
     ],
     [
       "model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
-      "series"
-    ],
-    [
-      "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280",
-      "series"
-    ],
-    [
-      "model:storage:2280-ct2000p510ssd8-p510-2000gb-m22280-m22280",
-      "interface"
-    ],
-    [
-      "model:storage:24-7-ironwolf-nas-12000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:24-7-ironwolf-nas-12000gb-sata-35-2",
-      "model"
-    ],
-    [
-      "model:storage:24-7-ironwolf-nas-12000gb-sata-35-2",
-      "series"
-    ],
-    [
-      "model:storage:24-7-nas-purple-wd-12000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:24-7-nas-purple-wd-12000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:24-7-nas-red-wd-8000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:24-7-purple-video-wd-4000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:24-7-purple-video-wd-4000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:240g-a400-sa400s37-240gb-sata-25inch",
-      "series"
-    ],
-    [
-      "model:storage:24tb-512mb-7200rpm-barracuda-hdd-sata3-24000gb-sata-35",
       "series"
     ],
     [
@@ -1494040,36 +1492244,16 @@
       "form_factor"
     ],
     [
-      "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25",
-      "interface"
-    ],
-    [
-      "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme",
-      "interface"
-    ],
-    [
       "model:storage:750-series-400gb-pciex4-pciecard",
       "capacity_gb"
     ],
     [
-      "model:storage:750-series-400gb-pciex4-pciecard",
-      "series"
-    ],
-    [
       "model:storage:990-evo-1000gb-pcie4-m22280",
       "interface"
     ],
     [
-      "model:storage:990-evo-1000gb-pcie4-m22280",
-      "series"
-    ],
-    [
       "model:storage:990-evo-2000gb-pcie4-m22280",
       "interface"
-    ],
-    [
-      "model:storage:990-evo-2000gb-pcie4-m22280",
-      "series"
     ],
     [
       "model:storage:990-evo-4000gb-pcie4-m22280",
@@ -1494080,67 +1492264,7 @@
       "pcie_gen"
     ],
     [
-      "model:storage:990-evo-4000gb-pcie4-m22280",
-      "series"
-    ],
-    [
-      "model:storage:990-pro-1000gb-nvme-m2",
-      "series"
-    ],
-    [
-      "model:storage:990-pro-2000gb-m2pcie-m22280",
-      "series"
-    ],
-    [
-      "model:storage:ai-skyhawk-12000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:ai-skyhawk-16000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:ai-skyhawk-20000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:ai-skyhawk-20000gb-sata-35-2",
-      "series"
-    ],
-    [
       "model:storage:blue-wd-8000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:cache-dc-hc320-ultrastar-8000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:cache-n300-12000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:cache-n300-20000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25",
-      "interface"
-    ],
-    [
-      "model:storage:dc-hc550-ultrastar-16000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:dc-hc580-ultrastar-24000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:dc-hc695-ultrastar-26000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:enterprise-exos-28000gb-sata-35",
       "model"
     ],
     [
@@ -1494150,50 +1492274,6 @@
     [
       "model:storage:exceria-g3-2000gb-pciegen50-m22280",
       "interface"
-    ],
-    [
-      "model:storage:n300-pro-14000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:n300-pro-16000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:n300-pro-18000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:nv3-s-series-500gb-pcie4-m22280",
-      "series"
-    ],
-    [
-      "model:storage:pm883-960gb-sata-25",
-      "interface"
-    ],
-    [
-      "model:storage:purple-wd-10000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:purple-wd-10000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:purple-wd-6000gb-sata-35",
-      "model"
-    ],
-    [
-      "model:storage:purple-wd-6000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:purple-wd-8000gb-sata-35-5640",
-      "model"
-    ],
-    [
-      "model:storage:red-wd-4000gb-sata-35",
-      "series"
     ],
     [
       "model:storage:sa53p-3840gb-sata-25",
@@ -1494222,45 +1492302,52 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16358,
+      "conflicts": 16363,
       "issues": 87,
       "invalid": 1326
     },
-    "distinct_disagreements": 6179,
-    "distinct_product_fields": 5102,
-    "open_product_fields": 930,
-    "audit_only_spec_comparisons": 3962,
+    "distinct_disagreements": 6171,
+    "distinct_product_fields": 5096,
+    "open_product_fields": 450,
+    "audit_only_spec_comparisons": 4448,
     "audit_only_by_reason": {
       "calculated_volume": 1,
       "compatible_bios": 82,
       "compatible_capacity": 20,
-      "compatible_case_roles": 31,
-      "compatible_ethernet": 48,
-      "compatible_filter": 169,
+      "compatible_case_roles": 139,
+      "compatible_color": 49,
+      "compatible_cpu_support": 12,
+      "compatible_ethernet": 64,
+      "compatible_expansion": 26,
+      "compatible_filter": 35,
       "compatible_graphics": 55,
-      "compatible_lighting": 158,
-      "compatible_manufacturer": 29,
+      "compatible_lighting": 234,
+      "compatible_manufacturer": 36,
+      "compatible_model": 23,
       "compatible_nand": 1,
-      "compatible_series": 21,
-      "compatible_side_panel": 59,
-      "compatible_storage": 309,
-      "compatible_video_scope": 24,
+      "compatible_series": 77,
+      "compatible_side_panel": 68,
+      "compatible_sockets": 22,
+      "compatible_storage": 342,
+      "compatible_usb": 400,
+      "compatible_video_scope": 69,
       "estimated_filter": 32,
-      "exact_primary_source": 278,
+      "exact_primary_source": 143,
       "inferred_model": 1053,
-      "matching_projection": 669,
-      "model_repeats_kit_specs": 83,
-      "model_repeats_specs": 15,
+      "listing_identifiers": 22,
+      "matching_projection": 705,
+      "model_repeats_kit_specs": 142,
+      "model_repeats_specs": 23,
       "part_number_label": 82,
-      "part_number_spelling": 106,
-      "ranked_source": 615,
+      "part_number_spelling": 116,
+      "ranked_source": 353,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 1027,
+    "open_total": 500,
     "open_by_kind": {
       "packaging_conflict": 40,
-      "spec_conflict": 987
+      "spec_conflict": 460
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1494442,7 +1492529,7 @@
         "category": "aio",
         "field": "color",
         "disposition": "audit_only",
-        "count": 2
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1494456,7 +1492543,14 @@
         "category": "aio",
         "field": "color",
         "disposition": "open",
-        "count": 9
+        "count": 5
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "aio",
+        "field": "fan_rpm_max",
+        "disposition": "audit_only",
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1494477,7 +1492571,7 @@
         "category": "aio",
         "field": "fan_rpm_max",
         "disposition": "open",
-        "count": 5
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1494491,7 +1492585,7 @@
         "category": "aio",
         "field": "lighting",
         "disposition": "audit_only",
-        "count": 15
+        "count": 17
       },
       {
         "kind": "spec_conflict",
@@ -1494505,7 +1492599,7 @@
         "category": "aio",
         "field": "lighting",
         "disposition": "open",
-        "count": 6
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1494568,7 +1492662,7 @@
         "category": "aio",
         "field": "sockets",
         "disposition": "audit_only",
-        "count": 4
+        "count": 11
       },
       {
         "kind": "spec_conflict",
@@ -1494579,17 +1492673,10 @@
       },
       {
         "kind": "spec_conflict",
-        "category": "aio",
-        "field": "sockets",
-        "disposition": "open",
-        "count": 7
-      },
-      {
-        "kind": "spec_conflict",
         "category": "case",
         "field": "color",
         "disposition": "audit_only",
-        "count": 20
+        "count": 25
       },
       {
         "kind": "spec_conflict",
@@ -1494603,7 +1492690,7 @@
         "category": "case",
         "field": "color",
         "disposition": "open",
-        "count": 18
+        "count": 13
       },
       {
         "kind": "spec_conflict",
@@ -1494694,7 +1492781,7 @@
         "category": "case",
         "field": "fan_front",
         "disposition": "audit_only",
-        "count": 46
+        "count": 54
       },
       {
         "kind": "spec_conflict",
@@ -1494708,14 +1492795,14 @@
         "category": "case",
         "field": "fan_front",
         "disposition": "open",
-        "count": 10
+        "count": 2
       },
       {
         "kind": "spec_conflict",
         "category": "case",
         "field": "fan_rear",
         "disposition": "audit_only",
-        "count": 39
+        "count": 41
       },
       {
         "kind": "spec_conflict",
@@ -1494729,7 +1492816,7 @@
         "category": "case",
         "field": "fan_rear",
         "disposition": "open",
-        "count": 3
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1494743,7 +1492830,7 @@
         "category": "case",
         "field": "fan_top",
         "disposition": "audit_only",
-        "count": 42
+        "count": 53
       },
       {
         "kind": "spec_conflict",
@@ -1494755,16 +1492842,9 @@
       {
         "kind": "spec_conflict",
         "category": "case",
-        "field": "fan_top",
-        "disposition": "open",
-        "count": 11
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "case",
         "field": "front_usb",
         "disposition": "audit_only",
-        "count": 180
+        "count": 187
       },
       {
         "kind": "spec_conflict",
@@ -1494785,14 +1492865,14 @@
         "category": "case",
         "field": "front_usb",
         "disposition": "open",
-        "count": 9
+        "count": 2
       },
       {
         "kind": "spec_conflict",
         "category": "case",
         "field": "lighting",
         "disposition": "audit_only",
-        "count": 54
+        "count": 63
       },
       {
         "kind": "spec_conflict",
@@ -1494806,7 +1492886,7 @@
         "category": "case",
         "field": "lighting",
         "disposition": "open",
-        "count": 16
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1494820,7 +1492900,7 @@
         "category": "case",
         "field": "max_cooler_height_mm",
         "disposition": "auto_resolved",
-        "count": 3
+        "count": 21
       },
       {
         "kind": "spec_conflict",
@@ -1494834,7 +1492914,7 @@
         "category": "case",
         "field": "max_cooler_height_mm",
         "disposition": "open",
-        "count": 22
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1494855,7 +1492935,7 @@
         "category": "case",
         "field": "mb_form_factors",
         "disposition": "audit_only",
-        "count": 111
+        "count": 123
       },
       {
         "kind": "spec_conflict",
@@ -1494876,7 +1492956,7 @@
         "category": "case",
         "field": "mb_form_factors",
         "disposition": "open",
-        "count": 13
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1494953,7 +1493033,7 @@
         "category": "case",
         "field": "side_panel",
         "disposition": "audit_only",
-        "count": 68
+        "count": 77
       },
       {
         "kind": "spec_conflict",
@@ -1494967,14 +1493047,14 @@
         "category": "case",
         "field": "side_panel",
         "disposition": "open",
-        "count": 15
+        "count": 6
       },
       {
         "kind": "spec_conflict",
         "category": "case",
         "field": "type",
         "disposition": "audit_only",
-        "count": 43
+        "count": 47
       },
       {
         "kind": "spec_conflict",
@@ -1494988,7 +1493068,7 @@
         "category": "case",
         "field": "type",
         "disposition": "open",
-        "count": 18
+        "count": 14
       },
       {
         "kind": "spec_conflict",
@@ -1495030,7 +1493110,7 @@
         "category": "case_fan",
         "field": "color",
         "disposition": "audit_only",
-        "count": 5
+        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1495044,7 +1493124,7 @@
         "category": "case_fan",
         "field": "color",
         "disposition": "open",
-        "count": 15
+        "count": 12
       },
       {
         "kind": "spec_conflict",
@@ -1495065,7 +1493145,7 @@
         "category": "case_fan",
         "field": "led",
         "disposition": "audit_only",
-        "count": 75
+        "count": 87
       },
       {
         "kind": "spec_conflict",
@@ -1495086,7 +1493166,7 @@
         "category": "case_fan",
         "field": "led",
         "disposition": "open",
-        "count": 14
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1495212,7 +1493292,7 @@
         "category": "cooler_air",
         "field": "color",
         "disposition": "audit_only",
-        "count": 3
+        "count": 11
       },
       {
         "kind": "spec_conflict",
@@ -1495226,7 +1493306,7 @@
         "category": "cooler_air",
         "field": "color",
         "disposition": "open",
-        "count": 10
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1495372,15 +1493452,15 @@
         "kind": "spec_conflict",
         "category": "cooler_air",
         "field": "sockets",
-        "disposition": "dismissed",
-        "count": 8
+        "disposition": "audit_only",
+        "count": 13
       },
       {
         "kind": "spec_conflict",
         "category": "cooler_air",
         "field": "sockets",
-        "disposition": "open",
-        "count": 13
+        "disposition": "dismissed",
+        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1495540,6 +1493620,13 @@
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "part_numbers",
+        "disposition": "audit_only",
+        "count": 22
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "cpu",
+        "field": "part_numbers",
         "disposition": "dismissed",
         "count": 14
       },
@@ -1495555,7 +1493642,7 @@
         "category": "cpu",
         "field": "part_numbers",
         "disposition": "open",
-        "count": 23
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1495715,15 +1493802,15 @@
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "manufacturer",
-        "disposition": "fixed",
-        "count": 1
+        "disposition": "audit_only",
+        "count": 12
       },
       {
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "manufacturer",
-        "disposition": "open",
-        "count": 12
+        "disposition": "fixed",
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1495800,7 +1493887,7 @@
         "category": "gpu",
         "field": "part_numbers",
         "disposition": "audit_only",
-        "count": 24
+        "count": 26
       },
       {
         "kind": "spec_conflict",
@@ -1495814,7 +1493901,7 @@
         "category": "gpu",
         "field": "part_numbers",
         "disposition": "open",
-        "count": 3
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1495849,7 +1493936,7 @@
         "category": "memory",
         "field": "color",
         "disposition": "audit_only",
-        "count": 14
+        "count": 21
       },
       {
         "kind": "spec_conflict",
@@ -1495857,13 +1493944,6 @@
         "field": "color",
         "disposition": "dismissed",
         "count": 4
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "memory",
-        "field": "color",
-        "disposition": "open",
-        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1495877,7 +1493957,7 @@
         "category": "memory",
         "field": "lighting",
         "disposition": "audit_only",
-        "count": 85
+        "count": 86
       },
       {
         "kind": "spec_conflict",
@@ -1495891,14 +1493971,14 @@
         "category": "memory",
         "field": "lighting",
         "disposition": "open",
-        "count": 3
+        "count": 2
       },
       {
         "kind": "spec_conflict",
         "category": "memory",
         "field": "model",
         "disposition": "audit_only",
-        "count": 222
+        "count": 281
       },
       {
         "kind": "spec_conflict",
@@ -1495912,7 +1493992,7 @@
         "category": "memory",
         "field": "model",
         "disposition": "open",
-        "count": 66
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1496045,7 +1494125,7 @@
         "category": "motherboard",
         "field": "bluetooth",
         "disposition": "open",
-        "count": 6
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1496072,6 +1494152,13 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "color",
+        "disposition": "audit_only",
+        "count": 21
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "motherboard",
+        "field": "color",
         "disposition": "dismissed",
         "count": 1
       },
@@ -1496080,21 +1494167,28 @@
         "category": "motherboard",
         "field": "color",
         "disposition": "open",
-        "count": 40
+        "count": 19
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "motherboard",
+        "field": "cpu_support",
+        "disposition": "audit_only",
+        "count": 12
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "cpu_support",
         "disposition": "open",
-        "count": 14
+        "count": 2
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "audit_only",
-        "count": 94
+        "count": 102
       },
       {
         "kind": "spec_conflict",
@@ -1496108,14 +1494202,14 @@
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "open",
-        "count": 19
+        "count": 11
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "expansion_slots",
         "disposition": "audit_only",
-        "count": 87
+        "count": 98
       },
       {
         "kind": "spec_conflict",
@@ -1496129,14 +1494223,14 @@
         "category": "motherboard",
         "field": "expansion_slots",
         "disposition": "open",
-        "count": 12
+        "count": 1
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "form_factor",
         "disposition": "audit_only",
-        "count": 8
+        "count": 24
       },
       {
         "kind": "spec_conflict",
@@ -1496150,7 +1494244,7 @@
         "category": "motherboard",
         "field": "form_factor",
         "disposition": "open",
-        "count": 18
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1496191,8 +1494285,15 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "memory_max_gb",
+        "disposition": "fixed",
+        "count": 15
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "motherboard",
+        "field": "memory_max_gb",
         "disposition": "open",
-        "count": 34
+        "count": 19
       },
       {
         "kind": "spec_conflict",
@@ -1496269,7 +1494370,7 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "audit_only",
-        "count": 24
+        "count": 81
       },
       {
         "kind": "spec_conflict",
@@ -1496283,14 +1494384,14 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "open",
-        "count": 93
+        "count": 36
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "part_numbers",
         "disposition": "audit_only",
-        "count": 65
+        "count": 73
       },
       {
         "kind": "spec_conflict",
@@ -1496304,7 +1494405,7 @@
         "category": "motherboard",
         "field": "part_numbers",
         "disposition": "open",
-        "count": 11
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1496353,7 +1494454,7 @@
         "category": "motherboard",
         "field": "socket",
         "disposition": "audit_only",
-        "count": 4
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1496367,21 +1494468,21 @@
         "category": "motherboard",
         "field": "socket",
         "disposition": "open",
-        "count": 3
+        "count": 1
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "storage_interface",
         "disposition": "audit_only",
-        "count": 19
+        "count": 32
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "storage_interface",
         "disposition": "open",
-        "count": 29
+        "count": 16
       },
       {
         "kind": "spec_conflict",
@@ -1496395,7 +1494496,7 @@
         "category": "motherboard",
         "field": "usb_ports",
         "disposition": "audit_only",
-        "count": 234
+        "count": 276
       },
       {
         "kind": "spec_conflict",
@@ -1496409,7 +1494510,7 @@
         "category": "motherboard",
         "field": "usb_ports",
         "disposition": "open",
-        "count": 49
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1496444,7 +1494545,7 @@
         "category": "psu",
         "field": "color",
         "disposition": "audit_only",
-        "count": 1
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1496458,7 +1494559,7 @@
         "category": "psu",
         "field": "color",
         "disposition": "open",
-        "count": 7
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1496493,7 +1494594,7 @@
         "category": "psu",
         "field": "model",
         "disposition": "audit_only",
-        "count": 90
+        "count": 98
       },
       {
         "kind": "spec_conflict",
@@ -1496507,7 +1494608,7 @@
         "category": "psu",
         "field": "model",
         "disposition": "open",
-        "count": 14
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1496611,6 +1494712,13 @@
         "kind": "spec_conflict",
         "category": "storage",
         "field": "cache_mb",
+        "disposition": "audit_only",
+        "count": 1
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "storage",
+        "field": "cache_mb",
         "disposition": "dismissed",
         "count": 4
       },
@@ -1496620,13 +1494728,6 @@
         "field": "cache_mb",
         "disposition": "fixed",
         "count": 2
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "storage",
-        "field": "cache_mb",
-        "disposition": "open",
-        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1496689,7 +1494790,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "audit_only",
-        "count": 233
+        "count": 243
       },
       {
         "kind": "spec_conflict",
@@ -1496710,7 +1494811,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "open",
-        "count": 18
+        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1496724,7 +1494825,7 @@
         "category": "storage",
         "field": "model",
         "disposition": "audit_only",
-        "count": 171
+        "count": 194
       },
       {
         "kind": "spec_conflict",
@@ -1496738,7 +1494839,7 @@
         "category": "storage",
         "field": "model",
         "disposition": "open",
-        "count": 26
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1496780,7 +1494881,7 @@
         "category": "storage",
         "field": "series",
         "disposition": "audit_only",
-        "count": 60
+        "count": 90
       },
       {
         "kind": "spec_conflict",
@@ -1496794,7 +1494895,7 @@
         "category": "storage",
         "field": "series",
         "disposition": "open",
-        "count": 34
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1496927,16 +1495028,16 @@
       {
         "category": "aio",
         "field": "color",
-        "decisions": 8,
+        "decisions": 4,
         "applicable": 233,
-        "per_1000": 34.33
+        "per_1000": 17.17
       },
       {
         "category": "aio",
         "field": "fan_rpm_max",
-        "decisions": 5,
+        "decisions": 3,
         "applicable": 233,
-        "per_1000": 21.46
+        "per_1000": 12.88
       },
       {
         "category": "aio",
@@ -1496948,9 +1495049,9 @@
       {
         "category": "aio",
         "field": "lighting",
-        "decisions": 6,
+        "decisions": 4,
         "applicable": 233,
-        "per_1000": 25.75
+        "per_1000": 17.17
       },
       {
         "category": "aio",
@@ -1496974,18 +1495075,11 @@
         "per_1000": 4.29
       },
       {
-        "category": "aio",
-        "field": "sockets",
-        "decisions": 7,
-        "applicable": 233,
-        "per_1000": 30.04
-      },
-      {
         "category": "case",
         "field": "color",
-        "decisions": 16,
+        "decisions": 13,
         "applicable": 601,
-        "per_1000": 26.62
+        "per_1000": 21.63
       },
       {
         "category": "case",
@@ -1497018,44 +1495112,37 @@
       {
         "category": "case",
         "field": "fan_front",
-        "decisions": 10,
+        "decisions": 2,
         "applicable": 601,
-        "per_1000": 16.64
+        "per_1000": 3.33
       },
       {
         "category": "case",
         "field": "fan_rear",
-        "decisions": 3,
+        "decisions": 1,
         "applicable": 601,
-        "per_1000": 4.99
-      },
-      {
-        "category": "case",
-        "field": "fan_top",
-        "decisions": 11,
-        "applicable": 601,
-        "per_1000": 18.3
+        "per_1000": 1.66
       },
       {
         "category": "case",
         "field": "front_usb",
+        "decisions": 2,
+        "applicable": 601,
+        "per_1000": 3.33
+      },
+      {
+        "category": "case",
+        "field": "lighting",
         "decisions": 7,
         "applicable": 601,
         "per_1000": 11.65
       },
       {
         "category": "case",
-        "field": "lighting",
-        "decisions": 15,
-        "applicable": 601,
-        "per_1000": 24.96
-      },
-      {
-        "category": "case",
         "field": "max_cooler_height_mm",
-        "decisions": 22,
+        "decisions": 4,
         "applicable": 601,
-        "per_1000": 36.61
+        "per_1000": 6.66
       },
       {
         "category": "case",
@@ -1497067,9 +1495154,9 @@
       {
         "category": "case",
         "field": "mb_form_factors",
-        "decisions": 12,
+        "decisions": 1,
         "applicable": 601,
-        "per_1000": 19.97
+        "per_1000": 1.66
       },
       {
         "category": "case",
@@ -1497088,16 +1495175,16 @@
       {
         "category": "case",
         "field": "side_panel",
-        "decisions": 15,
+        "decisions": 6,
         "applicable": 601,
-        "per_1000": 24.96
+        "per_1000": 9.98
       },
       {
         "category": "case",
         "field": "type",
-        "decisions": 17,
+        "decisions": 14,
         "applicable": 601,
-        "per_1000": 28.29
+        "per_1000": 23.29
       },
       {
         "category": "case",
@@ -1497109,9 +1495196,9 @@
       {
         "category": "case_fan",
         "field": "color",
-        "decisions": 15,
+        "decisions": 12,
         "applicable": 458,
-        "per_1000": 32.75
+        "per_1000": 26.2
       },
       {
         "category": "case_fan",
@@ -1497123,9 +1495210,9 @@
       {
         "category": "case_fan",
         "field": "led",
-        "decisions": 14,
+        "decisions": 2,
         "applicable": 458,
-        "per_1000": 30.57
+        "per_1000": 4.37
       },
       {
         "category": "case_fan",
@@ -1497158,9 +1495245,9 @@
       {
         "category": "cooler_air",
         "field": "color",
-        "decisions": 10,
+        "decisions": 2,
         "applicable": 237,
-        "per_1000": 42.19
+        "per_1000": 8.44
       },
       {
         "category": "cooler_air",
@@ -1497196,13 +1495283,6 @@
         "decisions": 3,
         "applicable": 237,
         "per_1000": 12.66
-      },
-      {
-        "category": "cooler_air",
-        "field": "sockets",
-        "decisions": 13,
-        "applicable": 237,
-        "per_1000": 54.85
       },
       {
         "category": "cooler_air",
@@ -1497263,9 +1495343,9 @@
       {
         "category": "cpu",
         "field": "part_numbers",
-        "decisions": 16,
+        "decisions": 1,
         "applicable": 211,
-        "per_1000": 75.83
+        "per_1000": 4.74
       },
       {
         "category": "cpu",
@@ -1497339,13 +1495419,6 @@
       },
       {
         "category": "gpu",
-        "field": "manufacturer",
-        "decisions": 12,
-        "applicable": 254,
-        "per_1000": 47.24
-      },
-      {
-        "category": "gpu",
         "field": "max_displays",
         "decisions": 5,
         "applicable": 254,
@@ -1497375,9 +1495448,9 @@
       {
         "category": "gpu",
         "field": "part_numbers",
-        "decisions": 3,
+        "decisions": 1,
         "applicable": 254,
-        "per_1000": 11.81
+        "per_1000": 3.94
       },
       {
         "category": "gpu",
@@ -1497395,24 +1495468,17 @@
       },
       {
         "category": "memory",
-        "field": "color",
-        "decisions": 7,
-        "applicable": 383,
-        "per_1000": 18.28
-      },
-      {
-        "category": "memory",
         "field": "lighting",
-        "decisions": 3,
+        "decisions": 2,
         "applicable": 383,
-        "per_1000": 7.83
+        "per_1000": 5.22
       },
       {
         "category": "memory",
         "field": "model",
-        "decisions": 65,
+        "decisions": 7,
         "applicable": 383,
-        "per_1000": 169.71
+        "per_1000": 18.28
       },
       {
         "category": "memory",
@@ -1497445,9 +1495511,9 @@
       {
         "category": "motherboard",
         "field": "bluetooth",
-        "decisions": 4,
+        "decisions": 1,
         "applicable": 598,
-        "per_1000": 6.69
+        "per_1000": 1.67
       },
       {
         "category": "motherboard",
@@ -1497459,37 +1495525,37 @@
       {
         "category": "motherboard",
         "field": "color",
-        "decisions": 39,
+        "decisions": 19,
         "applicable": 598,
-        "per_1000": 65.22
+        "per_1000": 31.77
       },
       {
         "category": "motherboard",
         "field": "cpu_support",
-        "decisions": 14,
+        "decisions": 2,
         "applicable": 598,
-        "per_1000": 23.41
+        "per_1000": 3.34
       },
       {
         "category": "motherboard",
         "field": "ethernet",
-        "decisions": 16,
+        "decisions": 11,
         "applicable": 598,
-        "per_1000": 26.76
+        "per_1000": 18.39
       },
       {
         "category": "motherboard",
         "field": "expansion_slots",
-        "decisions": 12,
+        "decisions": 1,
         "applicable": 598,
-        "per_1000": 20.07
+        "per_1000": 1.67
       },
       {
         "category": "motherboard",
         "field": "form_factor",
-        "decisions": 18,
+        "decisions": 2,
         "applicable": 598,
-        "per_1000": 30.1
+        "per_1000": 3.34
       },
       {
         "category": "motherboard",
@@ -1497508,9 +1495574,9 @@
       {
         "category": "motherboard",
         "field": "memory_max_gb",
-        "decisions": 34,
+        "decisions": 19,
         "applicable": 598,
-        "per_1000": 56.86
+        "per_1000": 31.77
       },
       {
         "category": "motherboard",
@@ -1497543,16 +1495609,16 @@
       {
         "category": "motherboard",
         "field": "onboard_video",
-        "decisions": 76,
+        "decisions": 33,
         "applicable": 598,
-        "per_1000": 127.09
+        "per_1000": 55.18
       },
       {
         "category": "motherboard",
         "field": "part_numbers",
-        "decisions": 11,
+        "decisions": 3,
         "applicable": 598,
-        "per_1000": 18.39
+        "per_1000": 5.02
       },
       {
         "category": "motherboard",
@@ -1497571,23 +1495637,23 @@
       {
         "category": "motherboard",
         "field": "socket",
-        "decisions": 3,
+        "decisions": 1,
         "applicable": 598,
-        "per_1000": 5.02
+        "per_1000": 1.67
       },
       {
         "category": "motherboard",
         "field": "storage_interface",
-        "decisions": 28,
+        "decisions": 16,
         "applicable": 598,
-        "per_1000": 46.82
+        "per_1000": 26.76
       },
       {
         "category": "motherboard",
         "field": "usb_ports",
-        "decisions": 47,
+        "decisions": 4,
         "applicable": 598,
-        "per_1000": 78.6
+        "per_1000": 6.69
       },
       {
         "category": "motherboard",
@@ -1497599,9 +1495665,9 @@
       {
         "category": "psu",
         "field": "color",
-        "decisions": 7,
+        "decisions": 4,
         "applicable": 306,
-        "per_1000": 22.88
+        "per_1000": 13.07
       },
       {
         "category": "psu",
@@ -1497613,9 +1495679,9 @@
       {
         "category": "psu",
         "field": "model",
-        "decisions": 14,
+        "decisions": 6,
         "applicable": 306,
-        "per_1000": 45.75
+        "per_1000": 19.61
       },
       {
         "category": "psu",
@@ -1497647,13 +1495713,6 @@
       },
       {
         "category": "storage",
-        "field": "cache_mb",
-        "decisions": 1,
-        "applicable": 258,
-        "per_1000": 3.88
-      },
-      {
-        "category": "storage",
         "field": "capacity_gb",
         "decisions": 1,
         "applicable": 258,
@@ -1497676,16 +1495735,16 @@
       {
         "category": "storage",
         "field": "interface",
-        "decisions": 13,
+        "decisions": 7,
         "applicable": 258,
-        "per_1000": 50.39
+        "per_1000": 27.13
       },
       {
         "category": "storage",
         "field": "model",
-        "decisions": 25,
+        "decisions": 3,
         "applicable": 258,
-        "per_1000": 96.9
+        "per_1000": 11.63
       },
       {
         "category": "storage",
@@ -1497704,9 +1495763,9 @@
       {
         "category": "storage",
         "field": "series",
-        "decisions": 30,
+        "decisions": 4,
         "applicable": 258,
-        "per_1000": 116.28
+        "per_1000": 15.5
       },
       {
         "category": "storage",
@@ -1497726,7 +1495785,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T17:28:39.750846+00:00",
+      "previous_generated_at": "2026-12-09T17:37:09.181583+00:00",
       "families": [
         {
           "category": "aio",
@@ -1497734,16 +1495793,16 @@
           "applicable": 233,
           "audited": 0,
           "counts": {
-            "open": 8,
+            "open": 4,
             "new": 0,
-            "recurring": 8,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 34.33,
+            "open": 17.17,
             "new": 0.0,
-            "recurring": 34.33,
+            "recurring": 17.17,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497754,16 +1495813,16 @@
           "applicable": 233,
           "audited": 0,
           "counts": {
-            "open": 5,
+            "open": 3,
             "new": 0,
-            "recurring": 5,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 21.46,
+            "open": 12.88,
             "new": 0.0,
-            "recurring": 21.46,
+            "recurring": 12.88,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497794,16 +1495853,16 @@
           "applicable": 233,
           "audited": 0,
           "counts": {
-            "open": 6,
+            "open": 4,
             "new": 0,
-            "recurring": 6,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 25.75,
+            "open": 17.17,
             "new": 0.0,
-            "recurring": 25.75,
+            "recurring": 17.17,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497869,41 +1495928,21 @@
           }
         },
         {
-          "category": "aio",
-          "field": "sockets",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 7,
-            "new": 0,
-            "recurring": 7,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 30.04,
-            "new": 0.0,
-            "recurring": 30.04,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
           "category": "case",
           "field": "color",
           "applicable": 601,
           "audited": 0,
           "counts": {
-            "open": 16,
+            "open": 13,
             "new": 0,
-            "recurring": 16,
+            "recurring": 13,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 26.62,
+            "open": 21.63,
             "new": 0.0,
-            "recurring": 26.62,
+            "recurring": 21.63,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497994,16 +1496033,16 @@
           "applicable": 601,
           "audited": 0,
           "counts": {
-            "open": 10,
+            "open": 2,
             "new": 0,
-            "recurring": 10,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 16.64,
+            "open": 3.33,
             "new": 0.0,
-            "recurring": 16.64,
+            "recurring": 3.33,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498014,36 +1496053,16 @@
           "applicable": 601,
           "audited": 0,
           "counts": {
-            "open": 3,
+            "open": 1,
             "new": 0,
-            "recurring": 3,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.99,
+            "open": 1.66,
             "new": 0.0,
-            "recurring": 4.99,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case",
-          "field": "fan_top",
-          "applicable": 601,
-          "audited": 0,
-          "counts": {
-            "open": 11,
-            "new": 0,
-            "recurring": 11,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 18.3,
-            "new": 0.0,
-            "recurring": 18.3,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498051,6 +1496070,26 @@
         {
           "category": "case",
           "field": "front_usb",
+          "applicable": 601,
+          "audited": 0,
+          "counts": {
+            "open": 2,
+            "new": 0,
+            "recurring": 2,
+            "reopened": 0,
+            "newly_unknown": 0
+          },
+          "per_1000": {
+            "open": 3.33,
+            "new": 0.0,
+            "recurring": 3.33,
+            "reopened": 0.0,
+            "newly_unknown": 0.0
+          }
+        },
+        {
+          "category": "case",
+          "field": "lighting",
           "applicable": 601,
           "audited": 0,
           "counts": {
@@ -1498070,40 +1496109,20 @@
         },
         {
           "category": "case",
-          "field": "lighting",
-          "applicable": 601,
-          "audited": 0,
-          "counts": {
-            "open": 15,
-            "new": 0,
-            "recurring": 15,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 24.96,
-            "new": 0.0,
-            "recurring": 24.96,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case",
           "field": "max_cooler_height_mm",
           "applicable": 601,
           "audited": 2,
           "counts": {
-            "open": 22,
+            "open": 4,
             "new": 0,
-            "recurring": 22,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 36.61,
+            "open": 6.66,
             "new": 0.0,
-            "recurring": 36.61,
+            "recurring": 6.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498134,16 +1496153,16 @@
           "applicable": 601,
           "audited": 0,
           "counts": {
-            "open": 12,
+            "open": 1,
             "new": 0,
-            "recurring": 12,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 19.97,
+            "open": 1.66,
             "new": 0.0,
-            "recurring": 19.97,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498194,16 +1496213,16 @@
           "applicable": 601,
           "audited": 0,
           "counts": {
-            "open": 15,
+            "open": 6,
             "new": 0,
-            "recurring": 15,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 24.96,
+            "open": 9.98,
             "new": 0.0,
-            "recurring": 24.96,
+            "recurring": 9.98,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498214,16 +1496233,16 @@
           "applicable": 601,
           "audited": 0,
           "counts": {
-            "open": 17,
+            "open": 14,
             "new": 0,
-            "recurring": 17,
+            "recurring": 14,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 28.29,
+            "open": 23.29,
             "new": 0.0,
-            "recurring": 28.29,
+            "recurring": 23.29,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498254,16 +1496273,16 @@
           "applicable": 458,
           "audited": 0,
           "counts": {
-            "open": 15,
+            "open": 12,
             "new": 0,
-            "recurring": 15,
+            "recurring": 12,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 32.75,
+            "open": 26.2,
             "new": 0.0,
-            "recurring": 32.75,
+            "recurring": 26.2,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498294,16 +1496313,16 @@
           "applicable": 458,
           "audited": 0,
           "counts": {
-            "open": 14,
+            "open": 2,
             "new": 0,
-            "recurring": 14,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 30.57,
+            "open": 4.37,
             "new": 0.0,
-            "recurring": 30.57,
+            "recurring": 4.37,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498394,16 +1496413,16 @@
           "applicable": 237,
           "audited": 0,
           "counts": {
-            "open": 10,
+            "open": 2,
             "new": 0,
-            "recurring": 10,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 42.19,
+            "open": 8.44,
             "new": 0.0,
-            "recurring": 42.19,
+            "recurring": 8.44,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498504,26 +1496523,6 @@
             "open": 12.66,
             "new": 0.0,
             "recurring": 12.66,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cooler_air",
-          "field": "sockets",
-          "applicable": 237,
-          "audited": 0,
-          "counts": {
-            "open": 13,
-            "new": 0,
-            "recurring": 13,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 54.85,
-            "new": 0.0,
-            "recurring": 54.85,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498694,16 +1496693,16 @@
           "applicable": 211,
           "audited": 0,
           "counts": {
-            "open": 16,
+            "open": 1,
             "new": 0,
-            "recurring": 16,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 75.83,
+            "open": 4.74,
             "new": 0.0,
-            "recurring": 75.83,
+            "recurring": 4.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1498910,26 +1496909,6 @@
         },
         {
           "category": "gpu",
-          "field": "manufacturer",
-          "applicable": 254,
-          "audited": 0,
-          "counts": {
-            "open": 12,
-            "new": 0,
-            "recurring": 12,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 47.24,
-            "new": 0.0,
-            "recurring": 47.24,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
           "field": "max_displays",
           "applicable": 254,
           "audited": 0,
@@ -1499014,16 +1496993,16 @@
           "applicable": 254,
           "audited": 0,
           "counts": {
-            "open": 3,
+            "open": 1,
             "new": 0,
-            "recurring": 3,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 11.81,
+            "open": 3.94,
             "new": 0.0,
-            "recurring": 11.81,
+            "recurring": 3.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499070,7 +1497049,27 @@
         },
         {
           "category": "memory",
-          "field": "color",
+          "field": "lighting",
+          "applicable": 383,
+          "audited": 0,
+          "counts": {
+            "open": 2,
+            "new": 0,
+            "recurring": 2,
+            "reopened": 0,
+            "newly_unknown": 0
+          },
+          "per_1000": {
+            "open": 5.22,
+            "new": 0.0,
+            "recurring": 5.22,
+            "reopened": 0.0,
+            "newly_unknown": 0.0
+          }
+        },
+        {
+          "category": "memory",
+          "field": "model",
           "applicable": 383,
           "audited": 0,
           "counts": {
@@ -1499084,46 +1497083,6 @@
             "open": 18.28,
             "new": 0.0,
             "recurring": 18.28,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "memory",
-          "field": "lighting",
-          "applicable": 383,
-          "audited": 0,
-          "counts": {
-            "open": 3,
-            "new": 0,
-            "recurring": 3,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 7.83,
-            "new": 0.0,
-            "recurring": 7.83,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "memory",
-          "field": "model",
-          "applicable": 383,
-          "audited": 0,
-          "counts": {
-            "open": 65,
-            "new": 0,
-            "recurring": 65,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 169.71,
-            "new": 0.0,
-            "recurring": 169.71,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499214,16 +1497173,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 4,
+            "open": 1,
             "new": 0,
-            "recurring": 4,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 6.69,
+            "open": 1.67,
             "new": 0.0,
-            "recurring": 6.69,
+            "recurring": 1.67,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499254,16 +1497213,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 39,
+            "open": 19,
             "new": 0,
-            "recurring": 39,
+            "recurring": 19,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 65.22,
+            "open": 31.77,
             "new": 0.0,
-            "recurring": 65.22,
+            "recurring": 31.77,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499274,16 +1497233,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 14,
+            "open": 2,
             "new": 0,
-            "recurring": 14,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 23.41,
+            "open": 3.34,
             "new": 0.0,
-            "recurring": 23.41,
+            "recurring": 3.34,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499294,16 +1497253,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 16,
+            "open": 11,
             "new": 0,
-            "recurring": 16,
+            "recurring": 11,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 26.76,
+            "open": 18.39,
             "new": 0.0,
-            "recurring": 26.76,
+            "recurring": 18.39,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499314,16 +1497273,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 12,
+            "open": 1,
             "new": 0,
-            "recurring": 12,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 20.07,
+            "open": 1.67,
             "new": 0.0,
-            "recurring": 20.07,
+            "recurring": 1.67,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499334,16 +1497293,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 18,
+            "open": 2,
             "new": 0,
-            "recurring": 18,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 30.1,
+            "open": 3.34,
             "new": 0.0,
-            "recurring": 30.1,
+            "recurring": 3.34,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499394,16 +1497353,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 34,
+            "open": 19,
             "new": 0,
-            "recurring": 34,
+            "recurring": 19,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 56.86,
+            "open": 31.77,
             "new": 0.0,
-            "recurring": 56.86,
+            "recurring": 31.77,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499494,16 +1497453,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 76,
+            "open": 33,
             "new": 0,
-            "recurring": 76,
+            "recurring": 33,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 127.09,
+            "open": 55.18,
             "new": 0.0,
-            "recurring": 127.09,
+            "recurring": 55.18,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499514,16 +1497473,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 11,
+            "open": 3,
             "new": 0,
-            "recurring": 11,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 18.39,
+            "open": 5.02,
             "new": 0.0,
-            "recurring": 18.39,
+            "recurring": 5.02,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499574,16 +1497533,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 3,
+            "open": 1,
             "new": 0,
-            "recurring": 3,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 5.02,
+            "open": 1.67,
             "new": 0.0,
-            "recurring": 5.02,
+            "recurring": 1.67,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499594,16 +1497553,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 28,
+            "open": 16,
             "new": 0,
-            "recurring": 28,
+            "recurring": 16,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 46.82,
+            "open": 26.76,
             "new": 0.0,
-            "recurring": 46.82,
+            "recurring": 26.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499614,16 +1497573,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 47,
+            "open": 4,
             "new": 0,
-            "recurring": 47,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 78.6,
+            "open": 6.69,
             "new": 0.0,
-            "recurring": 78.6,
+            "recurring": 6.69,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499654,16 +1497613,16 @@
           "applicable": 306,
           "audited": 0,
           "counts": {
-            "open": 7,
+            "open": 4,
             "new": 0,
-            "recurring": 7,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 22.88,
+            "open": 13.07,
             "new": 0.0,
-            "recurring": 22.88,
+            "recurring": 13.07,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499694,16 +1497653,16 @@
           "applicable": 306,
           "audited": 0,
           "counts": {
-            "open": 14,
+            "open": 6,
             "new": 0,
-            "recurring": 14,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 45.75,
+            "open": 19.61,
             "new": 0.0,
-            "recurring": 45.75,
+            "recurring": 19.61,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499790,26 +1497749,6 @@
         },
         {
           "category": "storage",
-          "field": "cache_mb",
-          "applicable": 258,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 3.88,
-            "new": 0.0,
-            "recurring": 3.88,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "storage",
           "field": "capacity_gb",
           "applicable": 258,
           "audited": 0,
@@ -1499874,16 +1497813,16 @@
           "applicable": 258,
           "audited": 0,
           "counts": {
-            "open": 13,
+            "open": 7,
             "new": 0,
-            "recurring": 13,
+            "recurring": 7,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 50.39,
+            "open": 27.13,
             "new": 0.0,
-            "recurring": 50.39,
+            "recurring": 27.13,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499894,16 +1497833,16 @@
           "applicable": 258,
           "audited": 0,
           "counts": {
-            "open": 25,
+            "open": 3,
             "new": 0,
-            "recurring": 25,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 96.9,
+            "open": 11.63,
             "new": 0.0,
-            "recurring": 96.9,
+            "recurring": 11.63,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499954,16 +1497893,16 @@
           "applicable": 258,
           "audited": 0,
           "counts": {
-            "open": 30,
+            "open": 4,
             "new": 0,
-            "recurring": 30,
+            "recurring": 4,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 116.28,
+            "open": 15.5,
             "new": 0.0,
-            "recurring": 116.28,
+            "recurring": 15.5,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }

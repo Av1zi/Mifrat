@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-09T17:40:20+00:00",
+ "generated_at": "2026-12-09T18:36:37+00:00",
  "night": "2026-12-09",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.4,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 1.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.8,
+   "seconds": 3.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 7.9,
+   "seconds": 7.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 33.1,
+   "seconds": 34.1,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 1,
-   "detail": "...s ['dp_outputs', 'hdmi_outputs', 'interface']: [{'DisplayPort': 2}, {'HDMI': 2}, 'PCIe 5.0 x16'])\n  [fail] override model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb changes no output on model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb (fields ['dp_outputs', 'hdmi_outputs', 'interface']: [{'DisplayPort': 2}, {'HDMI': 2}, 'PCIe 5.0 x16'])\n  [fail] override model:cpu:14600kf-tray changes no output on manual:cpu:1pc-199732-tms-c14600kft-yahav-8755 (fields ['part_numbers']: [['CM8071504821014']])\n  [fail] override model:cpu:14600kf-tray-2 changes no output on manual:cpu:1pc-199732-tms-c14600kft-yahav-8755 (fields ['part_numbers']: [['CM8071504821014']])\n  [fail] override model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb changes no output on model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb (fields ['dp_outputs', 'hdmi_outputs']: [{'DisplayPort': 3}, {'HDMI': 2}])\n  [fail] override model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb changes no output on model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb (fields ['dp_outputs', 'hdmi_outputs']: [{'DisplayPort': 2}, {'HDMI': 2}])\n  [fail] qa_dismissed keys with no case: 24 > budget 10\n[check-ledgers] 7 failure(s)"
+   "detail": "...tx-tuf-12gb (fields ['dp_outputs', 'hdmi_outputs']: [{'DisplayPort': 3}, {'HDMI': 2}])\n  [fail] override model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb changes no output on model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb (fields ['dp_outputs', 'hdmi_outputs']: [{'DisplayPort': 2}, {'HDMI': 2}])\n  [fail] override model:motherboard:a-b760m-csm-prime-microatx changes no output on model:motherboard:a-b760m-csm-prime-microatx (fields ['memory_max_gb']: [256])\n  [fail] override model:motherboard:b650-gaming-tuf-wifi-atx changes no output on model:motherboard:b650-gaming-tuf-wifi-atx (fields ['memory_max_gb']: [256])\n  [fail] override model:motherboard:b650m-gaming-tuf-wifi-microatx changes no output on model:motherboard:b650m-gaming-tuf-wifi-microatx (fields ['memory_max_gb']: [256])\n  [fail] override model:motherboard:b850m-gaming-tuf-microatx changes no output on model:motherboard:b850m-gaming-tuf-microatx (fields ['memory_max_gb']: [256])\n  [fail] override model:motherboard:p-prime-wifi-x670-atx changes no output on model:motherboard:p-prime-wifi-x670-atx (fields ['memory_max_gb']: [256])\n  [fail] qa_dismissed keys with no case: 24 > budget 10\n[check-ledgers] 12 failure(s)"
   },
   {
    "name": "backtest",
