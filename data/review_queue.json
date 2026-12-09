@@ -67,6 +67,17 @@
   },
   {
     "score": 92,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000514",
+    "listing_b": "tms:100-000000589",
+    "title_a": "AMD Ryzen 9 7950X AM5 Tray",
+    "title_b": "AMD Ryzen 9 7900X AM5 Tray",
+    "match_text_a": "100-000000514 AMD Ryzen 9 7950X AM5 Tray",
+    "match_text_b": "100-000000589 AMD Ryzen 9 7900X AM5 Tray"
+  },
+  {
+    "score": 92,
     "category": "gpu",
     "brand": "XFX",
     "listing_a": "1pc:221526",
@@ -124,6 +135,17 @@
     "score": 90,
     "category": "cpu",
     "brand": "AMD",
+    "listing_a": "1pc:187970",
+    "listing_b": "tms:100-000000514",
+    "title_a": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
+    "title_b": "AMD Ryzen 9 7950X AM5 Tray",
+    "match_text_a": "100-000000719 AMD Ryzen 9 9950X3D AM5 Tray",
+    "match_text_b": "100-000000514 AMD Ryzen 9 7950X AM5 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
     "listing_a": "1pc:223610",
     "listing_b": "tms:100-000000158",
     "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
@@ -152,6 +174,28 @@
     "title_b": "AMD Ryzen 5 5500F AM4 Tray",
     "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
     "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000514",
+    "listing_b": "tms:100-000000719",
+    "title_a": "AMD Ryzen 9 7950X AM5 Tray",
+    "title_b": "AMD Ryzen 9 9950X3D AM5 Tray",
+    "match_text_a": "100-000000514 AMD Ryzen 9 7950X AM5 Tray",
+    "match_text_b": "100-000000719 AMD Ryzen 9 9950X3D AM5 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "AMD",
+    "listing_a": "tms:100-000000514",
+    "listing_b": "tms:100-000001277",
+    "title_a": "AMD Ryzen 9 7950X AM5 Tray",
+    "title_b": "AMD Ryzen 9 9950X AM5 Tray",
+    "match_text_a": "100-000000514 AMD Ryzen 9 7950X AM5 Tray",
+    "match_text_b": "100-000001277 AMD Ryzen 9 9950X AM5 Tray"
   },
   {
     "score": 90,
@@ -1314,29 +1358,6 @@
     "model_code": "240-cooler-cpu-liquid-symphony"
   },
   {
-    "kind": "identity_merge",
-    "category": "aio",
-    "product_id": "model:aio:240-coreliquid-e240-mag-240mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:169966",
-        "vendor": "1pc",
-        "vendor_sku": "169966",
-        "title": "קירור נוזלי MSI MAG CORELIQUID E240 בצבע לבן עם ראש משאבה ARGB בגודל 240 מ\"מ",
-        "price": 569
-      },
-      {
-        "listing_key": "yahav:10016",
-        "vendor": "yahav",
-        "vendor_sku": "10016",
-        "title": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E240 White 240mm ARGB Mystic Light 75.04CFM",
-        "price": 450
-      }
-    ],
-    "model_code": "240-coreliquid-e240-mag"
-  },
-  {
     "kind": "variant_conflict",
     "category": "aio",
     "product_id": "model:aio:240-omni-240mm-white",
@@ -1498,7 +1519,7 @@
         "vendor": "1pc",
         "vendor_sku": "192581",
         "title": "קירור נוזלי MSI MAG CORELIQUID A13 360 בצבע לבן",
-        "price": 530
+        "price": 378
       }
     ],
     "model_code": "360-a13-coreliquid-mag",
@@ -1515,7 +1536,7 @@
         "vendor": "1pc",
         "vendor_sku": "192580",
         "title": "קירור נוזלי MSI MAG CORELIQUID A13 360 ARGB",
-        "price": 413
+        "price": 363
       }
     ],
     "model_code": "360-a13-coreliquid-mag",
@@ -1980,70 +2001,6 @@
     ]
   },
   {
-    "kind": "identity_merge",
-    "category": "aio",
-    "product_id": "model:aio:coreliquid-e360-mag-360mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:163231",
-        "vendor": "1pc",
-        "vendor_sku": "163231",
-        "title": "קירור נוזלי לבן למעבד  MSI MAG CORELIQUID E360 WHITE",
-        "price": 732
-      },
-      {
-        "listing_key": "yahav:9643",
-        "vendor": "yahav",
-        "vendor_sku": "9643",
-        "title": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E360 White 360mm ARGB LGA1700 Mystic Light 78.4CFM",
-        "price": 650
-      }
-    ],
-    "model_code": "coreliquid-e360-mag"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:coreliquid-e360-mag-360mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:163231",
-        "vendor": "1pc",
-        "vendor_sku": "163231",
-        "title": "קירור נוזלי לבן למעבד  MSI MAG CORELIQUID E360 WHITE",
-        "price": 732
-      },
-      {
-        "listing_key": "yahav:9643",
-        "vendor": "yahav",
-        "vendor_sku": "9643",
-        "title": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E360 White 360mm ARGB LGA1700 Mystic Light 78.4CFM",
-        "price": 650
-      }
-    ],
-    "model_code": "coreliquid-e360-mag",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:coreliquid-e360-mag-360mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:151938",
-        "vendor": "1pc",
-        "vendor_sku": "151938",
-        "title": "קירור נוזלי למעבד MSI MAG CORELIQUID E360",
-        "price": 658
-      }
-    ],
-    "model_code": "coreliquid-e360-mag",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "variant_conflict",
     "category": "aio",
     "product_id": "model:aio:flux-pl360-360mm-black",
@@ -2269,7 +2226,7 @@
         "vendor": "1pc",
         "vendor_sku": "179942",
         "title": "מארז מחשב MSI MAG PANO 100R PZ WHITE",
-        "price": 604
+        "price": 545
       }
     ],
     "model_code": "100r-mag-pano-pz",
@@ -6457,6 +6414,44 @@
   {
     "kind": "variant_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:corei514600k-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "yahav:8753",
+        "vendor": "yahav",
+        "vendor_sku": "CM8071504821015",
+        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600K Turbo 5.3Ghz 24MB Cache Tray",
+        "price": 980
+      }
+    ],
+    "model_code": "14600k",
+    "manufacturer_pn": [
+      "CM8071504821015"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:14600k-tray-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:199729",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821015S RN43",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 904
+      }
+    ],
+    "model_code": "14600k",
+    "manufacturer_pn": [
+      "CM8071504821015SRN43"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:14600kf-tray",
     "vendor": "",
     "offers": [
@@ -7041,29 +7036,6 @@
       }
     ],
     "model_code": "7740x"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:7950x-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:127417",
-        "vendor": "1pc",
-        "vendor_sku": "100-000000514",
-        "title": "מעבד AMD Ryzen 9 7950X AM5 בצבע שחור",
-        "price": 2312
-      },
-      {
-        "listing_key": "tms:100-000000514",
-        "vendor": "tms",
-        "vendor_sku": "100-000000514",
-        "title": "AMD Ryzen 9 7950X AM5 Tray",
-        "price": 2192
-      }
-    ],
-    "model_code": "7950x"
   },
   {
     "kind": "identity_merge",
@@ -8427,7 +8399,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870MAORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870M AORUS ELITE WiFi7",
-        "price": 1316
+        "price": 1269
       },
       {
         "listing_key": "tms:GX870MAORUSELITEWIFI7",
@@ -8453,7 +8425,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870MAORUSELITEWIFI7I",
         "title": "לוח אם Gigabyte X870M AORUS ELITE WiFi7",
-        "price": 1316
+        "price": 1269
       },
       {
         "listing_key": "tms:GX870MAORUSELITEWIFI7I",
@@ -8665,7 +8637,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB760DS3H",
         "title": "לוח אם Gigabyte B760 DS3H",
-        "price": 675
+        "price": 651
       },
       {
         "listing_key": "tms:GB760DS3H",
@@ -8883,7 +8855,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB860ME",
         "title": "לוח אם Gigabyte B860M E",
-        "price": 486
+        "price": 460
       },
       {
         "listing_key": "tms:GB860ME",
@@ -8994,7 +8966,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLEWIFI7PLUS",
         "title": "לוח אם Gigabyte Z890 EAGLE WIFI7 PLUS",
-        "price": 1247
+        "price": 1225
       },
       {
         "listing_key": "tms:GZ890EAGLEWIFI7PLUS",
@@ -9020,7 +8992,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLEWIFI7",
         "title": "לוח אם Gigabyte Z890 EAGLE WiFi7",
-        "price": 1248
+        "price": 1227
       },
       {
         "listing_key": "tms:GZ890EAGLEWIFI7",
@@ -9046,7 +9018,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLEPLUS",
         "title": "לוח אם Gigabyte Z890 EAGLE PLUS",
-        "price": 1113
+        "price": 1095
       },
       {
         "listing_key": "tms:GZ890EAGLEPLUS",
@@ -10019,7 +9991,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1008
+        "price": 1002
       },
       {
         "listing_key": "tms:49353",
@@ -10068,7 +10040,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2436
+        "price": 2422
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -12478,6 +12450,27 @@
     "reason": "1pc:88496: no packaging stated: Box by default (retailer code C10700KB-A not read as packaging)",
     "packaging_basis": {
       "1pc:88496": "default"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:14600k-tray-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:199729",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821015S RN43",
+        "title": "מעבד Intel Core i5 14600K / 1700 Tray",
+        "price": 904
+      }
+    ],
+    "model_code": "14600k",
+    "resolved": false,
+    "reason": "1pc:199729: the title beats its own vendor attribute",
+    "packaging_basis": {
+      "1pc:199729": "title_over_attribute"
     }
   },
   {
@@ -15471,7 +15464,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSPRO",
         "title": "לוח אם Gigabyte X870E AORUS PRO",
-        "price": 1949
+        "price": 1899
       },
       {
         "listing_key": "tms:GX870EAORUSPRO",
@@ -15589,7 +15582,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSELITEWF7ICE",
         "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 ICE",
-        "price": 1110
+        "price": 1059
       },
       {
         "listing_key": "tms:GB850AORUSELITEWF7ICE",
@@ -15655,7 +15648,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSSTEALTHICE",
         "title": "לוח אם Gigabyte B850 AORUS STEALTH ICE",
-        "price": 1606
+        "price": 1561
       },
       {
         "listing_key": "tms:GB850AORUSSTEALTHICE",
@@ -15681,7 +15674,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSSTEALTH",
         "title": "לוח אם Gigabyte B850 AORUS STEALTH",
-        "price": 1517
+        "price": 1471
       },
       {
         "listing_key": "tms:GB850AORUSSTEALTH",
@@ -15740,7 +15733,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850MAORUSELTWF6E",
         "title": "לוח אם Gigabyte B850M AORUS ELITE WiFi6E",
-        "price": 1110
+        "price": 1085
       },
       {
         "listing_key": "tms:GB850MAORUSELTWF6E",
@@ -15766,7 +15759,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870AORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870 AORUS ELITE WIFI7 ICE",
-        "price": 1360
+        "price": 1291
       },
       {
         "listing_key": "tms:GX870AORUSELITEWIFI7",
@@ -15792,7 +15785,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870AORUSELITEWIFI",
         "title": "לוח אם Gigabyte X870 AORUS ELITE WIFI7",
-        "price": 1360
+        "price": 1338
       },
       {
         "listing_key": "tms:GX870AORUSELITEWIFI",
@@ -15818,7 +15811,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSELITEWIFI7I",
         "title": "לוח אם Gigabyte X870E AORUS ELITE WiFi7 ICE",
-        "price": 1436
+        "price": 1360
       },
       {
         "listing_key": "tms:GX870EAORUSELITEWIFI7I",
@@ -15844,7 +15837,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870E AORUS ELITE WIFI7",
-        "price": 1404
+        "price": 1360
       },
       {
         "listing_key": "tms:GX870EAORUSELITEWIFI7",
@@ -15877,7 +15870,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSMASTERX3DI",
         "title": "לוח אם Gigabyte X870E AORUS MASTER X3D ICE",
-        "price": 2592
+        "price": 2501
       },
       {
         "listing_key": "tms:GX870EAORUSMASTERX3DI",

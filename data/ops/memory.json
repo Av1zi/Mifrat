@@ -376,7 +376,7 @@
 "1pc:152792":"model:storage:iii-sata-vi550-2000gb-sata-25",
 "1pc:152793":"model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
 "1pc:152794":"model:storage:2-m-nvme-pcie-vi3000-2000gb-pciexpressgen3singleportx4lanes-m2",
-"1pc:152795":"mpn:storage:49367",
+"1pc:152795":"model:storage:internal-vi7000g-1000gb-nvme-m2",
 "1pc:152797":"model:storage:pcie4-vi5000-1000gb-pciexpressgen4singleportx4lanes-m2",
 "1pc:152798":"model:storage:s3-vi550-1000gb-sata-25",
 "1pc:152800":"model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
@@ -535,7 +535,7 @@
 "1pc:162817":"model:motherboard:h610i-miniitx",
 "1pc:162831":"model:case:4x120mm-c301g-fans-v2-black",
 "1pc:163190":"storage:msi:spatium-s270-480gb",
-"1pc:163231":"model:aio:coreliquid-e360-mag-360mm-white",
+"1pc:163231":"model:aio:coreliquid-e360-lga1700-light-mag-mystic-360mm-white",
 "1pc:163346":"model:case_fan:18npa-b2dn-coolermaster-fan-masterfan-mf120-mfw-s3-s3-120mm-rgb-black",
 "1pc:163357":"model:case:4x120mm-c301g-fans-v2-white",
 "1pc:163358":"model:case:black-coolermaster-kgnn-masterbox-mesh-s00-td300-td300-black",
@@ -647,7 +647,7 @@
 "1pc:169950":"model:case:3-e3-mesh-mid-talos-tower-wh-white",
 "1pc:169955":"model:case:4-aura-gc2-v2",
 "1pc:169956":"model:case:4-aura-elite-gc2-v2-wh-white",
-"1pc:169966":"model:aio:240-coreliquid-e240-mag-240mm-black",
+"1pc:169966":"model:aio:coreliquid-e240-light-mag-mystic-240mm-white",
 "1pc:169967":"model:aio:240-chione-e4-240mm",
 "1pc:170318":"model:case_fan:120mm-argb-pwm-120mm-rgb-white",
 "1pc:170320":"model:case_fan:120mm-3000rpm-bearing-coolserver-fdb-120mm-black",
@@ -1724,7 +1724,7 @@
 "1pc:210583":"model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
 "1pc:210585":"model:psu:sfx-sp850-v2-850w-black",
 "1pc:210587":"model:psu:1-atx3-ice-modular-pg5-ud850gm-v2-850w",
-"1pc:210591":"model:storage:0-2242-4-mp600-2000gb-m2pcie-m22242",
+"1pc:210591":"model:storage:0-2242-gen4x4-mp600-pcie4-2000gb-m2pcie-m22242",
 "1pc:210592":"model:storage:elite-gen5x4-mp700-4000gb-m2pcie-m22280",
 "1pc:210593":"model:storage:0-2242-5-mp700-2000gb-m2pcie-m22242",
 "1pc:210594":"model:storage:0-5-elite-gen5x4-mp700-4000gb-pcie5-m2",
@@ -1852,7 +1852,7 @@
 "1pc:214256":"model:cooler_air:a35-cooler-cpu-frgb-130mm-120mm",
 "1pc:214257":"model:case:p30-black",
 "1pc:214258":"model:case:7x120mm-cx-fans-mid-mirror-tower-black",
-"1pc:214259":"model:case:air-p30-black",
+"1pc:214259":"model:case:2x140mm-3x120mm-air-fans-glass-mid-p30-pwm-tempered-tower-window-black",
 "1pc:214262":"model:aio:360-luna-360mm-black",
 "1pc:214263":"model:aio:360-luna-360mm-white",
 "1pc:214264":"model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
@@ -2069,6 +2069,7 @@
 "1pc:216647":"model:memory:2x32gb-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-rgb-grey",
 "1pc:216648":"model:memory:5600-cl40-vengeance-16gb-x1-5600mhz-cl40-rgb-black",
 "1pc:216695":"model:case_fan:a12x25-fan-g2-nf-pwm-120mm",
+"1pc:216696":"model:cooler_air:77-l12sx77-nh-77mm-120mm",
 "1pc:216698":"model:case:antec-flux-pro-black",
 "1pc:216769":"model:psu:1-1600-atx3-prime-titanium-tx-1600w",
 "1pc:216770":"model:motherboard:a520m-gaming-tuf-wifi-microatx",
@@ -2578,7 +2579,7 @@
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
 "1pc:33178":"model:cooler_air:2-rock-shadow-tf-115mm-140mm-black",
-"1pc:33186":"model:cooler_air:l12s-nh-90mm-120mm",
+"1pc:33186":"model:cooler_air:cooler-cpu-l12s-nh-90mm-120mm",
 "1pc:33191":"model:cooler_air:d15-nh-170mm-140mm",
 "1pc:35557":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
 "1pc:36046":"model:storage:480g-a400-sa400s37-480gb-sata-25inch",
@@ -2601,6 +2602,7 @@
 "1pc:49941":"model:case_fan:120mm-1500-black-chromax-f12-f12p-flow-focused-nf-nf-pwm-rpm-swap-120mm-blackred",
 "1pc:49948":"model:case_fan:nf-redux-s12b-120mm-grey",
 "1pc:49958":"model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown",
+"1pc:49962":"model:case_fan:1200p-fan-nf-p14s-pwm-redux-140mm-grey",
 "1pc:49965":"model:case_fan:1500p-fan-nf-p14r-pwm-redux-140mm-grey",
 "1pc:49968":"model:case_fan:90mm-case-fan-oem-panasonic-pwm-vapochill-90mm-black",
 "1pc:49974":"model:case_fan:1200p-fan-nf-pwm-redux-s12b-120mm-grey",
@@ -2784,6 +2786,7 @@
 "1pc:94263":"mpn:psu:mpe8501afaagwo",
 "1pc:94881":"model:psu:80-850w-fully-gold-modular-pfc-psu-850w-full",
 "1pc:94884":"model:cooler_air:csb01-freezer-p0900-ucaco-xtreme-140mm-120mm-black",
+"1pc:95432":"model:memory:crucial-ct32g4sfd832a-32gb-sodimm",
 "1pc:95750":"model:case:bu-cobalt-era-era-itx-itx-tg",
 "1pc:95757":"model:cooler_air:coolermaster-ma610p-masterair-170mm-120mm-black",
 "1pc:96015":"model:case_fan:0-75287-761345-9-f12-120mm-rgb-black",
@@ -8197,7 +8200,7 @@
 "tms:CSSD-F1000GBMP700PNH":"model:storage:gen5x4-mp700-pro-1000gb-pciegen5-m22280",
 "tms:CSSD-F1000GBMP700PRO":"model:storage:air-cooler-mp700-pcie5x4-pro-1000gb-m2pcie-m22280",
 "tms:CSSD-F10GBMP700PXNH":"model:storage:0-5-mp700-pro-xt-1000gb-m2pcie-m22280",
-"tms:CSSD-F2000GBMP600MCR2":"model:storage:0-2242-4-mp600-2000gb-m2pcie-m22242",
+"tms:CSSD-F2000GBMP600MCR2":"model:storage:0-2242-gen4x4-mp600-pcie4-2000gb-m2pcie-m22242",
 "tms:CSSD-F2000GBMP700EHS":"model:storage:elite-gen5x4-mp700-2000gb-pcie5-m22280",
 "tms:CSSD-F2000GBMP700MCR":"model:storage:0-2242-5-mp700-2000gb-m2pcie-m22242",
 "tms:CSSD-F2000GBMP700PNH":"model:storage:mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
@@ -9165,8 +9168,8 @@
 "tms:NH-D15G2LBC":"model:cooler_air:d15-g2-lbc-nh-170mm-140mm",
 "tms:NH-D15S":"model:cooler_air:cpu-d15s-nh-160mm-140mm",
 "tms:NH-D15SCH-BK":"model:cooler_air:bk-black-chromax-cooler-cpu-d15s-d15sch-nh-nh-160mm-140mm-black",
-"tms:NH-L12S":"model:cooler_air:l12s-nh-90mm-120mm",
-"tms:NH-L12SX77":"model:cooler_air:l12sx77-low-nh-profile-90mm-120mm",
+"tms:NH-L12S":"model:cooler_air:cooler-cpu-l12s-nh-90mm-120mm",
+"tms:NH-L12SX77":"model:cooler_air:77-l12sx77-nh-77mm-120mm",
 "tms:NH-L9A-AM4":"model:cooler_air:am4-l9a-nh-40mm-90mm",
 "tms:NH-L9A-AM4CH-BK":"model:cooler_air:am4-am4-black-chromax-cooler-cpu-l9a-low-nh-profile-40mm-92mm-black",
 "tms:NH-L9I-17XX":"model:cooler_air:17xx-cooler-cpu-l9i-nh-40mm-92mm",
@@ -9231,7 +9234,7 @@
 "tms:P20CE":"model:case:3x120mm-fans-included-mid-no-p20ce-tower-window-black",
 "tms:P20CW":"model:case:p20c-white",
 "tms:P2M-5800V":"model:psu:2u-5800v-800w-industrial-p2m-power-supply-800w",
-"tms:P30AIR":"model:case:air-p30-black",
+"tms:P30AIR":"model:case:2x140mm-3x120mm-air-fans-glass-mid-p30-pwm-tempered-tower-window-black",
 "tms:P30ARGB":"model:case:p30-black",
 "tms:P31S2TBM":"model:storage:2-2000gm-p31-shgp31-2000gb-m2pcie-m22280",
 "tms:P60TP-BK":"model:cooler_air:p60t-performance-pro-160mm-130mm-black",
@@ -9640,7 +9643,7 @@
 "yahav:10008":"model:case:aluminum-c8-constellation-full-series-tower-white",
 "yahav:10009":"model:case:4x120mm-ds-mid-p50-tower-black",
 "yahav:10010":"model:case:4x120mm-ds-mid-p50-tower-white",
-"yahav:10016":"model:aio:240-coreliquid-e240-mag-240mm-black",
+"yahav:10016":"model:aio:coreliquid-e240-light-mag-mystic-240mm-white",
 "yahav:10023":"model:motherboard:1851-1xdp-1xhdmi-2xthunderbolt-atx-ddr5-gaming-lga-pro-tuf-wifi-z890-atx",
 "yahav:10024":"model:motherboard:1851-1xhdmi-2xthunderbolt-atx-ddr5-extreme-lga-maximus-rog-wifi-z890-atx",
 "yahav:10025":"model:motherboard:1851-1xdp-1xhdmi-2xthunderbolt-atx-ddr5-f-gaming-lga-rog-strix-wifi-z890-atx",
@@ -10053,7 +10056,7 @@
 "yahav:11353":"model:case_fan:120mm-3-3x-fans-led-pack-pwm-r-reverse-rgb-rs120-support-120mm-3-rgb-black",
 "yahav:11358":"model:psu:0-5-elite-modular-p1000w-1000w-full-black",
 "yahav:11382":"model:cooler_air:140mmx2-chromax-d15-g2-height-nh-165mm-140mm-black",
-"yahav:11384":"model:case:air-p30-black",
+"yahav:11384":"model:case:2x140mm-3x120mm-air-fans-glass-mid-p30-pwm-tempered-tower-window-black",
 "yahav:11385":"model:case:2x140mm-3x120mm-argb-argb-fans-glass-mid-p30-pwm-tempered-tower-window-black",
 "yahav:11386":"model:case:7x120mm-cx-fans-mid-mirror-tower-black",
 "yahav:11388":"model:aio:360-luna-360mm-white",
@@ -10685,7 +10688,7 @@
 "yahav:9621":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
 "yahav:9625":"model:gpu:16gb-2000-4xmini-ada-dp-ecc-gddr6-generation-rtx-16gb",
 "yahav:9631":"model:case_fan:3-bl105-pure-pwm-wings-120mm-black",
-"yahav:9643":"model:aio:coreliquid-e360-mag-360mm-white",
+"yahav:9643":"model:aio:coreliquid-e360-lga1700-light-mag-mystic-360mm-white",
 "yahav:9644":"model:motherboard:aorus-ax-b650e-c-elite-hdmi-ice-type-x-atx",
 "yahav:9645":"model:case:3x120mm-fans-flow-h6-included-mid-tower-white",
 "yahav:9686":"model:aio:240-aio-iii-oled-rog-ryujin-240mm-black",
@@ -11645,10 +11648,6 @@
 "Antec Symphony 240mm ARGB Black",
 "aio"
 ],
-"model:aio:240-coreliquid-e240-mag-240mm-black":[
-"MSI MAG Coreliquid E240 White Mystic 240mm ARGB",
-"aio"
-],
 "model:aio:240-freezer-iii-liquid-pro-240mm-black":[
 "ARCTIC Liquid Freezer III PRO VRM 240mm Black",
 "aio"
@@ -12505,8 +12504,16 @@
 "CoolerMaster ML360 SUB ZERO",
 "aio"
 ],
+"model:aio:coreliquid-e240-light-mag-mystic-240mm-white":[
+"MSI MAG Coreliquid E240 White Mystic 240mm ARGB",
+"aio"
+],
 "model:aio:coreliquid-e240-mag-240mm":[
 "MSI MAG Coreliquid E240 240mm ARGB Black",
+"aio"
+],
+"model:aio:coreliquid-e360-lga1700-light-mag-mystic-360mm-white":[
+"MSI MAG Coreliquid E360 White Mystic 360mm ARGB",
 "aio"
 ],
 "model:aio:coreliquid-e360-mag-360mm":[
@@ -12515,10 +12522,6 @@
 ],
 "model:aio:coreliquid-e360-mag-360mm-black":[
 "MSI MAG Coreliquid E360 360mm ARGB Black",
-"aio"
-],
-"model:aio:coreliquid-e360-mag-360mm-white":[
-"MSI MAG Coreliquid E360 White Mystic 360mm ARGB",
 "aio"
 ],
 "model:aio:coreliquid-i240-mag-240mm-white":[
@@ -13127,6 +13130,10 @@
 ],
 "model:case:2x120mm-gemini-mid-t-tower-trelux-wing-black":[
 "Cougar Gemini T RGB Trelux Black",
+"case"
+],
+"model:case:2x140mm-3x120mm-air-fans-glass-mid-p30-pwm-tempered-tower-window-black":[
+"Antec P30 AIR 2X140MM Black",
 "case"
 ],
 "model:case:2x140mm-3x120mm-argb-argb-fans-glass-mid-p30-pwm-tempered-tower-window-black":[
@@ -14135,10 +14142,6 @@
 ],
 "model:case:air-c6-case-curve-white":[
 "Antec C6 Curve AIR White",
-"case"
-],
-"model:case:air-p30-black":[
-"Antec P30 AIR 2X140MM Black",
 "case"
 ],
 "model:case:airflow-rs-warthog-black":[
@@ -18241,6 +18244,10 @@
 "SilverStone SST FM 620 250W ARGB",
 "cooler_air"
 ],
+"model:cooler_air:77-l12sx77-nh-77mm-120mm":[
+"Noctua NH-L12SX77 LOW-Profile",
+"cooler_air"
+],
 "model:cooler_air:8a-amd-co-freezer-136mm-100mm-blacksilver":[
 "Arctic Freezer 8A CO AMD",
 "cooler_air"
@@ -18593,6 +18600,10 @@
 "Coolleo Etian P60T Performance Edition V2 Black",
 "cooler_air"
 ],
+"model:cooler_air:cooler-cpu-l12s-nh-90mm-120mm":[
+"Noctua NH-L12S",
+"cooler_air"
+],
 "model:cooler_air:cooler-cpu-l9x65-nh-65mm-92mm":[
 "Noctua NH-L9X65 Brown",
 "cooler_air"
@@ -18711,14 +18722,6 @@
 ],
 "model:cooler_air:k100-154mm-120mm-white":[
 "Ivory Gaming K100 White",
-"cooler_air"
-],
-"model:cooler_air:l12s-nh-90mm-120mm":[
-"Noctua NH-L12S",
-"cooler_air"
-],
-"model:cooler_air:l12sx77-low-nh-profile-90mm-120mm":[
-"Noctua NH-L12SX77 LOW-Profile",
 "cooler_air"
 ],
 "model:cooler_air:lp-pure-rock-45mm-92mm":[
@@ -19534,7 +19537,7 @@
 "cpu"
 ],
 "model:cpu:corei514600k-tray":[
-"Intel Core i5 14600K Tray",
+"Intel Core i5 14600K Tray (C14600KT)",
 "cpu"
 ],
 "model:cpu:corei59600k":[
@@ -21546,7 +21549,7 @@
 "memory"
 ],
 "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm":[
-"Transcend 16GB DDR5 (1x16GB) 4800MHz CL40 (JM4800ALE-16G)",
+"Transcend 16GB DDR5 (1x16GB) 4800MHz CL40",
 "memory"
 ],
 "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm":[
@@ -23030,6 +23033,10 @@
 "memory"
 ],
 "model:memory:crucial-cp32g4dfra32a-32gb-black":[
+"Crucial DDR4 32GB",
+"memory"
+],
+"model:memory:crucial-ct32g4sfd832a-32gb-sodimm":[
 "Crucial DDR4 32GB",
 "memory"
 ],
@@ -27493,16 +27500,16 @@
 "Corsair MP600 Micro 1TB NVMe Gen4 M.2 2242",
 "storage"
 ],
-"model:storage:0-2242-4-mp600-2000gb-m2pcie-m22242":[
-"Corsair MP600 Micro GEN4X4 2TB NVMe Gen4 M.2 2242",
-"storage"
-],
 "model:storage:0-2242-4-mp600-2000gb-pcie4-m22242":[
 "Corsair MP600 Micro 2TB NVMe Gen4 M.2 2242",
 "storage"
 ],
 "model:storage:0-2242-5-mp700-2000gb-m2pcie-m22242":[
 "Corsair MP700 Micro 2TB NVMe Gen5 M.2 2242",
+"storage"
+],
+"model:storage:0-2242-gen4x4-mp600-pcie4-2000gb-m2pcie-m22242":[
+"Corsair MP600 Micro GEN4X4 2TB NVMe Gen4 M.2 2242",
 "storage"
 ],
 "model:storage:0-2280-4-ai828-x4-1000gb-pcie4-m22280":[
@@ -28831,6 +28838,10 @@
 ],
 "model:storage:iii-sata-vi550-512gb-sata-25":[
 "Verbatim VI550 S3 512GB SATA SSD 2.5\"",
+"storage"
+],
+"model:storage:internal-vi7000g-1000gb-nvme-m2":[
+"Verbatim VI7000G Internal 1TB NVMe M.2",
 "storage"
 ],
 "model:storage:ironwolf-nas-st6000vn006-6000gb-sata":[
@@ -36303,10 +36314,6 @@
 ],
 "mpn:storage:49351":[
 "Verbatim VI550 S3 III 256GB SATA SSD 2.5\"",
-"storage"
-],
-"mpn:storage:49367":[
-"Verbatim VI7000G Internal Drive 1TB NVMe M.2",
 "storage"
 ],
 "mpn:storage:4xf1c39743":[

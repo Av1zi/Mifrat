@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-08T18:06:45.071440+00:00",
+  "generated_at": "2026-12-09T00:09:39.235664+00:00",
   "gaps": [
     {
       "category": "case",
       "label": "ממשק",
-      "count": 101,
+      "count": 100,
       "products": [
         "case:lian-li:a4-h2o-silver",
         "model:case:0-4-mitx-ridge-white",
@@ -64,7 +64,7 @@
     {
       "category": "case",
       "label": "מפרט",
-      "count": 38,
+      "count": 36,
       "products": [
         "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
@@ -82,16 +82,6 @@
       ]
     },
     {
-      "category": "case_fan",
-      "label": "ממשק",
-      "count": 30,
-      "products": [
-        "manual:case-fan:1pc-172710-ksp-360488",
-        "manual:case-fan:ksp-453184-tms-co-9051027-ww",
-        "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "רמקולים",
       "count": 30,
@@ -99,6 +89,16 @@
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b860-gaming-rog-strix-wifi-atx"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "ממשק",
+      "count": 28,
+      "products": [
+        "manual:case-fan:1pc-172710-ksp-360488",
+        "manual:case-fan:ksp-453184-tms-co-9051027-ww",
+        "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
       ]
     },
     {
@@ -134,7 +134,7 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 21,
+      "count": 22,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
@@ -152,56 +152,6 @@
       ]
     },
     {
-      "category": "case",
-      "label": "תמיכה במאווררים mm",
-      "count": 18,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מאווררים מותקנים mm",
-      "count": 18,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "חיבורים",
-      "count": 18,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "\"2.5/3.5\"",
-      "count": 18,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "דלת צד",
-      "count": 18,
-      "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
-      ]
-    },
-    {
       "category": "memory",
       "label": "ממשק",
       "count": 18,
@@ -212,13 +162,23 @@
       ]
     },
     {
-      "category": "case",
-      "label": "תמיכה בספק mm",
-      "count": 17,
+      "category": "motherboard",
+      "label": "חריצים פנויים",
+      "count": 18,
       "products": [
-        "model:case:100r-mag-pano-pz",
-        "model:case:100r-mag-pano-pz-white",
-        "model:case:110r-mag-pano-pz-white"
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "R/W Speed",
+      "count": 18,
+      "products": [
+        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
+        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
+        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -228,7 +188,7 @@
       "products": [
         "model:cooler_air:17xx-cooler-cpu-l9i-nh-40mm-92mm",
         "model:cooler_air:1u-775-cl-low-p0172-passive-profile-black",
-        "model:cooler_air:am4-am4-black-chromax-cooler-cpu-l9a-low-nh-profile-40mm-92mm-black"
+        "model:cooler_air:77-l12sx77-nh-77mm-120mm"
       ]
     },
     {
@@ -252,53 +212,53 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "חריצים פנויים",
-      "count": 17,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "R/W Speed",
-      "count": 17,
-      "products": [
-        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
-        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
-        "model:storage:2-m-nvme-pcie-vi3000-2000gb-pciexpressgen3singleportx4lanes-m2"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "חיבורי RGB",
+      "category": "case",
+      "label": "תמיכה במאווררים mm",
       "count": 16,
       "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
       ]
     },
     {
-      "category": "aio",
-      "label": "זרימת אוויר",
+      "category": "case",
+      "label": "מאווררים מותקנים mm",
       "count": 16,
       "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
       ]
     },
     {
-      "category": "aio",
-      "label": "חיבור משאבה",
+      "category": "case",
+      "label": "חיבורים",
       "count": 16,
       "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "\"2.5/3.5\"",
+      "count": 16,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "דלת צד",
+      "count": 16,
+      "products": [
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:110r-mag-pano-pz-white"
       ]
     },
     {
@@ -312,23 +272,13 @@
       ]
     },
     {
-      "category": "aio",
-      "label": "מאווררים",
-      "count": 15,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
       "category": "case",
-      "label": "שטח תצוגה פעיל (mm)",
+      "label": "תמיכה בספק mm",
       "count": 15,
       "products": [
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
-        "model:case:130r-mag-midi-pano-pz-tower-white"
+        "model:case:110r-mag-pano-pz-white"
       ]
     },
     {
@@ -349,6 +299,16 @@
         "model:memory:16-kf564c32bbea-16gb-cl32-rgb-black",
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
         "model:memory:2-32-kf568c34bbek2-32gb-cl34-black"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 5.0 x16",
+      "count": 15,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx"
       ]
     },
     {
@@ -379,56 +339,6 @@
         "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
         "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
         "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מידות",
-      "count": 14,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מהירות משאבה",
-      "count": 14,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "תמיכה במעבדים תלוי הוראת יצרן",
-      "count": 14,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "פאנל תצוגה",
-      "count": 14,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "PWM",
-      "count": 14,
-      "products": [
-        "model:aio:240-a13-coreliquid-mag-240mm-white",
-        "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
       ]
     },
     {
@@ -473,7 +383,27 @@
     },
     {
       "category": "motherboard",
-      "label": "PCIe 5.0 x16",
+      "label": "DISPLAY PORT",
+      "count": 14,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "D-SUB",
+      "count": 14,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "wifi + BT",
       "count": 14,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -512,13 +442,23 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "סוג זכרון",
+      "category": "case",
+      "label": "שטח תצוגה פעיל (mm)",
       "count": 13,
       "products": [
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray",
-        "model:cpu:245kf-tray"
+        "model:case:100r-mag-pano-pz",
+        "model:case:100r-mag-pano-pz-white",
+        "model:case:130r-mag-midi-pano-pz-tower-white"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "דור מעבד",
+      "count": 13,
+      "products": [
+        "model:cpu:14600k-tray-2",
+        "model:cpu:14600kf-tray-2",
+        "model:cpu:14700f-tray"
       ]
     },
     {
@@ -542,28 +482,18 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "נפח אחסון",
+      "category": "motherboard",
+      "label": "SATA III",
       "count": 13,
       "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "RAM",
-      "count": 13,
-      "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
       ]
     },
     {
       "category": "motherboard",
-      "label": "DISPLAY PORT",
+      "label": "HDMI 2.1",
       "count": 13,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -573,17 +503,7 @@
     },
     {
       "category": "motherboard",
-      "label": "D-SUB",
-      "count": 13,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "wifi + BT",
+      "label": "PCIe 4.0 x16",
       "count": 13,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -603,22 +523,32 @@
     },
     {
       "category": "aio",
-      "label": "אורח חיים",
+      "label": "חיבורי RGB",
       "count": 12,
       "products": [
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
       "category": "aio",
-      "label": "זמן עבודה למשאבה",
+      "label": "זרימת אוויר",
       "count": 12,
       "products": [
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black"
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "חיבור משאבה",
+      "count": 12,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
@@ -683,12 +613,32 @@
     },
     {
       "category": "cpu",
-      "label": "דור מעבד",
+      "label": "סוג זכרון",
       "count": 12,
       "products": [
-        "model:cpu:14600kf-tray-2",
-        "model:cpu:14700f-tray",
-        "model:cpu:14700k"
+        "model:cpu:14900ks-tray",
+        "model:cpu:245k-tray",
+        "model:cpu:245kf-tray"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "נפח אחסון",
+      "count": 12,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm5600ase-sodimm-16gb-5600mhz-cl46-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "RAM",
+      "count": 12,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm5600ase-sodimm-16gb-5600mhz-cl46-sodimm"
       ]
     },
     {
@@ -713,7 +663,7 @@
     },
     {
       "category": "motherboard",
-      "label": "SATA III",
+      "label": "PCIe 3.0 x1",
       "count": 12,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -722,33 +672,13 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "HDMI 2.1",
-      "count": 12,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 4.0 x16",
-      "count": 12,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
       "category": "aio",
-      "label": "אורך כבל PWM",
+      "label": "מאווררים",
       "count": 11,
       "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
-        "model:aio:240-coreliquid-e240-mag-240mm-black",
-        "model:aio:360-chione-e4-360mm"
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
@@ -843,12 +773,32 @@
     },
     {
       "category": "motherboard",
-      "label": "PCIe 3.0 x1",
+      "label": "HDMI",
       "count": 11,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "HD 7.1",
+      "count": 11,
+      "products": [
+        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "קדמי ואחורי",
+      "count": 11,
+      "products": [
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -899,6 +849,56 @@
         "model:aio:110-2800rpm-2k-360-360mm-5cfm-6-60hz-67-curved-hydroshift-ii-oled-p28-v2-360mm-black",
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-aio-icue-lcd-link-rx-titan-240mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מידות",
+      "count": 10,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מהירות משאבה",
+      "count": 10,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תמיכה במעבדים תלוי הוראת יצרן",
+      "count": 10,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "פאנל תצוגה",
+      "count": 10,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "PWM",
+      "count": 10,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
@@ -953,7 +953,7 @@
     },
     {
       "category": "motherboard",
-      "label": "HDMI",
+      "label": "קירור",
       "count": 10,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -963,22 +963,12 @@
     },
     {
       "category": "motherboard",
-      "label": "HD 7.1",
+      "label": "תמיכה ב AMD® CrossFire",
       "count": 10,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "קדמי ואחורי",
-      "count": 10,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -1273,7 +1263,7 @@
     },
     {
       "category": "motherboard",
-      "label": "קירור",
+      "label": "TPM-HEADER",
       "count": 9,
       "products": [
         "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
@@ -1282,13 +1272,23 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "תמיכה ב AMD® CrossFire",
-      "count": 9,
+      "category": "aio",
+      "label": "אורח חיים",
+      "count": 8,
       "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "זמן עבודה למשאבה",
+      "count": 8,
+      "products": [
+        "model:aio:240-a13-coreliquid-mag-240mm-white",
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-a13-coreliquid-mag-360mm"
       ]
     },
     {
@@ -1343,16 +1343,6 @@
     },
     {
       "category": "motherboard",
-      "label": "TPM-HEADER",
-      "count": 8,
-      "products": [
-        "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "חיבור USB קדמי",
       "count": 8,
       "products": [
@@ -1389,6 +1379,16 @@
         "manual:motherboard:1pc-221505-tms-gb550aorusewf7",
         "model:motherboard:aorus-b550m-elite-wifi7-x-microatx",
         "model:motherboard:aorus-b550m-elite-x-microatx"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "אורך כבל PWM",
+      "count": 7,
+      "products": [
+        "model:aio:240-chione-e4-240mm",
+        "model:aio:360-chione-e4-360mm",
+        "model:aio:360-chione-e4-wh-360mm-white"
       ]
     },
     {
@@ -1652,16 +1652,6 @@
       ]
     },
     {
-      "category": "case_fan",
-      "label": "זרימת אוויר",
-      "count": 6,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
       "category": "cooler_air",
       "label": "הערה",
       "count": 6,
@@ -1913,6 +1903,16 @@
     },
     {
       "category": "motherboard",
+      "label": "12h Gen Intel",
+      "count": 5,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx",
+        "model:motherboard:b760m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "Micro-ATX",
       "count": 5,
       "products": [
@@ -2053,72 +2053,12 @@
     },
     {
       "category": "case_fan",
-      "label": "תכולת החבילה",
+      "label": "זרימת אוויר",
       "count": 4,
       "products": [
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
         "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מספר מאוורים",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מידות מאוורר",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מספר נורות LED",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "לחץ אוויר",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מתח נומינלי",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "חיווי LED",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
+        "model:case_fan:1203-aeolus-p2-120mm"
       ]
     },
     {
@@ -2129,36 +2069,6 @@
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
         "model:case_fan:1201-aeolus-p2-wh-120mm-white",
         "model:case_fan:1203-aeolus-p2-120mm"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "חיבור",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "סוג מיסב",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "אפקט תאורה",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
       ]
     },
     {
@@ -2259,6 +2169,16 @@
         "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "השהיית CAS",
+      "count": 4,
+      "products": [
+        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
+        "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm"
       ]
     },
     {
@@ -2413,16 +2333,6 @@
     },
     {
       "category": "motherboard",
-      "label": "12h Gen Intel",
-      "count": 4,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx",
-        "model:motherboard:e-h610m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "Ethernet interface type",
       "count": 4,
       "products": [
@@ -2542,6 +2452,16 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "SSD Endurance (TBW)",
+      "count": 4,
+      "products": [
+        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
+        "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
+        "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280"
+      ]
+    },
+    {
       "category": "accessories",
       "label": "גודל מאוורר",
       "count": 4,
@@ -2579,16 +2499,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:360-a13-coreliquid-mag-360mm",
         "model:aio:360-a13-coreliquid-mag-360mm-white"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מעבד גרפי",
-      "count": 3,
-      "products": [
-        "model:aio:240-coreliquid-e240-mag-240mm-black",
-        "model:aio:360-chione-e4-wh-360mm-white",
-        "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white"
       ]
     },
     {
@@ -2693,16 +2603,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "זרימת אוויר",
-      "count": 3,
-      "products": [
-        "model:cooler_air:0761345400848-argb-f600-white-white",
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "חיבור התצוגה",
       "count": 3,
       "products": [
@@ -2748,16 +2648,6 @@
       "products": [
         "model:cooler_air:1850rpm-260w-2x120mm-68-99cfm-ak620-argb-digital-digital-screen-se-tdp-black",
         "model:cooler_air:360-matrix-omni-white",
-        "model:cooler_air:aa13-corefrozr-mag-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מידות",
-      "count": 3,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white",
         "model:cooler_air:aa13-corefrozr-mag-white"
       ]
     },
@@ -2883,6 +2773,16 @@
     },
     {
       "category": "memory",
+      "label": "סוג הזיכרון",
+      "count": 3,
+      "products": [
+        "model:memory:16gbit-cl46-ct16g56c46s5-sodimm-16gb-5600mhz-cl46-sodimm",
+        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "מהירות שנבדקה",
       "count": 3,
       "products": [
@@ -2939,16 +2839,6 @@
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm",
         "model:memory:line-psd532g56002-signature-32gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "השהיית CAS",
-      "count": 3,
-      "products": [
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
-        "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm",
-        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -3049,6 +2939,16 @@
         "model:motherboard:a-b760m-ii-prime-wifi-microatx",
         "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
         "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "13h Gen Intel",
+      "count": 3,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b760m-e-pro-microatx",
+        "model:motherboard:p-pro-wifi-z790-atx"
       ]
     },
     {
@@ -3373,16 +3273,6 @@
     },
     {
       "category": "storage",
-      "label": "SSD Endurance (TBW)",
-      "count": 3,
-      "products": [
-        "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
-        "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280",
-        "model:storage:pcie4-vi5000-1000gb-pciexpressgen4singleportx4lanes-m2"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "פנימי / חיצוני",
       "count": 3,
       "products": [
@@ -3452,11 +3342,11 @@
     },
     {
       "category": "aio",
-      "label": "מעבד",
+      "label": "מעבד גרפי",
       "count": 2,
       "products": [
         "model:aio:360-chione-e4-wh-360mm-white",
-        "model:aio:coreliquid-e360-mag-360mm-white"
+        "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white"
       ]
     },
     {
@@ -3704,7 +3594,97 @@
     },
     {
       "category": "case_fan",
+      "label": "תכולת החבילה",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מספר מאוורים",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מידות מאוורר",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מספר נורות LED",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "לחץ אוויר",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מתח נומינלי",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
       "label": "תאימות RGB",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "חיווי LED",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "חיבור",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "סוג מיסב",
+      "count": 2,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "אפקט תאורה",
       "count": 2,
       "products": [
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
@@ -3853,60 +3833,6 @@
       "products": [
         "model:cooler_air:360-argb-matrix-omni-black",
         "model:cooler_air:360-matrix-omni-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גודל רדיאטור",
-      "count": 2,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מאווררים",
-      "count": 2,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "חיבורי RGB",
-      "count": 2,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מהירות משאבה",
-      "count": 2,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תמיכה במעבדים תלוי הוראת יצרן",
-      "count": 2,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "חיבור משאבה",
-      "count": 2,
-      "products": [
-        "model:cooler_air:410-boreas-e1-120mm",
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
       ]
     },
     {
@@ -4172,15 +4098,6 @@
     },
     {
       "category": "memory",
-      "label": "סוג הזיכרון",
-      "count": 2,
-      "products": [
-        "model:memory:16gbit-cl46-ct16g56c46s5-sodimm-16gb-5600mhz-cl46-sodimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "קצב העברת נתונים שנבדק",
       "count": 2,
       "products": [
@@ -4285,6 +4202,15 @@
       "products": [
         "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מספר חלק של היצרן",
+      "count": 2,
+      "products": [
+        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
+        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -4510,15 +4436,6 @@
       "products": [
         "model:motherboard:a-b550m-pro-microatx",
         "model:motherboard:b550-gaming-mpg-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "13h Gen Intel",
-      "count": 2,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:p-pro-wifi-z790-atx"
       ]
     },
     {
@@ -5656,6 +5573,14 @@
     },
     {
       "category": "aio",
+      "label": "מעבד",
+      "count": 1,
+      "products": [
+        "model:aio:360-chione-e4-wh-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
       "label": "Spec / Specifications / Lighting type",
       "count": 1,
       "products": [
@@ -5684,6 +5609,14 @@
       "count": 1,
       "products": [
         "model:aio:360-skeleton-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Spec / Specifications / סוג קירור",
+      "count": 1,
+      "products": [
+        "model:aio:42-420-lc1-nl-420mm-blackbrown"
       ]
     },
     {
@@ -5880,6 +5813,14 @@
     },
     {
       "category": "cooler_air",
+      "label": "זרימת אוויר",
+      "count": 1,
+      "products": [
+        "model:cooler_air:0761345400848-argb-f600-white-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
       "label": "מהירות המאווררים",
       "count": 1,
       "products": [
@@ -6000,26 +5941,18 @@
     },
     {
       "category": "cooler_air",
-      "label": "מעבד",
+      "label": "Spec / Specifications / Cooling type",
       "count": 1,
       "products": [
-        "model:cooler_air:410-boreas-e1-120mm"
+        "model:cooler_air:77-l12sx77-nh-77mm-120mm"
       ]
     },
     {
       "category": "cooler_air",
-      "label": "מעבד גרפי",
+      "label": "מידות",
       "count": 1,
       "products": [
-        "model:cooler_air:410-boreas-e1-120mm"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "ערכת שבבים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:410wh-boreas-e1-120mm-white"
+        "model:cooler_air:aa13-corefrozr-mag-white"
       ]
     },
     {
@@ -7048,6 +6981,30 @@
     },
     {
       "category": "memory",
+      "label": "סוג המוצר",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "קיבולת ותכולת האריזה",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "קצב העברת נתונים נקוב",
+      "count": 1,
+      "products": [
+        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "טמפרטורת הפעלה (T-T)",
       "count": 1,
       "products": [
@@ -7244,14 +7201,6 @@
       "count": 1,
       "products": [
         "model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מספר חלק של היצרן",
-      "count": 1,
-      "products": [
-        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
