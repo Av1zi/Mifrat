@@ -446,6 +446,13 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
                 all(kept_mounts.get(size, 0) <= dropped_mounts.get(size, 0) for size in sizes)
                 or all(dropped_mounts.get(size, 0) <= kept_mounts.get(size, 0) for size in sizes)):
             return "compatible_filter"
+    if category == "gpu" and field == "interface":
+        kept_bus = _PCIE_INTERFACE.fullmatch(kept.strip())
+        dropped_bus = _PCIE_INTERFACE.fullmatch(dropped.strip())
+        if kept_bus and dropped_bus and all(
+                a is None or b is None or a == b
+                for a, b in zip(kept_bus.groups(), dropped_bus.groups())):
+            return "compatible_filter"
     if field == "expansion_slots":
         def slot_tokens(value: str) -> set[str]:
             return {" ".join(token.casefold().split())
@@ -888,6 +895,10 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
     if (field == "form_factor" and not review_required
             and str(dropped.get("source") or "").startswith("weak:")):
         return "ranked_source"
+    if (field == "interface" and not review_required and re.fullmatch(
+            r"\d{2,3}-bit", str(dropped.get("value") or "").strip(), re.I)):
+        # A memory-bus width written into the interface column is no bus claim.
+        return "compatible_filter"
     if (category == "motherboard" and field == "storage_interface" and not review_required
             and isinstance(final_value, list) and isinstance(kept.get("value"), list)
             and isinstance(dropped.get("value"), list)
@@ -928,16 +939,13 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         dropped_colours = {token.strip().casefold() for token in dropped["value"].split("/")}
         def derived_fact(fact: dict) -> bool:
             return str(fact.get("source") or "").startswith(
-                ("title", "matching:computed", "xref:"))
+                ("title", "matching:computed", "xref:", "ivory:cut-label"))
 
         if (kept_colours and dropped_colours
                 and (kept_colours <= dropped_colours or dropped_colours <= kept_colours)
                 and (derived_fact(kept) or derived_fact(dropped))):
             return "compatible_color"
-    if field == "interface" and re.fullmatch(
-            r"\d{2,3}-bit", str(dropped.get("value") or "").strip(), re.I):
-        # A memory-bus width written into the interface column is no bus claim.
-        return "compatible_filter"
+
     if field == "integrated_graphics" and dropped.get("source") == "ivory:cut-label":
         maker = str((specs or {}).get("manufacturer") or "").casefold()
         value = str(dropped.get("value") or "").casefold()

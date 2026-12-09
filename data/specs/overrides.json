@@ -604,6 +604,15 @@
     },
     "model:motherboard:p-prime-x870-atx": {
       "memory_max_gb": 256
+    },
+    "model:motherboard:a-b850-gaming-neo-rog-strix-wifi7-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx": {
+      "memory_max_gb": 256
     }
   }
 }

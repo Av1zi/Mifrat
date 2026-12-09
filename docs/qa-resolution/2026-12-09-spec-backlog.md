@@ -229,7 +229,7 @@ factor. A single title-derived colour inside a factual two-tone finish is
 a partial colour claim; two factual finishes that differ stay open. A
 memory-bus width (“192-bit”) written into a GPU interface column is not a
 bus claim. U.2/U.3 are NVMe form factors, not rival interfaces. Storage-interface
-rows also arrive joined (“SATA3 and M.2 PCIe”) or with counted and
+rows also arrive joined (“SATA3 and M.2 PCIe”), with curly inch quotes, or with counted and
 dual-generation spellings (“4x SATA3”, “M.2 PCIe 4.0/3.0”); the comparison
 expands and normalizes them before pairing, and it applies whichever of
 the two rows won the merge, since the published list may come from a third
@@ -238,7 +238,13 @@ board’s own USB list carries USB4/Thunderbolt/Type-C ports (the facet is
 that rear port). Case-type hyphens are presentation (“Mid-tower” beside
 “Mid Tower”). Title-derived base/boost clocks never outrank the reference
 row (a manufacturer clock still fights it). A roundup (xref) colour inside
-the fuller finish is a partial colour claim like a title-derived one.
+the fuller finish is a partial colour claim like a title-derived one, as
+is a builder-filter colour facet. GPU bus wording compares generation and
+lanes independently (“PCI Express 5.0” beside “PCIe 5.0 x16”), while a
+bit-width value in the interface column never counts as a bus claim
+regardless of which row won. Three more ASUS boards (B850-A/B850-F/X870E-E
+Gaming NEO) carried the stale 192 GB reference maximum against ASUS’s own
+256 GB techspec; those are recorded as overrides like the earlier fifteen.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.

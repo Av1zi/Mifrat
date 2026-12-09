@@ -1009,6 +1009,8 @@ class QaPreventionTests(unittest.TestCase):
               "cas_latency": 40, "lighting": "No"}, None),
             ("case", "side_panel", "Windowed", "Tempered Glass", {}, "compatible_side_panel"),
             ("case", "side_panel", "Includes Screen", "Windowed", {}, "compatible_side_panel"),
+            ("gpu", "interface", "PCI Express 5.0", "PCIe 5.0 x16",
+             {"chipset": "GeForce RTX 5060", "memory_type": "GDDR7"}, "compatible_filter"),
             ("gpu", "model", "AMD Radeon RX 9060 XT", "PULSE AMD Radeon RX 9060 XT OC", {},
              "compatible_model"),
             ("gpu", "model", "DUAL-RTX5060-O8G-A",
@@ -1370,6 +1372,19 @@ class QaPreventionTests(unittest.TestCase):
 
         self.assertEqual(clock_report(3.5, 2.6), "ranked_source")
         self.assertIsNone(clock_report(3.5, 2.6, dropped_source="manufacturer:amd"))
+
+        self.assertEqual(simple_report(
+            "gpu", "interface", {"interface": "PCIe 5.0 x16"}, {"interface": "manufacturer"},
+            {"value": "PCIe 5.0 x16", "tier": "manufacturer", "rank": 0.5,
+             "source": "manufacturer:asus"},
+            {"value": "192-bit", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
+            "compatible_filter")
+        self.assertEqual(simple_report(
+            "motherboard", "color", {"color": "Black / Silver"}, {"color": "reference"},
+            {"value": "Black / Silver", "tier": "reference", "rank": 0, "source": "reference:pcpartdb"},
+            {"value": "Black", "tier": "vendor", "rank": 1, "source": "ivory:cut-label",
+             "listing_key": "ivory:44"}),
+            "compatible_color")
 
     def test_ultra_200_series_generation_is_series_2(self):
         self.assertEqual(cpu_generation("Intel Core Ultra 9 285K"), "Ultra Series 2")

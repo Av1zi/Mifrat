@@ -36,6 +36,22 @@
     "socket": "AM5"
    }
   },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-a-gaming-wifi7-neo/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-a-gaming-wifi7-neo/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1P10M0EAY0"
+   ],
+   "names": [
+    "rog strix b850-a gaming wifi7 90mb1p10-m0eay0"
+   ],
+   "specs": {
+    "memory_max_gb": 256,
+    "chipset": "B850",
+    "socket": "AM5"
+   }
+  },
   "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-e-gaming-wifi/spec/": {
    "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-e-gaming-wifi/spec/",
    "fetched": "2026-12-09",
@@ -48,6 +64,22 @@
    ],
    "specs": {
     "onboard_video": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+    "chipset": "B850",
+    "socket": "AM5"
+   }
+  },
+  "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-f-gaming-wifi7-neo/spec/": {
+   "url": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-f-gaming-wifi7-neo/spec/",
+   "fetched": "2026-12-09",
+   "category": "motherboard",
+   "keys": [
+    "90MB1NX0M0EAY0"
+   ],
+   "names": [
+    "rog strix b850-f gaming wifi7 90mb1nx0-m0eay0"
+   ],
+   "specs": {
+    "memory_max_gb": 256,
     "chipset": "B850",
     "socket": "AM5"
    }
@@ -81,7 +113,8 @@
    "specs": {
     "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
     "chipset": "X870E",
-    "socket": "AM5"
+    "socket": "AM5",
+    "memory_max_gb": 256
    }
   },
   "https://rog.asus.com/motherboards/rog-strix/rog-strix-z890-a-gaming-wifi/spec/": {

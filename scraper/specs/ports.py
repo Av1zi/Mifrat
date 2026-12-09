@@ -158,7 +158,8 @@ _STORAGE_SATA = re.compile(r"sata\s*(?:(iii|ii|i|[1-3])\s*)?(6(?:\.0)?\s*gb(?:ps
 def _storage_link(value: str) -> dict[str, str] | None:
     """Parse only complete, single-interface descriptions; refuse leftovers."""
     cleaned = (value.casefold().replace("×", "x").replace("gb/s", "gbps")
-               .replace("serial ata", "sata").replace("®", "").replace("™", ""))
+               .replace("serial ata", "sata").replace("®", "").replace("™", "")
+               .replace("”", "").replace("’", ""))
     cleaned = re.sub(r"/\s*[\d.]+(?=\s|$)", "", cleaned)
     base = " ".join(re.sub(r"[,:()/]", " ", cleaned).split())
     if re.fullmatch(r"u\.?2", base):
