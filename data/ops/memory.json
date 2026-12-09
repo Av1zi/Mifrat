@@ -34,7 +34,7 @@
 "1pc:104615":"model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
 "1pc:104616":"model:memory:ad4u320032g22-dimm-sgn-u-32gb-dimm",
 "1pc:104846":"model:cpu:10105f",
-"1pc:104960":"model:gpu:a2000-rtx-6gb",
+"1pc:104960":"model:gpu:a2000-gddr6-rtx-6gb",
 "1pc:104968":"model:memory:0-2-2x8gb-3200-cl16-rs-vengeance-xmp-16gb-x2-3200mhz-cl16-rgb-black",
 "1pc:104970":"mpn:memory:cmn64gx4m2z3200c16",
 "1pc:104977":"model:memory:0-2-3200-4x16gb-cl16-rs-vengeance-xmp-64gb-x4-3200mhz-cl16-rgb-black",
@@ -147,7 +147,7 @@
 "1pc:121983":"model:aio:coolermaster-ml360-sub-zero-360mm-black",
 "1pc:122135":"model:case:1x120mm-2x200mm-500-haf-mid-tower-black",
 "1pc:122136":"model:case:1x120mm-2x200mm-500-haf-mid-tower-white",
-"1pc:123001":"model:gpu:a4500-rtx-sb-vcnrtxa4500-20gb",
+"1pc:123001":"model:gpu:20g-a4500-gddr6-rtx-20gb",
 "1pc:123361":"model:storage:mp600-pcie4-pro-x4-4000gb-m2pcie-m22280",
 "1pc:124085":"model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm-black",
 "1pc:124089":"model:cooler_air:3-rock-shadow-165mm-120mm",
@@ -398,7 +398,7 @@
 "1pc:153876":"model:aio:9060079-cooler-cooler-cpu-cw-elite-h150i-icue-liquid-rgb-white-ww-360mm-white",
 "1pc:153879":"model:aio:420mm-9061004-aio-cooler-cpu-cw-h170i-icue-link-liquid-rgb-ww-420mm-black",
 "1pc:153883":"mpn:accessories:cw9061012ww",
-"1pc:154375":"model:storage:mvme-p31-p31s2tbm-2000gb-m2pcie-m22280",
+"1pc:154375":"model:storage:2-2000gm-p31-shgp31-2000gb-m2pcie-m22280",
 "1pc:154848":"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
 "1pc:154854":"model:cpu:ryzen57500f-tray",
 "1pc:155069":"model:motherboard:b650m-s2h-microatx",
@@ -1092,7 +1092,7 @@
 "1pc:188427":"model:case:5000t-high-icue-link-lx-performance-black",
 "1pc:188431":"model:case:4000d-frame-mid-tower-white",
 "1pc:188432":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
-"1pc:188433":"model:psu:rm750e-750w-full-black",
+"1pc:188433":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
 "1pc:188434":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
 "1pc:188435":"model:psu:rm1000e-1000w-full-black",
 "1pc:188440":"model:psu:0-5-elite-ice-modular-p1000w-1000w-full-white",
@@ -1321,7 +1321,7 @@
 "1pc:203387":"mpn:gpu:rx9070xt16gloc",
 "1pc:203388":"model:memory:5600-cl40-ram-sodimm-32gb-x1-5600mhz-cl46-sodimm",
 "1pc:203389":"model:memory:5600-cl40-ram-sodimm-48gb-x1-5600mhz-cl40-sodimm",
-"1pc:203693":"model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb",
+"1pc:203693":"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
 "1pc:203702":"model:case:c200-mid-tower-black",
 "1pc:203703":"mpn:aio:gpgigabytegme240",
 "1pc:203704":"model:aio:240-gaming-ice-240mm-white",
@@ -1450,7 +1450,7 @@
 "1pc:206384":"model:case:4500x-frame-link-lx-black",
 "1pc:206385":"model:case:4500x-frame-link-lx-white",
 "1pc:206386":"model:case:4500x-frame-rs-black",
-"1pc:206387":"model:psu:rm750e-750w-full-white",
+"1pc:206387":"model:psu:1-3-fully-modular-rm750e-750w-full-white",
 "1pc:206388":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "1pc:206389":"model:psu:rm1000e-1000w-full-white",
 "1pc:206390":"manual:psu:1pc-206390-1pc-222424",
@@ -2091,7 +2091,7 @@
 "1pc:217085":"model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
 "1pc:217196":"model:memory:2x16gb-32g-3600-4-cl18-ddr-pro-vengeance-32gb-x2-3600mhz-cl18-rgb-black",
 "1pc:217247":"model:psu:hx1200i-1200w-full-black",
-"1pc:217248":"model:gpu:16gb-2000-4xmini-blackwell-dp-gddr7-pro-rtx-16gb",
+"1pc:217248":"model:gpu:2000-blackwell-pro-rtx-16gb",
 "1pc:217256":"model:storage:2-2-3-pocket-usb-2000gb-usb-m2",
 "1pc:217309":"model:motherboard:eg-h310m-microatx",
 "1pc:217310":"model:gpu:64bit-gt1030-4gb",
@@ -2199,7 +2199,7 @@
 "1pc:219393":"model:case:3x120mm-epoch-fans-included-light-momentum-rgb-rgb-tg-tint-white-white",
 "1pc:219394":"model:case:3x120mm-black-epoch-fans-included-light-momentum-rgb-rgb-tg-tint-black",
 "1pc:219418":"model:gpu:4x61q73041-a1000-lenovo-rtx-8gb",
-"1pc:219420":"model:gpu:a4000-rtx-24gb",
+"1pc:219420":"model:gpu:24g-4000-blackwell-pro-rtx-24gb",
 "1pc:219424":"model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
 "1pc:219449":"model:memory:6400-cl52-cudimm-64gb-x1-6400mhz-cl52-black-dimm",
 "1pc:219452":"model:storage:256gr-ault-su680-su680-256gb-sata",
@@ -2531,7 +2531,7 @@
 "1pc:223475":"model:cooler_air:360-matrix-omni-white",
 "1pc:223476":"model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
 "1pc:223479":"model:cpu:threadripper7980x-tray",
-"1pc:223480":"model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb",
+"1pc:223480":"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
 "1pc:223481":"model:motherboard:o-x10dai-eatx",
 "1pc:223482":"model:memory:5600-ecc-reg-32gb-x1-5600mhz",
 "1pc:223483":"model:psu:1-atx3-leadex-titanium-1700w",
@@ -2997,7 +2997,7 @@
 "ivory:127449":"mpn:memory:ff4d532g5600hc36bdc01",
 "ivory:127458":"model:storage:cx2-1000gb-sata-25inch",
 "ivory:127635":"model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb",
-"ivory:127689":"model:psu:rm750e-750w-full-black",
+"ivory:127689":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
 "ivory:127857":"model:case_fan:3b-sl120v2-uf-120mm-3-rgb-black",
 "ivory:127860":"model:case_fan:3w-sl120v2-uf-120mm-3-rgb-white",
 "ivory:127875":"model:memory:6000j3238f16gx2-f5-fx5-32gb-x2-6000mhz-cl32-black",
@@ -3095,7 +3095,7 @@
 "ivory:135501":"model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-white",
 "ivory:135828":"model:psu:rm1200e-1200w-full-black",
 "ivory:135831":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
-"ivory:135837":"model:psu:rm750e-750w-full-white",
+"ivory:135837":"model:psu:1-3-fully-modular-rm750e-750w-full-white",
 "ivory:135948":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
 "ivory:136239":"mpn:psu:hpt21650m",
 "ivory:136242":"model:psu:1200w-hydro-pro-ptm-white-x-1200w-full-white",
@@ -5024,13 +5024,13 @@
 "plonter:712-00A300":"mpn:cooler_air:71200a300",
 "plonter:900-5G132-2240-000":"mpn:gpu:9005g1322240000",
 "plonter:900-5G144-2200-000":"mpn:gpu:9005g1442200000",
-"plonter:900-5G147-2250-000":"model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb",
+"plonter:900-5G147-2250-000":"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
 "plonter:900-5G147-2270-000":"model:gpu:4000-blackwell-pro-rtx-24gb",
-"plonter:900-5G153-2200-000":"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-48gb",
+"plonter:900-5G153-2200-000":"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-96gb",
 "plonter:900-5G153-2250-000":"model:gpu:48gb-4xmini-5000-blackwell-dp-ecc-gddr7-pro-rtx-48gb",
 "plonter:900-5G153-2270-000":"mpn:gpu:9005g1532270000",
 "plonter:900-5G195-2200-000":"mpn:gpu:9005g1952200000",
-"plonter:900-5G195-2250-000":"model:gpu:16gb-2000-4xmini-blackwell-dp-gddr7-pro-rtx-16gb",
+"plonter:900-5G195-2250-000":"model:gpu:2000-blackwell-pro-rtx-16gb",
 "plonter:90SKM000-M24AN0":"mpn:memory:90skm000m24an0",
 "plonter:9Way-Fan-Hub":"mpn:accessories:9wayfanhub",
 "plonter:A21-White":"mpn:case:a21white",
@@ -5633,10 +5633,10 @@
 "plonter:CP-9020277-EU":"manual:psu:1pc-222371-ivory-113511",
 "plonter:CP-9020278-EU":"manual:psu:1pc-222372-ivory-86640",
 "plonter:CP-9020279-EU":"model:psu:9020279-cp-cx750-eu-750w-no-black",
-"plonter:CP-9020292-EU":"model:psu:rm750e-750w-full-white",
+"plonter:CP-9020292-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-white",
 "plonter:CP-9020293-EU":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "plonter:CP-9020294-EU":"model:psu:rm1000e-1000w-full-white",
-"plonter:CP-9020295-EU":"model:psu:rm750e-750w-full-black",
+"plonter:CP-9020295-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
 "plonter:CP-9020296-EU":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
 "plonter:CP-9020297-EU":"model:psu:rm1000e-1000w-full-black",
 "plonter:CP-9020299-EU":"model:psu:fully-modular-rm850x-shift-850w-full-black",
@@ -7256,7 +7256,7 @@
 "tms:100-100000651WOF":"model:cpu:5800x3d-2",
 "tms:100-100000718BOX":"model:cpu:9600",
 "tms:100-100001904WOF":"model:cpu:7500x3d",
-"tms:100-505849":"gpu:tms:tms-100-505849",
+"tms:100-505849":"model:gpu:2270-e-firepro-pci-x16-1gb",
 "tms:1009115":"model:aio:545lc-cooling-cpu-water",
 "tms:11348-01-20G":"model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
 "tms:11348-02-20G":"model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
@@ -7357,7 +7357,7 @@
 "tms:14SLV21W":"model:case_fan:cooler-fan-sl140v2-uni-140mm-rgb-white",
 "tms:14TL1W":"model:case_fan:fan-single-tl140-uni-140mm-1-rgb-white",
 "tms:31004-18-40A":"model:gpu:2270-512m-amd-ex1-firepro-pci",
-"tms:326S5001150":"mpn:gpu:326s5001150",
+"tms:326S5001150":"model:gpu:a6000-gddr6-rtx-48gb",
 "tms:400-60GHS":"model:psu:400-60ghs-active-pfc-sfx-400w",
 "tms:49353":"model:storage:s3-vi550-1000gb-sata-25",
 "tms:5200J4040A16GX2-FX5":"mpn:memory:5200j4040a16gx2fx5",
@@ -7453,19 +7453,19 @@
 "tms:90-SXGF60-A0UAYF":"model:motherboard:2t-motherboard-rack-turind8x-ssieeb",
 "tms:90-SXGFK0-A0XBNZ":"model:motherboard:2l2t-rack-w890d8-ssiceb",
 "tms:900-14933-2502-000":"mpn:accessories:900149332502000",
-"tms:900-5G132-2240-000":"mpn:gpu:9005g1322240000",
-"tms:900-5G133-2240-000":"mpn:gpu:9005g1332240000",
-"tms:900-5G133-2250-000":"mpn:gpu:9005g1332250000",
-"tms:900-5G144-2200-000":"mpn:gpu:9005g1442200000",
-"tms:900-5G147-2250-000":"model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb",
+"tms:900-5G132-2240-000":"model:gpu:5000-ada-card-graphics-rtx-32gb",
+"tms:900-5G133-2240-000":"model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb",
+"tms:900-5G133-2250-000":"model:gpu:48gb-6000-ada-card-ecc-gddr6-generation-graphics-rtx-48gb",
+"tms:900-5G144-2200-000":"model:gpu:6000-96gb-blackwell-pro-rtx-workstation-96gb",
+"tms:900-5G147-2250-000":"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
 "tms:900-5G147-2270-000":"model:gpu:4000-blackwell-pro-rtx-24gb",
-"tms:900-5G153-2200-000":"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-48gb",
+"tms:900-5G153-2200-000":"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-96gb",
 "tms:900-5G153-2250-000":"model:gpu:48gb-4xmini-5000-blackwell-dp-ecc-gddr7-pro-rtx-48gb",
 "tms:900-5G172-2240-000":"mpn:gpu:9005g1722240000",
-"tms:900-5G172-2260-000":"mpn:gpu:9005g1722260000",
+"tms:900-5G172-2260-000":"model:gpu:a400-gddr6-rtx-4gb",
 "tms:900-5G190-2270-000":"mpn:gpu:9005g1902270000",
-"tms:900-5G192-2240-000":"mpn:gpu:9005g1922240000",
-"tms:900-5G195-2250-000":"model:gpu:16gb-2000-4xmini-blackwell-dp-gddr7-pro-rtx-16gb",
+"tms:900-5G192-2240-000":"model:gpu:2000-ada-card-gddr6-graphic-rtx-16gb",
+"tms:900-5G195-2250-000":"model:gpu:2000-blackwell-pro-rtx-16gb",
 "tms:900-5G195-2551-000":"model:gpu:16g-2000-blackwell-gddr7-pro-rtx-16gb",
 "tms:90MB13D0-M0EAY0":"model:motherboard:apex-maximus-rog-xii-z490-atx",
 "tms:90MB14A0-M0EAY0":"mpn:motherboard:90mb14a0m0eay0",
@@ -7664,7 +7664,7 @@
 "tms:AFB1212SH":"model:case_fan:0-12v-4-80a-cooling-fan-pin-pwm-120mm-black",
 "tms:AFB250-ETH12EX":"model:motherboard:afb250-eth12ex-mining-motherboard",
 "tms:AFHM65-ETH8EX":"model:motherboard:afhm65-eth8ex-mining-motherboard",
-"tms:AIPROR970032G-B":"mpn:gpu:aipror970032gb",
+"tms:AIPROR970032G-B":"model:gpu:32g-ai-b-gddr6-pro-r9700-radeon-32gb",
 "tms:AK-B760MEG-DDR4":"model:motherboard:ak-ak-b760-b760m-b760meg-eg-microatx",
 "tms:AK-H110MEG":"model:motherboard:eg-h110m-microatx",
 "tms:AK-H510MEG":"model:motherboard:ak-eg-h510m-microatx",
@@ -8154,10 +8154,10 @@
 "tms:CP-9020271-EU":"model:psu:1-1-1000w-140mm-3-5-active-atx-gold-pcie-pfc-ready-rm1000x-rmx-series-1000w-black",
 "tms:CP-9020273-EU":"model:psu:fully-modular-rm750x-shift-750w-full-black",
 "tms:CP-9020285-EU":"model:psu:1-3-modular-rm750x-750w-black",
-"tms:CP-9020292-EU":"model:psu:rm750e-750w-full-white",
+"tms:CP-9020292-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-white",
 "tms:CP-9020293-EU":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "tms:CP-9020294-EU":"model:psu:rm1000e-1000w-full-white",
-"tms:CP-9020295-EU":"model:psu:rm750e-750w-full-black",
+"tms:CP-9020295-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
 "tms:CP-9020296-EU":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
 "tms:CP-9020297-EU":"model:psu:rm1000e-1000w-full-black",
 "tms:CP-9020298-EU":"model:psu:fully-modular-rm750x-shift-750w-full",
@@ -8462,7 +8462,7 @@
 "tms:GASG532GB6000C36CDC":"model:memory:2x16gb-6000-cl36-spear-v-32gb-x2-6000mhz-cl36-grey",
 "tms:GAVG516GB5600C38ASC":"model:memory:5600-amd-cl38-orion-v-16gb-x1-5600mhz-cl38-black",
 "tms:GAVG532GB6000C36CDC":"model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-grey",
-"tms:GAVSG516GB6000C36CSC":"model:memory:6000-amd-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm",
+"tms:GAVSG516GB6000C36CSC":"model:memory:6000-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm",
 "tms:GAVSG532GB5600C38ADC":"model:memory:orion-rgb-v-32gb-x2-5600mhz-cl38-rgb-grey",
 "tms:GAVSG532GB6000C36CDC":"model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey",
 "tms:GB-C102G":"model:case:c102-c102g-gb-black",
@@ -9573,8 +9573,9 @@
 "tms:VCG5060T8DFXPB1-O":"manual:gpu:1pc-221469-yahav-11053",
 "tms:VCG5070T16TFXPB1-O":"model:gpu:5070-oc-rtx-ti-16gb",
 "tms:VCG5070T16TFXXPB1-O":"model:gpu:16gb-1xhdmi-3xdp-5070ti-epic-fan-gddr7-gpu-overclocked-rgb-rtx-triple-x-16gb",
-"tms:VCNRTXA2000-SB":"model:gpu:a2000-rtx-6gb",
-"tms:VCNRTXA4500-SB":"model:gpu:a4500-rtx-sb-vcnrtxa4500-20gb",
+"tms:VCNRTXA2000-SB":"model:gpu:a2000-gddr6-rtx-6gb",
+"tms:VCNRTXA4500-SB":"model:gpu:20g-a4500-gddr6-rtx-20gb",
+"tms:VCQPQUADROSYNC2-PB":"model:gpu:ii-pny-quadro-sync",
 "tms:VCX300ARGB":"model:case:vcx300-black",
 "tms:VISION120ARGB_3PK":"model:case_fan:120-3x-fans-vision-120mm-3-rgb-black",
 "tms:VISION120RARGB_3PK":"model:case_fan:120r-fans-pwm-reverse-vision-x3-120mm-3-rgb-black",
@@ -9807,7 +9808,7 @@
 "yahav:10512":"cpu:amd:ryzen-9-9950x3d-tray",
 "yahav:10513":"model:psu:1-1-3-5-active-modular-pfc-rm850x-850w-black",
 "yahav:10514":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
-"yahav:10515":"model:psu:rm750e-750w-full-black",
+"yahav:10515":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
 "yahav:10516":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
 "yahav:10517":"model:cooler_air:212-hyper-pro-120mm",
 "yahav:10518":"model:psu:rm1000e-1000w-full-black",
@@ -9926,7 +9927,7 @@
 "yahav:10900":"model:psu:hx1200i-1200w-full-black",
 "yahav:10902":"model:psu:rm1000e-1000w-full-white",
 "yahav:10903":"model:psu:1-1-1000w-140mm-3-5-active-atx-gold-pcie-pfc-ready-rm1000x-rmx-series-1000w-black",
-"yahav:10904":"model:psu:rm750e-750w-full-white",
+"yahav:10904":"model:psu:1-3-fully-modular-rm750e-750w-full-white",
 "yahav:10905":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "yahav:10906":"model:motherboard:0-1xhdmi-2xusb-4-7-aorus-elite-wifi-x870-atx",
 "yahav:10907":"model:psu:1-1-3-5-active-pfc-series-sf850x-sfx-850w-black",
@@ -10162,11 +10163,11 @@
 "yahav:11618":"model:aio:2000rpm-360-360mm-56-66cfm-aio-amoled-argb-curved-iv-rog-ryuo-white-360mm-white",
 "yahav:11619":"mpn:gpu:r9060xtgamingoc8gdpc",
 "yahav:11621":"model:gpu:48gb-4xmini-6000-ada-dp-ecc-gddr6-generation-rtx-48gb",
-"yahav:11622":"model:gpu:16gb-2000-4xmini-blackwell-dp-gddr7-pro-rtx-16gb",
+"yahav:11622":"model:gpu:2000-blackwell-pro-rtx-16gb",
 "yahav:11623":"model:gpu:24gb-4000-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-24gb",
 "yahav:11624":"model:gpu:48gb-4xmini-5000-blackwell-dp-ecc-gddr7-pro-rtx-48gb",
-"yahav:11625":"model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb",
-"yahav:11626":"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-48gb",
+"yahav:11625":"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
+"yahav:11626":"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-96gb",
 "yahav:11627":"model:gpu:32gb-4xmini-5000-ada-dp-ecc-gddr6-generation-rtx-32gb",
 "yahav:11629":"model:memory:16gbx2-beast-cl30-dual-fury-packs-single-32gb-6000mhz-cl30-rgb-white",
 "yahav:11630":"model:gpu:1xhdmi-3xdp-5060ti-8gb-click-gddr7-geforce-oc-one-rtx-white-8gb",
@@ -11162,10 +11163,6 @@
 ],
 "gpu:plonter:plonter-100-506115":[
 "AMD POLARIS 23 XT 4GB",
-"gpu"
-],
-"gpu:tms:tms-100-505849":[
-"AMD AMD FIREPRO 1GB",
 "gpu"
 ],
 "manual:accessories:ksp-299721-ksp-396383":[
@@ -19712,6 +19709,10 @@
 "Gigabyte GeForce RTX 3060 8GB",
 "gpu"
 ],
+"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb":[
+"PNY RTX PRO 4500 Blackwell 32GB ECC",
+"gpu"
+],
 "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb":[
 "Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-01-20G)",
 "gpu"
@@ -20048,10 +20049,6 @@
 "PNY RTX 2000 Ada 16GB ECC",
 "gpu"
 ],
-"model:gpu:16gb-2000-4xmini-blackwell-dp-gddr7-pro-rtx-16gb":[
-"PNY RTX PRO 2000 Blackwell 16GB",
-"gpu"
-],
 "model:gpu:16gb-2xdp-9060-gddr6-hdmi-hellhound-radeon-rx-spectral-white-xt-16gb":[
 "PowerColor Hellhound Radeon RX 9060 XT 16GB HDMI XDP",
 "gpu"
@@ -20201,11 +20198,11 @@
 "gpu"
 ],
 "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb":[
-"Palit Infinity GeForce RTX 5060 8GB",
+"Palit Infinity GeForce RTX 5060 8GB (NE75060V19P1-GB2051L)",
 "gpu"
 ],
 "model:gpu:2-5060-geforce-infinity-oc-rtx-8gb":[
-"Palit Infinity GeForce RTX 5060 8GB",
+"Palit Infinity GeForce RTX 5060 8GB (NE75060V19P1-GB2063L)",
 "gpu"
 ],
 "model:gpu:20-20-5090-astral-gddr7-rog-rtx-32gb":[
@@ -20220,12 +20217,32 @@
 "Lenovo RTX PRO 2000 16GB",
 "gpu"
 ],
+"model:gpu:2000-ada-card-gddr6-graphic-rtx-16gb":[
+"NVIDIA GeForce RTX 2000 ADA 16GB",
+"gpu"
+],
+"model:gpu:2000-blackwell-pro-rtx-16gb":[
+"PNY RTX PRO 2000 Blackwell 16GB",
+"gpu"
+],
+"model:gpu:20g-a4500-gddr6-rtx-20gb":[
+"PNY GeForce RTX A4500 20GB PCIE OEM",
+"gpu"
+],
 "model:gpu:2270-512m-amd-ex1-firepro-pci":[
 "Sapphire FIREPRO",
 "gpu"
 ],
 "model:gpu:2270-e-firepro-gl-pci-x16-1gb":[
+"AMD FIREPRO 1GB (100-505849)",
+"gpu"
+],
+"model:gpu:2270-e-firepro-pci-x16-1gb":[
 "AMD FIREPRO 1GB",
+"gpu"
+],
+"model:gpu:24g-4000-blackwell-pro-rtx-24gb":[
+"Lenovo RTX PRO 4000 Blackwell 24GB",
 "gpu"
 ],
 "model:gpu:24gb-4000-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-24gb":[
@@ -20388,16 +20405,16 @@
 "MSI Suprim GeForce RTX 5090 32GB",
 "gpu"
 ],
+"model:gpu:32g-ai-b-gddr6-pro-r9700-radeon-32gb":[
+"PowerColor Radeon AI PRO R9700 32GB",
+"gpu"
+],
 "model:gpu:32gb-32gd-ai-ai-gddr6-gv-pro-r9700-r9700ai-radeon-top-top-32gb":[
 "Gigabyte Radeon AI PRO R9700 32GB",
 "gpu"
 ],
 "model:gpu:32gb-3xdp-5090-aorus-gddr7-geforce-hdmi-master-rtx-32gb":[
 "Gigabyte Aorus GeForce RTX 5090 32GB XDP HDMI (GV-N5090AORUS-M-32GD)",
-"gpu"
-],
-"model:gpu:32gb-4500-4xmini-blackwell-dp-ecc-gddr7-pro-rtx-32gb":[
-"PNY RTX PRO 4500 Blackwell 32GB ECC",
 "gpu"
 ],
 "model:gpu:32gb-4xmini-5000-ada-dp-ecc-gddr6-generation-rtx-32gb":[
@@ -20414,6 +20431,10 @@
 ],
 "model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb":[
 "Gigabyte Aorus GeForce RTX 5090 32GB (GV-N5090IXEB-32GD)",
+"gpu"
+],
+"model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb":[
+"NVIDIA RTX PRO 5580 Ada 48GB BULK",
 "gpu"
 ],
 "model:gpu:3x-5060-8g-oc-rtx-ti-ventus-8gb":[
@@ -20437,7 +20458,7 @@
 "gpu"
 ],
 "model:gpu:4000-blackwell-pro-rtx-24gb":[
-"NVIDIA RTX PRO 4000 Blackwell 24GB",
+"NVIDIA RTX PRO 4000 Blackwell 24GB (900-5G147-2270-000)",
 "gpu"
 ],
 "model:gpu:48g-arc-b60-dual-intel-pro-turbo-48gb":[
@@ -20452,6 +20473,10 @@
 "PNY RTX 6000 Ada 48GB ECC",
 "gpu"
 ],
+"model:gpu:48gb-6000-ada-card-ecc-gddr6-generation-graphics-rtx-48gb":[
+"NVIDIA RTX 6000 ADA 48GB ECC",
+"gpu"
+],
 "model:gpu:4gd3v2-n730-4gb":[
 "MSI GeForce GT 730 4GB",
 "gpu"
@@ -20460,12 +20485,16 @@
 "Lenovo GeForce RTX A1000 8GB",
 "gpu"
 ],
-"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-48gb":[
-"PNY RTX PRO 6000 Blackwell Max-Q 48GB ECC",
+"model:gpu:4xmini-6000-96gb-blackwell-dp-ecc-gddr7-max-pro-q-rtx-workstation-96gb":[
+"PNY RTX PRO 6000 Blackwell Max-Q 96GB ECC",
 "gpu"
 ],
 "model:gpu:4xmini-8gb-a1000-bulk-dp-gddr6-low-profile-rtx-8gb":[
 "PNY GeForce RTX A1000 8GB Low Profile",
+"gpu"
+],
+"model:gpu:5000-ada-card-graphics-rtx-32gb":[
+"NVIDIA GeForce RTX 5000 ADA 32GB",
 "gpu"
 ],
 "model:gpu:5050-8gb-dual-gddr6-geforce-oc-rtx-8gb":[
@@ -20681,7 +20710,7 @@
 "gpu"
 ],
 "model:gpu:5070-geforce-oc-rtx-12gb":[
-"Palit GeForce RTX 5070 12GB",
+"Palit GeForce RTX 5070 12GB (NE75070U19K9-GB2050W)",
 "gpu"
 ],
 "model:gpu:5070-geforce-oc-rtx-twin-x2-12gb":[
@@ -20746,6 +20775,10 @@
 ],
 "model:gpu:5090-rtx-32gb-black":[
 "MSI GeForce RTX 5090 32GB TRIO OC",
+"gpu"
+],
+"model:gpu:6000-96gb-blackwell-pro-rtx-workstation-96gb":[
+"NVIDIA RTX PRO 6000 Blackwell 96GB",
 "gpu"
 ],
 "model:gpu:64bit-gddr5-gt1030-2gb":[
@@ -20928,24 +20961,20 @@
 "ASUS GeForce RTX 5060 Ti 8GB OC",
 "gpu"
 ],
-"model:gpu:a2000-rtx-6gb":[
-"NVIDIA GeForce RTX A2000 6GB",
+"model:gpu:a2000-gddr6-rtx-6gb":[
+"PNY GeForce RTX A2000 6GB",
+"gpu"
+],
+"model:gpu:a400-gddr6-rtx-4gb":[
+"NVIDIA GeForce RTX A400 4GB",
 "gpu"
 ],
 "model:gpu:a400-pny-rtx-4gb":[
 "PNY GeForce RTX A400 4GB",
 "gpu"
 ],
-"model:gpu:a4000-rtx-24gb":[
-"Lenovo RTX PRO 4000 24GB",
-"gpu"
-],
-"model:gpu:a4500-rtx-sb-vcnrtxa4500-20gb":[
-"NVIDIA GeForce RTX A4500 20GB",
-"gpu"
-],
 "model:gpu:a6000-gddr6-rtx-48gb":[
-"Leadtek AMPERE GPU 48GB",
+"Leadtek GeForce RTX A6000 48GB",
 "gpu"
 ],
 "model:gpu:ai-gddr6-pro-r9700-radeon-32gb":[
@@ -20974,6 +21003,10 @@
 ],
 "model:gpu:geforce-rtx-5080-windforce-sff-16g-16gb":[
 "Gigabyte Windforce GeForce RTX 5080 16GB (GV-N5080WF3-16GD)",
+"gpu"
+],
+"model:gpu:ii-pny-quadro-sync":[
+"PNY QUADRO SYNC",
 "gpu"
 ],
 "model:gpu:lp-o6g-rtx3050-6gb":[
@@ -21281,7 +21314,7 @@
 "memory"
 ],
 "model:memory:0-2x32gb-3-5600-cl36-ripjaws-s5-xmp-64gb-x2-5600mhz-cl36-white":[
-"G.Skill Ripjaws S5 DDR5 64GB (2x32GB) 5600MHz CL36",
+"G.Skill Ripjaws S5 DDR5 64GB (2x32GB) 5600MHz CL36 (5600J3636D32GX2-RS5W)",
 "memory"
 ],
 "model:memory:0-2x32gb-3-5600-cl36-trident-xmp-z5-64gb-x2-5600mhz-cl36-rgb-black":[
@@ -21853,7 +21886,7 @@
 "memory"
 ],
 "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black":[
-"Klevv RGB 32GB DDR5 (2x16GB) 6000MHz CL30",
+"Klevv RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGU880-60A300G)",
 "memory"
 ],
 "model:memory:2x16gb-32gb-6000mhz-amd-cl28-ddr5-dram-expo-fit-intel-kit-module-retail-v-white-xmp-32gb-x2-6000mhz-cl28-white":[
@@ -21993,7 +22026,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white":[
-"Klevv 32GB DDR5 (2x16GB) 6000MHz CL30",
+"Klevv 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGU880-60A300F)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm":[
@@ -22668,10 +22701,6 @@
 "KLEVV Standard DDR5 32 GB UDIMM KD5BGUA80 56G4600",
 "memory"
 ],
-"model:memory:6000-amd-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm":[
-"GeIL ARGB 16GB DDR5 (1x16GB) 6000MHz CL36",
-"memory"
-],
 "model:memory:6000-beast-cl36-fury-16gb-x1-6000mhz-cl36-white":[
 "Kingston 16GB DDR5 (1x16GB) 6000MHz CL36",
 "memory"
@@ -22682,6 +22711,10 @@
 ],
 "model:memory:6000-bulk-cl40-cmh5x32g1d60z40a2-32gb-x1-6000mhz-cl40-black":[
 "Corsair 32GB DDR5 (1x32GB) 6000MHz CL40",
+"memory"
+],
+"model:memory:6000-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm":[
+"GeIL ARGB 16GB DDR5 (1x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-grey":[
@@ -26348,6 +26381,14 @@
 "Corsair RM850E 3.1 850W 80 PLUS Platinum White",
 "psu"
 ],
+"model:psu:1-3-fully-modular-rm750e-750w-full-black":[
+"Corsair RM750e 750W ATX 3.1 Gold",
+"psu"
+],
+"model:psu:1-3-fully-modular-rm750e-750w-full-white":[
+"Corsair RM750e 750W ATX 3.1 Gold Fully Modular White",
+"psu"
+],
 "model:psu:1-3-fully-modular-rm850e-850w-full-white":[
 "Corsair RM850e 850W ATX 3.1 Gold Fully Modular White",
 "psu"
@@ -27374,14 +27415,6 @@
 ],
 "model:psu:rm1200e-1200w-full-black":[
 "Corsair RM1200E 1200W 80 PLUS Gold Black",
-"psu"
-],
-"model:psu:rm750e-750w-full-black":[
-"Corsair RM750e 750W ATX 3.1 Gold",
-"psu"
-],
-"model:psu:rm750e-750w-full-white":[
-"Corsair RM750e 750W ATX 3.1 Gold Fully Modular",
 "psu"
 ],
 "model:psu:rm850x-14cm-fan-fully-modular-850w-full-black":[
@@ -28902,10 +28935,6 @@
 ],
 "model:storage:mp700-pro-2000gb-nvme-m22280":[
 "Corsair MP700 PRO 2TB NVMe M.2-2280",
-"storage"
-],
-"model:storage:mvme-p31-p31s2tbm-2000gb-m2pcie-m22280":[
-"Hynix SSD 2.0TB Gold P31 MVMe M.2",
 "storage"
 ],
 "model:storage:mz-v9v1t0bw-1000gb":[
@@ -32276,10 +32305,6 @@
 "Intel Arc PRO A50 6GB PCIE",
 "gpu"
 ],
-"mpn:gpu:326s5001150":[
-"Leadtek GeForce RTX A6000 48GB",
-"gpu"
-],
 "mpn:gpu:33p01ib0bb":[
 "Intel Arc PRO B70 32GB",
 "gpu"
@@ -32352,10 +32377,6 @@
 "NVIDIA RTX PRO 5580 Ada 48GB BULK",
 "gpu"
 ],
-"mpn:gpu:9005g1332250000":[
-"NVIDIA GeForce RTX 6000 ADA 48GB ECC",
-"gpu"
-],
 "mpn:gpu:9005g1442200000":[
 "NVIDIA GeForce RTX PRO 6000 96GB",
 "gpu"
@@ -32368,16 +32389,8 @@
 "Nvidia T400 4GB GDDR6",
 "gpu"
 ],
-"mpn:gpu:9005g1722260000":[
-"NVIDIA GeForce RTX A400 4GB",
-"gpu"
-],
 "mpn:gpu:9005g1902270000":[
 "NVIDIA GeForce RTX 4000 ADA 20GB",
-"gpu"
-],
-"mpn:gpu:9005g1922240000":[
-"NVIDIA GeForce RTX 2000 ADA 16GB",
 "gpu"
 ],
 "mpn:gpu:9005g1952200000":[
@@ -32430,10 +32443,6 @@
 ],
 "mpn:gpu:90yv0n60m0na00":[
 "ASUS GeForce RTX 5070 TI 16GB BTF",
-"gpu"
-],
-"mpn:gpu:aipror970032gb":[
-"PowerColor Radeon AI PRO R9700 32GB",
 "gpu"
 ],
 "mpn:gpu:arcb580milestone12g":[
