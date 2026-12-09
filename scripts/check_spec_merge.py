@@ -523,13 +523,38 @@ def check_psu_atx_revision(c: Checks) -> None:
     c.eq(form["type"], "SFX-L", "physical form factor from the same label")
 
 
+def check_storage_detail_note(c: Checks) -> None:
+    from scraper.specs.build import build_listing_attributes, build_product_specs
+
+    def form(note, detail=None):
+        listing = {"vendor_id": "1pc", "vendor_sku": "MZ-V9V1T0BW",
+                   "product_id": "ssd-1", "category_normalized": "storage",
+                   "title_raw": "כונן SSD SAMSUNG MZ-V9V1T0BW",
+                   "vendor_meta": {"detail_specs": {"הערה": note, **(detail or {})}}}
+        attributes = build_listing_attributes(listing)
+        if not detail:
+            c.ok("form_factor" not in attributes, "detail prose cannot change the identity input")
+        product = {"category": "storage", "product_id": "ssd-1", "attributes": attributes}
+        build_product_specs([product], [listing], verbose=False)
+        return product["specs"]["form_factor"], product["spec_sources"].get("form_factor")
+
+    note = "כונן Samsung 990 1TB M.2 2280 SSD. ממשק PCIe 4.0 x4 NVMe 2.0."
+    c.eq(form(note), ("M.2-2280", "weak"), "explicit form factor in a 1PC detail note")
+    c.eq(form(note, {"Form Factor": "M.2 2230"})[0], "M.2 2230", "structured detail outranks prose")
+    c.eq(form("כונן Samsung 990 1TB SSD. Compatible with M.2 2280 SSD slots."), (None, None),
+         "a compatibility mention later in the note does not describe the drive")
+    c.eq(form("כונן Samsung 990 1TB M.2 2280 SSD / M.2 2230 SSD."), (None, None),
+         "multiple drive formats are ambiguous")
+
+
 def main() -> int:
     checks = Checks()
     for group in (check_part_number_shape, check_model_prefers_a_name,
                   check_tier_order, check_title_witness, check_applicability_gates,
                   check_validation_and_unknowns,
                   check_curated_tables, check_equality_helpers,
-                  check_model_codes, check_yahav_bundle_title, check_psu_atx_revision):
+                  check_model_codes, check_yahav_bundle_title, check_psu_atx_revision,
+                  check_storage_detail_note):
         group(checks)
 
     if checks.failures:

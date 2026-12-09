@@ -239,6 +239,8 @@ def _coerce_value(category: str, field: str, raw: Any) -> Any:
 
 def _dismiss(cid: str, dismiss: bool) -> None:
     if not cid.startswith("spec_conflict|"):
+        if dismiss and not any(case["id"] == cid for case in build_cases()):
+            raise ValueError("The case changed. Reload the workbench.")
         ledger = _read(DISMISSED, {})
         if dismiss:
             ledger[cid] = True
@@ -280,9 +282,17 @@ def act(body: dict) -> dict:
     with _lock:
         if kind == "set":
             pid, field = body["product_id"], body["field"]
-            value = _coerce_value(body.get("category", ""), field, body.get("value"))
+            catalog = _read(CATALOG, {})
+            product = next((p for p in catalog.get("products", []) if p.get("product_id") == pid), None)
+            if product is None:
+                raise ValueError("The product changed. Reload the workbench.")
+            value = _coerce_value(product["category"], field, body.get("value"))
             data = _read(OVERRIDES, {"products": {}})
             data.setdefault("products", {}).setdefault(pid, {})[field] = value
+            anchors = sorted({row["listing_key"] for row in catalog.get("listings", [])
+                              if row.get("product_id") == pid and row.get("listing_key")})
+            if anchors:
+                data.setdefault("listing_keys", {})[pid] = anchors
             _write(OVERRIDES, data)
         elif kind == "clear":
             data = _read(OVERRIDES, {"products": {}})
@@ -299,6 +309,7 @@ def act(body: dict) -> dict:
             (data.get("products", {}).get(pid) or {}).pop(body["field"], None)
             if not data.get("products", {}).get(pid):
                 data.get("products", {}).pop(pid, None)
+                data.get("listing_keys", {}).pop(pid, None)
             _write(OVERRIDES, data)
         elif kind == "split":
             keys = [k for k in body.get("keys", []) if k]

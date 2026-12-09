@@ -241,6 +241,11 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
         per_listing: list[tuple[dict, dict[str, list[Fact]]]] = []
         for listing in by_product.get(str(product.get("product_id")), []):
             own = listing_facts(category, listing, gaps=label_gaps)
+            if category == "storage":
+                # Detail prose may fill compatibility specs without becoming a
+                # matching axis or getting promoted by the computed bridge.
+                for key, value in weak_vendor.storage_note_facts(listing).items():
+                    own.setdefault(key, []).extend(value)
             if listing.get("listing_key"):
                 own = {key: [_listing_evidence(fact, listing, key, fields[key].unit)
                              for fact in observations]

@@ -210,6 +210,15 @@ def parse_hebrew_prose(category: str | None, description) -> dict[str, list[Fact
 
 
 SOURCE_OVERVIEW = "weak:1pc-overview"
+SOURCE_STORAGE_NOTE = "weak:1pc-storage-note"
+
+# The opening product description can state the drive's dimensions. Require
+# the capacity, explicit M.2 length and SSD together. Later sentences often
+# describe compatible equipment or other variants.
+_STORAGE_NOTE_DRIVE = re.compile(
+    r"^כונן\s+[^.;:!?]+?\s+\d+(?:\.\d+)?\s*(?:GB|TB)\s+(M\.2\s+22\d{2})\s+SSD$",
+    re.I,
+)
 
 # 1PC pages that carry no spec table at all keep one machine-written blurb:
 # "Manufacturer: X, Product Type: Fan, Height: 163mm, Number of fans: 1, ...".
@@ -328,8 +337,24 @@ def parse_overview(category: str | None, meta) -> dict[str, list[Fact]]:
     return facts
 
 
+def storage_note_facts(listing: dict) -> dict[str, list[Fact]]:
+    """Extract a 1PC drive's explicit form factor after identity matching."""
+    if listing.get("vendor_id") != "1pc":
+        return {}
+    detail = (listing.get("vendor_meta") or {}).get("detail_specs")
+    note = detail.get("הערה") if isinstance(detail, dict) else None
+    if not isinstance(note, str):
+        return {}
+    lead = re.split(r"(?<=[.!?])\s+", note.strip(), maxsplit=1)[0]
+    drive = _STORAGE_NOTE_DRIVE.fullmatch(lead.rstrip("."))
+    facts: dict[str, list[Fact]] = {}
+    if drive:
+        _emit_legacy_keys(facts, "storage", SOURCE_STORAGE_NOTE, {"form_factor": drive.group(1)})
+    return facts
+
+
 def parse_weak(category: str | None, listing: dict) -> dict[str, list[Fact]]:
-    """All Tier-3 facts for one listing."""
+    """Tier-3 facts for use in both listing and product specs."""
     facts = parse_fragments(category, listing.get("title_raw"))
     meta = listing.get("vendor_meta") or {}
     for key, value in parse_overview(category, meta).items():

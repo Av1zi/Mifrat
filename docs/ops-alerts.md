@@ -177,6 +177,9 @@ Run the ledger check against the catalog and QA output from the same
 normalize run (`--catalog` and `--qa` for an isolated replay). The check
 reports exact listings that are temporarily missing or backed by an expired
 snapshot from a reviewed pause separately from orphaned entries.
+The workbench records current listing keys when saving an override so the
+checker can verify a temporary absence if the product later disappears.
+New dismissals require a case that still exists in the workbench.
 
 For historical QA dismissals whose cases no longer exist, the ledger is
 human-owned: obtain owner approval before cleanup. Normalize first, then

@@ -35,13 +35,36 @@ production price batch.
 
 ### KSP-approved price source
 
-KSP's [affiliate program terms](https://ksp.co.il/affiliate/) (§4.8) mention
-an API. Its public terms do not establish catalog coverage or authorize
-Mifrat's recurring price comparisons. Ask [aff@ksp.co.il](mailto:aff@ksp.co.il)
-whether they can approve that use and provide API or feed documentation and a
-sample. Confirm PC-part category coverage, stable product IDs and links,
-current regular ILS prices and stock, and any refresh or link requirements.
-Use Eilat prices and availability only if the source supplies them separately.
+Keep KSP collection paused while seeking written approval from
+[aff@ksp.co.il](mailto:aff@ksp.co.il). Describe Mifrat as a comparison site
+that displays competing stores alongside KSP (§3.10) and stores observations
+for price history. Ask which source KSP permits for recurring imports and
+which fields may be displayed on Mifrat, published in public JSON or Git, and
+retained as history. Include the legacy storefront snapshots already in
+public Git when asking about retention and redistribution. Ask for feed
+documentation and a sample, PC-part coverage, stable IDs and URLs, regular
+ILS prices and stock, and allowed refresh rates. Use Eilat prices and
+availability only if the source supplies them separately.
+
+Apply the [affiliate program terms](https://ksp.co.il/affiliate/takanon) to
+any approved integration:
+
+- Use only the approved source and publication scope. Keep affiliate account
+  credentials and private program material out of Git. The terms restrict
+  systematic storage of dashboard information (§3.4) and sharing program
+  information without prior written approval (§3.16).
+- Use KSP-supplied promotional media or get written approval before
+  publishing custom media (§4.2). Use follow links when using the affiliate
+  API (§4.8). Add tracking through an explicit visitor click on the affiliate
+  link and preserve ordinary links submitted by users (§§3.11, 3.15, 4.3).
+- Follow the restrictions on paid search destinations and KSP branding,
+  domains and keywords in paid campaigns (§§3.12–3.13). Exclude self-purchases
+  and cashback (§§1.7, 3.14).
+
+The Dec 9 audit found zero KSP offers in the live catalog and confirmed the
+dashboard still reports the pause. Older storefront snapshots remain in the
+public repository. Any new feed setup must account for what the repository
+and deployed assets expose under the written terms.
 
 ### Non-API lead (Nov 27)
 

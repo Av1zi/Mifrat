@@ -333,6 +333,25 @@ class MemoryKitCellTests(unittest.TestCase):
 
 
 class QaWorkbenchTests(unittest.TestCase):
+    def test_override_records_current_listing_anchors(self):
+        data = {
+            qa_tool.CATALOG: {'products': [{'product_id': 'p', 'category': 'case_fan'}],
+                              'listings': [{'product_id': 'p', 'listing_key': 'ivory:124293'},
+                                           {'product_id': 'other', 'listing_key': 'tms:other'}]},
+            qa_tool.OVERRIDES: {'products': {}, 'listing_keys': {'other': ['tms:other']}},
+        }
+        with patch.object(qa_tool, '_read', side_effect=lambda path, default: data.get(path, default)), \
+             patch.object(qa_tool, '_write') as write:
+            qa_tool.act({'action': 'set', 'product_id': 'p', 'field': 'model', 'value': 'AF120'})
+        self.assertEqual(write.call_args.args[1]['listing_keys'],
+                         {'other': ['tms:other'], 'p': ['ivory:124293']})
+
+    def test_dismissal_cannot_be_written_for_a_case_that_disappeared(self):
+        with patch.object(qa_tool, 'build_cases', return_value=[]), patch.object(qa_tool, '_write') as write:
+            with self.assertRaisesRegex(ValueError, 'Reload the workbench'):
+                qa_tool._dismiss('variant_conflict|model:case:gone|', True)
+        write.assert_not_called()
+
     def test_alias_override_is_fixed_when_the_rebuilt_case_confirms_it(self):
         data = {
             qa_tool.CATALOG: {'products': [{'product_id': 'new', 'category': 'memory',
@@ -388,12 +407,14 @@ class QaWorkbenchTests(unittest.TestCase):
         self.assertEqual(current['pid_aliases'], {})
 
     def test_clear_last_override_field_removes_empty_entry(self):
-        data={'products':{'p':{'rpm_max':1600},'other':{'rpm_max':1700}}}
+        data={'products':{'p':{'rpm_max':1600},'other':{'rpm_max':1700}},
+              'listing_keys': {'p': ['tms:p'], 'other': ['tms:other']}}
         writes=[]
         with patch.object(qa_tool,'_read',return_value=data), \
              patch.object(qa_tool,'_write',side_effect=lambda path,data:writes.append(data)):
             qa_tool.act({'action':'clear','product_id':'p','field':'rpm_max'})
-        self.assertEqual(writes[0],{'products':{'other':{'rpm_max':1700}}})
+        self.assertEqual(writes[0],{'products':{'other':{'rpm_max':1700}},
+                                    'listing_keys': {'other': ['tms:other']}})
     def test_alias_dismissal_state_matches_public_page(self):
         pid = 'model:case:live'
         data = {

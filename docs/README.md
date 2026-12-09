@@ -48,7 +48,9 @@ private backup/history must remain local-only.
   dated changes and remaining findings. The Dec 3/4 root-cause note explains why
   the merge report carried thousands of public cases, what the 2-per-category
   public sample means, and what is still genuine.
-- `prompts/`: instructions for separately authorized audit/QA sessions.
+- For a separately requested session: [audit the full catalog](prompts/data-quality-audit.md),
+  [resolve QA cases](prompts/qa-resolution.md), or use the [Haiku pass](prompts/qa-resolution-haiku.md)
+  with the owner's Windows helpers and browser.
 - [Pre-cleanup documentation](archive/2026-11-22/README.md): preserved long
   references and evidence; load only when historical detail matters.
 

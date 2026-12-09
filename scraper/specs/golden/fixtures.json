@@ -204,6 +204,20 @@
       }
     },
     {
+      "product_id": "model:storage:mz-v9v1t0bw-1000gb",
+      "category": "storage",
+      "name": "Samsung 990 1TB SSD (MZ-V9V1T0BW)",
+      "expect": {
+        "form_factor": "M.2-2280"
+      },
+      "anchors": {
+        "ids": ["model:storage:mz-v9v1t0bw-1000gb"],
+        "listing_keys": ["1pc:222849"],
+        "part_numbers": ["MZ-V9V1T0BW"],
+        "manufacturer": "Samsung"
+      }
+    },
+    {
       "product_id": "model:memory:2x16gb-6000-cl28-expo-flare-x5-32gb-x2-6000mhz-cl28-black",
       "category": "memory",
       "name": "G.Skill Flare X5 DDR5 32GB (2x16GB) 6000MHz CL28",

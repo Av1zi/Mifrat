@@ -1,82 +1,112 @@
 # Prevent recurring catalog QA errors
 
-**Proposed implementation plan · 5 December 2026 · checkout `20e7860d`**
+**Plan of 5 December 2026, baseline `20e7860d`.** Measure the full queue and
+reproduce a wrong published answer before changing rules. The [first replay](qa-resolution/2026-12-06-prevention-replay.md)
+covers reporting, dismissals and M.2 counts; the [completion and Dec 8 release
+replay](qa-resolution/2026-12-07-prevention-completion.md) records what shipped.
+The [full dated proposal](https://github.com/Av1zi/Mifrat/blob/3dd9e0eb9b9da1d72d0ce72f8b20ab9564748bcb/docs/qa-prevention-plan-2026-12-05.md)
+retains the original examples and source pointers. Later rollout requires its own review.
 
-Start with two small changes that can be verified independently. First, measure the full queue and test whether a dismissal still covers the evidence a reviewer saw. Second, fix the remaining motherboard M.2 parsing errors on pinned listings. The first makes regressions visible. The second proves that the team can correct a recurring physical specification, preserve its source, and account for every catalog change. Review suspected mixed products in parallel with this investigation, before using their specifications as training examples.
+## Evidence and baseline
 
-## What the reports establish
+| What the reviews found | Consequence for verification |
+|---|---|
+| [Nov 13](qa-resolution/2026-11-13.md) and [Nov 14](qa-resolution/2026-11-14.md): a valid override could lose to kit arithmetic or name recomputation. | Assert the final product, exported value, provenance and builder input. |
+| [Nov 22](qa-resolution/2026-11-22.md): only 197 of 203 actions remained fully verifiable; a 7980X case reappeared. | A receipt proves a decision on particular inputs. Keep expired listings as fixtures. [Verification exceptions](qa-resolution/2026-11-23-publish-verification.json). |
+| [Nov 29](qa-resolution/2026-11-29.md) and [follow-up](qa-resolution/2026-11-29-followup.md): a curated PA602 mixed panels, exact-code candidates met human vetoes, two Kingston overrides had no effect. | Verify both sides of a group, actual fuzzy listing keys, and the effect of a decision. |
+| [Nov 30](qa-resolution/2026-11-30.md) and [continuation](qa-resolution/2026-11-30-continued.md): 13 invalid bus values became unknown; fixing 42 USB specs left the open-row count unchanged. | Compare corrected, newly unknown and unchanged fields on identical inputs. [Release reconciliation](qa-resolution/2026-11-30-release.md). |
+| [Dec 3–4](qa-resolution/2026-12-03-root-causes.md): wrong manufacturer join, lossy slot counts, missed cross-code duplicates; a second spec pass rewrote 225 products. | Verify the join, projection and unflagged neighbours. Build once from original inputs. |
 
-| Evidence | Lesson for the pipeline |
-| --- | --- |
-| On Nov 13–14, a cited RAM kit correction could still produce the wrong total, and model recomputation could rewrite a corrected name. A manual action could succeed while the final catalog was wrong. | Assert the final product, exported field and source after matching, inference and validation. Exercise the public reader for fields used by the builder. [Nov 13](qa-resolution/2026-11-13.md) · [Nov 14](qa-resolution/2026-11-14.md) |
-| Nov 22 recorded 203 actions. Only 197 were fully checkable on then-current inputs. A previously archived 7980X split case reappeared. The Nov 27 receipts include 205 dismissals. | A receipt establishes what was reviewed on a particular input. A current correction needs current evidence. Keep a historical fixture when a listing expires. [Nov 22 review](qa-resolution/2026-11-22.md) · [verification exceptions](qa-resolution/2026-11-23-publish-verification.json) · [Nov 27 receipts](qa-resolution/2026-11-27.jsonl) |
-| The Nov 29 review found a curated PA602 glass/metal mix, blocked pairs that still applied to exact-code candidates, and typed cases displayed as empty fuzzy pairs. Two proposed Kingston overrides were withdrawn when the effect check showed they were redundant. | Check both sides of an identity decision, preserve human vetoes, and prove that an override changes the published answer. Keep genuine fuzzy pairs identifiable by both listing keys. [Initial review](qa-resolution/2026-11-29.md) · [follow-up](qa-resolution/2026-11-29-followup.md) |
-| The Nov 30 work rejected display outputs mapped as storage/GPU buses. Thirteen fields became unknown without valid replacements. The front USB repair changed 42 specifications while its open-row count stayed at 366. A later release replay used different inputs. | Measure corrected, newly unknown and unchanged fields separately. Compare rule effects on identical inputs and clocks. A lower case count cannot establish correctness. [Nov 30 review](qa-resolution/2026-11-30.md) · [continuation](qa-resolution/2026-11-30-continued.md) · [release reconciliation](qa-resolution/2026-11-30-release.md) |
-| The Dec 3–4 audit found a board borrowing another board’s manufacturer sheet, a lossy slot-count projection, and duplicate candidates missed because their model codes differ. An experimental second pass rewrote 225 products. | Verify the join before trusting a source, test typed-to-legacy conversions, and look for mistakes among products with no open case. Build each replay once from its original inputs. [Dec 3–4 audit and case appendices](qa-resolution/2026-12-03-root-causes.md) |
+The Dec 3–4 one-pass audit had **16,994 raw conflicts**, **5,874 open rows**
+(5,830 spec, 44 identity), **27 public examples** and 905 independent same-tier
+rows across 692 product/field pairs. At `20e7860d` the checked-in build (source
+`2a22e24b`, 2026-12-04 21:43 UTC) had 17,006 raw conflicts and 28 public examples; both
+builds had zero core gaps and 87 issues. The newer uncapped totals cannot be
+inferred from its 500 conflict examples or the public QA sample. A same-tier
+disagreement may compare different metrics; a wrong high-tier join may raise none.
 
-### Baselines and their limits
+## Work order and acceptance
 
-| Measure | Dec 3–4 audited one-pass build | Later checked-in build at `20e7860d` |
-| --- | ---: | ---: |
-| Raw conflict rows | 16,994 | 17,006 |
-| Public open examples | 27 | 28 (20 spec, 3 packaging, 3 variant, 2 identity merge) |
-| Core gaps / issue records | 0 / 87 | 0 / 87 |
-| Uncapped open rows | 5,874 (5,830 spec and 44 identity) | Not remeasured |
-| Independent same-tier open rows / distinct product–field pairs under the audit’s source classification | 905 / 692 | Not remeasured |
+1. **Measure before sampling.** In the normalizer, count after aliases and final
+   identity vetoes and before public caps. Preserve full evidence, build time,
+   revision and input hashes in an ignored replay. Operations and the workbench
+   need the full backlog; label the public sample. Separate raw observations,
+   distinct disagreements, product/field decisions, wrong shipped answers, reopened
+   reviews and sampled cases. Include identity, duplicate and deal cases. Prove
+   the totals and ordering with three disputes on one field, one dismissed, and
+   more open cases than fit the sample.
 
-The later output was generated at `2026-12-04T21:43:00Z` from source revision `2a22e24b`. Its public spec report retains 500 conflict examples. Neither those examples nor the capped QA payload can reconstruct the newer uncapped totals. The 905 historical rows are a starting cohort for investigation. They include different metrics and partial descriptions as well as genuine incompatible claims. Conversely, a single wrongly joined reference can produce a wrong answer with no same-tier disagreement. [Full audit](qa-resolution/2026-12-03-root-causes.md) · [public totals](../data/site/spec_report.json) · [public cases](../data/site/qa.json) · [build metadata](../data/site/meta.json)
+   **Dismissal scope:** the old `kind|product_id|field` key covered unrelated
+   disputes. Shadow a versioned record of values, metric, sources, listing keys
+   and reviewed scope. After alias resolution, unchanged evidence or a harmless
+   re-key retains review; a different value or new equally qualified contradiction
+   reopens it. Mark expired listings inactive. Read legacy decisions, show missing
+   proof for review, and preserve the ledger and its archives.
 
-One recommendation in the audit needs correction before implementation. The CPU validator already accepts equal core and thread counts. The stored 225 Tray issue says **6 threads < 10 cores**, with a final thread count of **10**. The 245 Tray issue drops 6 and retains 14. Keep that invariant. Trace the rejected candidate to its raw label and source, then test the candidate, rejection and final answer separately. Likewise, a single-source title witness can leave the disputed value in place. Show the actual final value and whether the witness changed it before assigning a source-cleanup task. [Validator](../scraper/specs/validate.py) · [witness rules](../scraper/specs/witness.py) · [stored issues](../data/site/spec_report.json)
+2. **Prove the source join.** Carry exact SKU/variant, match method, raw label,
+   value/unit, origin and fingerprint through the final decision. Keep the existing
+   [fan-resolution rule](qa-automation-plan-2026-11-23.md) and CPU platform-memory
+   quarantine. Test the ASUS Z890-F/B550M-A alternate-key collision, BL122 vs fan
+   family, and black/white HAF 500: an exact join succeeds, an ambiguous sheet
+   lends no variant-specific facts, a supported vendor value survives refusal, and
+   shared facts need proof for both SKUs. `matching:computed` and copied supplier
+   claims add no independent witness. Missing proof prevents automatic closure.
 
-## Implementation order and acceptance tests
+3. **Fix one measurement at its first wrong step.** Start with motherboard M.2:
+   527 of the 905 historical same-tier rows were motherboard fields. Trace label →
+   typed fact → legacy projection → site. Keep the raw and rejected observations.
 
-### 1. Measure and reproduce decisions before changing values
+   | Family | Positive and negative fixtures |
+   |---|---|
+   | M.2 | Three explicitly counted slots survive every projection. `22110` (length) and `4.0` (PCIe generation) are not counts; reject them without erasing a sourced count. |
+   | Buses and ports | Separate eGPU host Thunderbolt, internal PCIe and display. Preserve counts, front/rear and generation. HDMI is not storage; USB-C alone does not establish display support; a partial list cannot contradict a longer one. |
+   | CPU and memory | Bind P/E base and turbo clocks to their metrics; XMP is not JEDEC. `2×24 GB` totals 48; `96 GB (2×24 GB)` stays disputed and unknown ECC stays unknown. Core/thread equality is valid: the 225/245 Tray fixtures reject six threads and finish at ten/fourteen. Test candidate, rejection and final value separately; retain sourced overrides. |
+   | Dimensions, power, lighting, applicability | Match the measurement to its object/revision. A 160 mm cut label cannot settle 157 vs 159; installed fans differ from fan capacity, lighting presence from protocol, Gold from Platinum. External drives/heatsinks need no guessed internal form factor. |
 
-**First deliverable.** In the existing normalizer/reporting path, capture uncapped counts after alias resolution and final identity vetoes, before sampling. Record build time, source revision, input hashes, case kind, category, field and disposition. Retain the full evidence in an ignored replay artifact. Give operations the aggregates. Today its QA count is read from sampled `qa.json`. Use the full count for the workbench backlog, and label the public sample with its existing caps. Keep catalog-generated identity, duplicate and deal cases in the accounting alongside spec cases. [Case construction](../scraper/specs/report.py) · [sampling](../scraper/site_data.py) · [workbench](../scraper/qa_tool.py) · [operations](../scraper/ops/report.py)
+   Compare only proven equivalents; retain compatible partial descriptions. Add a
+   schema field only with a defined consumer and backward-compatible export. Show
+   actual witness effects: a single title witness may flag a value without replacing it.
 
-Report raw observations, distinct disagreements, distinct product–field decisions, confirmed wrong shipped values, reopened decisions and sampled open cases separately. For each replay distinguish new evidence, changed rule, expired listing and re-keyed product. A disappeared listing counts as inactive. Add a regression with three disagreements for the same field, one dismissed, and more open cases than a category can display. Check the private totals, public rows, closed history and deterministic ordering against that fixture.
+4. **Review identity before transferring specs.** Surface XF7/X-J20, white CX300,
+   both same-colour 2800X pairs and the Yahav Prime RX 9070 XT, including differing
+   model codes outside QA. Attach each number and physical axis to its *own* listing
+   (the Nautilus alias had no PN). Keep OEM/pull packaging ambiguity flagged;
+   retailer codes and prices cannot prove Box/Tray. Respect curated groups and
+   blocked pairs; fuzzy candidates stay review-only. Negative controls: 9070/XT,
+   PA602 glass/metal and Box/Tray. Unresolved grouping vetoes automatic spec closure
+   on **every** implicated product. For approved changes enumerate moved keys,
+   surviving evidence, observations, ids, aliases, best offers, compatibility and
+   history; ambiguous splits cannot acquire an automatic alias.
 
-**Dismissal safety.** The current spec dismissal key is `kind|product_id|field`, while case rows also distinguish competing values. A past dismissal can cover a later, materially different dispute. Shadow a narrower decision record with canonical values, metric, source evidence, listing keys and reviewed scope. Resolve aliases before comparing it. Replay an unchanged decision, a harmless re-key, a new equally qualified contradiction, and a different value on the same field. The first two should preserve the review when evidence is unchanged. The latter two should reopen. Version the record and make legacy decisions readable. Surface unprovable old decisions for review before changing their effect. Preserve the existing ledger and archives during migration. [Case IDs](../scraper/specs/report.py) · [Nov 28 archive](qa-resolution/2026-11-28-obsolete-ledgers.json) · [Dec 2 archive](qa-resolution/2026-12-02-stale-dismissals.json)
+## Release gate for each rule family
 
-### 2. Stop incorrect source joins and derived facts from gaining authority
+- **Pin and repeat.** Baseline/candidate each use one normal-entry build from the
+  same raw/detail/external data, ledgers, previous catalog/aliases/history and clock.
+  Repeat from fresh inputs under another hash seed. Re-pin if a new snapshot lands.
+- **Prove the result.** In fixture copies remove the targeted workaround; assert
+  final field, source, group, public answer and QA state. Replay separately with
+  real ledgers. Include a known-good unflagged SKU and a near neighbour that must
+  differ. Missing evidence stays unknown or disputed.
+- **Reconcile every delta.** Preserve exact observations by listing: membership,
+  regular/Eilat stock and prices, regional-only offers, freshness, dates, title,
+  URL, SKU, promotions and bundles. Eilat stays outside regular totals and history.
+  Spec-only changes preserve assignments, aliases, best offers and history;
+  reporting-only changes preserve every product and offer. Explain every changed
+  value/source, unknown, compatibility result and closed case with evidence.
+- **Review shadow output.** Inspect every proposed closure, including those with
+  old dismissals, plus a stratified sample of unaffected/unflagged neighbours. A
+  false closure/merge, lost observation or unexplained change stops promotion.
+  Compare parsers offline first. If a family regresses, disable that family and
+  rebuild on current valid inputs, retaining new observations and human decisions.
+- **Run the existing checks.** Extend affected QA, spec, reference, identity,
+  ledger and site fixtures. Use isolated normalize, code/publish suites, site
+  tests/build and a [policy-permitted spider test](../README.md#scraping-rules)
+  to `*_test.jsonl` (paused sources offline). [Check levels](../scripts/run_checks.py)
+  and quality budgets stand; ledger retirement needs separate owner approval.
 
-**Existing protection.** Ambiguous manufacturer alternate keys are refused for the documented ASUS collision. Exact-key fan-performance closure already requires match proof and a final identity veto. Unsupported CPU platform-memory inference is quarantined. Build on those rules. [Manufacturer index](../scraper/mfr/store.py) · [resolution rules](../scraper/specs/resolution.py) · [first rollout](qa-automation-plan-2026-11-23.md)
-
-**Next change.** For one additional source/field family at a time, carry the original listing or sheet, exact SKU/variant match method, original label, unit, value, origin and content fingerprint into the final decision. Prefer a verified exact link. A family page covering black and white HAF 500 cases can establish a shared fact only after checking that the variants agree on that field. Refuse ambiguous variant-specific facts. Give projected `matching:computed` values a link to their inputs so a listing and its projection cannot corroborate each other. Retain the matching bridge and audit trail. Apply the existing independent-source requirement when counting title witnesses, including two vendors repeating one supplier statement.
-
-**Acceptance.** Replay the ASUS Z890-F/B550M-A collision, BL122 versus its fan-family row, and the shared HAF 500 page. Assert that an exact join still succeeds, a collision supplies no borrowed facts, two copies supply at most one witness, and a supported vendor value survives the refused join. A newly missing proof prevents automatic closure. A higher tier alone cannot close a demonstrably wrong join. [Merge and projection order](../scraper/specs/build.py) · [existing regression corpus](../scripts/check_qa_automation.py)
-
-### 3. Fix one broken measurement at a time
-
-Use the historical motherboard cohort first. It supplied 527 of the 905 independent same-tier rows, including 157 storage-interface, 116 onboard-video and 104 expansion-slot rows. Start with M.2 because the expected result is testable from an explicitly labelled count. Expand to the other families only after the first replay passes. [Residual by field](qa-resolution/2026-12-03-root-causes.md)
-
-| Work item | Positive fixture | Counterexample and required outcome |
-| --- | --- | --- |
-| M.2 counts and legacy projection | A reviewed board with three slots preserves the quantity through the typed value, legacy matching view and site export. The existing fix already removed 425 conflict rows on identical inputs. | `22110` is a length designation and `4.0` can describe PCIe generation. Neither supplies a count. Test mixed cells, explicit counts and missing counts. Keep an independently sourced count when a candidate fails. |
-| Buses, ports and board layouts | Distinguish eGPU host Thunderbolt, internal PCIe and display outputs. Compare fully labelled port lists with counts and locations intact. | HDMI alone cannot fill a storage bus. Two HDMI versus one, front versus rear, Gen 1 versus Gen 2 and USB-C without display evidence must remain distinct. A shorter list cannot disprove a longer list. |
-| Memory and CPU metrics | Parse `2×24 GB` into count, per-module size and total. Keep tested XMP speed/voltage separate from JEDEC. Bind CPU clocks to P-core, E-core or overall turbo labels. | Conflicting `96 GB (2×24 GB)` stays disputed. Unknown ECC stays unknown. Preserve the selected SKU’s explicit clocks and final override. Include the real rejected 225 Tray thread candidate. |
-| Dimensions, power, lighting and applicability | Bind cooler height to the cooler, clearance to the case, and physical connector counts to the exact card or PSU revision. Distinguish an included fan from supported fan capacity. | A cut label of 160 mm cannot settle 157 versus 159 mm. “Yes” establishes lighting presence only. Gold and Platinum differ. An external drive or heatsink cannot acquire an internal form factor solely to fill a core field. |
-
-Make each correction at the earliest responsible stage: label mapping, typed coercion, validation, derivation or comparison. Keep raw text and rejected values available. Use field-specific equality only for proven equivalence. A compatible partial description may explain a QA row while retaining both observations. Add schema fields for separate metrics only with a defined consumer and a backwards-compatible export. Coverage should distinguish applicable unknowns from inapplicable fields. [Spec owners and build order](../scraper/specs/README.md) · [Nov 30 parser results](qa-resolution/2026-11-30-continued.md)
-
-### 4. Detect bad groupings, including products the queue missed
-
-Start in review-only mode. Inspect the mixed 1stPlayer XF7/X-J20 candidate first because a product-level ARGB correction could propagate across two different fans. Review CX300 White for a possible duplicate. Then look across differing model codes for the black and white Corsair 2800X pairs and the Yahav-only ASUS Prime RX 9070 XT. Record exactly which listing has which manufacturer number. The Nautilus alias in the audit has no number of its own. A neighbour’s number is evidence about that neighbour. [Identity evidence and exceptions](qa-resolution/2026-12-03-root-causes.md)
-
-Use exact scoped manufacturer numbers, manufacturer-verified barcodes and independent physical axes to propose candidates. Keep colour, edition, panel, capacity, pack size, lighting, condition and Box/Tray evidence attached to the sold listing. A retailer code or a similar price cannot establish packaging. Keep the current default Box as an identity fallback with an open warning until the owner settles ambiguous OEM/pull cases. Present the prior decision when a candidate intersects a curated group or blocked pair. Keep fuzzy proposals review-only. [Identity implementation](../scraper/identity.py) · [historical veto examples](qa-resolution/2026-11-29.md)
-
-**Acceptance.** Known missed pairs surface for review while 9070/9070 XT, PA602 glass/metal and Box/Tray remain distinct. An unresolved grouping vetoes automatic spec closure on every implicated product. For any later approved regrouping, enumerate moved listing keys, preserved observations, surviving evidence connecting the group, retired IDs, aliases and history. Keep ambiguous splits out of automatic alias assignment. Recheck best offers and compatibility against the correct group, including same-vendor twins, bundle and refurbished offers. [Connectivity fixtures](../scripts/check_identity_connectivity.py) · [identity checks](../scripts/check_identity_merge.py)
-
-## Release criteria for each rule family
-
-1. **Pin the comparison.** Use two isolated builds with identical raw snapshots, detail and external caches, ledgers, previous catalog/alias/history state and fixed clock. Run the normal entry path once per build. Repeat from fresh inputs under another hash seed. Never feed an already-built product back into the spec builder as a release simulation. If a new snapshot lands, repeat the comparison on the new baseline.
-2. **Prove the answer without the workaround.** In fixture copies only, remove the targeted override or dismissal and assert the final field, source, group, exported answer and QA state. Separately replay with the real ledgers to prove existing manual decisions still apply. Include at least one known-good product outside the QA queue and one near neighbour that must stay different. Missing evidence should leave the field unknown or disputed according to the existing field contract.
-3. **Review a complete diff.** Key observations by listing and source observation. Require exact preservation of membership, regular/Eilat price and stock, freshness and dates, title, URL, SKU, promotions and bundle flags. Preserve regional-only offers, observed regional prices and their separation from regular minimums, totals and history. For a spec-only change require identical assignments, aliases, best offers and price history. List every intended changed product, field, before/after value, source and evidence. Require zero unexplained changes, including values becoming unknown, provenance changes, altered compatibility outcomes or cases leaving the queue. A reporting-only change must preserve every product and offer.
-4. **Shadow, inspect, enable.** For the first candidate family review every proposed automatic closure, including decisions that agree with an old dismissal. Inspect a stratified sample of unaffected and unflagged neighbours. Any false closure, false merge, lost observation or unexplained delta stops promotion. Correct the rule and repeat. For parser changes compare baseline/candidate outputs offline before enabling. Keep rule changes independently reversible. If a regression appears after release, disable or revert that family and rebuild from retained evidence on the current valid inputs. Keep new vendor observations and human decisions.
-5. **Use the existing checks.** Extend the relevant QA automation, spec merge, reference, identity, ledger and site fixtures. For implementation run the affected checks, isolated normalize, code and publish suites and site tests/build. Follow source policy for the permitted spider test to `*_test.jsonl`; use offline fixtures for paused sources. Deterministic code/integrity regressions block publication. Nightly source-quality measures retain their warning levels and budgets. Ledger retirement remains a separate evidence-backed owner decision. [Check levels and suites](../scripts/run_checks.py) · [source and verification rules](../README.md)
-
-## How to tell whether the changes worked
-
-For each build, have operations report new, recurring and reopened product–field decisions by family, with counts per 1,000 applicable products and their denominators. Track confirmed wrong **published** facts, false closures found on review, incorrect/missed merges in the audited sample, and applicable fields that became unknown. Record how many published decisions were independently audited so that an unexamined family cannot read as perfect. Keep raw conflict volume and public sample size as context. Include critical identity or compatibility findings in the existing private operations view and daily report. [Operations guide](ops-alerts.md)
-
-The first implementation review should deliver three pieces of evidence: a reproducible reconciliation from full report to sample, a changed-evidence dismissal that reopens in a fixture, and the M.2 baseline/candidate diff with every changed board explained. These establish whether the method protects the catalog before applying it to larger families. Cases that still lack exact-SKU evidence remain legitimate review work.
+The first review owes three results: full-to-sample reconciliation, a changed
+disagreement that reopens, and an explanation for every changed M.2 board.
+In [private operations](ops-alerts.md), measure new/recurring/reopened decisions
+per 1,000 applicable products with denominators, newly unknown fields, audited
+wrong published facts, false closures and missed/wrong merges. State how many
+decisions were actually reviewed. Critical findings use the existing daily report.

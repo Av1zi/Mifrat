@@ -1,222 +1,145 @@
 # Mifrat — project overview
 
-A PC-part price comparison and build planner for Israel. This is the system
-map, not a release log or setup manual. [Documentation map](docs/README.md)
-links to the task-specific guides; [the preserved long overview](docs/archive/2026-11-22/PROJECT_OVERVIEW.md)
-contains historical detail, not current instructions.
+Use the [documentation map](docs/README.md) for task guides and the
+[archived overview](docs/archive/2026-11-22/PROJECT_OVERVIEW.md) for historical detail.
 
 ## 1. What this project is
 
-Vendor listings become products with comparable offers. Visitors browse,
-filter, compare, inspect price history and assemble builds with compatibility
-guidance. Hebrew and English are supported. No visitor account is required.
-
-The catalog is versioned files in git, not a database service. Browsing and
-compatibility run in the browser. Cloudflare Worker + D1 handle shared build
-links and private operations; they do not serve a dynamic catalog.
+Mifrat compares Israeli vendors' offers for one physical PC part. Visitors
+browse, compare, inspect price history and build a compatible PC in Hebrew or
+English without an account. Git stores the catalog; the browser runs the picker.
+Worker + D1 handle shared build links and private operations.
 
 ## 2. Big picture — capture, merge, serve
 
 ```text
-vendor spiders → data/raw/<night>/<vendor>.jsonl
-                         ↓
-                 normalize and match
-                         ↓
-       catalog + category JSON + history + ops report
-                         ↓
-         git push → Cloudflare build → static site
+vendor spiders → data/raw/<night>/<vendor>.jsonl → normalize and match
+               → catalog + public JSON + price history + ops report
+               → main push → Cloudflare Workers Builds → static site
 ```
 
-Ivory and Yahav run in GitHub Actions; TMS, 1PC and KSP use the home Nano.
-Spiders are location-independent; workflows and timers choose where they run.
-KSP is currently paused, not a working nightly source. Older snapshots may
-stale-forward for up to 14 days; beyond that the vendor is skipped.
+Ivory/YahavPC run in Actions; TMS/1PC use the home Nano. KSP is a paused home
+vendor; Plonter is unscheduled. Spiders are independent of their runner.
 
 ## 3. Repository map
 
-| Area | Responsibility |
+| Change | Start here |
 |---|---|
-| `scraper/spiders/` | Vendor listing/detail capture |
-| `scraper/identity.py`, `matching.py` | Physical identity and listing grouping |
-| `scraper/specs/` | Typed facts, source trust, validation and reporting |
-| `scraper/mfr/`, `icecat/`, `extract/`, `xref/` | Additional spec sources |
-| `scraper/normalize_and_match.py` | Catalog/public-data orchestration |
-| `data/` | Observations, human ledgers and generated outputs |
-| `site/` | Vite + TypeScript frontend, Worker and D1 migrations |
-| `nano/`, `.github/workflows/` | Home and cloud automation |
-| `scripts/run_checks.py` | Authoritative check list and severity levels |
+| Capture or scheduling | `scraper/spiders/`, `nano/`, `.github/workflows/` |
+| Catalog orchestration, grouping | `scraper/normalize_and_match.py`, `scraper/matching.py`, `scraper/identity.py` |
+| Spec facts and source joins | `scraper/specs/`, `scraper/{mfr,icecat,extract,xref}/` |
+| Public projection and UI | `scraper/site_data.py`, `site/` (Vite + TypeScript, Worker, migrations) |
+| Checks and operations | `scripts/run_checks.py`, `scraper/ops/`, `site/src/ops/` |
 
 ## 4. Collection and scheduling
 
-`scraper/run_spider.py` is the real-run entrypoint. Test crawls write ignored
-`*_test.jsonl`, never production snapshots. A snapshot is one vendor's view
-for a scrape night: 21:00 UTC to the next 21:00 UTC, named by the ending date.
-Older folders retain their historical UTC names. See
-[raw data](data/raw/RAW_README.md) for the storage contract.
+`scraper/run_spider.py` installs one atomic vendor snapshot per scrape night
+(21:00 UTC to the next 21:00, named by ending date). Legacy UTC folders remain
+readable. A missed night stale-forwards visibly for up to 14 days, then the vendor
+is skipped. [Raw storage](data/raw/RAW_README.md) owns snapshot/cover retention.
 
-[README scraping rules](README.md#scraping-rules) govern every request. Home
-vendors run sequentially, with randomized night scheduling and no catch-up
-after downtime. Cloud scheduling has an Israel-time cutoff. Exact schedules
-live in the workflows/timers, explained in [the Nano guide](nano/NANO_README.md).
-Blocks mean stop and de-escalate, not retry or rotate identities.
-
-KSP's Nov 22 one-shot recovery failed and consumed its marker. The approved
-fixed header update did not restore end-to-end scraping. Listing/detail timers
-remain disabled; all phases share an owner-reviewed persistent pause. Read
-[the stream status](docs/ksp-stream-transport.md) before any KSP work. Plonter
-is unscheduled; its code and snapshots are retained as history.
+The [scraping rules](README.md#scraping-rules) govern permission and block stops.
+[Home runs](nano/NANO_README.md) are sequential in a randomized night window, with
+no downtime catch-up; scheduled cloud starts have a hard 09:00 Israel cutoff.
+KSP's recovery attempts are consumed and listing/detail timers disabled;
+[KSP status](docs/ksp-stream-transport.md) governs further work.
 
 ## 5. Detail enrichment
 
-Listing crawls capture prices; bounded detail jobs collect specs and images
-for listings still pending. A nonempty spec table is required before marking
-a listing complete. Detail observations are append-only.
-
-Cloud detail vendors run independently through `scraper.run_cloud_detail`.
-A first block stops that vendor and skips images; already captured specs are
-retained and bundled before failure is reported. Home detail uses the same
-source policies. KSP detail was implemented Nov 13 but is currently disabled.
+Append-only detail observations add specs and images to listings. Only usable
+specs mark a listing complete. `scraper.run_cloud_detail` isolates vendors:
+on a first block, stop that vendor, skip images and retain captured specs before
+reporting failure. Home detail follows the same source rules; KSP detail exists
+but is paused. [Source status](README.md#pipeline-and-current-source-status)
+explains Ivory's bounded product-page price refresh and TMS's regional pass.
 
 ## 6. Normalize and match
 
-The normalizer loads recent observations, cleans text, deduplicates by newest
-observation, merges detail data, groups listings, builds specs and writes
-public data. It does not replace unknown facts with guesses.
+Normalize selects recent snapshots, deduplicates by newest observation, attaches
+details, groups listings, builds specs and writes one catalog and its projections.
 
 ### Identity and offers
 
-A product is one physical SKU: category + canonical model code + variant axes.
-`identity.py` owns the readers and axes. Full CPU suffixes compare exactly
-(`245K` is not `245KF`); Box and Tray remain separate. A listing stays with
-its own packaging evidence; conflicting labels produce QA, not a move based
-on equal prices. Copied retailer C-codes are not packaging evidence.
+A product is a category, canonical model code and physical variant axes. Compare
+full CPU suffixes (`245K` ≠ `245KF`); keep Box/Tray with each listing's own evidence.
+A copied retailer C-code or equal price cannot determine packaging. Manual groups
+and blocked pairs govern grouping. Maker numbers can distinguish variants; a
+retailer SKU alone cannot establish identity. After a split, surviving members
+still need connecting evidence. Flag permitted ambiguous joins; fuzzy pairs are
+review-only. Names come from identity and validated specs. Retired ids alias to
+live successors for links, builds, extraction and history. [Design rationale](docs/merge-identity-plan.md).
 
-Manual products and blocked pairs come first. Then grouping uses model-code
-identity, compatible axes and part-number evidence, followed by reconciliation
-and verified identifier joins. Different manufacturer part numbers distinguish
-variants; retailer numbers alone are not physical identity. After splitting,
-the remaining members must still have connecting evidence. Ambiguous permitted
-identity merges are flagged; fuzzy suggestions are review-only, never automatic.
-
-Names are rebuilt from identity and validated specs. Retired product ids alias
-to live successors so links, saved builds, extraction and history can resolve.
-The original [identity design](docs/merge-identity-plan.md) explains the trade-off;
-later refinements are in the code and local decisions.
-
-Decorated vendor twins may fold into one displayed offer, retaining aliases
-internally and deal/clearance chips publicly. Plain offers outrank bundle-only
-offers, even when the plain one is out of stock. Store sales are not new-PC
-deals. Bundle-only history is excluded when a plain priced offer exists.
+Decorated vendor twins can share one displayed offer while retaining aliases and
+deal/clearance labels. Plain offers outrank bundle-only ones, even out of stock;
+exclude bundle-only history when a plain priced offer exists. An ordinary sale
+is not a new-PC deal.
 
 ### Specs and prices
 
-[The spec guide](scraper/specs/README.md) owns schema, tiers, reference joins,
-title witnesses, inference and schema-change steps. `specs` is authoritative;
-the transitional `attributes` view is derived, never a competing fact store.
-
-Eilat prices are observed, never calculated. Inline and legacy separate
-observations are supported with their own freshness. They do not affect
-regular-mode minima, sorting, totals or price history. Ivory's normal detail
-phase records both prices on product pages. See the
-[current source status](README.md#pipeline-and-current-source-status) for its
-refresh schedule. KSP's stream is designed to collect both prices together,
-but live recovery remains unresolved.
+[Typed specs](scraper/specs/README.md) own facts, source tier, witnesses and
+inference. Unknown stays null; legacy `attributes` are derived. Eilat prices
+are observed, never calculated. Inline and legacy separate observations have
+their own freshness; they never set regular minima, sorts, totals or history.
 
 ## 7. Data artifacts
 
-| Artifact | Meaning |
+| Role | Paths |
 |---|---|
-| `data/raw/` | Vendor observations; inputs, not browser payloads |
-| `data/catalog.json` | Full internal products, listings, specs and provenance |
-| `data/matching/`, `data/specs/` | Human grouping, dismissal and override ledgers |
-| `data/site/` | Trimmed categories, index, metadata, QA, specs report and history |
-| `data/ops/` | Recomputed crawl/change facts and check results |
-| `data/images/` | Referenced local cover photos plus one runner-up |
-| Enrichment JSON | Cached source facts read by normalize |
+| Inputs | `data/raw/` observations, cached enrichment, `data/images/` local cover and runner-up |
+| Human decisions | `data/matching/` groups/vetoes/dismissals; `data/specs/` overrides |
+| Internal output | `data/catalog.json` with listings, products, specs and provenance |
+| Public and private outputs | `data/site/` trimmed categories, index, meta, QA sample, spec report and history; `data/ops/` crawl facts, changes and checks |
 
-Catalog and public files must be one coherent build: identical product set
-and generation timestamp where required. Generated-data conflicts are resolved
-by rebuilding from merged code and inputs, not text-merging JSON. Images and
-raw observations are inputs, not generated catalog outputs.
+Generated outputs share a product set and build timestamp where required.
+Resolve conflicts by regenerating from merged code and inputs, never by merging
+JSON text. Raw observations and images are inputs to that rebuild.
 
 ## 8. Website
 
-The static site fetches metadata, a search index and only the categories/history
-needed by the current page. Schema-generated metadata drives labels, filters
-and spec order. Product ids and alias resolution connect navigation and builds.
-
-Category pages browse/filter/pick; product pages show offers, specs and history;
-the builder warns only when known facts conflict. Comparison is within one
-category, up to four products. Saved parts and drafts stay in local storage.
-
-Most routes use hashes. `/list/<id>` stores a shared build in D1; legacy long
-links still work. Opening a shared build is view-only until the visitor edits
-it, and does not overwrite their draft. Short-link APIs validate size, shape
-and origin, rate-limit requests, deduplicate builds and cap storage growth.
-
-Images are same-origin WebP, with white-composited transparency and derived
-thumbnails. The downloader bounds hosts, redirects, body size, time and pixel
-count; the browser never hotlinks vendor images. Language, theme and display
-currency are preferences; failed currency conversion falls back to shekels.
-[Site development/deployment](site/README.md) has runnable commands.
+The [site](site/README.md) loads metadata, search index and just the categories
+and history a visitor opens. Schema metadata drives labels, filters and order.
+Compare up to four parts within a category; compatibility warns only on known
+conflicts. Keep drafts and saved parts local. Most routes use hashes; creating
+a `/list/<id>` in D1 requires an explicit action. Opening a shared build preserves
+the visitor's draft until they edit; legacy links and aliased ids still resolve.
+The API validates origin, body and shape, limits requests, deduplicates and caps
+growth. Photos are same-origin white-composited WebP with derived thumbnails;
+fetches bound host, redirects, size, time and pixels. Currency falls back to ILS.
 
 ## 9. Operations and automation
 
-New raw data or cloud-scrape completion triggers normalize; unchanged inputs
-skip it. Cloudflare Workers Builds deploys each `main` push. A code-only check
-workflow verifies changes without rebuilding the production catalog.
+New raw inputs, cloud-scrape completion and selected catalog code changes trigger
+normalization; unchanged inputs can skip it. Publishing workflows separate
+read-only builds from narrow write jobs via validated short-lived bundles.
+Workers Builds deploys every `main` push. Verify push, CI and served deployment
+separately. Code-only checks can run without rebuilding production data.
 
-Publishing workflows separate read-only build jobs from narrowly scoped write
-jobs using validated short-lived bundles. Human releases use owner attribution
-and preserve unrelated local work. A pushed commit, passed CI and served
-Cloudflare deployment are different facts; verify each before claiming it.
-
-The private `/admin/` console combines crawl facts, lifecycle changes, Nano
-phase events and check findings. Missing once is not gone: gone requires two
-valid crawls spanning at least 36 hours; partial crawls never count absences.
-The sole phone message is the 10:00 Israel daily report, quiet when all is OK.
-Worker outage means Nano journal logging, not extra direct pushes.
-[Operations setup](docs/ops-alerts.md) owns auth, secrets and report setup.
+The [private console](docs/ops-alerts.md) combines crawl and Nano phase events,
+lifecycle, full QA backlog and checks. Gone requires two valid absences at least
+36h apart; partial crawls never establish absence. The sole phone push is the
+10:00 Israel daily report, silent when all is well. On Worker outage the Nano logs locally.
 
 ## 10. Constraints to preserve
 
-- `TWISTED_REACTOR` stays first in `scraper/settings.py`; spiders retain both
-  `start()` and `start_requests()` for environment compatibility.
+- `TWISTED_REACTOR` stays first in `scraper/settings.py`; keep both `start()` and `start_requests()`.
 - New frontend fields must survive the `site_data.py` trimming allowlist.
-- `site/wrangler.jsonc` is the only Worker config; run Wrangler from `site/`.
-- Credentials stay out of git and logs. Worker/D1 identifiers are public;
-  tokens, private keys and sessions are not. Rotate an exposed credential.
+- `site/wrangler.jsonc` is the sole Worker config; run Wrangler from `site/`.
+- Worker/D1 identifiers are public. Keep credentials and sessions out of git and logs; rotate on exposure.
 
 ## 11. How to verify changes
 
-`scripts/run_checks.py` declares the checks: **code** and **integrity** failures
-block, **quality** failures warn without freezing fresh prices. Warnings appear
-in operations and escalate in severity after three nights, never into blockers.
-Golden fixture exit codes still distinguish failure from churn; the central
-runner maps both to quality warnings. Population protection is separate.
-When a reviewed vendor pause outlasts the snapshot window, the population
-check accounts for products whose only offers expired. It requires evidence
-of the skip at the raw-loader boundary and the age of the previous snapshot;
-the existing integrity checks still apply to the remaining catalog.
+1. **Collection/pipeline:** one policy-permitted test crawl to ignored `*_test.jsonl`,
+   then normalize in isolation. Use fixtures for a paused source and disclose the live gap.
+2. Run affected checks and `python scripts/run_checks.py --suite code`. The publish
+   suite follows isolated normalize and writes `data/ops/checks.json`. Code/integrity
+   failures block; quality warns, escalating after three nights but never to a blocker.
+   [Golden fixtures](scraper/specs/README.md#golden-fixtures) distinguish failure
+   from churn; both warn centrally. Population loss from a reviewed pause requires
+   raw-loader evidence of the skip and prior snapshot age; remaining integrity checks stand.
+3. Run `npm --prefix site test`, `npm --prefix site run lint` and `npm --prefix site run build`.
 
-For collection/pipeline changes: use one policy-permitted test crawl to an
-ignored file, a local normalize in an isolated output environment, the checks
-covering the change, site tests and build. A paused source is not permission
-to crawl it for verification; use offline fixtures and disclose the live gap.
-
-```bash
-python scripts/run_checks.py --suite code
-npm --prefix site test
-npm --prefix site run lint
-npm --prefix site run build
-```
-
-The publish suite follows normalize. It writes `data/ops/checks.json`; run it
-in the isolated validation environment, not over unrelated production work.
-For documentation-only changes, verify links, preserved rules and archives;
-no crawl or catalog regeneration is needed. Setup commands are in the README.
+**Docs only:** verify pointers, preserved rules and archives. No crawl or catalog rebuild is needed.
 
 ## 12. Glossary
 
-[GLOSSARY.md](GLOSSARY.md) defines the domain terms without implementation
-details. Keep definitions there and operational instructions in their guides.
+[GLOSSARY.md](GLOSSARY.md) defines the project terms.

@@ -1,0 +1,28 @@
+{
+  "catalog_generated_at": "2026-12-09T04:28:42.851490+00:00",
+  "reason": "Owner-approved removal: no current case after following pid aliases",
+  "entries": {
+    "identity_merge|model:aio:04cfm-240mm-75-argb-coreliquid-e240-light-mag-mystic-white-240mm-black|": true,
+    "identity_merge|model:aio:coreliquid-e360-mag-360mm-white|": true,
+    "identity_merge|model:cpu:7950x-tray|": true,
+    "packaging_conflict|model:cpu:7700-tray|ivory": true,
+    "packaging_conflict|model:cpu:9600x|ivory": true,
+    "spec_conflict|manual:motherboard:ivory-134868-ksp-393815|color": true,
+    "spec_conflict|manual:motherboard:ivory-134868-ksp-393815|cpu_support": true,
+    "spec_conflict|manual:motherboard:ivory-134868-ksp-393815|ethernet": true,
+    "spec_conflict|manual:motherboard:ivory-134868-ksp-393815|memory_speeds": true,
+    "spec_conflict|manual:motherboard:ivory-134868-ksp-393815|onboard_video": true,
+    "spec_conflict|model:aio:04cfm-240mm-75-argb-coreliquid-e240-light-mag-mystic-white-240mm-black|color": true,
+    "spec_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black|color": true,
+    "spec_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black|lighting": true,
+    "spec_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black|model": true,
+    "spec_conflict|model:aio:240-coreliquid-e240-mag-240mm-black|model": true,
+    "spec_conflict|model:case_fan:12-af120-120mm-1-white|manufacturer": true,
+    "spec_conflict|model:case_fan:1201-argb-notus-120mm-rgb-black|model": true,
+    "spec_conflict|model:case_fan:1203-argb-notus-120mm-rgb-white|model": true,
+    "variant_conflict|model:aio:coreliquid-e360-mag-360mm-white|": true,
+    "variant_conflict|model:aio:coreliquid-e360-mag-360mm|": true,
+    "variant_conflict|model:case:a70-vision-white-2|": true,
+    "variant_conflict|model:case:a70-vision-white|": true
+  }
+}
