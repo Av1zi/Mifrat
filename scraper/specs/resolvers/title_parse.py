@@ -18,6 +18,7 @@ Nothing here reads vendor payload structure; that is Tier 1.
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 from .. import canon, schema, text
 from ..merge import TIER_TITLE, Fact, add_fact
@@ -1004,6 +1005,7 @@ _TITLE_COLOR_CATEGORIES = frozenset({
     "aio", "cooler_air", "cooling_other", "gpu", "memory", "motherboard", "case",
     "accessories",
 })
+_EXPLICIT_RGB_WIRING = re.compile(r"\b(?:12\s*v|4[ -]?pin|analog(?:ue)?|non[ -]addressable)\b", re.I)
 
 
 def title_color(text_input: str) -> str | None:
@@ -1030,4 +1032,9 @@ def parse_title(category: str | None, text_input: str) -> dict[str, list[Fact]]:
         color = title_color(text_input)
         if color:
             pairs.append(("color", color, 0.7))
-    return _collect(category or "", pairs)
+    facts = _collect(category or "", pairs)
+    for field in ("lighting", "led"):
+        if field in facts and not _EXPLICIT_RGB_WIRING.search(text_input):
+            facts[field] = [replace(fact, evidence={"metric": "lighting_presence"})
+                            if fact.value == "RGB" else fact for fact in facts[field]]
+    return facts

@@ -18,8 +18,9 @@ import re
 
 from . import schema
 from .merge import TIER_CATALOG, TIER_MANUFACTURER, TIER_VENDOR, same_value
-from .ports import same_port_list
+from .ports import compatible_storage_description, includes_usb_facets, same_port_list
 from .resolution import CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution, fan_resolution
+from .values import looks_like_part_number
 
 CORE_FIELDS = ("socket", "chipset", "memory_type", "wattage_w", "form_factor")
 
@@ -160,6 +161,7 @@ class CoverageReport:
                 reason = _audit_reason(
                     category, field, conflict, by_field.get(str(field or ""), []),
                     specs.get(field), sources.get(field),
+                    specs=specs,
                     review_required=identity_uncertain or field in invalid_fields or field in issue_fields,
                 )
                 if reason:
@@ -271,8 +273,64 @@ def _retailer_claim(fact: dict) -> str:
     return ""
 
 
+_AMI_UEFI = re.compile(r"uefi\s+ami(?:\s+bios)?", re.I)
+_AMI_ROM = re.compile(r"\d[\d()+x ]*mb(?:it)?(?:\s*\(\d+\s*mb(?:it)?\))?\s+flash\s+rom,?\s+uefi\s+ami\s+bios"
+                      r"(?:\s*\(text-based\))?", re.I)
+_RADEON_GRAPHICS = re.compile(r"(?:amd\s+)?radeon(?:\s+graphics)?"
+                             r"(?:\s+(vega(?:\s+\d+)?|\d{3,4}m))?(?:\s+graphics)?", re.I)
+_INTEL_GRAPHICS = re.compile(r"intel(?:\s+(hd|uhd|iris(?:\s+xe)?|xe)(?:\s+graphics)?"
+                            r"(?:\s+(\d{3,4}))?|\s+graphics)", re.I)
+_MEMORY_MODEL_DETAIL = re.compile(
+    r"(.+?)\s+(\d{1,2})\s*[x×]\s*(\d{1,3})\s*gb\s+(\d{4,5})(?:\s*(?:mhz|mt/s))?"
+    r"\s+cl\s*(\d{1,3})(?:\s+(?:xmp|expo)(?:\s+\d(?:\.\d)?)?)?", re.I)
+
+
+def _compatible_graphics(kept: str, dropped: str) -> bool:
+    for family in (_RADEON_GRAPHICS, _INTEL_GRAPHICS):
+        left, right = family.fullmatch(kept.casefold()), family.fullmatch(dropped.casefold())
+        if left and right:
+            return all(not a or not b or a == b for a, b in zip(left.groups(), right.groups()))
+    return False
+
+
+def _compatible_description(category: str, field: str | None, kept, dropped) -> str | None:
+    if not isinstance(kept, str) or not isinstance(dropped, str):
+        return None
+    if category == "storage" and field in {"interface", "form_factor"}:
+        if compatible_storage_description(field, kept, dropped):
+            return "compatible_storage"
+    if category == "motherboard" and field == "bios":
+        if any(_AMI_UEFI.fullmatch(short) and _AMI_ROM.fullmatch(long)
+               for short, long in ((kept.strip(), dropped.strip()), (dropped.strip(), kept.strip()))):
+            return "compatible_bios"
+    if category == "cpu" and field == "integrated_graphics" and _compatible_graphics(kept, dropped):
+        return "compatible_graphics"
+    return None
+
+
+def _part_number_key(value: str) -> str:
+    return re.sub(r"[\s-]+", "", value).casefold()
+
+
+def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
+    if not isinstance(kept, str) or not isinstance(dropped, str):
+        return None
+    part_numbers = specs.get("part_numbers") or []
+    if (looks_like_part_number(dropped) and not looks_like_part_number(kept)
+            and _part_number_key(dropped) in {_part_number_key(part) for part in part_numbers}):
+        return "part_number_label"
+    if category == "memory":
+        for long, short in ((kept, dropped), (dropped, kept)):
+            match = _MEMORY_MODEL_DETAIL.fullmatch(long)
+            metrics = ("module_count", "module_size_gb", "speed_mhz", "cas_latency")
+            if (match and same_value(match[1], short, field="model")
+                    and all(specs.get(field) == int(value) for field, value in zip(metrics, match.groups()[1:]))):
+                return "model_repeats_kit_specs"
+    return None
+
+
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
-                  *, review_required: bool) -> str | None:
+                  *, review_required: bool, specs: dict | None = None) -> str | None:
     """Identify comparisons that add no unresolved claim to the review queue."""
     kept, dropped = conflict.get("kept"), conflict.get("dropped")
     if not isinstance(kept, dict) or not isinstance(dropped, dict):
@@ -290,18 +348,39 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             or not same_value(final_value, kept.get("value"), field=field)):
         return None
 
+    if reason := _compatible_description(category, field, final_value, dropped.get("value")):
+        return reason
+    if field == "model" and (reason := _model_description(final_value, dropped.get("value"), specs or {}, category)):
+        return reason
+    if field == "part_numbers" and isinstance(final_value, list) and isinstance(dropped.get("value"), list):
+        if {_part_number_key(part) for part in final_value} == {_part_number_key(part) for part in dropped["value"]}:
+            return "part_number_spelling"
+    detail = dropped.get("evidence") or {}
+    if (field in {"lighting", "led"} and dropped.get("source") == "title"
+            and detail.get("metric") == "lighting_presence" and final_value in ("ARGB", "ARGB | LCD")):
+        return "compatible_lighting"
+    if (field == "volume_l" and detail.get("metric") == "bounding_box_volume"
+            and (kept.get("evidence") or {}).get("metric") != "bounding_box_volume"
+            and kept.get("source") != "matching:computed"):
+        return "calculated_volume"
+
     # The explicit proof rules still own these families, including shadow mode
     # and cases whose evidence failed a proof requirement.
     if (category == "case_fan" and field in FAN_FIELDS) or (category == "case" and field in CASE_CLEARANCES):
         return None
 
-    if (category == "motherboard" and field == "onboard_video"
-            and kept.get("source") in _STRUCTURED_LISTING_SOURCES and dropped.get("source") == "ivory:cut-label"
-            and isinstance(final_value, str) and dropped.get("value") in ("HDMI", "DisplayPort", "USB Type-C")
-            and dropped["value"] in {part.strip() for part in final_value.split("|")}):
-        # An Ivory filter chip says that a port exists, without stating the
-        # other ports or any counts. The detailed list already includes it.
-        return "compatible_filter"
+    if dropped.get("source") == "ivory:cut-label":
+        observed = dropped.get("value")
+        if (category, field) in {("case", "front_usb"), ("motherboard", "usb_ports")}:
+            if includes_usb_facets(final_value, observed):
+                return "compatible_filter"
+        if (category == "motherboard" and field == "onboard_video"
+                and kept.get("source") in _STRUCTURED_LISTING_SOURCES
+                and isinstance(final_value, str) and isinstance(observed, str)):
+            selected = {part.strip() for part in final_value.split("|")}
+            facets = {part.strip() for part in observed.split("|")}
+            if facets <= {"HDMI", "DisplayPort", "USB Type-C"} and facets <= selected:
+                return "compatible_filter"
 
     rank, losing_rank = kept.get("rank"), dropped.get("rank")
     if (conflict.get("kind") != "cross_tier" or not isinstance(rank, (int, float))

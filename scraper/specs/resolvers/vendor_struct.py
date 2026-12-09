@@ -27,7 +27,7 @@ import re
 from pathlib import Path
 
 from .. import canon, labels, measurements, ports, schema
-from ..merge import TIER_VENDOR, Fact, add_fact
+from ..merge import TIER_VENDOR, Fact, add_fact, same_value
 from ..values import (InvalidValue, coerce, first_number, m2_slot_count, memory_kit_dimensions,
                       parse_range, to_int)
 
@@ -90,6 +90,11 @@ def _emit(facts: dict, category: str, name: str, value, source: str,
             key = (str(category), name, str(value).strip()[:60])
             SCHEMA_MISSES[key] = SCHEMA_MISSES.get(key, 0) + 1
         return
+    if name == "front_usb" and category == "case" and source == SOURCE_DETAIL and isinstance(typed, list):
+        # Some vendor I/O summaries append the separate lighting controller.
+        typed = [port for port in typed if port.casefold() != "rgb controller"]
+        if not typed:
+            return
     add_fact(facts, name, Fact(value=typed, tier=TIER_VENDOR, source=source,
                                confidence=confidence, evidence=evidence))
 
@@ -483,12 +488,18 @@ def _emit_gpu_outputs(facts: dict, category: str, value, source: str) -> None:
         # `needle` is a regex now: YahavPC spells the same port "Display
         # Port" and prefixes it ("4X Mini Display Port"), which a literal
         # "displayport" substring match never saw (Oct 2026).
-        counts = [int(match.group(1)) for match in re.finditer(
-            r"(?<![\d.])(\d{1,2})\s*[x×]?\s*(?:mini\s+|micro\s+)?" + needle, text, re.I)]
+        counts: dict[str, int] = {}
+        port = r"(?:(mini|micro)\s+)?" + needle
+        for match in re.finditer(r"(?<![\d.])(\d{1,2})\s*[x×]?\s*" + port, text, re.I):
+            label = f"{match[2].title()} {display}" if match[2] else display
+            counts[label] = counts.get(label, 0) + int(match[1])
         if not counts and counted_cell:
-            counts = [1 for token in tokens if re.search(needle, token, re.I)]
-        if counts and sum(counts):
-            _emit(facts, category, field, {display: sum(counts)}, source, 0.7)
+            for token in tokens:
+                if match := re.search(port, token, re.I):
+                    label = f"{match[1].title()} {display}" if match[1] else display
+                    counts[label] = counts.get(label, 0) + 1
+        if counts and sum(counts.values()):
+            _emit(facts, category, field, counts, source, 0.7)
 
 
 def _emit_raid(facts: dict, category: str, value, source: str) -> None:
@@ -2042,7 +2053,8 @@ def parse_detail_specs(category: str | None, detail_specs,
         if all(a in axes for a in "WHD"):
             _emit(facts, cat, "volume_l",
                   round(axes["W"] * axes["H"] * axes["D"] / 1e6, 1),
-                  SOURCE_DETAIL, 0.8)
+                  SOURCE_DETAIL, 0.8,
+                  evidence={"metric": "bounding_box_volume", "dimensions_mm": axes})
     return facts
 
 
@@ -2091,6 +2103,32 @@ def parse_cuts(category: str | None, cuts) -> dict[str, list[Fact]]:
             if is_promo_label(value):
                 continue
             _emit_by_key(facts, category or "", key, value, SOURCE_CUTS, 0.8)
+    if category == "gpu":
+        for field in ("dp_outputs", "hdmi_outputs"):
+            claims = facts.get(field, [])
+            if claims and any(not same_value(claims[0].value, claim.value, field=field) for claim in claims[1:]):
+                # A listing can belong to several count filters at once.
+                # Their exact values stay in its raw cuts, not in the sheet.
+                facts.pop(field)
+    if category == "motherboard":
+        for field in ("usb_ports", "onboard_video"):
+            claims = facts.get(field, [])
+            if len(claims) > 1:
+                # Filter chips enumerate included kinds, unlike competing
+                # product-page tables that describe the same panel.
+                value = " | ".join(dict.fromkeys(str(claim.value) for claim in claims))
+                facts[field] = [Fact(value, TIER_VENDOR, SOURCE_CUTS, 0.8)]
+    if category == "case" and len(claims := facts.get("front_usb", [])) > 1:
+        by_kind: dict[str, set[str]] = {}
+        for claim in claims:
+            for port in claim.value:
+                kind = re.sub(r"^\d+\s*[x×]\s*", "", port.casefold())
+                by_kind.setdefault(kind, set()).add(port)
+        observed = [next(iter(options)) for options in by_kind.values() if len(options) == 1]
+        if observed:
+            facts["front_usb"] = [Fact(observed, TIER_VENDOR, SOURCE_CUTS, 0.8)]
+        else:
+            facts.pop("front_usb")
     return facts
 
 

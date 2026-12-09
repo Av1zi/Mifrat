@@ -882,6 +882,81 @@ class SourceScopeTests(unittest.TestCase):
 
 
 class QaPreventionTests(unittest.TestCase):
+    def test_catalog_compares_storage_bios_and_gpu_metrics_in_their_own_roles(self):
+        comparisons = (
+            ("storage", "interface", "M.2 PCIe 4.0 x4", "NVMe", "compatible_storage"),
+            ("storage", "interface", "PCI Express Gen3: Single port x4 lanes", "PCIe 3.0 x4", "compatible_storage"),
+            ("storage", "interface", "M.2 PCIe 5.0 x2", "PCIe 4.0", None),
+            ("storage", "interface", "M.2 NVMe", "M.2 SATA", None),
+            ("storage", "interface", "PCIe 4.0 x4", "PCIe 4.0 x2", None),
+            ("storage", "interface", "NVMe 1.4", "NVMe 2.0", None),
+            ("storage", "form_factor", "M.2-2280", "M.2", "compatible_storage"),
+            ("storage", "form_factor", '"3.5', '3.5"', "compatible_storage"),
+            ("storage", "form_factor", "M.2-2280", "M.2 22110", None),
+            ("motherboard", "bios", "256 Mb Flash ROM, UEFI AMI BIOS", "UEFI AMI", "compatible_bios"),
+            ("motherboard", "bios", "256 Mb Flash ROM, UEFI AMI BIOS", "128 Mb Flash ROM, UEFI AMI BIOS", None),
+            ("cpu", "integrated_graphics", "Radeon 740M", "AMD Radeon Graphics", "compatible_graphics"),
+            ("cpu", "integrated_graphics", "Radeon 740M", "Radeon 760M", None),
+            ("cpu", "integrated_graphics", "Radeon", "Intel Graphics", None),
+            ("cpu", "integrated_graphics", "No", "Intel Graphics", None),
+        )
+        for category, field, kept, dropped, reason in comparisons:
+            with self.subTest(field=field, kept=kept, dropped=dropped):
+                merged = merge_facts(category, {field: [Fact(kept, TIER_VENDOR, "vendor:detail"),
+                                                       Fact(dropped, TIER_VENDOR, "vendor:meta")]})
+                report = CoverageReport()
+                report.add_product(product_id="p", category=category, specs=merged.specs,
+                                   sources=merged.sources, conflicts=merged.conflicts_as_dicts(),
+                                   invalid=[], issues=[], reference={})
+                self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
+
+    def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
+        listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",
+                   "vendor_meta": {"cuts": [8747, 8755, 8754, 8753]}}
+        facts = build.listing_facts("gpu", listing)
+        self.assertNotIn("dp_outputs", facts)
+        self.assertEqual(facts["hdmi_outputs"][0].value, {"HDMI": 1})
+        listing["vendor_meta"]["detail_specs"] = {
+            "יציאות תצוגה בכרטיס המסך": "1x HDMI 2.1b 3x DisplayPort 2.1b",
+        }
+        merged = merge_facts("gpu", build.listing_facts("gpu", listing))
+        self.assertEqual(merged.specs["dp_outputs"], {"DisplayPort": 3})
+        self.assertFalse(any(c.field == "dp_outputs" for c in merged.conflicts))
+        mini = parse_detail_specs("gpu", {"יציאות תצוגה בכרטיס המסך": "4x Mini DisplayPort 1.4"})
+        self.assertEqual(mini["dp_outputs"][0].value, {"Mini DisplayPort": 4})
+
+    def test_rgb_controller_is_not_a_case_front_panel_port(self):
+        facts = parse_detail_specs("case", {"יציאות קדמיות": "Earphone/Mic | USB Type-C | RGB Controller | USB 3.2"})
+        self.assertEqual(facts["front_usb"][0].value, ["Earphone/Mic", "USB Type-C", "USB 3.2"])
+
+    def test_retail_filter_scope_does_not_override_or_invent_ports(self):
+        from scraper.specs.ports import includes_usb_facets
+
+        detail = ["1x USB-C", "2 x USB 3.0 (Type-A)", "Earphone/Mic"]
+        cuts = ["1x USB-C", "2x USB 3.0"]
+        self.assertTrue(includes_usb_facets(detail, cuts))
+        self.assertFalse(includes_usb_facets(detail, ["1x USB 3.0 (Type-A)"]))
+        self.assertFalse(includes_usb_facets(detail, ["USB 10Gbps (Type-A)"]))
+        self.assertFalse(includes_usb_facets(detail, ["rear USB 3.0"]))
+        result = merge_facts("case", {"front_usb": [Fact(cuts, TIER_VENDOR, "ivory:cut-label", 0.8),
+                                                   Fact(detail, TIER_VENDOR, "vendor:detail", 0.75)]})
+        self.assertEqual(result.specs["front_usb"], detail)
+
+    def test_unqualified_title_rgb_is_presence_but_analog_and_absence_stay_open(self):
+        from scraper.specs.resolvers.title_parse import parse_title
+
+        for title, reported, reason in (("120mm RGB fan", "ARGB", "compatible_lighting"),
+                                        ("120mm RGB 12V fan", "ARGB", None),
+                                        ("120mm RGB fan", "No", None)):
+            with self.subTest(title=title, reported=reported):
+                conflict = merge_facts("case_fan", {"led": [Fact(reported, TIER_VENDOR, "vendor:detail"),
+                                                             *parse_title("case_fan", title)["led"]]})
+                report = CoverageReport()
+                report.add_product(product_id="p", category="case_fan", specs=conflict.specs,
+                                   sources=conflict.sources, conflicts=conflict.conflicts_as_dicts(),
+                                   invalid=[], issues=[], reference={})
+                self.assertEqual(qa_cases(report.to_dict())[0].get("audit_only"), reason)
+
     def test_audit_comparisons_do_not_fill_the_review_queue(self):
         from scraper.ops.report import catalog_facts
         from scraper.site_data import collect_qa

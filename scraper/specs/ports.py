@@ -83,3 +83,109 @@ def gpu_bus(text: str) -> str | None:
         return f"Host {host[0]} | Internal {card[0]}"
     match = host or card
     return match[0] if match else None
+
+
+_M2_FORM = re.compile(r"(?<![\w.])m\.2(?:[ -]*(22\d{2,3}))?(?![\w.])", re.I)
+_INCH_FORM = re.compile(r'"?(1\.8|2\.5|3\.5)(?:"|[ -]?inch)?', re.I)
+_NVME = re.compile(r"\bnvme(?:\s+(\d\.\d[a-z]?))?\b", re.I)
+_STORAGE_PCIE = re.compile(
+    r"pci(?:[ -]?e|\s+express)(?:\s*(?:gen\s*)?([1-7])(?:\.0)?)?"
+    r"(?:\s+(single port))?(?:\s*x(1|2|4|8|16)(?:\s+lanes?)?)?", re.I)
+_STORAGE_SATA = re.compile(r"sata\s*(iii|ii|i|[1-3]|6\s*gb(?:ps|/s))?", re.I)
+
+
+def _storage_link(value: str) -> dict[str, str] | None:
+    """Parse only complete, single-interface descriptions; refuse leftovers."""
+    text = " ".join(re.sub(r"[,:]", " ", value.casefold()).split())
+    facts: dict[str, str] = {}
+    form = _M2_FORM.search(text)
+    if form is not None:
+        facts["form"] = "m2"
+        if form[1]:
+            facts["size"] = form[1]
+        text = _M2_FORM.sub(" ", text, count=1)
+    nvme = _NVME.search(text)
+    if nvme is not None:
+        facts["bus"] = "pcie"
+        if nvme[1]:
+            facts["protocol_version"] = nvme[1]
+        text = _NVME.sub(" ", text, count=1)
+    text = " ".join(text.split())
+    if not text:
+        return facts or None
+    if pcie := _STORAGE_PCIE.fullmatch(text):
+        facts["bus"] = "pcie"
+        for metric, value in zip(("generation", "port_mode", "lanes"), pcie.groups()):
+            if value:
+                facts[metric] = value
+        return facts
+    if not nvme and (sata := _STORAGE_SATA.fullmatch(text)):
+        facts["bus"] = "sata"
+        if sata[1]:
+            version = sata[1]
+            facts["generation"] = {"i": "1", "ii": "2", "iii": "3"}.get(version, version[0])
+            if version.startswith("6"):
+                facts["generation"] = "3"
+        return facts
+    return None
+
+
+def compatible_storage_description(field: str, left: str, right: str) -> bool:
+    """Form, bus, lane count and NVMe protocol version are separate facts."""
+    if field == "interface":
+        a, b = _storage_link(left), _storage_link(right)
+        return a is not None and b is not None and all(a[key] == b[key] for key in a.keys() & b.keys())
+    left, right = left.strip(), right.strip()
+    m2_left, m2_right = _M2_FORM.fullmatch(left), _M2_FORM.fullmatch(right)
+    if m2_left and m2_right:
+        return not m2_left[1] or not m2_right[1] or m2_left[1] == m2_right[1]
+    inch_left, inch_right = _INCH_FORM.fullmatch(left), _INCH_FORM.fullmatch(right)
+    return bool(inch_left and inch_right and inch_left[1] == inch_right[1])
+
+
+_USB_FACET = re.compile(
+    r"(?:(\d+)\s*x\s*)?usb\s*(?:(\d{1,3}(?:\.\d+)?)\s*gbps|([234](?:\.\d)?))?"
+    r"(?:\s+gen\s*(1|2x2|2))?(?:\s*[(-]?\s*(?:type[ -]?)?([ac])\)?)?"
+    r"(?:\s*x(\d+))?", re.I)
+_USB_RATES = {"2": {0.48}, "2.0": {0.48}, "3": {5, 10, 20}, "3.0": {5}, "3.1": {5, 10}, "3.2": {5, 10, 20},
+              "4": {20, 40, 80}, "4.0": {20, 40, 80}}
+
+
+def _usb_facet(text: str) -> tuple[str | None, str | None, set[float], str | None] | None:
+    match = _USB_FACET.fullmatch(text.strip().lower())
+    if not match:
+        return None
+    count, rate, version, gen, connector, trailing_count = match.groups()
+    if count and trailing_count:
+        return None
+    if version is not None and version not in _USB_RATES:
+        return None
+    if gen and (not version or version not in {"3.1", "3.2"} or (version == "3.1" and gen == "2x2")):
+        return None
+    if not any((rate, version, connector)):
+        return None
+    rates = {float(rate)} if rate else set(_USB_RATES.get(version or "", ()))
+    if gen:
+        rates = {float({"1": 5, "2": 10, "2x2": 20}[gen])}
+    return count or trailing_count, connector, rates, version[0] if version else None
+
+
+def includes_usb_facets(selected, facets) -> bool:
+    """Positive builder facets may omit ports, connectors, counts or speeds."""
+    if isinstance(selected, str):
+        selected = re.split(r"[|,]", selected)
+    if isinstance(facets, str):
+        facets = re.split(r"[|,]", facets)
+    if not isinstance(selected, list) or not isinstance(facets, list) or not facets:
+        return False
+    available = [port for item in selected if isinstance(item, str) and (port := _usb_facet(item))]
+    for item in facets:
+        wanted = _usb_facet(item) if isinstance(item, str) else None
+        if wanted is None:
+            return False
+        count, connector, rates, version = wanted
+        if not any((not count or not q or q == count) and (not connector or not c or c == connector)
+                   and (not rates or not r or bool(rates & r)) and (not version or not v or v == version)
+                   and ((connector and c) or (rates and r)) for q, c, r, v in available):
+            return False
+    return True

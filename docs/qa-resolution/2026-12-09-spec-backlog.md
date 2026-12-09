@@ -1,0 +1,62 @@
+# Spec QA backlog: evidence and pipeline fixes
+
+## Where the count came from
+
+On December 8, the admin report moved from the public sample to the uncapped
+QA queue. `b156a18e` showed 20 sampled spec cases; `5e42fe61` showed 5,653
+open spec comparisons, covering 4,392 product–field decisions. The December 9
+build `b1e2686c` reported 5,620. Before the reporting change, the December 3/4
+audit had already found 5,830 open spec comparisons behind the sample. Raw
+merge comparisons and open review decisions had been counted together.
+
+`94122cb0` retired 2,306 audit-only comparisons and removed 64 false RAM
+conflicts after distinguishing boot speed from rated speed. The next catalog,
+`da989d66`, held **3,310 open catalog QA cases**, including **3,250 spec
+comparisons** (2,637 product–field decisions). This report tracks the full
+uncapped queue. The target is fewer than 50 open cases.
+
+## Evidence used to close cases
+
+### Different labels for different parts of a storage interface
+
+The same Kingston NV3 (`1pc:173275`) states “NVMe” under Interface and
+“M.2 PCIe” under Storage Interface. Those describe the protocol, the physical
+form factor and the bus; they can all be true. The KLEVV C715 entry
+(`ivory:180256`) similarly states “PCIe 3.0 x4 NVMe” and “M.2 2280”. Compare
+the individual claims, retaining both original rows. Two concrete generations,
+lane counts, protocols or M.2 sizes that disagree remain review cases.
+
+### BIOS and integrated graphics name versus detail
+
+“UEFI AMI” does not contradict “256 Mb Flash ROM, UEFI AMI BIOS”; only the
+second row gives a ROM capacity. “Radeon 740M” is a more specific AMD Radeon
+Graphics name. Contradictory capacities, distinct GPU models and explicit
+absence remain actionable.
+
+### Ivory DisplayPort filter options and case front-panel controllers
+
+`ivory:140366` (Gainward RTX 5060 Ghost) carried builder filters for one, two,
+and three DisplayPort outputs at once. Its detail table actually states one
+HDMI and three DisplayPort outputs. Refuse mutually inconsistent count filters
+for one listing; use the exact detail count when present. With filters alone,
+leave the total unknown rather than picking the first cut.
+
+`1pc:215503` put an RGB controller inside a front-panel USB/audio list. A
+controller is a separate component. Keep the raw row and exclude the controller
+from the port fact so it cannot compete with a real connector list.
+
+Selections for motherboard video/USB and case front-panel connectors now
+prefer the original observations over the matching copy and builder filters.
+Repeated positive filter chips describe included kinds. An explicit speed,
+connector count or port role that disagrees with another observation stays
+open. “RGB” by itself in a listing title is a lighting presence claim;
+explicit analog wiring, addressable type and no lighting are different claims.
+
+Part numbers with the same letters/digits in the same order can differ by
+spaces or hyphens. A recorded part number in a model field is an identifier,
+and a model suffix that exactly repeats the four verified memory-kit metrics
+is display detail. The matching pipeline still owns physical variant checks.
+
+The detail resolver records calculations of case volume from outer dimensions
+as calculated evidence. When a source states its own volume, the calculated
+bounding box does not present another independent volume measurement.

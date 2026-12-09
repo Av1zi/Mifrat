@@ -151,6 +151,12 @@ _AFFIRMATIVE_VALUES = frozenset(
     {"yes", "y", "true", "1", "wifi", "wi-fi", "wireless", "\u05db\u05df",
      "\u05d9\u05e9"})
 
+_PORT_FIELDS = {
+    "case": {"front_usb"},
+    "gpu": {"dp_outputs", "hdmi_outputs"},
+    "motherboard": {"usb_ports", "onboard_video"},
+}
+
 
 def _bare_affirmative_rank(fact: "Fact") -> int:
     return 1 if str(fact.value).strip().lower() in _AFFIRMATIVE_VALUES else 0
@@ -308,6 +314,11 @@ def merge_facts(category: str | None, facts: dict[str, list[Fact]],
         if name in _BARE_AFFIRMATIVE_FIELDS and len(accepted) > 1:
             accepted.sort(key=lambda fact: (fact.tier != TIER_OVERRIDE,
                                             _bare_affirmative_rank(fact)))
+
+        if name in _PORT_FIELDS.get(category or "", ()):
+            # Listing filters and matching copies can fill a missing answer.
+            # They cannot replace an original port observation.
+            accepted.sort(key=lambda fact: fact.source in {"ivory:cut-label", "matching:computed"})
 
         if name == "height_mm" and category in {"cooler_air", "aio"}:
             def estimated_height(fact: Fact) -> bool:

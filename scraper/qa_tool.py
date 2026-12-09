@@ -462,7 +462,11 @@ function acts(c){
   </details>`;
   if(c.state==='audit_only'){
    const why={matching_projection:'Copy from matching',inferred_model:'Model inferred from title',
-    ranked_source:'Spec source precedence',compatible_filter:'Filter describes one port already listed'};
+    ranked_source:'Spec source precedence',compatible_filter:'Filter describes one port already listed',
+    compatible_storage:'Compatible storage measurements',compatible_bios:'Same firmware, different detail',
+    compatible_graphics:'Same graphics family, different detail',compatible_lighting:'RGB in title only states presence',
+    calculated_volume:'Volume calculated from outer dimensions',part_number_label:'Part number printed in model field',
+    part_number_spelling:'Same identifier with different separators',model_repeats_kit_specs:'Model text repeats verified kit specs'};
    return h+`<p class="dim">Audit only · ${esc(why[c.audit_only]||'Spec comparison')}</p>`;
   }
   h+=`<div class="acts"><button class="go" data-a="set" data-id="${esc(c.id)}" data-v="kept">Use kept</button>
