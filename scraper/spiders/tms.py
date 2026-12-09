@@ -560,10 +560,9 @@ class TmsSpider(scrapy.Spider):
         elif not tiles:
             self._reject_page((category, page), "missing_product_cards")
         elif not next_url and not PAGE_COUNT_RE.search(visible) and not response.css("ul.pagination li.active"):
-            # TMS omits the footer on the short workstation GPU landing page.
-            # A full page could hide a second page and still needs pagination evidence.
-            if not (category == PROFESSIONAL_GPU_CATEGORY and page == 1
-                    and len(tiles) < CARDS_PER_PAGE and not response.css("ul.pagination")):
+            # TMS omits the footer on short category landing pages. A full
+            # page or a continuation still needs explicit pagination evidence.
+            if page != 1 or len(tiles) >= CARDS_PER_PAGE or response.css("ul.pagination"):
                 self._reject_page((category, page), "missing_pagination_evidence")
         if len(page_keys) != len(tiles):
             self._reject_page((category, page), "duplicate_or_malformed_product_card")

@@ -102,10 +102,20 @@ class ReuseTests(unittest.TestCase):
         for cards, failure in (("", "missing_product_cards"), (tile("GPU", 100), "missing_pagination_evidence")):
             with self.subTest(failure=failure):
                 spider = TmsSpider()
-                response = HtmlResponse("https://tms.co.il/test", body=f"<body>{cards}</body>".encode(),
+                response = HtmlResponse("https://tms.co.il/test?page=2", body=f"<body>{cards}</body>".encode(),
                                         encoding="utf-8")
                 list(spider._parse_page(response, "gpu"))
-                self.assertEqual(spider._validation_failure, f"/test page 1 {failure}")
+                self.assertEqual(spider._validation_failure, f"/test page 2 {failure}")
+
+    def test_short_server_psu_landing_page_without_pagination(self):
+        for spider in (TmsSpider(), TmsEilatSpider()):
+            with self.subTest(region=spider.region):
+                card = tile("SERVER-PSU", 500).replace("data-claris-code", "data-fixture-code")
+                response = HtmlResponse(spider._mode_url("https://tms.co.il/server-psu"),
+                                        body=f"<body>{card}</body>".encode(), encoding="utf-8")
+                row, = spider._parse_page(response, "psu")
+                self.assertEqual(row["price_ils"], 500)
+                self.assertIsNone(spider._validation_failure)
 
     def test_short_workstation_gpu_landing_page_without_pagination(self):
         for spider, body_class in ((TmsSpider(), "main"), (TmsEilatSpider(), "eilat")):
