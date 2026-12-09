@@ -959,6 +959,11 @@ class QaPreventionTests(unittest.TestCase):
             ("motherboard", "ethernet", "Realtek 8111HN", "Realtek RTL8111H Gigabit LAN",
              "compatible_ethernet"),
             ("case", "lighting", "ARGB | LCD", "ARGB", "compatible_lighting"),
+            ("case", "type", "Mid-tower", "Mid Tower", "compatible_case_roles"),
+            ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA3 and M.2 PCIe."],
+             "compatible_storage"),
+            ("motherboard", "storage_interface", ["4x SATA3", "2x M.2 PCIe 4.0/3.0"],
+             ["SATA3", "M.2 PCIe"], "compatible_storage"),
             ("case", "fan_top", "3 x 120 mm", "3 x 120 mm, 2 x 140 mm", "compatible_filter"),
             ("case", "fan_front", "2 x 120 mm RGB", "2 x 120 mm", "compatible_filter"),
             ("storage", "interface", "Serial ATA III", "SATA 6.0 Gb/s", "compatible_storage"),
@@ -1027,6 +1032,7 @@ class QaPreventionTests(unittest.TestCase):
              "compatible_case_roles"),
             ("case", "mb_form_factors", ["ATX"], ["Micro ATX", "Mini ITX"], {}, None),
             ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Corsair"}, "compatible_lighting"),
+            ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Lian Li"}, "compatible_lighting"),
             ("case_fan", "led", "ARGB", "RGB", {"manufacturer": "Thermalright"}, None),
             ("motherboard", "expansion_slots", "PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x4",
              "PCIe 5.0 x16 slot", {}, "compatible_expansion"),
@@ -1308,6 +1314,62 @@ class QaPreventionTests(unittest.TestCase):
             {"value": "RGB", "tier": "catalog", "rank": 0.75, "source": "catalog:icecat:be quiet!"},
             {"value": "ARGB", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
             "compatible_lighting")
+
+        def storage_report(final, kept_value, dropped_value):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="motherboard",
+                specs={"storage_interface": final}, sources={"storage_interface": "vendor"},
+                conflicts=[{"field": "storage_interface", "kind": "same_tier",
+                            "kept": {"value": kept_value, "tier": "vendor", "rank": 1,
+                                     "source": "vendor:detail", "listing_key": "1pc:41"},
+                            "dropped": {"value": dropped_value, "tier": "vendor", "rank": 1,
+                                        "source": "vendor:detail", "listing_key": "tms:41"}}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(storage_report(["M.2 PCIe", "SATA3"], ["M.2 PCIe"],
+                                        ["M.2 PCIe", "SATA3"]), "compatible_storage")
+        self.assertEqual(storage_report(["SATA 6Gb/s"], ["SATA 6Gb/s"],
+                                        ["M.2 PCIe", "SATA3"]), "compatible_storage")
+
+        def onboard_report(kept_value, dropped_value, usb_ports, kept_source="vendor:detail",
+                           dropped_source="ivory:cut-label"):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="motherboard",
+                specs={"onboard_video": kept_value, "usb_ports": usb_ports},
+                sources={"onboard_video": "vendor"},
+                conflicts=[{"field": "onboard_video", "kind": "same_tier",
+                            "kept": {"value": kept_value, "tier": "vendor", "rank": 1,
+                                     "source": kept_source, "listing_key": "1pc:42"},
+                            "dropped": {"value": dropped_value, "tier": "vendor", "rank": 1,
+                                        "source": dropped_source, "listing_key": "ivory:42"}}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(onboard_report("HDMI", "HDMI | USB Type-C",
+                                        "2 x USB4 (Type-C) | 4 x USB 2.0"),
+                         "compatible_filter")
+        self.assertIsNone(onboard_report("HDMI", "HDMI | USB Type-C",
+                                         "4 x USB 2.0 | 2 x USB 3.2"))
+
+        def clock_report(kept_value, dropped_value, kept_source="reference:pcpartdb",
+                         dropped_source="matching:computed"):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="cpu",
+                specs={"base_clock_ghz": kept_value}, sources={"base_clock_ghz": "reference"},
+                conflicts=[{"field": "base_clock_ghz", "kind": "cross_tier",
+                            "kept": {"value": kept_value, "tier": "reference", "rank": 0,
+                                     "source": kept_source},
+                            "dropped": {"value": dropped_value, "tier": "vendor", "rank": 1,
+                                        "source": dropped_source, "listing_key": "1pc:43"}}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(clock_report(3.5, 2.6), "ranked_source")
+        self.assertIsNone(clock_report(3.5, 2.6, dropped_source="manufacturer:amd"))
 
     def test_ultra_200_series_generation_is_series_2(self):
         self.assertEqual(cpu_generation("Intel Core Ultra 9 285K"), "Ultra Series 2")

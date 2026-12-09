@@ -301,7 +301,8 @@ def _compatible_wired_network(left: str, right: str) -> bool:
         text = re.sub(r"\(?\b(?:10\s*/\s*)?100\s*/\s*1000\s*mb(?:it)?\b\)?", "1 Gb/s",
                       value.strip().casefold()).strip()
         text = re.sub(r"\([^)]*\)", "", text)
-        return re.sub(r"^\d+\s*x\s*", "", text).strip()
+        text = re.sub(r"^\d+\s*x\s*", "", text).strip()
+        return re.sub(r"\s+chip$", "", text).strip()
 
     left, right = normalize(left), normalize(right)
     for summary, explicit in ((left, right), (right, left)):
@@ -314,6 +315,8 @@ def _compatible_wired_network(left: str, right: str) -> bool:
         return re.sub(r"\D", "", name) or name.casefold()
 
     def parse(value: str):
+        if re.fullmatch(r"gbe|gb ethernet|gigabit ethernet", value):
+            return None, "1"
         measured = _LAN_MEASURED.fullmatch(value)
         if measured:
             return measured[1], measured[2] or ("1" if measured[3] else None)
@@ -453,7 +456,10 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
                                              or dropped_slots <= kept_slots):
             return "compatible_expansion"
     if category == "case" and field == "type":
-        left, right = kept.casefold().strip(), dropped.casefold().strip()
+        left = " ".join(kept.casefold().replace("-", " ").split())
+        right = " ".join(dropped.casefold().replace("-", " ").split())
+        if left == right:
+            return "compatible_case_roles"
         if ((left in _CASE_BOARD_SIZE and right in _CASE_ENCLOSURE)
                 or (right in _CASE_BOARD_SIZE and left in _CASE_ENCLOSURE)):
             return "compatible_case_roles"
@@ -829,6 +835,11 @@ def _compatible_video_scope(kept: dict, dropped: dict) -> bool:
     return False
 
 
+def _storage_lists_compatible(first, second) -> bool:
+    return bool(compatible_board_storage(first, second)
+                or board_storage_subset(first, second))
+
+
 def _cpu_support_partial(partial: str, fuller: str) -> bool:
     def tokens(value: str) -> set[str]:
         return {re.sub(r"(\d+)g$", r"\1", token)
@@ -877,6 +888,15 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
     if (field == "form_factor" and not review_required
             and str(dropped.get("source") or "").startswith("weak:")):
         return "ranked_source"
+    if (category == "motherboard" and field == "storage_interface" and not review_required
+            and isinstance(final_value, list) and isinstance(kept.get("value"), list)
+            and isinstance(dropped.get("value"), list)
+            and _storage_lists_compatible(kept["value"], dropped["value"])
+            and (_storage_lists_compatible(final_value, kept["value"])
+                 or _storage_lists_compatible(final_value, dropped["value"]))):
+        # The winning list may be a third listing's fuller or shorter row;
+        # compatible partial lists describe one set of interfaces either way.
+        return "compatible_storage"
     if (category == "motherboard" and field == "cpu_support" and not review_required
             and isinstance(final_value, str) and isinstance(dropped.get("value"), str)
             and _cpu_support_partial(final_value, dropped["value"])
@@ -897,7 +917,8 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             # Chip maker beside board maker names the same card's two roles.
             return "compatible_manufacturer"
     if (field in {"lighting", "led"}
-            and str((specs or {}).get("manufacturer") or "").casefold() in {"corsair", "be quiet!"}
+            and str((specs or {}).get("manufacturer") or "").casefold()
+            in {"corsair", "be quiet!", "lian li"}
             and {str(final_value).casefold(), str(dropped.get("value") or "").casefold()}
             == {"rgb", "argb"}):
         # These makers sell addressable fans under their own plain RGB name.
@@ -906,7 +927,8 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         kept_colours = {token.strip().casefold() for token in final_value.split("/")}
         dropped_colours = {token.strip().casefold() for token in dropped["value"].split("/")}
         def derived_fact(fact: dict) -> bool:
-            return str(fact.get("source") or "").startswith(("title", "matching:computed"))
+            return str(fact.get("source") or "").startswith(
+                ("title", "matching:computed", "xref:"))
 
         if (kept_colours and dropped_colours
                 and (kept_colours <= dropped_colours or dropped_colours <= kept_colours)
@@ -983,6 +1005,12 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             facet_kinds = _video_kinds(observed, presence_only=True)
             if facet_kinds and facet_kinds <= _video_kinds(final_value):
                 return "compatible_filter"
+            if (facet_kinds == _video_kinds(final_value) | {"usb-c"}
+                    and re.search(r"usb4|type-c|thunderbolt",
+                                  str((specs or {}).get("usb_ports") or ""), re.I)):
+                # The filter's extra Type-C facet is the board's own rear
+                # USB4/Thunderbolt port, which carries DisplayPort.
+                return "compatible_filter"
 
     if (category == "motherboard" and field == "onboard_video"
             and dropped.get("source") != "ivory:cut-label"
@@ -1012,6 +1040,11 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         # inferences; a manufacturer rival below vendor tier stays a fight.
         return "ranked_source"
     if rank == TIER_REFERENCE and field == "form_factor" and losing_rank > TIER_MANUFACTURER:
+        return "ranked_source"
+    if (rank == TIER_REFERENCE and field in {"base_clock_ghz", "boost_clock_ghz"}
+            and dropped.get("source") == "matching:computed"):
+        # Title-derived clocks mix base and boost (and P/E-core bases); the
+        # reference row already decided this measurement.
         return "ranked_source"
     if rank not in {TIER_MANUFACTURER, TIER_CATALOG}:
         return None

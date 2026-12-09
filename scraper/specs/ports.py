@@ -157,9 +157,10 @@ _STORAGE_SATA = re.compile(r"sata\s*(?:(iii|ii|i|[1-3])\s*)?(6(?:\.0)?\s*gb(?:ps
 
 def _storage_link(value: str) -> dict[str, str] | None:
     """Parse only complete, single-interface descriptions; refuse leftovers."""
-    base = " ".join(re.sub(r"[,:()/]", " ",
-                           value.casefold().replace("×", "x").replace("gb/s", "gbps")
-                           .replace("serial ata", "sata").replace("®", "").replace("™", "")).split())
+    cleaned = (value.casefold().replace("×", "x").replace("gb/s", "gbps")
+               .replace("serial ata", "sata").replace("®", "").replace("™", ""))
+    cleaned = re.sub(r"/\s*[\d.]+(?=\s|$)", "", cleaned)
+    base = " ".join(re.sub(r"[,:()/]", " ", cleaned).split())
     if re.fullmatch(r"u\.?2", base):
         return {"form": "u.2"}
     if re.fullmatch(r"u\.?3", base):
@@ -224,9 +225,23 @@ def compatible_storage_description(field: str, left: str, right: str) -> bool:
     return bool(inch_left and inch_right and inch_left[1] == inch_right[1])
 
 
+def _expand_storage_entries(values) -> list:
+    expanded = []
+    for value in values:
+        if isinstance(value, str):
+            expanded.extend(part.strip().rstrip(".")
+                            for part in re.split(r"\s+and\s+", value) if part.strip())
+        else:
+            expanded.append(value)
+    return expanded
+
+
 def compatible_board_storage(left, right) -> bool:
     """Compare full lists of named interface roles without hiding missing entries."""
-    if not isinstance(left, list) or not isinstance(right, list) or not left or len(left) != len(right):
+    if not isinstance(left, list) or not isinstance(right, list):
+        return False
+    left, right = _expand_storage_entries(left), _expand_storage_entries(right)
+    if not left or len(left) != len(right):
         return False
     first = [_storage_link(token) if isinstance(token, str) else None for token in left]
     second = [_storage_link(token) if isinstance(token, str) else None for token in right]
@@ -249,7 +264,10 @@ def compatible_board_storage(left, right) -> bool:
 
 def board_storage_subset(left, right) -> bool:
     """Every entry of the shorter storage list pairs uniquely into the longer."""
-    if not isinstance(left, list) or not isinstance(right, list) or not left or not right:
+    if not isinstance(left, list) or not isinstance(right, list):
+        return False
+    left, right = _expand_storage_entries(left), _expand_storage_entries(right)
+    if not left or not right:
         return False
     small, large = (left, right) if len(left) <= len(right) else (right, left)
 

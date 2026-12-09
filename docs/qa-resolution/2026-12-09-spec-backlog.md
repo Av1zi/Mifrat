@@ -228,7 +228,17 @@ rival still stays a fight), and weak title fragments never compete on form
 factor. A single title-derived colour inside a factual two-tone finish is
 a partial colour claim; two factual finishes that differ stay open. A
 memory-bus width (“192-bit”) written into a GPU interface column is not a
-bus claim. U.2/U.3 are NVMe form factors, not rival interfaces.
+bus claim. U.2/U.3 are NVMe form factors, not rival interfaces. Storage-interface
+rows also arrive joined (“SATA3 and M.2 PCIe”) or with counted and
+dual-generation spellings (“4x SATA3”, “M.2 PCIe 4.0/3.0”); the comparison
+expands and normalizes them before pairing, and it applies whichever of
+the two rows won the merge, since the published list may come from a third
+listing. A builder filter’s extra Type-C video facet closes when the
+board’s own USB list carries USB4/Thunderbolt/Type-C ports (the facet is
+that rear port). Case-type hyphens are presentation (“Mid-tower” beside
+“Mid Tower”). Title-derived base/boost clocks never outrank the reference
+row (a manufacturer clock still fights it). A roundup (xref) colour inside
+the fuller finish is a partial colour claim like a title-derived one.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.
@@ -361,6 +371,8 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Published `3108a43f`: storage best-match pairing, audio wording symmetry, memory typo tokens, GPU/CPU model generics, dimension rounding, Ultra Series 2 derive fix | 433 | 425 | 473 |
 | `45da1219` (CI) | Bot catalog for `3108a43f`, verified on origin and the Cloudflare edge | 433 | 425 | 473 |
 | local replay | ASUS manufacturer onboard-video cache (targeted entries) + brand-first join fix | 427 | 417 | 467 |
+| `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
+| local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted
