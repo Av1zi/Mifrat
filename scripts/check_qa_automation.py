@@ -949,6 +949,10 @@ class QaPreventionTests(unittest.TestCase):
             ("motherboard", "ethernet", "LAN 1 Gb/s", "REALTEK 8111M LAN (10/100/1000Mbit)", "compatible_ethernet"),
             ("motherboard", "ethernet", "LAN 2.5 Gb/s", "Realtek 1Gb Ethernet", None),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA III", "M.2"], "compatible_storage"),
+            ("motherboard", "storage_interface", ["SATA 6Gb/s"], ["M.2 PCIe", "SATA3"], "compatible_storage"),
+            ("cooler_air", "sockets", ["LGA115X", "LGA1200", "LGA1700", "LGA1851", "AM5", "AM4"],
+             ["AM4", "AM5", "LGA1700", "LGA1851"], "compatible_sockets"),
+            ("cooler_air", "sockets", ["AM4"], ["LGA1700"], None),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["M.2 SATA", "SATA3"], None),
         )
         for category, field, kept, dropped, reason in comparisons:
@@ -1150,6 +1154,46 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(pn_report("matching:computed", "matching:computed"),
                          "listing_identifiers")
         self.assertIsNone(pn_report("matching:computed", "vendor:detail"))
+
+        uncounted = {"value": "DisplayPort | HDMI", "tier": "vendor", "rank": 1,
+                     "source": "vendor:detail", "listing_key": "tms:9",
+                     "evidence": {"metric": "video_ports"}}
+        self.assertEqual(board_report(counted, uncounted), "compatible_video_scope")
+        miscounted = {"value": "3 x DisplayPort | HDMI", "tier": "vendor", "rank": 1,
+                      "source": "vendor:detail", "listing_key": "tms:10",
+                      "evidence": {"metric": "video_ports"}}
+        two_dp = {"value": "2 x DisplayPort | HDMI", "tier": "vendor", "rank": 1,
+                  "source": "vendor:detail", "listing_key": "tms:11",
+                  "evidence": {"metric": "video_ports"}}
+        self.assertIsNone(board_report(miscounted, two_dp))
+
+        gpu = CoverageReport()
+        gpu.add_product(
+            product_id="p", category="gpu",
+            specs={"manufacturer": "PNY", "chip_manufacturer": "NVIDIA"},
+            sources={"manufacturer": "vendor"},
+            conflicts=[{"field": "manufacturer", "kind": "same_tier",
+                        "kept": {"value": "PNY", "tier": "vendor", "rank": 1,
+                                 "source": "vendor:detail", "listing_key": "tms:11"},
+                        "dropped": {"value": "NVIDIA", "tier": "vendor", "rank": 1,
+                                    "source": "vendor:detail", "listing_key": "1pc:11"}}],
+            invalid=[], issues=[], reference={})
+        self.assertEqual(qa_cases(gpu.to_dict())[0].get("audit_only"), "compatible_manufacturer")
+
+        support = CoverageReport()
+        support.add_product(
+            product_id="p", category="motherboard",
+            specs={"cpu_support": "AMD Ryzen 9000 / 8000 / 7000"},
+            sources={"cpu_support": "derived"},
+            conflicts=[{"field": "cpu_support", "kind": "same_tier",
+                        "kept": {"value": "AMD Ryzen™ 9", "tier": "vendor", "rank": 1,
+                                 "source": "matching:computed", "listing_key": "1pc:12"},
+                        "dropped": {"value": "AMD Ryzen 3 / Ryzen 5 / Ryzen 7 / Ryzen 9 / Ryzen 9000 / 8000 / 7000",
+                                    "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                                    "listing_key": "tms:12"}}],
+            invalid=[], issues=[], reference={})
+        self.assertEqual(qa_cases(support.to_dict())[0].get("audit_only"),
+                         "compatible_cpu_support")
 
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",

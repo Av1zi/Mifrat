@@ -129,7 +129,21 @@ row, can omit kinds and counts without contradicting them. VGA and D-Sub name
 the same connector, as do the DVI variants, and a Type-C connector carried by
 USB4 or Thunderbolt text is still a Type-C video kind. Crossing lists (each
 side naming a kind the other lacks), two explicit counts, and a counted
-filter claim stay open. USB facet lists follow the same rule: a generic
+filter claim stay open. The same comparison applies at value level when
+neither side is a builder filter: kind lists comparable by inclusion with
+no differing explicit count agree, whether the summary arrived labelled as
+a presence list or as an uncounted port list (comma separators and a bare
+“DP” token read the same way). A motherboard storage list may likewise
+state only part of the other list when every shorter entry pairs uniquely
+into the longer one (exact-token matches included, so an unparseable token
+such as SlimSAS can still pair with itself); entries that pair ambiguously
+or claim a different bus stay open. Cooler socket lists are partial claims
+after expanding the generic LGA115X to LGA1150/1151/1155/1156.
+A derived chipset-table CPU-support value and a vendor partial entry that
+both sit inside the fuller vendor support list do not contradict it; a
+socket name still does. On graphics cards, the chip maker (NVIDIA/AMD)
+beside the board maker (PNY/MSI/PowerColor) in the manufacturer field names
+the same card’s two roles, not two makers. USB facet lists follow the same rule: a generic
 summary (“USB 2.0 | USB 3.2 | USB Type-C”) beside a full rear-panel list
 (“USB 4, USB 3.2 Gen2, USB 3.2 Gen1, USB 2.0”) states part of the same ports,
 with bare “USB 10” read as 10 Gbps and USB4/Thunderbolt implying a Type-C

@@ -65,6 +65,40 @@ def video_port_kinds(text: str, *, presence_only: bool = False) -> set[str]:
     return kinds
 
 
+def _kind_key(kind: str) -> str:
+    key = re.sub(r"\s+", "", kind).casefold().rstrip("s")
+    return {"d-sub": "vga", "dvi-d": "dvi", "dvi-i": "dvi"}.get(key, key)
+
+
+def video_port_counts(text: str) -> dict[str, int | None] | None:
+    """Per-kind explicit counts (None when a token states no count)."""
+    counts: dict[str, int | None] = {}
+    for token in re.split(r"[|,]", text):
+        token = token.strip()
+        if not token:
+            continue
+        if "thunderbolt" in token.casefold():
+            match = re.match(r"(\d+)\s*x\s*", token, re.I)
+            counts["usb-c"] = int(match[1]) if match else None
+            continue
+        if token.casefold() == "dp":
+            counts["displayport"] = None
+            continue
+        match = _VIDEO.fullmatch(token)
+        if match:
+            counts[_kind_key(match["kind"])] = int(match["count"]) if match["count"] else None
+            continue
+        if _USB_VIDEO.fullmatch(token):
+            match = re.match(r"(\d+)\s*x\s*", token, re.I)
+            counts["usb-c"] = int(match[1]) if match else None
+            continue
+        if re.fullmatch(r"usb[ -](?:type[ -])?c", token, re.I):
+            counts["usb-c"] = None
+            continue
+        return None
+    return counts or None
+
+
 def same_port_list(field: str, left: str, right: str) -> bool:
     """Reorder complete lists while retaining counts, speeds and port roles."""
     def canonical(part: str) -> str | None:
@@ -188,6 +222,37 @@ def compatible_board_storage(left, right) -> bool:
             if shared & {"bus", "form"} and all(source[key] == target[key] for key in shared):
                 matches.append(index)
         if len(matches) != 1 or matches[0] in used:
+            return False
+        used.add(matches[0])
+    return True
+
+
+def board_storage_subset(left, right) -> bool:
+    """Every entry of the shorter storage list pairs uniquely into the longer."""
+    if not isinstance(left, list) or not isinstance(right, list) or not left or not right:
+        return False
+    small, large = (left, right) if len(left) <= len(right) else (right, left)
+
+    def norm(value) -> str:
+        return " ".join(str(value).casefold().split())
+
+    small_links = [_storage_link(token) if isinstance(token, str) else None for token in small]
+    large_links = [_storage_link(token) if isinstance(token, str) else None for token in large]
+    used: set[int] = set()
+    for index, source in enumerate(small_links):
+        matches = []
+        for target_index, target in enumerate(large_links):
+            if target_index in used:
+                continue
+            if norm(small[index]) == norm(large[target_index]):
+                matches.append(target_index)
+                continue
+            if source is None or target is None:
+                continue
+            shared = source.keys() & target.keys()
+            if shared & {"bus", "form"} and all(source[key] == target[key] for key in shared):
+                matches.append(target_index)
+        if len(matches) != 1:
             return False
         used.add(matches[0])
     return True

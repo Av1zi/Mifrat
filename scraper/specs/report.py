@@ -19,8 +19,9 @@ import re
 from . import schema
 from .merge import (TIER_CATALOG, TIER_MANUFACTURER, TIER_REFERENCE, TIER_TITLE,
                     TIER_VENDOR, same_value)
-from .ports import (compatible_board_storage, compatible_storage_description, includes_usb_facets,
-                    same_port_list, usb_facets_compatible, video_port_kinds)
+from .ports import (board_storage_subset, compatible_board_storage,
+                    compatible_storage_description, includes_usb_facets, same_port_list,
+                    usb_facets_compatible, video_port_counts, video_port_kinds)
 from .resolution import CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution, fan_resolution
 from .values import looks_like_part_number
 
@@ -340,8 +341,24 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         if (arch_a or arch_b) and not (cells_a and cells_b and cells_a.isdisjoint(cells_b)):
             return "compatible_nand"
         return None
-    if category == "motherboard" and field == "storage_interface" and compatible_board_storage(kept, dropped):
+    if category == "motherboard" and field == "storage_interface" and (
+            compatible_board_storage(kept, dropped) or board_storage_subset(kept, dropped)):
         return "compatible_storage"
+    if field == "sockets" and isinstance(kept, list) and isinstance(dropped, list):
+        def socket_set(values) -> set[str]:
+            out: set[str] = set()
+            for value in values:
+                token = str(value).strip().casefold()
+                if token == "lga115x":
+                    out.update({"lga1150", "lga1151", "lga1155", "lga1156"})
+                elif token:
+                    out.add(token)
+            return out
+
+        kept_sockets, dropped_sockets = socket_set(kept), socket_set(dropped)
+        if kept_sockets and dropped_sockets and (
+                kept_sockets <= dropped_sockets or dropped_sockets <= kept_sockets):
+            return "compatible_sockets"
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
     if category == "storage" and field in {"interface", "form_factor"}:
@@ -588,6 +605,7 @@ def _exclusive_primary_source(category: str, field: str | None, kept: dict, riva
 
 def _video_kinds(value: str, *, presence_only: bool = False) -> set[str]:
     """Connector kinds with VGA/D-Sub and the DVI variants folded together."""
+    value = re.sub(r"(?<![\w-])DP(?![\w-])", "DisplayPort", value.replace(",", "|"))
     if presence_only:
         value = re.sub(r"\s*\((?:with\s+|supports?\s+)?display\s*port[^)]*\)", "", value, flags=re.I)
         value = re.sub(r"thunderbolt(?:\s*\d)?(?:\s*\(type-c\))?", "USB Type-C", value, flags=re.I)
@@ -614,6 +632,15 @@ def _compatible_video_scope(kept: dict, dropped: dict) -> bool:
                             scoped_value.strip(), re.I):
                 return True
     return False
+
+
+def _cpu_support_partial(partial: str, fuller: str) -> bool:
+    def tokens(value: str) -> set[str]:
+        return {re.sub(r"(\d+)g$", r"\1", token)
+                for token in re.findall(r"[a-z0-9]+", value.casefold())} - {"series"}
+
+    partial_tokens = tokens(partial)
+    return "ryzen" in partial_tokens and partial_tokens <= tokens(fuller)
 
 
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
@@ -648,12 +675,25 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             # CPU in different identifier systems; identity already decided
             # the grouping, so both codes stay as audit evidence.
             return "listing_identifiers"
+    if (category == "motherboard" and field == "cpu_support" and not review_required
+            and isinstance(final_value, str) and isinstance(dropped.get("value"), str)
+            and _cpu_support_partial(final_value, dropped["value"])
+            and _cpu_support_partial(str(kept.get("value") or ""), dropped["value"])):
+        # A derived chipset-table value and a vendor partial entry both sit
+        # inside the fuller vendor support list; neither contradicts it.
+        return "compatible_cpu_support"
     if (review_required or final_value is None or final_source != kept.get("tier")
             or not same_value(final_value, kept.get("value"), field=field)):
         return None
 
     if reason := _compatible_description(category, field, final_value, dropped.get("value")):
         return reason
+    if category == "gpu" and field == "manufacturer":
+        chip = str((specs or {}).get("chip_manufacturer") or "").casefold()
+        makers = {str(final_value).casefold(), str(dropped.get("value") or "").casefold()}
+        if chip and chip in makers and len(makers) == 2:
+            # Chip maker beside board maker names the same card's two roles.
+            return "compatible_manufacturer"
     if field == "integrated_graphics" and dropped.get("source") == "ivory:cut-label":
         maker = str((specs or {}).get("manufacturer") or "").casefold()
         value = str(dropped.get("value") or "").casefold()
@@ -721,6 +761,19 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             facet_kinds = _video_kinds(observed, presence_only=True)
             if facet_kinds and facet_kinds <= _video_kinds(final_value):
                 return "compatible_filter"
+
+    if (category == "motherboard" and field == "onboard_video"
+            and dropped.get("source") != "ivory:cut-label"
+            and isinstance(final_value, str)):
+        kept_counts = video_port_counts(final_value)
+        dropped_counts = video_port_counts(str(dropped.get("value") or ""))
+        if kept_counts and dropped_counts:
+            kept_kinds, dropped_kinds = set(kept_counts), set(dropped_counts)
+            if kept_kinds <= dropped_kinds or dropped_kinds <= kept_kinds:
+                if all(kept_counts[kind] is None or dropped_counts[kind] is None
+                       or kept_counts[kind] == dropped_counts[kind]
+                       for kind in kept_kinds & dropped_kinds):
+                    return "compatible_video_scope"
 
     rank, losing_rank = kept.get("rank"), dropped.get("rank")
     if (conflict.get("kind") != "cross_tier" or not isinstance(rank, (int, float))
