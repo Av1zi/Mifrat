@@ -44,6 +44,9 @@
     ],
     "model:storage:wd60efpx-6000gb-sata": [
       "ivory:75806"
+    ],
+    "model:gpu:6000-96g-blackwell-pro-rtx-server": [
+      "tms:900-2G153-0000-000"
     ]
   },
   "products": {
@@ -553,6 +556,9 @@
     },
     "cpu:amd:ryzen-9-9950x3d": {
       "integrated_graphics": "AMD Radeon Graphics"
+    },
+    "model:gpu:6000-96g-blackwell-pro-rtx-server": {
+      "memory_type": "GDDR7"
     }
   }
 }
