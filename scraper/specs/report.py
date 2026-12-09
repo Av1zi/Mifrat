@@ -18,7 +18,8 @@ import re
 
 from . import schema
 from .merge import TIER_CATALOG, TIER_MANUFACTURER, TIER_VENDOR, same_value
-from .ports import compatible_storage_description, includes_usb_facets, same_port_list, video_port_kinds
+from .ports import (compatible_board_storage, compatible_storage_description, includes_usb_facets,
+                    same_port_list, video_port_kinds)
 from .resolution import CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution, fan_resolution
 from .values import looks_like_part_number
 
@@ -285,6 +286,22 @@ _INTEL_GRAPHICS = re.compile(r"intel(?:\s+(hd|uhd|iris(?:\s+xe)?|xe)(?:\s+graphi
 _MEMORY_MODEL_DETAIL = re.compile(
     r"(.+?)\s+(\d{1,2})\s*[x×]\s*(\d{1,3})\s*gb\s+(\d{4,5})(?:\s*(?:mhz|mt/s))?"
     r"\s+cl\s*(\d{1,3})(?:\s+(?:xmp|expo)(?:\s+\d(?:\.\d)?)?)?", re.I)
+_CASE_BOARD_SIZE = frozenset({"atx", "e-atx", "micro atx", "mini itx", "mini-itx", "xl-atx", "flex atx"})
+_CASE_ENCLOSURE = frozenset({"mini tower", "small tower", "mid tower", "full tower", "super tower", "rackmount"})
+_LAN_NAMES = re.compile(r"(?:realtek(?:®)?|intel)\s+(rtl\d+[a-z0-9]*|i\d{3}[a-z0-9-]*)", re.I)
+_LAN_MEASURED = re.compile(
+    r"(?:(?:realtek(?:®)?|intel)\s+)?(?:(rtl\d+[a-z0-9]*|i\d{3}[a-z0-9-]*)\s+)?"
+    r"(?:lan\s+)?(?:(1|2\.5|5|10)\s*(?:gb/s|gbps|gbe|gb|gigabit)|(gigabit))(?:\s+(?:lan|ethernet))?", re.I)
+
+
+def _compatible_wired_network(left: str, right: str) -> bool:
+    left, right = left.strip().casefold(), right.strip().casefold()
+    for summary, explicit in ((left, right), (right, left)):
+        if summary in {"yes", "ethernet"} and (_LAN_NAMES.fullmatch(explicit) or _LAN_MEASURED.fullmatch(explicit)):
+            return True
+    first, second = _LAN_MEASURED.fullmatch(left), _LAN_MEASURED.fullmatch(right)
+    return bool(first and second and (first[2] or "1") == (second[2] or "1")
+                and (not first[1] or not second[1] or first[1] == second[1]))
 
 
 def _compatible_graphics(kept: str, dropped: str) -> bool:
@@ -296,6 +313,8 @@ def _compatible_graphics(kept: str, dropped: str) -> bool:
 
 
 def _compatible_description(category: str, field: str | None, kept, dropped) -> str | None:
+    if category == "motherboard" and field == "storage_interface" and compatible_board_storage(kept, dropped):
+        return "compatible_storage"
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
     if category == "storage" and field in {"interface", "form_factor"}:
@@ -307,6 +326,13 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
             return "compatible_bios"
     if category == "cpu" and field == "integrated_graphics" and _compatible_graphics(kept, dropped):
         return "compatible_graphics"
+    if category == "motherboard" and field == "ethernet" and _compatible_wired_network(kept, dropped):
+        return "compatible_ethernet"
+    if category == "case" and field == "type":
+        left, right = kept.casefold().strip(), dropped.casefold().strip()
+        if ((left in _CASE_BOARD_SIZE and right in _CASE_ENCLOSURE)
+                or (right in _CASE_BOARD_SIZE and left in _CASE_ENCLOSURE)):
+            return "compatible_case_roles"
     return None
 
 

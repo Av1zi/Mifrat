@@ -100,6 +100,19 @@ or a documented additional connector remain open.
   from the Tray listings. Box is supported by its title and
   `100-100000719WOF`; Tray by the other titles and `100-000000719`. The split
   can close automatically only when both sides have this direct agreement.
+  TMS puts its exact AMD ordering number in the SKU cell; the parser accepts
+  that exact maker number and continues to refuse a retailer's C-code.
+
+### Case size, motherboard storage, and wired networking
+
+“Mini Tower” is an enclosure type; “ATX” is a supported motherboard format.
+Those claims can coexist, whereas “Mini Tower” and “Full Tower” compete.
+A motherboard storage list may contain the whole rear I/O table; discard
+clearly unrelated USB, display and network entries when the same row gives
+an internal interface. Compare storage lists only when their entries pair
+unambiguously; a different bus or a missing interface stays visible.
+“Realtek 2.5Gb Ethernet” and “LAN 2.5 Gb/s” state the same rate. An exact
+different speed or a different explicitly identified controller still conflicts.
 
 ## Replay evidence
 

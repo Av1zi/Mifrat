@@ -899,6 +899,13 @@ class QaPreventionTests(unittest.TestCase):
             ("cpu", "integrated_graphics", "Radeon 740M", "Radeon 760M", None),
             ("cpu", "integrated_graphics", "Radeon", "Intel Graphics", None),
             ("cpu", "integrated_graphics", "No", "Intel Graphics", None),
+            ("case", "type", "Mini Tower", "ATX", "compatible_case_roles"),
+            ("case", "type", "Mini Tower", "Full Tower", None),
+            ("motherboard", "ethernet", "LAN 2.5 Gb/s", "Realtek 2.5Gb Ethernet", "compatible_ethernet"),
+            ("motherboard", "ethernet", "Gigabit Ethernet", "Yes", "compatible_ethernet"),
+            ("motherboard", "ethernet", "LAN 2.5 Gb/s", "Realtek 1Gb Ethernet", None),
+            ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA III", "M.2"], "compatible_storage"),
+            ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["M.2 SATA", "SATA3"], None),
         )
         for category, field, kept, dropped, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):
@@ -975,7 +982,13 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(_confirmed_cpu_packaging([boxed]), "boxed")
         self.assertEqual(_confirmed_cpu_packaging([tray]), "tray")
         self.assertIsNone(_confirmed_cpu_packaging([tray | {"mpn": "C9950X3DT"}]))
+        self.assertEqual(_confirmed_cpu_packaging([tray | {"mpn": None, "vendor_sku": "100-000000719"}]), "tray")
+        self.assertIsNone(_confirmed_cpu_packaging([tray | {"vendor_sku": "100-100000719WOF"}]))
         self.assertIsNone(_confirmed_cpu_packaging([boxed, tray]))
+
+    def test_mixed_board_storage_row_keeps_only_internal_interfaces(self):
+        facts = parse_detail_specs("motherboard", {"ממשק אחסון": "USB4 | HDMI | SATA 6Gb/s | M.2 PCIe"})
+        self.assertEqual(facts["storage_interface"][0].value, ["SATA 6Gb/s", "M.2 PCIe"])
 
     def test_exclusive_maker_spec_can_settle_identical_retail_sku_claims(self):
         category, field = "case", "color"

@@ -95,6 +95,10 @@ def _emit(facts: dict, category: str, name: str, value, source: str,
         typed = [port for port in typed if port.casefold() != "rgb controller"]
         if not typed:
             return
+    if name == "storage_interface" and category == "motherboard" and source == SOURCE_DETAIL and isinstance(typed, list):
+        # Validate the original claim when no internal interface survives, so
+        # a wrongly marked I/O row is still visible as rejected evidence.
+        typed = ports.internal_storage_ports(typed)
     add_fact(facts, name, Fact(value=typed, tier=TIER_VENDOR, source=source,
                                confidence=confidence, evidence=evidence))
 

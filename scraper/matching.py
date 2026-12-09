@@ -2266,7 +2266,9 @@ def _confirmed_cpu_packaging(members: list[dict]) -> str | None:
     if len(stated) != 1:
         return None
     packaging = next(iter(stated))
-    if packaging and all(part_number_packaging(member.get("mpn")) == packaging for member in members):
+    if packaging and all({kind for key in ("mpn", "vendor_sku")
+                          if (kind := part_number_packaging(member.get(key)))} == {packaging}
+                         for member in members):
         return packaging
     return None
 

@@ -96,6 +96,14 @@ def has_board_storage_interface(text: str) -> bool:
     return not _PERIPHERAL.search(text)
 
 
+def internal_storage_ports(entries: list[str]) -> list[str]:
+    """A mixed system I/O table does not make USB, display or LAN internal storage."""
+    internal = [entry for entry in entries if not _PERIPHERAL.search(entry)]
+    if any(_INTERNAL_STORAGE.search(entry) or _storage_link(entry) for entry in internal):
+        return internal
+    return entries
+
+
 def gpu_bus(text: str) -> str | None:
     host, card = _HOST.search(text), _CARD.search(text)
     if host and card:
@@ -160,6 +168,29 @@ def compatible_storage_description(field: str, left: str, right: str) -> bool:
         return not m2_left[1] or not m2_right[1] or m2_left[1] == m2_right[1]
     inch_left, inch_right = _INCH_FORM.fullmatch(left), _INCH_FORM.fullmatch(right)
     return bool(inch_left and inch_right and inch_left[1] == inch_right[1])
+
+
+def compatible_board_storage(left, right) -> bool:
+    """Compare full lists of named interface roles without hiding missing entries."""
+    if not isinstance(left, list) or not isinstance(right, list) or not left or len(left) != len(right):
+        return False
+    first = [_storage_link(token) if isinstance(token, str) else None for token in left]
+    second = [_storage_link(token) if isinstance(token, str) else None for token in right]
+    used: set[int] = set()
+    for source in first:
+        if source is None:
+            return False
+        matches = []
+        for index, target in enumerate(second):
+            if target is None:
+                continue
+            shared = source.keys() & target.keys()
+            if shared & {"bus", "form"} and all(source[key] == target[key] for key in shared):
+                matches.append(index)
+        if len(matches) != 1 or matches[0] in used:
+            return False
+        used.add(matches[0])
+    return True
 
 
 _USB_FACET = re.compile(
