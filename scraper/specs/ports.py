@@ -152,13 +152,31 @@ _NVME = re.compile(r"\bnvme(?:\s+(\d\.\d[a-z]?))?\b", re.I)
 _STORAGE_PCIE = re.compile(
     r"pci(?:[ -]?e|\s+express)(?:\s*(?:gen\s*)?([1-7])(?:\.0)?)?"
     r"(?:\s+(single port))?(?:\s*x(1|2|4|8|16)(?:\s+lanes?)?)?", re.I)
-_STORAGE_SATA = re.compile(r"sata\s*(iii|ii|i|[1-3]|6\s*gb(?:ps|/s))?", re.I)
+_STORAGE_SATA = re.compile(r"sata\s*(?:(iii|ii|i|[1-3])\s*)?(6(?:\.0)?\s*gb(?:ps|/s))?", re.I)
 
 
 def _storage_link(value: str) -> dict[str, str] | None:
     """Parse only complete, single-interface descriptions; refuse leftovers."""
-    text = " ".join(re.sub(r"[,:()/]", " ",
-                          value.casefold().replace("×", "x").replace("gb/s", "gbps")).split())
+    base = " ".join(re.sub(r"[,:()/]", " ",
+                           value.casefold().replace("×", "x").replace("gb/s", "gbps")
+                           .replace("serial ata", "sata")).split())
+    if re.fullmatch(r"u\.?2", base):
+        return {"form": "u.2"}
+    if re.fullmatch(r"u\.?3", base):
+        return {"form": "u.3"}
+    variants = [base,
+                re.sub(r"\([^)]*\)", " ", base),
+                re.sub(r"\b(?:1\.8|2\.5|3\.5)\s*(?:inch|in|\"|”|’)?\b", " ", base),
+                re.sub(r"\b(?:1\.8|2\.5|3\.5)\s*(?:inch|in|\"|”|’)?\b", " ",
+                       re.sub(r"\([^)]*\)", " ", base))]
+    for text in variants:
+        parsed = _storage_link_text(" ".join(text.split()))
+        if parsed is not None:
+            return parsed
+    return None
+
+
+def _storage_link_text(text: str) -> dict[str, str] | None:
     facts: dict[str, str] = {}
     form = _M2_FORM.search(text)
     if form is not None:
@@ -186,8 +204,8 @@ def _storage_link(value: str) -> dict[str, str] | None:
         if sata[1]:
             version = sata[1]
             facts["generation"] = {"i": "1", "ii": "2", "iii": "3"}.get(version, version[0])
-            if version.startswith("6"):
-                facts["generation"] = "3"
+        elif sata[2]:
+            facts["generation"] = "3"
         return facts
     return None
 

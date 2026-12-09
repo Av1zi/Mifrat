@@ -178,7 +178,21 @@ maker code’s characters in order (“B650GAMXAX” inside
 “GB650GAMINGXAXV2”); a code that is not an in-order abbreviation stays open.
 Storage interface rows written with parentheses or slashes (“NVMe (PCIe
 Gen 3 x4)”, “PCIe Gen5 ×4 / NVMe”) parse to the same bus/generation/lane
-facts as the plain spellings.
+facts as the plain spellings. Wired-network rows compare by their parsed
+chip core and speed class: a parenthesised multi-rate list, a leading port
+count, a bare “2.5G” suffix, or the same chip named “8111HN” beside
+“RTL8111H Gigabit” describe one NIC; a presence row (“Ethernet”) beside a
+measured row on another listing is a partial claim. Lighting token lists
+compare by inclusion (“ARGB | LCD” beside “ARGB”); RGB beside ARGB also
+closes for be quiet! cases, whose fans are sold as ARGB while syndicated
+catalogues write RGB. Fan-mount lists compare per size: a shorter mount
+list inside a longer one states part of the same mounts. A reference
+form-factor value outranks vendor and catalogue rivals (a manufacturer
+rival still stays a fight), and weak title fragments never compete on form
+factor. A single title-derived colour inside a factual two-tone finish is
+a partial colour claim; two factual finishes that differ stay open. A
+memory-bus width (“192-bit”) written into a GPU interface column is not a
+bus claim. U.2/U.3 are NVMe form factors, not rival interfaces.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.

@@ -474,6 +474,7 @@ function acts(c){
     compatible_model:'Drive model names that abbreviate the same printed name',
     compatible_sockets:'Socket support lists that state part of the same support',
     compatible_expansion:'Expansion slot lists that state part of the same slots',
+    compatible_color:'A title-derived single colour inside the fuller finish',
     listing_identifiers:'Retailer and maker codes for the same grouped CPU',
     compatible_nand:'NAND architecture described with or without its cell type',
     compatible_manufacturer:'Same maker under an alias or fuller brand name',

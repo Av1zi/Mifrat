@@ -951,6 +951,18 @@ class QaPreventionTests(unittest.TestCase):
             ("motherboard", "ethernet", "Gigabit Ethernet", "Yes", "compatible_ethernet"),
             ("motherboard", "ethernet", "LAN 1 Gb/s", "REALTEK 8111M LAN (10/100/1000Mbit)", "compatible_ethernet"),
             ("motherboard", "ethernet", "LAN 2.5 Gb/s", "Realtek 1Gb Ethernet", None),
+            ("motherboard", "ethernet", "1x Realtek 2.5GbE LAN (2.5 Gbps/1 Gbps/100 Mbps)", "LAN 2.5 Gb/s",
+             "compatible_ethernet"),
+            ("motherboard", "ethernet", "Realtek RTL8125D 2.5G Ethernet", "LAN 2.5 Gb/s",
+             "compatible_ethernet"),
+            ("motherboard", "ethernet", "Realtek 8111HN", "Realtek RTL8111H Gigabit LAN",
+             "compatible_ethernet"),
+            ("case", "lighting", "ARGB | LCD", "ARGB", "compatible_lighting"),
+            ("case", "fan_top", "3 x 120 mm", "3 x 120 mm, 2 x 140 mm", "compatible_filter"),
+            ("case", "fan_front", "2 x 120 mm RGB", "2 x 120 mm", "compatible_filter"),
+            ("storage", "interface", "Serial ATA III", "SATA 6.0 Gb/s", "compatible_storage"),
+            ("storage", "interface", "U.2", "NVMe", "compatible_storage"),
+            ("storage", "interface", "SATA 6.0 Gb/s", "2.5in SATA III (6Gb/s)", "compatible_storage"),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA III", "M.2"], "compatible_storage"),
             ("motherboard", "storage_interface", ["SATA 6Gb/s"], ["M.2 PCIe", "SATA3"], "compatible_storage"),
             ("cooler_air", "sockets", ["LGA115X", "LGA1200", "LGA1700", "LGA1851", "AM5", "AM4"],
@@ -1234,6 +1246,46 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(board_pn_report("GB650GAMINGXAXV2", "B650GAMXAX"),
                          "part_number_spelling")
         self.assertIsNone(board_pn_report("GB650GAMINGXAXV2", "B650MDS3H"))
+
+        def simple_report(category, field, specs, sources, kept_fact, dropped_fact):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category=category, specs=specs, sources=sources,
+                conflicts=[{"field": field, "kind": "cross_tier",
+                            "kept": kept_fact, "dropped": dropped_fact}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(simple_report(
+            "gpu", "interface", {"interface": "PCIe 5.0 x16"}, {"interface": "catalog"},
+            {"value": "PCIe 5.0 x16", "tier": "catalog", "rank": 0.75, "source": "catalog:icecat:asus"},
+            {"value": "192-bit", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
+            "compatible_filter")
+        self.assertEqual(simple_report(
+            "motherboard", "form_factor", {"form_factor": "Micro-ATX"}, {"form_factor": "reference"},
+            {"value": "Micro-ATX", "tier": "reference", "rank": 0, "source": "reference:pcpartdb"},
+            {"value": "ATX", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
+            "ranked_source")
+        self.assertIsNone(simple_report(
+            "motherboard", "form_factor", {"form_factor": "Micro-ATX"}, {"form_factor": "reference"},
+            {"value": "Micro-ATX", "tier": "reference", "rank": 0, "source": "reference:pcpartdb"},
+            {"value": "ATX", "tier": "manufacturer", "rank": 0.5, "source": "manufacturer:asus"}))
+        self.assertEqual(simple_report(
+            "motherboard", "color", {"color": "Black / Silver"}, {"color": "reference"},
+            {"value": "Black / Silver", "tier": "reference", "rank": 0, "source": "reference:pcpartdb"},
+            {"value": "Black", "tier": "vendor", "rank": 1, "source": "matching:computed",
+             "listing_key": "1pc:31"}),
+            "compatible_color")
+        self.assertIsNone(simple_report(
+            "motherboard", "color", {"color": "Black / Silver"}, {"color": "reference"},
+            {"value": "Black / Silver", "tier": "reference", "rank": 0, "source": "reference:pcpartdb"},
+            {"value": "Black", "tier": "vendor", "rank": 1, "source": "vendor:detail"}))
+        self.assertEqual(simple_report(
+            "case", "lighting", {"lighting": "RGB", "manufacturer": "be quiet!"},
+            {"lighting": "catalog"},
+            {"value": "RGB", "tier": "catalog", "rank": 0.75, "source": "catalog:icecat:be quiet!"},
+            {"value": "ARGB", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
+            "compatible_lighting")
 
     def test_exact_key_clearance_accepts_the_schema_unit(self):
         evidence = {"match_method": "exact_key", "matched_key": "B4X", "sku_keys": ["B4X"],

@@ -293,21 +293,41 @@ _CASE_ENCLOSURE = frozenset({"mini tower", "small tower", "mid tower", "full tow
 _LAN_NAMES = re.compile(r"(?:realtek(?:®)?|intel)\s+((?:rtl)?\d{4}[a-z0-9]*|i\d{3}[a-z0-9-]*)", re.I)
 _LAN_MEASURED = re.compile(
     r"(?:(?:realtek(?:®)?|intel)\s+)?(?:((?:rtl)?\d{4}[a-z0-9]*|i\d{3}[a-z0-9-]*)\s+)?"
-    r"(?:lan\s+)?(?:(1|2\.5|5|10)\s*(?:gb/s|gbps|gbe|gb|gigabit)|(gigabit))(?:\s+(?:lan|ethernet))?", re.I)
+    r"(?:lan\s+)?(?:(1|2\.5|5|10)\s*(?:gb/s|gbps|gbe|gb|g(?![a-z])|gigabit)|(gigabit))(?:\s+(?:lan|ethernet))?", re.I)
 
 
 def _compatible_wired_network(left: str, right: str) -> bool:
     def normalize(value: str) -> str:
-        return re.sub(r"\(?\b(?:10\s*/\s*)?100\s*/\s*1000\s*mb(?:it)?\b\)?", "1 Gb/s",
+        text = re.sub(r"\(?\b(?:10\s*/\s*)?100\s*/\s*1000\s*mb(?:it)?\b\)?", "1 Gb/s",
                       value.strip().casefold()).strip()
+        text = re.sub(r"\([^)]*\)", "", text)
+        return re.sub(r"^\d+\s*x\s*", "", text).strip()
 
     left, right = normalize(left), normalize(right)
     for summary, explicit in ((left, right), (right, left)):
         if summary in {"yes", "ethernet"} and (_LAN_NAMES.fullmatch(explicit) or _LAN_MEASURED.fullmatch(explicit)):
             return True
-    first, second = _LAN_MEASURED.fullmatch(left), _LAN_MEASURED.fullmatch(right)
-    return bool(first and second and (first[2] or "1") == (second[2] or "1")
-                and (not first[1] or not second[1] or first[1] == second[1]))
+        if summary in {"yes", "ethernet"} and any(word in explicit for word in
+                                                  ("ethernet", "gbe", "gbps", "gb/s", "gigabit")):
+            return True
+    def chip_core(name: str) -> str:
+        return re.sub(r"\D", "", name) or name.casefold()
+
+    def parse(value: str):
+        measured = _LAN_MEASURED.fullmatch(value)
+        if measured:
+            return measured[1], measured[2] or ("1" if measured[3] else None)
+        chip = _LAN_NAMES.fullmatch(value)
+        return (chip[1], None) if chip else (None, None)
+
+    left_chip, left_speed = parse(left)
+    right_chip, right_speed = parse(right)
+    if (left_chip or left_speed) and (right_chip or right_speed):
+        speeds_ok = not left_speed or not right_speed or left_speed == right_speed
+        chips_ok = (not left_chip or not right_chip or left_chip == right_chip
+                    or chip_core(left_chip) == chip_core(right_chip))
+        return speeds_ok and chips_ok
+    return False
 
 
 def _compatible_graphics(kept: str, dropped: str) -> bool:
@@ -382,6 +402,30 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         return "compatible_ethernet"
     if field in {"usb_ports", "front_usb"} and usb_facets_compatible(kept, dropped):
         return "compatible_usb"
+    if field in {"lighting", "led"}:
+        def light_tokens(value: str) -> set[str]:
+            return {token.strip().casefold() for token in value.split("|") if token.strip()}
+
+        kept_tokens, dropped_tokens = light_tokens(kept), light_tokens(dropped)
+        allowed = {"rgb", "argb", "lcd", "led"}
+        if (kept_tokens and dropped_tokens and kept_tokens <= allowed
+                and dropped_tokens <= allowed
+                and (kept_tokens <= dropped_tokens or dropped_tokens <= kept_tokens)):
+            return "compatible_lighting"
+    if field in {"fan_top", "fan_front", "fan_rear"}:
+        def mounts(value: str) -> dict[int, int]:
+            found: dict[int, int] = {}
+            for match in re.finditer(r"(\d+)\s*x\s*(\d+)\s*mm", value.casefold()):
+                size = int(match[2])
+                found[size] = found.get(size, 0) + int(match[1])
+            return found
+
+        kept_mounts, dropped_mounts = mounts(kept), mounts(dropped)
+        sizes = set(kept_mounts) | set(dropped_mounts)
+        if kept_mounts and dropped_mounts and (
+                all(kept_mounts.get(size, 0) <= dropped_mounts.get(size, 0) for size in sizes)
+                or all(dropped_mounts.get(size, 0) <= kept_mounts.get(size, 0) for size in sizes)):
+            return "compatible_filter"
     if field == "expansion_slots":
         def slot_tokens(value: str) -> set[str]:
             return {" ".join(token.casefold().split())
@@ -748,6 +792,9 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             # CPU in different identifier systems; identity already decided
             # the grouping, so both codes stay as audit evidence.
             return "listing_identifiers"
+    if (field == "form_factor" and not review_required
+            and str(dropped.get("source") or "").startswith("weak:")):
+        return "ranked_source"
     if (category == "motherboard" and field == "cpu_support" and not review_required
             and isinstance(final_value, str) and isinstance(dropped.get("value"), str)
             and _cpu_support_partial(final_value, dropped["value"])
@@ -767,12 +814,26 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         if chip and chip in makers and len(makers) == 2:
             # Chip maker beside board maker names the same card's two roles.
             return "compatible_manufacturer"
-    if (category == "case_fan" and field == "led"
-            and str((specs or {}).get("manufacturer") or "").casefold() == "corsair"
+    if (field in {"lighting", "led"}
+            and str((specs or {}).get("manufacturer") or "").casefold() in {"corsair", "be quiet!"}
             and {str(final_value).casefold(), str(dropped.get("value") or "").casefold()}
             == {"rgb", "argb"}):
-        # Corsair sells these addressable fans under its own plain RGB name.
+        # These makers sell addressable fans under their own plain RGB name.
         return "compatible_lighting"
+    if field == "color" and isinstance(final_value, str) and isinstance(dropped.get("value"), str):
+        kept_colours = {token.strip().casefold() for token in final_value.split("/")}
+        dropped_colours = {token.strip().casefold() for token in dropped["value"].split("/")}
+        def derived_fact(fact: dict) -> bool:
+            return str(fact.get("source") or "").startswith(("title", "matching:computed"))
+
+        if (kept_colours and dropped_colours
+                and (kept_colours <= dropped_colours or dropped_colours <= kept_colours)
+                and (derived_fact(kept) or derived_fact(dropped))):
+            return "compatible_color"
+    if field == "interface" and re.fullmatch(
+            r"\d{2,3}-bit", str(dropped.get("value") or "").strip(), re.I):
+        # A memory-bus width written into the interface column is no bus claim.
+        return "compatible_filter"
     if field == "integrated_graphics" and dropped.get("source") == "ivory:cut-label":
         maker = str((specs or {}).get("manufacturer") or "").casefold()
         value = str(dropped.get("value") or "").casefold()
@@ -867,6 +928,8 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
     if rank == TIER_REFERENCE and losing_rank >= TIER_TITLE:
         # A reference value already outranks title fragments and weak
         # inferences; a manufacturer rival below vendor tier stays a fight.
+        return "ranked_source"
+    if rank == TIER_REFERENCE and field == "form_factor" and losing_rank > TIER_MANUFACTURER:
         return "ranked_source"
     if rank not in {TIER_MANUFACTURER, TIER_CATALOG}:
         return None
