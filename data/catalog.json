@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:53:07.935284+00:00",
+  "generated_at": "2026-12-09T17:11:14.938658+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1490497,7 +1490497,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "dabd21f34e1345e25cd9f9b062606c02377f1559",
+  "source_revision": "45d22ca5298293196cf941d8add7a87ee738839f",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1490660,18 +1490660,6 @@
       "side_panel"
     ],
     [
-      "model:case:1x120mm-2x140mm-black-case-fans-infinity-mini-rgb-tower-v150-vector-black",
-      "manufacturer"
-    ],
-    [
-      "model:case:205-lancool-white",
-      "manufacturer"
-    ],
-    [
-      "model:case:206-case-lancool-black",
-      "manufacturer"
-    ],
-    [
       "model:case:206-case-lancool-black",
       "side_panel"
     ],
@@ -1490682,10 +1490670,6 @@
     [
       "model:case:207-digital-lancool-black",
       "front_usb"
-    ],
-    [
-      "model:case:207-digital-lancool-black",
-      "manufacturer"
     ],
     [
       "model:case:207-digital-lancool-black",
@@ -1490733,19 +1490717,7 @@
     ],
     [
       "model:case:217-case-mid-tower-black",
-      "manufacturer"
-    ],
-    [
-      "model:case:217-case-mid-tower-black",
       "mb_form_factors"
-    ],
-    [
-      "model:case:217-infinity-lancool-black",
-      "manufacturer"
-    ],
-    [
-      "model:case:217-infinity-lancool-white",
-      "manufacturer"
     ],
     [
       "model:case:2800x-r-rs-black",
@@ -1491004,24 +1490976,8 @@
       "type"
     ],
     [
-      "model:case:argb-black-p1-black",
-      "manufacturer"
-    ],
-    [
-      "model:case:argb-g2-black",
-      "manufacturer"
-    ],
-    [
-      "model:case:argb-hatlen-black",
-      "manufacturer"
-    ],
-    [
       "model:case:argb-omnyx-white",
       "front_usb"
-    ],
-    [
-      "model:case:argb-p1-white-white",
-      "manufacturer"
     ],
     [
       "model:case:black-d200-black",
@@ -1491134,10 +1491090,6 @@
     [
       "model:case:coolermaster-masterbox-nr200",
       "max_cooler_height_mm"
-    ],
-    [
-      "model:case:cs-cw-ivharw-white",
-      "manufacturer"
     ],
     [
       "model:case:cs-ww-y70tti-white",
@@ -1491448,10 +1491400,6 @@
       "led"
     ],
     [
-      "model:case_fan:gt120-kit-white-120mm-3-rgb-white",
-      "manufacturer"
-    ],
-    [
       "model:case_fan:icue-link-rgb-rx120-120mm-1-rgb-black",
       "led"
     ],
@@ -1491514,10 +1491462,6 @@
     [
       "model:cooler_air:140-phantom-spirit-white-157mm-120mm-white",
       "sockets"
-    ],
-    [
-      "model:cooler_air:1700-1851-a4-77mm-90mm-black",
-      "manufacturer"
     ],
     [
       "model:cooler_air:1700-1851-a4-77mm-90mm-black",
@@ -1491584,22 +1491528,6 @@
       "sockets"
     ],
     [
-      "model:cooler_air:argb-display-x220-154mm-120mm-black",
-      "manufacturer"
-    ],
-    [
-      "model:cooler_air:argb-display-x220-154mm-120mm-white",
-      "manufacturer"
-    ],
-    [
-      "model:cooler_air:b-ivg-x150-154mm-120mm-black",
-      "manufacturer"
-    ],
-    [
-      "model:cooler_air:b-ivg-x150-154mm-120mm-white",
-      "manufacturer"
-    ],
-    [
       "model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm",
       "sockets"
     ],
@@ -1491658,14 +1491586,6 @@
     [
       "model:cooler_air:d15-g2-nh-170mm-140mm-brown",
       "tdp_w"
-    ],
-    [
-      "model:cooler_air:k100-154mm-120mm-black",
-      "manufacturer"
-    ],
-    [
-      "model:cooler_air:k100-154mm-120mm-white",
-      "manufacturer"
     ],
     [
       "model:cpu:250kf",
@@ -1493852,22 +1493772,6 @@
       "efficiency"
     ],
     [
-      "model:psu:1000w-gm-vita-1000w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:1000w-gm-vita-white-1000w-full-white",
-      "model"
-    ],
-    [
-      "model:psu:1200w-gm-mega-1200w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:1200w-hydro-pro-ptm-1200w-full-black",
-      "model"
-    ],
-    [
       "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white",
       "color"
     ],
@@ -1493896,15 +1493800,7 @@
       "efficiency"
     ],
     [
-      "model:psu:650w-g12-gm-650w-semi-black",
-      "model"
-    ],
-    [
       "model:psu:750-hd2-750w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:750w-bd-vita-750w-no-black",
       "model"
     ],
     [
@@ -1493925,27 +1493821,7 @@
     ],
     [
       "model:psu:750w-g12-gm-750w-semi-black",
-      "model"
-    ],
-    [
-      "model:psu:750w-g12-gm-750w-semi-black",
       "wattage_w"
-    ],
-    [
-      "model:psu:750w-gd-vita-750w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:750w-gm-vita-750w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:750w-gm-vita-white-750w-full-white",
-      "model"
-    ],
-    [
-      "model:psu:850w-bd-vita-850w-no-black",
-      "model"
     ],
     [
       "model:psu:850w-black-edge-gold-850w-black",
@@ -1493958,22 +1493834,6 @@
     [
       "model:psu:850w-g12-gm-850w-semi-black",
       "efficiency"
-    ],
-    [
-      "model:psu:850w-g12-gm-850w-semi-black",
-      "model"
-    ],
-    [
-      "model:psu:850w-gd-vita-850w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:850w-gm-vita-850w-full-black",
-      "model"
-    ],
-    [
-      "model:psu:850w-gm-vita-white-850w-full-white",
-      "model"
     ],
     [
       "model:psu:9020279-cp-cx750-eu-750w-no-black",
@@ -1494065,67 +1493925,15 @@
     ],
     [
       "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
       "series"
     ],
     [
-      "model:storage:0-5-9100-pro-1000gb-nvme-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:0-5-9100-pro-2000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:0-5-9100-pro-2000gb-nvme-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:0-5-9100-pro-2000gb-nvme-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:0-5-9100-pro-4000gb-m22280-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:0-5-9100-pro-4000gb-m22280-m22280",
-      "nand"
-    ],
-    [
       "model:storage:0-5-9100-pro-4000gb-usb-m22280",
       "interface"
     ],
     [
-      "model:storage:0-5-9100-pro-4000gb-usb-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
       "model:storage:0-5-9100-pro-8000gb-pciecard-m22280",
       "interface"
-    ],
-    [
-      "model:storage:0-5-9100-pro-8000gb-pciecard-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:0-5-fury-g5-renegade-1000gb-m2pcie-m22280",
-      "nand"
     ],
     [
       "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35",
@@ -1494177,27 +1493985,11 @@
     ],
     [
       "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:2-2048gb-2t-2tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-2000gb-pciegen4x4-m22280",
       "series"
     ],
     [
       "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:2-4096gb-4t-4tb-7400mb-agammixs70b-blade-cs-gammix-gen4-m-nvme-s70-ssd-4000gb-pciegen4x4-m22280",
       "series"
-    ],
-    [
-      "model:storage:2-480gb-5-sata3-ssd-480gb-sata-25",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:22110-983dct-1920gb-nvme-m222110",
-      "capacity_gb"
     ],
     [
       "model:storage:2280-ct2000p510ssd8-p510-2000gb-m22280-m22280",
@@ -1494217,10 +1494009,6 @@
     ],
     [
       "model:storage:24-7-nas-purple-wd-12000gb-sata-35",
-      "manufacturer"
-    ],
-    [
-      "model:storage:24-7-nas-purple-wd-12000gb-sata-35",
       "model"
     ],
     [
@@ -1494229,15 +1494017,7 @@
     ],
     [
       "model:storage:24-7-nas-red-wd-8000gb-sata-35",
-      "manufacturer"
-    ],
-    [
-      "model:storage:24-7-nas-red-wd-8000gb-sata-35",
       "series"
-    ],
-    [
-      "model:storage:24-7-purple-video-wd-4000gb-sata-35",
-      "manufacturer"
     ],
     [
       "model:storage:24-7-purple-video-wd-4000gb-sata-35",
@@ -1494246,10 +1494026,6 @@
     [
       "model:storage:24-7-purple-video-wd-4000gb-sata-35",
       "series"
-    ],
-    [
-      "model:storage:240g-a400-sa400s37-240gb-sata-25inch",
-      "capacity_gb"
     ],
     [
       "model:storage:240g-a400-sa400s37-240gb-sata-25inch",
@@ -1494258,10 +1494034,6 @@
     [
       "model:storage:24tb-512mb-7200rpm-barracuda-hdd-sata3-24000gb-sata-35",
       "series"
-    ],
-    [
-      "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25",
-      "capacity_gb"
     ],
     [
       "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25",
@@ -1494285,15 +1494057,7 @@
     ],
     [
       "model:storage:990-evo-1000gb-pcie4-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:990-evo-1000gb-pcie4-m22280",
       "interface"
-    ],
-    [
-      "model:storage:990-evo-1000gb-pcie4-m22280",
-      "nand"
     ],
     [
       "model:storage:990-evo-1000gb-pcie4-m22280",
@@ -1494305,19 +1494069,11 @@
     ],
     [
       "model:storage:990-evo-2000gb-pcie4-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:990-evo-2000gb-pcie4-m22280",
       "series"
     ],
     [
       "model:storage:990-evo-4000gb-pcie4-m22280",
       "interface"
-    ],
-    [
-      "model:storage:990-evo-4000gb-pcie4-m22280",
-      "nand"
     ],
     [
       "model:storage:990-evo-4000gb-pcie4-m22280",
@@ -1494328,40 +1494084,12 @@
       "series"
     ],
     [
-      "model:storage:990-heatsink-pro-1000gb-m2-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:990-heatsink-pro-4000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:990-pro-1000gb-nvme-m2",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:990-pro-1000gb-nvme-m2",
-      "nand"
-    ],
-    [
       "model:storage:990-pro-1000gb-nvme-m2",
       "series"
     ],
     [
       "model:storage:990-pro-2000gb-m2pcie-m22280",
-      "capacity_gb"
-    ],
-    [
-      "model:storage:990-pro-2000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:990-pro-2000gb-m2pcie-m22280",
       "series"
-    ],
-    [
-      "model:storage:990-pro-4000gb-m2-m22280",
-      "nand"
     ],
     [
       "model:storage:ai-skyhawk-12000gb-sata-35",
@@ -1494380,14 +1494108,6 @@
       "series"
     ],
     [
-      "model:storage:air-cooler-mp700-pcie5x4-pro-1000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
-      "model:storage:air-cooler-mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
-      "nand"
-    ],
-    [
       "model:storage:blue-wd-8000gb-sata-35",
       "model"
     ],
@@ -1494402,10 +1494122,6 @@
     [
       "model:storage:cache-n300-20000gb-sata-35",
       "model"
-    ],
-    [
-      "model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25",
-      "capacity_gb"
     ],
     [
       "model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25",
@@ -1494448,14 +1494164,6 @@
       "model"
     ],
     [
-      "model:storage:nas-wd80efpx-8000gb-sata-35",
-      "manufacturer"
-    ],
-    [
-      "model:storage:nv3-s-series-500gb-pcie4-m22280",
-      "capacity_gb"
-    ],
-    [
       "model:storage:nv3-s-series-500gb-pcie4-m22280",
       "series"
     ],
@@ -1494465,10 +1494173,6 @@
     ],
     [
       "model:storage:purple-wd-10000gb-sata-35",
-      "manufacturer"
-    ],
-    [
-      "model:storage:purple-wd-10000gb-sata-35",
       "model"
     ],
     [
@@ -1494477,19 +1494181,11 @@
     ],
     [
       "model:storage:purple-wd-6000gb-sata-35",
-      "manufacturer"
-    ],
-    [
-      "model:storage:purple-wd-6000gb-sata-35",
       "model"
     ],
     [
       "model:storage:purple-wd-6000gb-sata-35",
       "series"
-    ],
-    [
-      "model:storage:purple-wd-8000gb-sata-35-5640",
-      "manufacturer"
     ],
     [
       "model:storage:purple-wd-8000gb-sata-35-5640",
@@ -1494504,40 +1494200,8 @@
       "interface"
     ],
     [
-      "model:storage:wd11purz-1000gb-sata",
-      "manufacturer"
-    ],
-    [
-      "model:storage:wd20earz-2000gb-sata",
-      "manufacturer"
-    ],
-    [
-      "model:storage:wd23purz-2000gb-sata",
-      "manufacturer"
-    ],
-    [
-      "model:storage:wd34purz-3000gb-sata",
-      "manufacturer"
-    ],
-    [
-      "model:storage:wd40efpx-4000gb-sata",
-      "manufacturer"
-    ],
-    [
-      "model:storage:wd40efzz-4000gb-sata",
-      "manufacturer"
-    ],
-    [
       "motherboard:asus:b860m-max-gaming-ax",
       "onboard_video"
-    ],
-    [
-      "mpn:case:ivharwcsc1",
-      "manufacturer"
-    ],
-    [
-      "mpn:cooler_air:ivharwcpufa3",
-      "manufacturer"
     ],
     [
       "mpn:gpu:ne63060u19k9pg190l",
@@ -1494564,16 +1494228,19 @@
     },
     "distinct_disagreements": 6179,
     "distinct_product_fields": 5102,
-    "open_product_fields": 1014,
-    "audit_only_spec_comparisons": 3877,
+    "open_product_fields": 930,
+    "audit_only_spec_comparisons": 3962,
     "audit_only_by_reason": {
       "calculated_volume": 1,
       "compatible_bios": 82,
+      "compatible_capacity": 20,
       "compatible_case_roles": 31,
       "compatible_ethernet": 48,
       "compatible_filter": 169,
       "compatible_graphics": 55,
       "compatible_lighting": 158,
+      "compatible_manufacturer": 29,
+      "compatible_nand": 1,
       "compatible_series": 21,
       "compatible_side_panel": 59,
       "compatible_storage": 309,
@@ -1494581,18 +1494248,19 @@
       "estimated_filter": 32,
       "exact_primary_source": 278,
       "inferred_model": 1053,
-      "matching_projection": 644,
+      "matching_projection": 669,
       "model_repeats_kit_specs": 83,
+      "model_repeats_specs": 15,
       "part_number_label": 82,
       "part_number_spelling": 106,
-      "ranked_source": 620,
+      "ranked_source": 615,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 1112,
+    "open_total": 1027,
     "open_by_kind": {
       "packaging_conflict": 40,
-      "spec_conflict": 1072
+      "spec_conflict": 987
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1495144,7 +1494812,7 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "manufacturer",
-        "disposition": "open",
+        "disposition": "audit_only",
         "count": 13
       },
       {
@@ -1495424,15 +1495092,15 @@
         "kind": "spec_conflict",
         "category": "case_fan",
         "field": "manufacturer",
-        "disposition": "dismissed",
-        "count": 5
+        "disposition": "audit_only",
+        "count": 1
       },
       {
         "kind": "spec_conflict",
         "category": "case_fan",
         "field": "manufacturer",
-        "disposition": "open",
-        "count": 1
+        "disposition": "dismissed",
+        "count": 5
       },
       {
         "kind": "spec_conflict",
@@ -1495641,7 +1495309,7 @@
         "kind": "spec_conflict",
         "category": "cooler_air",
         "field": "manufacturer",
-        "disposition": "open",
+        "disposition": "audit_only",
         "count": 8
       },
       {
@@ -1496825,7 +1496493,7 @@
         "category": "psu",
         "field": "model",
         "disposition": "audit_only",
-        "count": 75
+        "count": 90
       },
       {
         "kind": "spec_conflict",
@@ -1496839,7 +1496507,7 @@
         "category": "psu",
         "field": "model",
         "disposition": "open",
-        "count": 29
+        "count": 14
       },
       {
         "kind": "spec_conflict",
@@ -1496965,7 +1496633,7 @@
         "category": "storage",
         "field": "capacity_gb",
         "disposition": "audit_only",
-        "count": 5
+        "count": 20
       },
       {
         "kind": "spec_conflict",
@@ -1496979,7 +1496647,7 @@
         "category": "storage",
         "field": "capacity_gb",
         "disposition": "open",
-        "count": 16
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1497048,7 +1496716,7 @@
         "kind": "spec_conflict",
         "category": "storage",
         "field": "manufacturer",
-        "disposition": "open",
+        "disposition": "audit_only",
         "count": 13
       },
       {
@@ -1497076,7 +1496744,7 @@
         "kind": "spec_conflict",
         "category": "storage",
         "field": "nand",
-        "disposition": "open",
+        "disposition": "audit_only",
         "count": 20
       },
       {
@@ -1497384,13 +1497052,6 @@
       },
       {
         "category": "case",
-        "field": "manufacturer",
-        "decisions": 13,
-        "applicable": 601,
-        "per_1000": 21.63
-      },
-      {
-        "category": "case",
         "field": "max_cooler_height_mm",
         "decisions": 22,
         "applicable": 601,
@@ -1497468,13 +1497129,6 @@
       },
       {
         "category": "case_fan",
-        "field": "manufacturer",
-        "decisions": 1,
-        "applicable": 458,
-        "per_1000": 2.18
-      },
-      {
-        "category": "case_fan",
         "field": "model",
         "decisions": 2,
         "applicable": 458,
@@ -1497528,13 +1497182,6 @@
         "decisions": 3,
         "applicable": 237,
         "per_1000": 12.66
-      },
-      {
-        "category": "cooler_air",
-        "field": "manufacturer",
-        "decisions": 8,
-        "applicable": 237,
-        "per_1000": 33.76
       },
       {
         "category": "cooler_air",
@@ -1497966,9 +1497613,9 @@
       {
         "category": "psu",
         "field": "model",
-        "decisions": 29,
+        "decisions": 14,
         "applicable": 306,
-        "per_1000": 94.77
+        "per_1000": 45.75
       },
       {
         "category": "psu",
@@ -1498008,9 +1497655,9 @@
       {
         "category": "storage",
         "field": "capacity_gb",
-        "decisions": 16,
+        "decisions": 1,
         "applicable": 258,
-        "per_1000": 62.02
+        "per_1000": 3.88
       },
       {
         "category": "storage",
@@ -1498035,24 +1497682,10 @@
       },
       {
         "category": "storage",
-        "field": "manufacturer",
-        "decisions": 13,
-        "applicable": 258,
-        "per_1000": 50.39
-      },
-      {
-        "category": "storage",
         "field": "model",
         "decisions": 25,
         "applicable": 258,
         "per_1000": 96.9
-      },
-      {
-        "category": "storage",
-        "field": "nand",
-        "decisions": 19,
-        "applicable": 194,
-        "per_1000": 97.94
       },
       {
         "category": "storage",
@@ -1498093,7 +1497726,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T16:37:52.910455+00:00",
+      "previous_generated_at": "2026-12-09T16:53:07.935284+00:00",
       "families": [
         {
           "category": "aio",
@@ -1498457,26 +1498090,6 @@
         },
         {
           "category": "case",
-          "field": "manufacturer",
-          "applicable": 601,
-          "audited": 0,
-          "counts": {
-            "open": 13,
-            "new": 0,
-            "recurring": 13,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 21.63,
-            "new": 0.0,
-            "recurring": 21.63,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case",
           "field": "max_cooler_height_mm",
           "applicable": 601,
           "audited": 2,
@@ -1498697,26 +1498310,6 @@
         },
         {
           "category": "case_fan",
-          "field": "manufacturer",
-          "applicable": 458,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 2.18,
-            "new": 0.0,
-            "recurring": 2.18,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case_fan",
           "field": "model",
           "applicable": 458,
           "audited": 0,
@@ -1498871,26 +1498464,6 @@
             "open": 12.66,
             "new": 0.0,
             "recurring": 12.66,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cooler_air",
-          "field": "manufacturer",
-          "applicable": 237,
-          "audited": 0,
-          "counts": {
-            "open": 8,
-            "new": 0,
-            "recurring": 8,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 33.76,
-            "new": 0.0,
-            "recurring": 33.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1500121,16 +1499694,16 @@
           "applicable": 306,
           "audited": 0,
           "counts": {
-            "open": 29,
+            "open": 14,
             "new": 0,
-            "recurring": 29,
+            "recurring": 14,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 94.77,
+            "open": 45.75,
             "new": 0.0,
-            "recurring": 94.77,
+            "recurring": 45.75,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1500241,16 +1499814,16 @@
           "applicable": 258,
           "audited": 0,
           "counts": {
-            "open": 16,
+            "open": 1,
             "new": 0,
-            "recurring": 16,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 62.02,
+            "open": 3.88,
             "new": 0.0,
-            "recurring": 62.02,
+            "recurring": 3.88,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1500317,26 +1499890,6 @@
         },
         {
           "category": "storage",
-          "field": "manufacturer",
-          "applicable": 258,
-          "audited": 0,
-          "counts": {
-            "open": 13,
-            "new": 0,
-            "recurring": 13,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 50.39,
-            "new": 0.0,
-            "recurring": 50.39,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "storage",
           "field": "model",
           "applicable": 258,
           "audited": 0,
@@ -1500351,26 +1499904,6 @@
             "open": 96.9,
             "new": 0.0,
             "recurring": 96.9,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "storage",
-          "field": "nand",
-          "applicable": 194,
-          "audited": 0,
-          "counts": {
-            "open": 19,
-            "new": 0,
-            "recurring": 19,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 97.94,
-            "new": 0.0,
-            "recurring": 97.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
