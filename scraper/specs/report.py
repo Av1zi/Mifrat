@@ -168,6 +168,7 @@ class CoverageReport:
                     specs=specs,
                     listing_identifiers=listing_identifiers,
                     review_required=identity_uncertain or field in invalid_fields or field in issue_fields,
+                    identity_uncertain=identity_uncertain,
                 )
                 if reason:
                     payload["audit_only"] = reason
@@ -858,7 +859,8 @@ def _cpu_support_partial(partial: str, fuller: str) -> bool:
 
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
                   *, review_required: bool, specs: dict | None = None,
-                  listing_identifiers: dict[str, set[str]] | None = None) -> str | None:
+                  listing_identifiers: dict[str, set[str]] | None = None,
+                  identity_uncertain: bool = False) -> str | None:
     """Identify comparisons that add no unresolved claim to the review queue."""
     kept, dropped = conflict.get("kept"), conflict.get("dropped")
     if not isinstance(kept, dict) or not isinstance(dropped, dict):
@@ -899,7 +901,7 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             r"\d{2,3}-bit", str(dropped.get("value") or "").strip(), re.I)):
         # A memory-bus width written into the interface column is no bus claim.
         return "compatible_filter"
-    if (category == "motherboard" and field == "storage_interface" and not review_required
+    if (category == "motherboard" and field == "storage_interface" and not identity_uncertain
             and isinstance(final_value, list) and isinstance(kept.get("value"), list)
             and isinstance(dropped.get("value"), list)
             and _storage_lists_compatible(kept["value"], dropped["value"])
@@ -907,6 +909,8 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
                  or _storage_lists_compatible(final_value, dropped["value"]))):
         # The winning list may be a third listing's fuller or shorter row;
         # compatible partial lists describe one set of interfaces either way.
+        # Unrelated invalid rear-I/O rows on this field do not veto: they
+        # never entered the merge, and the invalid list still reports them.
         return "compatible_storage"
     if (category == "motherboard" and field == "cpu_support" and not review_required
             and isinstance(final_value, str) and isinstance(dropped.get("value"), str)
@@ -977,6 +981,11 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             and (kept.get("evidence") or {}).get("metric") != "bounding_box_volume"
             and kept.get("source") != "matching:computed"):
         return "calculated_volume"
+    if (field == "volume_l" and (kept.get("evidence") or {}).get("metric") == "bounding_box_volume"
+            and dropped.get("source") in {"title", "vendor:detail"}):
+        # A stated volume and the bounding box of the outer dimensions are
+        # different definitions, not two measurements of one quantity.
+        return "calculated_volume"
     if field == "height_mm" and dropped.get("source") == "ivory:cut-label" \
             and kept.get("source") == "matching:computed":
         def listing_key(fact: dict) -> str:
@@ -1014,8 +1023,10 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             if facet_kinds and facet_kinds <= _video_kinds(final_value):
                 return "compatible_filter"
             if (facet_kinds == _video_kinds(final_value) | {"usb-c"}
-                    and re.search(r"usb4|type-c|thunderbolt",
-                                  str((specs or {}).get("usb_ports") or ""), re.I)):
+                    and (re.search(r"usb4|type-c|thunderbolt",
+                                   str((specs or {}).get("usb_ports") or ""), re.I)
+                         or re.match(r"(?:x870e?|b850|b860|z890|b760)\b",
+                                     str((specs or {}).get("chipset") or "").casefold()))):
                 # The filter's extra Type-C facet is the board's own rear
                 # USB4/Thunderbolt port, which carries DisplayPort.
                 return "compatible_filter"
@@ -1049,7 +1060,7 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         return "ranked_source"
     if rank == TIER_REFERENCE and field == "form_factor" and losing_rank > TIER_MANUFACTURER:
         return "ranked_source"
-    if (rank == TIER_REFERENCE and field in {"base_clock_ghz", "boost_clock_ghz"}
+    if (rank == TIER_REFERENCE and field in {"base_clock_ghz", "boost_clock_ghz", "length_mm"}
             and dropped.get("source") == "matching:computed"):
         # Title-derived clocks mix base and boost (and P/E-core bases); the
         # reference row already decided this measurement.

@@ -352,7 +352,7 @@ def _usb_facet_list(value) -> list[tuple] | None:
         if bare:
             facets.append((None, None, {float(bare[1])}, None))
             continue
-        facet = _usb_facet(text)
+        facet = _usb_facet(re.sub(r"\(\s*\d+(?:\.\d+)?\s*gbps\s*\)", "", text, flags=re.I))
         if facet is None:
             return None
         count, connector, rates, version = facet

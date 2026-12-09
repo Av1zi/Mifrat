@@ -245,6 +245,16 @@ bit-width value in the interface column never counts as a bus claim
 regardless of which row won. Three more ASUS boards (B850-A/B850-F/X870E-E
 Gaming NEO) carried the stale 192 GB reference maximum against ASUS’s own
 256 GB techspec; those are recorded as overrides like the earlier fifteen.
+Storage-interface audit closures are no longer vetoed by unrelated invalid
+rear-I/O rows on the same field (those rows never entered the merge and
+stay in the invalid list); identity uncertainty still vetoes. A stated
+case volume beside the bounding-box calculation is a different definition,
+not a competing measurement, in either direction. Reference GPU lengths
+outrank title-derived computed lengths the same way reference clocks do.
+USB facet tokens ignore parenthesised Gbps annotations (“USB4 (40Gbps)
+(Type-C)”), and a filter’s extra Type-C video facet is corroborated by a
+current-generation chipset (USB4/Thunderbolt rear ports carry DisplayPort)
+even when the vendor USB summary omits the port.
 Ivory builder filters can name the other CPU vendor’s graphics (for example
 “Intel Graphics” on an AMD Ryzen listing). When the product’s manufacturer
 is AMD, that filter cannot describe the product; the reverse holds for Intel.
@@ -377,6 +387,9 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Published `3108a43f`: storage best-match pairing, audio wording symmetry, memory typo tokens, GPU/CPU model generics, dimension rounding, Ultra Series 2 derive fix | 433 | 425 | 473 |
 | `45da1219` (CI) | Bot catalog for `3108a43f`, verified on origin and the Cloudflare edge | 433 | 425 | 473 |
 | local replay | ASUS manufacturer onboard-video cache (targeted entries) + brand-first join fix | 427 | 417 | 467 |
+| local replay | Published `a1a4d7f4`: storage-list expansion and winner-independent pairing, filter USB-C facets, case-type hyphens, reference clocks, colour facets | 413 | 403 | 453 |
+| local replay | Published `014ef9b8`: joined/dual-generation storage rows, curly inch quotes, pre-gate bit-width rule, GPU bus wording, three ASUS 256 GB memory-max overrides | 392 | — | 432 |
+| local replay | Storage audit veto scoped to identity uncertainty, reverse calculated volume, reference GPU lengths, USB Gbps-annotation parsing, chipset-corroborated Type-C facets | 382 | 375 | 422 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

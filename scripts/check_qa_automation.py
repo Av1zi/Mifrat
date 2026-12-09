@@ -1335,6 +1335,23 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(storage_report(["SATA 6Gb/s"], ["SATA 6Gb/s"],
                                         ["M.2 PCIe", "SATA3"]), "compatible_storage")
 
+        def storage_invalid_report():
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="motherboard",
+                specs={"storage_interface": ["SATA III", "M.2"]},
+                sources={"storage_interface": "vendor"},
+                conflicts=[{"field": "storage_interface", "kind": "same_tier",
+                            "kept": {"value": ["SATA III", "M.2"], "tier": "vendor", "rank": 1,
+                                     "source": "vendor:detail", "listing_key": "1pc:51"},
+                            "dropped": {"value": ["M.2 PCIe", "SATA3"], "tier": "vendor", "rank": 1,
+                                        "source": "vendor:detail", "listing_key": "tms:51"}}],
+                invalid=[{"field": "storage_interface", "value": ["USB 3.2", "HDMI"]}],
+                issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(storage_invalid_report(), "compatible_storage")
+
         def onboard_report(kept_value, dropped_value, usb_ports, kept_source="vendor:detail",
                            dropped_source="ivory:cut-label"):
             report = CoverageReport()
@@ -1370,6 +1387,37 @@ class QaPreventionTests(unittest.TestCase):
                 invalid=[], issues=[], reference={})
             return qa_cases(report.to_dict())[0].get("audit_only")
 
+        self.assertEqual(simple_report(
+            "motherboard", "onboard_video",
+            {"onboard_video": "HDMI", "usb_ports": "USB 10Gbps (Type-A) | USB 2.0 (Type-A)",
+             "chipset": "X870E"}, {"onboard_video": "vendor"},
+            {"value": "HDMI", "tier": "vendor", "rank": 1, "source": "vendor:detail",
+             "listing_key": "1pc:52", "evidence": {"metric": "video_ports"}},
+            {"value": "HDMI | USB Type-C", "tier": "vendor", "rank": 1,
+             "source": "ivory:cut-label", "listing_key": "ivory:52"}),
+            "compatible_filter")
+        self.assertIsNone(simple_report(
+            "motherboard", "onboard_video",
+            {"onboard_video": "HDMI", "usb_ports": "USB 10Gbps (Type-A) | USB 2.0 (Type-A)",
+             "chipset": "B550"}, {"onboard_video": "vendor"},
+            {"value": "HDMI", "tier": "vendor", "rank": 1, "source": "vendor:detail",
+             "listing_key": "1pc:53", "evidence": {"metric": "video_ports"}},
+            {"value": "HDMI | USB Type-C", "tier": "vendor", "rank": 1,
+             "source": "ivory:cut-label", "listing_key": "ivory:53"}))
+        self.assertEqual(simple_report(
+            "case", "volume_l", {"volume_l": 23.1}, {"volume_l": "vendor"},
+            {"value": 23.1, "tier": "vendor", "rank": 1, "source": "matching:computed",
+             "evidence": {"metric": "bounding_box_volume"}},
+            {"value": 21.3, "tier": "title", "rank": 2, "source": "title",
+             "listing_key": "yahav:54"}),
+            "calculated_volume")
+        self.assertEqual(simple_report(
+            "gpu", "length_mm", {"length_mm": 342, "chipset": "GeForce RTX 5080",
+                                 "memory_type": "GDDR7"}, {"length_mm": "reference"},
+            {"value": 342, "tier": "reference", "rank": 0, "source": "reference:pckombo"},
+            {"value": 340, "tier": "vendor", "rank": 1, "source": "matching:computed",
+             "listing_key": "1pc:55"}),
+            "ranked_source")
         self.assertEqual(clock_report(3.5, 2.6), "ranked_source")
         self.assertIsNone(clock_report(3.5, 2.6, dropped_source="manufacturer:amd"))
 
