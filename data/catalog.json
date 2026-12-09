@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T16:37:52.910455+00:00",
+  "generated_at": "2026-12-09T16:53:07.935284+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1490497,7 +1490497,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "94a3407075de629fd950c35bddbdba6b16a907f0",
+  "source_revision": "dabd21f34e1345e25cd9f9b062606c02377f1559",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1491752,14 +1491752,6 @@
       "part_numbers"
     ],
     [
-      "model:cpu:3200g",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:5600x",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:5755g-tray",
       "chipset_support"
     ],
@@ -1491784,10 +1491776,6 @@
       "boost_clock_ghz"
     ],
     [
-      "model:cpu:7600x",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:7600x-tray",
       "part_numbers"
     ],
@@ -1491800,28 +1491788,12 @@
       "part_numbers"
     ],
     [
-      "model:cpu:7700x",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:7700x-tray",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:7700x-tray",
       "part_numbers"
     ],
     [
       "model:cpu:7713",
       "tdp_w"
-    ],
-    [
-      "model:cpu:7800x3d",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:7900x",
-      "integrated_graphics"
     ],
     [
       "model:cpu:8400f-tray",
@@ -1491836,10 +1491808,6 @@
       "base_clock_ghz"
     ],
     [
-      "model:cpu:8500g",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:8500g-tray",
       "base_clock_ghz"
     ],
@@ -1491848,44 +1491816,12 @@
       "base_clock_ghz"
     ],
     [
-      "model:cpu:8700g-tray",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:9124-tray",
       "tdp_w"
     ],
     [
-      "model:cpu:9600x",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:9700x",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:9900x",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:9900x-tray",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:9900x-tray",
       "model"
-    ],
-    [
-      "model:cpu:9900x3d-tray",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:9950x",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:9950x3d2-tray",
-      "integrated_graphics"
     ],
     [
       "model:cpu:corei512400-tray",
@@ -1491948,16 +1491884,8 @@
       "tdp_w"
     ],
     [
-      "model:cpu:ryzen55600-tray",
-      "integrated_graphics"
-    ],
-    [
       "model:cpu:ryzen77800x3d-tray",
       "part_numbers"
-    ],
-    [
-      "model:cpu:ryzen79800x3d-tray",
-      "integrated_graphics"
     ],
     [
       "model:cpu:ryzen79800x3d-tray",
@@ -1492188,10 +1492116,6 @@
       "color"
     ],
     [
-      "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2",
-      "model"
-    ],
-    [
       "model:memory:0-2x16gb-3-6400-cl30-trident-xmp-z5-32gb-x2-6400mhz-cl30-rgb-blackwhite",
       "color"
     ],
@@ -1492212,47 +1492136,7 @@
       "color"
     ],
     [
-      "model:memory:0-2x24gb-3-7000-cl40-vengeance-xmp-48gb-x2-7000mhz-cl40-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-2x24gb-3-8000-cl38-trident-xmp-z5-48gb-x2-8000mhz-cl38-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-5600-cl36-vengeance-xmp-64gb-x2-5600mhz-cl36-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-5600-cl40-vengeance-xmp-64gb-x2-5600mhz-cl40-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-6000-cl28-expo-vengeance-xmp-64gb-x2-6000mhz-cl28-rgb-black",
-      "model"
-    ],
-    [
       "model:memory:0-2x32gb-3-6000-cl30-dominator-expo-xmp-64gb-x2-6000mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-6000-cl30-m5-ripjaws-xmp-64gb-x2-6000mhz-cl30-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-6000-cl30-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:0-2x32gb-3-6400-cl42-vengeance-xmp-64gb-x2-6400mhz-cl42-rgb-black",
       "model"
     ],
     [
@@ -1492260,19 +1492144,7 @@
       "model"
     ],
     [
-      "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-black",
-      "model"
-    ],
-    [
-      "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-rgb-black-dimm",
-      "model"
-    ],
-    [
       "model:memory:0-3-4x16gb-6400-cl32-dominator-xmp-64gb-x4-6400mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-3-4x16gb-6400-cl32-vengeance-xmp-64gb-x4-6400mhz-cl32-rgb-black",
       "model"
     ],
     [
@@ -1492292,10 +1492164,6 @@
       "total_gb"
     ],
     [
-      "model:memory:16gbx2-36-beast-cl-fury-32gb-x2-5600mhz-cl36-rgb-white",
-      "model"
-    ],
-    [
       "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
       "model"
     ],
@@ -1492308,27 +1492176,11 @@
       "model"
     ],
     [
-      "model:memory:16gx2-32g-7000-cl34-vengeance-32gb-7000mhz-cl34-rgb-black",
-      "model"
-    ],
-    [
       "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm",
       "total_gb"
     ],
     [
       "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:24gx2-48g-5600-cl40-vengeance-48gb-x2-5600mhz-cl40-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-rgb-grey",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-32g-3600-4-cl18-ddr-pro-vengeance-32gb-x2-3600mhz-cl18-rgb-black",
       "model"
     ],
     [
@@ -1492368,23 +1492220,7 @@
       "model"
     ],
     [
-      "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
-      "model"
-    ],
-    [
       "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black",
       "model"
     ],
     [
@@ -1492396,22 +1492232,6 @@
       "color"
     ],
     [
-      "model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm",
-      "model"
-    ],
-    [
-      "model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x24gb-8200-cl40-vengeance-48gb-x2-8200mhz-cl40-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x32gb-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-rgb-grey",
-      "model"
-    ],
-    [
       "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
       "model"
     ],
@@ -1492420,27 +1492240,7 @@
       "model"
     ],
     [
-      "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
       "model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black",
-      "model"
-    ],
-    [
-      "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey",
-      "model"
-    ],
-    [
-      "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey-dimm",
-      "model"
-    ],
-    [
-      "model:memory:3200-cl16-rs-vengeance-16gb-x1-3200mhz-cl16-rgb-black",
       "model"
     ],
     [
@@ -1492468,10 +1492268,6 @@
       "model"
     ],
     [
-      "model:memory:5600-cl40-vengeance-16gb-x1-5600mhz-cl40-rgb-black",
-      "model"
-    ],
-    [
       "model:memory:6000-beast-cl36-fury-32gb-x1-6000mhz-cl36-white",
       "model"
     ],
@@ -1492481,10 +1492277,6 @@
     ],
     [
       "model:memory:6000-cl38-vengeance-16gb-x1-6000mhz-cl38-rgb-grey-dimm",
-      "model"
-    ],
-    [
-      "model:memory:6000-cl38-vengeance-16gb-x1-6000mhz-cl38-rgb-white-dimm",
       "model"
     ],
     [
@@ -1492628,10 +1492420,6 @@
       "model"
     ],
     [
-      "model:memory:dominator-rgb-titanium-64gb-x2-6000mhz-cl30-rgb-grey",
-      "model"
-    ],
-    [
       "model:memory:elite-ted416g3200c2201-16gb-3200mhz-cl22-black",
       "model"
     ],
@@ -1492656,40 +1492444,16 @@
       "model"
     ],
     [
-      "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-black-dimm",
-      "model"
-    ],
-    [
       "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-rgb-white",
       "lighting"
     ],
     [
       "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black",
       "total_gb"
     ],
     [
       "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white",
-      "model"
-    ],
-    [
-      "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white",
       "total_gb"
-    ],
-    [
-      "model:memory:rgb-vengeance-64gb-x2-6400mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:rgb-vengeance-64gb-x2-6600mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:rgb-vengeance-96gb-x2-7000mhz-cl40-rgb-black",
-      "model"
     ],
     [
       "model:motherboard:1-2-aorus-elite-ice-rev-wifi7-x870e-atx",
@@ -1492742,10 +1492506,6 @@
     [
       "model:motherboard:a-b550m-ii-prime-wifi-microatx",
       "onboard_video"
-    ],
-    [
-      "model:motherboard:a-b550m-pro-microatx",
-      "ethernet"
     ],
     [
       "model:motherboard:a-b760m-csm-prime-microatx",
@@ -1493158,10 +1492918,6 @@
     [
       "model:motherboard:b550-gaming-ii-tuf-wifi-atx",
       "color"
-    ],
-    [
-      "model:motherboard:b550-gaming-mpg-atx",
-      "ethernet"
     ],
     [
       "model:motherboard:b550-prime-atx",
@@ -1493677,10 +1493433,6 @@
     ],
     [
       "model:motherboard:challenger-h810m-k-microatx",
-      "ethernet"
-    ],
-    [
-      "model:motherboard:challenger-h810m-k-microatx",
       "part_numbers"
     ],
     [
@@ -1493804,10 +1493556,6 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:e-h810m-pro-microatx",
-      "ethernet"
-    ],
-    [
       "model:motherboard:eagle-wifi7-x870-atx",
       "m2_slots"
     ],
@@ -1493842,10 +1493590,6 @@
     [
       "model:motherboard:el-h81m-vs-microatx",
       "sata_ports"
-    ],
-    [
-      "model:motherboard:esport-gank-h810m-wifi-microatx",
-      "ethernet"
     ],
     [
       "model:motherboard:esport-gank-h810m-wifi-microatx",
@@ -1494820,15 +1494564,15 @@
     },
     "distinct_disagreements": 6179,
     "distinct_product_fields": 5102,
-    "open_product_fields": 1078,
-    "audit_only_spec_comparisons": 3800,
+    "open_product_fields": 1014,
+    "audit_only_spec_comparisons": 3877,
     "audit_only_by_reason": {
       "calculated_volume": 1,
       "compatible_bios": 82,
       "compatible_case_roles": 31,
-      "compatible_ethernet": 42,
+      "compatible_ethernet": 48,
       "compatible_filter": 169,
-      "compatible_graphics": 46,
+      "compatible_graphics": 55,
       "compatible_lighting": 158,
       "compatible_series": 21,
       "compatible_side_panel": 59,
@@ -1494837,17 +1494581,18 @@
       "estimated_filter": 32,
       "exact_primary_source": 278,
       "inferred_model": 1053,
-      "matching_projection": 642,
-      "model_repeats_kit_specs": 41,
+      "matching_projection": 644,
+      "model_repeats_kit_specs": 83,
       "part_number_label": 82,
       "part_number_spelling": 106,
-      "ranked_source": 624
+      "ranked_source": 620,
+      "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 1189,
+    "open_total": 1112,
     "open_by_kind": {
       "packaging_conflict": 40,
-      "spec_conflict": 1149
+      "spec_conflict": 1072
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1496072,7 +1495817,7 @@
         "category": "cpu",
         "field": "integrated_graphics",
         "disposition": "audit_only",
-        "count": 53
+        "count": 80
       },
       {
         "kind": "spec_conflict",
@@ -1496093,7 +1495838,7 @@
         "category": "cpu",
         "field": "integrated_graphics",
         "disposition": "open",
-        "count": 30
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1496485,7 +1496230,7 @@
         "category": "memory",
         "field": "model",
         "disposition": "audit_only",
-        "count": 180
+        "count": 222
       },
       {
         "kind": "spec_conflict",
@@ -1496499,7 +1496244,7 @@
         "category": "memory",
         "field": "model",
         "disposition": "open",
-        "count": 108
+        "count": 66
       },
       {
         "kind": "spec_conflict",
@@ -1496681,7 +1496426,7 @@
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "audit_only",
-        "count": 86
+        "count": 94
       },
       {
         "kind": "spec_conflict",
@@ -1496695,7 +1496440,7 @@
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "open",
-        "count": 27
+        "count": 19
       },
       {
         "kind": "spec_conflict",
@@ -1497857,9 +1497602,9 @@
       {
         "category": "cpu",
         "field": "integrated_graphics",
-        "decisions": 21,
+        "decisions": 3,
         "applicable": 211,
-        "per_1000": 99.53
+        "per_1000": 14.22
       },
       {
         "category": "cpu",
@@ -1498018,9 +1497763,9 @@
       {
         "category": "memory",
         "field": "model",
-        "decisions": 106,
+        "decisions": 65,
         "applicable": 383,
-        "per_1000": 276.76
+        "per_1000": 169.71
       },
       {
         "category": "memory",
@@ -1498081,9 +1497826,9 @@
       {
         "category": "motherboard",
         "field": "ethernet",
-        "decisions": 21,
+        "decisions": 16,
         "applicable": 598,
-        "per_1000": 35.12
+        "per_1000": 26.76
       },
       {
         "category": "motherboard",
@@ -1498348,7 +1498093,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T15:34:42.853863+00:00",
+      "previous_generated_at": "2026-12-09T16:37:52.910455+00:00",
       "families": [
         {
           "category": "aio",
@@ -1498817,15 +1498562,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 1,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.33,
-            "new": 1.66,
-            "recurring": 1.66,
+            "new": 0.0,
+            "recurring": 3.33,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499336,16 +1499081,16 @@
           "applicable": 211,
           "audited": 0,
           "counts": {
-            "open": 21,
+            "open": 3,
             "new": 0,
-            "recurring": 21,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 99.53,
+            "open": 14.22,
             "new": 0.0,
-            "recurring": 99.53,
+            "recurring": 14.22,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499697,15 +1499442,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": 1,
-            "recurring": 2,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 11.81,
-            "new": 3.94,
-            "recurring": 7.87,
+            "new": 0.0,
+            "recurring": 11.81,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499796,16 +1499541,16 @@
           "applicable": 383,
           "audited": 0,
           "counts": {
-            "open": 106,
+            "open": 65,
             "new": 0,
-            "recurring": 106,
+            "recurring": 65,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 276.76,
+            "open": 169.71,
             "new": 0.0,
-            "recurring": 276.76,
+            "recurring": 169.71,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499976,16 +1499721,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 21,
+            "open": 16,
             "new": 0,
-            "recurring": 21,
+            "recurring": 16,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 35.12,
+            "open": 26.76,
             "new": 0.0,
-            "recurring": 35.12,
+            "recurring": 26.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
