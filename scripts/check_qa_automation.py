@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT))
 
 from scraper.specs.merge import Fact, TIER_MANUFACTURER, TIER_TITLE, TIER_VENDOR, merge_facts, same_value
 from scraper.specs.report import CoverageReport, _same_model_without_brand, _wording_only, case_id, qa_cases
-from scraper.specs.derive import infer_specs
+from scraper.specs.derive import cpu_generation, infer_specs
 from scraper.specs import build, schema
 from scraper.specs import resolution
 from scraper.specs.resolvers.vendor_struct import parse_detail_specs
@@ -103,14 +103,15 @@ class ComparisonTests(unittest.TestCase):
                 ('interface', 'PCIe 5.0 x16', 'PCI Express 5.0'),
                 ('interface', 'PCIe 5.0 x16', 'PCIe'),
                 ('bluetooth', 'Bluetooth 5.4', 'Yes'),
-                ('bluetooth', 'Yes', '5.4')):
+                ('bluetooth', 'Yes', '5.4'),
+                ('audio', '3 port', 'Realtek Audio CODEC High Definition Audio'),
+                ('audio', 'SupremeFX S1220A', '5 port')):
             self.assertTrue(_wording_only(field, kept, dropped), (kept, dropped))
         for field, kept, dropped in (
                 ('onboard_video', 'HDMI | DisplayPort', 'HDMI'),
                 ('onboard_video', 'HDMI | DisplayPort', 'DisplayPort | HDMI | HDMI'),
                 ('audio', 'Realtek ALC897', 'Realtek ALC4080'),
                 ('audio', 'No audio codec', '3 port'),
-                ('audio', '3 port', 'Realtek ALC897'),
                 ('interface', 'PCIe 5.0 x16', 'PCIe 4.0'),
                 ('interface', 'PCIe 5.0 x16', 'PCIe 5.0 x8'),
                 ('interface', 'PCIe 5.0', 'PCIe 5.0 x16'),
@@ -965,6 +966,10 @@ class QaPreventionTests(unittest.TestCase):
             ("storage", "interface", "SATA 6.0 Gb/s", "2.5in SATA III (6Gb/s)", "compatible_storage"),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA III", "M.2"], "compatible_storage"),
             ("motherboard", "storage_interface", ["SATA 6Gb/s"], ["M.2 PCIe", "SATA3"], "compatible_storage"),
+            ("motherboard", "storage_interface", ["SATA 6 Gbps"], ["SATA3", "M.2 PCIe", "M.2 SATA"],
+             "compatible_storage"),
+            ("motherboard", "storage_interface", ["4x SATA 6Gb/s"], ["M.2 PCIe", "SATA3"],
+             "compatible_storage"),
             ("cooler_air", "sockets", ["LGA115X", "LGA1200", "LGA1700", "LGA1851", "AM5", "AM4"],
              ["AM4", "AM5", "LGA1700", "LGA1851"], "compatible_sockets"),
             ("cooler_air", "sockets", ["AM4"], ["LGA1700"], None),
@@ -999,6 +1004,23 @@ class QaPreventionTests(unittest.TestCase):
               "cas_latency": 40, "lighting": "No"}, None),
             ("case", "side_panel", "Windowed", "Tempered Glass", {}, "compatible_side_panel"),
             ("case", "side_panel", "Includes Screen", "Windowed", {}, "compatible_side_panel"),
+            ("gpu", "model", "AMD Radeon RX 9060 XT", "PULSE AMD Radeon RX 9060 XT OC", {},
+             "compatible_model"),
+            ("gpu", "model", "DUAL-RTX5060-O8G-A",
+             "Dual GeForce RTX 5060 8GB GDDR7 OC Edition Advanced (DUAL-RTX5060-O8G-A)",
+             {"part_numbers": ["DUAL-RTX5060-O8G-A"]}, "compatible_model"),
+            ("cpu", "model", "Ryzen 9 9900X", "AMD Ryzen™ 9 Processor", {}, "compatible_model"),
+            ("cpu", "model", "Ryzen 7 9800X3D", "100-1000001084WOF",
+             {"part_numbers": ["100-1000001084"]}, "part_number_label"),
+            ("cpu", "generation", "14th Generation", "Gen 14", {}, "compatible_generation"),
+            ("case", "dimensions_mm", "242.1 × 520.9 × 490.9 mm", "W=242 H=521 D=491mm", {},
+             "compatible_dimensions"),
+            ("case", "dimensions_mm", "W=232 H=463 D=450mm", "W=232 H=443 D=450mm", {}, None),
+            ("memory", "model", "3200 CL16 Vengence LPX", "Vengeance LPX",
+             {"speed_mhz": 3200, "cas_latency": 16}, "model_repeats_kit_specs"),
+            ("memory", "model", "2x32GB 6000 CL30 Dominator Titanium", "Dominat Titan RGB",
+             {"module_count": 2, "module_size_gb": 32, "total_gb": 64,
+              "speed_mhz": 6000, "cas_latency": 30, "lighting": "RGB"}, "model_repeats_kit_specs"),
             ("case", "type", "SFF", "Mini ITX Tower", {}, "compatible_case_roles"),
             ("case", "type", "SFF | HTPC", "Mini ITX Tower", {}, "compatible_case_roles"),
             ("case", "mb_form_factors", ["ATX", "Micro ATX", "Mini ITX"], ["Micro ATX", "ATX"], {},
@@ -1286,6 +1308,11 @@ class QaPreventionTests(unittest.TestCase):
             {"value": "RGB", "tier": "catalog", "rank": 0.75, "source": "catalog:icecat:be quiet!"},
             {"value": "ARGB", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
             "compatible_lighting")
+
+    def test_ultra_200_series_generation_is_series_2(self):
+        self.assertEqual(cpu_generation("Intel Core Ultra 9 285K"), "Ultra Series 2")
+        self.assertEqual(cpu_generation("Intel Core Ultra 5 245KF"), "Ultra Series 2")
+        self.assertEqual(cpu_generation("Intel Core Ultra 5 125H"), "Ultra Series")
 
     def test_exact_key_clearance_accepts_the_schema_unit(self):
         evidence = {"match_method": "exact_key", "matched_key": "B4X", "sku_keys": ["B4X"],

@@ -159,12 +159,13 @@ def _storage_link(value: str) -> dict[str, str] | None:
     """Parse only complete, single-interface descriptions; refuse leftovers."""
     base = " ".join(re.sub(r"[,:()/]", " ",
                            value.casefold().replace("×", "x").replace("gb/s", "gbps")
-                           .replace("serial ata", "sata")).split())
+                           .replace("serial ata", "sata").replace("®", "").replace("™", "")).split())
     if re.fullmatch(r"u\.?2", base):
         return {"form": "u.2"}
     if re.fullmatch(r"u\.?3", base):
         return {"form": "u.3"}
     variants = [base,
+                re.sub(r"^\s*\d+\s*x\s*", "", base),
                 re.sub(r"\([^)]*\)", " ", base),
                 re.sub(r"\b(?:1\.8|2\.5|3\.5)\s*(?:inch|in|\"|”|’)?\b", " ", base),
                 re.sub(r"\b(?:1\.8|2\.5|3\.5)\s*(?:inch|in|\"|”|’)?\b", " ",
@@ -259,21 +260,25 @@ def board_storage_subset(left, right) -> bool:
     large_links = [_storage_link(token) if isinstance(token, str) else None for token in large]
     used: set[int] = set()
     for index, source in enumerate(small_links):
-        matches = []
+        scored: list[tuple[int, int]] = []
         for target_index, target in enumerate(large_links):
             if target_index in used:
                 continue
             if norm(small[index]) == norm(large[target_index]):
-                matches.append(target_index)
+                scored.append((99, target_index))
                 continue
             if source is None or target is None:
                 continue
             shared = source.keys() & target.keys()
             if shared & {"bus", "form"} and all(source[key] == target[key] for key in shared):
-                matches.append(target_index)
-        if len(matches) != 1:
+                scored.append((len(shared), target_index))
+        if not scored:
             return False
-        used.add(matches[0])
+        best = max(score for score, _ in scored)
+        winners = [target_index for score, target_index in scored if score == best]
+        if len(winners) != 1:
+            return False
+        used.add(winners[0])
     return True
 
 

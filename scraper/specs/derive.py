@@ -75,11 +75,12 @@ def cpu_generation(model: str | None) -> str | None:
     match = re.search(r"\bThreadripper\s?(?:PRO\s?)?(\d)\d{3}", text, re.I)
     if match:
         return f"Threadripper {match.group(1)}000"
-    if re.search(r"\bUltra\s?\d\s?\d{3}", text, re.I):
-        # Ultra parts carry no numeric generation: the 3-digit model is not a
-        # generation (reading "265" as "Gen 26" split one chip line into
-        # Gen 22-28 before this was fixed).
-        return "Ultra Series"
+    ultra = re.search(r"\bUltra\s?\d[\s-]?(\d)\d{2}(?!\d)", text, re.I)
+    if ultra:
+        # The 3-digit model is not a generation (reading "265" as "Gen 26"
+        # split one chip line into Gen 22-28 before this was fixed); its
+        # first digit is the marketed series (2xx = Series 2 Arrow/Raptor Lake).
+        return f"Ultra Series {ultra[1]}" if ultra[1] in {"2", "3"} else "Ultra Series"
     return None
 
 

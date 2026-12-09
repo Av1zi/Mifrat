@@ -400,6 +400,23 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         return "compatible_graphics"
     if category == "motherboard" and field == "ethernet" and _compatible_wired_network(kept, dropped):
         return "compatible_ethernet"
+    if field == "generation":
+        def gen_tokens(value: str) -> set[str]:
+            return {re.sub(r"(\d+)(?:st|nd|rd|th)$", r"\1", token)
+                    for token in re.findall(r"[a-z0-9]+", value.casefold())
+                    if token not in {"generation", "gen"}}
+
+        if gen_tokens(kept) and gen_tokens(kept) == gen_tokens(dropped):
+            return "compatible_generation"
+    if field == "dimensions_mm":
+        def dims(value: str) -> list[float] | None:
+            numbers = [float(number) for number in re.findall(r"\d+(?:\.\d+)?", value)]
+            return numbers if len(numbers) == 3 else None
+
+        kept_dims, dropped_dims = dims(kept), dims(dropped)
+        if kept_dims and dropped_dims and all(
+                abs(a - b) <= 1.0 for a, b in zip(sorted(kept_dims), sorted(dropped_dims))):
+            return "compatible_dimensions"
     if field in {"usb_ports", "front_usb"} and usb_facets_compatible(kept, dropped):
         return "compatible_usb"
     if field in {"lighting", "led"}:
@@ -626,12 +643,54 @@ def _storage_model_tokens(value: str, specs: dict) -> set[str]:
             and not re.fullmatch(r"\d+(gbps|gb|tb|mb|rpm|g|k)", token)}
 
 
+def _dl_one_apart(left: str, right: str) -> bool:
+    """True when two tokens differ by one insertion, deletion, substitution
+    or adjacent transposition (a vendor typo, not a different word)."""
+    if abs(len(left) - len(right)) > 1:
+        return False
+    if len(left) == len(right):
+        diffs = [index for index, (a, b) in enumerate(zip(left, right)) if a != b]
+        if len(diffs) == 1:
+            return True
+        return (len(diffs) == 2 and diffs[1] == diffs[0] + 1
+                and left[diffs[0]] == right[diffs[1]] and left[diffs[1]] == right[diffs[0]])
+    short, long = (left, right) if len(left) < len(right) else (right, left)
+    return any(long[:index] + long[index + 1:] == short for index in range(len(long)))
+
+
+def _memory_tokens_match(left: set[str], right: set[str]) -> bool:
+    """Equal-sized family token sets whose words match as typos or truncations."""
+    def related(first: str, second: str) -> bool:
+        if first == second:
+            return True
+        if len(first) >= 4 and len(second) >= 4 and (first.startswith(second)
+                                                     or second.startswith(first)):
+            return True
+        return len(first) >= 5 and len(second) >= 5 and _dl_one_apart(first, second)
+
+    left_list, right_list = sorted(left), sorted(right)
+
+    def assign(index: int, used: frozenset[int]) -> bool:
+        if index == len(left_list):
+            return True
+        return any(related(left_list[index], right_list[choice])
+                   and assign(index + 1, used | {choice})
+                   for choice in range(len(right_list)) if choice not in used)
+
+    return assign(0, frozenset())
+
+
 def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
     part_numbers = specs.get("part_numbers") or []
+    known_keys = {_part_number_key(part) for part in part_numbers}
+    dropped_key = _part_number_key(dropped)
+    candidates = {dropped_key} | {dropped_key.removesuffix(suffix)
+                                  for suffix in ("wof", "tray", "box")
+                                  if dropped_key.endswith(suffix)}
     if (looks_like_part_number(dropped) and not looks_like_part_number(kept)
-            and _part_number_key(dropped) in {_part_number_key(part) for part in part_numbers}):
+            and candidates & known_keys):
         return "part_number_label"
     if category == "psu":
         def model_tokens(value: str) -> list[str]:
@@ -684,6 +743,29 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
         # unless the kept side is nothing but a verified part number.
         if right <= left or not left:
             return "model_repeats_kit_specs"
+        if left and len(left) == len(right) and _memory_tokens_match(left, right):
+            return "model_repeats_kit_specs"
+    if category == "gpu":
+        def gpu_tokens(value: str) -> set[str]:
+            return set(re.findall(r"[a-z0-9]+", value.casefold())) - {"nvidia", "amd", "intel"}
+
+        dropped_joined = "".join(re.findall(r"[a-z0-9]+", dropped.casefold()))
+        for part in specs.get("part_numbers") or []:
+            key = _part_number_key(str(part))
+            if key and (key in dropped_joined or key in kept.casefold().replace("-", "").replace(" ", "")):
+                return "compatible_model"
+        left_tokens, right_tokens = gpu_tokens(kept), gpu_tokens(dropped)
+        if left_tokens and right_tokens and (left_tokens <= right_tokens
+                                             or right_tokens <= left_tokens):
+            return "compatible_model"
+    if category == "cpu":
+        def cpu_name_tokens(value: str) -> set[str]:
+            return set(re.findall(r"[a-z0-9]+", value.casefold())) - {"intel", "amd", "processor"}
+
+        left_tokens, right_tokens = cpu_name_tokens(kept), cpu_name_tokens(dropped)
+        if left_tokens and right_tokens and (left_tokens <= right_tokens
+                                             or right_tokens <= left_tokens):
+            return "compatible_model"
     if category == "storage":
         left = _storage_model_tokens(kept, specs)
         right = _storage_model_tokens(dropped, specs)
@@ -1050,8 +1132,15 @@ def _wording_only(field, kept, dropped) -> bool:
         left, right = (_PCIE_INTERFACE.fullmatch(value.strip()) for value in (kept, dropped))
         return bool(left and right and all(b is None or a == b for a, b in zip(left.groups(), right.groups())))
     if field == "audio" and isinstance(kept, str) and isinstance(dropped, str):
-        return bool(_AUDIO_CODEC.search(kept) and not _NO_AUDIO.search(kept)
-                    and _AUDIO_PORT_COUNT.fullmatch(dropped.strip()))
+        for codec_side, port_side in ((kept, dropped), (dropped, kept)):
+            if not _AUDIO_PORT_COUNT.fullmatch(port_side.strip()) or _NO_AUDIO.search(codec_side):
+                continue
+            if _AUDIO_CODEC.search(codec_side):
+                return True
+            if re.search(r"\b(?:supremefx|alc\d+|[a-z]\d{3,4}[a-z]*)\b", codec_side, re.I) \
+                    and re.search(r"\d", codec_side):
+                return True
+        return False
     if field in ("lighting", "led") and isinstance(kept, str) and isinstance(dropped, str):
         # Presence and an explicit positive lighting type are compatible,
         # not two competing standards. Full source conflicts stay in the

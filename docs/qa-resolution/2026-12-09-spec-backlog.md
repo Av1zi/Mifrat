@@ -147,7 +147,27 @@ A derived chipset-table CPU-support value and a vendor partial entry that
 both sit inside the fuller vendor support list do not contradict it; a
 socket name still does. On graphics cards, the chip maker (NVIDIA/AMD)
 beside the board maker (PNY/MSI/PowerColor) in the manufacturer field names
-the same card’s two roles, not two makers. USB facet lists follow the same rule: a generic
+the same card’s two roles, not two makers. Board storage lists pair by
+best match: a shorter entry prefers the longer entry sharing the most
+facts (a generation-exact SATA row over a bare M.2 SATA row), exact-token
+matches (including counted spellings such as “4x SATA”) win outright, and
+rows are read through their punctuation (“PCIe® 4.0”, “SATA III (6Gb/s)”).
+Audio rows compare codec against port count in either direction, including
+codec model codes without the word “codec” (SupremeFX S1220A beside
+“5 port”); two different codecs still conflict. Generation labels compare
+after removing ordinal suffixes and the generation word (“14th
+Generation” beside “Gen 14”). Dimension triples compare within rounding
+(“242.1 × 520.9 × 490.9 mm” beside “W=242 H=521 D=491mm”); a triple whose
+values differ by more than rounding stays open. Family tokens in memory
+model names match as vendor typos or truncations at equal token counts
+(“Vengence” beside “Vengeance”, “Dominat Titan” beside “Dominator
+Titanium”); extra edition tokens still block. Graphics-card and CPU model
+fields compare after removing maker words, a printed part number inside
+the longer name settles that naming, and an AMD “-1000001084WOF” ordering
+code matches its verified part number without the WOF suffix. The derive
+rule now labels 2xx Intel Core Ultra parts “Ultra Series 2” (Arrow Lake),
+matching the vendor labels instead of the generic “Ultra Series”.
+USB facet lists follow the same rule: a generic
 summary (“USB 2.0 | USB 3.2 | USB Type-C”) beside a full rear-panel list
 (“USB 4, USB 3.2 Gen2, USB 3.2 Gen1, USB 2.0”) states part of the same ports,
 with bare “USB 10” read as 10 Gbps and USB4/Thunderbolt implying a Type-C
@@ -314,6 +334,13 @@ The manufacturer value is recorded as a per-product override in
 | Final local replay | Identifier-list inclusion and generalized memory-kit model names, plus the identity dismissals above | 1,527 | 1,394 | 1,567 |
 | `8dd21137` (CI) | Published `94a34070`: dismissed identity flags no longer veto manufacturer-backed closures | 1,149 | 1,078 | 1,189 |
 | `45301aab` (CI) | Published `45d22ca5`: Ethernet/graphics filters, RGB memory names, exact-key clearances, NAND/capacity/brand aliases | 987 | 930 | 1,027 |
+| `fc7555f5` (CI) | 38 explicit Box/Tray blocked pairs (grouping correction; count unchanged) | 987 | 930 | 1,027 |
+| local replay | Published `77cf8ed4`: partial port lists, memory-model token normalization, reference precedence | 812 | — | 852 |
+| local replay | Published `cc164f77`: storage name fragments, CPU listing identifiers, ASUS memory-max overrides | 722 | 695 | 762 |
+| local replay | Published `a2112d21`: onboard kind/count agreement, storage subsets, socket expansion, GPU maker roles, derived CPU support | 655 | 630 | 695 |
+| local replay | Published `53644ba2`: clearance proof schema-unit fix | 637 | 612 | 677 |
+| local replay | Published `cd93873d`: screen panels, PSU model tokens, slot/form-factor subsets, front-USB facets, Bluetooth presence, Gigabyte code abbreviations, storage punctuation, SFF, Corsair RGB name | 553 | 537 | 593 |
+| local replay | Published `99a93378`: parsed LAN chips, lighting inclusion, fan-mount partials, colour subsets, form-factor precedence | 460 | 450 | 500 |
 
 The same-input replay retired **1,233** existing comparison pairs and raised
 **78** new pairs, a net reduction of **1,155**. Storage descriptions accounted

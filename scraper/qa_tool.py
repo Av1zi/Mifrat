@@ -475,6 +475,8 @@ function acts(c){
     compatible_sockets:'Socket support lists that state part of the same support',
     compatible_expansion:'Expansion slot lists that state part of the same slots',
     compatible_color:'A title-derived single colour inside the fuller finish',
+    compatible_generation:'Ordinal generation spellings of the same generation',
+    compatible_dimensions:'Dimension triples equal within rounding',
     listing_identifiers:'Retailer and maker codes for the same grouped CPU',
     compatible_nand:'NAND architecture described with or without its cell type',
     compatible_manufacturer:'Same maker under an alias or fuller brand name',
