@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T18:58:46.248431+00:00",
+  "generated_at": "2026-12-09T19:22:13.112791+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -547646,10 +547646,10 @@
         "lighting": "vendor",
         "radiator_size_mm": "vendor",
         "airflow_cfm": "vendor",
-        "color": "catalog",
+        "color": "vendor",
         "part_numbers": "vendor",
-        "fan_size_mm": "catalog",
-        "fan_count": "catalog"
+        "fan_size_mm": "derived:aio.radiator_fan_size",
+        "fan_count": "derived:aio.radiator_fan_count"
       }
     },
     {
@@ -574974,8 +574974,8 @@
         "brand": "Lancool",
         "maker": "Lancool",
         "vendor_brand": "Lancool",
-        "model": "PC Lian-Li Vector V150 Infinity Case",
-        "model_name": "PC Lian-Li Vector V150 Infinity Case",
+        "model": "Vector V150 INF",
+        "model_name": "Vector V150 INF",
         "part_numbers": "V150INFX",
         "part_number": "V150INFX",
         "mpn": "V150INFX",
@@ -574986,9 +574986,9 @@
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
-        "mb_form_factors": "Micro ATX, Mini ITX",
-        "supported_mb_form_factors": "Micro ATX, Mini ITX",
-        "motherboard_support": "Micro ATX, Mini ITX",
+        "mb_form_factors": "Mini ITX, Micro ATX",
+        "supported_mb_form_factors": "Mini ITX, Micro ATX",
+        "motherboard_support": "Mini ITX, Micro ATX",
         "max_gpu_length_mm": 400,
         "maximum_video_card_length": "400mm",
         "gpu_max_length_mm": 400,
@@ -574998,14 +574998,24 @@
         "internal_35_bays": 1,
         "drive_bays_25": 4,
         "internal_25_bays": 4,
-        "front_usb": "Earphone/Mic, USB Type-C, USB 3.2",
-        "front_io": "Earphone/Mic, USB Type-C, USB 3.2",
-        "front_panel_usb": "Earphone/Mic, USB Type-C, USB 3.2",
+        "expansion_slots": "5",
+        "front_usb": "USB 3.2, USB Type-C, Earphone/Mic",
+        "front_io": "USB 3.2, USB Type-C, Earphone/Mic",
+        "front_panel_usb": "USB 3.2, USB Type-C, Earphone/Mic",
+        "radiator_support": "1x 240 mm, 1x 360 mm",
+        "supported_radiator_mm": 360,
         "dimensions_mm": "W=222 H=444 D=470mm",
         "dimensions": "W=222 H=444 D=470mm",
         "volume_l": 46.3,
         "external_volume_l": 46.3,
         "external_volume": "46.3L",
+        "weight_kg": 8.1,
+        "weight": 8.1,
+        "fan_front": "2 x 140 mm",
+        "fan_top": "3 x 120 mm, 2 x 140 mm",
+        "fan_rear": "1 x 120 mm",
+        "fan_side": "2 x 120 mm",
+        "fan_bottom": "2 x 120 mm",
         "lighting": "ARGB",
         "rgb_lighting": "ARGB",
         "rackmount": "No",
@@ -575271,7 +575281,7 @@
       },
       "specs": {
         "manufacturer": "Lancool",
-        "model": "PC Lian-Li Vector V150 Infinity Case",
+        "model": "Vector V150 INF",
         "part_numbers": [
           "V150INFX"
         ],
@@ -575279,49 +575289,60 @@
         "side_panel": "Windowed",
         "psu_included": "Not included",
         "mb_form_factors": [
-          "Micro ATX",
-          "Mini ITX"
+          "Mini ITX",
+          "Micro ATX"
         ],
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
         "drive_bays_25": 4,
-        "expansion_slots": null,
+        "expansion_slots": "5",
         "front_usb": [
-          "Earphone/Mic",
+          "USB 3.2",
           "USB Type-C",
-          "USB 3.2"
+          "Earphone/Mic"
         ],
-        "radiator_support": null,
+        "radiator_support": {
+          "240 mm": 1,
+          "360 mm": 1
+        },
         "dimensions_mm": "W=222 H=444 D=470mm",
         "volume_l": 46.3,
-        "weight_kg": null,
-        "fan_front": null,
-        "fan_top": null,
-        "fan_rear": null,
-        "fan_side": null,
-        "fan_bottom": null,
+        "weight_kg": 8.1,
+        "fan_front": "2 x 140 mm",
+        "fan_top": "3 x 120 mm, 2 x 140 mm",
+        "fan_rear": "1 x 120 mm",
+        "fan_side": "2 x 120 mm",
+        "fan_bottom": "2 x 120 mm",
         "lighting": "ARGB",
         "rackmount": false,
         "color": "Black"
       },
       "spec_sources": {
         "color": "vendor",
-        "max_gpu_length_mm": "vendor",
+        "max_gpu_length_mm": "manufacturer",
         "type": "vendor",
-        "mb_form_factors": "vendor",
+        "mb_form_factors": "manufacturer",
         "lighting": "vendor",
         "max_cooler_height_mm": "vendor",
-        "front_usb": "vendor",
+        "front_usb": "manufacturer",
         "dimensions_mm": "vendor",
         "drive_bays_35": "vendor",
         "drive_bays_25": "vendor",
         "volume_l": "vendor",
-        "model": "vendor",
+        "model": "manufacturer",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "psu_included": "vendor",
-        "side_panel": "vendor",
+        "side_panel": "manufacturer",
+        "fan_front": "manufacturer",
+        "fan_top": "manufacturer",
+        "fan_side": "manufacturer",
+        "fan_rear": "manufacturer",
+        "fan_bottom": "manufacturer",
+        "weight_kg": "manufacturer",
+        "expansion_slots": "manufacturer",
+        "radiator_support": "manufacturer",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -585366,7 +585387,6 @@
         "internal_35_bays": 2,
         "drive_bays_25": 5,
         "internal_25_bays": 5,
-        "expansion_slots": "7",
         "front_usb": "USB 3.0, Earphone/Mic, USB Type-C",
         "front_io": "USB 3.0, Earphone/Mic, USB Type-C",
         "front_panel_usb": "USB 3.0, Earphone/Mic, USB Type-C",
@@ -585376,7 +585396,6 @@
         "external_volume_l": 57.7,
         "external_volume": "57.7L",
         "fan_front": "2 x 170 mm",
-        "fan_top": "3 x 120 mm, 2 x 140 mm",
         "fan_rear": "1 x 140 mm",
         "fan_bottom": "2 x 120 mm",
         "lighting": "No",
@@ -585663,7 +585682,7 @@
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
         "drive_bays_25": 5,
-        "expansion_slots": "7",
+        "expansion_slots": null,
         "front_usb": [
           "USB 3.0",
           "Earphone/Mic",
@@ -585674,7 +585693,7 @@
         "volume_l": 57.7,
         "weight_kg": null,
         "fan_front": "2 x 170 mm",
-        "fan_top": "3 x 120 mm, 2 x 140 mm",
+        "fan_top": null,
         "fan_rear": "1 x 140 mm",
         "fan_side": null,
         "fan_bottom": "2 x 120 mm",
@@ -585702,8 +585721,6 @@
         "psu_included": "vendor",
         "lighting": "vendor",
         "side_panel": "vendor",
-        "fan_top": "vendor",
-        "expansion_slots": "vendor",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -1016869,7 +1016886,7 @@
     },
     {
       "product_id": "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
+      "canonical_name": "ADATA RGB 16GB DDR5 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6000MHz AX5U6000C3016G-SLABRBK",
       "category": "memory",
       "brand": "XPG",
@@ -1016894,16 +1016911,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x16GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 16,
-        "module_capacity_gb": 16,
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
-        "kit": "1x16GB",
+        "kit": 16,
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 30,
@@ -1017027,8 +1017038,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 16,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 16,
         "first_word_latency_ns": 10.0,
         "cas_latency": 30,
@@ -1017040,26 +1017051,24 @@
         "color": null
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
-        "speed_mhz": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
       "product_id": "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
+      "canonical_name": "ADATA RGB 16GB DDR5 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6000MHz AX5U6000C3016G-SLABRWH",
       "category": "memory",
       "brand": "XPG",
@@ -1017084,16 +1017093,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x16GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 16,
-        "module_capacity_gb": 16,
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
-        "kit": "1x16GB",
+        "kit": 16,
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 30,
@@ -1017223,8 +1017226,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 16,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 16,
         "first_word_latency_ns": 10.0,
         "cas_latency": 30,
@@ -1017236,27 +1017239,25 @@
         "color": "White"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
       "product_id": "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl48-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL48",
+      "canonical_name": "ADATA RGB 16GB DDR5 6000MHz CL48",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6000MHz AX5U6000C4816G-SLABRWH",
       "category": "memory",
       "brand": "XPG",
@@ -1017281,16 +1017282,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x16GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 16,
-        "module_capacity_gb": 16,
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
-        "kit": "1x16GB",
+        "kit": 16,
         "first_word_latency_ns": 16.0,
         "first_word_latency": "16.0 ns",
         "cas_latency": 48,
@@ -1017420,8 +1017415,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 16,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 16,
         "first_word_latency_ns": 16.0,
         "cas_latency": 48,
@@ -1017433,22 +1017428,20 @@
         "color": "White"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
@@ -1017666,7 +1017659,7 @@
     },
     {
       "product_id": "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-cl32-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SLABRBK)",
+      "canonical_name": "ADATA RGB 16GB DDR5 6400MHz CL32 (AX5U6400C3216G-SLABRBK)",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6400MHz AX5U6400C3216G-SLABRBK",
       "category": "memory",
       "brand": "XPG",
@@ -1017691,16 +1017684,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x16GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 16,
-        "module_capacity_gb": 16,
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
-        "kit": "1x16GB",
+        "kit": 16,
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 32,
@@ -1017830,8 +1017817,8 @@
         "speed": "DDR5-6400",
         "speed_mhz": 6400,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 16,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 16,
         "first_word_latency_ns": 10.0,
         "cas_latency": 32,
@@ -1017843,27 +1017830,25 @@
         "color": "Black"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
       "product_id": "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6400mhz-cl32-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SLABRWH)",
+      "canonical_name": "ADATA RGB 16GB DDR5 6400MHz CL32 (AX5U6400C3216G-SLABRWH)",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6400MHz AX5U6400C3216G-SLABRWH",
       "category": "memory",
       "brand": "XPG",
@@ -1017888,16 +1017873,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x16GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 16,
-        "module_capacity_gb": 16,
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
-        "kit": "1x16GB",
+        "kit": 16,
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 32,
@@ -1018027,8 +1018006,8 @@
         "speed": "DDR5-6400",
         "speed_mhz": 6400,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 16,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 16,
         "first_word_latency_ns": 10.0,
         "cas_latency": 32,
@@ -1018040,22 +1018019,20 @@
         "color": "White"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
@@ -1067094,7 +1067071,7 @@
     },
     {
       "product_id": "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SAMRBK)",
+      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "ADATA",
@@ -1068079,7 +1068056,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-cl30-rgb-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 (1x32GB) 6000MHz CL30",
+      "canonical_name": "ADATA RGB 32GB DDR5 6000MHz CL30",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6000MHz AX5U6000C3032G-CLARBK",
       "category": "memory",
       "brand": "XPG",
@@ -1068106,16 +1068083,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x32GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 32,
-        "module_capacity_gb": 32,
         "total_gb": 32,
         "capacity_gb": 32,
         "capacity": "32GB",
-        "kit": "1x32GB",
+        "kit": 32,
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 30,
@@ -1068243,8 +1068214,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 32,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 32,
         "first_word_latency_ns": 10.0,
         "cas_latency": 30,
@@ -1068256,27 +1068227,25 @@
         "color": null
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
-        "speed_mhz": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
       "product_id": "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-cl40-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 (1x32GB) 6000MHz CL40",
+      "canonical_name": "ADATA RGB 32GB DDR5 6000MHz CL40",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6000MHz AX5U6000C3032G-CLARWH",
       "category": "memory",
       "brand": "XPG",
@@ -1068303,16 +1068272,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x32GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 32,
-        "module_capacity_gb": 32,
         "total_gb": 32,
         "capacity_gb": 32,
         "capacity": "32GB",
-        "kit": "1x32GB",
+        "kit": 32,
         "first_word_latency_ns": 13.3,
         "first_word_latency": "13.3 ns",
         "cas_latency": 40,
@@ -1068446,8 +1068409,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 32,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 32,
         "first_word_latency_ns": 13.3,
         "cas_latency": 40,
@@ -1068459,23 +1068422,21 @@
         "color": "White"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
@@ -1068874,7 +1068835,7 @@
     },
     {
       "product_id": "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-cl32-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 (1x32GB) 6400MHz CL32 (AX5U6400C3232G-CLARBK)",
+      "canonical_name": "ADATA RGB 32GB DDR5 6400MHz CL32",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6400MHz AX5U6400C3232G-CLARBK",
       "category": "memory",
       "brand": "XPG",
@@ -1068901,16 +1068862,10 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
-        "module_count": 1,
-        "modules": "1x32GB",
-        "modules_count": 1,
-        "number_of_modules": 1,
-        "module_size_gb": 32,
-        "module_capacity_gb": 32,
         "total_gb": 32,
         "capacity_gb": 32,
         "capacity": "32GB",
-        "kit": "1x32GB",
+        "kit": 32,
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 32,
@@ -1069044,8 +1068999,8 @@
         "speed": "DDR5-6400",
         "speed_mhz": 6400,
         "form_factor": "DIMM",
-        "module_count": 1,
-        "module_size_gb": 32,
+        "module_count": null,
+        "module_size_gb": null,
         "total_gb": 32,
         "first_word_latency_ns": 10.0,
         "cas_latency": 32,
@@ -1069057,28 +1069012,26 @@
         "color": "Black"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
       "product_id": "model:memory:ax5u6400c3232g-clarwh-dimm-lancer-u-32gb-6400mhz-cl32-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 (1x32GB) 6400MHz CL32 (AX5U6400C3232G-CLARWH)",
+      "canonical_name": "ADATA RGB 32GB DDR5 (1x32GB) 6400MHz CL32",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6400MHz AX5U6400C3232G-CLARWH",
       "category": "memory",
       "brand": "XPG",
@@ -1069261,23 +1069214,23 @@
         "color": "White"
       },
       "spec_sources": {
-        "total_gb": "catalog",
-        "memory_type": "catalog",
+        "total_gb": "vendor",
+        "memory_type": "vendor",
         "color": "vendor",
-        "speed_mhz": "catalog",
+        "speed_mhz": "vendor",
         "cas_latency": "vendor",
         "speed": "vendor",
         "lighting": "vendor",
-        "form_factor": "catalog",
+        "form_factor": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "module_count": "catalog",
-        "module_size_gb": "catalog",
-        "registered": "catalog",
+        "module_size_gb": "extracted",
+        "module_count": "derived:memory.module_arithmetic",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
-        "ecc": "derived:memory.no_ecc_marker"
+        "ecc": "derived:memory.no_ecc_marker",
+        "registered": "derived:memory.no_registered_marker"
       }
     },
     {
@@ -1085315,10 +1085268,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
-        "video_outputs": "DisplayPort | HDMI",
-        "display_outputs": "DisplayPort | HDMI",
-        "graphics_output": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1085503,7 +1085456,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1085521,7 +1085474,7 @@
         "socket": "vendor",
         "lighting": "vendor",
         "form_factor": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "chipset": "manufacturer",
         "wireless": "manufacturer",
         "ethernet": "manufacturer",
@@ -1085609,10 +1085562,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
-        "video_outputs": "DisplayPort | HDMI",
-        "display_outputs": "DisplayPort | HDMI",
-        "graphics_output": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1085797,7 +1085750,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1085816,7 +1085769,7 @@
         "memory_type": "manufacturer",
         "lighting": "vendor",
         "chipset": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "wireless": "manufacturer",
         "ethernet": "manufacturer",
         "form_factor": "manufacturer",
@@ -1085889,10 +1085842,10 @@
         "lan": "Ethernet",
         "network": "Ethernet",
         "spec_network_card": "Ethernet",
-        "onboard_video": "DisplayPort",
-        "video_outputs": "DisplayPort",
-        "display_outputs": "DisplayPort",
-        "graphics_output": "DisplayPort",
+        "onboard_video": "1 x DisplayPort",
+        "video_outputs": "1 x DisplayPort",
+        "display_outputs": "1 x DisplayPort",
+        "graphics_output": "1 x DisplayPort",
         "wireless": "Yes",
         "wifi": "Yes",
         "wifi_standard": "Yes",
@@ -1086059,7 +1086012,7 @@
         "sata_ports": null,
         "storage_interface": null,
         "ethernet": "Ethernet",
-        "onboard_video": "DisplayPort",
+        "onboard_video": "1 x DisplayPort",
         "wireless": "Yes",
         "bluetooth": null,
         "thunderbolt_ports": 0,
@@ -1086073,13 +1086026,13 @@
         "color": "Silver / Black"
       },
       "spec_sources": {
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "socket": "reference",
         "form_factor": "reference",
         "wireless": "vendor",
         "ethernet": "vendor",
         "manufacturer": "vendor",
-        "chipset": "vendor",
+        "chipset": "manufacturer",
         "memory_type": "vendor",
         "lighting": "vendor",
         "part_numbers": "vendor",
@@ -1086756,7 +1086709,7 @@
     },
     {
       "product_id": "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-lga-p-prime-wifi-z890-atx",
-      "canonical_name": "ASUS Prime Z890-P LGA 1XHDMI WIFI7",
+      "canonical_name": "ASUS Prime Z890-P LGA 1XHDMI WiFi",
       "description": "לוח אם חברת Asus דגם Prime Z890-P Wifi LGA 1851 DDR5 1xHDMI 1xDP 1xThunderbolt ATX",
       "category": "motherboard",
       "brand": "ASUS",
@@ -1086792,59 +1086745,23 @@
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
-        "memory_slots": 4,
-        "slots": 4,
-        "dimm_slots": 4,
-        "memory_max_gb": 256,
-        "memory_max": 256,
-        "max_memory": 256,
-        "internal_memory_capacity": 256,
-        "memory_speeds": "8666",
-        "memory_speed_oc": "8666",
-        "memory_speed": "8666",
-        "supported_memory_speed": "8666",
-        "pcie_x16_slots": 4,
-        "pcie_x1_slots": 0,
-        "m_2_slots": "4",
-        "m2_slot_details": "4",
-        "m_2_slot_details": "4",
-        "sata_ports": 4,
-        "sata_connections": 4,
-        "storage_interface": "M.2 PCIe, SATA3",
-        "storage_interfaces": "M.2 PCIe, SATA3",
-        "drive_interfaces": "M.2 PCIe, SATA3",
-        "ethernet": "LAN 2.5 Gb/s",
-        "lan": "LAN 2.5 Gb/s",
-        "network": "LAN 2.5 Gb/s",
-        "spec_network_card": "LAN 2.5 Gb/s",
+        "ethernet": "Ethernet",
+        "lan": "Ethernet",
+        "network": "Ethernet",
+        "spec_network_card": "Ethernet",
         "onboard_video": "DisplayPort | HDMI",
         "video_outputs": "DisplayPort | HDMI",
         "display_outputs": "DisplayPort | HDMI",
         "graphics_output": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 7",
+        "wireless": "Yes",
         "wifi": "Yes",
-        "wifi_standard": "WIFI7",
-        "wireless_std": "Wi-Fi 7",
-        "spec_wireless": "Wi-Fi 7",
-        "bluetooth": "Bluetooth 5.4",
-        "bluetooth_version": "Bluetooth 5.4",
-        "thunderbolt_ports": 1,
-        "thunderbolt": 1,
+        "wifi_standard": "Yes",
+        "wireless_std": "Yes",
+        "spec_wireless": "Yes",
         "ecc_support": "No",
         "ecc": "No",
-        "raid_support": "Yes",
-        "raid_level": "Yes",
-        "raid": "Yes",
-        "usb_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_a_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_c_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "audio_chip": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
         "lighting": "No",
-        "rgb_lighting": "No",
-        "m2_slots": 4
+        "rgb_lighting": "No"
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -1086988,64 +1086905,42 @@
         "cpu_support": "Intel Core Ultra 200S (Series 2)",
         "form_factor": "ATX",
         "memory_type": "DDR5",
-        "memory_slots": 4,
-        "memory_max_gb": 256,
-        "memory_speeds": [
-          "8666"
-        ],
-        "pcie_x16_slots": 4,
+        "memory_slots": null,
+        "memory_max_gb": null,
+        "memory_speeds": null,
+        "pcie_x16_slots": null,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": 0,
-        "m2_slots": [
-          "4"
-        ],
-        "sata_ports": 4,
-        "storage_interface": [
-          "M.2 PCIe",
-          "SATA3"
-        ],
-        "ethernet": "LAN 2.5 Gb/s",
+        "pcie_x1_slots": null,
+        "m2_slots": null,
+        "sata_ports": null,
+        "storage_interface": null,
+        "ethernet": "Ethernet",
         "onboard_video": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 7",
-        "bluetooth": "Bluetooth 5.4",
-        "thunderbolt_ports": 1,
+        "wireless": "Yes",
+        "bluetooth": null,
+        "thunderbolt_ports": null,
         "ecc_support": false,
-        "raid_support": true,
-        "usb_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
+        "raid_support": null,
+        "usb_ports": null,
+        "audio": null,
+        "expansion_slots": null,
+        "bios": null,
         "lighting": "No",
         "color": null
       },
       "spec_sources": {
         "onboard_video": "vendor",
-        "memory_type": "manufacturer",
-        "wireless": "manufacturer",
-        "ethernet": "manufacturer",
+        "memory_type": "vendor",
+        "wireless": "vendor",
+        "ethernet": "vendor",
         "manufacturer": "vendor",
         "socket": "vendor",
-        "chipset": "manufacturer",
+        "chipset": "vendor",
         "lighting": "vendor",
-        "form_factor": "manufacturer",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
-        "memory_slots": "manufacturer",
-        "memory_max_gb": "manufacturer",
-        "memory_speeds": "manufacturer",
-        "pcie_x16_slots": "manufacturer",
-        "pcie_x1_slots": "manufacturer",
-        "expansion_slots": "manufacturer",
-        "ecc_support": "manufacturer",
-        "m2_slots": "manufacturer",
-        "sata_ports": "manufacturer",
-        "storage_interface": "manufacturer",
-        "raid_support": "manufacturer",
-        "audio": "manufacturer",
-        "usb_ports": "manufacturer",
-        "thunderbolt_ports": "manufacturer",
-        "bluetooth": "manufacturer",
-        "bios": "manufacturer",
-        "cpu_support": "derived:motherboard.chipset_cpu_table"
+        "cpu_support": "derived:motherboard.chipset_cpu_table",
+        "ecc_support": "derived:motherboard.intel_consumer_pch_no_ecc"
       }
     },
     {
@@ -1087293,7 +1087188,7 @@
     },
     {
       "product_id": "model:motherboard:1851-1xdp-1xhdmi-1xtype-atx-c-ddr5-lga-micro-plus-prime-wifi-z890m-microatx",
-      "canonical_name": "ASUS Prime Z890M Plus LGA WIFI7",
+      "canonical_name": "ASUS Prime Z890M Plus LGA WiFi",
       "description": "לוח אם חברת Asus דגם Prime Z890M Plus Wifi LGA 1851 DDR5 1xHDMI 1xDP 1xType C Micro ATX",
       "category": "motherboard",
       "brand": "ASUS",
@@ -1087329,59 +1087224,25 @@
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
-        "memory_slots": 4,
-        "slots": 4,
-        "dimm_slots": 4,
-        "memory_max_gb": 256,
-        "memory_max": 256,
-        "max_memory": 256,
-        "internal_memory_capacity": 256,
-        "memory_speeds": "8666",
-        "memory_speed_oc": "8666",
-        "memory_speed": "8666",
-        "supported_memory_speed": "8666",
-        "pcie_x16_slots": 4,
-        "pcie_x1_slots": 0,
-        "m_2_slots": "3",
-        "m2_slot_details": "3",
-        "m_2_slot_details": "3",
-        "sata_ports": 6,
-        "sata_connections": 6,
-        "storage_interface": "M.2 PCIe, SATA3",
-        "storage_interfaces": "M.2 PCIe, SATA3",
-        "drive_interfaces": "M.2 PCIe, SATA3",
-        "ethernet": "LAN 2.5 Gb/s",
-        "lan": "LAN 2.5 Gb/s",
-        "network": "LAN 2.5 Gb/s",
-        "spec_network_card": "LAN 2.5 Gb/s",
+        "ethernet": "Ethernet",
+        "lan": "Ethernet",
+        "network": "Ethernet",
+        "spec_network_card": "Ethernet",
         "onboard_video": "DisplayPort | HDMI",
         "video_outputs": "DisplayPort | HDMI",
         "display_outputs": "DisplayPort | HDMI",
         "graphics_output": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 7",
+        "wireless": "Yes",
         "wifi": "Yes",
-        "wifi_standard": "WIFI7",
-        "wireless_std": "Wi-Fi 7",
-        "spec_wireless": "Wi-Fi 7",
-        "bluetooth": "Bluetooth 5.4",
-        "bluetooth_version": "Bluetooth 5.4",
+        "wifi_standard": "Yes",
+        "wireless_std": "Yes",
+        "spec_wireless": "Yes",
         "thunderbolt_ports": 0,
         "thunderbolt": 0,
         "ecc_support": "No",
         "ecc": "No",
-        "raid_support": "Yes",
-        "raid_level": "Yes",
-        "raid": "Yes",
-        "usb_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "usb_a_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "usb_c_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "audio_chip": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
         "lighting": "No",
-        "rgb_lighting": "No",
-        "m2_slots": 3
+        "rgb_lighting": "No"
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -1087525,63 +1087386,42 @@
         "cpu_support": "Intel Core Ultra 200S (Series 2)",
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
-        "memory_slots": 4,
-        "memory_max_gb": 256,
-        "memory_speeds": [
-          "8666"
-        ],
-        "pcie_x16_slots": 4,
+        "memory_slots": null,
+        "memory_max_gb": null,
+        "memory_speeds": null,
+        "pcie_x16_slots": null,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": 0,
-        "m2_slots": [
-          "3"
-        ],
-        "sata_ports": 6,
-        "storage_interface": [
-          "M.2 PCIe",
-          "SATA3"
-        ],
-        "ethernet": "LAN 2.5 Gb/s",
+        "pcie_x1_slots": null,
+        "m2_slots": null,
+        "sata_ports": null,
+        "storage_interface": null,
+        "ethernet": "Ethernet",
         "onboard_video": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 7",
-        "bluetooth": "Bluetooth 5.4",
+        "wireless": "Yes",
+        "bluetooth": null,
         "thunderbolt_ports": 0,
         "ecc_support": false,
-        "raid_support": true,
-        "usb_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
+        "raid_support": null,
+        "usb_ports": null,
+        "audio": null,
+        "expansion_slots": null,
+        "bios": null,
         "lighting": "No",
         "color": null
       },
       "spec_sources": {
-        "memory_type": "manufacturer",
+        "memory_type": "vendor",
         "manufacturer": "vendor",
-        "wireless": "manufacturer",
-        "ethernet": "manufacturer",
-        "chipset": "manufacturer",
+        "wireless": "vendor",
+        "ethernet": "vendor",
+        "chipset": "vendor",
         "socket": "vendor",
         "onboard_video": "vendor",
         "lighting": "vendor",
-        "form_factor": "manufacturer",
+        "form_factor": "vendor",
         "part_numbers": "vendor",
-        "memory_slots": "manufacturer",
-        "memory_max_gb": "manufacturer",
-        "memory_speeds": "manufacturer",
-        "pcie_x16_slots": "manufacturer",
-        "pcie_x1_slots": "manufacturer",
-        "expansion_slots": "manufacturer",
-        "ecc_support": "manufacturer",
-        "m2_slots": "manufacturer",
-        "sata_ports": "manufacturer",
-        "storage_interface": "manufacturer",
-        "raid_support": "manufacturer",
-        "audio": "manufacturer",
-        "usb_ports": "manufacturer",
-        "bluetooth": "manufacturer",
-        "bios": "manufacturer",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
+        "ecc_support": "derived:motherboard.intel_consumer_pch_no_ecc",
         "thunderbolt_ports": "derived:motherboard.no_thunderbolt_in_rich_table"
       }
     },
@@ -1094665,7 +1094505,7 @@
     },
     {
       "product_id": "model:motherboard:1xdp-1xhdmi-2xtype-atx-c-creator-ddr5-proart-wifi-x870e-atx",
-      "canonical_name": "ASUS X870E Proart Creator 1XHDMI 1XDP WiFi",
+      "canonical_name": "ASUS X870E Proart Creator 1XHDMI 1XDP WIFI7",
       "description": "לוח אם חברת Asus דגם PROART X870E CREATOR WIFI ATX DDR5 1xHDMI 1xDP 2xType C",
       "category": "motherboard",
       "brand": "ASUS",
@@ -1094701,27 +1094541,59 @@
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
-        "memory_speeds": "DDR5",
-        "memory_speed_oc": "DDR5",
-        "memory_speed": "DDR5",
-        "supported_memory_speed": "DDR5",
-        "ethernet": "Ethernet",
-        "lan": "Ethernet",
-        "network": "Ethernet",
-        "spec_network_card": "Ethernet",
-        "onboard_video": "DisplayPort | HDMI",
-        "video_outputs": "DisplayPort | HDMI",
-        "display_outputs": "DisplayPort | HDMI",
-        "graphics_output": "DisplayPort | HDMI",
-        "wireless": "Yes",
+        "memory_slots": 4,
+        "slots": 4,
+        "dimm_slots": 4,
+        "memory_max_gb": 256,
+        "memory_max": 256,
+        "max_memory": 256,
+        "internal_memory_capacity": 256,
+        "memory_speeds": "9000, 8000, 7000",
+        "memory_speed_oc": "9000, 8000, 7000",
+        "memory_speed": "9000, 8000, 7000",
+        "supported_memory_speed": "9000, 8000, 7000",
+        "pcie_x16_slots": 3,
+        "pcie_x1_slots": 0,
+        "m_2_slots": "4",
+        "m2_slot_details": "4",
+        "m_2_slot_details": "4",
+        "sata_ports": 4,
+        "sata_connections": 4,
+        "storage_interface": "M.2 PCIe, SATA3",
+        "storage_interfaces": "M.2 PCIe, SATA3",
+        "drive_interfaces": "M.2 PCIe, SATA3",
+        "ethernet": "LAN 10 Gb/s",
+        "lan": "LAN 10 Gb/s",
+        "network": "LAN 10 Gb/s",
+        "spec_network_card": "LAN 10 Gb/s",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "wireless": "Wi-Fi 7",
         "wifi": "Yes",
-        "wifi_standard": "Yes",
-        "wireless_std": "Yes",
-        "spec_wireless": "Yes",
+        "wifi_standard": "WIFI7",
+        "wireless_std": "Wi-Fi 7",
+        "spec_wireless": "Wi-Fi 7",
+        "bluetooth": "Bluetooth 5.4",
+        "bluetooth_version": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
         "thunderbolt": 0,
+        "ecc_support": "Yes",
+        "ecc": "Yes",
+        "raid_support": "Yes",
+        "raid_level": "Yes",
+        "raid": "Yes",
+        "usb_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 20Gbps (Type-C) | 7 x USB 10Gbps (Type-A) | 1 x USB 2.0 (Type-A)",
+        "usb_a_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 20Gbps (Type-C) | 7 x USB 10Gbps (Type-A) | 1 x USB 2.0 (Type-A)",
+        "usb_c_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 20Gbps (Type-C) | 7 x USB 10Gbps (Type-A) | 1 x USB 2.0 (Type-A)",
+        "audio": "Realtek ALC1220P 7.1 Surround Sound High Definition Audio CODEC",
+        "audio_chip": "Realtek ALC1220P 7.1 Surround Sound High Definition Audio CODEC",
+        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x4 mode)",
+        "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
         "lighting": "No",
-        "rgb_lighting": "No"
+        "rgb_lighting": "No",
+        "m2_slots": 4
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -1094865,43 +1094737,64 @@
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
         "form_factor": "ATX",
         "memory_type": "DDR5",
-        "memory_slots": null,
-        "memory_max_gb": null,
+        "memory_slots": 4,
+        "memory_max_gb": 256,
         "memory_speeds": [
-          "DDR5"
+          "9000",
+          "8000",
+          "7000"
         ],
-        "pcie_x16_slots": null,
+        "pcie_x16_slots": 3,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": null,
-        "m2_slots": null,
-        "sata_ports": null,
-        "storage_interface": null,
-        "ethernet": "Ethernet",
-        "onboard_video": "DisplayPort | HDMI",
-        "wireless": "Yes",
-        "bluetooth": null,
+        "pcie_x1_slots": 0,
+        "m2_slots": [
+          "4"
+        ],
+        "sata_ports": 4,
+        "storage_interface": [
+          "M.2 PCIe",
+          "SATA3"
+        ],
+        "ethernet": "LAN 10 Gb/s",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "wireless": "Wi-Fi 7",
+        "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
-        "ecc_support": null,
-        "raid_support": null,
-        "usb_ports": null,
-        "audio": null,
-        "expansion_slots": null,
-        "bios": null,
+        "ecc_support": true,
+        "raid_support": true,
+        "usb_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 20Gbps (Type-C) | 7 x USB 10Gbps (Type-A) | 1 x USB 2.0 (Type-A)",
+        "audio": "Realtek ALC1220P 7.1 Surround Sound High Definition Audio CODEC",
+        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x4 mode)",
+        "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
         "lighting": "No",
         "color": null
       },
       "spec_sources": {
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "manufacturer": "vendor",
-        "form_factor": "vendor",
-        "memory_type": "vendor",
-        "wireless": "vendor",
-        "ethernet": "vendor",
-        "chipset": "vendor",
+        "form_factor": "manufacturer",
+        "memory_type": "manufacturer",
+        "wireless": "manufacturer",
+        "ethernet": "manufacturer",
+        "chipset": "manufacturer",
         "lighting": "vendor",
-        "socket": "vendor",
+        "socket": "manufacturer",
         "part_numbers": "vendor",
-        "memory_speeds": "extracted",
+        "memory_slots": "manufacturer",
+        "memory_max_gb": "manufacturer",
+        "memory_speeds": "manufacturer",
+        "pcie_x16_slots": "manufacturer",
+        "pcie_x1_slots": "manufacturer",
+        "expansion_slots": "manufacturer",
+        "ecc_support": "manufacturer",
+        "m2_slots": "manufacturer",
+        "sata_ports": "manufacturer",
+        "storage_interface": "manufacturer",
+        "raid_support": "manufacturer",
+        "audio": "manufacturer",
+        "usb_ports": "manufacturer",
+        "bluetooth": "manufacturer",
+        "bios": "manufacturer",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "thunderbolt_ports": "derived:motherboard.no_thunderbolt_in_rich_table"
       }
@@ -1096039,10 +1095932,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1096233,7 +1096126,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1096254,7 +1096147,7 @@
         "wireless": "manufacturer",
         "ethernet": "manufacturer",
         "lighting": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1104642,10 +1104535,10 @@
         "lan": "LAN 10 Gb/s",
         "network": "LAN 10 Gb/s",
         "spec_network_card": "LAN 10 Gb/s",
-        "onboard_video": "HDMI | VGA",
-        "video_outputs": "HDMI | VGA",
-        "display_outputs": "HDMI | VGA",
-        "graphics_output": "HDMI | VGA",
+        "onboard_video": "1 x HDMI | 1 x VGA",
+        "video_outputs": "1 x HDMI | 1 x VGA",
+        "display_outputs": "1 x HDMI | 1 x VGA",
+        "graphics_output": "1 x HDMI | 1 x VGA",
         "wireless": "No",
         "wifi": "No",
         "wifi_standard": "No",
@@ -1105040,7 +1104933,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 10 Gb/s",
-        "onboard_video": "HDMI | VGA",
+        "onboard_video": "1 x HDMI | 1 x VGA",
         "wireless": "No",
         "bluetooth": "No",
         "thunderbolt_ports": 1,
@@ -1105058,7 +1104951,7 @@
         "socket": "reference",
         "chipset": "reference",
         "form_factor": "reference",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "memory_max_gb": "manufacturer",
         "thunderbolt_ports": "manufacturer",
         "memory_slots": "manufacturer",
@@ -1105145,10 +1105038,10 @@
         "lan": "LAN 5 Gb/s",
         "network": "LAN 5 Gb/s",
         "spec_network_card": "LAN 5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1105543,7 +1105436,7 @@
           "SATA III"
         ],
         "ethernet": "LAN 5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "yes",
         "thunderbolt_ports": 0,
@@ -1105558,14 +1105451,14 @@
       },
       "spec_sources": {
         "memory_type": "catalog",
-        "socket": "catalog",
+        "socket": "manufacturer",
         "form_factor": "catalog",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "memory_max_gb": "vendor",
         "memory_slots": "catalog",
         "wireless": "catalog",
         "usb_ports": "vendor",
-        "chipset": "catalog",
+        "chipset": "manufacturer",
         "ethernet": "catalog",
         "color": "vendor",
         "bluetooth": "vendor",
@@ -1107025,10 +1106918,10 @@
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
         "spec_network_card": "LAN 1 Gb/s",
-        "onboard_video": "HDMI | VGA | DVI-D | D-Sub",
-        "video_outputs": "HDMI | VGA | DVI-D | D-Sub",
-        "display_outputs": "HDMI | VGA | DVI-D | D-Sub",
-        "graphics_output": "HDMI | VGA | DVI-D | D-Sub",
+        "onboard_video": "1 x HDMI | 1 x DVI-D | 1 x D-Sub",
+        "video_outputs": "1 x HDMI | 1 x DVI-D | 1 x D-Sub",
+        "display_outputs": "1 x HDMI | 1 x DVI-D | 1 x D-Sub",
+        "graphics_output": "1 x HDMI | 1 x DVI-D | 1 x D-Sub",
         "wireless": "Wi-Fi 6",
         "wifi": "Yes",
         "wifi_standard": "WIFI6",
@@ -1107570,7 +1107463,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 1 Gb/s",
-        "onboard_video": "HDMI | VGA | DVI-D | D-Sub",
+        "onboard_video": "1 x HDMI | 1 x DVI-D | 1 x D-Sub",
         "wireless": "Wi-Fi 6",
         "bluetooth": "Bluetooth 5.2",
         "thunderbolt_ports": 0,
@@ -1107594,7 +1107487,7 @@
         "ethernet": "manufacturer",
         "wireless": "manufacturer",
         "bluetooth": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "manufacturer",
         "raid_support": "manufacturer",
         "expansion_slots": "manufacturer",
@@ -1116990,10 +1116883,10 @@
         "lan": "Yes",
         "network": "Yes",
         "spec_network_card": "Yes",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1117521,7 +1117414,7 @@
           "M.2"
         ],
         "ethernet": "Yes",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Yes",
         "thunderbolt_ports": null,
@@ -1117537,7 +1117430,7 @@
       "spec_sources": {
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_type": "vendor",
-        "socket": "vendor",
+        "socket": "manufacturer",
         "form_factor": "vendor",
         "color": "vendor",
         "storage_interface": "vendor",
@@ -1117548,14 +1117441,14 @@
         "wireless": "vendor",
         "model": "vendor",
         "bluetooth": "vendor",
-        "chipset": "vendor",
+        "chipset": "manufacturer",
         "bios": "vendor",
         "part_numbers": "vendor",
         "memory_max_gb": "vendor",
         "memory_speeds": "vendor",
         "m2_slots": "vendor",
         "sata_ports": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "usb_ports": "vendor",
         "audio": "vendor",
         "expansion_slots": "vendor",
@@ -1118093,10 +1117986,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
-        "video_outputs": "1 x DisplayPort | 1 x HDMI",
-        "display_outputs": "1 x DisplayPort | 1 x HDMI",
-        "graphics_output": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1118612,7 +1118505,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 2,
@@ -1118636,7 +1118529,7 @@
         "ethernet": "catalog",
         "wireless": "catalog",
         "bluetooth": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "catalog",
         "raid_support": "catalog",
         "memory_slots": "reference",
@@ -1142105,10 +1141998,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI | USB Type-C",
-        "video_outputs": "HDMI | USB Type-C",
-        "display_outputs": "HDMI | USB Type-C",
-        "graphics_output": "HDMI | USB Type-C",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1142483,7 +1142376,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI | USB Type-C",
+        "onboard_video": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1142508,7 +1142401,7 @@
         "ethernet": "manufacturer",
         "wireless": "manufacturer",
         "bluetooth": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "manufacturer",
         "raid_support": "manufacturer",
         "memory_slots": "reference",
@@ -1234309,10 +1234202,10 @@
         "lan": "LAN 5 Gb/s",
         "network": "LAN 5 Gb/s",
         "spec_network_card": "LAN 5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
-        "video_outputs": "1 x DisplayPort | 1 x HDMI",
-        "display_outputs": "1 x DisplayPort | 1 x HDMI",
-        "graphics_output": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1234825,7 +1234718,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": null,
@@ -1234848,7 +1234741,7 @@
         "wireless": "catalog",
         "ethernet": "catalog",
         "bluetooth": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "catalog",
         "raid_support": "catalog",
         "memory_slots": "reference",
@@ -1261908,10 +1261801,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
-        "video_outputs": "DisplayPort | HDMI",
-        "display_outputs": "DisplayPort | HDMI",
-        "graphics_output": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1262158,7 +1262051,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": null,
@@ -1262187,7 +1262080,7 @@
         "m2_slots": "manufacturer",
         "sata_ports": "manufacturer",
         "raid_support": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "color": "vendor",
         "wireless": "manufacturer",
         "part_numbers": "vendor",
@@ -1270771,10 +1270664,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI | DisplayPort | USB Type-C",
-        "video_outputs": "HDMI | DisplayPort | USB Type-C",
-        "display_outputs": "HDMI | DisplayPort | USB Type-C",
-        "graphics_output": "HDMI | DisplayPort | USB Type-C",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1271147,7 +1271040,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI | DisplayPort | USB Type-C",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 1,
@@ -1271171,7 +1271064,7 @@
         "ethernet": "manufacturer",
         "wireless": "manufacturer",
         "bluetooth": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "manufacturer",
         "raid_support": "manufacturer",
         "memory_slots": "manufacturer",
@@ -1271258,10 +1271151,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
-        "video_outputs": "DisplayPort | HDMI",
-        "display_outputs": "DisplayPort | HDMI",
-        "graphics_output": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1271735,7 +1271628,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort | HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 1,
@@ -1271757,7 +1271650,7 @@
         "m2_slots": "manufacturer",
         "usb_ports": "manufacturer",
         "ethernet": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "wireless": "manufacturer",
         "audio": "manufacturer",
         "raid_support": "manufacturer",
@@ -1280457,10 +1280350,10 @@
         "lan": "LAN 10 Gb/s",
         "network": "LAN 10 Gb/s",
         "spec_network_card": "LAN 10 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
-        "video_outputs": "1 x DisplayPort | 1 x HDMI",
-        "display_outputs": "1 x DisplayPort | 1 x HDMI",
-        "graphics_output": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1280861,7 +1280754,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 10 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": null,
@@ -1280892,7 +1280785,7 @@
         "m2_slots": "manufacturer",
         "sata_ports": "manufacturer",
         "raid_support": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "color": "vendor",
         "wireless": "manufacturer",
         "part_numbers": "vendor",
@@ -1281326,10 +1281219,10 @@
         "lan": "Yes",
         "network": "Yes",
         "spec_network_card": "Yes",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1281915,7 +1281808,7 @@
           "SlimSAS"
         ],
         "ethernet": "Yes",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Yes",
         "thunderbolt_ports": null,
@@ -1281945,7 +1281838,7 @@
         "form_factor": "reference",
         "bios": "vendor",
         "usb_ports": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "expansion_slots": "vendor",
         "sata_ports": "vendor",
         "m2_slots": "vendor",
@@ -1286894,10 +1286787,10 @@
         "lan": "LAN 5 Gb/s",
         "network": "LAN 5 Gb/s",
         "spec_network_card": "LAN 5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1287305,7 +1287198,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1287321,7 +1287214,7 @@
       "spec_sources": {
         "manufacturer": "vendor",
         "model": "vendor",
-        "chipset": "catalog",
+        "chipset": "manufacturer",
         "socket": "reference",
         "form_factor": "reference",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
@@ -1287335,7 +1287228,7 @@
         "m2_slots": "vendor",
         "sata_ports": "catalog",
         "raid_support": "catalog",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "color": "vendor",
         "wireless": "catalog",
         "part_numbers": "vendor",
@@ -1296725,10 +1296618,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
-        "video_outputs": "1 x DisplayPort | 1 x HDMI",
-        "display_outputs": "1 x DisplayPort | 1 x HDMI",
-        "graphics_output": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1297244,7 +1297137,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 2,
@@ -1297267,7 +1297160,7 @@
         "ethernet": "catalog",
         "wireless": "catalog",
         "bluetooth": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "catalog",
         "raid_support": "catalog",
         "memory_slots": "reference",
@@ -1301332,10 +1301225,10 @@
         "lan": "LAN 5 Gb/s",
         "network": "LAN 5 Gb/s",
         "spec_network_card": "LAN 5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1301829,7 +1301722,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1301844,8 +1301737,8 @@
       },
       "spec_sources": {
         "memory_type": "catalog",
-        "socket": "catalog",
-        "chipset": "catalog",
+        "socket": "manufacturer",
+        "chipset": "manufacturer",
         "form_factor": "catalog",
         "storage_interface": "vendor",
         "m2_slots": "vendor",
@@ -1301853,7 +1301746,7 @@
         "wireless": "catalog",
         "ethernet": "catalog",
         "bluetooth": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "catalog",
         "raid_support": "catalog",
         "memory_slots": "catalog",
@@ -1304297,10 +1304190,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1304823,7 +1304716,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1304847,7 +1304740,7 @@
         "wireless": "manufacturer",
         "ethernet": "manufacturer",
         "bluetooth": "manufacturer",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "audio": "manufacturer",
         "raid_support": "manufacturer",
         "memory_slots": "reference",
@@ -1322008,32 +1321901,32 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 256,
-        "memory_max": 256,
-        "max_memory": 256,
-        "internal_memory_capacity": 256,
-        "memory_speeds": "9000, 8000, 7000",
-        "memory_speed_oc": "9000, 8000, 7000",
-        "memory_speed": "9000, 8000, 7000",
-        "supported_memory_speed": "9000, 8000, 7000",
-        "pcie_x16_slots": 4,
-        "pcie_x1_slots": 0,
+        "memory_max_gb": 192,
+        "memory_max": 192,
+        "max_memory": 192,
+        "internal_memory_capacity": 192,
+        "memory_speeds": "8000",
+        "memory_speed_oc": "8000",
+        "memory_speed": "8000",
+        "supported_memory_speed": "8000",
+        "pcie_x16_slots": 3,
+        "pcie_x1_slots": 3,
         "m_2_slots": "4",
         "m2_slot_details": "4",
         "m_2_slot_details": "4",
         "sata_ports": 2,
         "sata_connections": 2,
-        "storage_interface": "M.2 PCIe, SATA3",
-        "storage_interfaces": "M.2 PCIe, SATA3",
-        "drive_interfaces": "M.2 PCIe, SATA3",
+        "storage_interface": "M.2 PCIe",
+        "storage_interfaces": "M.2 PCIe",
+        "drive_interfaces": "M.2 PCIe",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1322041,18 +1321934,16 @@
         "spec_wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "bluetooth_version": "Bluetooth 5.4",
-        "ecc_support": "Yes",
-        "ecc": "Yes",
         "raid_support": "Yes",
         "raid_level": "Yes",
         "raid": "Yes",
-        "usb_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_a_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_c_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "audio_chip": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
+        "usb_ports": "USB Type-C | USB 3.2 | USB 2.0",
+        "usb_a_ports": "USB Type-C | USB 3.2 | USB 2.0",
+        "usb_c_ports": "USB Type-C | USB 3.2 | USB 2.0",
+        "audio": "3 port",
+        "audio_chip": "3 port",
+        "expansion_slots": "PCIe 5.0 x16 slot",
+        "bios": "UEFI AMI",
         "lighting": "No",
         "rgb_lighting": "No",
         "color": "Black / Silver",
@@ -1322548,34 +1322439,31 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 256,
+        "memory_max_gb": 192,
         "memory_speeds": [
-          "9000",
-          "8000",
-          "7000"
+          "8000"
         ],
-        "pcie_x16_slots": 4,
+        "pcie_x16_slots": 3,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": 0,
+        "pcie_x1_slots": 3,
         "m2_slots": [
           "4"
         ],
         "sata_ports": 2,
         "storage_interface": [
-          "M.2 PCIe",
-          "SATA3"
+          "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": null,
-        "ecc_support": true,
+        "ecc_support": null,
         "raid_support": true,
-        "usb_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
+        "usb_ports": "USB Type-C | USB 3.2 | USB 2.0",
+        "audio": "3 port",
+        "expansion_slots": "PCIe 5.0 x16 slot",
+        "bios": "UEFI AMI",
         "lighting": "No",
         "color": "Black / Silver"
       },
@@ -1322584,29 +1322472,28 @@
         "socket": "reference",
         "chipset": "reference",
         "form_factor": "reference",
-        "m2_slots": "manufacturer",
-        "onboard_video": "vendor",
-        "bluetooth": "manufacturer",
-        "raid_support": "manufacturer",
-        "audio": "manufacturer",
-        "wireless": "manufacturer",
-        "storage_interface": "manufacturer",
-        "expansion_slots": "manufacturer",
-        "usb_ports": "manufacturer",
-        "pcie_x16_slots": "manufacturer",
+        "m2_slots": "vendor",
+        "onboard_video": "manufacturer",
+        "bluetooth": "vendor",
+        "raid_support": "catalog",
+        "audio": "vendor",
+        "wireless": "catalog",
+        "storage_interface": "vendor",
+        "expansion_slots": "vendor",
+        "usb_ports": "vendor",
+        "pcie_x16_slots": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
-        "memory_slots": "manufacturer",
-        "memory_max_gb": "manufacturer",
-        "memory_speeds": "manufacturer",
-        "ethernet": "manufacturer",
-        "sata_ports": "manufacturer",
+        "memory_slots": "catalog",
+        "memory_max_gb": "vendor",
+        "memory_speeds": "vendor",
+        "ethernet": "catalog",
+        "sata_ports": "catalog",
         "color": "vendor",
-        "pcie_x1_slots": "manufacturer",
-        "ecc_support": "manufacturer",
-        "bios": "manufacturer",
+        "pcie_x1_slots": "vendor",
+        "bios": "catalog",
         "lighting": "derived:motherboard.no_lighting_mention"
       }
     },
@@ -1323291,24 +1323178,24 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 256,
-        "memory_max": 256,
-        "max_memory": 256,
-        "internal_memory_capacity": 256,
-        "memory_speeds": "8666",
-        "memory_speed_oc": "8666",
-        "memory_speed": "8666",
-        "supported_memory_speed": "8666",
-        "pcie_x16_slots": 4,
-        "pcie_x1_slots": 0,
+        "memory_max_gb": 192,
+        "memory_max": 192,
+        "max_memory": 192,
+        "internal_memory_capacity": 192,
+        "memory_speeds": "8400",
+        "memory_speed_oc": "8400",
+        "memory_speed": "8400",
+        "supported_memory_speed": "8400",
+        "pcie_x16_slots": 3,
+        "pcie_x1_slots": 1,
         "m_2_slots": "4",
         "m2_slot_details": "4",
         "m_2_slot_details": "4",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "M.2 PCIe, SATA3",
-        "storage_interfaces": "M.2 PCIe, SATA3",
-        "drive_interfaces": "M.2 PCIe, SATA3",
+        "storage_interface": "SATA3, M.2 PCIe",
+        "storage_interfaces": "SATA3, M.2 PCIe",
+        "drive_interfaces": "SATA3, M.2 PCIe",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
@@ -1323331,13 +1323218,13 @@
         "raid_support": "Yes",
         "raid_level": "Yes",
         "raid": "Yes",
-        "usb_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_a_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_c_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "audio_chip": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
+        "usb_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "usb_a_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "usb_c_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "audio": "3 port",
+        "audio_chip": "3 port",
+        "expansion_slots": "Trusted Platform Module (TPM) | PCIe 4.0 x16, mode x4 | PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x1",
+        "bios": "UEFI AMI",
         "color": "Black / Silver",
         "colour": "Black / Silver",
         "m2_slots": 4
@@ -1323813,20 +1323700,20 @@
         "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 256,
+        "memory_max_gb": 192,
         "memory_speeds": [
-          "8666"
+          "8400"
         ],
-        "pcie_x16_slots": 4,
+        "pcie_x16_slots": 3,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": 0,
+        "pcie_x1_slots": 1,
         "m2_slots": [
           "4"
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "M.2 PCIe",
-          "SATA3"
+          "SATA3",
+          "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "1 x DisplayPort | 1 x HDMI",
@@ -1323835,10 +1323722,10 @@
         "thunderbolt_ports": 1,
         "ecc_support": false,
         "raid_support": true,
-        "usb_ports": "1 x USB 10Gbps (Type-A) | 2 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
+        "usb_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "audio": "3 port",
+        "expansion_slots": "Trusted Platform Module (TPM) | PCIe 4.0 x16, mode x4 | PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x1",
+        "bios": "UEFI AMI",
         "lighting": null,
         "color": "Black / Silver"
       },
@@ -1323847,30 +1323734,30 @@
         "socket": "reference",
         "chipset": "reference",
         "form_factor": "reference",
-        "storage_interface": "manufacturer",
-        "m2_slots": "manufacturer",
-        "usb_ports": "manufacturer",
-        "ethernet": "manufacturer",
-        "wireless": "manufacturer",
-        "bluetooth": "manufacturer",
-        "onboard_video": "vendor",
-        "audio": "manufacturer",
-        "raid_support": "manufacturer",
-        "memory_slots": "manufacturer",
-        "expansion_slots": "manufacturer",
-        "sata_ports": "manufacturer",
-        "thunderbolt_ports": "manufacturer",
-        "pcie_x16_slots": "manufacturer",
-        "pcie_x1_slots": "manufacturer",
+        "storage_interface": "vendor",
+        "m2_slots": "vendor",
+        "usb_ports": "vendor",
+        "ethernet": "catalog",
+        "wireless": "catalog",
+        "bluetooth": "vendor",
+        "onboard_video": "manufacturer",
+        "audio": "vendor",
+        "raid_support": "catalog",
+        "memory_slots": "catalog",
+        "expansion_slots": "vendor",
+        "sata_ports": "catalog",
+        "thunderbolt_ports": "vendor",
+        "pcie_x16_slots": "vendor",
+        "pcie_x1_slots": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
-        "memory_max_gb": "manufacturer",
-        "memory_speeds": "manufacturer",
+        "memory_max_gb": "vendor",
+        "memory_speeds": "vendor",
         "color": "vendor",
-        "ecc_support": "manufacturer",
-        "bios": "manufacturer"
+        "bios": "catalog",
+        "ecc_support": "derived:motherboard.intel_consumer_pch_no_ecc"
       }
     },
     {
@@ -1323920,28 +1323807,28 @@
         "memory_max": 256,
         "max_memory": 256,
         "internal_memory_capacity": 256,
-        "memory_speeds": "9000, 8000, 7000",
-        "memory_speed_oc": "9000, 8000, 7000",
-        "memory_speed": "9000, 8000, 7000",
-        "supported_memory_speed": "9000, 8000, 7000",
-        "pcie_x16_slots": 3,
-        "pcie_x1_slots": 0,
+        "memory_speeds": "8000",
+        "memory_speed_oc": "8000",
+        "memory_speed": "8000",
+        "supported_memory_speed": "8000",
+        "pcie_x16_slots": 1,
+        "pcie_x1_slots": 1,
         "m_2_slots": "4",
         "m2_slot_details": "4",
         "m_2_slot_details": "4",
         "sata_ports": 2,
         "sata_connections": 2,
-        "storage_interface": "M.2 PCIe, SATA3",
-        "storage_interfaces": "M.2 PCIe, SATA3",
-        "drive_interfaces": "M.2 PCIe, SATA3",
+        "storage_interface": "M.2 PCIe",
+        "storage_interfaces": "M.2 PCIe",
+        "drive_interfaces": "M.2 PCIe",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "No",
         "wifi": "No",
         "wifi_standard": "No",
@@ -1323949,18 +1323836,16 @@
         "spec_wireless": "No",
         "bluetooth": "No",
         "bluetooth_version": "No",
-        "ecc_support": "Yes",
-        "ecc": "Yes",
         "raid_support": "Yes",
         "raid_level": "Yes",
         "raid": "Yes",
-        "usb_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_a_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
-        "usb_c_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
+        "usb_ports": "USB Type-C | USB 3.2 | USB 2.0",
+        "usb_a_ports": "USB Type-C | USB 3.2 | USB 2.0",
+        "usb_c_ports": "USB Type-C | USB 3.2 | USB 2.0",
         "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
         "audio_chip": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
+        "expansion_slots": "PCIe 5.0 x16 slot",
+        "bios": "UEFI AMI",
         "lighting": "No",
         "rgb_lighting": "No",
         "color": "Black / Silver",
@@ -1324407,32 +1324292,29 @@
         "memory_slots": 4,
         "memory_max_gb": 256,
         "memory_speeds": [
-          "9000",
-          "8000",
-          "7000"
+          "8000"
         ],
-        "pcie_x16_slots": 3,
+        "pcie_x16_slots": 1,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": 0,
+        "pcie_x1_slots": 1,
         "m2_slots": [
           "4"
         ],
         "sata_ports": 2,
         "storage_interface": [
-          "M.2 PCIe",
-          "SATA3"
+          "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI",
         "wireless": "No",
         "bluetooth": "No",
         "thunderbolt_ports": null,
-        "ecc_support": true,
+        "ecc_support": null,
         "raid_support": true,
-        "usb_ports": "2 x USB4 (40Gbps) (Type-C) | 1 x USB 10Gbps (Type-A) | 3 x USB 5Gbps (Type-A) | 4 x USB 2.0 (Type-A)",
+        "usb_ports": "USB Type-C | USB 3.2 | USB 2.0",
         "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 Mb Flash ROM, UEFI AMI BIOS",
+        "expansion_slots": "PCIe 5.0 x16 slot",
+        "bios": "UEFI AMI",
         "lighting": "No",
         "color": "Black / Silver"
       },
@@ -1324441,30 +1324323,29 @@
         "socket": "reference",
         "chipset": "reference",
         "form_factor": "reference",
-        "m2_slots": "manufacturer",
-        "onboard_video": "vendor",
-        "ethernet": "manufacturer",
-        "raid_support": "manufacturer",
-        "storage_interface": "manufacturer",
-        "expansion_slots": "manufacturer",
-        "usb_ports": "manufacturer",
-        "pcie_x16_slots": "manufacturer",
+        "m2_slots": "vendor",
+        "onboard_video": "manufacturer",
+        "ethernet": "catalog",
+        "raid_support": "catalog",
+        "storage_interface": "vendor",
+        "expansion_slots": "vendor",
+        "usb_ports": "vendor",
+        "pcie_x16_slots": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_slots": "reference",
         "memory_max_gb": "override",
-        "memory_speeds": "manufacturer",
-        "audio": "manufacturer",
-        "sata_ports": "manufacturer",
+        "memory_speeds": "vendor",
+        "audio": "vendor",
+        "sata_ports": "catalog",
         "color": "reference",
-        "pcie_x1_slots": "manufacturer",
-        "ecc_support": "manufacturer",
-        "wireless": "manufacturer",
-        "bluetooth": "manufacturer",
-        "bios": "manufacturer",
-        "lighting": "derived:motherboard.no_lighting_mention"
+        "pcie_x1_slots": "vendor",
+        "wireless": "catalog",
+        "bios": "catalog",
+        "lighting": "derived:motherboard.no_lighting_mention",
+        "bluetooth": "derived:motherboard.no_wifi_no_bluetooth"
       }
     },
     {
@@ -1324802,32 +1324683,32 @@
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
-        "memory_max_gb": 256,
-        "memory_max": 256,
-        "max_memory": 256,
-        "internal_memory_capacity": 256,
-        "memory_speeds": "8666",
-        "memory_speed_oc": "8666",
-        "memory_speed": "8666",
-        "supported_memory_speed": "8666",
-        "pcie_x16_slots": 4,
-        "pcie_x1_slots": 0,
+        "memory_max_gb": 192,
+        "memory_max": 192,
+        "max_memory": 192,
+        "internal_memory_capacity": 192,
+        "memory_speeds": "8400",
+        "memory_speed_oc": "8400",
+        "memory_speed": "8400",
+        "supported_memory_speed": "8400",
+        "pcie_x16_slots": 2,
+        "pcie_x1_slots": 2,
         "m_2_slots": "3",
         "m2_slot_details": "3",
         "m_2_slot_details": "3",
         "sata_ports": 6,
         "sata_connections": 6,
-        "storage_interface": "M.2 PCIe, SATA3",
-        "storage_interfaces": "M.2 PCIe, SATA3",
-        "drive_interfaces": "M.2 PCIe, SATA3",
+        "storage_interface": "SATA3, M.2 PCIe",
+        "storage_interfaces": "SATA3, M.2 PCIe",
+        "drive_interfaces": "SATA3, M.2 PCIe",
         "ethernet": "LAN 2.5 Gb/s",
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
-        "video_outputs": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
-        "display_outputs": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
-        "graphics_output": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
+        "video_outputs": "1 x DisplayPort | 1 x HDMI",
+        "display_outputs": "1 x DisplayPort | 1 x HDMI",
+        "graphics_output": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1324842,13 +1324723,13 @@
         "raid_support": "Yes",
         "raid_level": "Yes",
         "raid": "Yes",
-        "usb_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "usb_a_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "usb_c_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "audio_chip": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
+        "usb_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "usb_a_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "usb_c_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "audio": "3 port",
+        "audio_chip": "3 port",
+        "expansion_slots": "Trusted Platform Module (TPM) | PCIe 4.0 x16, mode x4 | PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x1",
+        "bios": "UEFI AMI",
         "color": "Black / Silver",
         "colour": "Black / Silver",
         "m2_slots": 3
@@ -1325354,64 +1325235,64 @@
         "form_factor": "Micro-ATX",
         "memory_type": "DDR5",
         "memory_slots": 4,
-        "memory_max_gb": 256,
+        "memory_max_gb": 192,
         "memory_speeds": [
-          "8666"
+          "8400"
         ],
-        "pcie_x16_slots": 4,
+        "pcie_x16_slots": 2,
         "pcie_x4_slots": null,
-        "pcie_x1_slots": 0,
+        "pcie_x1_slots": 2,
         "m2_slots": [
           "3"
         ],
         "sata_ports": 6,
         "storage_interface": [
-          "M.2 PCIe",
-          "SATA3"
+          "SATA3",
+          "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x DisplayPort | 1 x HDMI | USB Type-C (DisplayPort Alt Mode)",
+        "onboard_video": "1 x DisplayPort | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 1,
         "ecc_support": false,
         "raid_support": true,
-        "usb_ports": "1 x USB 20Gbps (Type-C) | 1 x USB 10Gbps (Type-A) | 4 x USB 5Gbps (Type-A) | 2 x USB 2.0 (Type-A)",
-        "audio": "Realtek 7.1 Surround Sound High Definition Audio CODEC",
-        "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 (x4 mode) | PCIe 4.0 x16 (x1 mode)",
-        "bios": "256 (128+128) Mb Flash ROM, UEFI AMI BIOS",
+        "usb_ports": "USB 2.0 | USB 3.2 | USB Type-C",
+        "audio": "3 port",
+        "expansion_slots": "Trusted Platform Module (TPM) | PCIe 4.0 x16, mode x4 | PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x1",
+        "bios": "UEFI AMI",
         "lighting": null,
         "color": "Black / Silver"
       },
       "spec_sources": {
-        "memory_type": "manufacturer",
+        "memory_type": "catalog",
         "socket": "catalog",
         "chipset": "manufacturer",
-        "form_factor": "manufacturer",
-        "storage_interface": "manufacturer",
-        "m2_slots": "manufacturer",
-        "usb_ports": "manufacturer",
-        "ethernet": "manufacturer",
-        "wireless": "manufacturer",
-        "bluetooth": "manufacturer",
-        "onboard_video": "vendor",
-        "audio": "manufacturer",
-        "raid_support": "manufacturer",
-        "memory_slots": "manufacturer",
-        "expansion_slots": "manufacturer",
-        "sata_ports": "manufacturer",
+        "form_factor": "catalog",
+        "storage_interface": "vendor",
+        "m2_slots": "vendor",
+        "usb_ports": "vendor",
+        "ethernet": "catalog",
+        "wireless": "catalog",
+        "bluetooth": "vendor",
+        "onboard_video": "manufacturer",
+        "audio": "vendor",
+        "raid_support": "catalog",
+        "memory_slots": "catalog",
+        "expansion_slots": "vendor",
+        "sata_ports": "catalog",
         "thunderbolt_ports": "vendor",
-        "pcie_x16_slots": "manufacturer",
-        "pcie_x1_slots": "manufacturer",
+        "pcie_x16_slots": "vendor",
+        "pcie_x1_slots": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
-        "memory_max_gb": "manufacturer",
-        "memory_speeds": "manufacturer",
+        "memory_max_gb": "vendor",
+        "memory_speeds": "vendor",
         "color": "vendor",
-        "ecc_support": "manufacturer",
-        "bios": "manufacturer"
+        "bios": "catalog",
+        "ecc_support": "derived:motherboard.intel_consumer_pch_no_ecc"
       }
     },
     {
@@ -1410931,7 +1410812,7 @@
         "dimension": "22x80x2.15(3.13)mm",
         "mtbf_hours": 1500000,
         "mtbf": 1500000,
-        "weight_g": 8
+        "weight_g": 7
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -1411053,24 +1410934,24 @@
         "dimensions_mm": "22x80x2.15(3.13)mm",
         "mtbf_hours": 1500000,
         "warranty_years": null,
-        "weight_g": 8
+        "weight_g": 7
       },
       "spec_sources": {
         "capacity_gb": "vendor",
         "form_factor": "reference",
-        "type": "catalog",
+        "type": "vendor",
         "interface": "reference",
-        "weight_g": "catalog",
+        "weight_g": "vendor",
         "series": "vendor",
         "dimensions_mm": "vendor",
-        "mtbf_hours": "catalog",
+        "mtbf_hours": "vendor",
         "nand": "reference",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "nvme": "catalog",
         "pcie_gen": "extracted",
-        "read_speed_mbs": "extracted"
+        "read_speed_mbs": "extracted",
+        "nvme": "derived:storage.interface_nvme"
       }
     },
     {
@@ -1413256,8 +1413137,7 @@
         "dimensions": "22x80x3.3(4.3)mm",
         "dimension": "22x80x3.3(4.3)mm",
         "mtbf_hours": 2000000,
-        "mtbf": 2000000,
-        "weight_g": 10
+        "mtbf": 2000000
       },
       "matched_by": "identity",
       "vendor_count": 2,
@@ -1413449,23 +1413329,22 @@
         "dimensions_mm": "22x80x3.3(4.3)mm",
         "mtbf_hours": 2000000,
         "warranty_years": null,
-        "weight_g": 10
+        "weight_g": null
       },
       "spec_sources": {
         "capacity_gb": "vendor",
         "form_factor": "vendor",
-        "type": "catalog",
+        "type": "vendor",
         "interface": "vendor",
         "series": "vendor",
         "dimensions_mm": "vendor",
-        "mtbf_hours": "catalog",
+        "mtbf_hours": "vendor",
         "nand": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "nvme": "catalog",
+        "nvme": "vendor",
         "pcie_gen": "vendor",
-        "weight_g": "catalog",
         "read_speed_mbs": "extracted"
       }
     },
@@ -1414041,8 +1413920,7 @@
         "dimensions": "22x80x3.3(4.3)mm",
         "dimension": "22x80x3.3(4.3)mm",
         "mtbf_hours": 2000000,
-        "mtbf": 2000000,
-        "weight_g": 10
+        "mtbf": 2000000
       },
       "matched_by": "identity",
       "vendor_count": 2,
@@ -1414236,23 +1414114,22 @@
         "dimensions_mm": "22x80x3.3(4.3)mm",
         "mtbf_hours": 2000000,
         "warranty_years": null,
-        "weight_g": 10
+        "weight_g": null
       },
       "spec_sources": {
         "capacity_gb": "vendor",
         "form_factor": "reference",
-        "type": "catalog",
+        "type": "vendor",
         "interface": "reference",
         "series": "vendor",
         "dimensions_mm": "vendor",
-        "mtbf_hours": "catalog",
+        "mtbf_hours": "vendor",
         "nand": "reference",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "nvme": "catalog",
+        "nvme": "vendor",
         "pcie_gen": "vendor",
-        "weight_g": "catalog",
         "read_speed_mbs": "extracted"
       }
     },
@@ -1423870,8 +1423747,7 @@
         "dimension": "22x80x2.15(3.13)mm",
         "mtbf_hours": 1500000,
         "mtbf": 1500000,
-        "warranty_years": 5,
-        "weight_g": 8
+        "weight_g": 7
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -1423992,26 +1423868,25 @@
         "series": "XPG GAMMIX S60 BLADE",
         "dimensions_mm": "22x80x2.15(3.13)mm",
         "mtbf_hours": 1500000,
-        "warranty_years": 5,
-        "weight_g": 8
+        "warranty_years": null,
+        "weight_g": 7
       },
       "spec_sources": {
         "capacity_gb": "vendor",
         "form_factor": "reference",
-        "type": "catalog",
+        "type": "vendor",
         "interface": "reference",
-        "weight_g": "catalog",
+        "weight_g": "vendor",
         "series": "vendor",
         "dimensions_mm": "vendor",
-        "mtbf_hours": "catalog",
+        "mtbf_hours": "vendor",
         "nand": "reference",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "nvme": "catalog",
-        "warranty_years": "catalog",
         "pcie_gen": "extracted",
-        "read_speed_mbs": "extracted"
+        "read_speed_mbs": "extracted",
+        "nvme": "derived:storage.interface_nvme"
       }
     },
     {
@@ -1454273,10 +1454148,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort",
-        "video_outputs": "DisplayPort",
-        "display_outputs": "DisplayPort",
-        "graphics_output": "DisplayPort",
+        "onboard_video": "1 x DisplayPort",
+        "video_outputs": "1 x DisplayPort",
+        "display_outputs": "1 x DisplayPort",
+        "graphics_output": "1 x DisplayPort",
         "wireless": "Wi-Fi 6",
         "wifi": "Yes",
         "wifi_standard": "WIFI6",
@@ -1454523,7 +1454398,7 @@
         "sata_ports": 4,
         "storage_interface": null,
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "DisplayPort",
+        "onboard_video": "1 x DisplayPort",
         "wireless": "Wi-Fi 6",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1454551,7 +1454426,7 @@
         "bluetooth": "vendor",
         "m2_slots": "vendor",
         "sata_ports": "catalog",
-        "onboard_video": "vendor",
+        "onboard_video": "manufacturer",
         "usb_ports": "vendor",
         "color": "reference",
         "wireless": "catalog",
@@ -1490497,7 +1490372,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "45da1219ec4bbc1853391a2b9a9f801fca3b3ef8",
+  "source_revision": "533148b431fa358843ed966caff0777005879661",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1491424,11 +1491299,11 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
-      "onboard_video"
+      "model:motherboard:1xdp-1xhdmi-2xtype-atx-c-creator-ddr5-proart-wifi-x870e-atx",
+      "memory_speeds"
     ],
     [
-      "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
+      "model:motherboard:1xdp-1xhdmi-2xtype-atx-c-creator-ddr5-proart-wifi-x870e-atx",
       "onboard_video"
     ],
     [
@@ -1491438,10 +1491313,6 @@
     [
       "model:motherboard:a-b550m-csm-prime-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:a-b550m-ii-prime-wifi-microatx",
-      "onboard_video"
     ],
     [
       "model:motherboard:a-b760m-csm-prime-microatx-2",
@@ -1491465,19 +1491336,11 @@
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
       "storage_interface"
     ],
     [
       "model:motherboard:a-gaming-rog-strix-wifi-z890-atx",
       "memory_max_gb"
-    ],
-    [
-      "model:motherboard:a-gaming-rog-strix-wifi-z890-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:a520m-h-microatx",
@@ -1491676,10 +1491539,6 @@
       "wireless"
     ],
     [
-      "model:motherboard:b850-e-gaming-rog-strix-wifi-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:b850-eagle-wifi6e-atx",
       "color"
     ],
@@ -1491760,20 +1491619,12 @@
       "m2_slots"
     ],
     [
-      "model:motherboard:b860-gaming-plus-tuf-wifi-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:b860-p-pro",
       "socket"
     ],
     [
       "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
       "color"
-    ],
-    [
-      "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
-      "onboard_video"
     ],
     [
       "model:motherboard:challenger-h810itx-wifi-miniitx",
@@ -1491786,10 +1491637,6 @@
     [
       "model:motherboard:creator-proart-wifi-x870e-atx",
       "memory_max_gb"
-    ],
-    [
-      "model:motherboard:creator-proart-wifi-x870e-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
@@ -1491806,10 +1491653,6 @@
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
       "manufacturer"
-    ],
-    [
-      "model:motherboard:crosshair-extreme-rog-x870e-eatx",
-      "onboard_video"
     ],
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
@@ -1491840,10 +1491683,6 @@
       "memory_max_gb"
     ],
     [
-      "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:e-h610m-pro-microatx",
       "memory_max_gb"
     ],
@@ -1491872,10 +1491711,6 @@
       "sata_ports"
     ],
     [
-      "model:motherboard:f-gaming-rog-strix-wifi-z890-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
       "chipset"
     ],
@@ -1491901,11 +1491736,19 @@
     ],
     [
       "model:motherboard:gaming-max-wifi7-x870-atx",
+      "expansion_slots"
+    ],
+    [
+      "model:motherboard:gaming-max-wifi7-x870-atx",
+      "memory_speeds"
+    ],
+    [
+      "model:motherboard:gaming-max-wifi7-x870-atx",
       "onboard_video"
     ],
     [
-      "model:motherboard:gaming-neo-pro-tuf-w-wifi7-x870-atx",
-      "onboard_video"
+      "model:motherboard:gaming-max-wifi7-x870-atx",
+      "usb_ports"
     ],
     [
       "model:motherboard:gaming-plus-wifi-x870e-atx",
@@ -1491918,10 +1491761,6 @@
     [
       "model:motherboard:gaming-tuf-wifi7-x870e-atx",
       "color"
-    ],
-    [
-      "model:motherboard:gaming-tuf-wifi7-x870e-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:gaming-wifi6-x870-atx",
@@ -1491984,6 +1491823,10 @@
       "onboard_video"
     ],
     [
+      "model:motherboard:p-prime-wifi-x870-atx",
+      "pcie_x16_slots"
+    ],
+    [
       "model:motherboard:p-prime-wifi-z790-atx",
       "memory_max_gb"
     ],
@@ -1491998,6 +1491841,10 @@
     [
       "model:motherboard:p-pro-wifi-z790-atx",
       "memory_max_gb"
+    ],
+    [
+      "model:motherboard:plus-prime-wifi-z890m-atx",
+      "form_factor"
     ],
     [
       "model:motherboard:plus-prime-wifi-z890m-atx",
@@ -1492180,10 +1492027,6 @@
       "interface"
     ],
     [
-      "motherboard:asus:b860m-max-gaming-ax",
-      "onboard_video"
-    ],
-    [
       "mpn:gpu:ne63060u19k9pg190l",
       "interface"
     ],
@@ -1492202,25 +1492045,25 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16341,
+      "conflicts": 16310,
       "issues": 87,
       "invalid": 1326
     },
-    "distinct_disagreements": 6146,
-    "distinct_product_fields": 5086,
-    "open_product_fields": 425,
-    "audit_only_spec_comparisons": 4466,
+    "distinct_disagreements": 6134,
+    "distinct_product_fields": 5064,
+    "open_product_fields": 417,
+    "audit_only_spec_comparisons": 4464,
     "audit_only_by_reason": {
       "calculated_volume": 1,
-      "compatible_bios": 82,
+      "compatible_bios": 78,
       "compatible_capacity": 20,
-      "compatible_case_roles": 139,
+      "compatible_case_roles": 137,
       "compatible_color": 49,
       "compatible_cpu_support": 12,
       "compatible_dimensions": 12,
       "compatible_ethernet": 64,
-      "compatible_expansion": 26,
-      "compatible_filter": 35,
+      "compatible_expansion": 28,
+      "compatible_filter": 30,
       "compatible_graphics": 55,
       "compatible_lighting": 234,
       "compatible_manufacturer": 36,
@@ -1492230,32 +1492073,32 @@
       "compatible_side_panel": 68,
       "compatible_sockets": 22,
       "compatible_storage": 350,
-      "compatible_usb": 400,
-      "compatible_video_scope": 69,
+      "compatible_usb": 402,
+      "compatible_video_scope": 81,
       "estimated_filter": 32,
-      "exact_primary_source": 134,
+      "exact_primary_source": 136,
       "inferred_model": 1053,
       "listing_identifiers": 22,
-      "matching_projection": 706,
+      "matching_projection": 691,
       "model_repeats_kit_specs": 144,
       "model_repeats_specs": 23,
       "part_number_label": 82,
       "part_number_spelling": 116,
-      "ranked_source": 349,
+      "ranked_source": 355,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 473,
+    "open_total": 467,
     "open_by_kind": {
       "packaging_conflict": 40,
-      "spec_conflict": 433
+      "spec_conflict": 427
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
       "spec_conflict": 20
     },
     "reopened_reviews": 0,
-    "legacy_unverified": 884,
+    "legacy_unverified": 880,
     "by_scope": [
       {
         "kind": "duplicate_vendor",
@@ -1492682,7 +1492525,7 @@
         "category": "case",
         "field": "fan_front",
         "disposition": "audit_only",
-        "count": 54
+        "count": 53
       },
       {
         "kind": "spec_conflict",
@@ -1492731,7 +1492574,7 @@
         "category": "case",
         "field": "fan_top",
         "disposition": "audit_only",
-        "count": 53
+        "count": 52
       },
       {
         "kind": "spec_conflict",
@@ -1492836,7 +1492679,7 @@
         "category": "case",
         "field": "mb_form_factors",
         "disposition": "audit_only",
-        "count": 123
+        "count": 121
       },
       {
         "kind": "spec_conflict",
@@ -1492864,7 +1492707,7 @@
         "category": "case",
         "field": "model",
         "disposition": "audit_only",
-        "count": 278
+        "count": 279
       },
       {
         "kind": "spec_conflict",
@@ -1494005,7 +1493848,7 @@
         "category": "motherboard",
         "field": "bios",
         "disposition": "audit_only",
-        "count": 83
+        "count": 79
       },
       {
         "kind": "spec_conflict",
@@ -1494096,7 +1493939,7 @@
         "category": "motherboard",
         "field": "ethernet",
         "disposition": "dismissed",
-        "count": 23
+        "count": 21
       },
       {
         "kind": "spec_conflict",
@@ -1494110,7 +1493953,7 @@
         "category": "motherboard",
         "field": "expansion_slots",
         "disposition": "audit_only",
-        "count": 98
+        "count": 93
       },
       {
         "kind": "spec_conflict",
@@ -1494124,14 +1493967,14 @@
         "category": "motherboard",
         "field": "expansion_slots",
         "disposition": "open",
-        "count": 1
+        "count": 2
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "form_factor",
         "disposition": "audit_only",
-        "count": 24
+        "count": 23
       },
       {
         "kind": "spec_conflict",
@@ -1494145,7 +1493988,7 @@
         "category": "motherboard",
         "field": "form_factor",
         "disposition": "open",
-        "count": 2
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1494173,13 +1494016,6 @@
         "category": "motherboard",
         "field": "manufacturer",
         "disposition": "open",
-        "count": 3
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "memory_max_gb",
-        "disposition": "audit_only",
         "count": 3
       },
       {
@@ -1494215,14 +1494051,14 @@
         "category": "motherboard",
         "field": "memory_speeds",
         "disposition": "audit_only",
-        "count": 22
+        "count": 17
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "memory_speeds",
         "disposition": "open",
-        "count": 2
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1494271,7 +1494107,7 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "audit_only",
-        "count": 81
+        "count": 120
       },
       {
         "kind": "spec_conflict",
@@ -1494285,7 +1494121,7 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "open",
-        "count": 36
+        "count": 22
       },
       {
         "kind": "spec_conflict",
@@ -1494313,21 +1494149,21 @@
         "category": "motherboard",
         "field": "pcie_x16_slots",
         "disposition": "audit_only",
-        "count": 23
+        "count": 18
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "pcie_x16_slots",
         "disposition": "open",
-        "count": 5
+        "count": 6
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "pcie_x1_slots",
         "disposition": "audit_only",
-        "count": 11
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1494397,7 +1494233,7 @@
         "category": "motherboard",
         "field": "usb_ports",
         "disposition": "audit_only",
-        "count": 276
+        "count": 267
       },
       {
         "kind": "spec_conflict",
@@ -1494411,7 +1494247,7 @@
         "category": "motherboard",
         "field": "usb_ports",
         "disposition": "open",
-        "count": 4
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1494425,7 +1494261,7 @@
         "category": "motherboard",
         "field": "wireless",
         "disposition": "dismissed",
-        "count": 29
+        "count": 27
       },
       {
         "kind": "spec_conflict",
@@ -1494803,7 +1494639,7 @@
         "category": "storage",
         "field": "weight_g",
         "disposition": "audit_only",
-        "count": 4
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1495440,16 +1495276,16 @@
       {
         "category": "motherboard",
         "field": "expansion_slots",
-        "decisions": 1,
+        "decisions": 2,
         "applicable": 598,
-        "per_1000": 1.67
+        "per_1000": 3.34
       },
       {
         "category": "motherboard",
         "field": "form_factor",
-        "decisions": 2,
+        "decisions": 3,
         "applicable": 598,
-        "per_1000": 3.34
+        "per_1000": 5.02
       },
       {
         "category": "motherboard",
@@ -1495482,9 +1495318,9 @@
       {
         "category": "motherboard",
         "field": "memory_speeds",
-        "decisions": 2,
+        "decisions": 4,
         "applicable": 598,
-        "per_1000": 3.34
+        "per_1000": 6.69
       },
       {
         "category": "motherboard",
@@ -1495503,9 +1495339,9 @@
       {
         "category": "motherboard",
         "field": "onboard_video",
-        "decisions": 33,
+        "decisions": 19,
         "applicable": 598,
-        "per_1000": 55.18
+        "per_1000": 31.77
       },
       {
         "category": "motherboard",
@@ -1495517,9 +1495353,9 @@
       {
         "category": "motherboard",
         "field": "pcie_x16_slots",
-        "decisions": 5,
+        "decisions": 6,
         "applicable": 598,
-        "per_1000": 8.36
+        "per_1000": 10.03
       },
       {
         "category": "motherboard",
@@ -1495545,9 +1495381,9 @@
       {
         "category": "motherboard",
         "field": "usb_ports",
-        "decisions": 4,
+        "decisions": 5,
         "applicable": 598,
-        "per_1000": 6.69
+        "per_1000": 8.36
       },
       {
         "category": "motherboard",
@@ -1495679,7 +1495515,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T18:41:52.009768+00:00",
+      "previous_generated_at": "2026-12-09T18:58:46.248431+00:00",
       "families": [
         {
           "category": "aio",
@@ -1495911,14 +1495747,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 1
           },
           "per_1000": {
             "open": 1.66,
             "new": 0.0,
             "recurring": 1.66,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 1.66
           }
         },
         {
@@ -1495959,6 +1495795,26 @@
             "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
+          }
+        },
+        {
+          "category": "case",
+          "field": "fan_top",
+          "applicable": 601,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 1
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 1.66
           }
         },
         {
@@ -1496983,6 +1496839,46 @@
         },
         {
           "category": "memory",
+          "field": "module_count",
+          "applicable": 383,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 8
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 20.89
+          }
+        },
+        {
+          "category": "memory",
+          "field": "module_size_gb",
+          "applicable": 383,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 8
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 20.89
+          }
+        },
+        {
+          "category": "memory",
           "field": "speed_mhz",
           "applicable": 383,
           "audited": 0,
@@ -1497043,6 +1496939,46 @@
         },
         {
           "category": "motherboard",
+          "field": "audio",
+          "applicable": 598,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 2
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 3.34
+          }
+        },
+        {
+          "category": "motherboard",
+          "field": "bios",
+          "applicable": 598,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 2
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 3.34
+          }
+        },
+        {
+          "category": "motherboard",
           "field": "bluetooth",
           "applicable": 598,
           "audited": 0,
@@ -1497051,14 +1496987,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
             "open": 1.67,
             "new": 0.0,
             "recurring": 1.67,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497123,6 +1497059,26 @@
         },
         {
           "category": "motherboard",
+          "field": "ecc_support",
+          "applicable": 598,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 2
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 3.34
+          }
+        },
+        {
+          "category": "motherboard",
           "field": "ethernet",
           "applicable": 598,
           "audited": 0,
@@ -1497147,18 +1497103,18 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 1,
-            "new": 0,
+            "open": 2,
+            "new": 1,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
-            "open": 1.67,
-            "new": 0.0,
+            "open": 3.34,
+            "new": 1.67,
             "recurring": 1.67,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497167,15 +1497123,15 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 2,
-            "new": 0,
+            "open": 3,
+            "new": 1,
             "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 3.34,
-            "new": 0.0,
+            "open": 5.02,
+            "new": 1.67,
             "recurring": 3.34,
             "reopened": 0.0,
             "newly_unknown": 0.0
@@ -1497191,14 +1497147,14 @@
             "new": 0,
             "recurring": 6,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
             "open": 10.03,
             "new": 0.0,
             "recurring": 10.03,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497231,14 +1497187,14 @@
             "new": 0,
             "recurring": 19,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
             "open": 31.77,
             "new": 0.0,
             "recurring": 31.77,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497251,14 +1497207,14 @@
             "new": 0,
             "recurring": 6,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
             "open": 10.03,
             "new": 0.0,
             "recurring": 10.03,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497267,18 +1497223,18 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 2,
-            "new": 0,
+            "open": 4,
+            "new": 2,
             "recurring": 2,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
-            "open": 3.34,
-            "new": 0.0,
+            "open": 6.69,
+            "new": 3.34,
             "recurring": 3.34,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497327,16 +1497283,16 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 33,
-            "new": 0,
-            "recurring": 33,
+            "open": 19,
+            "new": 1,
+            "recurring": 18,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 55.18,
-            "new": 0.0,
-            "recurring": 55.18,
+            "open": 31.77,
+            "new": 1.67,
+            "recurring": 30.1,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1497367,18 +1497323,58 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 5,
-            "new": 0,
+            "open": 6,
+            "new": 1,
             "recurring": 5,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
-            "open": 8.36,
-            "new": 0.0,
+            "open": 10.03,
+            "new": 1.67,
             "recurring": 8.36,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
+          }
+        },
+        {
+          "category": "motherboard",
+          "field": "pcie_x1_slots",
+          "applicable": 598,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 2
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 3.34
+          }
+        },
+        {
+          "category": "motherboard",
+          "field": "raid_support",
+          "applicable": 598,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 2
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497391,14 +1497387,14 @@
             "new": 0,
             "recurring": 4,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
             "open": 6.69,
             "new": 0.0,
             "recurring": 6.69,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497431,14 +1497427,34 @@
             "new": 0,
             "recurring": 11,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
             "open": 18.39,
             "new": 0.0,
             "recurring": 18.39,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
+          }
+        },
+        {
+          "category": "motherboard",
+          "field": "thunderbolt_ports",
+          "applicable": 598,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 1
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 1.67
           }
         },
         {
@@ -1497447,18 +1497463,18 @@
           "applicable": 598,
           "audited": 0,
           "counts": {
-            "open": 4,
-            "new": 0,
+            "open": 5,
+            "new": 1,
             "recurring": 4,
             "reopened": 0,
-            "newly_unknown": 0
+            "newly_unknown": 2
           },
           "per_1000": {
-            "open": 6.69,
-            "new": 0.0,
+            "open": 8.36,
+            "new": 1.67,
             "recurring": 6.69,
             "reopened": 0.0,
-            "newly_unknown": 0.0
+            "newly_unknown": 3.34
           }
         },
         {
@@ -1497779,6 +1497795,46 @@
             "recurring": 15.5,
             "reopened": 0.0,
             "newly_unknown": 0.0
+          }
+        },
+        {
+          "category": "storage",
+          "field": "warranty_years",
+          "applicable": 258,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 1
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 3.88
+          }
+        },
+        {
+          "category": "storage",
+          "field": "weight_g",
+          "applicable": 258,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 2
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 7.75
           }
         },
         {
