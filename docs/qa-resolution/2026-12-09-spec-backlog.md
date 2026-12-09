@@ -250,7 +250,13 @@ claims (ROG Strix Z890-A, ProArt X870E-Creator); ASUS’s own pages state
 256 GB for both, so they carry the same override. Prime Z790-P WIFI6’s
 192 GB reference value is likewise pinned: the ASUS cache entry for the
 board (CSM page, shared hardware) states 192 GB against a 128 GB vendor
-row.
+row. The thirteen remaining memory-maximum rows were settled the same way
+from the makers’ own pages (MSI/Gigabyte/ASUS specification pages, reached
+directly or through their indexed spec text where the sites block scripts):
+B650 Gaming X AX V2 and PRO Z790-P WIFI move to 256 GB, the MSI B760/H610
+DDR4 boards to their 64/128 GB page values, and the boards whose reference
+value the maker confirms (B550M DS3H R2, B760M Bomber/Gaming WiFi, PRO
+H610M-E DDR5, H810M Gaming WiFi6E, Prime H610M-K) are pinned at that value.
 Storage-interface audit closures are no longer vetoed by unrelated invalid
 rear-I/O rows on the same field (those rows never entered the merge and
 stay in the invalid list); identity uncertainty still vetoes. A stated
@@ -403,6 +409,8 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Bounding-box metric found in projection inputs; Gigabyte plain-RGB naming | 380 | 373 | 420 |
 | `dc06bb97` (CI) | Bot catalog for `e642eb35` (batch 13), verified on origin | 378 | 371 | 418 |
 | local replay | Nested bounding-box evidence, Prime Z790-P 192 GB pin | 369 | 362 | 409 |
+| `ff192aaa` (CI) | Bot catalog for `0e4f92d4` (batch 14), verified on origin | 369 | 362 | 409 |
+| local replay | Thirteen memory-max overrides verified on maker pages (MSI/Gigabyte/ASUS) | 356 | — | 396 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

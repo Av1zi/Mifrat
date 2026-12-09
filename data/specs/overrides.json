@@ -622,6 +622,45 @@
     },
     "model:motherboard:p-prime-wifi-z790-atx": {
       "memory_max_gb": 192
+    },
+    "model:motherboard:ax-b650-gaming-v2-x-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b-b650m-pro-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b760m-bomber-wifi-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b760m-ddr4-p-pro-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b760m-e-pro-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:ddr4-e-h610m-pro-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:ddr4-g-h610m-pro-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:gaming-h810m-wifi6e-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:p-pro-wifi-z790-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:h610m-k-lga1700-microatx-prime-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b550m-ds3h-r2-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b760m-gaming-wifi-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:e-h610m-pro-microatx": {
+      "memory_max_gb": 96
     }
   }
 }
