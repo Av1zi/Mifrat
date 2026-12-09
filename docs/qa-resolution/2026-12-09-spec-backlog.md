@@ -150,6 +150,9 @@ is AMD, that filter cannot describe the product; the reverse holds for Intel.
   “Vengeance”). Close only when every extra token is accounted for by the
   verified module count, module size, total, speed, CAS latency, memory type,
   profile or manufacturer; an extra edition, lighting or model token reopens it.
+  The one lighting exception is the word RGB/ARGB itself when the verified
+  lighting spec confirms it: a short vendor model may carry that descriptor
+  while the computed long model carries the kit metrics instead.
 - “Windowed” describes the presence of a side-panel window. “Tempered Glass”
   describes that window’s material, so those two values do not contradict.
   “Mesh” remains different.

@@ -379,9 +379,15 @@ def _memory_model_subset(kept: str, dropped: str, specs: dict) -> bool:
         return re.findall(r"[a-z0-9]+", value.casefold())
 
     kept_tokens, dropped_tokens = tokens(kept), tokens(dropped)
-    if not dropped_tokens or not set(dropped_tokens) <= set(kept_tokens):
+    lighting = str(specs.get("lighting") or "").casefold()
+    dropped_extra = set(dropped_tokens) - set(kept_tokens)
+    if not dropped_tokens or dropped_extra - {"rgb", "argb"}:
+        return False
+    if dropped_extra and not any(token in lighting for token in dropped_extra):
         return False
     allowed: set[str] = {"xmp", "expo", "ram", "memory", "dimm", "udimm", "sodimm", "mt", "s", "mhz"}
+    if "xmp" in kept_tokens or "expo" in kept_tokens:
+        allowed.update({"3", "0"})
     manufacturer = str(specs.get("manufacturer") or "")
     allowed.update(re.findall(r"[a-z0-9]+", manufacturer.casefold()))
     for field in ("module_count", "module_size_gb", "total_gb", "speed_mhz", "cas_latency"):
