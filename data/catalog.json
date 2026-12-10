@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T02:49:03.526546+00:00",
+  "generated_at": "2026-12-10T03:03:45.581598+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1498542,7 +1498542,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "2504baf89c7fd76bfa881d99199e1f3b74072382",
+  "source_revision": "adbfb933c024d572f591681046a96560cd53a6a7",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1499045,10 +1499045,6 @@
       "base_clock_ghz"
     ],
     [
-      "model:cpu:270k-tray",
-      "generation"
-    ],
-    [
       "model:cpu:285",
       "base_clock_ghz"
     ],
@@ -1499058,19 +1499054,11 @@
     ],
     [
       "model:cpu:285",
-      "generation"
-    ],
-    [
-      "model:cpu:285",
       "tdp_w"
     ],
     [
       "model:cpu:285-tray",
       "base_clock_ghz"
-    ],
-    [
-      "model:cpu:285-tray",
-      "generation"
     ],
     [
       "model:cpu:285k",
@@ -1499083,10 +1499071,6 @@
     [
       "model:cpu:285k-tray",
       "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:285k-tray",
-      "generation"
     ],
     [
       "model:cpu:5755g-tray",
@@ -1499389,16 +1499373,8 @@
       "total_gb"
     ],
     [
-      "model:motherboard:1-2-aorus-elite-ice-rev-wifi7-x870e-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:1xdp-1xhdmi-2xtype-atx-c-creator-ddr5-proart-wifi-x870e-atx",
       "memory_speeds"
-    ],
-    [
-      "model:motherboard:1xdp-1xhdmi-2xtype-atx-c-creator-ddr5-proart-wifi-x870e-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:a-b550m-csm-prime-microatx",
@@ -1499730,10 +1499706,6 @@
     ],
     [
       "model:motherboard:gaming-wifi6-x870-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:gaming-wifi6-x870-atx",
       "part_numbers"
     ],
     [
@@ -1499769,20 +1499741,12 @@
       "pcie_x16_slots"
     ],
     [
-      "model:motherboard:p-prime-wifi-z890-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:p-prime-x870-atx",
       "onboard_video"
     ],
     [
       "model:motherboard:plus-prime-wifi-z890m-atx",
       "form_factor"
-    ],
-    [
-      "model:motherboard:plus-prime-wifi-z890m-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:prime-pro-wifi-x670e-atx",
@@ -1499977,8 +1499941,8 @@
     },
     "distinct_disagreements": 6156,
     "distinct_product_fields": 5080,
-    "open_product_fields": 356,
-    "audit_only_spec_comparisons": 4529,
+    "open_product_fields": 347,
+    "audit_only_spec_comparisons": 4542,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
@@ -1499989,7 +1499953,7 @@
       "compatible_dimensions": 12,
       "compatible_ethernet": 74,
       "compatible_expansion": 28,
-      "compatible_filter": 37,
+      "compatible_filter": 47,
       "compatible_graphics": 55,
       "compatible_lighting": 238,
       "compatible_manufacturer": 35,
@@ -1499998,29 +1499962,29 @@
       "compatible_series": 76,
       "compatible_side_panel": 68,
       "compatible_sockets": 23,
-      "compatible_storage": 354,
+      "compatible_storage": 355,
       "compatible_usb": 411,
-      "compatible_video_scope": 85,
+      "compatible_video_scope": 106,
       "estimated_filter": 32,
-      "exact_primary_source": 136,
+      "exact_primary_source": 132,
       "inferred_model": 1059,
       "listing_identifiers": 22,
-      "matching_projection": 706,
+      "matching_projection": 710,
       "model_repeats_kit_specs": 144,
       "model_repeats_specs": 23,
       "part_number_label": 82,
       "part_number_spelling": 117,
-      "ranked_source": 344,
+      "ranked_source": 325,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 415,
+    "open_total": 402,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 363,
+      "spec_conflict": 350,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1501229,7 +1501193,7 @@
         "category": "cpu",
         "field": "generation",
         "disposition": "audit_only",
-        "count": 1
+        "count": 5
       },
       {
         "kind": "spec_conflict",
@@ -1501244,13 +1501208,6 @@
         "field": "generation",
         "disposition": "fixed",
         "count": 13
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "cpu",
-        "field": "generation",
-        "disposition": "open",
-        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1502055,7 +1502012,7 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "audit_only",
-        "count": 129
+        "count": 137
       },
       {
         "kind": "spec_conflict",
@@ -1502069,7 +1502026,7 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "open",
-        "count": 14
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1502475,7 +1502432,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "audit_only",
-        "count": 243
+        "count": 244
       },
       {
         "kind": "spec_conflict",
@@ -1502496,7 +1502453,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "open",
-        "count": 7
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1503013,13 +1502970,6 @@
       },
       {
         "category": "cpu",
-        "field": "generation",
-        "decisions": 4,
-        "applicable": 211,
-        "per_1000": 18.96
-      },
-      {
-        "category": "cpu",
         "field": "integrated_graphics",
         "decisions": 3,
         "applicable": 211,
@@ -1503294,9 +1503244,9 @@
       {
         "category": "motherboard",
         "field": "onboard_video",
-        "decisions": 11,
+        "decisions": 6,
         "applicable": 605,
-        "per_1000": 18.18
+        "per_1000": 9.92
       },
       {
         "category": "motherboard",
@@ -1503470,7 +1503420,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-09T23:29:28.826543+00:00",
+      "previous_generated_at": "2026-12-10T02:49:03.526546+00:00",
       "families": [
         {
           "category": "aio",
@@ -1504274,26 +1504224,6 @@
         },
         {
           "category": "cpu",
-          "field": "generation",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 4,
-            "new": 0,
-            "recurring": 4,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 18.96,
-            "new": 0.0,
-            "recurring": 18.96,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
           "field": "integrated_graphics",
           "applicable": 211,
           "audited": 0,
@@ -1505078,16 +1505008,16 @@
           "applicable": 605,
           "audited": 0,
           "counts": {
-            "open": 11,
+            "open": 6,
             "new": 0,
-            "recurring": 11,
+            "recurring": 6,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 18.18,
+            "open": 9.92,
             "new": 0.0,
-            "recurring": 18.18,
+            "recurring": 9.92,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
