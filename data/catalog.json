@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:22:48.897982+00:00",
+  "generated_at": "2026-12-10T14:48:02.773545+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -505056,7 +505056,7 @@
         "socket": "vendor",
         "core_count": "reference",
         "thread_count": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "tdp_w": "reference",
@@ -875086,8 +875086,8 @@
         "number_of_cores": 24,
         "thread_count": 24,
         "threads": 24,
-        "base_clock_ghz": 3.2,
-        "core_clock": 3.2,
+        "base_clock_ghz": 3.7,
+        "core_clock": 3.7,
         "boost_clock_ghz": 5.5,
         "boost_clock": 5.5,
         "turbo_clock_ghz": 5.5,
@@ -875504,7 +875504,7 @@
         "socket": "LGA1851",
         "core_count": 24,
         "thread_count": 24,
-        "base_clock_ghz": 3.2,
+        "base_clock_ghz": 3.7,
         "boost_clock_ghz": 5.5,
         "l2_cache_mb": 40.0,
         "l3_cache_mb": 36.0,
@@ -875524,7 +875524,7 @@
         "series": "vendor",
         "core_count": "vendor",
         "chipset_support": "vendor",
-        "base_clock_ghz": "vendor",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "vendor",
         "l2_cache_mb": "vendor",
         "tdp_w": "vendor",
@@ -875830,7 +875830,7 @@
         "integrated_graphics": "reference",
         "chipset_support": "vendor",
         "thread_count": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "l3_cache_mb": "vendor",
@@ -876180,7 +876180,7 @@
         "generation": "vendor",
         "core_count": "reference",
         "thread_count": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "tdp_w": "reference",
@@ -877016,7 +877016,7 @@
         "core_count": "reference",
         "chipset_support": "vendor",
         "thread_count": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "l3_cache_mb": "vendor",
@@ -889010,7 +889010,7 @@
         "core_count": "reference",
         "integrated_graphics": "reference",
         "thread_count": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "tdp_w": "reference",
         "packaging": "vendor",
@@ -889991,8 +889991,8 @@
         "number_of_cores": 8,
         "thread_count": 16,
         "threads": 16,
-        "base_clock_ghz": 3.6,
-        "core_clock": 3.6,
+        "base_clock_ghz": 3.8,
+        "core_clock": 3.8,
         "boost_clock_ghz": 5.3,
         "boost_clock": 5.3,
         "turbo_clock_ghz": 5.3,
@@ -890347,7 +890347,7 @@
         "socket": "AM5",
         "core_count": 8,
         "thread_count": 16,
-        "base_clock_ghz": 3.6,
+        "base_clock_ghz": 3.8,
         "boost_clock_ghz": 5.3,
         "l2_cache_mb": 8.0,
         "l3_cache_mb": 32.0,
@@ -890368,7 +890368,7 @@
         "core_count": "reference",
         "chipset_support": "vendor",
         "thread_count": "manufacturer",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "manufacturer",
         "l3_cache_mb": "manufacturer",
@@ -896443,7 +896443,7 @@
         "model": "vendor",
         "packaging": "vendor",
         "core_count": "reference",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "manufacturer",
         "l3_cache_mb": "manufacturer",
@@ -896841,7 +896841,7 @@
         "core_count": "reference",
         "chipset_support": "vendor",
         "thread_count": "manufacturer",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "manufacturer",
         "l3_cache_mb": "manufacturer",
@@ -897180,7 +897180,7 @@
         "core_count": "reference",
         "chipset_support": "vendor",
         "thread_count": "manufacturer",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "manufacturer",
         "l3_cache_mb": "manufacturer",
@@ -906153,7 +906153,7 @@
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "generation": "vendor",
         "packaging": "vendor",
         "microarchitecture": "reference",
@@ -906553,7 +906553,7 @@
         "core_count": "reference",
         "integrated_graphics": "vendor",
         "chipset_support": "vendor",
-        "base_clock_ghz": "reference",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "tdp_w": "reference",
@@ -906627,8 +906627,6 @@
         "watt": 125,
         "integrated_graphics": "Intel UHD Graphics 770",
         "graphics": "Intel UHD Graphics 770",
-        "ecc_support": "Yes",
-        "ecc": "Yes",
         "includes_cooler": "No",
         "cooler_included": "No",
         "cooler": "No",
@@ -906960,7 +906958,7 @@
         "tdp_w": 125,
         "integrated_graphics": "Intel UHD Graphics 770",
         "max_memory_gb": null,
-        "ecc_support": true,
+        "ecc_support": null,
         "includes_cooler": false,
         "packaging": "tray",
         "lithography_nm": 10,
@@ -906971,8 +906969,8 @@
         "integrated_graphics": "reference",
         "socket": "vendor",
         "core_count": "reference",
-        "thread_count": "override",
-        "base_clock_ghz": "reference",
+        "thread_count": "vendor",
+        "base_clock_ghz": "override",
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "tdp_w": "reference",
@@ -906984,7 +906982,6 @@
         "generation": "vendor",
         "chipset_support": "vendor",
         "microarchitecture": "reference",
-        "ecc_support": "override",
         "l3_cache_mb": "derived:cpu.model_table",
         "unlocked": "derived:cpu.intel_unlocked_suffix",
         "core_family": "derived:cpu.architecture_family",
@@ -1368011,7 +1368008,7 @@
         "wattage_w": "reference",
         "type": "reference",
         "series_wattage_range": "vendor",
-        "efficiency": "vendor",
+        "efficiency": "override",
         "sata_connectors": "vendor",
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
@@ -1381938,7 +1381935,7 @@
         "type": "reference",
         "series_wattage_range": "vendor",
         "wattage_w": "reference",
-        "efficiency": "vendor",
+        "efficiency": "override",
         "sata_connectors": "vendor",
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
@@ -1382142,7 +1382139,7 @@
         "model": "vendor",
         "wattage_w": "reference",
         "fan_size_mm": "vendor",
-        "efficiency": "reference",
+        "efficiency": "override",
         "atx4_connectors": "vendor",
         "eps8_connectors": "vendor",
         "pcie62_connectors": "vendor",
@@ -1385643,7 +1385640,7 @@
         "wattage_w": "reference",
         "type": "reference",
         "series_wattage_range": "vendor",
-        "efficiency": "manufacturer",
+        "efficiency": "override",
         "sata_connectors": "manufacturer",
         "molex4_connectors": "manufacturer",
         "pcie8_connectors": "vendor",
@@ -1385975,7 +1385972,7 @@
         "model": "vendor",
         "wattage_w": "reference",
         "fan_size_mm": "vendor",
-        "efficiency": "reference",
+        "efficiency": "override",
         "atx4_connectors": "vendor",
         "eps8_connectors": "vendor",
         "pcie62_connectors": "vendor",
@@ -1387646,7 +1387643,7 @@
         "wattage_w": "reference",
         "type": "reference",
         "series_wattage_range": "vendor",
-        "efficiency": "vendor",
+        "efficiency": "override",
         "sata_connectors": "vendor",
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
@@ -1388501,7 +1388498,7 @@
         "model": "vendor",
         "wattage_w": "reference",
         "fan_size_mm": "vendor",
-        "efficiency": "vendor",
+        "efficiency": "override",
         "atx4_connectors": "vendor",
         "eps8_connectors": "vendor",
         "pcie62_connectors": "vendor",
@@ -1400620,9 +1400617,9 @@
         "series_wattage_range": "650-1100W",
         "wattage_range": "650-1100W",
         "series_power_range": "650-1100W",
-        "efficiency": "80 PLUS Bronze",
-        "efficiency_rating": "80+ Bronze",
-        "80plus": "80+ Bronze",
+        "efficiency": "80 PLUS Gold",
+        "efficiency_rating": "80+ Gold",
+        "80plus": "80+ Gold",
         "modular": "no",
         "modularity": "no",
         "length_mm": 140,
@@ -1400837,7 +1400834,7 @@
         "type": "ATX",
         "wattage_w": 650,
         "series_wattage_range": "650-1100W",
-        "efficiency": "80+ Bronze",
+        "efficiency": "80+ Gold",
         "modular": "no",
         "length_mm": 140,
         "fan_size_mm": 120,
@@ -1400857,7 +1400854,7 @@
         "wattage_w": "reference",
         "type": "reference",
         "series_wattage_range": "vendor",
-        "efficiency": "reference",
+        "efficiency": "override",
         "sata_connectors": "vendor",
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
@@ -1497024,15 +1497021,11 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "a04c33468debc21f6bee28f72cb07d3d42ddd2f7",
+  "source_revision": "c100995bb3bfae9ec361f3b1e51e27d3b5a4c1fe",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
       "part_numbers"
-    ],
-    [
-      "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
-      "base_clock_ghz"
     ],
     [
       "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
@@ -1497523,14 +1497516,6 @@
       "tdp_w"
     ],
     [
-      "model:cpu:270k-tray",
-      "base_clock_ghz"
-    ],
-    [
-      "model:cpu:285",
-      "base_clock_ghz"
-    ],
-    [
       "model:cpu:285",
       "boost_clock_ghz"
     ],
@@ -1497539,16 +1497524,8 @@
       "tdp_w"
     ],
     [
-      "model:cpu:285-tray",
-      "base_clock_ghz"
-    ],
-    [
       "model:cpu:285k",
       "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:285k-tray",
-      "base_clock_ghz"
     ],
     [
       "model:cpu:285k-tray",
@@ -1497572,15 +1497549,7 @@
     ],
     [
       "model:cpu:7600-tray",
-      "base_clock_ghz"
-    ],
-    [
-      "model:cpu:7600-tray",
       "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:7700-tray",
-      "base_clock_ghz"
     ],
     [
       "model:cpu:7713",
@@ -1497595,36 +1497564,12 @@
       "thread_count"
     ],
     [
-      "model:cpu:8500g",
-      "base_clock_ghz"
-    ],
-    [
-      "model:cpu:8500g-tray",
-      "base_clock_ghz"
-    ],
-    [
-      "model:cpu:8500g-tray-ryzen5",
-      "base_clock_ghz"
-    ],
-    [
       "model:cpu:9124-tray",
       "tdp_w"
     ],
     [
       "model:cpu:corei712700f",
-      "base_clock_ghz"
-    ],
-    [
-      "model:cpu:corei712700f",
       "chipset_support"
-    ],
-    [
-      "model:cpu:corei714700kf-tray",
-      "base_clock_ghz"
-    ],
-    [
-      "model:cpu:corei914900k-tray",
-      "base_clock_ghz"
     ],
     [
       "model:cpu:epyc9334-tray",
@@ -1498167,10 +1498112,6 @@
       "pcie8_connectors"
     ],
     [
-      "model:psu:1000w-black-edge-gold-1000w-black",
-      "efficiency"
-    ],
-    [
       "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white",
       "color"
     ],
@@ -1498187,20 +1498128,8 @@
       "model"
     ],
     [
-      "model:psu:650w-bronze-zillion-650w",
-      "efficiency"
-    ],
-    [
-      "model:psu:650w-g12-gm-650w-semi-black",
-      "efficiency"
-    ],
-    [
       "model:psu:750-hd2-750w-no-black",
       "model"
-    ],
-    [
-      "model:psu:750w-current-gamer-gold-high-psu-750w",
-      "efficiency"
     ],
     [
       "model:psu:750w-current-gamer-gold-high-psu-750w",
@@ -1498208,19 +1498137,7 @@
     ],
     [
       "model:psu:750w-g12-gm-750w-semi-black",
-      "efficiency"
-    ],
-    [
-      "model:psu:750w-g12-gm-750w-semi-black",
       "wattage_w"
-    ],
-    [
-      "model:psu:850w-black-edge-gold-850w-black",
-      "efficiency"
-    ],
-    [
-      "model:psu:850w-g12-gm-850w-semi-black",
-      "efficiency"
     ],
     [
       "model:psu:9020279-cp-cx750-eu-750w-no-black",
@@ -1498245,10 +1498162,6 @@
     [
       "model:psu:fully-modular-rm850x-shift-850w-full-black",
       "part_numbers"
-    ],
-    [
-      "model:psu:gp-p650g-p650g-650w",
-      "efficiency"
     ],
     [
       "model:psu:rm1000e-1000w-full-white",
@@ -1498345,13 +1498258,13 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16351,
+      "conflicts": 16344,
       "issues": 89,
       "invalid": 1338
     },
     "distinct_disagreements": 6159,
     "distinct_product_fields": 5080,
-    "open_product_fields": 329,
+    "open_product_fields": 308,
     "audit_only_spec_comparisons": 4538,
     "audit_only_by_reason": {
       "calculated_volume": 9,
@@ -1498388,13 +1498301,13 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 384,
+    "open_total": 363,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 332,
+      "spec_conflict": 311,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1499554,14 +1499467,7 @@
         "category": "cpu",
         "field": "base_clock_ghz",
         "disposition": "fixed",
-        "count": 3
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "cpu",
-        "field": "base_clock_ghz",
-        "disposition": "open",
-        "count": 13
+        "count": 16
       },
       {
         "kind": "spec_conflict",
@@ -1500625,14 +1500531,7 @@
         "category": "psu",
         "field": "efficiency",
         "disposition": "fixed",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "psu",
-        "field": "efficiency",
-        "disposition": "open",
-        "count": 8
+        "count": 9
       },
       {
         "kind": "spec_conflict",
@@ -1501352,13 +1501251,6 @@
       },
       {
         "category": "cpu",
-        "field": "base_clock_ghz",
-        "decisions": 13,
-        "applicable": 211,
-        "per_1000": 61.61
-      },
-      {
-        "category": "cpu",
         "field": "boost_clock_ghz",
         "decisions": 4,
         "applicable": 211,
@@ -1501702,13 +1501594,6 @@
       },
       {
         "category": "psu",
-        "field": "efficiency",
-        "decisions": 8,
-        "applicable": 306,
-        "per_1000": 26.14
-      },
-      {
-        "category": "psu",
         "field": "model",
         "decisions": 6,
         "applicable": 306,
@@ -1501816,7 +1501701,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T03:18:24.140837+00:00",
+      "previous_generated_at": "2026-12-10T14:22:48.897982+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502540,26 +1502425,6 @@
         },
         {
           "category": "cpu",
-          "field": "base_clock_ghz",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 13,
-            "new": 0,
-            "recurring": 13,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 61.61,
-            "new": 0.0,
-            "recurring": 61.61,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
           "field": "boost_clock_ghz",
           "applicable": 211,
           "audited": 0,
@@ -1502616,6 +1502481,26 @@
             "recurring": 4.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
+          }
+        },
+        {
+          "category": "cpu",
+          "field": "ecc_support",
+          "applicable": 211,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 1
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 4.74
           }
         },
         {
@@ -1503534,26 +1503419,6 @@
             "open": 13.07,
             "new": 0.0,
             "recurring": 13.07,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "psu",
-          "field": "efficiency",
-          "applicable": 306,
-          "audited": 0,
-          "counts": {
-            "open": 8,
-            "new": 0,
-            "recurring": 8,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 26.14,
-            "new": 0.0,
-            "recurring": 26.14,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
