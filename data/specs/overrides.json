@@ -629,7 +629,8 @@
       "memory_max_gb": 192
     },
     "model:motherboard:ax-b650-gaming-v2-x-atx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "bluetooth": "Bluetooth 5.3"
     },
     "model:motherboard:b-b650m-pro-microatx": {
       "memory_max_gb": 128
@@ -737,13 +738,15 @@
       "efficiency": "80+ Gold"
     },
     "model:psu:750w-g12-gm-750w-semi-black": {
-      "efficiency": "80+ Gold"
+      "efficiency": "80+ Gold",
+      "wattage_w": 750
     },
     "model:psu:850w-g12-gm-850w-semi-black": {
       "efficiency": "80+ Gold"
     },
     "model:psu:750w-current-gamer-gold-high-psu-750w": {
-      "efficiency": "80+ Gold"
+      "efficiency": "80+ Gold",
+      "modular": "full"
     },
     "model:psu:gp-p650g-p650g-650w": {
       "efficiency": "80+ Gold"
@@ -852,13 +855,15 @@
       "part_numbers": [
         "O11VPW",
         "O11VPX-WHITE"
-      ]
+      ],
+      "expansion_slots": "6+1"
     },
     "model:case:coolermaster-masterbox-nr200": {
       "max_cooler_height_mm": 155
     },
     "model:case:cx200m-cx200mrgbelitew-elite-black": {
-      "max_cooler_height_mm": 164
+      "max_cooler_height_mm": 164,
+      "color": "White"
     },
     "model:case:nx300-white": {
       "max_cooler_height_mm": 165
@@ -956,7 +961,8 @@
       "type": "Mid Tower"
     },
     "model:case:nx200m-black": {
-      "type": "Mini Tower"
+      "type": "Mini Tower",
+      "fan_rear": "1 x 120 mm"
     },
     "model:case:01-7-c-compact-def7c-define-fd-black": {
       "max_gpu_length_mm": 341
@@ -974,14 +980,19 @@
       "interface": "M.2 PCIe 5.0 x2"
     },
     "model:storage:990-evo-4000gb-pcie4-m22280": {
-      "interface": "M.2 PCIe 5.0 x2"
+      "interface": "M.2 PCIe 5.0 x2",
+      "pcie_gen": 5
     },
     "model:storage:exceria-g3-2000gb-pciegen50-m22280": {
       "interface": "M.2 PCIe 5.0 x4"
     },
     "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha": {
       "interface": "PCIe 5.0 x16",
-      "chipset": "Radeon RX 9070 XT"
+      "chipset": "Radeon RX 9070 XT",
+      "part_numbers": [
+        "90YV0L71-M0NA00",
+        "PRIME-RX9070XT-O16G"
+      ]
     },
     "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb": {
       "interface": "PCIe 5.0 x16"
@@ -1094,10 +1105,12 @@
       "rpm_max": 2150
     },
     "model:case_fan:2018-af140-fan-led-140mm-rgb-black": {
-      "rpm_max": 1150
+      "rpm_max": 1150,
+      "color": "Red"
     },
     "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": {
-      "rpm_max": 1150
+      "rpm_max": 1150,
+      "color": "Blue"
     },
     "model:motherboard:gaming-mag-max-wifi-x870e": {
       "form_factor": "ATX",
@@ -1570,6 +1583,93 @@
     },
     "model:psu:sfx-sp750-v2-750w-black": {
       "color": "Black"
+    },
+    "model:motherboard:b860-p-pro": {
+      "socket": "LGA1851"
+    },
+    "model:motherboard:b760-gaming-i-rog-strix-wifi-miniitx": {
+      "memory_type": "DDR5"
+    },
+    "model:motherboard:b550m-k-microatx": {
+      "color": "Black"
+    },
+    "model:motherboard:b850m-e-gaming-tuf-wifi-microatx": {
+      "color": "Black"
+    },
+    "model:gpu:arc-b50-pro-16gb": {
+      "color": "Black"
+    },
+    "model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb": {
+      "external_power": [
+        "16 Pin x1"
+      ]
+    },
+    "model:gpu:64bit-gddr5-gt1030-2gb": {
+      "interface": "PCIe 3.0 x16"
+    },
+    "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb": {
+      "memory_gb": 8
+    },
+    "model:memory:64-kf432c16bbk2-64gb-x2-3200mhz-cl17-black-dimm": {
+      "cas_latency": 16
+    },
+    "model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black": {
+      "model": "Pro 2x32GB 6400 CL40 OC Gaming"
+    },
+    "model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black": {
+      "voltage_v": 1.35
+    },
+    "model:psu:1-3-9020328-cp-cx650-eu-650w-white": {
+      "pcie8_connectors": 2
+    },
+    "model:storage:750-series-400gb-pciex4-pciecard": {
+      "capacity_gb": 400
+    },
+    "storage:msi:spatium-s270-480gb": {
+      "dimensions_mm": "100.2x69.85x7mm",
+      "part_numbers": [
+        "4711377001168",
+        "SPATIUM-S270-480GB"
+      ]
+    },
+    "model:storage:0-2280-4-e100-1000gb-nvme-m22280": {
+      "write_speed_mbs": 4500
+    },
+    "model:case:dynamic-o11-v2-black": {
+      "drive_bays_35": 2
+    },
+    "model:case:c102-ice-white": {
+      "mb_form_factors": [
+        "Micro ATX",
+        "Mini ITX"
+      ]
+    },
+    "model:case:m-o11-vision-black": {
+      "type": "Mini Tower"
+    },
+    "model:case_fan:f140-fan-retail-single-140mm-1-rgb-black": {
+      "size_mm": 140
+    },
+    "model:case_fan:120mm-megacool-pack-single-120mm-1-black": {
+      "color": "Black"
+    },
+    "model:cooler_air:cooler-cpu-etian-p60t-performance-v2-white-155mm-130mm-black": {
+      "color": "White"
+    },
+    "model:cooler_air:1700-1851-a4-77mm-90mm-black": {
+      "model": "A4"
+    },
+    "model:case:5000x-icue-ql-black": {
+      "color": "White"
+    },
+    "model:case:c5-curve-white": {
+      "color": "White"
+    },
+    "model:psu:a1000gl-mag-pcie5-white": {
+      "color": "White"
+    },
+    "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white": {
+      "color": "White"
     }
   }
 }

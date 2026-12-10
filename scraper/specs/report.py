@@ -549,6 +549,23 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         dropped_tokens = {token for token in re.findall(r"[a-z0-9]+", dropped.casefold()) if token != "series"}
         if "ryzen" in kept_tokens and kept_tokens <= dropped_tokens:
             return "compatible_cpu_support"
+    if category == "motherboard" and field == "color":
+        def colours(value: str) -> set[str]:
+            return {token.strip().casefold() for token in value.split("/") if token.strip()}
+
+        def mapped(values: set[str]) -> set[str]:
+            return {"white" if token in {"white", "silver"} else token for token in values}
+
+        kept_colours, dropped_colours = colours(kept), colours(dropped)
+        # Maker pages name PCB plus heatsink accents ("Black / Silver");
+        # retailer filters name the dominant PCB colour, and silver-tone
+        # heatsinks are sold as white. A subset claim, or equality once
+        # silver reads as white, is one cosmetic naming at two depths.
+        # Disjoint colourways (Brown/Silver vs Black, Black vs Gray) stay open.
+        if kept_colours and dropped_colours and (
+                kept_colours <= dropped_colours or dropped_colours <= kept_colours
+                or mapped(kept_colours) == mapped(dropped_colours)):
+            return "compatible_color"
     return None
 
 

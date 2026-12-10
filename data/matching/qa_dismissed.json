@@ -1520,5 +1520,8 @@
   "packaging_conflict|model:cpu:2100|": true,
   "packaging_conflict|manual:cpu:1pc-189657-tms-c265kt|": true,
   "packaging_conflict|manual:cpu:1pc-32632-tms-g4400t|": true,
-  "packaging_conflict|manual:cpu:1pc-32633-tms-c7100t|": true
+  "packaging_conflict|manual:cpu:1pc-32633-tms-c7100t|": true,
+  "packaging_conflict|manual:cpu:1pc-107265-tms-a10-9700t|": true,
+  "packaging_conflict|model:cpu:10700k|": true,
+  "packaging_conflict|model:cpu:265kf-tray|1pc": true
 }

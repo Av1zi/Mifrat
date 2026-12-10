@@ -994,6 +994,12 @@ class QaPreventionTests(unittest.TestCase):
             ("gpu", "directx", "DirectX 11 API", "12 Ultimate", None),
             ("case_fan", "airflow_cfm", 49.9, 84.8, "compatible_airflow_units"),
             ("case_fan", "airflow_cfm", 41.5, 52.3, None),
+            ("motherboard", "color", "Silver / Black", "Black", "compatible_color"),
+            ("motherboard", "color", "Black / White", "Black / Silver", "compatible_color"),
+            ("motherboard", "color", "Silver", "White", "compatible_color"),
+            ("motherboard", "color", "Brown / Silver", "Black", None),
+            ("motherboard", "color", "Black", "Gray", None),
+            ("case", "color", "Black / White", "Black / Silver", None),
         )
         for category, field, kept, dropped, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):
@@ -1432,10 +1438,14 @@ class QaPreventionTests(unittest.TestCase):
             {"value": "Black", "tier": "vendor", "rank": 1, "source": "matching:computed",
              "listing_key": "1pc:31"}),
             "compatible_color")
-        self.assertIsNone(simple_report(
+        # Motherboard cosmetic colour namings are compatible at any depth:
+        # a retailer's dominant-PCB colour beside the maker's PCB+accent
+        # list (or silver sold as white) is one board, not two colourways.
+        self.assertEqual(simple_report(
             "motherboard", "color", {"color": "Black / Silver"}, {"color": "reference"},
             {"value": "Black / Silver", "tier": "reference", "rank": 0, "source": "reference:pcpartdb"},
-            {"value": "Black", "tier": "vendor", "rank": 1, "source": "vendor:detail"}))
+            {"value": "Black", "tier": "vendor", "rank": 1, "source": "vendor:detail"}),
+            "compatible_color")
         self.assertEqual(simple_report(
             "case", "lighting", {"lighting": "RGB", "manufacturer": "be quiet!"},
             {"lighting": "catalog"},

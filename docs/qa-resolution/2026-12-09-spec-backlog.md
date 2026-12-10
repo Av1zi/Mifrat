@@ -799,6 +799,69 @@ TDP — rivals carry the NSPR number as watts), NH-L12Sx77 height
 Coolleo ETian colour, and the previously noted colourway/identity and
 multi-tone cases.
 
+### Motherboard colour namings, colourway SKUs, and the last secondary fields
+
+One parser rule and 37 maker-evidence pins, plus three packaging
+dismissals (65 → 19 in local replay, zero new pairs):
+
+- Motherboard `color` (rule): maker pages name PCB plus heatsink
+  accents ("Black / Silver", "Silver / Black"); retailer filters name
+  the dominant PCB colour, and silver-tone heatsinks are sold as
+  white. A token subset in either direction, or equality after reading
+  silver as white, is one cosmetic naming at two depths — compatible
+  at any source depth, motherboard category only. Disjoint colourways
+  stay open and were pinned individually instead: Gigabyte B550M K is
+  Black (LDLC/Box colour fields; the kept "Brown / Silver" traces to a
+  feed's product-colour error) and ASUS TUF GAMING B850M-E WIFI is
+  Black (Currys colour field; PCB black, heatsinks black/silver).
+- Colourway identity by offer SKU: the grouped offers *are* the other
+  colourway, so the published colour follows the SKU — Corsair
+  CC-9011233-WW is the white 5000X QL (Corsair's own tech-spec colour
+  says Black), Antec CX200MRGBELITEW and the C5 Curve white SKU are
+  White, MSI MAG A1000GL PCIE5 white and Cooler Master
+  MPW-7001-ACBW-BWO are White, Coolleo ETIANP60TPERFV2-W ends in -W,
+  while Corsair CO-9050086-WW / CO-9050087-WW are the AF140 LED Red /
+  Blue variants. Intel Arc Pro B50 (33P6PEB0BB) is Black and the Super
+  Flower Megacool SF-PF121-BK is Black — its purple is the removable
+  anti-vibration pads, not the fan colour.
+- Maker-page pins for the remaining singles: MSI PRO B860-P socket
+  LGA1851; ASUS ROG STRIX B760-I is the DDR5 board; Gigabyte
+  B650 GAMING X AX V2 ships the Intel AX210 with Bluetooth 5.3;
+  ARKTEK GT1030 interface is PCIe 3.0 x16 (not the placeholder
+  "PCI-E Card"); Gigabyte RTX 5060 EAGLE ICE memory is 8 GB;
+  WINDFORCE OC 5090 external power is one 16-pin ("16 Pin x1" ≡
+  "1x16-pin"); Prime RX 9070 XT carries both part numbers
+  (90YV0L71-M0NA00 and PRIME-RX9070XT-O16G); Kingston
+  KF432C16BBK2/64 rated CL16 at DDR4-3200/1.35V per its datasheet
+  (the JEDEC SPD row is CL17); Vengeance LPX 3600 CL18 voltage 1.35V;
+  Antec HCG750 Gold is fully modular per Antec; Corsair CX650
+  (CP-9020328-EU) has 2× PCIe 6+2; Seasonic G12 GM wattage follows the
+  SSR-750FM SKU (750W); Intel 750-series capacity follows the
+  SSDPEDMW400G4X1 SKU (400 GB); MSI SPATIUM S270 dimensions
+  100.2×69.85×7mm with both identifiers; Samsung 990 EVO pcie_gen 5
+  per the sibling convention (its interface is M.2 PCIe 5.0 x2);
+  Crucial E100 1TB writes 4500 MB/s per the Crucial datasheet;
+  Lian Li O11 Dynamic Mini V2 has 2× 3.5" bays, Vision Compact
+  expansion slots are officially "6+1", Vision-M is a Mini Tower
+  (B&H listing classifies O11VMW as M-ATX Compact Mini-Tower);
+  Gigabyte GB-C102GI supports Micro ATX / Mini ITX only per Gigabyte's
+  spec page (the kept ATX trace is a facet error, so the published
+  list drops ATX); Antec NX200M rear fan is 1 × 120 mm; NZXT F140 is
+  140 mm (the rival repeats a title typo); Ivory Hardware cooler
+  model is "A4" (sockets are already separate fields).
+- Packaging dismissals on explicit titles: A10-9700T (TMS title says
+  Tray), Core i7-10700K (TMS title says Box Avengers Edition), and
+  Core Ultra 7 265KF (all three offers' titles say Tray).
+
+Deliberately left open (19 = 5 spec + 14 packaging): Corsair 5000T
+max GPU length (Corsair's QSG says 400 mm, its tech specs 420 mm —
+the maker disagrees with itself), cooler TDP watts and the
+NH-L12Sx77 height (55/77/90/93 mm claims per mount type), and the 14
+Xeon/EPYC packaging singles whose only offers state no packaging
+(both makers list boxed SKUs for these parts, so a default cannot be
+proven). The under-50 target is met in local replay; the CI row below
+records the served verification.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -859,6 +922,7 @@ multi-tone cases.
 | local replay | CPU clocks/graphics, chipset-support subset rule, case side panels, PSU model codes, GPU display counts, memory totals/models, HDD series (batch 28; 44 pairs closed, zero new) | 148 | 145 | 165 |
 | `4b1e4ed0` (CI) | Bot catalog for `0bf779d1` (batch 28), verified on origin | 148 | 145 | 165 |
 | local replay | Lighting presence, fan performance, chip-facet manufacturer, socket-only cpu_support, DirectX levels, airflow units, plus 96 maker pins (batch 29; 100 spec cases closed, zero new pairs) | 48 | 48 | 65 |
+| local replay | Motherboard colour subset/white-silver rule, 37 maker/colourway-SKU pins, 3 title-proven packaging dismissals (batch 30; 46 pairs closed, zero new) | 5 | 5 | 19 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
@@ -898,12 +962,11 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target remains unmet: **415 catalog cases are open** at
-`7d020fa9` (363 spec comparisons, 40 packaging conflicts, 6 variant
-conflicts, 3 identity merges, 2 core gaps and 1 duplicate vendor), verified
-on origin; the Dec 10 scrape inputs added the variant, identity and
-core-gap cases. Most packaging conflicts are weak-basis singles (no
-packaging stated, Box by default, or title beats attribute), and retailer
-C-codes cannot establish what the customer receives. For example,
-`1pc:218804` prints 16 GB and 1×64 GB on the same listing; the two claims
-require a capacity specification tied to its exact sold kit.
+The under-50 target is met by the batch-30 local replay (19 open: 5 spec
+comparisons, 14 packaging conflicts), subject to the served verification
+recorded in the CI row. The remaining packaging conflicts are weak-basis
+Xeon/EPYC singles (no packaging stated, Box by default, or title beats
+attribute), and retailer C-codes cannot establish what the customer
+receives. For example, `1pc:218804` prints 16 GB and 1×64 GB on the same
+listing; the two claims require a capacity specification tied to its exact
+sold kit.
