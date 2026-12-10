@@ -745,7 +745,8 @@
       "base_clock_ghz": 3.7
     },
     "model:cpu:285": {
-      "base_clock_ghz": 2.5
+      "base_clock_ghz": 2.5,
+      "tdp_w": 65
     },
     "model:cpu:285-tray": {
       "base_clock_ghz": 2.5
@@ -848,6 +849,48 @@
     },
     "model:case:sg13-sugo-white": {
       "max_cooler_height_mm": 61
+    },
+    "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb": {
+      "length_mm": 340
+    },
+    "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb": {
+      "length_mm": 288
+    },
+    "model:gpu:16gb-16gd-9070-gaming-gddr6-gv-r9070gaming-radeon-rx-16gb": {
+      "length_mm": 288
+    },
+    "model:gpu:5080-gddr7-oc-prime-rtx-16gb": {
+      "length_mm": 304
+    },
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
+      "length_mm": 240
+    },
+    "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
+      "length_mm": 300
+    },
+    "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": {
+      "length_mm": 240
+    },
+    "model:gpu:9060-gddr6-reaper-rx-xt-16gb": {
+      "length_mm": 220
+    },
+    "model:cpu:7713": {
+      "tdp_w": 225
+    },
+    "model:cpu:9124-tray": {
+      "tdp_w": 200
+    },
+    "model:cpu:epyc9334-tray": {
+      "tdp_w": 210
+    },
+    "model:cpu:epyc9554-tray": {
+      "tdp_w": 360
+    },
+    "model:cpu:epyc9654-tray": {
+      "tdp_w": 360
+    },
+    "model:cpu:epyc9754-tray": {
+      "tdp_w": 360
     }
   }
 }

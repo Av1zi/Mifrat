@@ -479,6 +479,26 @@ product page states one clearance, recorded per product in
   unconditional maximum.
 - Gigabyte C200 Glass: CPU cooler height 165 mm.
 
+### GPU lengths and CPU TDPs pinned from maker pages
+
+- Card length is the overall length including the bracket, as each maker
+  states it. Gigabyte RTX 5080 GAMING OC is L=340 mm on Gigabyte's own
+  spec page (the published 342 came from a retailer listing); RX 9070
+  GAMING (OC and non-OC) is L=288 mm, so the 132 mm rival was the card
+  width. ASUS Prime RTX 5080 OC Edition dimensions are 304 x 126 x 50 mm
+  on ASUS's techspec page (306 in retailer copies). Sapphire lists
+  PULSE RX 9060 XT at 240 mm and PURE at 240 mm against a 124 mm height
+  rival, and NITRO+ at 300 mm against a 131 mm width rival — length and
+  the other two dimensions keep being swapped by retailer tables.
+  PowerColor Reaper RX 9060 XT lists 200 mm board dimensions and
+  220 mm with bracket; the catalog convention is the overall length, so
+  220 mm stands.
+- TDP is the maker's default TDP, not the configurable maximum. Intel
+  Ultra 9 285: Processor Base Power 65 W on ARK (125 W is the K-model
+  figure). AMD EPYC defaults: 7713 225W (cTDP up to 240W), 9124 200W,
+  9334 210W, and 9554/9654/9754 360W (cTDP up to 400W) — the rival values
+  were the cTDP ceilings.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -520,6 +540,8 @@ product page states one clearance, recorded per product in
 | local replay | PSU efficiency tiers and CPU performance-core base clocks pinned from maker pages (21 products) | 311 | 308 | 363 |
 | `354ff861` (CI) | Bot catalog for `c100995b` (batch 18), verified on origin | 311 | 308 | 363 |
 | local replay | Case cooler-height clearances pinned from maker pages (24 cases; 4 were counted open, the rest auto-resolved) | 307 | 304 | 359 |
+| `12257017` (CI) | Bot catalog for `b53a2bc9` (batch 19), verified on origin | 307 | 304 | 359 |
+| local replay | GPU lengths and CPU default TDPs pinned from maker pages (15 products) | 292 | 289 | 344 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
