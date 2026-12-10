@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:17:28.743225+00:00",
+  "generated_at": "2026-12-10T16:36:15.539409+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -612610,7 +612610,7 @@
         "expansion_slots": "vendor",
         "radiator_support": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
@@ -650201,7 +650201,7 @@
         "radiator_support": "vendor",
         "volume_l": "vendor",
         "side_panel": "vendor",
-        "color": "vendor",
+        "color": "override",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
@@ -668470,7 +668470,7 @@
         "max_cooler_height_mm": "vendor",
         "expansion_slots": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
@@ -668962,7 +668962,7 @@
         "max_cooler_height_mm": "vendor",
         "expansion_slots": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "lighting": "vendor",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack",
@@ -671523,8 +671523,8 @@
         "fan_side": "2 x 140 mm",
         "fan_bottom": "2 x 120 mm",
         "rackmount": "No",
-        "color": "Black",
-        "colour": "Black"
+        "color": "Black / White",
+        "colour": "Black / White"
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -671694,7 +671694,7 @@
         "fan_bottom": "2 x 120 mm",
         "lighting": null,
         "rackmount": false,
-        "color": "Black"
+        "color": "Black / White"
       },
       "spec_sources": {
         "manufacturer": "vendor",
@@ -671714,7 +671714,7 @@
         "max_cooler_height_mm": "vendor",
         "radiator_support": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "part_numbers": "vendor",
         "psu_included": "vendor",
         "expansion_slots": "vendor",
@@ -676678,7 +676678,7 @@
         "color": "Black / Brown"
       },
       "spec_sources": {
-        "color": "vendor",
+        "color": "override",
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "max_cooler_height_mm": "manufacturer",
@@ -691336,7 +691336,7 @@
         "expansion_slots": "vendor",
         "radiator_support": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
@@ -716024,7 +716024,7 @@
     },
     {
       "product_id": "model:case:silver-t7-wood",
-      "canonical_name": "Jonsbo T7 Wood",
+      "canonical_name": "Jonsbo T7 Silver",
       "description": null,
       "category": "case",
       "brand": "Jonsbo",
@@ -716070,8 +716070,8 @@
         "fan_front": "2 x 120 mm",
         "fan_rear": "12 x 120 mm",
         "rackmount": "No",
-        "color": "Wood",
-        "colour": "Wood"
+        "color": "Silver",
+        "colour": "Silver"
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -716230,7 +716230,7 @@
         "fan_bottom": null,
         "lighting": null,
         "rackmount": false,
-        "color": "Wood"
+        "color": "Silver"
       },
       "spec_sources": {
         "manufacturer": "vendor",
@@ -716248,7 +716248,7 @@
         "max_cooler_height_mm": "vendor",
         "expansion_slots": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
@@ -718814,7 +718814,7 @@
         "max_cooler_height_mm": "vendor",
         "expansion_slots": "vendor",
         "volume_l": "vendor",
-        "color": "vendor",
+        "color": "override",
         "lighting": "vendor",
         "part_numbers": "vendor",
         "psu_included": "vendor",
@@ -737749,7 +737749,7 @@
         "size_mm": "reference",
         "led": "vendor",
         "rpm_max": "vendor",
-        "color": "vendor",
+        "color": "override",
         "pwm": "reference",
         "connector": "vendor",
         "part_numbers": "vendor",
@@ -749700,7 +749700,7 @@
         "size_mm": "reference",
         "led": "vendor",
         "rpm_max": "vendor",
-        "color": "vendor",
+        "color": "override",
         "pwm": "reference",
         "connector": "vendor",
         "model": "vendor",
@@ -749913,7 +749913,7 @@
         "manufacturer": "vendor",
         "size_mm": "reference",
         "rpm_max": "vendor",
-        "color": "vendor",
+        "color": "override",
         "rpm_min": "reference",
         "airflow_cfm": "reference",
         "noise_db": "reference"
@@ -751387,8 +751387,8 @@
         "fan_size_mm": 140,
         "size": 140,
         "rpm_min": 600,
-        "rpm_max": 1700,
-        "rpm": 1700,
+        "rpm_max": 1500,
+        "rpm": 1500,
         "airflow_cfm": 80.52,
         "airflow": "80.52 CFM",
         "noise_db": 30.4,
@@ -751550,7 +751550,7 @@
         "size_mm": 140,
         "quantity": null,
         "rpm_min": 600,
-        "rpm_max": 1700,
+        "rpm_max": 1500,
         "airflow_cfm": 80.52,
         "noise_db": 30.4,
         "static_pressure_mmh2o": null,
@@ -751563,7 +751563,7 @@
         "color": "vendor",
         "led": "vendor",
         "size_mm": "reference",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -760824,7 +760824,7 @@
       "spec_sources": {
         "color": "vendor",
         "size_mm": "reference",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "led": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -761035,7 +761035,7 @@
       "spec_sources": {
         "color": "vendor",
         "size_mm": "reference",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "led": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -785019,7 +785019,7 @@
         "size_mm": "reference",
         "led": "vendor",
         "rpm_max": "vendor",
-        "color": "vendor",
+        "color": "override",
         "pwm": "reference",
         "connector": "vendor",
         "model": "vendor",
@@ -786328,7 +786328,7 @@
         "size_mm": "reference",
         "led": "vendor",
         "rpm_max": "vendor",
-        "color": "vendor",
+        "color": "override",
         "pwm": "reference",
         "connector": "vendor",
         "model": "vendor",
@@ -786653,7 +786653,7 @@
         "model": "vendor",
         "size_mm": "reference",
         "quantity": "vendor",
-        "color": "vendor",
+        "color": "override",
         "connector": "vendor",
         "pwm": "reference",
         "part_numbers": "vendor",
@@ -787089,7 +787089,7 @@
     },
     {
       "product_id": "model:case_fan:a6x25-fan-flx-nf-60mm-whitebrown",
-      "canonical_name": "Noctua NF-A6X25 FLX 60mm White",
+      "canonical_name": "Noctua NF-A6X25 FLX 60mm Brown",
       "description": null,
       "category": "case_fan",
       "brand": "Noctua",
@@ -787117,8 +787117,8 @@
         "pwm": "No",
         "led": "No",
         "lighting": "No",
-        "color": "White / Brown",
-        "colour": "White / Brown"
+        "color": "Brown",
+        "colour": "Brown"
       },
       "matched_by": "identity",
       "vendor_count": 2,
@@ -787284,10 +787284,10 @@
         "pwm": false,
         "connector": null,
         "led": "No",
-        "color": "White / Brown"
+        "color": "Brown"
       },
       "spec_sources": {
-        "color": "vendor",
+        "color": "override",
         "led": "vendor",
         "size_mm": "reference",
         "rpm_max": "vendor",
@@ -787449,7 +787449,7 @@
     },
     {
       "product_id": "model:case_fan:a6x25-fan-nf-pwm-60mm-whitebrown",
-      "canonical_name": "Noctua NF-A6X25 60mm PWM White",
+      "canonical_name": "Noctua NF-A6X25 60mm PWM Brown",
       "description": null,
       "category": "case_fan",
       "brand": "Noctua",
@@ -787479,8 +787479,8 @@
         "power_connector": "4-pin",
         "led": "No",
         "lighting": "No",
-        "color": "White / Brown",
-        "colour": "White / Brown"
+        "color": "Brown",
+        "colour": "Brown"
       },
       "matched_by": "identity",
       "vendor_count": 1,
@@ -787603,13 +787603,13 @@
         "pwm": true,
         "connector": "4-pin",
         "led": "No",
-        "color": "White / Brown"
+        "color": "Brown"
       },
       "spec_sources": {
         "size_mm": "reference",
         "led": "vendor",
         "rpm_max": "vendor",
-        "color": "vendor",
+        "color": "override",
         "pwm": "reference",
         "connector": "vendor",
         "model": "vendor",
@@ -790277,7 +790277,7 @@
         "color": "vendor",
         "led": "vendor",
         "size_mm": "manufacturer",
-        "rpm_max": "manufacturer",
+        "rpm_max": "override",
         "quantity": "manufacturer",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -790554,7 +790554,7 @@
         "color": "vendor",
         "led": "vendor",
         "size_mm": "manufacturer",
-        "rpm_max": "manufacturer",
+        "rpm_max": "override",
         "quantity": "manufacturer",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1122056,7 +1122056,7 @@
         "memory_type": "vendor",
         "socket": "manufacturer",
         "form_factor": "vendor",
-        "color": "vendor",
+        "color": "override",
         "storage_interface": "vendor",
         "manufacturer": "derived:board_partner_from_brand",
         "memory_slots": "vendor",
@@ -1497021,7 +1497021,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "85df73069b2d7ca8e8157f645d1049a0aa0fc690",
+  "source_revision": "1c54678f9d5d3a407c00ae3611075195696fa57d",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497136,10 +1497136,6 @@
       "max_gpu_length_mm"
     ],
     [
-      "model:case:4-tk-wood-black",
-      "color"
-    ],
-    [
       "model:case:4000d-frame-mid-tower-white",
       "model"
     ],
@@ -1497172,24 +1497168,8 @@
       "lighting"
     ],
     [
-      "model:case:a3-matx-wood-white",
-      "color"
-    ],
-    [
       "model:case:argb-omnyx-white",
       "front_usb"
-    ],
-    [
-      "model:case:black-t7-black",
-      "color"
-    ],
-    [
-      "model:case:black-v12-black",
-      "color"
-    ],
-    [
-      "model:case:bw-cs-y60-black",
-      "color"
     ],
     [
       "model:case:c102-ice-white",
@@ -1497197,10 +1497177,6 @@
     ],
     [
       "model:case:c5-curve-white",
-      "color"
-    ],
-    [
-      "model:case:c8-curve-wood-blackbrown",
       "color"
     ],
     [
@@ -1497228,10 +1497204,6 @@
       "color"
     ],
     [
-      "model:case:d33-white-wood-white",
-      "color"
-    ],
-    [
       "model:case:dynamic-o11-v2-black",
       "drive_bays_35"
     ],
@@ -1497252,27 +1497224,7 @@
       "fan_front"
     ],
     [
-      "model:case:silver-t7-wood",
-      "color"
-    ],
-    [
-      "model:case:v12-white-white",
-      "color"
-    ],
-    [
-      "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black",
-      "color"
-    ],
-    [
       "model:case_fan:120mm-megacool-pack-single-120mm-1-black",
-      "color"
-    ],
-    [
-      "model:case_fan:14-al-prisma-pwm-140mm-rgb-black",
-      "color"
-    ],
-    [
-      "model:case_fan:14-al-prisma-pwm-140mm-rgb-white",
       "color"
     ],
     [
@@ -1497284,24 +1497236,12 @@
       "model"
     ],
     [
-      "model:case_fan:140-fan-neo-prizm-t3-140mm-rgb-black",
-      "rpm_max"
-    ],
-    [
       "model:case_fan:2018-af140-fan-led-140mm-rgb-black",
       "color"
     ],
     [
-      "model:case_fan:2018-af140-fan-led-140mm-rgb-black",
-      "rpm_max"
-    ],
-    [
       "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2",
       "color"
-    ],
-    [
-      "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2",
-      "rpm_max"
     ],
     [
       "model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white",
@@ -1497318,26 +1497258,6 @@
     [
       "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white",
       "noise_db"
-    ],
-    [
-      "model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black",
-      "color"
-    ],
-    [
-      "model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black",
-      "color"
-    ],
-    [
-      "model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black",
-      "color"
-    ],
-    [
-      "model:case_fan:a6x25-fan-flx-nf-60mm-whitebrown",
-      "color"
-    ],
-    [
-      "model:case_fan:a6x25-fan-nf-pwm-60mm-whitebrown",
-      "color"
     ],
     [
       "model:case_fan:f140-fan-retail-single-140mm-1-rgb-black",
@@ -1497634,10 +1497554,6 @@
     [
       "model:motherboard:a-b760m-csm-prime-microatx-2",
       "memory_speeds"
-    ],
-    [
-      "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-      "color"
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
@@ -1498066,20 +1497982,20 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16355,
+      "conflicts": 16365,
       "issues": 89,
       "invalid": 1338
     },
-    "distinct_disagreements": 6162,
+    "distinct_disagreements": 6161,
     "distinct_product_fields": 5079,
-    "open_product_fields": 260,
-    "audit_only_spec_comparisons": 4518,
+    "open_product_fields": 239,
+    "audit_only_spec_comparisons": 4516,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
       "compatible_capacity": 20,
       "compatible_case_roles": 135,
-      "compatible_color": 56,
+      "compatible_color": 54,
       "compatible_cpu_support": 12,
       "compatible_dimensions": 12,
       "compatible_ethernet": 72,
@@ -1498109,13 +1498025,13 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 315,
+    "open_total": 294,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 263,
+      "spec_conflict": 242,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1498477,7 +1498393,7 @@
         "category": "case",
         "field": "color",
         "disposition": "audit_only",
-        "count": 26
+        "count": 24
       },
       {
         "kind": "spec_conflict",
@@ -1498490,8 +1498406,15 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "color",
+        "disposition": "fixed",
+        "count": 10
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "case",
+        "field": "color",
         "disposition": "open",
-        "count": 12
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1498924,8 +1498847,15 @@
         "kind": "spec_conflict",
         "category": "case_fan",
         "field": "color",
+        "disposition": "fixed",
+        "count": 8
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "case_fan",
+        "field": "color",
         "disposition": "open",
-        "count": 11
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1499029,13 +1498959,6 @@
         "kind": "spec_conflict",
         "category": "case_fan",
         "field": "rpm_max",
-        "disposition": "auto_resolved",
-        "count": 2
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "case_fan",
-        "field": "rpm_max",
         "disposition": "dismissed",
         "count": 5
       },
@@ -1499044,14 +1498967,7 @@
         "category": "case_fan",
         "field": "rpm_max",
         "disposition": "fixed",
-        "count": 11
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "case_fan",
-        "field": "rpm_max",
-        "disposition": "open",
-        "count": 3
+        "count": 16
       },
       {
         "kind": "spec_conflict",
@@ -1499953,8 +1499869,15 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "color",
+        "disposition": "fixed",
+        "count": 1
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "motherboard",
+        "field": "color",
         "disposition": "open",
-        "count": 9
+        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1500864,9 +1500787,9 @@
       {
         "category": "case",
         "field": "color",
-        "decisions": 12,
+        "decisions": 3,
         "applicable": 603,
-        "per_1000": 19.9
+        "per_1000": 4.98
       },
       {
         "category": "case",
@@ -1500969,9 +1500892,9 @@
       {
         "category": "case_fan",
         "field": "color",
-        "decisions": 11,
+        "decisions": 3,
         "applicable": 460,
-        "per_1000": 23.91
+        "per_1000": 6.52
       },
       {
         "category": "case_fan",
@@ -1500993,13 +1500916,6 @@
         "decisions": 2,
         "applicable": 460,
         "per_1000": 4.35
-      },
-      {
-        "category": "case_fan",
-        "field": "rpm_max",
-        "decisions": 3,
-        "applicable": 460,
-        "per_1000": 6.52
       },
       {
         "category": "case_fan",
@@ -1501263,9 +1501179,9 @@
       {
         "category": "motherboard",
         "field": "color",
-        "decisions": 9,
+        "decisions": 8,
         "applicable": 605,
-        "per_1000": 14.88
+        "per_1000": 13.22
       },
       {
         "category": "motherboard",
@@ -1501495,7 +1501411,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T16:10:01.646402+00:00",
+      "previous_generated_at": "2026-12-10T16:17:28.743225+00:00",
       "families": [
         {
           "category": "aio",
@@ -1501643,16 +1501559,16 @@
           "applicable": 603,
           "audited": 0,
           "counts": {
-            "open": 12,
+            "open": 3,
             "new": 0,
-            "recurring": 12,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 19.9,
+            "open": 4.98,
             "new": 0.0,
-            "recurring": 19.9,
+            "recurring": 4.98,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1501963,16 +1501879,16 @@
           "applicable": 460,
           "audited": 0,
           "counts": {
-            "open": 11,
+            "open": 3,
             "new": 0,
-            "recurring": 11,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 23.91,
+            "open": 6.52,
             "new": 0.0,
-            "recurring": 23.91,
+            "recurring": 6.52,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502033,26 +1501949,6 @@
             "open": 4.35,
             "new": 0.0,
             "recurring": 4.35,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case_fan",
-          "field": "rpm_max",
-          "applicable": 460,
-          "audited": 0,
-          "counts": {
-            "open": 3,
-            "new": 0,
-            "recurring": 3,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 6.52,
-            "new": 0.0,
-            "recurring": 6.52,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502803,16 +1502699,16 @@
           "applicable": 605,
           "audited": 0,
           "counts": {
-            "open": 9,
+            "open": 8,
             "new": 0,
-            "recurring": 9,
+            "recurring": 8,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 14.88,
+            "open": 13.22,
             "new": 0.0,
-            "recurring": 14.88,
+            "recurring": 13.22,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
