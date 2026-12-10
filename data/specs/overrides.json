@@ -848,7 +848,8 @@
       "max_cooler_height_mm": 168
     },
     "model:case:sg13-sugo-white": {
-      "max_cooler_height_mm": 61
+      "max_cooler_height_mm": 61,
+      "max_gpu_length_mm": 270
     },
     "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb": {
       "length_mm": 340
@@ -891,6 +892,51 @@
     },
     "model:cpu:epyc9754-tray": {
       "tdp_w": 360
+    },
+    "model:case:2800x-r-rs-black": {
+      "type": "Micro ATX"
+    },
+    "model:case:2800x-r-rs-white": {
+      "type": "Micro ATX"
+    },
+    "model:case:3x140mm-800-argb-base-bgw64-fans-fx-shadow-white": {
+      "type": "Mid Tower"
+    },
+    "model:case:600-base-dx-light-black": {
+      "type": "Mid Tower"
+    },
+    "model:case:600-base-dx-light-white": {
+      "type": "Mid Tower"
+    },
+    "model:case:800dx-base-shadow-black": {
+      "type": "Mid Tower"
+    },
+    "model:case:900-base-dx-light-black": {
+      "type": "Full Tower"
+    },
+    "model:case:a3-case-black": {
+      "type": "Micro ATX"
+    },
+    "model:case:a3-case-white": {
+      "type": "Micro ATX"
+    },
+    "model:case:a3-wood-white": {
+      "type": "Micro ATX"
+    },
+    "model:case:cx-mirror-white-white": {
+      "type": "Mid Tower"
+    },
+    "model:case:nx200m-black": {
+      "type": "Mini Tower"
+    },
+    "model:case:01-7-c-compact-def7c-define-fd-black": {
+      "max_gpu_length_mm": 341
+    },
+    "model:case:5000d-tg-white": {
+      "max_gpu_length_mm": 420
+    },
+    "model:case:coolermaster-h500m-mastercase-black": {
+      "max_gpu_length_mm": 412
     }
   }
 }

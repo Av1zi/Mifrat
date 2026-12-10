@@ -499,6 +499,29 @@ product page states one clearance, recorded per product in
   9334 210W, and 9554/9654/9754 360W (cTDP up to 400W) — the rival values
   were the cTDP ceilings.
 
+### Case types and maximum GPU lengths pinned from maker pages
+
+- Tower-class labels are maker classifications, not measurements:
+  be quiet! lists the LIGHT BASE 600 DX and both SHADOW BASE 800 DX/FX
+  as Mid Tower and the LIGHT BASE 900 DX manual states Case Type
+  "Full Tower". Antec's own spec tables give CX Mirror as Mid Tower and
+  NX200M as Mini Tower. Corsair sells the 2800X RS-R as a Micro-ATX case
+  (M-ATX/ITX support), so its type is Micro ATX, not ATX. Lian Li's A3
+  family is classified CASE TYPE "MFF (Micro Form Factor)" with M-ATX/ITX
+  support on Lian Li's own spec table, so all three A3 products pin to
+  Micro ATX (the Wood edition already published that; retailer "Mid
+  Tower"/"Mini Tower" labels split inconsistently). The O11 Vision-M
+  pair stays open: it is a distinct product from the Vision Compact and
+  maker classification evidence was not conclusive.
+- Maximum GPU length follows the maker's headline spec: Fractal Design
+  Define 7 Compact 341 mm (with front fan mounted, per Fractal's own
+  spec table), Corsair 5000D 420 mm (Corsair tech specs), Cooler Master
+  MasterCase H500M 412 mm, SilverStone SUGO SG13 270 mm (current
+  SilverStone page: compatible up to 10.6"). The Corsair 5000T pair
+  stays open: Corsair's quick-start guide states 400 mm while its
+  current web tech specs state 420 mm, and the two maker sources
+  disagree.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -542,6 +565,8 @@ product page states one clearance, recorded per product in
 | local replay | Case cooler-height clearances pinned from maker pages (24 cases; 4 were counted open, the rest auto-resolved) | 307 | 304 | 359 |
 | `12257017` (CI) | Bot catalog for `b53a2bc9` (batch 19), verified on origin | 307 | 304 | 359 |
 | local replay | GPU lengths and CPU default TDPs pinned from maker pages (15 products) | 292 | 289 | 344 |
+| `d9126272` (CI) | Bot catalog for `bd50cb45` (batch 20), verified on origin | 292 | 289 | 344 |
+| local replay | Case types and maximum GPU lengths pinned from maker pages (16 products; 5000T and O11 Vision-M deliberately left open) | 276 | 273 | 328 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
