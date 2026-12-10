@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T17:20:50.092262+00:00",
+  "generated_at": "2026-12-10T17:44:06.888767+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1128811,7 +1128811,7 @@
         "raid_support": "catalog",
         "expansion_slots": "vendor",
         "sata_ports": "catalog",
-        "memory_slots": "catalog",
+        "memory_slots": "override",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
         "model": "vendor",
@@ -1129949,7 +1129949,7 @@
         "color": "vendor",
         "wireless": "vendor",
         "socket": "vendor",
-        "memory_slots": "vendor",
+        "memory_slots": "override",
         "sata_ports": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "storage_interface": "vendor",
@@ -1160991,7 +1160991,7 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 3,
         "m_2_slots": "5",
         "m2_slot_details": "5",
         "m_2_slot_details": "5",
@@ -1161378,7 +1161378,7 @@
         "memory_slots": 2,
         "memory_max_gb": null,
         "memory_speeds": null,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 3,
         "pcie_x4_slots": null,
         "pcie_x1_slots": null,
         "m2_slots": [
@@ -1161418,7 +1161418,7 @@
         "storage_interface": "vendor",
         "sata_ports": "vendor",
         "usb_ports": "vendor",
-        "pcie_x16_slots": "vendor",
+        "pcie_x16_slots": "override",
         "color": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1175779,9 +1175779,9 @@
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
-        "memory_slots": 4,
-        "slots": 4,
-        "dimm_slots": 4,
+        "memory_slots": 2,
+        "slots": 2,
+        "dimm_slots": 2,
         "memory_max_gb": 128,
         "memory_max": 128,
         "max_memory": 128,
@@ -1176312,7 +1176312,7 @@
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
         "form_factor": "ATX",
         "memory_type": "DDR5",
-        "memory_slots": 4,
+        "memory_slots": 2,
         "memory_max_gb": 128,
         "memory_speeds": [
           "8200",
@@ -1176351,7 +1176351,7 @@
         "form_factor": "reference",
         "color": "vendor",
         "storage_interface": "vendor",
-        "m2_slots": "vendor",
+        "m2_slots": "override",
         "usb_ports": "vendor",
         "wireless": "vendor",
         "ethernet": "vendor",
@@ -1176359,7 +1176359,7 @@
         "onboard_video": "vendor",
         "audio": "vendor",
         "raid_support": "vendor",
-        "memory_slots": "vendor",
+        "memory_slots": "override",
         "expansion_slots": "vendor",
         "sata_ports": "vendor",
         "pcie_x16_slots": "vendor",
@@ -1176834,7 +1176834,7 @@
         "usb_ports": "vendor",
         "audio": "catalog",
         "raid_support": "catalog",
-        "memory_slots": "catalog",
+        "memory_slots": "override",
         "sata_ports": "catalog",
         "thunderbolt_ports": "vendor",
         "pcie_x16_slots": "vendor",
@@ -1181651,7 +1181651,7 @@
         "memory_max": 192,
         "max_memory": 192,
         "internal_memory_capacity": 192,
-        "pcie_x16_slots": 2,
+        "pcie_x16_slots": 3,
         "pcie_x4_slots": 2,
         "m_2_slots": "3",
         "m2_slot_details": "3",
@@ -1182042,7 +1182042,7 @@
         "memory_slots": 4,
         "memory_max_gb": 192,
         "memory_speeds": null,
-        "pcie_x16_slots": 2,
+        "pcie_x16_slots": 3,
         "pcie_x4_slots": 2,
         "pcie_x1_slots": null,
         "m2_slots": [
@@ -1182083,7 +1182083,7 @@
         "thunderbolt_ports": "vendor",
         "expansion_slots": "vendor",
         "usb_ports": "vendor",
-        "pcie_x16_slots": "vendor",
+        "pcie_x16_slots": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1186068,7 +1186068,7 @@
         "color": "vendor",
         "ethernet": "vendor",
         "wireless": "vendor",
-        "memory_slots": "vendor",
+        "memory_slots": "override",
         "m2_slots": "vendor",
         "sata_ports": "vendor",
         "bios": "vendor",
@@ -1186606,7 +1186606,7 @@
         "memory_max": 128,
         "max_memory": 128,
         "internal_memory_capacity": 128,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 2,
         "pcie_x1_slots": 3,
         "m_2_slots": "2",
         "m2_slot_details": "2",
@@ -1186972,7 +1186972,7 @@
         "memory_slots": 4,
         "memory_max_gb": 128,
         "memory_speeds": null,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 2,
         "pcie_x4_slots": null,
         "pcie_x1_slots": 3,
         "m2_slots": [
@@ -1187013,7 +1187013,7 @@
         "expansion_slots": "vendor",
         "sata_ports": "catalog",
         "memory_slots": "reference",
-        "pcie_x16_slots": "vendor",
+        "pcie_x16_slots": "override",
         "pcie_x1_slots": "vendor",
         "color": "reference",
         "model": "vendor",
@@ -1195201,7 +1195201,7 @@
     },
     {
       "product_id": "model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
-      "canonical_name": "ASUS TUF Gaming B650-E WiFi",
+      "canonical_name": "ASUS TUF Gaming B650E-E WIFI6E",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1195224,8 +1195224,8 @@
         "hardware_socket": "AM5",
         "processor_socket": "AM5",
         "socket_support": "AM5",
-        "chipset": "B650",
-        "northbridge": "B650",
+        "chipset": "B650E",
+        "northbridge": "B650E",
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
         "supported_cpus": "AMD Ryzen 9000 / 8000 / 7000",
         "cpu_compatibility": "AMD Ryzen 9000 / 8000 / 7000",
@@ -1195632,7 +1195632,7 @@
           "90MB1LT0-M0EAY0"
         ],
         "socket": "AM5",
-        "chipset": "B650",
+        "chipset": "B650E",
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
         "form_factor": "ATX",
         "memory_type": "DDR5",
@@ -1195672,7 +1195672,7 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_type": "reference",
         "socket": "reference",
-        "chipset": "reference",
+        "chipset": "override",
         "form_factor": "reference",
         "storage_interface": "manufacturer",
         "m2_slots": "manufacturer",
@@ -1255468,9 +1255468,9 @@
         "supported_memory_speed": "8200, 8400, 8000",
         "pcie_x16_slots": 1,
         "pcie_x1_slots": 1,
-        "m_2_slots": "3",
-        "m2_slot_details": "3",
-        "m_2_slot_details": "3",
+        "m_2_slots": "2",
+        "m2_slot_details": "2",
+        "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
         "storage_interface": "SATA3, M.2 PCIe",
@@ -1255502,7 +1255502,7 @@
         "expansion_slots": "Trusted Platform Module (TPM) | PCIe 5.0 x16 slot | PCIe 4.0 x16, mode x1",
         "color": "Black",
         "colour": "Black",
-        "m2_slots": 3
+        "m2_slots": 2
       },
       "matched_by": "identity",
       "vendor_count": 3,
@@ -1255977,7 +1255977,7 @@
         "pcie_x4_slots": null,
         "pcie_x1_slots": 1,
         "m2_slots": [
-          "3"
+          "2"
         ],
         "sata_ports": 4,
         "storage_interface": [
@@ -1256005,7 +1256005,7 @@
         "form_factor": "vendor",
         "color": "vendor",
         "storage_interface": "vendor",
-        "m2_slots": "vendor",
+        "m2_slots": "override",
         "usb_ports": "vendor",
         "ethernet": "override",
         "onboard_video": "vendor",
@@ -1259818,9 +1259818,9 @@
         "supported_memory_speed": "8000",
         "pcie_x16_slots": 2,
         "pcie_x1_slots": 1,
-        "m_2_slots": "4",
-        "m2_slot_details": "4",
-        "m_2_slot_details": "4",
+        "m_2_slots": "3",
+        "m2_slot_details": "3",
+        "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
         "storage_interface": "SATA3, M.2 PCIe",
@@ -1259854,7 +1259854,7 @@
         "expansion_slots": "PCIe 4.0 x16, mode x4 | PCIe 3.0 x1 | PCIe 5.0 x16 slot",
         "color": "Black",
         "colour": "Black",
-        "m2_slots": 4
+        "m2_slots": 3
       },
       "matched_by": "identity",
       "vendor_count": 3,
@@ -1260373,7 +1260373,7 @@
         "pcie_x4_slots": null,
         "pcie_x1_slots": 1,
         "m2_slots": [
-          "4"
+          "3"
         ],
         "sata_ports": 4,
         "storage_interface": [
@@ -1260398,11 +1260398,11 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_type": "reference",
         "socket": "reference",
-        "chipset": "reference",
+        "chipset": "override",
         "form_factor": "reference",
         "color": "reference",
         "storage_interface": "vendor",
-        "m2_slots": "vendor",
+        "m2_slots": "override",
         "usb_ports": "vendor",
         "wireless": "vendor",
         "ethernet": "vendor",
@@ -1287682,7 +1287682,7 @@
         "color": "vendor",
         "storage_interface": "vendor",
         "manufacturer": "derived:board_partner_from_brand",
-        "memory_slots": "reference",
+        "memory_slots": "override",
         "raid_support": "vendor",
         "ethernet": "vendor",
         "wireless": "vendor",
@@ -1287694,7 +1287694,7 @@
         "onboard_video": "manufacturer",
         "expansion_slots": "vendor",
         "sata_ports": "vendor",
-        "m2_slots": "vendor",
+        "m2_slots": "override",
         "pcie_x16_slots": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1292118,7 +1292118,7 @@
         "memory_slots": 2,
         "slots": 2,
         "dimm_slots": 2,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 2,
         "m_2_slots": "5",
         "m2_slot_details": "5",
         "m_2_slot_details": "5",
@@ -1292505,7 +1292505,7 @@
         "memory_slots": 2,
         "memory_max_gb": null,
         "memory_speeds": null,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 2,
         "pcie_x4_slots": null,
         "pcie_x1_slots": null,
         "m2_slots": [
@@ -1292545,7 +1292545,7 @@
         "storage_interface": "vendor",
         "sata_ports": "vendor",
         "usb_ports": "vendor",
-        "pcie_x16_slots": "vendor",
+        "pcie_x16_slots": "override",
         "color": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1294452,7 +1294452,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
-        "memory_slots": "reference",
+        "memory_slots": "override",
         "audio": "vendor",
         "usb_ports": "vendor",
         "sata_ports": "catalog",
@@ -1295834,7 +1295834,7 @@
         "chipset": "reference",
         "form_factor": "reference",
         "storage_interface": "vendor",
-        "m2_slots": "vendor",
+        "m2_slots": "override",
         "usb_ports": "vendor",
         "ethernet": "catalog",
         "wireless": "catalog",
@@ -1304081,7 +1304081,7 @@
         "memory_max": 256,
         "max_memory": 256,
         "internal_memory_capacity": 256,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 2,
         "m_2_slots": "4",
         "m2_slot_details": "4",
         "m_2_slot_details": "4",
@@ -1304468,7 +1304468,7 @@
         "memory_slots": 4,
         "memory_max_gb": 256,
         "memory_speeds": null,
-        "pcie_x16_slots": 1,
+        "pcie_x16_slots": 2,
         "pcie_x4_slots": null,
         "pcie_x1_slots": null,
         "m2_slots": [
@@ -1304495,7 +1304495,7 @@
       "spec_sources": {
         "memory_type": "reference",
         "socket": "reference",
-        "chipset": "reference",
+        "chipset": "override",
         "form_factor": "reference",
         "storage_interface": "vendor",
         "m2_slots": "vendor",
@@ -1304506,7 +1304506,7 @@
         "wireless": "catalog",
         "raid_support": "catalog",
         "expansion_slots": "vendor",
-        "pcie_x16_slots": "vendor",
+        "pcie_x16_slots": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1306213,7 +1306213,7 @@
       "spec_sources": {
         "memory_type": "reference",
         "socket": "reference",
-        "chipset": "reference",
+        "chipset": "override",
         "form_factor": "reference",
         "m2_slots": "vendor",
         "usb_ports": "vendor",
@@ -1311835,7 +1311835,7 @@
         "chipset": "vendor",
         "form_factor": "reference",
         "storage_interface": "vendor",
-        "m2_slots": "vendor",
+        "m2_slots": "override",
         "usb_ports": "vendor",
         "ethernet": "vendor",
         "wireless": "vendor",
@@ -1328473,7 +1328473,7 @@
         "memory_speed_oc": "8000",
         "memory_speed": "8000",
         "supported_memory_speed": "8000",
-        "pcie_x16_slots": 3,
+        "pcie_x16_slots": 4,
         "pcie_x1_slots": 3,
         "m_2_slots": "4",
         "m2_slot_details": "4",
@@ -1329008,7 +1329008,7 @@
         "memory_speeds": [
           "8000"
         ],
-        "pcie_x16_slots": 3,
+        "pcie_x16_slots": 4,
         "pcie_x4_slots": null,
         "pcie_x1_slots": 3,
         "m2_slots": [
@@ -1329046,7 +1329046,7 @@
         "storage_interface": "vendor",
         "expansion_slots": "vendor",
         "usb_ports": "vendor",
-        "pcie_x16_slots": "vendor",
+        "pcie_x16_slots": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -1332313,7 +1332313,7 @@
       "spec_sources": {
         "memory_type": "reference",
         "socket": "reference",
-        "chipset": "reference",
+        "chipset": "override",
         "form_factor": "reference",
         "m2_slots": "manufacturer",
         "usb_ports": "manufacturer",
@@ -1497037,7 +1497037,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "7ad8d1ec22839154643d700103f24dff83c8dc16",
+  "source_revision": "c0621d116747e2764ebb6194f1e5c797899468ea",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497576,16 +1497576,8 @@
       "model"
     ],
     [
-      "model:motherboard:a520m-h-microatx",
-      "memory_slots"
-    ],
-    [
       "model:motherboard:a520m-prime-r-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:a620am-b-evo-pro-microatx",
-      "memory_slots"
     ],
     [
       "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx",
@@ -1497608,10 +1497600,6 @@
       "form_factor"
     ],
     [
-      "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
-      "pcie_x16_slots"
-    ],
-    [
       "model:motherboard:aorus-elite-wifi7-x870-atx",
       "manufacturer"
     ],
@@ -1497628,24 +1497616,8 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:apex-crosshair-rog-x870e-atx",
-      "m2_slots"
-    ],
-    [
-      "model:motherboard:apex-crosshair-rog-x870e-atx",
-      "memory_slots"
-    ],
-    [
-      "model:motherboard:apex-maximus-rog-z890-atx",
-      "memory_slots"
-    ],
-    [
       "model:motherboard:ax-b650-gaming-v2-x-atx",
       "bluetooth"
-    ],
-    [
-      "model:motherboard:ax-eagle-z790-atx",
-      "pcie_x16_slots"
     ],
     [
       "model:motherboard:b-h810m-pro-wifi6e-microatx",
@@ -1497653,15 +1497625,7 @@
     ],
     [
       "model:motherboard:b550-eagle-x-atx",
-      "memory_slots"
-    ],
-    [
-      "model:motherboard:b550-eagle-x-atx",
       "storage_interface"
-    ],
-    [
-      "model:motherboard:b550-gaming-gb550gamingxv2-v2-x-atx",
-      "pcie_x16_slots"
     ],
     [
       "model:motherboard:b550-prime-atx",
@@ -1497674,10 +1497638,6 @@
     [
       "model:motherboard:b550m-pro-vdh-microatx",
       "memory_speeds"
-    ],
-    [
-      "model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
-      "chipset"
     ],
     [
       "model:motherboard:b650-eagle-atx",
@@ -1497712,24 +1497672,12 @@
       "color"
     ],
     [
-      "model:motherboard:b850m-f-prime-microatx",
-      "m2_slots"
-    ],
-    [
       "model:motherboard:b850m-gaming-max-wifi-microatx",
       "usb_ports"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
-      "chipset"
-    ],
-    [
-      "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
       "cpu_support"
-    ],
-    [
-      "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
-      "m2_slots"
     ],
     [
       "model:motherboard:b860-p-pro",
@@ -1497753,10 +1497701,6 @@
     ],
     [
       "model:motherboard:crosshair-extreme-rog-x870e-eatx",
-      "m2_slots"
-    ],
-    [
-      "model:motherboard:crosshair-extreme-rog-x870e-eatx",
       "manufacturer"
     ],
     [
@@ -1497764,32 +1497708,8 @@
       "usb_ports"
     ],
     [
-      "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
-      "pcie_x16_slots"
-    ],
-    [
-      "model:motherboard:e-h610m-pro-microatx",
-      "memory_slots"
-    ],
-    [
-      "model:motherboard:eagle-wifi7-x870-atx",
-      "m2_slots"
-    ],
-    [
       "model:motherboard:el-h81m-vs-microatx",
       "sata_ports"
-    ],
-    [
-      "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
-      "chipset"
-    ],
-    [
-      "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx",
-      "pcie_x16_slots"
-    ],
-    [
-      "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
-      "chipset"
     ],
     [
       "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
@@ -1497810,10 +1497730,6 @@
     [
       "model:motherboard:gaming-max-wifi7-x870-atx",
       "usb_ports"
-    ],
-    [
-      "model:motherboard:gaming-wifi6-x870-atx",
-      "m2_slots"
     ],
     [
       "model:motherboard:gaming-wifi6-x870-atx",
@@ -1497840,20 +1497756,12 @@
       "onboard_video"
     ],
     [
-      "model:motherboard:p-prime-wifi-x870-atx",
-      "pcie_x16_slots"
-    ],
-    [
       "model:motherboard:p-prime-x870-atx",
       "onboard_video"
     ],
     [
       "model:motherboard:plus-prime-wifi-z890m-atx",
       "form_factor"
-    ],
-    [
-      "model:motherboard:prime-pro-wifi-x670e-atx",
-      "chipset"
     ],
     [
       "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
@@ -1497990,13 +1497898,13 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16366,
+      "conflicts": 16394,
       "issues": 89,
       "invalid": 1338
     },
-    "distinct_disagreements": 6161,
+    "distinct_disagreements": 6162,
     "distinct_product_fields": 5079,
-    "open_product_fields": 237,
+    "open_product_fields": 214,
     "audit_only_spec_comparisons": 4517,
     "audit_only_by_reason": {
       "calculated_volume": 9,
@@ -1498033,10 +1497941,10 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 257,
+    "open_total": 234,
     "open_by_kind": {
       "packaging_conflict": 17,
-      "spec_conflict": 240
+      "spec_conflict": 217
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1499814,14 +1499722,7 @@
         "category": "motherboard",
         "field": "chipset",
         "disposition": "fixed",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "chipset",
-        "disposition": "open",
-        "count": 5
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1499940,14 +1499841,7 @@
         "category": "motherboard",
         "field": "m2_slots",
         "disposition": "fixed",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "m2_slots",
-        "disposition": "open",
-        "count": 6
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1499974,7 +1499868,7 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "memory_slots",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 6
       },
       {
@@ -1500086,8 +1499980,8 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "pcie_x16_slots",
-        "disposition": "open",
-        "count": 6
+        "disposition": "fixed",
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1501115,13 +1501009,6 @@
       },
       {
         "category": "motherboard",
-        "field": "chipset",
-        "decisions": 5,
-        "applicable": 605,
-        "per_1000": 8.26
-      },
-      {
-        "category": "motherboard",
         "field": "color",
         "decisions": 8,
         "applicable": 605,
@@ -1501150,24 +1501037,10 @@
       },
       {
         "category": "motherboard",
-        "field": "m2_slots",
-        "decisions": 6,
-        "applicable": 605,
-        "per_1000": 9.92
-      },
-      {
-        "category": "motherboard",
         "field": "manufacturer",
         "decisions": 3,
         "applicable": 605,
         "per_1000": 4.96
-      },
-      {
-        "category": "motherboard",
-        "field": "memory_slots",
-        "decisions": 6,
-        "applicable": 605,
-        "per_1000": 9.92
       },
       {
         "category": "motherboard",
@@ -1501203,13 +1501076,6 @@
         "decisions": 3,
         "applicable": 605,
         "per_1000": 4.96
-      },
-      {
-        "category": "motherboard",
-        "field": "pcie_x16_slots",
-        "decisions": 6,
-        "applicable": 605,
-        "per_1000": 9.92
       },
       {
         "category": "motherboard",
@@ -1501355,7 +1501221,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T17:10:25.180450+00:00",
+      "previous_generated_at": "2026-12-10T17:20:50.092262+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502599,26 +1502465,6 @@
         },
         {
           "category": "motherboard",
-          "field": "chipset",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 5,
-            "new": 0,
-            "recurring": 5,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 8.26,
-            "new": 0.0,
-            "recurring": 8.26,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "color",
           "applicable": 605,
           "audited": 0,
@@ -1502699,26 +1502545,6 @@
         },
         {
           "category": "motherboard",
-          "field": "m2_slots",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 6,
-            "new": 0,
-            "recurring": 6,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 9.92,
-            "new": 0.0,
-            "recurring": 9.92,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "manufacturer",
           "applicable": 605,
           "audited": 0,
@@ -1502733,26 +1502559,6 @@
             "open": 4.96,
             "new": 0.0,
             "recurring": 4.96,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "memory_slots",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 6,
-            "new": 0,
-            "recurring": 6,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 9.92,
-            "new": 0.0,
-            "recurring": 9.92,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502853,26 +1502659,6 @@
             "open": 4.96,
             "new": 0.0,
             "recurring": 4.96,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "pcie_x16_slots",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 6,
-            "new": 0,
-            "recurring": 6,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 9.92,
-            "new": 0.0,
-            "recurring": 9.92,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
