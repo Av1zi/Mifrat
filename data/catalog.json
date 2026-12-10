@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:10:01.646402+00:00",
+  "generated_at": "2026-12-10T16:17:28.743225+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -507548,7 +507548,7 @@
         "memory_gb": "reference",
         "memory_type": "catalog",
         "chipset": "override",
-        "interface": "catalog",
+        "interface": "override",
         "opengl": "vendor",
         "memory_speed_gbps": "vendor",
         "max_resolution": "vendor",
@@ -746645,7 +746645,7 @@
         "color": "manufacturer",
         "led": "manufacturer",
         "size_mm": "reference",
-        "rpm_max": "manufacturer",
+        "rpm_max": "override",
         "quantity": "vendor",
         "pwm": "reference",
         "connector": "manufacturer",
@@ -773325,7 +773325,7 @@
         "color": "manufacturer",
         "led": "manufacturer",
         "size_mm": "reference",
-        "rpm_max": "manufacturer",
+        "rpm_max": "override",
         "quantity": "vendor",
         "pwm": "reference",
         "connector": "manufacturer",
@@ -779859,7 +779859,7 @@
         "color": "vendor",
         "led": "vendor",
         "size_mm": "vendor",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor"
@@ -783952,7 +783952,7 @@
         "size_mm": "reference",
         "quantity": "vendor",
         "rpm_min": "vendor",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "connector": "vendor",
         "pwm": "catalog",
         "led": "catalog",
@@ -784459,7 +784459,7 @@
         "size_mm": "reference",
         "quantity": "vendor",
         "rpm_min": "catalog",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "connector": "vendor",
         "pwm": "catalog",
         "led": "catalog",
@@ -784635,7 +784635,7 @@
         "size_mm": "reference",
         "quantity": "vendor",
         "rpm_min": "vendor",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "connector": "vendor",
         "pwm": "catalog",
         "led": "catalog",
@@ -785412,7 +785412,7 @@
       "spec_sources": {
         "size_mm": "reference",
         "led": "vendor",
-        "rpm_max": "vendor",
+        "rpm_max": "override",
         "pwm": "reference",
         "connector": "vendor",
         "model": "vendor",
@@ -788363,7 +788363,7 @@
         "part_numbers": "vendor",
         "color": "reference",
         "rpm_min": "manufacturer",
-        "rpm_max": "manufacturer",
+        "rpm_max": "override",
         "noise_db": "manufacturer",
         "pwm": "reference",
         "static_pressure_mmh2o": "manufacturer"
@@ -789150,7 +789150,7 @@
         "color": "manufacturer",
         "led": "manufacturer",
         "size_mm": "manufacturer",
-        "rpm_max": "manufacturer",
+        "rpm_max": "override",
         "pwm": "manufacturer",
         "connector": "manufacturer",
         "model": "manufacturer",
@@ -931182,8 +931182,8 @@
         "directx_version": "12 Ultimate",
         "opengl": "4.6",
         "opengl_version": "4.6",
-        "interface": "PCI-E 5.0",
-        "bus_interface": "PCI-E 5.0",
+        "interface": "PCIe 5.0 x16",
+        "bus_interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "maximum_displays": 4,
         "multi_display": 4,
@@ -931550,7 +931550,7 @@
         "boost_clock_mhz": null,
         "directx": "12 Ultimate",
         "opengl": "4.6",
-        "interface": "PCI-E 5.0",
+        "interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 288,
@@ -931573,7 +931573,7 @@
         "memory_gb": "reference",
         "memory_type": "vendor",
         "chipset": "vendor",
-        "interface": "vendor",
+        "interface": "override",
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -938068,8 +938068,8 @@
         "directx_version": "12 Ultimate",
         "opengl": "4.6",
         "opengl_version": "4.6",
-        "interface": "PCI Express 5.0",
-        "bus_interface": "PCI Express 5.0",
+        "interface": "PCIe 5.0 x16",
+        "bus_interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "maximum_displays": 4,
         "multi_display": 4,
@@ -938322,7 +938322,7 @@
         "boost_clock_mhz": null,
         "directx": "12 Ultimate",
         "opengl": "4.6",
-        "interface": "PCI Express 5.0",
+        "interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": null,
@@ -938349,7 +938349,7 @@
         "chipset": "vendor",
         "memory_speed_gbps": "vendor",
         "memory_bus_bit": "vendor",
-        "interface": "vendor",
+        "interface": "override",
         "dp_outputs": "vendor",
         "hdmi_outputs": "vendor",
         "max_displays": "vendor",
@@ -948792,7 +948792,7 @@
       "spec_sources": {
         "memory_type": "vendor",
         "chipset": "vendor",
-        "interface": "vendor",
+        "interface": "override",
         "directx": "vendor",
         "opengl": "vendor",
         "manufacturer": "vendor",
@@ -1436496,7 +1436496,7 @@
         "capacity_gb": "reference",
         "form_factor": "reference",
         "type": "reference",
-        "interface": "reference",
+        "interface": "override",
         "read_speed_mbs": "vendor",
         "write_speed_mbs": "vendor",
         "pcie_gen": "vendor",
@@ -1436764,7 +1436764,7 @@
         "capacity_gb": "reference",
         "form_factor": "reference",
         "type": "reference",
-        "interface": "reference",
+        "interface": "override",
         "nand": "reference",
         "read_speed_mbs": "vendor",
         "write_speed_mbs": "vendor",
@@ -1437166,7 +1437166,7 @@
         "capacity_gb": "reference",
         "form_factor": "reference",
         "type": "reference",
-        "interface": "reference",
+        "interface": "override",
         "read_speed_mbs": "vendor",
         "write_speed_mbs": "vendor",
         "pcie_gen": "vendor",
@@ -1448044,8 +1448044,8 @@
         "form_factor": "M.2-2280",
         "drive_form_factor": "M.2-2280",
         "storage_form_factor": "M.2-2280",
-        "interface": "M.2 PCIe 3.0 x4",
-        "connection_interface": "M.2 PCIe 3.0 x4",
+        "interface": "M.2 PCIe 5.0 x4",
+        "connection_interface": "M.2 PCIe 5.0 x4",
         "nvme": "Yes",
         "nvme_flag": "Yes",
         "pcie_gen": "PCIe Gen 5.0",
@@ -1448176,7 +1448176,7 @@
         "capacity_gb": 2000,
         "type": "SSD",
         "form_factor": "M.2-2280",
-        "interface": "M.2 PCIe 3.0 x4",
+        "interface": "M.2 PCIe 5.0 x4",
         "nvme": true,
         "pcie_gen": 5,
         "cache_mb": null,
@@ -1448195,7 +1448195,7 @@
         "model": "vendor",
         "series": "vendor",
         "capacity_gb": "reference",
-        "interface": "reference",
+        "interface": "override",
         "read_speed_mbs": "vendor",
         "write_speed_mbs": "vendor",
         "form_factor": "reference",
@@ -1497021,7 +1497021,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "858d757a4a3bece82b9c6afbc6656b776f50b102",
+  "source_revision": "85df73069b2d7ca8e8157f645d1049a0aa0fc690",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497030,10 +1497030,6 @@
     [
       "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
       "part_numbers"
-    ],
-    [
-      "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
-      "interface"
     ],
     [
       "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
@@ -1497308,10 +1497304,6 @@
       "rpm_max"
     ],
     [
-      "model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown",
-      "rpm_max"
-    ],
-    [
       "model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white",
       "connector"
     ],
@@ -1497320,32 +1497312,16 @@
       "connector"
     ],
     [
-      "model:case_fan:a-p12-pro-rgb-120mm-1-rgb-black",
-      "rpm_max"
-    ],
-    [
       "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white",
       "noise_db"
     ],
     [
-      "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white",
-      "rpm_max"
-    ],
-    [
       "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white",
       "noise_db"
-    ],
-    [
-      "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white",
-      "rpm_max"
     ],
     [
       "model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black",
       "color"
-    ],
-    [
-      "model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm",
-      "rpm_max"
     ],
     [
       "model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black",
@@ -1497492,14 +1497468,6 @@
       "chipset"
     ],
     [
-      "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
-      "interface"
-    ],
-    [
-      "model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb",
-      "interface"
-    ],
-    [
       "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb",
       "chipset"
     ],
@@ -1497514,10 +1497482,6 @@
     [
       "model:gpu:2270-512m-amd-ex1-firepro-pci",
       "chipset"
-    ],
-    [
-      "model:gpu:2270-512m-amd-ex1-firepro-pci",
-      "interface"
     ],
     [
       "model:gpu:2270-512m-amd-ex1-firepro-pci",
@@ -1498076,18 +1498040,6 @@
       "capacity_gb"
     ],
     [
-      "model:storage:990-evo-1000gb-pcie4-m22280",
-      "interface"
-    ],
-    [
-      "model:storage:990-evo-2000gb-pcie4-m22280",
-      "interface"
-    ],
-    [
-      "model:storage:990-evo-4000gb-pcie4-m22280",
-      "interface"
-    ],
-    [
       "model:storage:990-evo-4000gb-pcie4-m22280",
       "pcie_gen"
     ],
@@ -1498098,10 +1498050,6 @@
     [
       "model:storage:enterprise-exos-x-24000gb-sata-35",
       "model"
-    ],
-    [
-      "model:storage:exceria-g3-2000gb-pciegen50-m22280",
-      "interface"
     ],
     [
       "sku:cpu:100000001476-tray",
@@ -1498118,14 +1498066,14 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16354,
+      "conflicts": 16355,
       "issues": 89,
       "invalid": 1338
     },
     "distinct_disagreements": 6162,
-    "distinct_product_fields": 5080,
-    "open_product_fields": 273,
-    "audit_only_spec_comparisons": 4534,
+    "distinct_product_fields": 5079,
+    "open_product_fields": 260,
+    "audit_only_spec_comparisons": 4518,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
@@ -1498145,7 +1498093,7 @@
       "compatible_series": 76,
       "compatible_side_panel": 68,
       "compatible_sockets": 23,
-      "compatible_storage": 355,
+      "compatible_storage": 340,
       "compatible_usb": 411,
       "compatible_video_scope": 106,
       "estimated_filter": 32,
@@ -1498157,17 +1498105,17 @@
       "model_repeats_specs": 23,
       "part_number_label": 82,
       "part_number_spelling": 117,
-      "ranked_source": 324,
+      "ranked_source": 323,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 328,
+    "open_total": 315,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 276,
+      "spec_conflict": 263,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1499082,7 +1499030,7 @@
         "category": "case_fan",
         "field": "rpm_max",
         "disposition": "auto_resolved",
-        "count": 7
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1499096,14 +1499044,14 @@
         "category": "case_fan",
         "field": "rpm_max",
         "disposition": "fixed",
-        "count": 1
+        "count": 11
       },
       {
         "kind": "spec_conflict",
         "category": "case_fan",
         "field": "rpm_max",
         "disposition": "open",
-        "count": 8
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1499621,14 +1499569,14 @@
         "category": "gpu",
         "field": "interface",
         "disposition": "fixed",
-        "count": 6
+        "count": 9
       },
       {
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "interface",
         "disposition": "open",
-        "count": 5
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1500608,7 +1500556,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "audit_only",
-        "count": 244
+        "count": 228
       },
       {
         "kind": "spec_conflict",
@@ -1500622,14 +1500570,14 @@
         "category": "storage",
         "field": "interface",
         "disposition": "fixed",
-        "count": 16
+        "count": 37
       },
       {
         "kind": "spec_conflict",
         "category": "storage",
         "field": "interface",
         "disposition": "open",
-        "count": 6
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1501049,9 +1500997,9 @@
       {
         "category": "case_fan",
         "field": "rpm_max",
-        "decisions": 8,
+        "decisions": 3,
         "applicable": 460,
-        "per_1000": 17.39
+        "per_1000": 6.52
       },
       {
         "category": "case_fan",
@@ -1501203,9 +1501151,9 @@
       {
         "category": "gpu",
         "field": "interface",
-        "decisions": 5,
+        "decisions": 1,
         "applicable": 257,
-        "per_1000": 19.46
+        "per_1000": 3.89
       },
       {
         "category": "gpu",
@@ -1501497,9 +1501445,9 @@
       {
         "category": "storage",
         "field": "interface",
-        "decisions": 6,
+        "decisions": 2,
         "applicable": 257,
-        "per_1000": 23.35
+        "per_1000": 7.78
       },
       {
         "category": "storage",
@@ -1501547,7 +1501495,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T15:54:28.733761+00:00",
+      "previous_generated_at": "2026-12-10T16:10:01.646402+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502095,16 +1502043,16 @@
           "applicable": 460,
           "audited": 0,
           "counts": {
-            "open": 8,
+            "open": 3,
             "new": 0,
-            "recurring": 8,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 17.39,
+            "open": 6.52,
             "new": 0.0,
-            "recurring": 17.39,
+            "recurring": 6.52,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502535,16 +1502483,16 @@
           "applicable": 257,
           "audited": 0,
           "counts": {
-            "open": 5,
+            "open": 1,
             "new": 0,
-            "recurring": 5,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 19.46,
+            "open": 3.89,
             "new": 0.0,
-            "recurring": 19.46,
+            "recurring": 3.89,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1503375,16 +1503323,16 @@
           "applicable": 257,
           "audited": 0,
           "counts": {
-            "open": 6,
+            "open": 2,
             "new": 0,
-            "recurring": 6,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 23.35,
+            "open": 7.78,
             "new": 0.0,
-            "recurring": 23.35,
+            "recurring": 7.78,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
