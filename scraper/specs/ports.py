@@ -12,7 +12,8 @@ _USB_VIDEO = re.compile(
     r"(?<![\w.])(?:(?P<count>\d{1,2})\s*[x×]\s*)?"
     r"(?:USB[ -]?(?:4\s+)?(?:Type[ -]?)?C|USB4\s+Type[ -]?C|Type[ -]?C)"
     r"\s*(?P<paren>\(\s*)?(?:(?:with|supports?|עם)\s+)?"
-    r"(?:Display\s*Port|DP[ -]?Alt(?: Mode)?)(?:\s+\d\.\d[a-z]?)?(?(paren)\s*\))",
+    r"(?:Display\s*Port(?:[ -]?Alt(?: Mode)?)?|DP[ -]?Alt(?: Mode)?)"
+    r"(?:\s+\d\.\d[a-z]?)?(?(paren)\s*\))",
     re.I)
 _EXPANSION = re.compile(
     r"(?:\d{1,2}\s*[x×]\s*)?PCIe(?:\s+\d\.\d)?\s+x\d+(?:\s+slots?)?"
@@ -217,7 +218,24 @@ def compatible_storage_description(field: str, left: str, right: str) -> bool:
     """Form, bus, lane count and NVMe protocol version are separate facts."""
     if field == "interface":
         a, b = _storage_link(left), _storage_link(right)
-        return a is not None and b is not None and all(a[key] == b[key] for key in a.keys() & b.keys())
+        if a is not None and b is not None:
+            return all(a[key] == b[key] for key in a.keys() & b.keys())
+        # Dual-mode drives state both links ("PCIe 4.0 x4 / PCIe 5.0 x2"):
+        # compatible when every mode of the shorter list agrees with a
+        # mode of the longer one. Generations are never equated.
+        def modes(value: str) -> list[dict[str, str]] | None:
+            parsed = [_storage_link(part.strip())
+                      for part in re.split(r"\s+/\s+", value) if part.strip()]
+            return parsed if parsed and all(part is not None for part in parsed) else None
+
+        left_modes, right_modes = modes(left), modes(right)
+        if left_modes is None or right_modes is None:
+            return False
+        small, large = ((left_modes, right_modes) if len(left_modes) <= len(right_modes)
+                        else (right_modes, left_modes))
+        return all(any(all(mode[key] == other[key] for key in mode.keys() & other.keys())
+                       for other in large)
+                   for mode in small)
     left, right = left.strip(), right.strip()
     m2_left, m2_right = _M2_FORM.fullmatch(left), _M2_FORM.fullmatch(right)
     if m2_left and m2_right:

@@ -921,6 +921,10 @@ class QaPreventionTests(unittest.TestCase):
             ("storage", "interface", "M.2 PCIe 4.0 x4", "NVMe", "compatible_storage"),
             ("storage", "interface", "PCI Express Gen3: Single port x4 lanes", "PCIe 3.0 x4", "compatible_storage"),
             ("storage", "interface", "M.2 PCIe 5.0 x2", "PCIe 4.0", None),
+            ("storage", "interface", "M.2 PCIe 5.0 x2", "PCIe 4.0 x4 / PCIe 5.0 x2 NVMe 2.0",
+             "compatible_storage"),
+            ("storage", "interface", "M.2 PCIe 5.0 x2", "PCIe 4.0 x4 / PCIe 3.0 x4", None),
+            ("storage", "interface", "M.2 PCIe 3.0 x4", "PCIe 4.0 x4 / PCIe 5.0 x2", None),
             ("storage", "interface", "M.2 NVMe", "M.2 SATA", None),
             ("storage", "interface", "PCIe 4.0 x4", "PCIe 4.0 x2", None),
             ("storage", "interface", "NVMe 1.4", "NVMe 2.0", None),
@@ -1020,6 +1024,8 @@ class QaPreventionTests(unittest.TestCase):
             ("cpu", "model", "Ryzen 7 9800X3D", "100-1000001084WOF",
              {"part_numbers": ["100-1000001084"]}, "part_number_label"),
             ("cpu", "generation", "14th Generation", "Gen 14", {}, "compatible_generation"),
+            ("cpu", "generation", "Ultra Series 2", "Series 2", {}, "compatible_generation"),
+            ("cpu", "generation", "Ultra Series 2", "Series 1", {}, None),
             ("case", "dimensions_mm", "242.1 × 520.9 × 490.9 mm", "W=242 H=521 D=491mm", {},
              "compatible_dimensions"),
             ("case", "dimensions_mm", "W=232 H=463 D=450mm", "W=232 H=443 D=450mm", {}, None),
@@ -1160,6 +1166,20 @@ class QaPreventionTests(unittest.TestCase):
         self.assertEqual(board_report(detail, presence), "compatible_video_scope")
         crossing = {**presence, "value": "DisplayPort | USB Type-C"}
         self.assertIsNone(board_report(detail, crossing))
+
+        # A rear USB Type-C port in DisplayPort Alt Mode is the same output
+        # one side names by its signal kind; a lone alt-mode claim against
+        # a lone HDMI claim still crosses kinds and stays open.
+        alt_detail = {"value": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+                      "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                      "listing_key": "asus:1", "evidence": {"metric": "video_ports"}}
+        alt_presence = {"value": "DisplayPort | HDMI", "tier": "vendor", "rank": 1,
+                        "source": "vendor:detail", "listing_key": "yahav:2",
+                        "evidence": {"metric": "video_port_presence"}}
+        self.assertEqual(board_report(alt_detail, alt_presence), "compatible_video_scope")
+        alt_only = {**alt_presence, "value": "USB Type-C (DisplayPort Alt Mode)"}
+        hdmi_only = {**detail, "value": "1 x HDMI"}
+        self.assertIsNone(board_report(hdmi_only, alt_only))
 
         counted = {"value": "1 x DisplayPort | 1 x HDMI", "tier": "vendor", "rank": 1,
                    "source": "vendor:detail", "listing_key": "1pc:1",
@@ -1373,6 +1393,20 @@ class QaPreventionTests(unittest.TestCase):
                          "compatible_filter")
         self.assertIsNone(onboard_report("HDMI", "HDMI | USB Type-C",
                                          "4 x USB 2.0 | 2 x USB 3.2"))
+        # A manufacturer-selected list scopes Ivory filter facets the same
+        # way a structured listing does, and a USB-C facet is the board's
+        # DisplayPort output when USB4 evidence names it.
+        self.assertEqual(onboard_report("1 x DisplayPort | 1 x HDMI",
+                                        "HDMI | DisplayPort | Thunderbolt (Type-C)",
+                                        "2 x Thunderbolt 5 (Type-C)",
+                                        kept_source="manufacturer:asus"),
+                         "compatible_filter")
+        self.assertEqual(onboard_report("DisplayPort | HDMI", "HDMI | USB Type-C",
+                                        "2 x USB4 (Type-C) | 4 x USB 2.0"),
+                         "compatible_filter")
+        self.assertIsNone(onboard_report("1 x HDMI", "HDMI | USB Type-C",
+                                         "4 x USB 2.0 | 2 x USB 3.2",
+                                         kept_source="manufacturer:asus"))
 
         def clock_report(kept_value, dropped_value, kept_source="reference:pcpartdb",
                          dropped_source="matching:computed"):

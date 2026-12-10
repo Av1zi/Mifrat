@@ -379,6 +379,31 @@ The manufacturer value is recorded as a per-product override in
   The B850 EAGLE listings already share one product and differ only by
   hyphens in the same Gigabyte code.
 
+### DisplayPort-alt-mode USB-C, generation prefixes, and dual-mode storage links
+
+- A rear USB4 or Thunderbolt Type-C connector carries DisplayPort. When the
+  board's own selected facts show such a port (USB4/Thunderbolt in
+  `usb_ports`, a known DisplayPort-alt chipset, or an explicit
+  "(DisplayPort Alt Mode)" annotation), one listing may name that output
+  "USB Type-C" where another says "DisplayPort". The video-scope comparison
+  merges the usb-c count into displayport only when no explicit count on
+  the other spelling contradicts it; lone HDMI versus lone USB-C claims
+  still cross kinds and stay open. Ivory cut-label facets get the same
+  reading against manufacturer-selected lists, not only structured vendor
+  lists.
+- The USB-video token parser now accepts the full annotation
+  "USB Type-C (DisplayPort Alt Mode)"; previously the token failed the
+  full-string match, so count comparison silently skipped those boards.
+- Generation labels that differ only by the lineup prefix are the same
+  generation: a vendor's "Series 2" matches the derived "Ultra Series 2"
+  (and "Core" prefixes likewise). The numeric and series tokens must still
+  agree exactly.
+- Dual-mode storage links are sets of modes, not one generation. A drive
+  described as "PCIe 4.0 x4 / PCIe 5.0 x2" supports each listed mode, so a
+  single-mode description agrees when its mode appears in the dual-mode
+  list. Generations are never equated with each other: a bare "PCIe 4.0"
+  against "PCIe 5.0 x2" stays open.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -411,6 +436,9 @@ The manufacturer value is recorded as a per-product override in
 | local replay | Nested bounding-box evidence, Prime Z790-P 192 GB pin | 369 | 362 | 409 |
 | `ff192aaa` (CI) | Bot catalog for `0e4f92d4` (batch 14), verified on origin | 369 | 362 | 409 |
 | local replay | Thirteen memory-max overrides verified on maker pages (MSI/Gigabyte/ASUS) | 356 | — | 396 |
+| `4c75ddda` (CI) | Bot catalog for `fe6d63a8` (batch 15), verified on origin | 356 | 349 | 396 |
+| `7d020fa9` (CI) | Dec 10 scrape inputs added variant/identity/core-gap cases | 363 | 356 | 415 |
+| local replay | DisplayPort-alt-mode USB-C video scope, manufacturer-kept cut-label facets, full alt-mode token parsing, generation lineup prefixes, dual-mode storage subsets | 350 | 347 | 402 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
@@ -450,13 +478,12 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target remains unmet: **500 catalog cases are open** in the
-served catalog `a4b8134e` (460 spec comparisons and 40 packaging conflicts;
-no identity, variant, merge, review or split case remains open), verified
-on origin and on the Cloudflare edge. Among
-them, 38 CPU packaging cases still lack a stated package or recognized maker
-ordering code; retailer C-codes cannot establish what the customer receives.
-For example, `1pc:218804` prints 16 GB and 1×64 GB on the same listing. The
-two claims require a capacity specification tied to its exact sold kit. The
-Corsair 2800X identity cases lack 1PC's part numbers for the black and white
-listings; the Ivory part numbers establish only the Ivory side of each pair.
+The under-50 target remains unmet: **415 catalog cases are open** at
+`7d020fa9` (363 spec comparisons, 40 packaging conflicts, 6 variant
+conflicts, 3 identity merges, 2 core gaps and 1 duplicate vendor), verified
+on origin; the Dec 10 scrape inputs added the variant, identity and
+core-gap cases. Most packaging conflicts are weak-basis singles (no
+packaging stated, Box by default, or title beats attribute), and retailer
+C-codes cannot establish what the customer receives. For example,
+`1pc:218804` prints 16 GB and 1×64 GB on the same listing; the two claims
+require a capacity specification tied to its exact sold kit.

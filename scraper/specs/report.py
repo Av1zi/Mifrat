@@ -406,9 +406,11 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         return "compatible_ethernet"
     if field == "generation":
         def gen_tokens(value: str) -> set[str]:
+            # "Ultra"/"Core" are lineup prefixes, not a different generation:
+            # a vendor's "Series 2" is the derived "Ultra Series 2".
             return {re.sub(r"(\d+)(?:st|nd|rd|th)$", r"\1", token)
                     for token in re.findall(r"[a-z0-9]+", value.casefold())
-                    if token not in {"generation", "gen"}}
+                    if token not in {"generation", "gen", "ultra", "core"}}
 
         if gen_tokens(kept) and gen_tokens(kept) == gen_tokens(dropped):
             return "compatible_generation"
@@ -1025,22 +1027,31 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             if includes_usb_facets(final_value, observed):
                 return "compatible_filter"
         if (category == "motherboard" and field == "onboard_video"
-                and kept.get("source") in _STRUCTURED_LISTING_SOURCES
+                and (kept.get("source") in _STRUCTURED_LISTING_SOURCES
+                     or str(kept.get("source") or "").startswith("manufacturer:"))
                 and isinstance(final_value, str) and isinstance(observed, str)):
             selected = {part.strip() for part in final_value.split("|")}
             facets = {part.strip() for part in observed.split("|")}
             if facets <= {"HDMI", "DisplayPort", "USB Type-C"} and facets <= selected:
                 return "compatible_filter"
             facet_kinds = _video_kinds(observed, presence_only=True)
-            if facet_kinds and facet_kinds <= _video_kinds(final_value):
+            final_kinds = _video_kinds(final_value)
+            if facet_kinds and facet_kinds <= final_kinds:
                 return "compatible_filter"
-            if (facet_kinds == _video_kinds(final_value) | {"usb-c"}
-                    and (re.search(r"usb4|type-c|thunderbolt",
-                                   str((specs or {}).get("usb_ports") or ""), re.I)
-                         or re.match(r"(?:x870e?|b850|b860|z890|b760)\b",
-                                     str((specs or {}).get("chipset") or "").casefold()))):
+            alt_evidence = bool(
+                re.search(r"usb[ -]?4|type-c|thunderbolt",
+                          str((specs or {}).get("usb_ports") or ""), re.I)
+                or re.match(r"(?:x870e?|b850|b860|z890|b760)\b",
+                            str((specs or {}).get("chipset") or "").casefold()))
+            if (facet_kinds == final_kinds | {"usb-c"} and alt_evidence):
                 # The filter's extra Type-C facet is the board's own rear
                 # USB4/Thunderbolt port, which carries DisplayPort.
+                return "compatible_filter"
+            if ("usb-c" in facet_kinds and "displayport" in final_kinds
+                    and facet_kinds - {"usb-c"} <= final_kinds and alt_evidence):
+                # The filter names the rear USB-C video facet while the
+                # selected list calls the same USB4/Thunderbolt DisplayPort
+                # output by its signal kind.
                 return "compatible_filter"
 
     if (category == "motherboard" and field == "onboard_video"
@@ -1048,6 +1059,34 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             and isinstance(final_value, str)):
         kept_counts = video_port_counts(final_value)
         dropped_counts = video_port_counts(str(dropped.get("value") or ""))
+
+        def dp_alt_counts(counts):
+            # A rear USB4/Thunderbolt Type-C port carries DisplayPort: when
+            # the board evidence shows such a port, one side may name it
+            # "USB Type-C" where the other says "DisplayPort". Merge the
+            # usb-c count into displayport only when no explicit count on
+            # the other spelling contradicts it.
+            if "usb-c" not in counts:
+                return counts
+            merged = dict(counts)
+            usb_count = merged.pop("usb-c")
+            displayport = merged.get("displayport")
+            if displayport is None:
+                merged["displayport"] = usb_count
+            elif usb_count is not None and displayport != usb_count:
+                return counts
+            return merged
+
+        alt_evidence = bool(
+            re.search(r"usb[ -]?4|thunderbolt|display\s*port\s+alt|dp[ -]?alt",
+                      str((specs or {}).get("usb_ports") or ""), re.I)
+            or re.match(r"(?:x870e?|b850|b860|z890|b760)\b",
+                        str((specs or {}).get("chipset") or "").casefold())
+            or re.search(r"display\s*port\s+alt|dp[ -]?alt",
+                         f"{final_value} {dropped.get('value') or ''}", re.I))
+        if alt_evidence and kept_counts and dropped_counts:
+            kept_counts = dp_alt_counts(kept_counts)
+            dropped_counts = dp_alt_counts(dropped_counts)
         if kept_counts and dropped_counts:
             kept_kinds, dropped_kinds = set(kept_counts), set(dropped_counts)
             if kept_kinds <= dropped_kinds or dropped_kinds <= kept_kinds:
