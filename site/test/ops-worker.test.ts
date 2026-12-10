@@ -674,12 +674,22 @@ describe("POST /api/ops/event", () => {
     // JSON null used to throw on body.vendor (unhandled 500).
     expect((await handleEvent(event(null), t.env, at)).status).toBe(400);
     expect((await handleEvent(event(["tms"]), t.env, at)).status).toBe(400);
-    expect((await handleEvent(event({ vendor: ["tms"], outcome: "ok" }), t.env, at)).status).toBe(400);
-    expect((await handleEvent(event({ vendor: "tms", outcome: "ok", items: -5 }), t.env, at)).status).toBe(400);
-    expect((await handleEvent(event({ vendor: "tms", outcome: "ok", items: "12" }), t.env, at)).status).toBe(400);
-    expect((await handleEvent(event({ vendor: "tms", outcome: "ok", items: 12.9 }), t.env, at)).status).toBe(201);
+    expect((await handleEvent(event({ vendor: ["tms"], outcome: "ok" }), t.env, at)).status).toBe(
+      400
+    );
+    expect(
+      (await handleEvent(event({ vendor: "tms", outcome: "ok", items: -5 }), t.env, at)).status
+    ).toBe(400);
+    expect(
+      (await handleEvent(event({ vendor: "tms", outcome: "ok", items: "12" }), t.env, at)).status
+    ).toBe(400);
+    expect(
+      (await handleEvent(event({ vendor: "tms", outcome: "ok", items: 12.9 }), t.env, at)).status
+    ).toBe(201);
     expect(t.db.runs.at(-1)?.items).toBe(12);
-    expect((await handleEvent(event({ vendor: "tms", outcome: "ok" }), t.env, at)).status).toBe(201);
+    expect((await handleEvent(event({ vendor: "tms", outcome: "ok" }), t.env, at)).status).toBe(
+      201
+    );
     expect(t.db.runs.at(-1)?.items).toBeNull();
   });
 
@@ -851,7 +861,8 @@ describe("admin password", () => {
 
   it("rate-limits a whole IPv6 /64, not just one address (2026-12-10 audit)", () => {
     const t = withPassword();
-    const wrong = (ip: string) => adminAuth(req("/api/admin/runs", basic("nope"), ip), t.env)?.status;
+    const wrong = (ip: string) =>
+      adminAuth(req("/api/admin/runs", basic("nope"), ip), t.env)?.status;
     for (let i = 1; i <= 10; i++) {
       expect(wrong(`2001:db8:abcd:12::${i}`)).toBe(401);
     }

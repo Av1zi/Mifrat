@@ -603,7 +603,10 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     const dates = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, "0")}`);
     const seriesA = [...Array(30).fill(100)];
     const seriesB = [...Array(29).fill(200), 100];
-    for (const v of [{ a: seriesA, b: seriesB }, { b: seriesB, a: seriesA }]) {
+    for (const v of [
+      { a: seriesA, b: seriesB },
+      { b: seriesB, a: seriesA },
+    ]) {
       const file = { dates, "cpu:x": { v } };
       const signal = computeSignals(file).get("cpu:x");
       expect(signal?.current).toBe(100);

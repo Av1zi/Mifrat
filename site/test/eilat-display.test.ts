@@ -195,15 +195,38 @@ describe("Eilat price display", () => {
     const { currentList } = await import("../src/views/category/data");
     const priced = (id: string, price: number | null) =>
       product(id, id, {}, { category: "cpu", min_price: price, offers: [] });
-    const products = [priced("p300", 300), priced("p100", 100), priced("pUnknown", null), priced("p200", 200)];
+    const products = [
+      priced("p300", 300),
+      priced("p100", 100),
+      priced("pUnknown", null),
+      priced("p200", 200),
+    ];
     const ctx = (sort: string) =>
       ({
         products,
         query: "",
-        params: { q: "", sort, stockOnly: false, filters: {}, ranges: {}, productId: null, pick: null },
+        params: {
+          q: "",
+          sort,
+          stockOnly: false,
+          filters: {},
+          ranges: {},
+          productId: null,
+          pick: null,
+        },
       }) as unknown as Parameters<typeof currentList>[0];
-    expect(currentList(ctx("price_desc")).map((x) => x.id)).toEqual(["p300", "p200", "p100", "pUnknown"]);
-    expect(currentList(ctx("price_asc")).map((x) => x.id)).toEqual(["p100", "p200", "p300", "pUnknown"]);
+    expect(currentList(ctx("price_desc")).map((x) => x.id)).toEqual([
+      "p300",
+      "p200",
+      "p100",
+      "pUnknown",
+    ]);
+    expect(currentList(ctx("price_asc")).map((x) => x.id)).toEqual([
+      "p100",
+      "p200",
+      "p300",
+      "pUnknown",
+    ]);
   });
 
   it("includes Eilat prices on similar product cards", () => {
