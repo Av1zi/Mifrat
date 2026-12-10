@@ -989,6 +989,75 @@
     },
     "model:case_fan:af120-elite-icue-series-single-120mm-1-rgb": {
       "rpm_max": 2100
+    },
+    "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black": {
+      "color": "Black"
+    },
+    "model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black": {
+      "color": "Black"
+    },
+    "model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black": {
+      "color": "Black"
+    },
+    "model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black": {
+      "color": "Black"
+    },
+    "model:case_fan:a6x25-fan-flx-nf-60mm-whitebrown": {
+      "color": "Brown"
+    },
+    "model:case_fan:a6x25-fan-nf-pwm-60mm-whitebrown": {
+      "color": "Brown"
+    },
+    "model:case_fan:14-al-prisma-pwm-140mm-rgb-black": {
+      "color": "Black"
+    },
+    "model:case_fan:14-al-prisma-pwm-140mm-rgb-white": {
+      "color": "White"
+    },
+    "model:case:4-tk-wood-black": {
+      "color": "Black"
+    },
+    "model:case:black-t7-black": {
+      "color": "Black"
+    },
+    "model:case:black-v12-black": {
+      "color": "Black"
+    },
+    "model:case:d33-white-wood-white": {
+      "color": "White"
+    },
+    "model:case:silver-t7-wood": {
+      "color": "Silver"
+    },
+    "model:case:v12-white-white": {
+      "color": "White"
+    },
+    "model:case:a3-matx-wood-white": {
+      "color": "White"
+    },
+    "model:case:bw-cs-y60-black": {
+      "color": "Black / White"
+    },
+    "model:case:c8-curve-wood-blackbrown": {
+      "color": "Black / Brown"
+    },
+    "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx": {
+      "color": "White"
+    },
+    "model:case_fan:140-fan-neo-prizm-t3-140mm-rgb-black": {
+      "rpm_max": 1500
+    },
+    "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black": {
+      "rpm_max": 2150
+    },
+    "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white": {
+      "rpm_max": 2150
+    },
+    "model:case_fan:2018-af140-fan-led-140mm-rgb-black": {
+      "rpm_max": 1150
+    },
+    "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": {
+      "rpm_max": 1150
     }
   }
 }

@@ -549,6 +549,37 @@ product page states one clearance, recorded per product in
   ELITE is 550–2100 rpm (the non-RGB AF120 ELITE is a different
   1850 rpm fan).
 
+### Colours pinned from maker pages (fans and wood-front cases)
+
+- Noctua chromax.black editions (NF-A12x25 G2 PWM/Sx2-PP, NF-A14x25 G2,
+  NF-A14x25r G2) are Colour: Black on Noctua's spec tables; the Brown
+  rivals came from the standard beige/brown SKUs. The plain NF-A6x25
+  FLX/PWM is Colour: Brown (beige frame, brown impeller) — the published
+  "White / Brown" renamed the beige frame, so both pin to Brown.
+  Fractal Prisma AL-14 PWM is sold as separate Black and White variants;
+  each product here is one variant, not the combined filter label.
+- Wood-front cases publish the body colour, with wood as the front
+  material: Jonsbo TK-4 Wood (Color: Black WOOD on Jonsbo's page), T7
+  Black/Silver, V12 Black/White, D33 Wood White, and Lian Li A3 Wood
+  White pin to their body colours. HYTE Y60 BW (CS-HYTE-Y60-BW) is the
+  White/Black "Panda" colourway — `Black / White`. Antec C8 Curve Wood
+  is the black case with walnut front — `Black / Brown`.
+- ROG STRIX X870E-A GAMING WIFI7 NEO is ASUS's white-PCB board
+  ("sleek white aesthetic", white PCB in ASUS's own copy) — White, not
+  the Multicolour filter bucket.
+- Left open deliberately: Corsair 5000X QL, Antec C5 Curve and CX200M
+  Elite products whose listing offers are the *other* colourway than
+  the product slug (identity merges, not colour disputes); Corsair
+  AF140 LED colour pairs (the rivals are LED colours of black-framed
+  variants); Super Flower Megacool (ambiguous); and the remaining
+  motherboard multi-tone cosmetic namings (Black/Silver vs
+  Black/White), where maker pages state no single colour field.
+- Remaining fan speeds: Antec Neo Prizm T3 140 ARGB is 600–1500 RPM on
+  Antec's own spec table (the published 1700 was wrong); Corsair AF140
+  LED (2018) is 1150 RPM in Corsair's tech specs (1200 belongs to the
+  older Quiet Edition); Lian Li UNI FAN CL Wireless standard-blade is
+  250–2150 RPM (2100 is the reverse-blade variant).
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -596,6 +627,8 @@ product page states one clearance, recorded per product in
 | local replay | Case types and maximum GPU lengths pinned from maker pages (16 products; 5000T and O11 Vision-M deliberately left open) | 276 | 273 | 328 |
 | `858d757a` (CI) | Bot catalog for `d195ac7d` (batch 21), verified on origin | 276 | 273 | 328 |
 | local replay | Storage/GPU interfaces and fan speeds pinned from maker pages (18 products; incl. chipset correction surfaced by the interface pin) | 263 | 260 | 315 |
+| `f58e3de5` (CI) | Bot catalog for `85df7306` (batch 22), verified on origin | 263 | 260 | 315 |
+| local replay | Colours pinned from maker pages (23 products; identity-mismatched colourway products deliberately left open) | 242 | 239 | 294 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
