@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T15:08:44.200157+00:00",
+  "generated_at": "2026-12-10T15:35:59.720886+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -875834,7 +875834,7 @@
         "boost_clock_ghz": "reference",
         "l2_cache_mb": "vendor",
         "l3_cache_mb": "vendor",
-        "tdp_w": "reference",
+        "tdp_w": "override",
         "packaging": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
@@ -891330,7 +891330,7 @@
         "base_clock_ghz": "manufacturer",
         "boost_clock_ghz": "manufacturer",
         "l3_cache_mb": "manufacturer",
-        "tdp_w": "manufacturer",
+        "tdp_w": "override",
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -898325,7 +898325,7 @@
         "base_clock_ghz": "manufacturer",
         "boost_clock_ghz": "manufacturer",
         "l3_cache_mb": "manufacturer",
-        "tdp_w": "manufacturer",
+        "tdp_w": "override",
         "packaging": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
@@ -907163,7 +907163,7 @@
         "base_clock_ghz": "manufacturer",
         "boost_clock_ghz": "manufacturer",
         "l3_cache_mb": "manufacturer",
-        "tdp_w": "manufacturer",
+        "tdp_w": "override",
         "packaging": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
@@ -907346,7 +907346,7 @@
         "base_clock_ghz": "manufacturer",
         "boost_clock_ghz": "manufacturer",
         "l3_cache_mb": "manufacturer",
-        "tdp_w": "manufacturer",
+        "tdp_w": "override",
         "packaging": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
@@ -907861,7 +907861,7 @@
         "base_clock_ghz": "manufacturer",
         "boost_clock_ghz": "manufacturer",
         "l3_cache_mb": "manufacturer",
-        "tdp_w": "manufacturer",
+        "tdp_w": "override",
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -908299,7 +908299,7 @@
         "base_clock_ghz": "manufacturer",
         "boost_clock_ghz": "manufacturer",
         "l3_cache_mb": "manufacturer",
-        "tdp_w": "manufacturer",
+        "tdp_w": "override",
         "packaging": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
@@ -929306,9 +929306,9 @@
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
-        "length_mm": 342,
-        "gpu_length_mm": 342,
-        "card_length_mm": 342,
+        "length_mm": 340,
+        "gpu_length_mm": 340,
+        "card_length_mm": 340,
         "tdp_w": 360,
         "tdp": "360W",
         "power_consumption": 360,
@@ -929327,7 +929327,7 @@
         "dp_ports": "3x DisplayPort",
         "hdmi_outputs": "1x HDMI",
         "hdmi_ports": "1x HDMI",
-        "length": "342 mm",
+        "length": "340 mm",
         "bundle_only": true
       },
       "matched_by": "identity",
@@ -929613,7 +929613,7 @@
         "interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "max_resolution": "7680x4320",
-        "length_mm": 342,
+        "length_mm": 340,
         "tdp_w": 360,
         "recommended_psu_w": 850,
         "cooling": "Air",
@@ -929634,7 +929634,7 @@
         "memory_type": "catalog",
         "chipset": "vendor",
         "memory_bus_bit": "catalog",
-        "length_mm": "reference",
+        "length_mm": "override",
         "memory_speed_gbps": "vendor",
         "max_displays": "catalog",
         "directx": "vendor",
@@ -931121,7 +931121,7 @@
         "chipset": "vendor",
         "interface": "catalog",
         "memory_bus_bit": "catalog",
-        "length_mm": "reference",
+        "length_mm": "override",
         "memory_speed_gbps": "vendor",
         "cooling": "vendor",
         "core_clock_mhz": "vendor",
@@ -936800,7 +936800,7 @@
         "memory_type": "vendor",
         "memory_bus_bit": "vendor",
         "max_displays": "vendor",
-        "length_mm": "reference",
+        "length_mm": "override",
         "directx": "vendor",
         "opengl": "vendor",
         "interface": "vendor",
@@ -976353,9 +976353,9 @@
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
-        "length_mm": 306,
-        "gpu_length_mm": 306,
-        "card_length_mm": 306,
+        "length_mm": 304,
+        "gpu_length_mm": 304,
+        "card_length_mm": 304,
         "tdp_w": 360,
         "tdp": "360W",
         "power_consumption": 360,
@@ -976374,7 +976374,7 @@
         "dp_ports": "3x DisplayPort",
         "hdmi_outputs": "1x HDMI",
         "hdmi_ports": "1x HDMI",
-        "length": "306 mm",
+        "length": "304 mm",
         "bundle_only": true
       },
       "matched_by": "identity",
@@ -976555,7 +976555,7 @@
         "interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "max_resolution": "7680x4320",
-        "length_mm": 306,
+        "length_mm": 304,
         "tdp_w": 360,
         "recommended_psu_w": 850,
         "cooling": "Air",
@@ -976579,7 +976579,7 @@
         "memory_type": "catalog",
         "memory_bus_bit": "catalog",
         "max_displays": "catalog",
-        "length_mm": "reference",
+        "length_mm": "override",
         "directx": "vendor",
         "opengl": "vendor",
         "interface": "catalog",
@@ -979925,7 +979925,7 @@
         "hdmi_outputs": "vendor",
         "max_displays": "vendor",
         "max_resolution": "vendor",
-        "length_mm": "vendor",
+        "length_mm": "override",
         "cooling": "vendor",
         "recommended_psu_w": "vendor",
         "external_power": "vendor",
@@ -981507,9 +981507,9 @@
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
-        "length_mm": 131,
-        "gpu_length_mm": 131,
-        "card_length_mm": 131,
+        "length_mm": 300,
+        "gpu_length_mm": 300,
+        "card_length_mm": 300,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -981527,7 +981527,7 @@
         "hdmi_ports": "2x HDMI",
         "color": "Black / Gold",
         "colour": "Black / Gold",
-        "length": "131 mm"
+        "length": "300 mm"
       },
       "matched_by": "identity",
       "vendor_count": 3,
@@ -981921,7 +981921,7 @@
         "interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "max_resolution": "7680x4320",
-        "length_mm": 131,
+        "length_mm": 300,
         "tdp_w": null,
         "recommended_psu_w": 450,
         "cooling": "Air",
@@ -981941,7 +981941,7 @@
         "chipset": "vendor",
         "interface": "vendor",
         "memory_bus_bit": "vendor",
-        "length_mm": "vendor",
+        "length_mm": "override",
         "memory_speed_gbps": "vendor",
         "core_clock_mhz": "vendor",
         "memory_gb": "title",
@@ -982018,9 +982018,9 @@
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
-        "length_mm": 124,
-        "gpu_length_mm": 124,
-        "card_length_mm": 124,
+        "length_mm": 240,
+        "gpu_length_mm": 240,
+        "card_length_mm": 240,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -982038,7 +982038,7 @@
         "hdmi_ports": "2x HDMI",
         "color": "White",
         "colour": "White",
-        "length": "124 mm"
+        "length": "240 mm"
       },
       "matched_by": "identity",
       "vendor_count": 3,
@@ -982432,7 +982432,7 @@
         "interface": "PCIe 5.0 x16",
         "max_displays": 4,
         "max_resolution": "7680x4320",
-        "length_mm": 124,
+        "length_mm": 240,
         "tdp_w": null,
         "recommended_psu_w": 450,
         "cooling": "Air",
@@ -982452,7 +982452,7 @@
         "chipset": "vendor",
         "interface": "vendor",
         "memory_bus_bit": "vendor",
-        "length_mm": "vendor",
+        "length_mm": "override",
         "memory_speed_gbps": "vendor",
         "core_clock_mhz": "vendor",
         "memory_gb": "title",
@@ -983301,7 +983301,7 @@
         "chipset": "vendor",
         "interface": "vendor",
         "memory_bus_bit": "vendor",
-        "length_mm": "vendor",
+        "length_mm": "override",
         "memory_speed_gbps": "vendor",
         "core_clock_mhz": "vendor",
         "memory_type": "vendor",
@@ -1497021,7 +1497021,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "b53a2bc947b355cda162a58783c1ea1fbcb3a6f9",
+  "source_revision": "bd50cb45aa1d5bcdb5697a36c3ee63d2ad7e224e",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497504,10 +1497504,6 @@
       "boost_clock_ghz"
     ],
     [
-      "model:cpu:285",
-      "tdp_w"
-    ],
-    [
       "model:cpu:285k",
       "boost_clock_ghz"
     ],
@@ -1497536,10 +1497532,6 @@
       "boost_clock_ghz"
     ],
     [
-      "model:cpu:7713",
-      "tdp_w"
-    ],
-    [
       "model:cpu:8400f-tray",
       "core_count"
     ],
@@ -1497548,28 +1497540,8 @@
       "thread_count"
     ],
     [
-      "model:cpu:9124-tray",
-      "tdp_w"
-    ],
-    [
       "model:cpu:corei712700f",
       "chipset_support"
-    ],
-    [
-      "model:cpu:epyc9334-tray",
-      "tdp_w"
-    ],
-    [
-      "model:cpu:epyc9554-tray",
-      "tdp_w"
-    ],
-    [
-      "model:cpu:epyc9654-tray",
-      "tdp_w"
-    ],
-    [
-      "model:cpu:epyc9754-tray",
-      "tdp_w"
     ],
     [
       "model:cpu:ryzen79800x3d-tray",
@@ -1497584,20 +1497556,8 @@
       "chipset"
     ],
     [
-      "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb",
-      "length_mm"
-    ],
-    [
-      "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb",
-      "length_mm"
-    ],
-    [
       "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
       "interface"
-    ],
-    [
-      "model:gpu:16gb-16gd-9070-gaming-gddr6-gv-r9070gaming-radeon-rx-16gb",
-      "length_mm"
     ],
     [
       "model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb",
@@ -1497652,16 +1497612,8 @@
       "model"
     ],
     [
-      "model:gpu:5080-gddr7-oc-prime-rtx-16gb",
-      "length_mm"
-    ],
-    [
       "model:gpu:64bit-gddr5-gt1030-2gb",
       "interface"
-    ],
-    [
-      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
-      "length_mm"
     ],
     [
       "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
@@ -1497681,10 +1497633,6 @@
     ],
     [
       "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
-      "length_mm"
-    ],
-    [
-      "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
       "max_displays"
     ],
     [
@@ -1497693,19 +1497641,11 @@
     ],
     [
       "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
-      "length_mm"
-    ],
-    [
-      "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
       "max_displays"
     ],
     [
       "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
       "recommended_psu_w"
-    ],
-    [
-      "model:gpu:9060-gddr6-reaper-rx-xt-16gb",
-      "length_mm"
     ],
     [
       "model:gpu:9060-gddr6-reaper-rx-xt-16gb",
@@ -1498242,13 +1498182,13 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16345,
+      "conflicts": 16347,
       "issues": 89,
       "invalid": 1338
     },
     "distinct_disagreements": 6160,
     "distinct_product_fields": 5080,
-    "open_product_fields": 304,
+    "open_product_fields": 289,
     "audit_only_spec_comparisons": 4538,
     "audit_only_by_reason": {
       "calculated_volume": 9,
@@ -1498285,13 +1498225,13 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 359,
+    "open_total": 344,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 307,
+      "spec_conflict": 292,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1499618,7 +1499558,7 @@
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "tdp_w",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 7
       },
       {
@@ -1499744,7 +1499684,7 @@
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "length_mm",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 8
       },
       {
@@ -1501263,13 +1501203,6 @@
       },
       {
         "category": "cpu",
-        "field": "tdp_w",
-        "decisions": 7,
-        "applicable": 211,
-        "per_1000": 33.18
-      },
-      {
-        "category": "cpu",
         "field": "thread_count",
         "decisions": 1,
         "applicable": 211,
@@ -1501323,13 +1501256,6 @@
         "decisions": 5,
         "applicable": 257,
         "per_1000": 19.46
-      },
-      {
-        "category": "gpu",
-        "field": "length_mm",
-        "decisions": 8,
-        "applicable": 257,
-        "per_1000": 31.13
       },
       {
         "category": "gpu",
@@ -1501671,7 +1501597,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T14:48:02.773545+00:00",
+      "previous_generated_at": "2026-12-10T15:08:44.200157+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502515,26 +1502441,6 @@
         },
         {
           "category": "cpu",
-          "field": "tdp_w",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 7,
-            "new": 0,
-            "recurring": 7,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 33.18,
-            "new": 0.0,
-            "recurring": 33.18,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
           "field": "thread_count",
           "applicable": 211,
           "audited": 0,
@@ -1502689,26 +1502595,6 @@
             "open": 19.46,
             "new": 0.0,
             "recurring": 19.46,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "length_mm",
-          "applicable": 257,
-          "audited": 0,
-          "counts": {
-            "open": 8,
-            "new": 0,
-            "recurring": 8,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 31.13,
-            "new": 0.0,
-            "recurring": 31.13,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }

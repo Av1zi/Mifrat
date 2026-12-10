@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T15:12:06+00:00",
+ "generated_at": "2026-12-10T15:38:58+00:00",
  "night": "2026-12-10",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 1.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.5,
+   "seconds": 2.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -177,7 +177,7 @@
    "title": "KSP detail parser",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.8,
+   "seconds": 1.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.4,
+   "seconds": 4.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.7,
+   "seconds": 8.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 1.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.0,
+   "seconds": 1.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.2,
+   "seconds": 1.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 18.7,
+   "seconds": 16.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -496,7 +496,7 @@
    "title": "Ops report files",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "Spec golden fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 12.4,
+   "seconds": 10.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 42.2,
+   "seconds": 36.9,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 2,
-   "detail": "...t-o11-vision-black changes no output on model:case:compact-o11-vision-black (fields ['max_cooler_height_mm']: [167])\n  [fail] override model:case:compact-o11-vision-white changes no output on model:case:compact-o11-vision-white (fields ['max_cooler_height_mm']: [167])\n  [fail] override model:case:coolermaster-masterbox-nr200 changes no output on model:case:coolermaster-masterbox-nr200 (fields ['max_cooler_height_mm']: [155])\n  [fail] override model:case:cx200m-cx200mrgbelitew-elite-black changes no output on model:case:cx200m-cx200mrgbelitew-elite-black (fields ['max_cooler_height_mm']: [164])\n  [fail] override model:case:nx300-white changes no output on model:case:nx300-white (fields ['max_cooler_height_mm']: [165])\n  [fail] override model:case:nx410-black changes no output on model:case:nx410-black (fields ['max_cooler_height_mm']: [168])\n  [fail] override model:case:nx410-white changes no output on model:case:nx410-white (fields ['max_cooler_height_mm']: [168])\n  [fail] override model:case:sg13-sugo-white changes no output on model:case:sg13-sugo-white (fields ['max_cooler_height_mm']: [61])\n  [fail] qa_dismissed keys with no case: 29 > budget 10\n[check-ledgers] 75 failure(s)"
+   "detail": "...8])\n  [fail] override model:case:sg13-sugo-white changes no output on model:case:sg13-sugo-white (fields ['max_cooler_height_mm']: [61])\n  [fail] override model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb changes no output on model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb (fields ['length_mm']: [340])\n  [fail] override model:gpu:5080-gddr7-oc-prime-rtx-16gb changes no output on model:gpu:5080-gddr7-oc-prime-rtx-16gb (fields ['length_mm']: [304])\n  [fail] override model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb changes no output on model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb (fields ['length_mm']: [240])\n  [fail] override model:gpu:9060-gddr6-reaper-rx-xt-16gb changes no output on model:gpu:9060-gddr6-reaper-rx-xt-16gb (fields ['length_mm']: [220])\n  [fail] override model:cpu:7713 changes no output on model:cpu:7713 (fields ['tdp_w']: [225])\n  [fail] override model:cpu:9124-tray changes no output on model:cpu:9124-tray (fields ['tdp_w']: [200])\n  [fail] override model:cpu:epyc9654-tray changes no output on model:cpu:epyc9654-tray (fields ['tdp_w']: [360])\n  [fail] qa_dismissed keys with no case: 29 > budget 10\n[check-ledgers] 82 failure(s)"
   },
   {
    "name": "backtest",
@@ -606,7 +606,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.2,
+   "seconds": 4.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -617,7 +617,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -628,7 +628,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
