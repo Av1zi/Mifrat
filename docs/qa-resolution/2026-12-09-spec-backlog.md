@@ -638,6 +638,28 @@ listing evidence is decisive:
   265KF/10700KF pairs, which the matcher already auto-resolves as
   explicit Box/Tray splits.
 
+### Motherboard slot counts and chipsets pinned from maker pages
+
+Slot counts are stated on each maker's spec page; retailer filters
+routinely carry predecessor-board values:
+
+- M.2 slots: CROSSHAIR X870E Apex and Extreme support 5 (3 onboard +
+  2 on the DIMM.2 card), Prime B850M-F totals 2 (its manual's storage
+  summary), TUF B850M-E and Gigabyte X870 Eagle/Gaming WiFi boards 3.
+- DIMM slots: the Apex boards (X870E Apex, Z890 Apex) are 2×DIMM
+  overclocking designs — ASUS states Apex boards run two DIMM slots
+  instead of four — while Crosshair X870E Extreme and B550 X EAGLE are
+  4×DIMM; A520M H, PRO A620AM-B EVO and PRO H610M-E are 2×DIMM.
+- PCIe x16 slots count physical x16-length slots (the catalog
+  convention, e.g. Z790 AORUS ELITE AX = 3): Z890 AORUS ELITE DUO X has
+  1× Gen5 x16 + 2× Gen4 x4-length = 3, Z790 EAGLE AX 1 + 2 = 3, B550
+  GAMING X V2 1 + 1 (x2-wired) = 2, Z890M FORCE DUO X 1 + 1 = 2, STRIX
+  X870E-H 1 + 1 = 2, PRIME X870-P WIFI 1 + 3 = 4.
+- Chipsets follow the model names on the makers' pages: TUF B650-E is
+  B650E (not B650), TUF B850M-E is B850 (not the Intel B760 rival),
+  STRIX X870E-H is X870E, STRIX X670E-I and PRIME X670E-PRO are X670E
+  (not X670).
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -691,6 +713,8 @@ listing evidence is decisive:
 | local replay | Dec-10 identity/variant/core-gap cases: confirmed merges and correct splits dismissed with maker evidence, ATX form-factor pins | 240 | 237 | 280 |
 | `81ea4754` (CI) | Bot catalog for `eb1bb426` (batch 24), verified on origin | 240 | 237 | 280 |
 | local replay | Packaging weak-basis dismissals on listing evidence (explicit Tray titles, used/pull titles, title-verified retailer T-suffix codes) | 240 | 237 | 257 |
+| `1b5c5457` (CI) | Bot catalog for `7ad8d1ec` (batch 25), verified on origin | 240 | 237 | 257 |
+| local replay | Motherboard M.2/DIMM/PCIe slot counts and chipsets pinned from maker pages (24 pins, 20 boards) | 217 | 214 | 234 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

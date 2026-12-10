@@ -567,7 +567,8 @@
       "memory_max_gb": 256
     },
     "model:motherboard:b650-e-gaming-tuf-wifi-atx-2": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "chipset": "B650E"
     },
     "model:motherboard:b650-gaming-tuf-atx": {
       "memory_max_gb": 256
@@ -661,7 +662,8 @@
       "memory_max_gb": 128
     },
     "model:motherboard:e-h610m-pro-microatx": {
-      "memory_max_gb": 96
+      "memory_max_gb": 96,
+      "memory_slots": 2
     },
     "model:motherboard:a620m-h-microatx": {
       "ethernet": "LAN 1 Gb/s"
@@ -676,7 +678,10 @@
       "ethernet": "LAN 2.5 Gb/s"
     },
     "model:motherboard:b850m-f-prime-microatx": {
-      "ethernet": "LAN 1 Gb/s"
+      "ethernet": "LAN 1 Gb/s",
+      "m2_slots": [
+        "2"
+      ]
     },
     "model:motherboard:b850m-f-prime-wifi-microatx": {
       "ethernet": "LAN 1 Gb/s"
@@ -1065,6 +1070,71 @@
     },
     "model:aio:coreliquid-e240-light-mag-mystic-240mm-black": {
       "color": "White"
+    },
+    "model:motherboard:apex-crosshair-rog-x870e-atx": {
+      "m2_slots": [
+        "5"
+      ],
+      "memory_slots": 2
+    },
+    "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760": {
+      "m2_slots": [
+        "3"
+      ],
+      "chipset": "B850"
+    },
+    "model:motherboard:crosshair-extreme-rog-x870e-eatx": {
+      "m2_slots": [
+        "5"
+      ],
+      "memory_slots": 4
+    },
+    "model:motherboard:eagle-wifi7-x870-atx": {
+      "m2_slots": [
+        "3"
+      ]
+    },
+    "model:motherboard:gaming-wifi6-x870-atx": {
+      "m2_slots": [
+        "3"
+      ]
+    },
+    "model:motherboard:a520m-h-microatx": {
+      "memory_slots": 2
+    },
+    "model:motherboard:a620am-b-evo-pro-microatx": {
+      "memory_slots": 2
+    },
+    "model:motherboard:apex-maximus-rog-z890-atx": {
+      "memory_slots": 2
+    },
+    "model:motherboard:b550-eagle-x-atx": {
+      "memory_slots": 4
+    },
+    "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx": {
+      "pcie_x16_slots": 3
+    },
+    "model:motherboard:ax-eagle-z790-atx": {
+      "pcie_x16_slots": 3
+    },
+    "model:motherboard:b550-gaming-gb550gamingxv2-v2-x-atx": {
+      "pcie_x16_slots": 2
+    },
+    "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx": {
+      "pcie_x16_slots": 2
+    },
+    "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx": {
+      "pcie_x16_slots": 2,
+      "chipset": "X870E"
+    },
+    "model:motherboard:p-prime-wifi-x870-atx": {
+      "pcie_x16_slots": 4
+    },
+    "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx": {
+      "chipset": "X670E"
+    },
+    "model:motherboard:prime-pro-wifi-x670e-atx": {
+      "chipset": "X670E"
     }
   }
 }
