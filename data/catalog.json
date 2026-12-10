@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T17:44:06.888767+00:00",
+  "generated_at": "2026-12-10T18:10:47.143519+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1157288,10 +1157288,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "1 x HDMI",
+        "video_outputs": "1 x HDMI",
+        "display_outputs": "1 x HDMI",
+        "graphics_output": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1157767,7 +1157767,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 0,
@@ -1157791,7 +1157791,7 @@
         "wireless": "catalog",
         "ethernet": "override",
         "bluetooth": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "override",
         "audio": "vendor",
         "raid_support": "catalog",
         "memory_slots": "catalog",
@@ -1172835,10 +1172835,10 @@
         "lan": "LAN 10 Gb/s",
         "network": "LAN 10 Gb/s",
         "spec_network_card": "LAN 10 Gb/s",
-        "onboard_video": "HDMI",
-        "video_outputs": "HDMI",
-        "display_outputs": "HDMI",
-        "graphics_output": "HDMI",
+        "onboard_video": "2 x Thunderbolt 4 | 1 x HDMI",
+        "video_outputs": "2 x Thunderbolt 4 | 1 x HDMI",
+        "display_outputs": "2 x Thunderbolt 4 | 1 x HDMI",
+        "graphics_output": "2 x Thunderbolt 4 | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1173350,7 +1173350,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 10 Gb/s",
-        "onboard_video": "HDMI",
+        "onboard_video": "2 x Thunderbolt 4 | 1 x HDMI",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": 2,
@@ -1173373,7 +1173373,7 @@
         "ethernet": "catalog",
         "wireless": "catalog",
         "bluetooth": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "override",
         "audio": "vendor",
         "raid_support": "catalog",
         "memory_slots": "reference",
@@ -1194172,7 +1194172,7 @@
         "chipset": "vendor",
         "ethernet": "vendor",
         "sata_ports": "vendor",
-        "memory_speeds": "vendor",
+        "memory_speeds": "override",
         "storage_interface": "vendor",
         "memory_slots": "reference",
         "wireless": "vendor",
@@ -1195750,9 +1195750,9 @@
         "m_2_slot_details": "3",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "1x PCIe 5.0 M.2, 2x PCIe 4.0 M.2",
-        "storage_interfaces": "1x PCIe 5.0 M.2, 2x PCIe 4.0 M.2",
-        "drive_interfaces": "1x PCIe 5.0 M.2, 2x PCIe 4.0 M.2",
+        "storage_interface": "M.2 PCIe, SATA3",
+        "storage_interfaces": "M.2 PCIe, SATA3",
+        "drive_interfaces": "M.2 PCIe, SATA3",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -1196097,8 +1196097,8 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "1x PCIe 5.0 M.2",
-          "2x PCIe 4.0 M.2"
+          "M.2 PCIe",
+          "SATA3"
         ],
         "ethernet": "LAN 1 Gb/s",
         "onboard_video": "HDMI | DisplayPort",
@@ -1196119,7 +1196119,7 @@
         "socket": "catalog",
         "chipset": "catalog",
         "form_factor": "catalog",
-        "storage_interface": "vendor",
+        "storage_interface": "override",
         "m2_slots": "vendor",
         "usb_ports": "vendor",
         "ethernet": "catalog",
@@ -1220926,7 +1220926,7 @@
         "audio": "vendor",
         "raid_support": "catalog",
         "expansion_slots": "vendor",
-        "sata_ports": "catalog",
+        "sata_ports": "override",
         "memory_slots": "reference",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
@@ -1283320,9 +1283320,9 @@
         "m_2_slot_details": "2",
         "sata_ports": 4,
         "sata_connections": 4,
-        "storage_interface": "PCI-E Card",
-        "storage_interfaces": "PCI-E Card",
-        "drive_interfaces": "PCI-E Card",
+        "storage_interface": "M.2 PCIe, SATA3",
+        "storage_interfaces": "M.2 PCIe, SATA3",
+        "drive_interfaces": "M.2 PCIe, SATA3",
         "ethernet": "LAN 1 Gb/s",
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
@@ -1283721,7 +1283721,8 @@
         ],
         "sata_ports": 4,
         "storage_interface": [
-          "PCI-E Card"
+          "M.2 PCIe",
+          "SATA3"
         ],
         "ethernet": "LAN 1 Gb/s",
         "onboard_video": "HDMI | DisplayPort",
@@ -1283742,7 +1283743,7 @@
         "socket": "witness",
         "chipset": "vendor",
         "form_factor": "vendor",
-        "storage_interface": "vendor",
+        "storage_interface": "override",
         "m2_slots": "vendor",
         "usb_ports": "vendor",
         "wireless": "vendor",
@@ -1299910,8 +1299911,8 @@
         "m_2_slots": "1",
         "m2_slot_details": "1",
         "m_2_slot_details": "1",
-        "sata_ports": 1,
-        "sata_connections": 1,
+        "sata_ports": 4,
+        "sata_connections": 4,
         "storage_interface": "SATA2, SATA3, M.2 PCIe",
         "storage_interfaces": "SATA2, SATA3, M.2 PCIe",
         "drive_interfaces": "SATA2, SATA3, M.2 PCIe",
@@ -1300243,7 +1300244,7 @@
         "m2_slots": [
           "1"
         ],
-        "sata_ports": 1,
+        "sata_ports": 4,
         "storage_interface": [
           "SATA2",
           "SATA3",
@@ -1300275,7 +1300276,7 @@
         "onboard_video": "vendor",
         "audio": "vendor",
         "expansion_slots": "vendor",
-        "sata_ports": "vendor",
+        "sata_ports": "override",
         "memory_slots": "vendor",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
@@ -1306226,7 +1306227,7 @@
         "memory_slots": "reference",
         "storage_interface": "vendor",
         "expansion_slots": "vendor",
-        "sata_ports": "catalog",
+        "sata_ports": "override",
         "pcie_x16_slots": "vendor",
         "color": "reference",
         "model": "vendor",
@@ -1321994,8 +1321995,8 @@
         "supported_memory_speed": "DDR3",
         "pcie_x16_slots": 1,
         "pcie_x1_slots": 1,
-        "sata_ports": 1,
-        "sata_connections": 1,
+        "sata_ports": 4,
+        "sata_connections": 4,
         "storage_interface": "SATA2, SATA3",
         "storage_interfaces": "SATA2, SATA3",
         "drive_interfaces": "SATA2, SATA3",
@@ -1322216,7 +1322217,7 @@
         "pcie_x4_slots": null,
         "pcie_x1_slots": 1,
         "m2_slots": null,
-        "sata_ports": 1,
+        "sata_ports": 4,
         "storage_interface": [
           "SATA2",
           "SATA3"
@@ -1322247,7 +1322248,7 @@
         "memory_slots": "vendor",
         "storage_interface": "vendor",
         "expansion_slots": "vendor",
-        "sata_ports": "vendor",
+        "sata_ports": "override",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
         "model": "vendor",
@@ -1324030,10 +1324031,10 @@
         "lan": "LAN 1 Gb/s",
         "network": "LAN 1 Gb/s",
         "spec_network_card": "LAN 1 Gb/s",
-        "onboard_video": "VGA",
-        "video_outputs": "VGA",
-        "display_outputs": "VGA",
-        "graphics_output": "VGA",
+        "onboard_video": "1 x VGA (ASPEED AST2600 BMC)",
+        "video_outputs": "1 x VGA (ASPEED AST2600 BMC)",
+        "display_outputs": "1 x VGA (ASPEED AST2600 BMC)",
+        "graphics_output": "1 x VGA (ASPEED AST2600 BMC)",
         "wireless": "No",
         "wifi": "No",
         "wifi_standard": "No",
@@ -1324269,7 +1324270,7 @@
           "SATA3"
         ],
         "ethernet": "LAN 1 Gb/s",
-        "onboard_video": "VGA",
+        "onboard_video": "1 x VGA (ASPEED AST2600 BMC)",
         "wireless": "No",
         "bluetooth": "No",
         "thunderbolt_ports": 0,
@@ -1324288,7 +1324289,7 @@
         "memory_type": "vendor",
         "form_factor": "vendor",
         "ethernet": "vendor",
-        "onboard_video": "vendor",
+        "onboard_video": "override",
         "usb_ports": "vendor",
         "audio": "vendor",
         "raid_support": "vendor",
@@ -1328487,10 +1328488,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x HDMI",
-        "video_outputs": "1 x HDMI",
-        "display_outputs": "1 x HDMI",
-        "graphics_output": "1 x HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "wifi": "Yes",
         "wifi_standard": "WIFI7",
@@ -1329019,7 +1329020,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "Wi-Fi 7",
         "bluetooth": "Bluetooth 5.4",
         "thunderbolt_ports": null,
@@ -1329038,7 +1329039,7 @@
         "chipset": "reference",
         "form_factor": "reference",
         "m2_slots": "vendor",
-        "onboard_video": "manufacturer",
+        "onboard_video": "override",
         "bluetooth": "vendor",
         "raid_support": "catalog",
         "audio": "vendor",
@@ -1330379,10 +1330380,10 @@
         "lan": "LAN 2.5 Gb/s",
         "network": "LAN 2.5 Gb/s",
         "spec_network_card": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x HDMI",
-        "video_outputs": "1 x HDMI",
-        "display_outputs": "1 x HDMI",
-        "graphics_output": "1 x HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "video_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "display_outputs": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+        "graphics_output": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "No",
         "wifi": "No",
         "wifi_standard": "No",
@@ -1330847,7 +1330848,7 @@
           "M.2 PCIe"
         ],
         "ethernet": "LAN 2.5 Gb/s",
-        "onboard_video": "1 x HDMI",
+        "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
         "wireless": "No",
         "bluetooth": "No",
         "thunderbolt_ports": null,
@@ -1330866,7 +1330867,7 @@
         "chipset": "reference",
         "form_factor": "reference",
         "m2_slots": "vendor",
-        "onboard_video": "manufacturer",
+        "onboard_video": "override",
         "ethernet": "catalog",
         "raid_support": "catalog",
         "storage_interface": "vendor",
@@ -1497037,7 +1497038,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "c0621d116747e2764ebb6194f1e5c797899468ea",
+  "source_revision": "fdc901ec3749292e85972f5638ca4526be573ec4",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497556,16 +1497557,8 @@
       "total_gb"
     ],
     [
-      "model:motherboard:1xdp-1xhdmi-2xtype-atx-c-creator-ddr5-proart-wifi-x870e-atx",
-      "memory_speeds"
-    ],
-    [
       "model:motherboard:a-b550m-csm-prime-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:a-b760m-csm-prime-microatx-2",
-      "memory_speeds"
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
@@ -1497584,18 +1497577,6 @@
       "form_factor"
     ],
     [
-      "model:motherboard:am5-b-b840m-pro-microatx",
-      "memory_speeds"
-    ],
-    [
-      "model:motherboard:am5-b-b840m-pro-microatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:aorus-b850i-pro-miniitx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx",
       "form_factor"
     ],
@@ -1497608,24 +1497589,12 @@
       "model"
     ],
     [
-      "model:motherboard:aorus-elite-wifi7-x870-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:aorus-master-z890-atx",
-      "onboard_video"
-    ],
-    [
       "model:motherboard:ax-b650-gaming-v2-x-atx",
       "bluetooth"
     ],
     [
       "model:motherboard:b-h810m-pro-wifi6e-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:b550-eagle-x-atx",
-      "storage_interface"
     ],
     [
       "model:motherboard:b550-prime-atx",
@@ -1497636,18 +1497605,6 @@
       "color"
     ],
     [
-      "model:motherboard:b550m-pro-vdh-microatx",
-      "memory_speeds"
-    ],
-    [
-      "model:motherboard:b650-eagle-atx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:b650m-d3hp-microatx",
-      "storage_interface"
-    ],
-    [
       "model:motherboard:b760-ds3h-atx-2",
       "expansion_slots"
     ],
@@ -1497656,24 +1497613,12 @@
       "memory_type"
     ],
     [
-      "model:motherboard:b760m-d3hp-microatx-ddr4",
-      "sata_ports"
-    ],
-    [
       "model:motherboard:b850-gaming-plus-wifi6e-atx",
       "color"
     ],
     [
-      "model:motherboard:b850-gaming-wifi6-atx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:b850m-e-gaming-tuf-wifi-microatx",
       "color"
-    ],
-    [
-      "model:motherboard:b850m-gaming-max-wifi-microatx",
-      "usb_ports"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -1497682,10 +1497627,6 @@
     [
       "model:motherboard:b860-p-pro",
       "socket"
-    ],
-    [
-      "model:motherboard:challenger-h810itx-wifi-miniitx",
-      "storage_interface"
     ],
     [
       "model:motherboard:challenger-h810m-k-microatx",
@@ -1497704,18 +1497645,6 @@
       "manufacturer"
     ],
     [
-      "model:motherboard:crosshair-hero-rog-x870e-atx",
-      "usb_ports"
-    ],
-    [
-      "model:motherboard:el-h81m-vs-microatx",
-      "sata_ports"
-    ],
-    [
-      "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
-      "sata_ports"
-    ],
-    [
       "model:motherboard:gaming-mag-max-wifi-x870e",
       "model"
     ],
@@ -1497724,40 +1497653,12 @@
       "expansion_slots"
     ],
     [
-      "model:motherboard:gaming-max-wifi7-x870-atx",
-      "memory_speeds"
-    ],
-    [
-      "model:motherboard:gaming-max-wifi7-x870-atx",
-      "usb_ports"
-    ],
-    [
       "model:motherboard:gaming-wifi6-x870-atx",
       "part_numbers"
     ],
     [
       "model:motherboard:h-h610m-v3-microatx",
       "part_numbers"
-    ],
-    [
-      "model:motherboard:hero-maximus-rog-z890-atx",
-      "storage_interface"
-    ],
-    [
-      "model:motherboard:ib75-ma5-retail-microatx",
-      "sata_ports"
-    ],
-    [
-      "model:motherboard:m12swa-mb-tf-eatx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:p-prime-wifi-x870-atx",
-      "onboard_video"
-    ],
-    [
-      "model:motherboard:p-prime-x870-atx",
-      "onboard_video"
     ],
     [
       "model:motherboard:plus-prime-wifi-z890m-atx",
@@ -1497898,14 +1497799,14 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16394,
+      "conflicts": 16416,
       "issues": 89,
       "invalid": 1338
     },
-    "distinct_disagreements": 6162,
+    "distinct_disagreements": 6170,
     "distinct_product_fields": 5079,
-    "open_product_fields": 214,
-    "audit_only_spec_comparisons": 4517,
+    "open_product_fields": 189,
+    "audit_only_spec_comparisons": 4526,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
@@ -1497925,26 +1497826,27 @@
       "compatible_series": 76,
       "compatible_side_panel": 68,
       "compatible_sockets": 23,
-      "compatible_storage": 340,
-      "compatible_usb": 411,
-      "compatible_video_scope": 106,
+      "compatible_speeds": 2,
+      "compatible_storage": 347,
+      "compatible_usb": 421,
+      "compatible_video_scope": 103,
       "estimated_filter": 32,
       "exact_primary_source": 132,
       "inferred_model": 1059,
       "listing_identifiers": 22,
-      "matching_projection": 709,
+      "matching_projection": 711,
       "model_repeats_kit_specs": 144,
       "model_repeats_specs": 23,
       "part_number_label": 82,
       "part_number_spelling": 117,
-      "ranked_source": 324,
+      "ranked_source": 315,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 234,
+    "open_total": 209,
     "open_by_kind": {
       "packaging_conflict": 17,
-      "spec_conflict": 217
+      "spec_conflict": 192
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
@@ -1499876,14 +1499778,14 @@
         "category": "motherboard",
         "field": "memory_speeds",
         "disposition": "audit_only",
-        "count": 17
+        "count": 21
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "memory_speeds",
-        "disposition": "open",
-        "count": 5
+        "disposition": "fixed",
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1499932,7 +1499834,7 @@
         "category": "motherboard",
         "field": "onboard_video",
         "disposition": "audit_only",
-        "count": 137
+        "count": 134
       },
       {
         "kind": "spec_conflict",
@@ -1499945,8 +1499847,8 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "onboard_video",
-        "disposition": "open",
-        "count": 6
+        "disposition": "fixed",
+        "count": 14
       },
       {
         "kind": "spec_conflict",
@@ -1500008,8 +1499910,8 @@
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "sata_ports",
-        "disposition": "open",
-        "count": 4
+        "disposition": "fixed",
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1500037,14 +1499939,14 @@
         "category": "motherboard",
         "field": "storage_interface",
         "disposition": "audit_only",
-        "count": 43
+        "count": 46
       },
       {
         "kind": "spec_conflict",
         "category": "motherboard",
         "field": "storage_interface",
-        "disposition": "open",
-        "count": 5
+        "disposition": "fixed",
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1500058,7 +1499960,7 @@
         "category": "motherboard",
         "field": "usb_ports",
         "disposition": "audit_only",
-        "count": 269
+        "count": 274
       },
       {
         "kind": "spec_conflict",
@@ -1500066,13 +1499968,6 @@
         "field": "usb_ports",
         "disposition": "dismissed",
         "count": 7
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "usb_ports",
-        "disposition": "open",
-        "count": 5
       },
       {
         "kind": "spec_conflict",
@@ -1501044,13 +1500939,6 @@
       },
       {
         "category": "motherboard",
-        "field": "memory_speeds",
-        "decisions": 5,
-        "applicable": 605,
-        "per_1000": 8.26
-      },
-      {
-        "category": "motherboard",
         "field": "memory_type",
         "decisions": 1,
         "applicable": 605,
@@ -1501065,13 +1500953,6 @@
       },
       {
         "category": "motherboard",
-        "field": "onboard_video",
-        "decisions": 6,
-        "applicable": 605,
-        "per_1000": 9.92
-      },
-      {
-        "category": "motherboard",
         "field": "part_numbers",
         "decisions": 3,
         "applicable": 605,
@@ -1501079,31 +1500960,10 @@
       },
       {
         "category": "motherboard",
-        "field": "sata_ports",
-        "decisions": 4,
-        "applicable": 605,
-        "per_1000": 6.61
-      },
-      {
-        "category": "motherboard",
         "field": "socket",
         "decisions": 1,
         "applicable": 605,
         "per_1000": 1.65
-      },
-      {
-        "category": "motherboard",
-        "field": "storage_interface",
-        "decisions": 5,
-        "applicable": 605,
-        "per_1000": 8.26
-      },
-      {
-        "category": "motherboard",
-        "field": "usb_ports",
-        "decisions": 5,
-        "applicable": 605,
-        "per_1000": 8.26
       },
       {
         "category": "psu",
@@ -1501221,7 +1501081,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T17:20:50.092262+00:00",
+      "previous_generated_at": "2026-12-10T17:44:06.888767+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502565,26 +1502425,6 @@
         },
         {
           "category": "motherboard",
-          "field": "memory_speeds",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 5,
-            "new": 0,
-            "recurring": 5,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 8.26,
-            "new": 0.0,
-            "recurring": 8.26,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "memory_type",
           "applicable": 605,
           "audited": 0,
@@ -1502625,26 +1502465,6 @@
         },
         {
           "category": "motherboard",
-          "field": "onboard_video",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 6,
-            "new": 0,
-            "recurring": 6,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 9.92,
-            "new": 0.0,
-            "recurring": 9.92,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "part_numbers",
           "applicable": 605,
           "audited": 0,
@@ -1502665,26 +1502485,6 @@
         },
         {
           "category": "motherboard",
-          "field": "sata_ports",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 4,
-            "new": 0,
-            "recurring": 4,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 6.61,
-            "new": 0.0,
-            "recurring": 6.61,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "socket",
           "applicable": 605,
           "audited": 0,
@@ -1502699,46 +1502499,6 @@
             "open": 1.65,
             "new": 0.0,
             "recurring": 1.65,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "storage_interface",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 5,
-            "new": 0,
-            "recurring": 5,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 8.26,
-            "new": 0.0,
-            "recurring": 8.26,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "usb_ports",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 5,
-            "new": 0,
-            "recurring": 5,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 8.26,
-            "new": 0.0,
-            "recurring": 8.26,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
