@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T17:10:25.180450+00:00",
+  "generated_at": "2026-12-10T17:20:50.092262+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1497037,7 +1497037,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "81ea47542f934703995734eca5958370988a4c14",
+  "source_revision": "7ad8d1ec22839154643d700103f24dff83c8dc16",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1498033,9 +1498033,9 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 280,
+    "open_total": 257,
     "open_by_kind": {
-      "packaging_conflict": 40,
+      "packaging_conflict": 17,
       "spec_conflict": 240
     },
     "sampled_open_by_kind": {
@@ -1498197,14 +1498197,14 @@
         "category": "cpu",
         "field": "",
         "disposition": "dismissed",
-        "count": 44
+        "count": 67
       },
       {
         "kind": "packaging_conflict",
         "category": "cpu",
         "field": "",
         "disposition": "open",
-        "count": 40
+        "count": 17
       },
       {
         "kind": "spec_conflict",
@@ -1501355,7 +1501355,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T16:53:45.900820+00:00",
+      "previous_generated_at": "2026-12-10T17:10:25.180450+00:00",
       "families": [
         {
           "category": "aio",

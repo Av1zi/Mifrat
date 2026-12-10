@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T17:13:06+00:00",
+ "generated_at": "2026-12-10T17:23:35+00:00",
  "night": "2026-12-10",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -177,7 +177,7 @@
    "title": "KSP detail parser",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.7,
+   "seconds": 1.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP delayed recovery and captured routes",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 6.9,
+   "seconds": 7.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.6,
+   "seconds": 9.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 33.9,
+   "seconds": 34.6,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 2,
-   "detail": "...'color']: ['Black / Brown'])\n  [fail] override model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx changes no output on model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx (fields ['color']: ['White'])\n  [fail] override model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black changes no output on model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black (fields ['rpm_max']: [2150])\n  [fail] override model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white changes no output on model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white (fields ['rpm_max']: [2150])\n  [fail] override model:case_fan:2018-af140-fan-led-140mm-rgb-black changes no output on model:case_fan:2018-af140-fan-led-140mm-rgb-black (fields ['rpm_max']: [1150])\n  [fail] override model:case_fan:2018-af140-fan-led-140mm-rgb-black-2 changes no output on model:case_fan:2018-af140-fan-led-140mm-rgb-black-2 (fields ['rpm_max']: [1150])\n  [fail] override model:aio:coreliquid-e240-light-mag-mystic-240mm-black changes no output on model:aio:coreliquid-e240-light-mag-mystic-240mm-black (fields ['color']: ['White'])\n  [fail] qa_dismissed keys with no case: 29 > budget 10\n[check-ledgers] 127 failure(s)"
+   "detail": "...'color']: ['Black / Brown'])\n  [fail] override model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx changes no output on model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx (fields ['color']: ['White'])\n  [fail] override model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black changes no output on model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black (fields ['rpm_max']: [2150])\n  [fail] override model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white changes no output on model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white (fields ['rpm_max']: [2150])\n  [fail] override model:case_fan:2018-af140-fan-led-140mm-rgb-black changes no output on model:case_fan:2018-af140-fan-led-140mm-rgb-black (fields ['rpm_max']: [1150])\n  [fail] override model:case_fan:2018-af140-fan-led-140mm-rgb-black-2 changes no output on model:case_fan:2018-af140-fan-led-140mm-rgb-black-2 (fields ['rpm_max']: [1150])\n  [fail] override model:aio:coreliquid-e240-light-mag-mystic-240mm-black changes no output on model:aio:coreliquid-e240-light-mag-mystic-240mm-black (fields ['color']: ['White'])\n  [fail] qa_dismissed keys with no case: 30 > budget 10\n[check-ledgers] 127 failure(s)"
   },
   {
    "name": "backtest",
@@ -606,7 +606,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.7,
+   "seconds": 4.8,
    "since": null,
    "nights": 0,
    "detail": ""
