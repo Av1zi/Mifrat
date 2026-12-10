@@ -353,6 +353,13 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
                 and max(kept, dropped) / min(kept, dropped) <= 1.07:
             return "compatible_capacity"
         return None
+    if field == "airflow_cfm" and isinstance(kept, (int, float)) and isinstance(dropped, (int, float)) \
+            and min(kept, dropped) > 0:
+        # European listings state m³/h where the catalog stores CFM; the
+        # exact 1.699 conversion ratio identifies the unit, not a new fan.
+        if abs(max(kept, dropped) / min(kept, dropped) - 1.699) <= 0.0085:
+            return "compatible_airflow_units"
+        return None
     if category == "storage" and field == "nand" and isinstance(kept, str) and isinstance(dropped, str):
         def parts(value: str):
             text = value.casefold()
@@ -425,6 +432,15 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         if any(_AMI_UEFI.fullmatch(short) and _AMI_ROM.fullmatch(long)
                for short, long in ((kept.strip(), dropped.strip()), (dropped.strip(), kept.strip()))):
             return "compatible_bios"
+    if field == "directx":
+        def dx_level(value: str) -> str | None:
+            match = re.search(r"directx\s*(\d+)", value.casefold()) \
+                or re.search(r"\b(\d+)\s*ultimate\b", value.casefold())
+            return match.group(1) if match else None
+
+        # "DirectX 12 API" and "12 Ultimate" name the same feature level.
+        if dx_level(kept) and dx_level(kept) == dx_level(dropped):
+            return "compatible_directx"
     if category == "cpu" and field == "integrated_graphics" and _compatible_graphics(kept, dropped):
         return "compatible_graphics"
     if category == "motherboard" and field == "ethernet" and _compatible_wired_network(kept, dropped):
@@ -886,7 +902,13 @@ def _cpu_support_partial(partial: str, fuller: str) -> bool:
                 for token in re.findall(r"[a-z0-9]+", value.casefold())} - {"series"}
 
     partial_tokens = tokens(partial)
-    return "ryzen" in partial_tokens and partial_tokens <= tokens(fuller)
+    if "ryzen" in partial_tokens and partial_tokens <= tokens(fuller):
+        return True
+    # A socket-only claim ("Socket AM5") beside a CPU list whose named
+    # generations exist only on that socket (Ryzen 8000/9000 are AM5-only)
+    # scopes the same platform; an AM4-era list does not.
+    return (partial_tokens in ({"socket", "am5"}, {"am5"})
+            and bool(tokens(fuller) & {"8000", "9000"}))
 
 
 def _evidence_is_bbox(evidence) -> bool:
@@ -963,6 +985,24 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         # A derived chipset-table value and a vendor partial entry both sit
         # inside the fuller vendor support list; neither contradicts it.
         return "compatible_cpu_support"
+    if (category == "case_fan" and field == "airflow_cfm"
+            and _compatible_description(category, field, final_value, dropped.get("value"))
+            == "compatible_airflow_units"):
+        # Unit conversion is arithmetic identity, not a value proof: it
+        # applies even when the winning fact's tier differs from the
+        # loser's, where the general gate below would stop the audit.
+        return "compatible_airflow_units"
+    if (category == "motherboard" and field == "manufacturer"
+            and isinstance(final_value, str) and isinstance(kept.get("value"), str)
+            and isinstance(dropped.get("value"), str)):
+        pair = {str(kept["value"]).casefold(), str(dropped["value"]).casefold()}
+        if (len(pair) == 2 and len(pair & {"amd", "intel"}) == 1
+                and final_value.casefold() in pair):
+            # A listing's chip-platform facet (AMD/Intel) beside the board
+            # maker names the same board's two roles, like the GPU rule.
+            # Either side may win the merge; the published brand is
+            # resolved downstream from the product's grouped listings.
+            return "compatible_manufacturer"
     if (review_required or final_value is None or final_source != kept.get("tier")
             or not same_value(final_value, kept.get("value"), field=field)):
         return None
@@ -982,6 +1022,17 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             == {"rgb", "argb"}):
         # These makers sell addressable fans under their own plain RGB name.
         return "compatible_lighting"
+    if (field in {"lighting", "led"}
+            and str((specs or {}).get("manufacturer") or "").casefold()
+            in {"corsair", "be quiet!", "lian li", "gigabyte"}
+            and isinstance(final_value, str) and isinstance(dropped.get("value"), str)):
+        final_tokens = {token.strip().casefold() for token in final_value.split("|")}
+        dropped_tokens = {token.strip().casefold() for token in dropped["value"].split("|")}
+        if (dropped_tokens == {"rgb"} and "argb" in final_tokens
+                and final_tokens <= {"argb", "lcd", "led", "rgb"}):
+            # The plain-RGB spelling of an addressable list that also
+            # carries an LCD (or LED) element names the same lighting.
+            return "compatible_lighting"
     if field == "color" and isinstance(final_value, str) and isinstance(dropped.get("value"), str):
         kept_colours = {token.strip().casefold() for token in final_value.split("/")}
         dropped_colours = {token.strip().casefold() for token in dropped["value"].split("/")}

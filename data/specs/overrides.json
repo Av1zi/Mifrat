@@ -848,7 +848,11 @@
       "max_cooler_height_mm": 167
     },
     "model:case:compact-o11-vision-white": {
-      "max_cooler_height_mm": 167
+      "max_cooler_height_mm": 167,
+      "part_numbers": [
+        "O11VPW",
+        "O11VPX-WHITE"
+      ]
     },
     "model:case:coolermaster-masterbox-nr200": {
       "max_cooler_height_mm": 155
@@ -883,15 +887,18 @@
     },
     "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
       "length_mm": 240,
-      "max_displays": 3
+      "max_displays": 3,
+      "recommended_psu_w": 450
     },
     "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
       "length_mm": 300,
-      "max_displays": 3
+      "max_displays": 3,
+      "recommended_psu_w": 450
     },
     "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": {
       "length_mm": 240,
-      "max_displays": 3
+      "max_displays": 3,
+      "recommended_psu_w": 450
     },
     "model:gpu:9060-gddr6-reaper-rx-xt-16gb": {
       "length_mm": 220,
@@ -983,16 +990,22 @@
       "interface": "PCIe 5.0 x16"
     },
     "model:gpu:2270-512m-amd-ex1-firepro-pci": {
-      "interface": "PCI-Ex1"
+      "interface": "PCI-Ex1",
+      "memory_type": "DDR3",
+      "chipset": "FirePro 2270"
     },
     "model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black": {
-      "rpm_max": 1600
+      "rpm_max": 1600,
+      "airflow_cfm": 51.5,
+      "noise_db": 25.5
     },
     "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black": {
       "rpm_max": 1600
     },
     "model:case_fan:3-light-pwm-wings-120mm-3-rgb-black": {
-      "rpm_max": 1700
+      "rpm_max": 1700,
+      "airflow_cfm": 41.51,
+      "noise_db": 20.6
     },
     "model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown": {
       "rpm_max": 800
@@ -1001,16 +1014,20 @@
       "rpm_max": 3000
     },
     "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white": {
-      "rpm_max": 2500
+      "rpm_max": 2500,
+      "noise_db": 25.0
     },
     "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white": {
-      "rpm_max": 2500
+      "rpm_max": 2500,
+      "noise_db": 25.0
     },
     "model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm": {
       "rpm_max": 1100
     },
     "model:case_fan:af120-elite-icue-series-single-120mm-1-rgb": {
-      "rpm_max": 2100
+      "rpm_max": 2100,
+      "airflow_cfm": 65.57,
+      "noise_db": 34.1
     },
     "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black": {
       "color": "Black"
@@ -1064,7 +1081,8 @@
       "color": "Black / Brown"
     },
     "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx": {
-      "color": "White"
+      "color": "White",
+      "model": "ROG STRIX X870E-A GAMING WIFI7 NEO"
     },
     "model:case_fan:140-fan-neo-prizm-t3-140mm-rgb-black": {
       "rpm_max": 1500
@@ -1082,7 +1100,8 @@
       "rpm_max": 1150
     },
     "model:motherboard:gaming-mag-max-wifi-x870e": {
-      "form_factor": "ATX"
+      "form_factor": "ATX",
+      "model": "MAG X870E GAMING MAX WIFI"
     },
     "model:aio:coreliquid-e240-light-mag-mystic-240mm-black": {
       "color": "White"
@@ -1113,6 +1132,10 @@
     "model:motherboard:gaming-wifi6-x870-atx": {
       "m2_slots": [
         "3"
+      ],
+      "part_numbers": [
+        "GX870GAMINGWIFI6",
+        "X870GAMINGXWIFI6"
       ]
     },
     "model:motherboard:a520m-h-microatx": {
@@ -1289,6 +1312,264 @@
     },
     "model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35": {
       "series": "X300 PRO"
+    },
+    "model:motherboard:aorus-elite-wifi7-x870-atx": {
+      "model": "X870 AORUS ELITE WIFI7"
+    },
+    "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx": {
+      "form_factor": "Micro-ATX"
+    },
+    "model:motherboard:plus-prime-wifi-z890m-atx": {
+      "form_factor": "Micro-ATX"
+    },
+    "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx": {
+      "form_factor": "ATX"
+    },
+    "model:motherboard:challenger-h810m-k-microatx": {
+      "part_numbers": [
+        "MS-CHA-H810M-K",
+        "MS-CL-H810MK-WF"
+      ]
+    },
+    "model:motherboard:h-h610m-v3-microatx": {
+      "part_numbers": [
+        "GH610MHV3DDR4",
+        "GBH610MHV3D4"
+      ]
+    },
+    "model:motherboard:b760-ds3h-atx-2": {
+      "expansion_slots": "1 x PCIe 4.0 x16 | 4 x PCIe 3.0 x1"
+    },
+    "model:motherboard:gaming-max-wifi7-x870-atx": {
+      "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode) | PCIe 3.0 x16 (x1 mode)"
+    },
+    "model:case:5000d-frame-rs-black": {
+      "lighting": "No"
+    },
+    "model:case:5000d-frame-rs-white": {
+      "lighting": "No"
+    },
+    "model:case:7000x-full-icue-series-tower-black": {
+      "lighting": "ARGB"
+    },
+    "model:case:case-digital-m-o11-vision-black": {
+      "lighting": "LCD"
+    },
+    "model:case:case-digital-m-o11-vision-white": {
+      "lighting": "LCD"
+    },
+    "model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black": {
+      "lighting": "ARGB"
+    },
+    "model:aio:360-nautilus-rs-360mm-black-rgb": {
+      "lighting": "ARGB"
+    },
+    "model:aio:360-nautilus-rs-360mm-white": {
+      "lighting": "ARGB"
+    },
+    "model:cooler_air:36-a-black-freezer-rgb-s-156mm-120mm-black": {
+      "lighting": "ARGB"
+    },
+    "model:cooler_air:36-a-freezer-rgb-s-white-156mm-120mm-white": {
+      "lighting": "ARGB"
+    },
+    "model:case_fan:120mm-light-pwm-wings-120mm-rgb-black": {
+      "airflow_cfm": 41.5
+    },
+    "model:gpu:9060-dual-gddr6-rx-xt-16gb": {
+      "boost_clock_mhz": 3230
+    },
+    "model:gpu:9060-dual-gddr6-rx-xt-16gb-white": {
+      "boost_clock_mhz": 3250
+    },
+    "manual:gpu:1pc-222751-tms-90yv0l75-m0na00": {
+      "core_clock_mhz": 2460
+    },
+    "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb": {
+      "core_clock_mhz": 2565,
+      "model": "DUAL-RTX5060-O8G"
+    },
+    "model:gpu:128bit-gt740-low-profile-4gb": {
+      "memory_type": "DDR3"
+    },
+    "model:gpu:16-300-e-nvs-pci-quadro-x": {
+      "chipset": "Quadro NVS"
+    },
+    "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb": {
+      "chipset": "Quadro GP100"
+    },
+    "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb": {
+      "model": "GeForce RTX 5060 8G VENTUS 2X OC V1"
+    },
+    "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black": {
+      "fan_rpm_max": 3000
+    },
+    "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm": {
+      "fan_rpm_max": 2400
+    },
+    "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white": {
+      "fan_rpm_max": 2400
+    },
+    "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black": {
+      "color": "Black"
+    },
+    "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2": {
+      "color": "Black"
+    },
+    "model:aio:flux-pl360-360mm-black-2": {
+      "color": "Black"
+    },
+    "model:aio:360-omni-240mm": {
+      "radiator_size_mm": 360
+    },
+    "model:aio:360l-core-masterliquid-360mm-white": {
+      "fan_rpm_min": 650
+    },
+    "model:aio:360mm-70-7cfm-amd-argb-coreliquid-i360-light-mag-mystic-support-white-360mm-white": {
+      "manufacturer": "MSI"
+    },
+    "model:aio:42-420-lc1-nl-420mm-blackbrown": {
+      "model": "NL-LC1-42 420"
+    },
+    "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey": {
+      "speed_mhz": 5600
+    },
+    "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey": {
+      "speed_mhz": 5600
+    },
+    "model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm": {
+      "speed_mhz": 6400
+    },
+    "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black": {
+      "lighting": "ARGB"
+    },
+    "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black": {
+      "lighting": "RGB"
+    },
+    "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
+      "model": "KLEVV CRAS C715 3.0",
+      "form_factor": "M.2-2280"
+    },
+    "model:storage:blue-wd-8000gb-sata-35": {
+      "model": "WD Blue",
+      "series": "Blue"
+    },
+    "model:storage:enterprise-exos-x-24000gb-sata-35": {
+      "model": "Seagate Exos Enterprise ST24000NM002H"
+    },
+    "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25": {
+      "form_factor": "2.5\""
+    },
+    "model:storage:0-5-9100-pro-4000gb-usb-m22280": {
+      "interface": "NVMe"
+    },
+    "model:storage:0-5-9100-pro-8000gb-pciecard-m22280": {
+      "interface": "M.2 PCIe 5.0 x4"
+    },
+    "model:case:argb-omnyx-white": {
+      "front_usb": [
+        "2 x USB 20Gbps (Type-C)",
+        "4 x USB 5Gbps (Type-A)",
+        "Earphone/Mic"
+      ]
+    },
+    "model:case:cs-ww-y70tti-white": {
+      "front_usb": [
+        "USB 3.2 Gen 2 (Type-C)",
+        "2 x USB 3.2 Gen 1 (Type-A)",
+        "Earphone/Mic"
+      ]
+    },
+    "model:case:nx800-black": {
+      "fan_front": "3 x 120 mm, 3 x 140 mm"
+    },
+    "model:case:nx800-white": {
+      "fan_front": "3 x 120 mm, 3 x 140 mm"
+    },
+    "model:case:3500x-black": {
+      "drive_bays_25": 2
+    },
+    "model:case:500fx-base-pure-black": {
+      "drive_bays_25": 4,
+      "model": "Pure Base 500FX",
+      "dimensions_mm": "W=232 H=463 D=450mm"
+    },
+    "model:case:4000d-frame-mid-tower-white": {
+      "model": "FRAME 4000D"
+    },
+    "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573": {
+      "part_numbers": [
+        "CX300ARGB-W",
+        "CX300-ARGB-WHITE"
+      ]
+    },
+    "model:cooler_air:140-black-phantom-spirit-157mm-120mm-black": {
+      "fan_size_mm": 120
+    },
+    "model:cooler_air:140-phantom-spirit-157mm-120mm-blacksilver": {
+      "fan_size_mm": 120
+    },
+    "model:cooler_air:140-phantom-spirit-white-157mm-120mm-white": {
+      "fan_size_mm": 120
+    },
+    "model:cooler_air:400-frigusair-160mm-120mm-black": {
+      "part_numbers": [
+        "0-761345-74007-4",
+        "FRIGUSAIR-400"
+      ],
+      "color": "Black"
+    },
+    "model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black": {
+      "part_numbers": [
+        "NH-U9SCH-BK",
+        "FNT1-CL1-0052-02"
+      ],
+      "height_mm": 125
+    },
+    "model:cooler_air:d15-g2-nh-170mm-140mm-brown": {
+      "part_numbers": [
+        "NH-D15G2",
+        "FNT1-CL1-0096"
+      ]
+    },
+    "model:cooler_air:140-d15-nh-170mm-140mm-brown": {
+      "model": "NH-D15"
+    },
+    "model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white": {
+      "connector": "4-pin"
+    },
+    "model:case_fan:9050169-co-ww-120mm-3-rgb-white": {
+      "connector": "4-pin"
+    },
+    "model:case_fan:140-a14x25r-g2-g2-nf-pwm-140mm-1-brown": {
+      "model": "NF-A14x25r G2 PWM"
+    },
+    "model:case_fan:140-a14x25r-g2-nf-pp-pull-push-pwm-sx2-140mm-2-brown": {
+      "model": "NF-A14x25r G2 PWM SX2-PP Push-Pull 140"
+    },
+    "model:psu:fully-modular-rm1000x-shift-1000w-full-black": {
+      "part_numbers": [
+        "CP-9020300-EU",
+        "840440485056"
+      ]
+    },
+    "model:psu:fully-modular-rm850x-shift-850w-full-black": {
+      "part_numbers": [
+        "CP-9020299-EU",
+        "840440484974"
+      ]
+    },
+    "model:psu:rm1000e-1000w-full-white": {
+      "part_numbers": [
+        "CP-9020294-EU",
+        "840006687276"
+      ]
+    },
+    "model:psu:fully-modular-rm750x-shift-750w-full-black": {
+      "color": "Black"
+    },
+    "model:psu:sfx-sp750-v2-750w-black": {
+      "color": "Black"
     }
   }
 }

@@ -750,6 +750,55 @@ Deliberately left open: the Crucial Pro kit whose rival title names a
 white variant (identity unresolved), the WD Blue storage model, and the
 motherboard multi-tone colour namings.
 
+### Lighting presence, fan performance, identity facets, GPU/AIO/memory/storage secondary fields
+
+Five parser rules and 96 maker-evidence pins:
+
+- Motherboard `manufacturer`: a chip-platform facet (AMD/Intel) beside
+  the board maker names the same board's two roles. Either side may win
+  the merge (the AMD facet often does at specs stage; the published
+  brand is resolved downstream), so the rule keys on the pair shape —
+  exactly one chip maker plus one other maker, with the final value in
+  the pair — not on which side won.
+- `cpu_support`: a socket-only claim ("Socket AM5") beside a CPU list
+  naming AM5-only generations (Ryzen 8000/9000) is compatible; an
+  AM4-era list still conflicts.
+- `directx`: "DirectX 12 API" and "12 Ultimate" name the same level.
+- `airflow_cfm`: a rival at the exact 1.699 ratio is the same airflow
+  stated in m³/h, not CFM. (The Pure Wings 3 case that prompted this was
+  already auto-resolved by exact-key manufacturer proof; the rule covers
+  the same shape without proof.)
+- Lighting: for the makers already scoped for plain-RGB naming, a bare
+  "RGB" rival against an "ARGB | LCD" list is the same lighting.
+
+Pins, all from maker pages/datasheets: lighting presence by variant
+(FRAME 5000D RS ships non-ARGB RS140 fans — the ARGB loadout is the
+separate RS ARGB SKU; 7000X/Nautilus/Freezer 36 A-RGB are ARGB; O11
+Vision-M Digital carries the integrated 9.2" LCD; Dark Rock Elite's top
+cover LEDs make its listing's "No" the wrong side); fan airflow/noise at
+100% PWM (be quiet! Light Wings/LX tables — rivals carried the
+high-speed sibling's values; Corsair iCUE AF120 RGB ELITE 65.57 CFM /
+34.1 dBA vs the non-RGB AF120 Elite's 59.1 / 31.5; ARCTIC P14 Pro's
+25 dB(A) headline); GPU clocks/PSU/memory/chipsets from ASUS techspecs
+and AMD/NVIDIA datasheets (Sapphire minimums are 450W; Dual RX 9060 XT
+default boost 3230, Prime 9070 XT default game clock 2460; ARKTEK's own
+GT740 LP datasheet says DDR3, AMD's FirePro 2270 sheet says DDR3);
+motherboard identity facets (MediaTek MT7925 and Radeon Graphics parsed
+as models, AMD parsed as manufacturer), form factors, slot lists and
+dual-code part-number lists; AIO fan speeds (Corsair QX120 2400 max —
+the rival was right; ARCTIC P12 Pro 3000; MasterLiquid 360L floor 650),
+Antec Omni 360's 395mm radiator, case front-USB/bay/dimension values
+from Cougar/HYTE/Antec/Corsair/be quiet! spec tables (500FX height 463
+is the incl.-stands figure); memory rated speeds (4800 rivals are SPD
+speeds) and storage identities (WD80EAZZ is the WD Blue 8TB at 5640 RPM;
+ST24000NM002H is Exos X24; Samsung 9100 PRO is PCIe 5.0 x4 NVMe).
+
+Deliberately left open: cooler TDP watts (Noctua publishes NSPR, not
+TDP — rivals carry the NSPR number as watts), NH-L12Sx77 height
+(77mm headline vs 93mm top-mount spec vs catalog convention), the
+Coolleo ETian colour, and the previously noted colourway/identity and
+multi-tone cases.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -808,6 +857,8 @@ motherboard multi-tone colour namings.
 | local replay | Onboard-video/storage/USB/memory-speed/SATA parser rules plus maker pins (batch 27; 25 pairs closed, zero new) | 192 | 189 | 209 |
 | `6d378499` (CI) | Bot catalog for `fdc901ec` (batch 27), verified on origin | 192 | 189 | 209 |
 | local replay | CPU clocks/graphics, chipset-support subset rule, case side panels, PSU model codes, GPU display counts, memory totals/models, HDD series (batch 28; 44 pairs closed, zero new) | 148 | 145 | 165 |
+| `4b1e4ed0` (CI) | Bot catalog for `0bf779d1` (batch 28), verified on origin | 148 | 145 | 165 |
+| local replay | Lighting presence, fan performance, chip-facet manufacturer, socket-only cpu_support, DirectX levels, airflow units, plus 96 maker pins (batch 29; 100 spec cases closed, zero new pairs) | 48 | 48 | 65 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

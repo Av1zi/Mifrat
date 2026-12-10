@@ -988,6 +988,12 @@ class QaPreventionTests(unittest.TestCase):
             ("cpu", "chipset_support", ["Intel Z690", "Intel H610"],
              ["Intel Z690", "Intel H610", "Intel Z790"], "compatible_chipset_support"),
             ("cpu", "chipset_support", ["AMD X570"], ["AMD B650"], None),
+            ("motherboard", "cpu_support", "Socket AM5",
+             "AMD Ryzen 5 / Ryzen 7 / Ryzen 9000", "compatible_cpu_support"),
+            ("gpu", "directx", "DirectX 12 API", "12 Ultimate", "compatible_directx"),
+            ("gpu", "directx", "DirectX 11 API", "12 Ultimate", None),
+            ("case_fan", "airflow_cfm", 49.9, 84.8, "compatible_airflow_units"),
+            ("case_fan", "airflow_cfm", 41.5, 52.3, None),
         )
         for category, field, kept, dropped, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):
@@ -1103,6 +1109,8 @@ class QaPreventionTests(unittest.TestCase):
              {"manufacturer": "Klevv", "color": "Black", "total_gb": 32,
               "module_count": 2, "module_size_gb": 16, "speed_mhz": 6000,
               "cas_latency": 28, "lighting": "ARGB"}, "model_repeats_kit_specs"),
+            ("aio", "lighting", "ARGB | LCD", "RGB", {"manufacturer": "Corsair"},
+             "compatible_lighting"),
         )
         for category, field, kept, dropped, extra_specs, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):
@@ -1280,6 +1288,24 @@ class QaPreventionTests(unittest.TestCase):
         low_ladder = {"value": ["4800", "5600"], "tier": "vendor", "rank": 1,
                       "source": "vendor:detail", "listing_key": "1pc:5"}
         self.assertIsNone(board_report(low_ladder, rung, "memory_speeds"))
+
+        # A chip-platform manufacturer facet beside the board maker names
+        # the same board's two roles; a third maker still fights.
+        def manufacturer_report(final, kept_value, dropped_value):
+            report = CoverageReport()
+            report.add_product(
+                product_id="p", category="motherboard",
+                specs={"manufacturer": final}, sources={"manufacturer": "manufacturer"},
+                conflicts=[{"field": "manufacturer", "kind": "same_tier",
+                            "kept": {"value": kept_value, "tier": "vendor", "rank": 1,
+                                     "source": "vendor:detail", "listing_key": "1pc:60"},
+                            "dropped": {"value": dropped_value, "tier": "vendor", "rank": 1,
+                                        "source": "vendor:meta", "listing_key": "tms:60"}}],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict())[0].get("audit_only")
+
+        self.assertEqual(manufacturer_report("ASUS", "AMD", "ASUS"), "compatible_manufacturer")
+        self.assertIsNone(manufacturer_report("Gigabyte", "AMD", "ASUS"))
 
         reference = {"value": "Micro-ATX", "tier": "reference", "rank": 0,
                      "source": "reference:pcpartdb"}
