@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T14:48:02.773545+00:00",
+  "generated_at": "2026-12-10T15:08:44.200157+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -585848,7 +585848,7 @@
         "color": "vendor",
         "type": "vendor",
         "mb_form_factors": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "dimensions_mm": "vendor",
         "drive_bays_35": "vendor",
@@ -586206,7 +586206,7 @@
         "color": "vendor",
         "type": "vendor",
         "mb_form_factors": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "dimensions_mm": "vendor",
         "drive_bays_35": "vendor",
@@ -593148,7 +593148,7 @@
         "lighting": "manufacturer",
         "drive_bays_35": "vendor",
         "drive_bays_25": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_front": "manufacturer",
         "fan_rear": "manufacturer",
@@ -595573,7 +595573,7 @@
       "spec_sources": {
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_top": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -595931,7 +595931,7 @@
       "spec_sources": {
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_top": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -599707,7 +599707,7 @@
         "color": "manufacturer",
         "type": "vendor",
         "mb_form_factors": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "dimensions_mm": "manufacturer",
         "drive_bays_35": "vendor",
@@ -603254,7 +603254,7 @@
         "mb_form_factors": "manufacturer",
         "drive_bays_35": "manufacturer",
         "drive_bays_25": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "rackmount": "manufacturer",
         "model": "vendor",
@@ -604791,7 +604791,7 @@
         "type": "vendor",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "vendor",
         "fan_front": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -605159,7 +605159,7 @@
         "type": "manufacturer",
         "mb_form_factors": "vendor",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "vendor",
         "fan_front": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -609737,7 +609737,7 @@
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "lighting": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_front": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -620420,7 +620420,7 @@
         "psu_included": "vendor",
         "drive_bays_35": "manufacturer",
         "drive_bays_25": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_rear": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -624201,7 +624201,7 @@
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "dimensions_mm": "manufacturer",
         "drive_bays_35": "vendor",
@@ -626614,8 +626614,8 @@
         "max_gpu_length_mm": 405,
         "maximum_video_card_length": "405mm",
         "gpu_max_length_mm": 405,
-        "max_cooler_height_mm": 175,
-        "cooler_max_height_mm": 175,
+        "max_cooler_height_mm": 165,
+        "cooler_max_height_mm": 165,
         "drive_bays_35": 2,
         "internal_35_bays": 2,
         "drive_bays_25": 4,
@@ -626899,7 +626899,7 @@
           "ATX"
         ],
         "max_gpu_length_mm": 405,
-        "max_cooler_height_mm": 175,
+        "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
         "drive_bays_25": 4,
         "expansion_slots": "7",
@@ -626930,7 +626930,7 @@
         "color": "vendor",
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_rear": "manufacturer",
         "fan_front": "manufacturer",
@@ -627625,7 +627625,7 @@
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "lighting": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_front": "manufacturer",
         "fan_rear": "manufacturer",
@@ -628399,7 +628399,7 @@
         "type": "vendor",
         "mb_form_factors": "vendor",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "vendor",
         "fan_rear": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -672575,7 +672575,7 @@
         "type": "vendor",
         "mb_form_factors": "catalog",
         "lighting": "vendor",
-        "max_cooler_height_mm": "catalog",
+        "max_cooler_height_mm": "override",
         "front_usb": "vendor",
         "fan_rear": "vendor",
         "dimensions_mm": "vendor",
@@ -682667,7 +682667,7 @@
         "color": "vendor",
         "type": "vendor",
         "mb_form_factors": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "vendor",
         "dimensions_mm": "vendor",
         "drive_bays_35": "manufacturer",
@@ -683154,7 +683154,7 @@
         "mb_form_factors": "vendor",
         "expansion_slots": "vendor",
         "front_usb": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "dimensions_mm": "vendor",
         "volume_l": "vendor",
         "model": "vendor",
@@ -685203,7 +685203,7 @@
         "psu_included": "vendor",
         "drive_bays_35": "manufacturer",
         "drive_bays_25": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "vendor",
         "dimensions_mm": "manufacturer",
         "model": "vendor",
@@ -688107,7 +688107,7 @@
         "mb_form_factors": "manufacturer",
         "drive_bays_35": "vendor",
         "drive_bays_25": "vendor",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "dimensions_mm": "manufacturer",
         "max_gpu_length_mm": "manufacturer",
@@ -710385,7 +710385,7 @@
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_rear": "manufacturer",
         "dimensions_mm": "manufacturer",
@@ -710694,7 +710694,7 @@
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_front": "manufacturer",
         "fan_rear": "manufacturer",
@@ -711003,7 +711003,7 @@
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "fan_front": "manufacturer",
         "fan_rear": "manufacturer",
@@ -716004,7 +716004,7 @@
         "color": "manufacturer",
         "type": "vendor",
         "mb_form_factors": "manufacturer",
-        "max_cooler_height_mm": "manufacturer",
+        "max_cooler_height_mm": "override",
         "front_usb": "manufacturer",
         "dimensions_mm": "manufacturer",
         "drive_bays_35": "manufacturer",
@@ -1497021,7 +1497021,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "c100995bb3bfae9ec361f3b1e51e27d3b5a4c1fe",
+  "source_revision": "b53a2bc947b355cda162a58783c1ea1fbcb3a6f9",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497248,10 +1497248,6 @@
       "mb_form_factors"
     ],
     [
-      "model:case:c200-mid-tower-black",
-      "max_cooler_height_mm"
-    ],
-    [
       "model:case:c5-curve-white",
       "color"
     ],
@@ -1497310,18 +1497306,6 @@
     [
       "model:case:nx200m-black",
       "type"
-    ],
-    [
-      "model:case:nx300-white",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:nx410-black",
-      "max_cooler_height_mm"
-    ],
-    [
-      "model:case:nx410-white",
-      "max_cooler_height_mm"
     ],
     [
       "model:case:nx800-black",
@@ -1498258,13 +1498242,13 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16344,
+      "conflicts": 16345,
       "issues": 89,
       "invalid": 1338
     },
-    "distinct_disagreements": 6159,
+    "distinct_disagreements": 6160,
     "distinct_product_fields": 5080,
-    "open_product_fields": 308,
+    "open_product_fields": 304,
     "audit_only_spec_comparisons": 4538,
     "audit_only_by_reason": {
       "calculated_volume": 9,
@@ -1498301,13 +1498285,13 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 363,
+    "open_total": 359,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 311,
+      "spec_conflict": 307,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1498892,13 +1498876,6 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "max_cooler_height_mm",
-        "disposition": "auto_resolved",
-        "count": 21
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "case",
-        "field": "max_cooler_height_mm",
         "disposition": "dismissed",
         "count": 64
       },
@@ -1498906,8 +1498883,8 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "max_cooler_height_mm",
-        "disposition": "open",
-        "count": 4
+        "disposition": "fixed",
+        "count": 26
       },
       {
         "kind": "spec_conflict",
@@ -1501111,13 +1501088,6 @@
       },
       {
         "category": "case",
-        "field": "max_cooler_height_mm",
-        "decisions": 4,
-        "applicable": 603,
-        "per_1000": 6.63
-      },
-      {
-        "category": "case",
         "field": "max_gpu_length_mm",
         "decisions": 6,
         "applicable": 603,
@@ -1501701,7 +1501671,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T14:22:48.897982+00:00",
+      "previous_generated_at": "2026-12-10T14:48:02.773545+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502029,16 +1501999,16 @@
           "applicable": 603,
           "audited": 2,
           "counts": {
-            "open": 4,
+            "open": 0,
             "new": 0,
-            "recurring": 4,
+            "recurring": 0,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 6.63,
+            "open": 0.0,
             "new": 0.0,
-            "recurring": 6.63,
+            "recurring": 0.0,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502481,26 +1502451,6 @@
             "recurring": 4.74,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "ecc_support",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.74
           }
         },
         {
