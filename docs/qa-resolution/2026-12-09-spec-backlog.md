@@ -606,6 +606,38 @@ by design; each was checked against listing titles/SKUs and maker pages:
   state PCB Info ATX — pinned `form_factor: ATX`, which also closes the
   core-compatibility gap.
 
+### Packaging weak-basis cases closed on listing evidence
+
+Weak-basis packaging cases (no packaging stated, title beats attribute)
+were closed per product in `data/matching/qa_dismissed.json` where the
+listing evidence is decisive:
+
+- The 14600K Tray manual product: both 1PC titles state Tray explicitly,
+  and one SKU is Intel's tray ordering code CM8071504821015 (proven on
+  Intel's ordering page in an earlier batch) — the vendor attribute
+  saying otherwise loses to the title and the maker code.
+- Used/pull listings (titles state משומש/PULL): eight products. A used
+  pull CPU is sold without retail packaging, so Tray is the only
+  possible packaging regardless of the Box-by-default fallback.
+- Retailer code suffixes, verified in-catalog rather than assumed:
+  across all CPU listings whose titles state Box or Tray explicitly, 79
+  Tray titles carry codes ending in T and 14 Box titles carry codes
+  ending in B, with zero falsifications (TMS and 1PC share the
+  convention; e.g. C10700KFB/C10700KFT, C14600KT). The same codes at the
+  sister retailer often carry the explicit Tray title (tms:C6700T,
+  tms:C9100TT, tms:C12900KT). Eleven single-offer products whose only
+  code ends in T dismiss on that verified semantics; the i3-2100 (-P
+  pull code series, whose siblings all carry explicit pull titles)
+  dismisses with them. This narrowly supersedes the older blanket
+  "retailer codes are not read as packaging" for suffix codes only,
+  because the semantics are now title-proven in the same catalog.
+- Deliberately left open: Xeon Scalable and EPYC singles (both makers
+  list boxed SKUs for these lines — e.g. Intel BX806954210 BOX and AMD
+  100-100000344WOF Boxed — so a bare listing proves neither), the
+  10700K Avengers single (code shape ambiguous), and the mixed
+  265KF/10700KF pairs, which the matcher already auto-resolves as
+  explicit Box/Tray splits.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -657,6 +689,8 @@ by design; each was checked against listing titles/SKUs and maker pages:
 | local replay | Colours pinned from maker pages (23 products; identity-mismatched colourway products deliberately left open) | 242 | 239 | 294 |
 | `2fd48e1b` (CI) | Bot catalog for `1c54678f` (batch 23), verified on origin | 242 | 239 | 294 |
 | local replay | Dec-10 identity/variant/core-gap cases: confirmed merges and correct splits dismissed with maker evidence, ATX form-factor pins | 240 | 237 | 280 |
+| `81ea4754` (CI) | Bot catalog for `eb1bb426` (batch 24), verified on origin | 240 | 237 | 280 |
+| local replay | Packaging weak-basis dismissals on listing evidence (explicit Tray titles, used/pull titles, title-verified retailer T-suffix codes) | 240 | 237 | 257 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
