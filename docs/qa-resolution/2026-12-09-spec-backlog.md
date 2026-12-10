@@ -431,6 +431,30 @@ is recorded as a per-product override in `data/specs/overrides.json`:
   module at all — `No`, against the Wi-Fi 7 claim imported from its
   WIFI7 sibling.
 
+### PSU efficiency tiers and CPU base clocks pinned from maker pages
+
+- Efficiency labels drift between retailer filters, but each maker
+  certifies one 80 PLUS tier. Seasonic G12 GM (650/750/850) meets 80 PLUS
+  Gold; Lian Li EDGE GOLD (EG1000G / EG0850G) is 80 PLUS Gold even though
+  the 1000W also carries a Cybenetics Platinum rating — the two programmes
+  are not interchangeable, and the published field is the 80 PLUS tier.
+  Antec HCG750 Gold is 80 PLUS Gold; Super Flower Zillion DB 650
+  (SF-650Z12DB) is 80 PLUS Bronze. Gigabyte's own GP-P650G page states
+  80 PLUS Gold (90% at typical load), overriding the Bronze tier repeated
+  by retailers, so the pin is Gold.
+- Hybrid CPU base clocks: Intel ARK lists Performance-core and
+  Efficient-core base frequencies separately, and retailer rows mix them
+  (the rival value is almost always the E-core base). The catalog
+  convention is the performance-core base — 14600K 3.5 GHz, 14700KF 3.4,
+  14900K 3.2, 12700F 2.1, Ultra 9 285 2.5, Ultra 9 285K 3.7. For the
+  Ultra 7 270K Plus the published 3.2 GHz was the E-core base and the
+  rival 3.7 GHz was right. The non-hybrid i5-7600 keeps its ARK Processor
+  Base Frequency 3.5 GHz (2.8 GHz is the 7600T). AMD: Ryzen 7 7700's
+  published Base Clock is 3.8 GHz (the published 3.6 was wrong); Ryzen 5
+  8500G pins at 4.1 GHz, its Zen4 performance-core base — AMD's headline
+  3.5 GHz Base Clock folds in the Zen4c cores, mirroring the Intel P/E
+  convention above.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -468,6 +492,8 @@ is recorded as a per-product override in `data/specs/overrides.json`:
 | local replay | DisplayPort-alt-mode USB-C video scope, manufacturer-kept cut-label facets, full alt-mode token parsing, generation lineup prefixes, dual-mode storage subsets | 350 | 347 | 402 |
 | `5db65524` (CI) | Bot catalogs for `adbfb933` (batch 16), verified on origin | 350 | 347 | 402 |
 | local replay | Ethernet/Wi-Fi maker-page pins (18 boards; dual-LAN values keep both speeds) | 332 | 329 | 384 |
+| `290fa532` (CI) | Bot catalog for `a04c3346` (batch 17), verified on origin | 332 | 329 | 384 |
+| local replay | PSU efficiency tiers and CPU performance-core base clocks pinned from maker pages (21 products) | 311 | 308 | 363 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

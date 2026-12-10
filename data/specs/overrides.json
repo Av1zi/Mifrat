@@ -713,6 +713,69 @@
     },
     "model:motherboard:b850m-force-wifi6e-microatx": {
       "wireless": "Wi-Fi 6E"
+    },
+    "model:psu:1000w-black-edge-gold-1000w-black": {
+      "efficiency": "80+ Gold"
+    },
+    "model:psu:850w-black-edge-gold-850w-black": {
+      "efficiency": "80+ Gold"
+    },
+    "model:psu:650w-bronze-zillion-650w": {
+      "efficiency": "80+ Bronze"
+    },
+    "model:psu:650w-g12-gm-650w-semi-black": {
+      "efficiency": "80+ Gold"
+    },
+    "model:psu:750w-g12-gm-750w-semi-black": {
+      "efficiency": "80+ Gold"
+    },
+    "model:psu:850w-g12-gm-850w-semi-black": {
+      "efficiency": "80+ Gold"
+    },
+    "model:psu:750w-current-gamer-gold-high-psu-750w": {
+      "efficiency": "80+ Gold"
+    },
+    "model:psu:gp-p650g-p650g-650w": {
+      "efficiency": "80+ Gold"
+    },
+    "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753": {
+      "base_clock_ghz": 3.5
+    },
+    "model:cpu:270k-tray": {
+      "base_clock_ghz": 3.7
+    },
+    "model:cpu:285": {
+      "base_clock_ghz": 2.5
+    },
+    "model:cpu:285-tray": {
+      "base_clock_ghz": 2.5
+    },
+    "model:cpu:285k-tray": {
+      "base_clock_ghz": 3.7
+    },
+    "model:cpu:7600-tray": {
+      "base_clock_ghz": 3.5
+    },
+    "model:cpu:7700-tray": {
+      "base_clock_ghz": 3.8
+    },
+    "model:cpu:8500g": {
+      "base_clock_ghz": 4.1
+    },
+    "model:cpu:8500g-tray": {
+      "base_clock_ghz": 4.1
+    },
+    "model:cpu:8500g-tray-ryzen5": {
+      "base_clock_ghz": 4.1
+    },
+    "model:cpu:corei712700f": {
+      "base_clock_ghz": 2.1
+    },
+    "model:cpu:corei714700kf-tray": {
+      "base_clock_ghz": 3.4
+    },
+    "model:cpu:corei914900k-tray": {
+      "base_clock_ghz": 3.2
     }
   }
 }
