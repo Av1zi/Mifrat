@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T22:52:43.696027+00:00",
+  "generated_at": "2026-12-10T23:03:58.889688+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -868959,7 +868959,7 @@
         "l2_cache_mb": "vendor",
         "l3_cache_mb": "vendor",
         "tdp_w": "reference",
-        "generation": "override",
+        "generation": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -869350,7 +869350,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "series": "vendor",
-        "generation": "override",
+        "generation": "vendor",
         "core_count": "reference",
         "chipset_support": "vendor",
         "thread_count": "vendor",
@@ -869749,7 +869749,7 @@
         "manufacturer": "vendor",
         "part_numbers": "vendor",
         "series": "vendor",
-        "generation": "override",
+        "generation": "vendor",
         "core_count": "vendor",
         "chipset_support": "vendor",
         "thread_count": "vendor",
@@ -909593,7 +909593,7 @@
       "spec_sources": {
         "memory_gb": "title",
         "chipset": "vendor",
-        "interface": "override",
+        "interface": "vendor",
         "memory_bus_bit": "vendor",
         "length_mm": "vendor",
         "memory_speed_gbps": "vendor",
@@ -909608,8 +909608,8 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "boost_clock_mhz": "vendor",
-        "dp_outputs": "override",
-        "hdmi_outputs": "override",
+        "dp_outputs": "vendor",
+        "hdmi_outputs": "vendor",
         "max_resolution": "vendor",
         "cooling": "vendor",
         "color": "vendor",
@@ -910096,7 +910096,7 @@
       "spec_sources": {
         "memory_gb": "title",
         "chipset": "vendor",
-        "interface": "override",
+        "interface": "vendor",
         "memory_bus_bit": "vendor",
         "length_mm": "vendor",
         "memory_speed_gbps": "vendor",
@@ -910111,8 +910111,8 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "boost_clock_mhz": "vendor",
-        "dp_outputs": "override",
-        "hdmi_outputs": "override",
+        "dp_outputs": "vendor",
+        "hdmi_outputs": "vendor",
         "max_resolution": "vendor",
         "cooling": "vendor",
         "color": "vendor",
@@ -910596,8 +910596,8 @@
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
-        "dp_outputs": "override",
-        "hdmi_outputs": "override",
+        "dp_outputs": "vendor",
+        "hdmi_outputs": "vendor",
         "max_resolution": "vendor",
         "cooling": "vendor",
         "color": "vendor",
@@ -917978,8 +917978,8 @@
         "memory_speed_gbps": "vendor",
         "memory_bus_bit": "vendor",
         "interface": "vendor",
-        "dp_outputs": "override",
-        "hdmi_outputs": "override",
+        "dp_outputs": "vendor",
+        "hdmi_outputs": "vendor",
         "max_displays": "vendor",
         "max_resolution": "vendor",
         "length_mm": "reference",
@@ -1484691,7 +1484691,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "00717437122f97f8c808f42f24286b74044a597b",
+  "source_revision": "67c96cee5e628b483076ca19534e4aed88f39d81",
   "qa_open_product_fields": [
     [
       "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black",
@@ -1484739,7 +1484739,7 @@
     "distinct_disagreements": 6160,
     "distinct_product_fields": 5049,
     "open_product_fields": 9,
-    "audit_only_spec_comparisons": 4499,
+    "audit_only_spec_comparisons": 4502,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 77,
@@ -1484769,7 +1484769,7 @@
       "exact_primary_source": 132,
       "inferred_model": 1044,
       "listing_identifiers": 21,
-      "matching_projection": 705,
+      "matching_projection": 708,
       "model_repeats_kit_specs": 145,
       "model_repeats_specs": 23,
       "part_number_label": 81,
@@ -1485880,7 +1485880,7 @@
         "category": "cpu",
         "field": "generation",
         "disposition": "audit_only",
-        "count": 5
+        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1485894,7 +1485894,7 @@
         "category": "cpu",
         "field": "generation",
         "disposition": "fixed",
-        "count": 13
+        "count": 10
       },
       {
         "kind": "spec_conflict",
@@ -1487344,7 +1487344,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T22:49:42.241666+00:00",
+      "previous_generated_at": "2026-12-10T22:52:43.696027+00:00",
       "families": [
         {
           "category": "case",
