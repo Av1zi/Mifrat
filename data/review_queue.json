@@ -89,17 +89,6 @@
   },
   {
     "score": 92,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000514",
-    "listing_b": "tms:100-000000589",
-    "title_a": "AMD Ryzen 9 7950X AM5 Tray",
-    "title_b": "AMD Ryzen 9 7900X AM5 Tray",
-    "match_text_a": "100-000000514 AMD Ryzen 9 7950X AM5 Tray",
-    "match_text_b": "100-000000589 AMD Ryzen 9 7900X AM5 Tray"
-  },
-  {
-    "score": 92,
     "category": "gpu",
     "brand": "XFX",
     "listing_a": "1pc:221526",
@@ -157,67 +146,12 @@
     "score": 90,
     "category": "cpu",
     "brand": "AMD",
-    "listing_a": "1pc:187970",
-    "listing_b": "tms:100-000000514",
-    "title_a": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-    "title_b": "AMD Ryzen 9 7950X AM5 Tray",
-    "match_text_a": "100-000000719 AMD Ryzen 9 9950X3D AM5 Tray",
-    "match_text_b": "100-000000514 AMD Ryzen 9 7950X AM5 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:223610",
-    "listing_b": "tms:100-000000158",
-    "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-    "title_b": "AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-    "match_text_b": "100-000000158 AMD Ryzen 5 3500X AM4 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
     "listing_a": "1pc:223610",
     "listing_b": "tms:100-000001504",
     "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
     "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
     "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray 100-000001905",
     "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000158",
-    "listing_b": "tms:100-000001905",
-    "title_a": "AMD Ryzen 5 3500X AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
-    "match_text_a": "100-000000158 AMD Ryzen 5 3500X AM4 Tray",
-    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000514",
-    "listing_b": "tms:100-000000719",
-    "title_a": "AMD Ryzen 9 7950X AM5 Tray",
-    "title_b": "AMD Ryzen 9 9950X3D AM5 Tray",
-    "match_text_a": "100-000000514 AMD Ryzen 9 7950X AM5 Tray",
-    "match_text_b": "100-000000719 AMD Ryzen 9 9950X3D AM5 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000514",
-    "listing_b": "tms:100-000001277",
-    "title_a": "AMD Ryzen 9 7950X AM5 Tray",
-    "title_b": "AMD Ryzen 9 9950X AM5 Tray",
-    "match_text_a": "100-000000514 AMD Ryzen 9 7950X AM5 Tray",
-    "match_text_b": "100-000001277 AMD Ryzen 9 9950X AM5 Tray"
   },
   {
     "score": 90,
@@ -3197,29 +3131,6 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:501-base-dx-pure-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:BGW76",
-        "vendor": "tms",
-        "vendor_sku": "BGW76",
-        "title": "מארז מחשב be quiet! PURE BASE 501 DX Black",
-        "price": null
-      },
-      {
-        "listing_key": "yahav:11097",
-        "vendor": "yahav",
-        "vendor_sku": "BGW76",
-        "title": "מארז חברת Be Quiet דגם Pure Base 501 DX Black 3X140MM Black Fans Included BGW76 שחור",
-        "price": 495
-      }
-    ],
-    "model_code": "501-base-dx-pure"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
     "product_id": "model:case:501-base-dx-pure-white",
     "vendor": "",
     "offers": [
@@ -5641,40 +5552,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:CO-9051063-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9051063-WW",
-        "title": "מאוורר Corsair iCUE LINK RX140 II RGB PWM שחור",
-        "price": 147
-      }
-    ],
-    "model_code": "icue-ii-link-pwm-rx140",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:CO-9051064-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9051064-WW",
-        "title": "מאוורר Corsair iCUE LINK RX140 II RGB PWM לבן",
-        "price": 147
-      }
-    ],
-    "model_code": "icue-ii-link-pwm-rx140",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black",
     "vendor": "",
     "offers": [
@@ -5750,7 +5627,7 @@
   {
     "kind": "variant_conflict",
     "category": "cooler_air",
-    "product_id": "model:cooler_air:212-coolermaster-hyper-160mm-120mm-black",
+    "product_id": "model:cooler_air:212-hyper-160mm-120mm-black",
     "vendor": "",
     "offers": [
       {
@@ -5768,7 +5645,7 @@
         "price": 85
       }
     ],
-    "model_code": "212-coolermaster-hyper",
+    "model_code": "212-hyper",
     "manufacturer_pn": [
       "RR212A18PCA1"
     ]
@@ -5776,7 +5653,7 @@
   {
     "kind": "variant_conflict",
     "category": "cooler_air",
-    "product_id": "model:cooler_air:212-coolermaster-hyper-120mm-black",
+    "product_id": "model:cooler_air:212-hyper-120mm-black",
     "vendor": "",
     "offers": [
       {
@@ -5787,7 +5664,7 @@
         "price": 230
       }
     ],
-    "model_code": "212-coolermaster-hyper",
+    "model_code": "212-hyper",
     "manufacturer_pn": []
   },
   {
@@ -7537,49 +7414,6 @@
       }
     ],
     "model_code": "7600-8g-f-rx-v2"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:205726",
-        "vendor": "1pc",
-        "vendor_sku": "5600J4040C16GX2-TZ5S",
-        "title": "זיכרון G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 כסוף",
-        "price": 2211
-      },
-      {
-        "listing_key": "tms:5600J4040C16GX2-TZ5S",
-        "vendor": "tms",
-        "vendor_sku": "5600J4040C16GX2-TZ5S",
-        "title": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
-        "price": 2154
-      }
-    ],
-    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
-    "manufacturer_pn": [
-      "5600J4040C16GX2TZ5S"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:5600J4040C16GX2-TZ5RS",
-        "vendor": "tms",
-        "vendor_sku": "5600J4040C16GX2-TZ5RS",
-        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
-        "price": 1774
-      }
-    ],
-    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
-    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -11147,7 +10981,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:270k-tray",
+    "product_id": "model:cpu:270kplus-tray",
     "vendor": "1pc",
     "offers": [
       {
@@ -11165,7 +10999,7 @@
         "price": 1695
       }
     ],
-    "model_code": "270k",
+    "model_code": "270kplus",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -11358,38 +11192,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:250k-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:161236",
-        "vendor": "ivory",
-        "vendor_sku": "ULTRA-5-250K",
-        "title": "מעבד Intel Core Ultra 5 250K Plus 30M Cache, up to 5.30GHz Tray",
-        "price": 1020
-      },
-      {
-        "listing_key": "ivory:161239",
-        "vendor": "ivory",
-        "vendor_sku": "ULTRA-5-250KB",
-        "title": "מעבד Intel Core Ultra 5 250K Plus 30M Cache, up to 5.30GHz Box",
-        "price": 1070
-      }
-    ],
-    "model_code": "250k",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:250kf-tray",
+    "product_id": "model:cpu:250kfplus-tray",
     "vendor": "ivory",
     "offers": [
       {
@@ -11407,7 +11210,38 @@
         "price": 970
       }
     ],
-    "model_code": "250kf",
+    "model_code": "250kfplus",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:250kplus-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:161236",
+        "vendor": "ivory",
+        "vendor_sku": "ULTRA-5-250K",
+        "title": "מעבד Intel Core Ultra 5 250K Plus 30M Cache, up to 5.30GHz Tray",
+        "price": 1020
+      },
+      {
+        "listing_key": "ivory:161239",
+        "vendor": "ivory",
+        "vendor_sku": "ULTRA-5-250KB",
+        "title": "מעבד Intel Core Ultra 5 250K Plus 30M Cache, up to 5.30GHz Box",
+        "price": 1070
+      }
+    ],
+    "model_code": "250kplus",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -11637,7 +11471,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:270k",
+    "product_id": "model:cpu:270kplus",
     "vendor": "tms",
     "offers": [
       {
@@ -11655,7 +11489,7 @@
         "price": 1553
       }
     ],
-    "model_code": "270k",
+    "model_code": "270kplus",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -12102,7 +11936,7 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:270k",
+    "product_id": "model:cpu:270kplus",
     "vendor": "yahav",
     "offers": [
       {
@@ -12120,7 +11954,7 @@
         "price": 1390
       }
     ],
-    "model_code": "270k",
+    "model_code": "270kplus",
     "resolved": false,
     "reason": "different manufacturer part numbers",
     "auto_resolved": true,
@@ -13921,138 +13755,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221429",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 652
-      },
-      {
-        "listing_key": "tms:12RSLIND1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 583
-      },
-      {
-        "listing_key": "yahav:11695",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 580
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221425",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
-        "price": 261
-      },
-      {
-        "listing_key": "tms:12RSLIND1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
-        "price": 233
-      },
-      {
-        "listing_key": "yahav:11688",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 235
-      }
-    ],
-    "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221426",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 270
-      },
-      {
-        "listing_key": "tms:12RSLIND1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 244
-      },
-      {
-        "listing_key": "yahav:11689",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 245
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221430",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 610
-      },
-      {
-        "listing_key": "tms:12RSLIND1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 599
-      },
-      {
-        "listing_key": "yahav:11697",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 590
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -14185,6 +13887,138 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221429",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+        "price": 652
+      },
+      {
+        "listing_key": "tms:12RSLIND1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+        "price": 583
+      },
+      {
+        "listing_key": "yahav:11695",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 580
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221425",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
+        "price": 261
+      },
+      {
+        "listing_key": "tms:12RSLIND1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
+        "price": 233
+      },
+      {
+        "listing_key": "yahav:11688",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 235
+      }
+    ],
+    "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221426",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+        "price": 270
+      },
+      {
+        "listing_key": "tms:12RSLIND1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+        "price": 244
+      },
+      {
+        "listing_key": "yahav:11689",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 245
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221430",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+        "price": 610
+      },
+      {
+        "listing_key": "tms:12RSLIND1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+        "price": 599
+      },
+      {
+        "listing_key": "yahav:11697",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 590
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -14284,72 +14118,6 @@
     "model_code": "120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni",
     "manufacturer_pn": [
       "12RTLLCD1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208029",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
-        "price": 216
-      },
-      {
-        "listing_key": "tms:12SLIN1W1B",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
-        "price": 136
-      },
-      {
-        "listing_key": "yahav:10987",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
-        "price": 130
-      }
-    ],
-    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208007",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
-        "price": 419
-      },
-      {
-        "listing_key": "tms:12SLIN1W3B",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
-        "price": 422
-      },
-      {
-        "listing_key": "yahav:10993",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 410
-      }
-    ],
-    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W3B"
     ]
   },
   {
@@ -16396,51 +16164,6 @@
     "model_code": "b760m-gaming-wifi",
     "manufacturer_pn": [
       "GB760MGPWIFIDDR4"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b850-gaming-max-w-wifi-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:135084",
-        "vendor": "ivory",
-        "vendor_sku": "90MB1M10-M0EAY0",
-        "title": "לוח אם ASUS B850 MAX GAMING WIFI W DDR5 ATX AM5 AMD - לבן",
-        "price": 1050
-      },
-      {
-        "listing_key": "tms:90MB1M10-M0EAY0",
-        "vendor": "tms",
-        "vendor_sku": "90MB1M10-M0EAY0",
-        "title": "Asus B850 MAX GAMING WiFi W",
-        "price": 1144
-      }
-    ],
-    "model_code": "b850-gaming-max-w-wifi",
-    "manufacturer_pn": [
-      "90MB1M10M0EAY0"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b850-gaming-max-wifi-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:90MB1PR0-M0EAY0",
-        "vendor": "tms",
-        "vendor_sku": "90MB1PR0-M0EAY0",
-        "title": "Asus B850 MAX GAMING WiFi",
-        "price": null
-      }
-    ],
-    "model_code": "b850-gaming-max-wifi",
-    "manufacturer_pn": [
-      "90MB1PR0M0EAY0"
     ]
   },
   {

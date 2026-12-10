@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T19:45:48.776574+00:00",
+  "generated_at": "2026-12-10T22:52:43.696027+00:00",
   "gaps": [
     {
       "category": "case",
@@ -88,7 +88,7 @@
       "products": [
         "manual:case-fan:1pc-172710-ksp-360488",
         "manual:case-fan:ksp-453184-tms-co-9051027-ww",
-        "model:case_fan:120-1in1-1st-b-fan-player-pwm-x-xf7-120mm-black"
+        "model:case_fan:120-1in1-b-fan-pwm-x-xf7-120mm-black"
       ]
     },
     {
@@ -99,16 +99,6 @@
         "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b860-gaming-rog-strix-wifi-atx"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "הספק תרמי מירבי",
-      "count": 24,
-      "products": [
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
-        "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
       ]
     },
     {
@@ -129,6 +119,16 @@
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
         "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "הספק תרמי מירבי",
+      "count": 23,
+      "products": [
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
+        "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
       ]
     },
     {
@@ -406,7 +406,7 @@
       "label": "כרטיס גרפי",
       "count": 14,
       "products": [
-        "model:motherboard:7945hx-9-bd790i-itx-mini-minisforum-motherboard-ryzen-miniitx",
+        "model:motherboard:7945hx-9-bd790i-itx-mini-motherboard-ryzen-miniitx",
         "model:motherboard:90mb1500-a520m-k-m0eay0-prime-microatx",
         "model:motherboard:a-a520m-prime-microatx"
       ]
@@ -592,6 +592,16 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "יבואן",
+      "count": 13,
+      "products": [
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
+        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "SATA III",
       "count": 13,
@@ -716,9 +726,9 @@
       "label": "מק\"ט בינ\"ל",
       "count": 12,
       "products": [
-        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-cl40-black-sodimm",
-        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
-        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm"
+        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-black-sodimm",
+        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-sodimm",
+        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-sodimm"
       ]
     },
     {
@@ -867,8 +877,8 @@
       "count": 11,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm"
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
       ]
     },
     {
@@ -876,9 +886,9 @@
       "label": "טמפרטורת עבודה",
       "count": 11,
       "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl48-rgb-white-dimm"
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
       ]
     },
     {
@@ -886,9 +896,9 @@
       "label": "יחידת תפקוד",
       "count": 11,
       "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-cl30-rgb-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl30-rgb-white-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-cl48-rgb-white-dimm"
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
       ]
     },
     {
@@ -1053,6 +1063,16 @@
     },
     {
       "category": "motherboard",
+      "label": "TPM-HEADER",
+      "count": 10,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "HD 7.1",
       "count": 10,
       "products": [
@@ -1174,16 +1194,6 @@
     {
       "category": "motherboard",
       "label": "קירור",
-      "count": 9,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "TPM-HEADER",
       "count": 9,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
@@ -1342,6 +1352,36 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "סוג מודול הזיכרון",
+      "count": 8,
+      "products": [
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
+        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תמיכה ב-ECC",
+      "count": 8,
+      "products": [
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
+        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "זמן השהיה (CL)",
+      "count": 8,
+      "products": [
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
+        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "רוחב",
       "count": 8,
@@ -1422,6 +1462,16 @@
       ]
     },
     {
+      "category": "case_fan",
+      "label": "יבואן",
+      "count": 7,
+      "products": [
+        "model:case_fan:12-3-dynamic-120mm-rgb-black",
+        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
+        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
+      ]
+    },
+    {
       "category": "cooler_air",
       "label": "יבואן",
       "count": 7,
@@ -1446,9 +1496,9 @@
       "label": "DRAM spec/VCC",
       "count": 7,
       "products": [
-        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-cl40-black-sodimm",
-        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-cl22-sodimm",
-        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-cl22-sodimm"
+        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-black-sodimm",
+        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-sodimm",
+        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-sodimm"
       ]
     },
     {
@@ -1633,16 +1683,6 @@
     },
     {
       "category": "case_fan",
-      "label": "יבואן",
-      "count": 6,
-      "products": [
-        "model:case_fan:12-3-dynamic-120mm-rgb-black",
-        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
-        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
-      ]
-    },
-    {
-      "category": "case_fan",
       "label": "זרימת אוויר",
       "count": 6,
       "products": [
@@ -1667,18 +1707,18 @@
       "count": 6,
       "products": [
         "model:cpu:245kf-tray",
-        "model:cpu:250k-tray",
+        "model:cpu:250kplus-tray",
         "model:cpu:265k-tray"
       ]
     },
     {
-      "category": "memory",
+      "category": "gpu",
       "label": "יבואן",
       "count": 6,
       "products": [
-        "model:memory:0-3-5600-beast-cl36-expo-fury-xmp-16gb-x1-5600mhz-cl36-rgb-black",
-        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
-        "model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22"
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb",
+        "model:gpu:24g-4000-blackwell-pro-rtx-24gb"
       ]
     },
     {
@@ -2286,8 +2326,8 @@
       "label": "מפרט סוג האחריות",
       "count": 4,
       "products": [
-        "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-cl32-rgb-black-dimm",
-        "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-cl22-dimm",
+        "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm",
+        "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-dimm",
         "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm"
       ]
     },
@@ -2346,7 +2386,7 @@
       "label": "מעבד גרפי",
       "count": 4,
       "products": [
-        "model:motherboard:16c-8945hx-9-bd895i-minisforum-ryzen-se-miniitx",
+        "model:motherboard:16c-8945hx-9-bd895i-ryzen-se-miniitx",
         "model:motherboard:aorus-elite-ice-wifi7-x870",
         "model:motherboard:ax-d-z790-atx"
       ]
@@ -3028,7 +3068,7 @@
       "products": [
         "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
         "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
-        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm"
+        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-sodimm"
       ]
     },
     {
@@ -4032,7 +4072,7 @@
       "label": "Spec / Specifications / Processor series (CPU)",
       "count": 2,
       "products": [
-        "model:cpu:270k",
+        "model:cpu:270kplus",
         "model:cpu:ryzen59600x-tray"
       ]
     },
@@ -4393,7 +4433,7 @@
       "count": 2,
       "products": [
         "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
-        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm"
+        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-sodimm"
       ]
     },
     {
@@ -4402,7 +4442,7 @@
       "count": 2,
       "products": [
         "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
-        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm"
+        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-sodimm"
       ]
     },
     {
@@ -4410,8 +4450,8 @@
       "label": "מתח VDD",
       "count": 2,
       "products": [
-        "model:memory:adds1600w8g11-dimm-s-so-8gb-x1-1600mhz-cl11-sodimm",
-        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-cl11-dimm"
+        "model:memory:adds1600w8g11-dimm-s-so-8gb-x1-1600mhz-sodimm",
+        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
       ]
     },
     {
@@ -4428,7 +4468,7 @@
       "label": "PCI-E x8",
       "count": 2,
       "products": [
-        "model:motherboard:2l2t-asrockrack-turind8-ssiceb",
+        "model:motherboard:2l2t-turind8-ssiceb",
         "model:motherboard:o-x10dai-eatx"
       ]
     },
@@ -5406,6 +5446,15 @@
     },
     {
       "category": "storage",
+      "label": "יבואן",
+      "count": 2,
+      "products": [
+        "model:storage:0x4-pcie3-256gb-nvme-m22280",
+        "model:storage:2-256gb-5-sata3-ssd-256gb-25"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "קירור",
       "count": 2,
       "products": [
@@ -6272,7 +6321,7 @@
       "label": "Spec / Interface Connectivity",
       "count": 1,
       "products": [
-        "model:cpu:270k"
+        "model:cpu:270kplus"
       ]
     },
     {
@@ -6390,14 +6439,6 @@
     {
       "category": "gpu",
       "label": "Fan diameter",
-      "count": 1,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "יבואן",
       "count": 1,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
@@ -7216,7 +7257,7 @@
       "label": "קצב רענון",
       "count": 1,
       "products": [
-        "model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46"
+        "model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46-no"
       ]
     },
     {
@@ -7272,7 +7313,7 @@
       "label": "Component for",
       "count": 1,
       "products": [
-        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-cl40-sodimm"
+        "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-sodimm"
       ]
     },
     {
@@ -7288,7 +7329,7 @@
       "label": "מארז",
       "count": 1,
       "products": [
-        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-cl11-dimm"
+        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
       ]
     },
     {
@@ -7296,7 +7337,7 @@
       "label": "אספקת חשמל",
       "count": 1,
       "products": [
-        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-cl11-dimm"
+        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
       ]
     },
     {
@@ -7304,7 +7345,7 @@
       "label": "תקן",
       "count": 1,
       "products": [
-        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-cl11-dimm"
+        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
       ]
     },
     {
