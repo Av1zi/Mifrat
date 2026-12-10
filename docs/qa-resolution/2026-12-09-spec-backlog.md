@@ -923,6 +923,7 @@ records the served verification.
 | `4b1e4ed0` (CI) | Bot catalog for `0bf779d1` (batch 28), verified on origin | 148 | 145 | 165 |
 | local replay | Lighting presence, fan performance, chip-facet manufacturer, socket-only cpu_support, DirectX levels, airflow units, plus 96 maker pins (batch 29; 100 spec cases closed, zero new pairs) | 48 | 48 | 65 |
 | local replay | Motherboard colour subset/white-silver rule, 37 maker/colourway-SKU pins, 3 title-proven packaging dismissals (batch 30; 46 pairs closed, zero new) | 5 | 5 | 19 |
+| `0b1cf571` (CI) | Bot catalog for `27c1e591` (batch 30), verified on origin (`open_total` 19 = 5 spec + 14 packaging; under-50 target met) | 5 | 5 | 19 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
@@ -962,9 +963,9 @@ stayed dismissed on the rebuilt evidence, both Lian Li 167 mm clearance
 decisions resolved, and no core gap or pending split candidate remained.
 Normalize-and-deploy passed with 57 checks, one ledger warning and no blockers.
 
-The under-50 target is met by the batch-30 local replay (19 open: 5 spec
-comparisons, 14 packaging conflicts), subject to the served verification
-recorded in the CI row. The remaining packaging conflicts are weak-basis
+The under-50 target is met: the batch-30 replay and the served bot catalog
+`0b1cf571` both show 19 open (5 spec comparisons, 14 packaging conflicts),
+verified on origin. The remaining packaging conflicts are weak-basis
 Xeon/EPYC singles (no packaging stated, Box by default, or title beats
 attribute), and retailer C-codes cannot establish what the customer
 receives. For example, `1pc:218804` prints 16 GB and 1×64 GB on the same
