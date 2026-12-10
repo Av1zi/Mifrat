@@ -660,6 +660,52 @@ routinely carry predecessor-board values:
   STRIX X870E-H is X870E, STRIX X670E-I and PRIME X670E-PRO are X670E
   (not X670).
 
+### Onboard video, storage kinds, USB facets, memory speeds and SATA totals
+
+Four parser rules, each with crossing-claim guards in
+`scripts/check_qa_automation.py`, plus maker-page pins:
+
+- Video annotations: parenthetical resolutions after a connector
+  ("1× HDMI 2.1 (4K 60Hz)", "1× VGA (up to 2048x1536/50Hz)") no longer void
+  kind/count parsing (alt-mode parentheticals are kept). The MSI B840M-PRO
+  detailed list and the plain "HDMI | VGA" facet pair now compare by kind
+  and count; a doubled count still conflicts.
+- USB facets: ® marks are stripped, a bare "USB x1" makes no speed or
+  connector claim, and rear-panel prose segments ("HDMI / USB Type-C",
+  "HDMI and USB Type-C.") contribute only their USB segments. A Gen2
+  Type-A claim against a USB 2.0/Type-C-only list still conflicts.
+- Board storage lists match existentially: most-constrained entries pair
+  first (exact matches ahead of loose ones), form-bearing entries prefer
+  form matches, and "(3)" slot-count annotations are stripped. Decomposed
+  vocabularies ("M.2", "NVMe", "PCI Express 4.0") therefore cover the
+  generic "M.2 PCIe", and generation-split rows ("M.2 PCIe 5.0 (3)",
+  "M.2 PCIe 4.0 (3)") cover it too. "M.2 SATA" against "M.2 PCIe" still
+  conflicts.
+- Memory-speed ladders are partial claims: vendor filters sample the
+  maker's ladder, so lists sharing a speed — or where one side names only
+  a generation ("DDR5") — are compatible. Disjoint numeric ladders stay
+  open.
+
+Pins from maker pages, where the kept list itself was incomplete or a
+rival carried a generic facet:
+
+- Onboard video: B850I AORUS PRO is HDMI-only (Gigabyte manual, Onboard
+  Graphics); Z890 AORUS MASTER carries 2× Thunderbolt 4 video outputs plus
+  its front HDMI (Gigabyte onboard-graphics section); Supermicro
+  M12SWA-TF video is the board VGA driven by its ASPEED AST2600 BMC
+  (Supermicro feature list); both PRIME X870-P variants list 1× HDMI plus
+  2× USB4 Type-C display outputs (ASUS Graphics sections).
+- Storage kinds: B650 EAGLE AX (3× M.2 PCIe + 4× SATA 6Gb/s) and Maxsun
+  Challenger H810ITX WIFI (2× M.2 PCIe 4.0 + 4× SATA 6Gb/s) both publish
+  M.2 PCIe and SATA; the kept lists omitted SATA or carried a rear-I/O
+  "PCI-E Card" fragment instead.
+- Memory speeds: MSI's B550M PRO-VDH ladder ends at 4400 (manual: A-XMP OC
+  up to 4400+); the kept sample stopped at 4266, so the pin appends 4400.
+- SATA totals: B760M D3HP DDR4 = 4× SATA 6Gb/s (Gigabyte), STRIX X670E-I =
+  2 (on the ROG FPS-II card, ASUS), ASRock H81M-VS = 2× SATA3 + 2× SATA2
+  (ASRock H81M manuals), AFOX IB75-MA5 = 1× SATA3 + 3× SATA2 (AFOX spec
+  table). The dropped rivals counted one speed class as the total.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -715,6 +761,7 @@ routinely carry predecessor-board values:
 | local replay | Packaging weak-basis dismissals on listing evidence (explicit Tray titles, used/pull titles, title-verified retailer T-suffix codes) | 240 | 237 | 257 |
 | `1b5c5457` (CI) | Bot catalog for `7ad8d1ec` (batch 25), verified on origin | 240 | 237 | 257 |
 | local replay | Motherboard M.2/DIMM/PCIe slot counts and chipsets pinned from maker pages (24 pins, 20 boards) | 217 | 214 | 234 |
+| local replay | Onboard-video/storage/USB/memory-speed/SATA parser rules plus maker pins (batch 27; 25 pairs closed, zero new) | 192 | 189 | 209 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

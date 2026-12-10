@@ -51,7 +51,11 @@ def video_port_kinds(text: str, *, presence_only: bool = False) -> set[str]:
     """Compare connector kinds; only a designated presence list may omit quantities."""
     kinds: set[str] = set()
     for token in text.split("|"):
-        token = token.strip()
+        token = token.strip().replace("®", "").replace("™", "")
+        if "alt" not in token.casefold():
+            # Resolution/version annotations ("1x HDMI 2.1 (4K 60Hz)") are
+            # not part of the connector kind (mirrors video_port_counts).
+            token = " ".join(re.sub(r"\([^)]*\)", " ", token).split())
         if not token:
             continue
         match = _VIDEO.fullmatch(token)
@@ -75,9 +79,15 @@ def video_port_counts(text: str) -> dict[str, int | None] | None:
     """Per-kind explicit counts (None when a token states no count)."""
     counts: dict[str, int | None] = {}
     for token in re.split(r"[|,]", text):
-        token = token.strip()
+        token = token.strip().replace("®", "").replace("™", "")
         if not token:
             continue
+        if "alt" not in token.casefold():
+            # Resolution/version annotations ("1x HDMI 2.1 (4K 60Hz)") ride
+            # along with the connector; they are not part of the count claim.
+            token = " ".join(re.sub(r"\([^)]*\)", " ", token).split())
+            if not token:
+                continue
         if "thunderbolt" in token.casefold():
             match = re.match(r"(\d+)\s*x\s*", token, re.I)
             counts["usb-c"] = int(match[1]) if match else None
@@ -293,29 +303,49 @@ def board_storage_subset(left, right) -> bool:
     def norm(value) -> str:
         return " ".join(str(value).casefold().split())
 
-    small_links = [_storage_link(token) if isinstance(token, str) else None for token in small]
-    large_links = [_storage_link(token) if isinstance(token, str) else None for token in large]
-    used: set[int] = set()
+    def link(token):
+        if not isinstance(token, str):
+            return None
+        # Board feature lists annotate slot counts in parentheses
+        # ("M.2 PCIe 5.0 (3)"); the count is not part of the interface claim.
+        return _storage_link(re.sub(r"\s*\(\d+\)\s*$", "", token))
+
+    small_links = [link(token) for token in small]
+    large_links = [link(token) for token in large]
+    candidates: list[list[tuple[tuple[int, int, int], int]]] = []
     for index, source in enumerate(small_links):
-        scored: list[tuple[int, int]] = []
+        options: list[tuple[tuple[int, int, int], int]] = []
         for target_index, target in enumerate(large_links):
-            if target_index in used:
-                continue
             if norm(small[index]) == norm(large[target_index]):
-                scored.append((99, target_index))
+                options.append(((99, 1, 1), target_index))
                 continue
             if source is None or target is None:
                 continue
             shared = source.keys() & target.keys()
             if shared & {"bus", "form"} and all(source[key] == target[key] for key in shared):
-                scored.append((len(shared), target_index))
-        if not scored:
+                # A form-bearing entry ("M.2 PCIe") pairs with the large
+                # list's form entry ("M.2") ahead of its bus-only entries
+                # ("NVMe", "PCI Express 4.0") when it must choose.
+                options.append(((len(shared), 1 if "form" in shared else 0, 0), target_index))
+        if not options:
             return False
-        best = max(score for score, _ in scored)
-        winners = [target_index for score, target_index in scored if score == best]
-        if len(winners) != 1:
+        candidates.append(options)
+    # Existential matching: each small entry needs one unused compatible
+    # large entry. Resolve the most constrained entries first (exact matches
+    # ahead of loose ones) instead of failing on a tie between large entries
+    # that both satisfy the small entry ("M.2 PCIe" against separate Gen4
+    # and Gen5 M.2 rows).
+    def _priority(options):
+        best = max(score for score, _ in options)
+        return (len(options), tuple(-part for part in best))
+
+    used: set[int] = set()
+    for options in sorted(candidates, key=_priority):
+        free = [(score, index) for score, index in options if index not in used]
+        if not free:
             return False
-        used.add(winners[0])
+        best = max(score for score, _ in free)
+        used.add(min(index for score, index in free if score == best))
     return True
 
 
@@ -358,26 +388,41 @@ def _usb_facet_list(value) -> list[tuple] | None:
     for token in tokens:
         if not isinstance(token, str):
             return None
-        text = token.strip().casefold()
+        text = (token.strip().casefold().replace("®", "").replace("™", "")
+                .rstrip(".").strip())
         if not text or re.fullmatch(r"usb(?:\s*x\d+)?", text):
+            # A bare "USB x1" states a count with no speed or connector; it
+            # is a no-claim token, not evidence against a fuller list.
             continue
-        if "usb" not in text and re.fullmatch(r"(?:earphone|headphone|microphone|mic|audio)[\w /-]*", text):
+        if "usb" not in text and "thunderbolt" not in text and re.fullmatch(
+                r"(?:earphone|headphone|microphone|mic|audio)[\w /-]*", text):
             continue
-        if "thunderbolt" in text:
-            facets.append((None, "c", {40.0}, "4" if "4" in text else None))
-            continue
-        bare = re.fullmatch(r"usb\s*(5|10|20|40|80)", text)
-        if bare:
-            facets.append((None, None, {float(bare[1])}, None))
-            continue
-        facet = _usb_facet(re.sub(r"\(\s*\d+(?:\.\d+)?\s*gbps\s*\)", "", text, flags=re.I))
-        if facet is None:
+        # Rear-panel prose may bundle neighbours with the USB facet
+        # ("HDMI / USB Type-C", "HDMI and USB Type-C."); keep only the
+        # segments that actually claim a USB port.
+        segments = [segment.strip() for segment in re.split(r"\s+and\s+|/", text)]
+        usb_segments = [segment for segment in segments
+                        if "usb" in segment or "thunderbolt" in segment]
+        if not usb_segments:
             return None
-        count, connector, rates, version = facet
-        if version == "4" and connector is None:
-            connector = "c"
-        facets.append((count, connector, rates, version))
-    return facets or None
+        for segment in usb_segments:
+            if "thunderbolt" in segment:
+                facets.append((None, "c", {40.0}, "4" if "4" in segment else None))
+                continue
+            bare = re.fullmatch(r"usb\s*(5|10|20|40|80)", segment)
+            if bare:
+                facets.append((None, None, {float(bare[1])}, None))
+                continue
+            facet = _usb_facet(re.sub(r"\(\s*\d+(?:\.\d+)?\s*gbps\s*\)", "", segment, flags=re.I))
+            if facet is None:
+                return None
+            count, connector, rates, version = facet
+            if version == "4" and connector is None:
+                connector = "c"
+            facets.append((count, connector, rates, version))
+    # An empty list means every token was a no-claim token (bare USB or
+    # audio); None means a real USB claim could not be read at all.
+    return facets
 
 
 def _usb_facet_matches(wanted: tuple, available: tuple) -> bool:
@@ -393,8 +438,11 @@ def usb_facets_compatible(left, right) -> bool:
     """One list may state only part of the other's ports (a summary beside a
     full rear-panel list); crossing speed or connector claims still conflict."""
     first, second = _usb_facet_list(left), _usb_facet_list(right)
-    if not first or not second:
+    if first is None or second is None:
         return False
+    if not first or not second:
+        # One side claims only bare USB counts: nothing crosses.
+        return True
     return (all(any(_usb_facet_matches(wanted, facet) for facet in second) for wanted in first)
             or all(any(_usb_facet_matches(wanted, facet) for facet in first) for wanted in second))
 

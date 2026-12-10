@@ -1202,6 +1202,76 @@ class QaPreventionTests(unittest.TestCase):
                 "source": "vendor:detail", "listing_key": "1pc:3"}
         self.assertIsNone(board_report(gen1, gen2, "usb_ports"))
 
+        # Resolution annotations ride along with an onboard-video connector;
+        # stripping them leaves the same counted kinds as the plain list.
+        annotated = {"value": "1× HDMI 2.1 (4K 60Hz), 1× VGA (up to 2048x1536/50Hz)",
+                     "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                     "listing_key": "msi:1", "evidence": {"metric": "video_ports"}}
+        plain = {"value": "HDMI | VGA", "tier": "vendor", "rank": 1,
+                 "source": "vendor:detail", "listing_key": "tms:4",
+                 "evidence": {"metric": "video_ports"}}
+        self.assertEqual(board_report(annotated, plain), "compatible_video_scope")
+        doubled = {**plain, "value": "2 x HDMI"}
+        hdmi_one = {**detail, "value": "1 x HDMI"}
+        self.assertIsNone(board_report(hdmi_one, doubled))
+        # The same annotated list also scopes an Ivory cut-label facet pair.
+        ivory_plain = {"value": "HDMI | VGA", "tier": "vendor", "rank": 1,
+                       "source": "ivory:cut-label", "listing_key": "ivory:9"}
+        maker_annotated = {**annotated, "source": "manufacturer:msi"}
+        self.assertEqual(board_report(maker_annotated, ivory_plain), "compatible_filter")
+
+        # Registered marks, bare "USB x1" counts and video neighbours in
+        # rear-panel prose carry no crossing USB claim.
+        registered = {"value": "USB Type-C®, USB 3.2 Gen 1, USB 3.2 Gen 2, USB 2.0",
+                      "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                      "listing_key": "tms:5"}
+        self.assertEqual(board_report(usb_kept, registered, "usb_ports"), "compatible_usb")
+        bare_usb = {"value": "USB x1", "tier": "vendor", "rank": 1,
+                    "source": "vendor:detail", "listing_key": "tms:6"}
+        self.assertEqual(board_report(usb_kept, bare_usb, "usb_ports"), "compatible_usb")
+        prose = {"value": "HDMI / USB Type-C", "tier": "vendor", "rank": 1,
+                 "source": "vendor:detail", "listing_key": "tms:7"}
+        self.assertEqual(board_report(usb_kept, prose, "usb_ports"), "compatible_usb")
+        prose_crossing = {"value": "HDMI / USB 3.2 Gen 2 Type-A", "tier": "vendor",
+                          "rank": 1, "source": "vendor:detail", "listing_key": "tms:8"}
+        usb_slow = {"value": "USB 2.0 | USB Type-C", "tier": "vendor", "rank": 1,
+                    "source": "vendor:detail", "listing_key": "1pc:4"}
+        self.assertIsNone(board_report(usb_slow, prose_crossing, "usb_ports"))
+
+        # Decomposed storage vocabularies ("M.2", "NVMe", "PCI Express 4.0")
+        # and generation-split M.2 rows still cover the generic pair.
+        decomposed = {"value": ["M.2", "NVMe", "PCI Express 3.0", "PCI Express 4.0", "SATA"],
+                      "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                      "listing_key": "gigabyte:1"}
+        generic = {"value": ["M.2 PCIe", "SATA3"], "tier": "vendor", "rank": 1,
+                   "source": "vendor:detail", "listing_key": "tms:9"}
+        self.assertEqual(board_report(decomposed, generic, "storage_interface"),
+                         "compatible_storage")
+        split_rows = {"value": ["PCIe 5.0 x16 (1)", "M.2 PCIe 5.0 (3)",
+                                 "M.2 PCIe 4.0 (3)", "SATA 6Gb/s (4)"],
+                      "tier": "vendor", "rank": 1, "source": "vendor:detail",
+                      "listing_key": "asus:2"}
+        self.assertEqual(board_report(split_rows, generic, "storage_interface"),
+                         "compatible_storage")
+        sata_mode = {"value": ["M.2 SATA", "SATA3"], "tier": "vendor", "rank": 1,
+                     "source": "vendor:detail", "listing_key": "tms:10"}
+        self.assertIsNone(board_report(generic, sata_mode, "storage_interface"))
+
+        # Filter-sampled speed ladders share a rung; a disjoint ladder is a
+        # genuine fight, and a generation-only entry names no speed.
+        ladder = {"value": ["9000", "8000", "7000"], "tier": "vendor", "rank": 1,
+                  "source": "vendor:detail", "listing_key": "asus:3"}
+        rung = {"value": ["8000"], "tier": "vendor", "rank": 1,
+                "source": "vendor:detail", "listing_key": "tms:11"}
+        self.assertEqual(board_report(ladder, rung, "memory_speeds"), "compatible_speeds")
+        generation_only = {"value": ["DDR5"], "tier": "vendor", "rank": 1,
+                           "source": "vendor:detail", "listing_key": "tms:12"}
+        self.assertEqual(board_report(ladder, generation_only, "memory_speeds"),
+                         "compatible_speeds")
+        low_ladder = {"value": ["4800", "5600"], "tier": "vendor", "rank": 1,
+                      "source": "vendor:detail", "listing_key": "1pc:5"}
+        self.assertIsNone(board_report(low_ladder, rung, "memory_speeds"))
+
         reference = {"value": "Micro-ATX", "tier": "reference", "rank": 0,
                      "source": "reference:pcpartdb"}
         title = {"value": "ATX", "tier": "title", "rank": 2, "source": "title"}

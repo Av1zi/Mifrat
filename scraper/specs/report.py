@@ -389,6 +389,21 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         if kept_roles and dropped_roles and (kept_roles <= dropped_roles
                                              or dropped_roles <= kept_roles):
             return "compatible_case_roles"
+    if field == "memory_speeds" and isinstance(kept, list) and isinstance(dropped, list):
+        def speed_numbers(values) -> set[int]:
+            numbers: set[int] = set()
+            for value in values:
+                numbers.update(int(number) for number in re.findall(r"\d{4,5}", str(value)))
+            return numbers
+
+        kept_speeds, dropped_speeds = speed_numbers(kept), speed_numbers(dropped)
+        # Vendor filter lists sample the maker's supported-speed ladder
+        # (every 200 MT/s, or one headline speed); a generation-only entry
+        # ("DDR5") makes no speed claim at all. Lists that share a speed —
+        # or where one side names no speed — are partial claims about one
+        # ladder, not two ladders. Disjoint numeric lists stay a fight.
+        if not kept_speeds or not dropped_speeds or kept_speeds & dropped_speeds:
+            return "compatible_speeds"
     if field == "front_usb" and usb_facets_compatible(kept, dropped):
         return "compatible_usb"
     if not isinstance(kept, str) or not isinstance(dropped, str):

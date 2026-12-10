@@ -114,7 +114,8 @@
       "chipset": "GeForce GT 1030"
     },
     "model:motherboard:el-h81m-vs-microatx": {
-      "chipset": "H81"
+      "chipset": "H81",
+      "sata_ports": 4
     },
     "model:storage:wd23purz-1000gb-sata": {
       "capacity_gb": 2000,
@@ -604,7 +605,8 @@
       "memory_max_gb": 256
     },
     "model:motherboard:p-prime-x870-atx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)"
     },
     "model:motherboard:a-b850-gaming-neo-rog-strix-wifi7-atx": {
       "memory_max_gb": 256
@@ -675,7 +677,8 @@
       "ethernet": "LAN 1 Gb/s"
     },
     "model:motherboard:aorus-b850i-pro-miniitx": {
-      "ethernet": "LAN 2.5 Gb/s"
+      "ethernet": "LAN 2.5 Gb/s",
+      "onboard_video": "1 x HDMI"
     },
     "model:motherboard:b850m-f-prime-microatx": {
       "ethernet": "LAN 1 Gb/s",
@@ -1128,13 +1131,60 @@
       "chipset": "X870E"
     },
     "model:motherboard:p-prime-wifi-x870-atx": {
-      "pcie_x16_slots": 4
+      "pcie_x16_slots": 4,
+      "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)"
     },
     "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx": {
-      "chipset": "X670E"
+      "chipset": "X670E",
+      "sata_ports": 2
     },
     "model:motherboard:prime-pro-wifi-x670e-atx": {
       "chipset": "X670E"
+    },
+    "model:motherboard:aorus-master-z890-atx": {
+      "onboard_video": "2 x Thunderbolt 4 | 1 x HDMI"
+    },
+    "model:motherboard:m12swa-mb-tf-eatx": {
+      "onboard_video": "1 x VGA (ASPEED AST2600 BMC)"
+    },
+    "model:motherboard:b650-eagle-atx": {
+      "storage_interface": [
+        "M.2 PCIe",
+        "SATA3"
+      ]
+    },
+    "model:motherboard:challenger-h810itx-wifi-miniitx": {
+      "storage_interface": [
+        "M.2 PCIe",
+        "SATA3"
+      ]
+    },
+    "model:motherboard:b550m-pro-vdh-microatx": {
+      "memory_speeds": [
+        "1866",
+        "2133",
+        "2400",
+        "2667",
+        "2800",
+        "2933",
+        "3000",
+        "3066",
+        "3200",
+        "3466",
+        "3600",
+        "3733",
+        "3866",
+        "4000",
+        "4133",
+        "4266",
+        "4400"
+      ]
+    },
+    "model:motherboard:b760m-d3hp-microatx-ddr4": {
+      "sata_ports": 4
+    },
+    "model:motherboard:ib75-ma5-retail-microatx": {
+      "sata_ports": 4
     }
   }
 }
