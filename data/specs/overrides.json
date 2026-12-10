@@ -609,7 +609,8 @@
       "memory_max_gb": 256
     },
     "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "ethernet": "LAN 5 Gb/s"
     },
     "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx": {
       "memory_max_gb": 256
@@ -661,6 +662,57 @@
     },
     "model:motherboard:e-h610m-pro-microatx": {
       "memory_max_gb": 96
+    },
+    "model:motherboard:a620m-h-microatx": {
+      "ethernet": "LAN 1 Gb/s"
+    },
+    "model:motherboard:a620m-s2h-microatx": {
+      "ethernet": "LAN 1 Gb/s"
+    },
+    "model:motherboard:h610m-s2h-v2-microatx": {
+      "ethernet": "LAN 1 Gb/s"
+    },
+    "model:motherboard:aorus-b850i-pro-miniitx": {
+      "ethernet": "LAN 2.5 Gb/s"
+    },
+    "model:motherboard:b850m-f-prime-microatx": {
+      "ethernet": "LAN 1 Gb/s"
+    },
+    "model:motherboard:b850m-f-prime-wifi-microatx": {
+      "ethernet": "LAN 1 Gb/s"
+    },
+    "model:motherboard:hero-maximus-rog-z890-atx": {
+      "ethernet": "LAN 2.5 Gb/s + LAN 5 Gb/s"
+    },
+    "model:motherboard:b760itx-challenger-d5-wifi-miniitx": {
+      "ethernet": "LAN 1 Gb/s + LAN 2.5 Gb/s"
+    },
+    "model:motherboard:am5-b-b840m-pro-microatx": {
+      "wireless": "No"
+    },
+    "model:motherboard:aorus-b850m-elite-wifi6e-microatx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b760-ds3h-wifi6e-atx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b760m-ds3h-wifi6e-microatx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b760m-gaming-wifi6e-x-microatx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b850-gaming-pro-wifi6e": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b850m-dark-pro-terminator-wifi-microatx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b850m-eagle-ice-wifi6e-microatx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:motherboard:b850m-force-wifi6e-microatx": {
+      "wireless": "Wi-Fi 6E"
     }
   }
 }

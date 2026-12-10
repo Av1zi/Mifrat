@@ -404,6 +404,33 @@ The manufacturer value is recorded as a per-product override in
   list. Generations are never equated with each other: a bare "PCIe 4.0"
   against "PCIe 5.0 x2" stays open.
 
+### Ethernet speeds and Wi-Fi generations pinned from maker pages
+
+Vendor detail rows and builder filters disagree on wired speeds (a board
+rated 1 Gb/s also appears as "LAN 100 Mb/s"; 2.5 Gb/s boards as 1 Gb/s) and
+on Wi-Fi 6 versus 6E (the model name itself often carries WIFI6E). The
+maker's own specification page settles both axes, and the verified value
+is recorded as a per-product override in `data/specs/overrides.json`:
+
+- Gigabyte A620M H / A620M S2H / H610M S2H V2: Realtek GbE LAN chip
+  (1 Gbps) — `LAN 1 Gb/s`, not the 100 Mb/s filter claim.
+- Gigabyte B850I AORUS PRO: Realtek 2.5GbE LAN chip — `LAN 2.5 Gb/s`.
+- ASUS PRIME B850M-F and PRIME B850M-F WIFI: 1 x Realtek 1Gb Ethernet.
+- ASUS ROG STRIX B850-F GAMING WIFI7 NEO: 1 x Realtek 5Gb Ethernet; the
+  previously published 2.5 Gb/s value was the predecessor board's figure.
+- Dual-LAN boards keep both speeds: ROG MAXIMUS Z890 HERO (Intel 2.5Gb +
+  Realtek 5Gb) is `LAN 2.5 Gb/s + LAN 5 Gb/s`; MAXSUN Challenger B760ITX
+  D5 WIFI (Realtek 2.5G + Intel 1G) is `LAN 1 Gb/s + LAN 2.5 Gb/s`. Each
+  single-speed rival claim is then a partial claim about one port, and the
+  override (highest tier) closes the pair as fixed.
+- Wi-Fi 6E is pinned where the maker names the module: the Gigabyte
+  boards with Realtek RTL8852CE, Intel AX210 or MediaTek MT7902 modules
+  (B850M AORUS ELITE, B760 DS3H, B760M DS3H, B760M GAMING X, B850M EAGLE
+  ICE, B850M FORCE), MSI B850 GAMING PRO WIFI6E, and MAXSUN Terminator
+  B850M PRO DARK WIFI (MediaTek MT7922). MSI PRO B840M-B has no wireless
+  module at all — `No`, against the Wi-Fi 7 claim imported from its
+  WIFI7 sibling.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -439,6 +466,8 @@ The manufacturer value is recorded as a per-product override in
 | `4c75ddda` (CI) | Bot catalog for `fe6d63a8` (batch 15), verified on origin | 356 | 349 | 396 |
 | `7d020fa9` (CI) | Dec 10 scrape inputs added variant/identity/core-gap cases | 363 | 356 | 415 |
 | local replay | DisplayPort-alt-mode USB-C video scope, manufacturer-kept cut-label facets, full alt-mode token parsing, generation lineup prefixes, dual-mode storage subsets | 350 | 347 | 402 |
+| `5db65524` (CI) | Bot catalogs for `adbfb933` (batch 16), verified on origin | 350 | 347 | 402 |
+| local replay | Ethernet/Wi-Fi maker-page pins (18 boards; dual-LAN values keep both speeds) | 332 | 329 | 384 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
