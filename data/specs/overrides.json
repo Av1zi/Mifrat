@@ -776,6 +776,78 @@
     },
     "model:cpu:corei914900k-tray": {
       "base_clock_ghz": 3.2
+    },
+    "model:case:21-3l-b4-case-compact-mesh-black": {
+      "max_cooler_height_mm": 159
+    },
+    "model:case:21-3l-b4-case-compact-mesh-white": {
+      "max_cooler_height_mm": 159
+    },
+    "model:case:2x-3x-700-berserker-haf-mastercase-black": {
+      "max_cooler_height_mm": 166
+    },
+    "model:case:2x200mm-nr200p-black": {
+      "max_cooler_height_mm": 155
+    },
+    "model:case:2x200mm-nr200p-white": {
+      "max_cooler_height_mm": 155
+    },
+    "model:case:313-fara-black": {
+      "max_cooler_height_mm": 156
+    },
+    "model:case:360-4u-chassis-rackmount-rm45-server": {
+      "max_cooler_height_mm": 148
+    },
+    "model:case:3x-argb-clear-crystal-fans-masterbox-td500-black": {
+      "max_cooler_height_mm": 165
+    },
+    "model:case:3x-fans-masterbox-mesh-td500-black": {
+      "max_cooler_height_mm": 165
+    },
+    "model:case:3x120mm-fans-flow-h6-included-mid-tower-white": {
+      "max_cooler_height_mm": 163
+    },
+    "model:case:4u-chassis-rackmount-rm44-server-black": {
+      "max_cooler_height_mm": 148
+    },
+    "model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black": {
+      "max_cooler_height_mm": 155
+    },
+    "model:case:4x120mm-fans-mid-p7-pwm-s-tower-tower-black": {
+      "max_cooler_height_mm": 165
+    },
+    "model:case:4x140mm-c700m-cosmos-full-tower-black": {
+      "max_cooler_height_mm": 198
+    },
+    "model:case:5-coolermaster-masterbox-pro-black": {
+      "max_cooler_height_mm": 167
+    },
+    "model:case:c200-mid-tower-black": {
+      "max_cooler_height_mm": 165
+    },
+    "model:case:compact-o11-vision-black": {
+      "max_cooler_height_mm": 167
+    },
+    "model:case:compact-o11-vision-white": {
+      "max_cooler_height_mm": 167
+    },
+    "model:case:coolermaster-masterbox-nr200": {
+      "max_cooler_height_mm": 155
+    },
+    "model:case:cx200m-cx200mrgbelitew-elite-black": {
+      "max_cooler_height_mm": 164
+    },
+    "model:case:nx300-white": {
+      "max_cooler_height_mm": 165
+    },
+    "model:case:nx410-black": {
+      "max_cooler_height_mm": 168
+    },
+    "model:case:nx410-white": {
+      "max_cooler_height_mm": 168
+    },
+    "model:case:sg13-sugo-white": {
+      "max_cooler_height_mm": 61
     }
   }
 }

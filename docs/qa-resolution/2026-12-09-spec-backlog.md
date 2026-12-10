@@ -455,6 +455,30 @@ is recorded as a per-product override in `data/specs/overrides.json`:
   3.5 GHz Base Clock folds in the Zen4c cores, mirroring the Intel P/E
   convention above.
 
+### Case cooler-height clearances pinned from maker pages
+
+Retailer filter buckets round cooler heights (160/165 mm steps), so the
+same chassis appears with several near-miss values. The maker's own
+product page states one clearance, recorded per product in
+`data/specs/overrides.json` as `max_cooler_height_mm`:
+
+- Cooler Master: NR200/NR200P 155 mm, MasterBox TD500 (Crystal/Mesh)
+  165 mm, HAF 700 166 mm, MasterBox Pro 5 167 mm, COSMOS C700M 198 mm.
+- Lian Li: B4-mATX 159 mm with its side fan bracket (165 mm without —
+  the bracket-fitted figure is the headline clearance), O11 Vision
+  Compact 167 mm.
+- NZXT H6 Flow 163 mm on NZXT's own spec page (the 160 mm bucket is a
+  retailer rounding).
+- Antec: NX410 ≤168 mm, NX300 ≤165 mm, CX200M Elite ≤164 mm, P7 Silent
+  ≤165 mm (both published values, 175 and 160, were wrong), AX20 Elite
+  ≤155 mm (the plain AX20 is a different 180 mm chassis).
+- SilverStone: FARA 313 limitation 156 mm on the maker product page,
+  SUGO SG13 61 mm. The 4U RM44/RM45-360 headline limits are the
+  without-retainer figures (148 mm; 137/130 mm with the expansion-card
+  retainer installed), matching the catalog convention of publishing the
+  unconditional maximum.
+- Gigabyte C200 Glass: CPU cooler height 165 mm.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -494,6 +518,8 @@ is recorded as a per-product override in `data/specs/overrides.json`:
 | local replay | Ethernet/Wi-Fi maker-page pins (18 boards; dual-LAN values keep both speeds) | 332 | 329 | 384 |
 | `290fa532` (CI) | Bot catalog for `a04c3346` (batch 17), verified on origin | 332 | 329 | 384 |
 | local replay | PSU efficiency tiers and CPU performance-core base clocks pinned from maker pages (21 products) | 311 | 308 | 363 |
+| `354ff861` (CI) | Bot catalog for `c100995b` (batch 18), verified on origin | 311 | 308 | 363 |
+| local replay | Case cooler-height clearances pinned from maker pages (24 cases; 4 were counted open, the rest auto-resolved) | 307 | 304 | 359 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
