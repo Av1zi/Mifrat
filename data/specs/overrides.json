@@ -703,7 +703,8 @@
       "wireless": "Wi-Fi 6E"
     },
     "model:motherboard:b850-gaming-pro-wifi6e": {
-      "wireless": "Wi-Fi 6E"
+      "wireless": "Wi-Fi 6E",
+      "form_factor": "ATX"
     },
     "model:motherboard:b850m-dark-pro-terminator-wifi-microatx": {
       "wireless": "Wi-Fi 6E"
@@ -1058,6 +1059,12 @@
     },
     "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": {
       "rpm_max": 1150
+    },
+    "model:motherboard:gaming-mag-max-wifi-x870e": {
+      "form_factor": "ATX"
+    },
+    "model:aio:coreliquid-e240-light-mag-mystic-240mm-black": {
+      "color": "White"
     }
   }
 }

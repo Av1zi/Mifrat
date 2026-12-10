@@ -580,6 +580,32 @@ product page states one clearance, recorded per product in
   older Quiet Edition); Lian Li UNI FAN CL Wireless standard-blade is
   250–2150 RPM (2100 is the reverse-blade variant).
 
+### Identity merges confirmed, correct splits dismissed (Dec-10 cases)
+
+Code-only identity merges (no shared manufacturer PN) are public QA cases
+by design; each was checked against listing titles/SKUs and maker pages:
+
+- Confirmed merges (dismissed `identity_merge`): MSI MAG CORELIQUID E240
+  (1PC + Yahav offers are the same White E240 — the product slug said
+  black, so its colour also pins to White), MAG CORELIQUID E360 White
+  (1PC + Yahav, same white 360mm SKU), MSI PRO B840M-B (1PC + Ivory, the
+  Ivory EAN matches the product PN; the non-WiFi board pinned in the
+  ethernet/Wi-Fi batch).
+- Confirmed correct splits (dismissed `variant_conflict`): E360 Black vs
+  White (different PNs 4711377115735 / 4711377124157); Gigabyte RX 9070 XT
+  GAMING OC vs GAMING (non-OC) vs GAMING OC ICE vs RX 9070 GAMING OC —
+  four distinct Gigabyte SKUs; Corsair Vengeance RGB 6000 CL36 White in
+  CMH32GX5M2E6000Z36W (AMD EXPO profile) vs CMH32GX5M2E6000C36W (Intel
+  XMP profile) — Corsair lists both SKUs with different performance
+  profiles. The duplicate 1PC listing of the GAMING OC card (one SKU
+  truncated, the other title printing the full
+  GV-R9070XTGAMING-OC-16GD) is the same product (`duplicate_vendor`
+  dismissed).
+- Core gaps: MSI B850 GAMING PRO WIFI6E and MAG X870E GAMING MAX WIFI
+  publish no form_factor through vendor rows, but both MSI spec pages
+  state PCB Info ATX — pinned `form_factor: ATX`, which also closes the
+  core-compatibility gap.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -629,6 +655,8 @@ product page states one clearance, recorded per product in
 | local replay | Storage/GPU interfaces and fan speeds pinned from maker pages (18 products; incl. chipset correction surfaced by the interface pin) | 263 | 260 | 315 |
 | `f58e3de5` (CI) | Bot catalog for `85df7306` (batch 22), verified on origin | 263 | 260 | 315 |
 | local replay | Colours pinned from maker pages (23 products; identity-mismatched colourway products deliberately left open) | 242 | 239 | 294 |
+| `2fd48e1b` (CI) | Bot catalog for `1c54678f` (batch 23), verified on origin | 242 | 239 | 294 |
+| local replay | Dec-10 identity/variant/core-gap cases: confirmed merges and correct splits dismissed with maker evidence, ATX form-factor pins | 240 | 237 | 280 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 

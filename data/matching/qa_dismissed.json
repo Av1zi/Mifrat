@@ -1486,5 +1486,15 @@
   "split_candidate|model:cpu:14600k|": true,
   "split_candidate|model:cpu:14600kf|": true,
   "split_candidate|model:gpu:9070-gddr6-oc-prime-rx-xt-16gb|": true,
-  "duplicate_vendor|manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753|1pc": true
+  "duplicate_vendor|manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753|1pc": true,
+  "identity_merge|model:aio:coreliquid-e240-light-mag-mystic-240mm-black|": true,
+  "identity_merge|model:aio:coreliquid-e360-mag-360mm-white|": true,
+  "identity_merge|model:motherboard:am5-b-b840m-pro-microatx|": true,
+  "variant_conflict|model:aio:coreliquid-e360-mag-360mm|": true,
+  "variant_conflict|model:aio:coreliquid-e360-mag-360mm-white|": true,
+  "variant_conflict|model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb|": true,
+  "variant_conflict|model:gpu:16g-9070-gaming-ice-oc-radeon-rx-xt-16gb|": true,
+  "variant_conflict|model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white|": true,
+  "variant_conflict|model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white-2|": true,
+  "duplicate_vendor|model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb|1pc": true
 }
