@@ -1,7 +1,11 @@
 """Night window for scheduled cloud scrapes (owner 2026-11-09, extended 2026-11-13).
 
 The primary cron queues before the 21:00 UTC scrape night and waits for it.
-The fallback queues at 21:47 UTC and waits for its 01:47 UTC crawl slot.
+Fallbacks queue hourly at :47 from 21:47 through 05:47 UTC and wait for the
+01:47 UTC crawl slot if their runner starts early. Any single draw can be
+delayed hours past the cutoff (2026-12-10 both original triggers were), so
+the hourly queues are independent chances for the night to land in-window;
+the 05:47 queue is the last one inside the cutoff in both seasons.
 Aim for 23:00-07:00 Israel time. GitHub starts crons hours late, so a late
 run may still start until the HARD cutoff at 09:00 Israel; from 09:00 to 23:00
 a scheduled run skips and the vendor shows yesterday's prices (stale-forward).
@@ -92,6 +96,11 @@ def self_test() -> int:
         ("opening needs no wait", open_delay(at("2026-12-01T21:00:00Z")), 0),
         ("late Dec 1 morning cannot wait for the next night", open_delay(at("2026-12-01T09:53:41Z")), 0),
         ("fallback queues four hours early", fallback_delay(at("2026-12-04T21:47:00Z")), 14400),
+        ("fallback queues two hours early", fallback_delay(at("2026-12-04T23:47:00Z")), 7200),
+        ("fallback queues three hours early", fallback_delay(at("2026-12-04T22:47:00Z")), 10800),
+        ("fallback queues one hour early", fallback_delay(at("2026-12-05T00:47:00Z")), 3600),
+        ("late fallback slot needs no wait", fallback_delay(at("2026-12-05T02:47:00Z")), 0),
+        ("last-chance fallback needs no wait", fallback_delay(at("2026-12-05T05:47:00Z")), 0),
         ("fallback waits across UTC midnight", fallback_delay(at("2026-12-04T23:59:59Z")), 6421),
         ("fractional second waits for fallback slot", fallback_delay(at("2026-12-05T01:46:59.5Z")), 1),
         ("fallback slot needs no wait", fallback_delay(at("2026-12-05T01:47:00Z")), 0),

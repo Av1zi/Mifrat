@@ -1,0 +1,94 @@
+{
+  "catalog_generated_at": "2026-12-10T22:44:47.767314+00:00",
+  "reason": "Owner-directed Dec 10/11 ops cleanup: QA dismissals have no current case after following pid aliases (scripts/clean_qa_dismissals.py, archive written before removal). The redundant overrides below were verified output-neutral in isolated full normalize replays (identical shipped values and no new open cases; GPU outputs and Ultra Series 2 generation now supplied by reference/derived sources). Other entries flagged by check_ledgers.py's rebuild shortcut are not removed: in full replays they carry maker-verified values or keep dismissed conflicts closed.",
+  "entries": {
+    "identity_merge|model:case:501-base-dx-pure-black|": true,
+    "packaging_conflict|model:cpu:265k|": true,
+    "spec_conflict|case:antec:df700-flux|front_usb": true,
+    "spec_conflict|manual:cooler-air:1pc-59363-tms-c40|model": true,
+    "spec_conflict|model:case:0-3-761345-81046-description-nx420-product-short-black|front_usb": true,
+    "spec_conflict|model:case:501-base-dx-pure-black|max_cooler_height_mm": true,
+    "spec_conflict|model:case:air-black-clear-pop-rgb-tg-tint-xl-black|max_cooler_height_mm": true,
+    "spec_conflict|model:case:light-torrent-black|max_cooler_height_mm": true,
+    "spec_conflict|model:case:light-torrent-black|max_gpu_length_mm": true,
+    "spec_conflict|model:cooler_air:120-assassin-peerless-se-155mm-120mm-blacksilver|color": true,
+    "spec_conflict|model:cooler_air:120-assassin-peerless-se-v3-155mm-120mm-blacksilver|color": true,
+    "spec_conflict|model:gpu:12gb-5070-gddr7-geforce-oc-prime-rtx-12gb|dp_outputs": true,
+    "spec_conflict|model:memory:0-2x16gb-3-5600-cl40-ripjaws-s5-xmp-32gb-x2-5600mhz-cl40-black|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-5600-cl40-ripjaws-s5-xmp-32gb-x2-5600mhz-cl40-white|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-beast-cl36-expo-fury-xmp-32gb-x2-6000mhz-cl36-white|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-cl28-ripjaws-s5-xmp-32gb-x2-6000mhz-cl28-black|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-cl30-trident-xmp-z5-32gb-x2-6000mhz-cl30-rgb-black|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6000-cl36-expo-m5-ripjaws-xmp-32gb-x2-6000mhz-cl36-rgb-black|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black|speed_mhz": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6400-cl32-ripjaws-s5-xmp-32gb-x2-6400mhz-cl32-black|speed_mhz": true,
+    "spec_conflict|model:motherboard:13650hx-13650hx-d5-d5-modt-modt-wifi-wifi-microatx|wireless": true,
+    "spec_conflict|model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx|ethernet": true,
+    "spec_conflict|model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-lga-p-prime-wifi-z890-atx|ethernet": true,
+    "spec_conflict|model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-lga-p-prime-wifi-z890-atx|wireless": true,
+    "spec_conflict|model:motherboard:1851-1xdp-1xhdmi-1xtype-atx-c-ddr5-lga-micro-plus-prime-wifi-z890m-microatx|ethernet": true,
+    "spec_conflict|model:motherboard:1851-1xdp-1xhdmi-1xtype-atx-c-ddr5-lga-micro-plus-prime-wifi-z890m-microatx|wireless": true,
+    "spec_conflict|model:motherboard:230h-d4-modt-wifi-microatx|wireless": true,
+    "split_candidate|model:gpu:9070-gddr6-oc-prime-rx-xt-16gb|": true,
+    "variant_conflict|model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black|": true,
+    "variant_conflict|model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black|": true,
+    "variant_conflict|model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black|": true,
+    "variant_conflict|model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb|": true,
+    "variant_conflict|model:cpu:14600kf-tray-2|": true,
+    "variant_conflict|model:cpu:14600kf-tray|": true,
+    "variant_conflict|model:gpu:16g-9060-gaming-gv-oc-r9060xtgaming-radeon-rx-xt-16gb|": true,
+    "variant_conflict|model:gpu:16g-9060-gaming-ice-oc-radeon-rx-xt-16gb|": true,
+    "variant_conflict|model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2|": true,
+    "variant_conflict|model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver|": true,
+    "variant_conflict|model:motherboard:b850-gaming-max-w-wifi-atx|": true,
+    "variant_conflict|model:motherboard:b850-gaming-max-wifi-atx|": true
+  },
+  "redundant_overrides": {
+    "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb": {
+      "interface": "PCIe 5.0 x16",
+      "hdmi_outputs": {
+        "HDMI": 2
+      },
+      "dp_outputs": {
+        "DisplayPort": 2
+      }
+    },
+    "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb": {
+      "interface": "PCIe 5.0 x16",
+      "hdmi_outputs": {
+        "HDMI": 2
+      },
+      "dp_outputs": {
+        "DisplayPort": 2
+      }
+    },
+    "model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb": {
+      "dp_outputs": {
+        "DisplayPort": 3
+      },
+      "hdmi_outputs": {
+        "HDMI": 2
+      }
+    },
+    "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb": {
+      "dp_outputs": {
+        "DisplayPort": 2
+      },
+      "hdmi_outputs": {
+        "HDMI": 2
+      }
+    },
+    "model:cpu:265kf": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:265kf-tray": {
+      "generation": "Ultra Series 2"
+    },
+    "model:cpu:270k": {
+      "generation": "Ultra Series 2"
+    }
+  }
+}

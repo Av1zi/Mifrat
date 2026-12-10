@@ -25,8 +25,11 @@ def main() -> int:
     if self_test():
         return 1
     workflow = (ROOT / ".github/workflows/scrape-cloud.yml").read_text(encoding="utf-8")
-    primary, fallback = re.findall(r"^    - cron: '([^']+)'", workflow, re.M)
-    assert fallback == "47 21 * * *", "queue the fallback four hours ahead of its crawl slot"
+    crons = re.findall(r"^    - cron: '([^']+)'", workflow, re.M)
+    primary, fallback = crons[0], crons[1]
+    assert crons == ["7 19 * * *"] + [f"47 {h} * * *" for h in (21, 22, 23, 0, 1, 2, 3, 4, 5)], \
+        "queue hourly fallbacks through the night so one in-window draw always lands"
+    fallbacks = crons[1:]
     jobs = {name: _steps(body) for name, _, body in _jobs(workflow.splitlines())}
     gate = _run_step(jobs["schedule-gate"], "spiders")
     mode = _run_step(jobs["schedule-gate"], "mode")
@@ -57,6 +60,9 @@ def main() -> int:
                 0) ;;
                 3852) export MIFRAT_NOW=2026-12-01T21:00:00Z ;;
                 14400) echo "fixture waited four hours" ;;
+                10800) echo "fixture waited three hours" ;;
+                7200) echo "fixture waited two hours" ;;
+                3600) echo "fixture waited one hour" ;;
                 *) return 44 ;;
               esac
             }
@@ -95,7 +101,27 @@ def main() -> int:
             assert "run=true" in run(gate, start, fallback)[0]
             result, log = run(mode, start, fallback)
             assert "fallback=true" in result and "fixture waited" not in log
-        for cron in (primary, fallback):
+        # The hourly fallback queues are independent scheduler draws (the
+        # 2026-12-10 night was lost when both original triggers arrived
+        # after the cutoff): early queues wait for the 01:47 slot, late
+        # queues start at once, and the 05:47 last-chance queue is still
+        # inside the window in both seasons.
+        assert "run=true" in run(gate, "2026-12-04T23:47:00Z", "47 23 * * *")[0]
+        result, log = run(mode, "2026-12-04T23:47:00Z", "47 23 * * *")
+        assert "fallback=true" in result and "fixture waited two hours" in log
+        assert "run=true" in run(gate, "2026-12-05T00:47:00Z", "47 0 * * *")[0]
+        result, log = run(mode, "2026-12-05T00:47:00Z", "47 0 * * *")
+        assert "fallback=true" in result and "fixture waited one hour" in log
+        assert "run=true" in run(gate, "2026-12-05T02:47:00Z", "47 2 * * *")[0]
+        result, log = run(mode, "2026-12-05T02:47:00Z", "47 2 * * *")
+        assert "fallback=true" in result and "fixture waited" not in log
+        assert "run=true" in run(gate, "2026-12-05T05:47:00Z", "47 5 * * *")[0]
+        result, log = run(mode, "2026-12-05T05:47:00Z", "47 5 * * *")
+        assert "fallback=true" in result and "fixture waited" not in log
+        # Every queue still skips when it starts after the hard cutoff.
+        for cron in fallbacks:
+            assert "run=false" in run(gate, "2026-12-01T09:53:41Z", cron)[0]
+        for cron in crons:
             assert "run=false" in run(gate, "2026-12-01T09:53:41Z", cron)[0]
         for vendor in ("ivory", "yahav"):
             result, _ = run(attempt, "2026-12-01T22:00:00Z", spider=vendor)

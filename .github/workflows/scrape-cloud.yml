@@ -18,24 +18,39 @@ name: scrape-cloud
 # Night window (Nov 2026): every scheduled run should land between 23:00 and
 # 07:00 Israel time. Israel is UTC+2 in winter and UTC+3 in summer, so the
 # only UTC span that is inside that window in BOTH seasons is 21:00-04:00.
-# Queue both triggers early to give GitHub's scheduler more time. The primary
-# waits until 21:00 UTC before its random delay. The fallback waits until
+# Queue the triggers early to give GitHub's scheduler more time. The primary
+# waits until 21:00 UTC before its random delay. Each fallback waits until
 # 01:47 UTC if its runner starts early, then skips vendors already attempted
 # this night or with a snapshot younger than 18h.
-# GitHub can still fire both crons hours late, so
-# scripts/scrape_window.py caps the random delay at 06:00 Israel and skips a
-# scheduled run that starts at or after the 09:00 hard cutoff (owner
-# 2026-11-13: 07:00-09:00 tolerated, never later).
+# GitHub can still fire any single cron hours late (2026-12-10: the 19:07
+# and 21:47 triggers both started after the next morning's cutoff and the
+# night was lost), so scripts/scrape_window.py caps the random delay at
+# 06:00 Israel and skips a scheduled run that starts at or after the 09:00
+# hard cutoff (owner 2026-11-13: 07:00-09:00 tolerated, never later). To
+# keep every night covered, fallback queues run hourly at :47 from 21:47
+# UTC through 05:47 UTC — ten independent scheduler draws per night (the
+# 05:47 queue is the last-chance draw: in-window in both seasons). Any draw
+# that starts inside the window runs that night's crawl; draws arriving
+# after the cutoff skip harmlessly, and the per-vendor attempt marker still
+# allows only one listing crawl per night.
 on:
   schedule:
     - cron: '7 19 * * *'   # primary queues before the scrape night opens
-    - cron: '47 21 * * *'  # fallback queues four hours before its 01:47 UTC slot
+    - cron: '47 21 * * *'  # hourly fallbacks through the night (see above)
+    - cron: '47 22 * * *'
+    - cron: '47 23 * * *'
+    - cron: '47 0 * * *'
+    - cron: '47 1 * * *'
+    - cron: '47 2 * * *'
+    - cron: '47 3 * * *'
+    - cron: '47 4 * * *'
+    - cron: '47 5 * * *'   # last-chance queue, still inside both-season cutoff
   workflow_dispatch: {}
 
 # Keep primary and manual detail runs serialized through publication.
-# The listing-only fallback must be able to proceed while detail work runs.
+# The listing-only fallbacks must be able to proceed while detail work runs.
 concurrency:
-  group: ${{ github.event.schedule == '47 21 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
+  group: ${{ github.event.schedule != '' && github.event.schedule != '7 19 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -104,11 +119,13 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "$SCHEDULE" = "47 21 * * *" ]; then
-            sleep "$(python3 scripts/scrape_window.py fallback-delay)"
-            echo "fallback=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          case "$SCHEDULE" in
+            "47 21 * * *"|"47 22 * * *"|"47 23 * * *"|"47 0 * * *"|"47 1 * * *"|"47 2 * * *"|"47 3 * * *"|"47 4 * * *"|"47 5 * * *")
+              sleep "$(python3 scripts/scrape_window.py fallback-delay)"
+              echo "fallback=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
           echo "fallback=false" >> "$GITHUB_OUTPUT"
           # Spread load across the first part of the night window. This is
           # for reliability and load distribution, not for bypassing site

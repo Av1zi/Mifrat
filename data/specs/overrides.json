@@ -77,25 +77,7 @@
     "model:case_fan:12-ix120-120mm-1-rgb-white": {
       "model": "IX120"
     },
-    "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb": {
-      "interface": "PCIe 5.0 x16",
-      "hdmi_outputs": {
-        "HDMI": 2
-      },
-      "dp_outputs": {
-        "DisplayPort": 2
-      }
-    },
     "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb": {
-      "interface": "PCIe 5.0 x16",
-      "hdmi_outputs": {
-        "HDMI": 2
-      },
-      "dp_outputs": {
-        "DisplayPort": 2
-      }
-    },
-    "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb": {
       "interface": "PCIe 5.0 x16",
       "hdmi_outputs": {
         "HDMI": 2
@@ -471,23 +453,6 @@
     "model:cpu:265f": {
       "generation": "Ultra Series 2"
     },
-    "model:cpu:265kf": {
-      "generation": "Ultra Series 2"
-    },
-    "model:cpu:265kf-tray": {
-      "generation": "Ultra Series 2"
-    },
-    "model:cpu:270k": {
-      "generation": "Ultra Series 2"
-    },
-    "model:gpu:12gb-5070-gaming-gddr7-geforce-oc-rtx-tuf-12gb": {
-      "dp_outputs": {
-        "DisplayPort": 3
-      },
-      "hdmi_outputs": {
-        "HDMI": 2
-      }
-    },
     "manual:storage:ksp-325682-tms-snv3s-1000g": {
       "interface": "PCIe 4.0 x4 NVMe"
     },
@@ -521,14 +486,6 @@
       "led": "ARGB",
       "rpm_min": 600,
       "rpm_max": 2000
-    },
-    "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb": {
-      "dp_outputs": {
-        "DisplayPort": 2
-      },
-      "hdmi_outputs": {
-        "HDMI": 2
-      }
     },
     "model:storage:ironwolf-nas-st6000vn006-6000gb-sata": {
       "form_factor": "3.5\""
