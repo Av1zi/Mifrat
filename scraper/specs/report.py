@@ -383,6 +383,16 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         if kept_sockets and dropped_sockets and (
                 kept_sockets <= dropped_sockets or dropped_sockets <= kept_sockets):
             return "compatible_sockets"
+    if field == "chipset_support" and isinstance(kept, list) and isinstance(dropped, list):
+        def chipset_set(values) -> set[str]:
+            return {" ".join(str(value).casefold().split()) for value in values if str(value).strip()}
+
+        kept_chipsets, dropped_chipsets = chipset_set(kept), chipset_set(dropped)
+        # A derived single-chipset answer beside a vendor's full socket
+        # compatibility list (or the reverse) is one claim at two depths.
+        if kept_chipsets and dropped_chipsets and (
+                kept_chipsets <= dropped_chipsets or dropped_chipsets <= kept_chipsets):
+            return "compatible_chipset_support"
     if field == "mb_form_factors" and isinstance(kept, list) and isinstance(dropped, list):
         kept_roles = {str(value).strip().casefold() for value in kept}
         dropped_roles = {str(value).strip().casefold() for value in dropped}
@@ -642,7 +652,12 @@ def _memory_model_tokens(value: str, specs: dict) -> set[str]:
     for field in ("module_count", "module_size_gb", "total_gb", "speed_mhz", "cas_latency"):
         if specs.get(field) is not None:
             remove.update({str(specs[field]).casefold(), f"{specs[field]}gb",
-                           f"{specs[field]}g", f"cl{specs[field]}"})
+                           f"{specs[field]}g", f"cl{specs[field]}",
+                           f"{specs[field]}mt", f"{specs[field]}mhz"})
+    # "6000MT s" tokenizes as a speed token plus a stray "s"; neither is
+    # part of the kit name once the speed itself is verified.
+    if any(re.fullmatch(r"\d+mt", token) for token in found):
+        remove.add("s")
     count, size = specs.get("module_count"), specs.get("module_size_gb")
     if count is not None and size is not None:
         remove.update({f"{count}x{size}gb", f"{count}x{size}g", f"{size}gbx{count}",

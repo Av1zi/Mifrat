@@ -273,7 +273,8 @@
       "module_size_gb": 24
     },
     "model:memory:3200-cl22-sodimm-16gb-x1-3200mhz-cl22-sodimm": {
-      "module_size_gb": 16
+      "module_size_gb": 16,
+      "total_gb": 16
     },
     "model:cooler_air:120-chromax-nh-ram-u12s-158mm-120mm-black": {
       "model": "NH-U12S chromax.black"
@@ -748,23 +749,31 @@
       "efficiency": "80+ Gold"
     },
     "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753": {
-      "base_clock_ghz": 3.5
+      "base_clock_ghz": 3.5,
+      "part_numbers": [
+        "C14600KT",
+        "CM8071504821015",
+        "SRN43"
+      ]
     },
     "model:cpu:270k-tray": {
       "base_clock_ghz": 3.7
     },
     "model:cpu:285": {
       "base_clock_ghz": 2.5,
-      "tdp_w": 65
+      "tdp_w": 65,
+      "boost_clock_ghz": 5.6
     },
     "model:cpu:285-tray": {
       "base_clock_ghz": 2.5
     },
     "model:cpu:285k-tray": {
-      "base_clock_ghz": 3.7
+      "base_clock_ghz": 3.7,
+      "boost_clock_ghz": 5.7
     },
     "model:cpu:7600-tray": {
-      "base_clock_ghz": 3.5
+      "base_clock_ghz": 3.5,
+      "boost_clock_ghz": 4.1
     },
     "model:cpu:7700-tray": {
       "base_clock_ghz": 3.8
@@ -873,16 +882,20 @@
       "length_mm": 304
     },
     "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
-      "length_mm": 240
+      "length_mm": 240,
+      "max_displays": 3
     },
     "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
-      "length_mm": 300
+      "length_mm": 300,
+      "max_displays": 3
     },
     "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": {
-      "length_mm": 240
+      "length_mm": 240,
+      "max_displays": 3
     },
     "model:gpu:9060-gddr6-reaper-rx-xt-16gb": {
-      "length_mm": 220
+      "length_mm": 220,
+      "max_displays": 3
     },
     "model:cpu:7713": {
       "tdp_w": 225
@@ -1185,6 +1198,97 @@
     },
     "model:motherboard:ib75-ma5-retail-microatx": {
       "sata_ports": 4
+    },
+    "model:cpu:285k": {
+      "boost_clock_ghz": 5.7
+    },
+    "model:cpu:7500": {
+      "integrated_graphics": "Intel HD Graphics 630"
+    },
+    "model:cpu:7500-tray": {
+      "integrated_graphics": "Intel HD Graphics 630"
+    },
+    "sku:cpu:100000001476-tray": {
+      "integrated_graphics": "Radeon"
+    },
+    "model:cpu:8400f-tray": {
+      "core_count": 6,
+      "thread_count": 12
+    },
+    "model:cpu:ryzen79800x3d-tray": {
+      "model": "Ryzen 7 9800X3D"
+    },
+    "model:case:16-1x120mm-1x360mm-2x160mm-9-argb-aurora-black-cfv235-ips-lcd-mesh-mid-rgb-tower-unity-vision-black": {
+      "side_panel": "Tempered Glass"
+    },
+    "model:case:16-1x120mm-1x360mm-2x160mm-9-argb-aurora-cfv235-ips-lcd-mesh-mid-rgb-tower-unity-vision-white-white": {
+      "side_panel": "Tempered Glass"
+    },
+    "model:case:206-case-lancool-black": {
+      "side_panel": "Tempered Glass"
+    },
+    "model:case:216-case-mesh-mid-tower-black": {
+      "side_panel": "Tempered Glass"
+    },
+    "model:case:216r-case-mesh-mid-tower-black": {
+      "side_panel": "Tempered Glass"
+    },
+    "model:case:3x-fans-masterbox-mesh-td500-white": {
+      "side_panel": "Tempered Glass"
+    },
+    "model:psu:450-h3-450w-no-black": {
+      "model": "H3-450"
+    },
+    "model:psu:550-h3-550w-no-black": {
+      "model": "H3-550"
+    },
+    "model:psu:650-h3-650w-no-black": {
+      "model": "H3-650"
+    },
+    "model:psu:750-hd2-750w-no-black": {
+      "model": "HD2-750"
+    },
+    "model:psu:9020279-cp-cx750-eu-750w-no-black": {
+      "model": "CP-9020279-EU"
+    },
+    "model:psu:a1000g-mpg-1000w": {
+      "model": "MPG A1000G PCIE5"
+    },
+    "model:gpu:16gb-9060-amd-challenger-oc-radeon-rx-xt-16gb": {
+      "max_displays": 3
+    },
+    "model:memory:16gbit-2x16-3200mhz-32gb-8-cl22-cp2k16g4dfra32a-ddr4-dimm-kit-pro-32gb-x2-3200mhz-cl22-black-dimm": {
+      "total_gb": 32
+    },
+    "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm": {
+      "total_gb": 48
+    },
+    "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black": {
+      "total_gb": 32
+    },
+    "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white": {
+      "total_gb": 32
+    },
+    "model:memory:0-2x32gb-3-6000-cl30-dominator-expo-xmp-64gb-x2-6000mhz-cl30-rgb-black": {
+      "model": "Dominator Platinum RGB"
+    },
+    "model:memory:0-3-4x16gb-6400-cl32-dominator-xmp-64gb-x4-6400mhz-cl32-rgb-black": {
+      "model": "Dominator Platinum RGB"
+    },
+    "model:memory:cl46-elite-tpbd532g5600hc4601-32gb-5600mhz-cl46-black": {
+      "model": "ELITE PLUS"
+    },
+    "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35": {
+      "series": "SkyHawk"
+    },
+    "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35": {
+      "series": "BarraCuda"
+    },
+    "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35": {
+      "series": "BarraCuda"
+    },
+    "model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35": {
+      "series": "X300 PRO"
     }
   }
 }

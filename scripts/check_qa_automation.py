@@ -983,6 +983,11 @@ class QaPreventionTests(unittest.TestCase):
              ["AM4", "AM5", "LGA1700", "LGA1851"], "compatible_sockets"),
             ("cooler_air", "sockets", ["AM4"], ["LGA1700"], None),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["M.2 SATA", "SATA3"], None),
+            ("cpu", "chipset_support", ["AMD X570"], ["AMD B550", "AMD B450", "AMD X570"],
+             "compatible_chipset_support"),
+            ("cpu", "chipset_support", ["Intel Z690", "Intel H610"],
+             ["Intel Z690", "Intel H610", "Intel Z790"], "compatible_chipset_support"),
+            ("cpu", "chipset_support", ["AMD X570"], ["AMD B650"], None),
         )
         for category, field, kept, dropped, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):
@@ -1094,6 +1099,10 @@ class QaPreventionTests(unittest.TestCase):
             ("memory", "model", "Dominator 2x32GB 6000 CL30 EXPO XMP 3.0", "Dominator Platinum RGB",
              {"module_count": 2, "module_size_gb": 32, "total_gb": 64,
               "speed_mhz": 6000, "cas_latency": 30, "lighting": "RGB"}, None),
+            ("memory", "model", "KLEVV URBANE V 6000MT s 2x16GB CL28", "URBAN V RGB",
+             {"manufacturer": "Klevv", "color": "Black", "total_gb": 32,
+              "module_count": 2, "module_size_gb": 16, "speed_mhz": 6000,
+              "cas_latency": 28, "lighting": "ARGB"}, "model_repeats_kit_specs"),
         )
         for category, field, kept, dropped, extra_specs, reason in comparisons:
             with self.subTest(field=field, kept=kept, dropped=dropped):

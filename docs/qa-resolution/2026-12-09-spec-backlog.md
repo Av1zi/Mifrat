@@ -706,6 +706,50 @@ rival carried a generic facet:
   (ASRock H81M manuals), AFOX IB75-MA5 = 1× SATA3 + 3× SATA2 (AFOX spec
   table). The dropped rivals counted one speed class as the total.
 
+### CPU clocks/graphics, case side panels, PSU model codes, GPU displays, memory totals, HDD series
+
+Two parser rules and 40 maker-evidence pins:
+
+- `chipset_support` lists compare as partial claims: a derived
+  single-chipset answer beside a vendor's full socket list (or the
+  reverse) is compatible; disjoint lists stay open.
+- Memory model tokens now drop speed-with-unit spellings ("6000MT") and
+  the stray "s" token left by "6000MT s" titles once the speed itself is
+  verified, so "KLEVV URBANE V 6000MT s 2x16GB CL28" and "URBAN V RGB"
+  compare by their name tokens.
+- CPU pins from Intel ARK / AMD pages: Ultra 9 285 boost 5.6 vs 285K 5.7
+  (the rivals carried each other's values, and the 285K rival carried its
+  Turbo Boost Max 3.0 frequency), i5-7600 boost 4.1, i5-7500/7500-tray
+  Intel HD Graphics 630 (not UHD), EPYC 4564P Radeon graphics, Ryzen 5
+  8400F 6 cores / 12 threads. The 9800X3D tray model drops a boxed
+  ordering code rival; the 14600K manual product's part numbers now list
+  the retailer code beside Intel's tray ordering code CM8071504821015 and
+  sSpec SRN43 (Intel Ordering & Compliance).
+- Case side panels: Lancool 206/216/216R, Cougar CFV235 Unity Vision and
+  MasterBox TD500 Mesh all publish a tempered-glass side panel; "Mesh"
+  in their names describes the front panel, which retailer facets had
+  copied into `side_panel`.
+- PSU model codes are the makers' own Model fields: FSP spec tables list
+  H3-450/550/650 (Hyper 80+ PRO) and HD2-750 (Hydro K PRO); Corsair's
+  CP-9020279-EU page is the CX750; the MSI unit carries one native
+  16-pin PCIe connector and six 6+2 — the MPG A1000G PCIE5 datasheet
+  configuration, not the original A1000G's seven 6+2.
+- Every RX 9060 XT card here (ASRock Challenger, Sapphire Pulse/Nitro+/
+  Pure, PowerColor Reaper) publishes Maximum 3 Displays.
+- Memory totals are the sold kit's module arithmetic (2×16=32, 2×24=48,
+  1×16=16); rivals had published the per-module size as the total.
+  Dominator kits CMT64GX5M2B6000Z30 and CMT64GX5M4B6400C32 are Dominator
+  Platinum RGB (Corsair's CMT line), and TeamGroup's ordering table lists
+  TPBD532G5600HC4601 under ELITE PLUS.
+- HDD series follow the makers' datasheets for the exact model numbers:
+  ST6000VX009 is SkyHawk, ST4000DM004/ST8000DM004 are BarraCuda (their
+  "III 256MB" rivals were SATA III + cache fragments), and the Toshiba
+  18TB unit is the X300 PRO its model name states.
+
+Deliberately left open: the Crucial Pro kit whose rival title names a
+white variant (identity unresolved), the WD Blue storage model, and the
+motherboard multi-tone colour namings.
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -762,6 +806,8 @@ rival carried a generic facet:
 | `1b5c5457` (CI) | Bot catalog for `7ad8d1ec` (batch 25), verified on origin | 240 | 237 | 257 |
 | local replay | Motherboard M.2/DIMM/PCIe slot counts and chipsets pinned from maker pages (24 pins, 20 boards) | 217 | 214 | 234 |
 | local replay | Onboard-video/storage/USB/memory-speed/SATA parser rules plus maker pins (batch 27; 25 pairs closed, zero new) | 192 | 189 | 209 |
+| `6d378499` (CI) | Bot catalog for `fdc901ec` (batch 27), verified on origin | 192 | 189 | 209 |
+| local replay | CPU clocks/graphics, chipset-support subset rule, case side panels, PSU model codes, GPU display counts, memory totals/models, HDD series (batch 28; 44 pairs closed, zero new) | 148 | 145 | 165 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
