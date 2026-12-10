@@ -937,6 +937,58 @@
     },
     "model:case:coolermaster-h500m-mastercase-black": {
       "max_gpu_length_mm": 412
+    },
+    "model:storage:990-evo-1000gb-pcie4-m22280": {
+      "interface": "M.2 PCIe 5.0 x2"
+    },
+    "model:storage:990-evo-2000gb-pcie4-m22280": {
+      "interface": "M.2 PCIe 5.0 x2"
+    },
+    "model:storage:990-evo-4000gb-pcie4-m22280": {
+      "interface": "M.2 PCIe 5.0 x2"
+    },
+    "model:storage:exceria-g3-2000gb-pciegen50-m22280": {
+      "interface": "M.2 PCIe 5.0 x4"
+    },
+    "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha": {
+      "interface": "PCIe 5.0 x16",
+      "chipset": "Radeon RX 9070 XT"
+    },
+    "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb": {
+      "interface": "PCIe 5.0 x16"
+    },
+    "model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb": {
+      "interface": "PCIe 5.0 x16"
+    },
+    "model:gpu:2270-512m-amd-ex1-firepro-pci": {
+      "interface": "PCI-Ex1"
+    },
+    "model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black": {
+      "rpm_max": 1600
+    },
+    "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black": {
+      "rpm_max": 1600
+    },
+    "model:case_fan:3-light-pwm-wings-120mm-3-rgb-black": {
+      "rpm_max": 1700
+    },
+    "model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown": {
+      "rpm_max": 800
+    },
+    "model:case_fan:a-p12-pro-rgb-120mm-1-rgb-black": {
+      "rpm_max": 3000
+    },
+    "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white": {
+      "rpm_max": 2500
+    },
+    "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white": {
+      "rpm_max": 2500
+    },
+    "model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm": {
+      "rpm_max": 1100
+    },
+    "model:case_fan:af120-elite-icue-series-single-120mm-1-rgb": {
+      "rpm_max": 2100
     }
   }
 }

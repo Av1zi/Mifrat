@@ -522,6 +522,33 @@ product page states one clearance, recorded per product in
   current web tech specs state 420 mm, and the two maker sources
   disagree.
 
+### Storage/GPU interfaces and fan speeds pinned from maker pages
+
+- Samsung 990 EVO (and EVO Plus) is a dual-mode drive: Samsung's
+  datasheet states Interface "PCIe 4.0 x4 / 5.0 x2 NVMe 2.0". The bare
+  vendor claim "PCIe 4.0" names the other mode, not a contradiction, so
+  the three capacities pin to the canonical `M.2 PCIe 5.0 x2` (the
+  4000GB listing that spelled out both modes already closed under the
+  dual-mode subset rule). The current KIOXIA EXCERIA G3 is a PCIe Gen5
+  x4 drive (128 GT/s on KIOXIA's own spec table); the published
+  reference figure "M.2 PCIe 3.0 x4" belonged to an older generation and
+  the vendor's "PCIe Gen 5.0" was right — pin `M.2 PCIe 5.0 x4`.
+- GPU bus interfaces: ASUS Prime RX 9070 XT OC and Gigabyte RX 9070 XT
+  GAMING OC are PCIe 5.0 x16 cards (Gigabyte's spec page: Card Bus
+  PCI-E 5.0); the PNY RTX 5080 ARGB EPIC-X lists Bus Type
+  "PCI-Express 5.0 x16" on PNY's own page. Rival values "192-bit"
+  (a memory-bus width) and bare "PCI" carry no interface claim. The
+  FirePro 2270 512MB is AMD's PCIe x1 variant (AMD sold x16 and x1
+  options; the 512MB card is the x1), so `PCI-Ex1` stands.
+- Fan maximum speeds are variant-specific and retailers swap them:
+  be quiet! Light Wings LX 120mm PWM is 1600 rpm (the original Light
+  Wings PWM is 1700, the high-speed variants 2100/2500); ARCTIC P12 Pro
+  A-RGB is 600–3000 rpm and P14 Pro A-RGB 400–2500 rpm on ARCTIC's spec
+  sheets; Noctua NF-A12x25 G2 LS-PWM tops out at 1100 rpm and NF-S12A
+  ULN at 800 rpm (600 is its with-adaptor speed); the iCUE AF120 RGB
+  ELITE is 550–2100 rpm (the non-RGB AF120 ELITE is a different
+  1850 rpm fan).
+
 ## Replay evidence
 
 | Build | Observation scope | Open spec comparisons | Open product fields | All open catalog QA |
@@ -567,6 +594,8 @@ product page states one clearance, recorded per product in
 | local replay | GPU lengths and CPU default TDPs pinned from maker pages (15 products) | 292 | 289 | 344 |
 | `d9126272` (CI) | Bot catalog for `bd50cb45` (batch 20), verified on origin | 292 | 289 | 344 |
 | local replay | Case types and maximum GPU lengths pinned from maker pages (16 products; 5000T and O11 Vision-M deliberately left open) | 276 | 273 | 328 |
+| `858d757a` (CI) | Bot catalog for `d195ac7d` (batch 21), verified on origin | 276 | 273 | 328 |
+| local replay | Storage/GPU interfaces and fan speeds pinned from maker pages (18 products; incl. chipset correction surfaced by the interface pin) | 263 | 260 | 315 |
 | `4ab65695` (CI) | Bot catalog for `533148b4` | 427 | 417 | 467 |
 | local replay | Storage-list expansion/best-pairing regardless of winner, filter USB-C facets, case-type hyphens, reference clocks over title clocks, ethernet chip parsing | 413 | 403 | 453 |
 
