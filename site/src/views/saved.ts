@@ -102,6 +102,7 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
   const title = buildTitle(b, lang);
   const region = getRegion();
   const total = rows.reduce((sum, r) => sum + (regionPrice(r.product, region) ?? 0), 0);
+  const incomplete = rows.some((r) => regionPrice(r.product, region) === null);
   const first: Record<string, Product> = {};
   for (const r of rows) first[r.slot] ??= r.product;
   const watts = rows.reduce((sum, r) => sum + knownPartWattage(r.slot, r.product), 0);
@@ -135,7 +136,7 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
     })}</ul>
     ${more > 0 ? html`<p class="bcard__more">${t(lang, "andMoreParts").replace("{n}", String(more))}</p>` : ""}
     <footer class="bcard__foot">
-      <span class="bcard__total"><span>${t(lang, "totalShort")}</span><b>${formatPrice(total, currency, lang)}</b></span>
+      <span class="bcard__total"><span>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</span><b>${formatPrice(total, currency, lang)}</b></span>
       <span class="bcard__actions">
         <button type="button" class="btn btn--ghost btn--sm" data-duplicate="${saved.id}" data-name="${title}">${icon("copy", 15)}<span>${t(lang, "duplicateBuild")}</span></button>
         <a class="btn btn--primary btn--sm" href="${buildHash(saved.build)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>

@@ -18,6 +18,7 @@
  * console login; without it /admin/ stays locked).
  */
 
+import { rateLimitKey, readBodyCapped } from "./shared";
 import { dailyReport, type PushMessage } from "./src/ops/report";
 import { evaluate, israelParts, runFinding, type Finding, type LiveFacts, type NanoRun, type PipelineRun } from "./src/ops/rules";
 import type { OpsChecks, OpsStatus } from "./src/ops/types";
@@ -397,20 +398,41 @@ export async function handleEvent(request: Request, env: OpsEnv, now: Date): Pro
   if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
   const declared = Number(request.headers.get("content-length") ?? "0");
   if (declared > MAX_EVENT_BYTES) return json({ error: "too large" }, 413);
-  let body: Record<string, unknown>;
+  // Streamed byte cap (never buffer a hostile body whole); the cap counts
+  // BYTES via readBodyCapped, not UTF-16 code units.
+  const text = await readBodyCapped(request, MAX_EVENT_BYTES);
+  if (text === null) return json({ error: "too large" }, 413);
+  let parsed: unknown;
   try {
-    const text = await request.text();
-    if (text.length > MAX_EVENT_BYTES) return json({ error: "too large" }, 413);
-    body = JSON.parse(text);
+    parsed = JSON.parse(text);
   } catch {
     return json({ error: "body must be JSON" }, 400);
   }
-  const vendor = String(body.vendor ?? "");
-  const outcome = String(body.outcome ?? "");
-  if (!EVENT_VENDORS.has(vendor) || !OUTCOMES.has(outcome)) return json({ error: "bad event" }, 400);
+  if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return json({ error: "bad event" }, 400);
+  }
+  const body = parsed as Record<string, unknown>;
+  // Shape is validated, never coerced: String(["tms"])/Number("12") must not
+  // smuggle wrong-typed fields past the allowlists.
+  const vendor = body.vendor;
+  const outcome = body.outcome;
+  if (
+    typeof vendor !== "string" ||
+    typeof outcome !== "string" ||
+    !EVENT_VENDORS.has(vendor) ||
+    !OUTCOMES.has(outcome)
+  ) {
+    return json({ error: "bad event" }, 400);
+  }
   const ok = outcome === "ok";
   const detail = typeof body.detail === "string" ? body.detail.slice(0, 500) : null;
-  const items = Number.isFinite(Number(body.items)) ? Math.trunc(Number(body.items)) : null;
+  let items: number | null = null;
+  if (body.items !== undefined && body.items !== null) {
+    if (typeof body.items !== "number" || !Number.isFinite(body.items) || body.items < 0) {
+      return json({ error: "bad event" }, 400);
+    }
+    items = Math.trunc(body.items);
+  }
   const at = now.toISOString();
   await env.LISTS_DB.prepare(
     "INSERT INTO ops_runs (vendor, at, ok, outcome, detail, items) VALUES (?, ?, ?, ?, ?, ?)"
@@ -436,33 +458,62 @@ export async function handleEvent(request: Request, env: OpsEnv, now: Date): Pro
 
 const REALM = 'Basic realm="Mifrat scrape console", charset="UTF-8"';
 const MAX_FAILS_PER_10_MIN = 10;
+const FAIL_WINDOW_MS = 600_000;
+// Keyed by rateLimitKey (IPv6 by /64) like the lists limiter: keying on the
+// raw address let one host rotate through 2^64 sources in a /64 and never
+// trip the limit. Counters are per-isolate module state (same accepted
+// limitation as the lists limiter's in-memory fallback).
 const failures = new Map<string, number[]>();
 
-function tooManyFailures(ip: string, now: number): boolean {
-  const recent = (failures.get(ip) ?? []).filter((t) => t > now - 600_000);
-  failures.set(ip, recent);
-  if (failures.size > 5000) failures.clear();
-  return recent.length >= MAX_FAILS_PER_10_MIN;
+function recentFailures(key: string, now: number): number[] {
+  const recent = (failures.get(key) ?? []).filter((t) => t > now - FAIL_WINDOW_MS);
+  // Checking must not INSERT an entry: headerless hits are free for anyone
+  // to make, and entries for them let a flood push the map past its bound.
+  if (recent.length > 0) failures.set(key, recent);
+  else failures.delete(key);
+  return recent;
+}
+
+function recordFailure(key: string, now: number): void {
+  const recent = recentFailures(key, now);
+  recent.push(now);
+  failures.set(key, recent);
+  if (failures.size > 5000) {
+    // Bound memory by pruning expired entries (worker.ts pattern). Never
+    // clear() wholesale: that would forgive every attacker's counters,
+    // including the one that triggered the bound.
+    for (const k of failures.keys()) {
+      if ((failures.get(k) ?? []).every((t) => t <= now - FAIL_WINDOW_MS)) failures.delete(k);
+    }
+  }
+}
+
+function tooManyFailures(key: string, now: number): boolean {
+  return recentFailures(key, now).length >= MAX_FAILS_PER_10_MIN;
 }
 
 /** null = authorized; otherwise the refusal to send. */
 export function adminAuth(request: Request, env: OpsEnv, now = Date.now()): Response | null {
   const password = env.ADMIN_PASSWORD || "";
-  const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
+  const ip = rateLimitKey(request.headers.get("cf-connecting-ip") ?? "unknown");
   if (!password) return new Response("Admin is locked: set the ADMIN_PASSWORD Worker secret.", { status: 403, headers: { "cache-control": "no-store" } });
   if (tooManyFailures(ip, now)) return new Response("Too many attempts, try again in 10 minutes.", { status: 429, headers: { "cache-control": "no-store", "retry-after": "600" } });
   const header = request.headers.get("authorization") || "";
   let given = "";
   if (header.startsWith("Basic ")) {
     try {
-      const decoded = atob(header.slice(6).trim());
+      // The realm declares charset="UTF-8", so browsers send UTF-8 bytes;
+      // atob alone yields a Latin-1 string that could never match a
+      // non-ASCII password. Decode the bytes as UTF-8.
+      const bytes = Uint8Array.from(atob(header.slice(6).trim()), (c) => c.charCodeAt(0));
+      const decoded = new TextDecoder().decode(bytes);
       given = decoded.slice(decoded.indexOf(":") + 1); // any username
     } catch {
       given = "";
     }
   }
   if (sameToken(given, password)) return null;
-  if (header) failures.set(ip, [...(failures.get(ip) ?? []), now]);
+  if (header) recordFailure(ip, now);
   return new Response("Password required.", {
     status: 401,
     headers: { "www-authenticate": REALM, "cache-control": "no-store" },

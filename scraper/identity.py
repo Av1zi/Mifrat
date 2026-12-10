@@ -298,15 +298,16 @@ def cpu_model_code(brand, model) -> str | None:
         core, attached = match.group(1).lower(), match.group(2).lower()
 
     suffix = attached
-    if not suffix:
-        # "245 K" / "250K PLUS": the next word(s) may carry the suffix.
-        tail = rest[match.end():].split()
-        for word in tail[:2]:
-            key = word.lower().strip("+")
-            if key in _SUFFIX_WORDS:
-                suffix += key
-            else:
-                break
+    # "245 K" / "250K PLUS" / "245K F": spaced suffix words carry identity
+    # even when an attached suffix already exists — scanning only when the
+    # attached part is empty made "250K PLUS" collapse onto plain "250K".
+    tail = rest[match.end():].split()
+    for word in tail[:2]:
+        key = word.lower().strip("+")
+        if key in _SUFFIX_WORDS and not suffix.endswith(key):
+            suffix += key
+        else:
+            break
     # "PLUS" is a real model suffix ("250K PLUS" != "250K"); keep it attached.
     suffix = re.sub(r"[^a-z0-9]", "", suffix)
     return f"{core}{suffix}"
@@ -342,6 +343,47 @@ def _brand_tokens(listing: dict) -> set[str]:
     return tokens
 
 
+def _brand_compacts(listing: dict) -> set[str]:
+    """Whole-brand compact strings ("teamgroup", "lianli", "bequiet")."""
+    compacts: set[str] = set()
+    attrs = listing.get("attributes") or {}
+    for raw in (listing.get("brand"), attrs.get("brand"),
+                attrs.get("manufacturer")):
+        compact = re.sub(r"[^a-z0-9]", "", _text(raw).lower())
+        if len(compact) >= 2:
+            compacts.add(compact)
+    return compacts
+
+
+def _strip_brand_sequences(tokens: list[str], compacts: set[str]) -> list[str]:
+    """Drop title token runs whose concatenation is a known brand compact.
+
+    Brand detection folds spellings ("Team Group" and "TeamGroup" both read
+    as TeamGroup), but the single-token strip only matched the joined form,
+    so the spaced spelling leaked "team"/"group" into the model code and
+    forked one physical part into two identity groups."""
+    if not compacts or not tokens:
+        return tokens
+    out: list[str] = []
+    i = 0
+    while i < len(tokens):
+        joined = ""
+        hit_end = None
+        for j in range(i, len(tokens)):
+            joined += tokens[j]
+            if joined in compacts:
+                hit_end = j
+                break
+            if len(joined) > max(len(c) for c in compacts):
+                break
+        if hit_end is not None:
+            i = hit_end + 1
+        else:
+            out.append(tokens[i])
+            i += 1
+    return out
+
+
 def _model_code_from(listing: dict, raw) -> str | None:
     """Reduce one candidate model text to a stable code, or None."""
     # Ivory titles arrive HTML-escaped ("SL-INF &amp; Wireless"): the entity
@@ -354,10 +396,10 @@ def _model_code_from(listing: dict, raw) -> str | None:
         return None
 
     brands = _brand_tokens(listing)
+    raw_tokens = [token.lower() for token in re.split(r"[^A-Za-z0-9]+", text) if token]
     tokens: list[str] = []
-    for token in re.split(r"[^A-Za-z0-9]+", text):
-        key = token.lower()
-        if not key or key in brands or key in _MODEL_NOISE:
+    for key in _strip_brand_sequences(raw_tokens, _brand_compacts(listing)):
+        if key in brands or key in _MODEL_NOISE:
             continue
         tokens.append(key)
     if not tokens:

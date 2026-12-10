@@ -145,21 +145,26 @@ export function buildPricing(ctx: BuilderCtx) {
       }
     }
   }
-  return { total, incomplete: region === "eilat" && missing > 0, priced };
+  // A part with no price in the active region (incl. an Eilat-only part in
+  // main mode) makes the sum a subtotal, never a full total.
+  return { total, incomplete: missing > 0, priced };
 }
 
 /** Plain-text / markdown export of the current parts list. */
 export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string {
   const { lang, currency } = ctx;
   const origin = appUrl();
+  const region = getRegion();
   const pricing = buildPricing(ctx);
   const total = pricing.incomplete && pricing.priced === 0 ? "—" : formatPrice(pricing.total, currency, lang);
-  const totalLabel = t(lang, pricing.incomplete ? "eilatSubtotal" : "totalLabel");
+  const totalLabel = t(
+    lang,
+    pricing.incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalLabel"
+  );
   const lines: string[] =
     mode === "markdown"
       ? [`${t(lang, "componentHeading")}|${t(lang, "markdownItem")}|${t(lang, "priceHeading")}`, ":----|:----|:----"]
       : [];
-  const region = getRegion();
   for (const slot of BUILD_SLOTS) {
     for (const product of ctx.parts.get(slot.id) ?? []) {
       const price = regionPrice(product, region);

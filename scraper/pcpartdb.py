@@ -434,7 +434,12 @@ def _score(query_norm: str, part: dict) -> float:
         if _MODEL_TOKEN_RE.match(token)
     }
 
-    if model_tokens and model_tokens <= name_tokens:
+    # Unmatched query tokens ("ti" in "rtx 4070 ti" against a plain 4070 row)
+    # must block the shortcut: the model token alone would tie a Ti with its
+    # plain sibling at 95. Chip-family words are the only allowed extras.
+    _FAMILY_WORDS = {"geforce", "radeon", "amd", "intel", "nvidia", "rtx", "gtx", "rx"}
+    if (model_tokens and model_tokens <= name_tokens
+            and (query_tokens - name_tokens) <= _FAMILY_WORDS):
         return 95.0
 
     if fuzz is None:

@@ -43,10 +43,12 @@ def case_clearance_resolution(category: str, field: str, selected, source: str |
                 or evidence.get("match_method") != "exact_key" and not exact_proof
                 or evidence.get("meaning") != field or not unit_ok
                 or not (shared_proof or exact_proof)
-                or not evidence.get("complete")
+                or evidence.get("complete") is not True
                 or not str(evidence.get("source_url") or "").startswith("https://")
                 or not re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("fingerprint") or ""))
                 or not isinstance(loser.get("rank"), (int, float))
+                or isinstance(loser.get("rank"), bool)
+                or not math.isfinite(loser["rank"])
                 or loser["rank"] <= TIER_MANUFACTURER):
             return None
         proofs.append(evidence["fingerprint"])

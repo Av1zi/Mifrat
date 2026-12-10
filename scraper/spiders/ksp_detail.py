@@ -71,7 +71,11 @@ def parse_specification(payload) -> dict[str, str]:
         if not head or not value:
             continue
         if head in out and out[head] != value:
-            head = f"{head} 2"
+            # Each repeat gets its own suffix; a fixed " 2" loses row three.
+            n = 2
+            while f"{head} {n}" in out:
+                n += 1
+            head = f"{head} {n}"
         out[head] = value
     return out
 
@@ -138,7 +142,7 @@ class KspDetailSpider(scrapy.Spider):
         if PENDING_PATH.exists():
             self._queue = [
                 entry for entry in json.loads(PENDING_PATH.read_text(encoding="utf-8"))
-                if str(entry.get("vendor_sku") or "").strip().isdigit()
+                if re.fullmatch(r"[0-9]+", str(entry.get("vendor_sku") or "").strip())
             ]
         yield from self._next_request()
 

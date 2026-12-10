@@ -97,7 +97,7 @@ export function slotsMarkup(ctx: BuilderCtx): Html {
       <tbody>${BUILD_SLOTS.map((slot) => slotRows(ctx, slot))}</tbody>
       <tfoot><tr>
         <td colspan="2" class="bt-note">${items.length > 0 ? buildFootNote(lang, items.length, stores) : t(lang, "buildEmptyNote")}</td>
-        <td class="bt-total"><span>${t(lang, pricing.incomplete ? "eilatSubtotal" : "totalShort")}</span><b>${total}</b></td>
+        <td class="bt-total"><span>${t(lang, pricing.incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</span><b>${total}</b></td>
         <td colspan="3" class="bt-foot-pad"></td>
       </tr></tfoot>
     </table></div>

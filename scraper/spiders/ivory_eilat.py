@@ -55,7 +55,7 @@ def parse_tiles(response) -> list[dict]:
     seen: set[str] = set()
     for anchor in response.css("a.product-anchor[data-product-id]"):
         pid = (anchor.attrib.get("data-product-id") or "").strip()
-        if not pid.isdigit() or pid in seen:
+        if not re.fullmatch(r"[0-9]+", pid) or pid in seen:
             continue
         details = anchor.css("div.pricing-details")
         if not details:

@@ -202,9 +202,13 @@ def parse_cpu(text_input: str) -> list[tuple]:
     # clean_text drops Hebrew, so 1PC's mistranslated "צבע טרי" (tray) /
     # "צבע אריזת קופסה" (box) only survive in the raw input.
     packaging_text = f"{text_value} {text_input}"
-    if text.CPU_PACKAGING_TRAY_RE.search(packaging_text):
+    # Both stated ("Boxed no tray") is no fact at all — the same rule
+    # witness.listing_title_packaging applies; tray must not win by order.
+    tray_stated = bool(text.CPU_PACKAGING_TRAY_RE.search(packaging_text))
+    box_stated = bool(text.CPU_PACKAGING_BOX_RE.search(packaging_text))
+    if tray_stated and not box_stated:
         pairs.append(("packaging", "tray", 0.9))
-    elif text.CPU_PACKAGING_BOX_RE.search(packaging_text):
+    elif box_stated and not tray_stated:
         pairs.append(("packaging", "boxed", 0.9))
 
     tdp = text.TDP_RE.search(text_value)

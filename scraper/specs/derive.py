@@ -60,7 +60,9 @@ def cpu_tier(model: str | None) -> str | None:
 
 def cpu_generation(model: str | None) -> str | None:
     """Sibling-group label for a CPU model (Ryzen 7000 / Gen 14 / ...)."""
-    text = str(model or "")
+    # Vendors hyphenate Intel models ("Core i5-13600K"); normalize separators
+    # here as _generation_number already does, or the label comes back None.
+    text = re.sub(r"[-_]+", " ", str(model or ""))
     match = re.search(r"\bRyzen\s?[3-9]\s?(?:PRO\s?)?(\d)\d{3}", text, re.I)
     if match:
         return f"Ryzen {match.group(1)}000"
@@ -265,6 +267,10 @@ def expected_microarchitecture(model: str | None) -> str | None:
         return None
     for token, uarch in _AMD_APU_UARCH.items():
         if re.search(rf"\b{token}\b", text, re.I):
+            # "3000G" alone is the Athlon (Zen); Ryzen 5 PRO 3000G is the
+            # Picasso PRO APU (Zen+) — the PRO marker disambiguates.
+            if token == "3000G" and re.search(r"\bPRO\b", text, re.I):
+                return "Zen+"
             return uarch
     if _AMD_PREFIX.search(text):
         if _AMD_MOBILE_SUFFIX.search(text):
@@ -313,7 +319,8 @@ def _box_cooler(model: str, packaging: str | None) -> bool | None:
         if re.search(r"\d{4,5}(?:K|KF|KS|X|XE)$", alnum) or re.search(
                 r"\bUltra\b.*\d{3}KF?\b", text, re.I):
             return False
-        if re.search(r"\bi[3579]\b", text, re.I) and (_generation_number(text) or 0) in range(10, 15):
+        if (re.search(r"\bi[3579]\b", text, re.I) and (_generation_number(text) or 0) in range(10, 15)
+                and not _INTEL_MOBILE_SUFFIX.search(alnum)):
             return True
     return None
 
@@ -374,32 +381,36 @@ def _infer_cpu(specs: dict, sources: dict) -> list[str]:
         fill("core_family", intel_uarch[0], "cpu.architecture_family")
         fill("lithography_nm", intel_uarch[1], "cpu.architecture_node")
 
-    # SMT from the core/thread arithmetic, when the vendor printed counts
-    # but no SMT flag. 2 threads/core IS SMT on x86; a hybrid part can
-    # never land exactly on 2x (P-cores take 2 threads each, E-cores 1,
-    # so 2P+E != 2(P+E) whenever E > 0); threads == cores is a part
-    # without it. Hybrid 10C/16T shapes match neither and stay null.
+    # Architecture-defined SMT outranks count arithmetic: every desktop
+    # Core 12th-14th gen ships Hyper-Threading (the E-cores never take it
+    # away: T/S/F power and KS bins keep HT; HX rides along as desktop
+    # silicon in BGA, all of it HT), and Arrow Lake dropped SMT from the
+    # architecture itself (Lion Cove / Skymont have no Hyper-Threading on
+    # any SKU), so a desktop Ultra 200 part is False by definition, counts
+    # or no counts. Mobile tails stay out — a generation number never
+    # pinned those. Wrong vendor thread counts must not override either.
     threads = specs.get("thread_count")
     model_alnum = re.sub(r"[^A-Za-z0-9]", "", model_text).upper()
-    if isinstance(cores, int) and isinstance(threads, int) and cores > 0:
+    arch_smt: tuple[bool, str] | None = None
+    if re.search(r"\bCore\s?(i[3579]|Ultra\s?[3579])\b", model_text, re.I):
+        if (_ULTRA_ARROW_LAKE.search(model_text)
+                and not _INTEL_MOBILE_SUFFIX.search(model_alnum)):
+            arch_smt = (False, "cpu.arrow_lake_no_ht")
+        elif (not _INTEL_MOBILE_SUFFIX.search(model_alnum)
+                and _generation_number(model_text) in (12, 13, 14)):
+            arch_smt = (True, "cpu.intel_gen_ht")
+    if arch_smt is not None:
+        fill("smt", arch_smt[0], arch_smt[1])
+    elif isinstance(cores, int) and isinstance(threads, int) and cores > 0:
+        # SMT from the core/thread arithmetic, when the vendor printed
+        # counts but no SMT flag. 2 threads/core IS SMT on x86; a hybrid
+        # part can never land exactly on 2x (P-cores take 2 threads each,
+        # E-cores 1, so 2P+E != 2(P+E) whenever E > 0); threads == cores
+        # is a part without it. Hybrid 10C/16T shapes match neither.
         if threads == cores:
             fill("smt", False, "cpu.thread_math_no_smt")
         elif threads == 2 * cores:
             fill("smt", True, "cpu.thread_math_smt")
-    if re.search(r"\bCore\s?(i[3579]|Ultra\s?[3579])\b", model_text, re.I):
-        # Every desktop Core 12th-14th gen ships Hyper-Threading (the
-        # E-cores never take it away: T/S/F power and KS bins keep HT;
-        # HX rides along as desktop silicon in BGA, all of it HT).
-        # Mobile tails stay out — a generation number never pinned those.
-        if (not _INTEL_MOBILE_SUFFIX.search(model_alnum)
-                and _generation_number(model_text) in (12, 13, 14)):
-            fill("smt", True, "cpu.intel_gen_ht")
-        # Arrow Lake dropped SMT from the architecture itself (Lion Cove
-        # / Skymont have no Hyper-Threading on any SKU), so a desktop
-        # Ultra 200 part is False by definition, counts or no counts.
-        if (_ULTRA_ARROW_LAKE.search(model_text)
-                and not _INTEL_MOBILE_SUFFIX.search(model_alnum)):
-            fill("smt", False, "cpu.arrow_lake_no_ht")
 
     # No SMT means one thread per core: the thread count is the core count.
     if specs.get("smt") is False and isinstance(cores, int) and cores > 0:
@@ -458,7 +469,9 @@ def _infer_cpu(specs: dict, sources: dict) -> list[str]:
     # Desktop platform facts are safe only for model families with a
     # one-to-one socket relationship.  Mobile suffixes and EPYC are excluded;
     # no SKU-specific chipset or board compatibility is guessed here.
-    if not socket and not _EPYC.search(model_text) and not _AMD_MOBILE_SUFFIX.search(model_text):
+    if (not socket and not _EPYC.search(model_text)
+            and not _AMD_MOBILE_SUFFIX.search(model_text)
+            and not _INTEL_MOBILE_SUFFIX.search(model_text)):
         generation = _generation_number(model)
         platform_socket = None
         if is_amd and not re.search(r"\bThreadripper\b", model_text, re.I) and generation in {1, 2, 3, 4, 5}:
@@ -560,7 +573,7 @@ def _infer_storage(specs: dict, sources: dict, context: dict | None = None) -> l
         if re.match(r"\s*m\.?2", interface, re.I):
             filled += _fill(specs, sources, "form_factor", "M.2",
                             "storage.interface_form_factor")
-    generation = re.search(r"pcie\s?([345])(?:\.0)?\b", interface, re.I)
+    generation = re.search(r"pcie\s?(?:gen\s?)?([345])(?:\.0)?\b", interface, re.I)
     if generation:
         filled += _fill(specs, sources, "pcie_gen", int(generation.group(1)),
                         "storage.interface_pcie_generation")

@@ -550,6 +550,7 @@ class ResolutionTests(unittest.TestCase):
                                 "source": "vendor:detail", "listing_key": "tms:case"}}
         result = resolution.case_clearance_resolution(
             "case", "max_cooler_height_mm", 167, "manufacturer", [conflict])
+        assert result is not None
         self.assertEqual(result["state"], "auto_resolved")
         self.assertIsNone(resolution.case_clearance_resolution(
             "case", "max_cooler_height_mm", 167, "manufacturer", [conflict], uncertain=True))
@@ -1652,6 +1653,7 @@ class QaPreventionTests(unittest.TestCase):
                                   "source": "vendor:detail"}}]
         result = resolution.case_clearance_resolution(
             "case", "max_cooler_height_mm", 159, "manufacturer", conflicts)
+        assert result is not None
         self.assertEqual(result["reason"], "exact_manufacturer_clearance")
         for unit, expected in (("mm", True), ("cm", False)):
             conflicts[0]["kept"] = {**conflicts[0]["kept"], "evidence": {**evidence, "unit": unit}}

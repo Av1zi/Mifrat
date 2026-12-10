@@ -194,11 +194,23 @@ def encode_cover(img: Image.Image, dest_path: Path) -> None:
     flat = flatten_on_white(img)
     flat.thumbnail((MAX_DIMENSION, MAX_DIMENSION), Image.Resampling.LANCZOS)
     dest_path = _assert_inside_images(dest_path)
-    for quality in (WEBP_QUALITY, 68, 60, 52):
+    # Quality ladder first (normal photos settle at WEBP_QUALITY, unchanged);
+    # a pathological incompressible photo then SHRINKS instead of writing an
+    # over-budget file — check_image_files treats oversize as an integrity
+    # failure that blocks publish, so one bad photo must never freeze prices.
+    image = flat
+    buf = BytesIO()
+    for quality in (WEBP_QUALITY, 68, 60, 52, 44, 36):
         buf = BytesIO()
-        flat.save(buf, "WEBP", quality=quality, method=WEBP_METHOD)
+        image.save(buf, "WEBP", quality=quality, method=WEBP_METHOD)
         if buf.tell() <= COVER_MAX_BYTES:
             break
+    while buf.tell() > COVER_MAX_BYTES and max(image.size) > 64:
+        width, height = image.size
+        image = image.resize((max(1, int(width * 0.8)), max(1, int(height * 0.8))),
+                             Image.Resampling.LANCZOS)
+        buf = BytesIO()
+        image.save(buf, "WEBP", quality=36, method=WEBP_METHOD)
     # Validate the actual encoded pixels, not the source: resizing and WebP
     # compression can change values near the publish gate's cutoff.
     with Image.open(buf) as encoded:
@@ -418,7 +430,12 @@ def _row_candidate_urls(item: dict) -> list[str]:
     unsuffixed original along and the original is what gets fetched.
     """
     urls: list[str] = []
-    for raw in [*(item.get("image_urls") or []), item.get("image_url")]:
+    listed = item.get("image_urls")
+    if isinstance(listed, str):
+        listed = [listed]  # a bare string is one URL, not N one-char URLs
+    elif not isinstance(listed, (list, tuple)):
+        listed = []
+    for raw in [*(listed or []), item.get("image_url")]:
         if not raw or not _has_basename(str(raw)):
             continue
         expanded = candidate_urls(str(raw))

@@ -97,7 +97,11 @@ def _legacy_shapes(category: str | None, specs: dict) -> dict:
     if specs.get("pcie_gen") is not None:
         out["pcie_gen"] = f"PCIe Gen {int(specs['pcie_gen'])}.0"
     if specs.get("packaging"):
-        out["packaging"] = "Tray" if specs["packaging"] in ("tray", "oem") else "Box"
+        # bulk is its own enum value, never "Box": re-ingesting "Box" would
+        # read back as boxed and lose the distinction.
+        out["packaging"] = {"boxed": "Box", "tray": "Tray", "oem": "Tray",
+                            "bulk": "Bulk"}.get(str(specs["packaging"]).strip().lower(),
+                                                 str(specs["packaging"]))
     if specs.get("efficiency"):
         out["efficiency"] = "80 PLUS " + str(specs["efficiency"]).replace("80+ ", "")
     if specs.get("wattage_w") is not None:

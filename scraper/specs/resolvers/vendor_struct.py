@@ -342,7 +342,7 @@ def _cache_mb(number_text, unit_text):
 _ECC_POS_RE = re.compile(r"\bECC\b|ECC\s*REG|R-DIMM|RDIMM|LRDIMM|LR-DIMM", re.I)
 _ECC_NEG_RE = re.compile(r"Non[-\s]?ECC|ללא\s*ECC|\bNO\s*ECC\b", re.I)
 _REG_POS_RE = re.compile(r"\bREG\b|RDIMM|LRDIMM|LR-DIMM|R-DIMM\b|Registered", re.I)
-_REG_NEG_RE = re.compile(r"Unbuffered|UDIMM|Non[-\s]?ECC", re.I)
+_REG_NEG_RE = re.compile(r"Unbuffered|UDIMM|Non[-\s]?ECC|Unregistered|Not[-\s]?Registered|Non[-\s]?Registered", re.I)
 
 
 def _emit_memory_ecc(facts: dict, category: str, value, source: str) -> None:

@@ -76,8 +76,20 @@ def _kind_key(kind: str) -> str:
 
 
 def video_port_counts(text: str) -> dict[str, int | None] | None:
-    """Per-kind explicit counts (None when a token states no count)."""
+    """Per-kind explicit counts (None when a token states no count).
+
+    Repeated tokens for one kind ADD up ("1x HDMI 2.0 | 2x HDMI 2.1" is
+    three HDMI ports); an unstated count anywhere makes that kind's total
+    unknown (None), never a silent last-token-wins."""
     counts: dict[str, int | None] = {}
+
+    def add(kind: str, count: int | None) -> None:
+        if kind not in counts:
+            counts[kind] = count
+            return
+        current = counts[kind]
+        counts[kind] = current + count if current is not None and count is not None else None
+
     for token in re.split(r"[|,]", text):
         token = token.strip().replace("®", "").replace("™", "")
         if not token:
@@ -90,21 +102,21 @@ def video_port_counts(text: str) -> dict[str, int | None] | None:
                 continue
         if "thunderbolt" in token.casefold():
             match = re.match(r"(\d+)\s*x\s*", token, re.I)
-            counts["usb-c"] = int(match[1]) if match else None
+            add("usb-c", int(match[1]) if match else None)
             continue
         if token.casefold() == "dp":
-            counts["displayport"] = None
+            add("displayport", None)
             continue
         match = _VIDEO.fullmatch(token)
         if match:
-            counts[_kind_key(match["kind"])] = int(match["count"]) if match["count"] else None
+            add(_kind_key(match["kind"]), int(match["count"]) if match["count"] else None)
             continue
         if _USB_VIDEO.fullmatch(token):
             match = re.match(r"(\d+)\s*x\s*", token, re.I)
-            counts["usb-c"] = int(match[1]) if match else None
+            add("usb-c", int(match[1]) if match else None)
             continue
         if re.fullmatch(r"usb[ -](?:type[ -])?c", token, re.I):
-            counts["usb-c"] = None
+            add("usb-c", None)
             continue
         return None
     return counts or None
@@ -117,7 +129,14 @@ def same_port_list(field: str, left: str, right: str) -> bool:
             match = _VIDEO.fullmatch(part)
             if match:
                 return _video_label(match).casefold()
-            return part if _USB_VIDEO.fullmatch(part) else None
+            usb = _USB_VIDEO.fullmatch(part)
+            if usb:
+                # Every recognized USB-C alt-mode spelling is one port kind;
+                # returning the verbatim token forked equivalent lists.
+                count = usb["count"]
+                label = "usb type-c (displayport alt mode)"
+                return f"{count} x {label}" if count else label
+            return None
         return part if _EXPANSION.fullmatch(part) else None
 
     def signature(value: str) -> list[str] | None:
@@ -137,8 +156,11 @@ def has_board_storage_interface(text: str) -> bool:
     if _INTERNAL_STORAGE.search(text):
         return True
     # A dedicated plain PCIe storage claim can be incomplete. A list of
-    # rear I/O or network features supplies no internal storage evidence.
-    return not _PERIPHERAL.search(text)
+    # rear I/O or network features supplies no internal storage evidence —
+    # and neither does empty or unrelated text: positive evidence required.
+    if _PERIPHERAL.search(text):
+        return False
+    return _storage_link(text) is not None
 
 
 def internal_storage_ports(entries: list[str]) -> list[str]:
@@ -236,7 +258,9 @@ def compatible_storage_description(field: str, left: str, right: str) -> bool:
         def modes(value: str) -> list[dict[str, str]] | None:
             parsed = [_storage_link(part.strip())
                       for part in re.split(r"\s+/\s+", value) if part.strip()]
-            return parsed if parsed and all(part is not None for part in parsed) else None
+            if not parsed or any(part is None for part in parsed):
+                return None
+            return [part for part in parsed if part is not None]
 
         left_modes, right_modes = modes(left), modes(right)
         if left_modes is None or right_modes is None:
@@ -449,17 +473,14 @@ def usb_facets_compatible(left, right) -> bool:
 
 def includes_usb_facets(selected, facets) -> bool:
     """Positive builder facets may omit ports, connectors, counts or speeds."""
-    if isinstance(selected, str):
-        selected = re.split(r"[|,]", selected)
-    if isinstance(facets, str):
-        facets = re.split(r"[|,]", facets)
-    if not isinstance(selected, list) or not isinstance(facets, list) or not facets:
+    # Parse through _usb_facet_list (not _usb_facet alone) so Thunderbolt
+    # spellings parse on the selected side too ("Thunderbolt 4" provides a
+    # USB-C facet).
+    available = _usb_facet_list(selected) or []
+    wanted_list = _usb_facet_list(facets)
+    if not wanted_list:
         return False
-    available = [port for item in selected if isinstance(item, str) and (port := _usb_facet(item))]
-    for item in facets:
-        wanted = _usb_facet(item) if isinstance(item, str) else None
-        if wanted is None:
-            return False
+    for wanted in wanted_list:
         count, connector, rates, version = wanted
         if not any((not count or not q or q == count) and (not connector or not c or c == connector)
                    and (not rates or not r or bool(rates & r)) and (not version or not v or v == version)

@@ -188,6 +188,12 @@ def _round_price(raw_price):
         return None
 
 
+def _positive_price(price):
+    """A shekel price is positive by definition: 0/negative vendor junk is
+    no price (matching.normalize_price enforces the same rule downstream)."""
+    return price if price is not None and price > 0 else None
+
+
 class OnePcStopOnBlockMiddleware(StopOnBlockMiddleware):
     def is_blocked(self, response):
         if response.status in BLOCK_STATUS_CODES or super().is_blocked(response):
@@ -335,7 +341,7 @@ class OnePcSpider(scrapy.Spider):
         if parsed.hostname not in {"1pc.co.il", "www.1pc.co.il"} or parsed.path.rstrip("/") != f"/web/cat/{cid}":
             return None
         value = parse_qs(parsed.query).get("page", ["1"])
-        return int(value[0]) if len(value) == 1 and value[0].isdigit() else None
+        return int(value[0]) if len(value) == 1 and re.fullmatch(r"[0-9]+", value[0]) else None
 
     def parse_category(self, response):
         cid = response.meta["cid"]
@@ -397,21 +403,21 @@ class OnePcSpider(scrapy.Spider):
         prices = card.css(".pcard-prices")
         current = prices.css(".current-price, .price-current, [itemprop=price]")
         if len(current) == 1 and current.attrib.get("content"):
-            return _round_price(current.attrib["content"])
+            return _positive_price(_round_price(current.attrib["content"]))
         texts = (current or prices).xpath(
             ".//text()[not(ancestor::del or ancestor::s or ancestor::strike or "
             "ancestor::*[contains(concat(' ',normalize-space(@class),' '),' old-price ') or "
             "contains(concat(' ',normalize-space(@class),' '),' price-old ')])]"
         ).getall()
         match = CARD_PRICE_RE.fullmatch(" ".join(text.strip() for text in texts if text.strip()))
-        return _round_price(re.sub(r"[,\s]", "", match[1])) if match else None
+        return _positive_price(_round_price(re.sub(r"[,\s]", "", match[1]))) if match else None
 
     def _to_listing(self, raw, slot):
         if not isinstance(raw, dict):
             return None
         product_id = raw.get("id")
         title = raw.get("name")
-        if not str(product_id or "").isdigit() or not isinstance(title, str) or not title.strip():
+        if not re.fullmatch(r"[0-9]+", str(product_id or "")) or not isinstance(title, str) or not title.strip():
             return None
         image = raw.get("image")
         return ListingItem(
@@ -420,7 +426,7 @@ class OnePcSpider(scrapy.Spider):
             vendor_sku=str(product_id),
             title_raw=title.strip(),
             url=PRODUCT_URL.format(pid=product_id),
-            price_ils=_round_price(raw.get("price")),
+            price_ils=_positive_price(_round_price(raw.get("price"))),
             in_stock=True,
             category_guess=SLOTS[slot],
             image_url=urljoin(SITE_BASE + "/", image) if image else None,

@@ -1114,6 +1114,13 @@ def clean_detail_value(value) -> str | None:
         if text.lower().startswith(prefix):
             return "no"
 
+    # A bare opening negation ("לא AM5", "No AM5") negates the whole value:
+    # translating only the negation word would keep the token it negates
+    # ("no AM5" -> socket AM5). Whole-value "no", like the prefixes above.
+    first_word = text.split(" ", 1)[0].translate(_GERESH_STRIP)
+    if first_word == "לא" or text.lower().startswith("no "):
+        return "no"
+
     out: list[str] = []
     for word in text.split(" "):
         bare = word.translate(_GERESH_STRIP)

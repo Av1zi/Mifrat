@@ -167,13 +167,13 @@ GPU_CHIP_RE = re.compile(
     re.I,
 )
 
-VRAM_RE = re.compile(r"\b(\d{1,2})\s?G(?:B)?\b")
+VRAM_RE = re.compile(r"\b(\d{1,2})\s?G(?:B)?\b", re.I)
 GMEM_RE = re.compile(r"\bS?DDR([345]X?)\b|\bGDDR([567]X?)\b|\bHBM(\d?)\b", re.I)
 # Vendors write "2,542MHz", which clean_text turns into "2 542MHz": the
 # thousands group is part of the number, never a separate 542 MHz clock.
 CORE_CLOCK_RE = re.compile(r"(?<![\d,.])\b(\d[\s,]\d{3}|\d{3,4})\s?MHZ\b", re.I)
 BOOST_CLOCK_RE = re.compile(r"\bBOOST\s*[:\\-]?\s*(\d[\s,]\d{3}|\d{3,4})\s?MHZ\b", re.I)
-TDP_RE = re.compile(r"\b(\d{2,4})\s?W\b")
+TDP_RE = re.compile(r"\b(\d{2,4})\s?W\b", re.I)
 LENGTH_MM_RE = re.compile(r"\b(\d{2,3})\s?MM\b", re.I)
 PCIE_INTERFACE_RE = re.compile(r"PCI\s*E?\s*([345]\.0)?\s*X\s*16", re.I)
 
@@ -181,7 +181,7 @@ PCIE_INTERFACE_RE = re.compile(r"PCI\s*E?\s*([345]\.0)?\s*X\s*16", re.I)
 # PSU
 # --------------------------------------------------------------------------
 
-WATT_RE = re.compile(r"\b(\d{3,4})\s?W\b")
+WATT_RE = re.compile(r"\b(\d{3,4})\s?W\b", re.I)
 WATT_PSU_FALLBACK_RE = re.compile(r"\b(\d{3,4})P\b")  # e.g. Ai1300P without W
 EFF_RE = re.compile(r"80\s?PLUS\s?(TITANIUM|PLATINUM|GOLD|SILVER|BRONZE|WHITE)", re.I)
 MOD_RE = re.compile(

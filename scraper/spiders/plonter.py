@@ -296,13 +296,23 @@ class PlonterSpider(scrapy.Spider):
                 else None
             )
 
+            # Stock from the feed's `amount` column (module docstring: blank
+            # means unknown, never assumed in stock).
+            amount = str(row.get("amount") or "").strip()
+            in_stock = None
+            if amount:
+                try:
+                    in_stock = int(amount) > 0
+                except ValueError:
+                    in_stock = None
+
             yield ListingItem(
                 vendor_id=VENDOR_ID,
                 vendor_sku=sku,
                 title_raw=row.get("title"),
                 url=PRODUCT_URL_TEMPLATE.format(sku=quote(sku)),
                 price_ils=row.get("price_total"),
-                in_stock=True,  # Explicitly set to True
+                in_stock=in_stock,
                 category_guess=row.get("engdivision"),  # Clean English category
                 image_url=image_url,
                 vendor_meta={

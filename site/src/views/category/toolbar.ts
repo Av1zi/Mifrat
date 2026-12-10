@@ -35,13 +35,14 @@ export function buildCardMarkup(ctx: CategoryCtx): Html {
   if (build.items.length === 0) return html``;
   const region = getRegion();
   const total = build.items.reduce((sum, { product }) => sum + (regionPrice(product, region) ?? 0), 0);
+  const incomplete = build.items.some(({ product }) => regionPrice(product, region) === null);
   const watts = build.items.reduce((sum, { slotId, product }) => sum + knownPartWattage(slotId, product), 0);
   const showCompat = ctx.targetSlotId !== null;
   return html`<section class="card rail-build" aria-label="${t(lang, "yourBuildTitle")}">
     <header class="rail-build__head"><span>${t(lang, "yourBuildTitle")}</span><a href="#/build">${t(lang, "toBuild")}</a></header>
     <dl class="rail-build__stats">
       <div><dt>${t(lang, "partsShort")}</dt><dd>${build.items.length}</dd></div>
-      <div><dt>${t(lang, "totalShort")}</dt><dd>${formatPrice(total, currency, lang)}</dd></div>
+      <div><dt>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</dt><dd>${formatPrice(total, currency, lang)}</dd></div>
       ${watts > 0 ? html`<div><dt>${t(lang, "wattageShort")}</dt><dd>${watts}W</dd></div>` : ""}
     </dl>
     ${showCompat

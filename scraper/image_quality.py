@@ -24,9 +24,18 @@ def border_black_share(img: Image.Image) -> float:
     """Share of sampled border pixels (2px frame) that are near-black."""
     rgb = img.convert("RGB")
     width, height = rgb.size
-    if width < 8 or height < 8:
-        return 0.0
     px = load_pixels(rgb)
+    if width < 8 or height < 8:
+        # Tiny image: the whole frame is border — sample every pixel instead
+        # of reporting a reassuring 0.0 for an all-black 4x4.
+        dark = total = 0
+        for y in range(height):
+            for x in range(width):
+                r, g, b = rgb_at(px, x, y)
+                total += 1
+                if r < BLACK_CUTOFF and g < BLACK_CUTOFF and b < BLACK_CUTOFF:
+                    dark += 1
+        return dark / total if total else 0.0
     step_x = max(1, width // 100)
     step_y = max(1, height // 100)
     dark = total = 0
@@ -41,9 +50,11 @@ def border_black_share(img: Image.Image) -> float:
 
 
 def load_dark_cover_allowlist() -> dict[str, str]:
+    # A malformed/hand-edited ledger falls back to empty (like the
+    # image_score loaders) instead of crashing the publish check.
     try:
         data = json.loads(DARK_COVER_ALLOWLIST.read_text(encoding="utf-8"))
         covers = data.get("covers") or {}
         return {str(k): str(v) for k, v in covers.items()}
-    except FileNotFoundError:
+    except (OSError, ValueError, AttributeError, TypeError):
         return {}

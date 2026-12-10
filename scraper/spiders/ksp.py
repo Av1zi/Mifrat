@@ -48,6 +48,7 @@ and exits non-zero rather than publishing a partial day.
 """
 
 import json
+import math
 import re
 from datetime import datetime, timezone
 
@@ -219,15 +220,25 @@ MAX_PAGES_PER_CATEGORY = 60
 
 
 def _as_int(value):
-    """KSP sometimes sends numbers as strings; return None when unusable."""
+    """KSP sometimes sends numbers as strings; return None when unusable.
+
+    Thousands commas are marks ("1,299" is 1299, not 1), the sign is kept
+    ("-50" stays negative so callers' <=0 gates reject it), fractions round
+    to whole shekels, and non-finite floats are unusable — never a crash."""
     if isinstance(value, bool) or value is None:
         return None
     if isinstance(value, int):
         return value
     if isinstance(value, float):
-        return int(value)
-    match = re.search(r"\d+", str(value))
-    return int(match.group(0)) if match else None
+        return int(round(value)) if math.isfinite(value) else None
+    match = re.search(r"-?[\d][\d,]*(?:\.\d+)?", str(value))
+    if not match:
+        return None
+    try:
+        number = float(match.group(0).replace(",", ""))
+    except ValueError:
+        return None
+    return int(round(number)) if math.isfinite(number) else None
 
 
 def _category_threshold(baseline: int) -> float:
@@ -463,7 +474,10 @@ class KspSpider(scrapy.Spider):
           - laptop/USB/drive cooler -> dropped
         """
         type_tag = str(tags.get("סוג") or "")
-        if guess == "ram" and ("SODIMM" in type_tag or "לניידים" in type_tag):
+        # Case/hyphen-insensitive: "SO-DIMM"/"Sodimm" are the same laptop
+        # module type as "SODIMM" and must not pass as desktop RAM.
+        type_compact = re.sub(r"[^A-Za-z0-9]", "", type_tag).upper()
+        if guess == "ram" and ("SODIMM" in type_compact or "לניידים" in type_tag):
             return guess, False
         if guess == "gpu" and "מחזיק" in type_tag:
             return guess, False

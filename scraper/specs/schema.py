@@ -211,6 +211,10 @@ SCHEMA_UNKNOWN_VALUES: dict[tuple[str, str], tuple[str, ...]] = {
     # Interface, form factor, NAND or enclosure words filed under SSD/HDD.
     ("storage", "type"): (r"PCI-?E.*", r"M\.2.*", r"MVMe M\.2", r"USB.*", r"3\.5\"?",
                           r"(?:3D |V-NAND )?TLC(?: NAND)?", r"V-NAND TLC", r"(?:hanging )?box"),
+    # A bare "yes" on a modularity row is genuinely ambiguous (full vs semi):
+    # canon_modular refuses it on purpose (2026-12-10 audit) rather than
+    # guessing "full" as it once did for 28 PSUs.
+    ("psu", "modular"): (r"yes", r"true", r"1"),
 }
 
 

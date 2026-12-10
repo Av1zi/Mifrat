@@ -40,10 +40,25 @@ _FALSE = frozenset({"no", "n", "false", "0", "not included", "without", "nein", 
 _UNIT_TAIL = re.compile(
     r"(?i)\s*(mm|cm|kg|gb|tb|mb|kb|ghz|mhz|khz|hz|rpm|dba|db|volts?|v|watts?|w|"
     r"amps?|a|cfm|mmh2o|liters?|litres?|l|inch(es)?|in|ns|ms|mt/s|bps|gb/s|"
-    r"dimm|slots?|pins?)\b\.?$"
+    r"dimm|slots?|pins?|ס[\"״]?מ|מ[\"״]?מ)\b\.?$"
 )
 _NUM = re.compile(r"\d+(?:[.,]\d+)?")
 _PURE_NUMBER = re.compile(r"\s*\d+(?:[.,]\d+)?\s*")
+# Placeholder cells also arrive dressed up: "None.", "N/A.", "‏None" (RLM).
+_PLACEHOLDER_STRIP_RE = re.compile(r"[\u200b-\u200f\ufeff]")
+_THOUSANDS_RE = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
+_RANGE_RE = re.compile(r"\d\s*[-–—]\s*-?\d")
+_SIGNED_NUM = re.compile(r"(?<![\d.,])-?\d+(?:[.,]\d+)?")
+
+
+def _de_thousands(text: str) -> str:
+    """'10,000' / '2,000,000' -> '10000' / '2000000' (comma = thousands mark,
+    the vendor_struct convention); a lone decimal comma ('1,5') is untouched."""
+    return _THOUSANDS_RE.sub("", text)
+
+
+def _placeholder_key(text: str) -> str:
+    return _PLACEHOLDER_STRIP_RE.sub("", text).strip().strip(" ,;.").lower()
 
 
 def is_placeholder(value) -> bool:
@@ -51,7 +66,7 @@ def is_placeholder(value) -> bool:
     if value is None:
         return True
     if isinstance(value, str):
-        return value.strip().lower() in PLACEHOLDERS
+        return _placeholder_key(value) in PLACEHOLDERS
     return False
 
 
@@ -75,17 +90,30 @@ def strip_unit(text: str) -> str:
 
 
 def first_number(value) -> float | None:
-    """First numeric token in `value`, or None when there is none."""
+    """First numeric token in `value`, or None when there is none.
+
+    A range ("1.2-1.35", "16-18") is ambiguous for a single-valued field, so
+    it yields None rather than a guessed endpoint (dedicated range cells go
+    through parse_range). A leading minus is kept ("-65W" -> -65, which the
+    schema range check then rejects); thousands commas are removed
+    ("10,000" -> 10000) while a lone decimal comma stays decimal ("1,5")."""
     if isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
-        return float(value)
+        try:
+            number = float(value)
+        except OverflowError:
+            return None
+        return number if math.isfinite(number) else None
     if value is None:
         return None
     text = str(value)
+    if _RANGE_RE.search(text):
+        return None
+    text = _de_thousands(text)
     if _PURE_NUMBER.fullmatch(text):
         text = text.replace(",", ".")
-    match = _NUM.search(text)
+    match = _SIGNED_NUM.search(text)
     if not match:
         return None
     try:
@@ -159,15 +187,29 @@ def _number_to_float(token: str) -> float | None:
         return None
 
 
+def _finite_number(value, original) -> float:
+    """float() of a numeric input, or InvalidValue (never OverflowError:
+    callers like canonicalize_filter_values catch only InvalidValue)."""
+    try:
+        number = float(value)
+    except (OverflowError, ValueError):
+        raise InvalidValue(f"not a finite number: {original!r}") from None
+    if not math.isfinite(number):
+        raise InvalidValue(f"not a finite number: {original!r}")
+    return number
+
+
 def to_int(value, lo: float | None = None, hi: float | None = None) -> int:
     """Integer coercion. 12.0 -> 12, 2.5 -> invalid (never silently halved)."""
     if isinstance(value, bool):
         raise InvalidValue(f"bool is not an int: {value!r}")
+    if isinstance(value, (list, tuple, dict, set, frozenset)):
+        raise InvalidValue(f"not an int: {value!r}")
     if isinstance(value, (int, float)):
-        number = float(value)
+        number = _finite_number(value, value)
     else:
         number = first_number(strip_unit(value))
-    if number is None or math.isnan(number):
+    if number is None:
         raise InvalidValue(f"no number in {value!r}")
     rounded = round(number)
     if abs(number - rounded) > 0.01:
@@ -183,11 +225,13 @@ def to_int(value, lo: float | None = None, hi: float | None = None) -> int:
 def to_float(value, lo: float | None = None, hi: float | None = None) -> float:
     if isinstance(value, bool):
         raise InvalidValue(f"bool is not a float: {value!r}")
+    if isinstance(value, (list, tuple, dict, set, frozenset)):
+        raise InvalidValue(f"not a float: {value!r}")
     if isinstance(value, (int, float)):
-        number = float(value)
+        number = _finite_number(value, value)
     else:
         number = first_number(strip_unit(value))
-    if number is None or math.isnan(number):
+    if number is None:
         raise InvalidValue(f"no number in {value!r}")
     if lo is not None and number < lo:
         raise InvalidValue(f"{number} below minimum {lo}")
@@ -197,6 +241,8 @@ def to_float(value, lo: float | None = None, hi: float | None = None) -> float:
 
 
 def to_bool(value) -> bool:
+    if isinstance(value, (list, tuple, dict, set, frozenset)):
+        raise InvalidValue(f"not a boolean: {value!r}")
     if isinstance(value, bool):
         return value
     if isinstance(value, (int, float)):
@@ -207,6 +253,10 @@ def to_bool(value) -> bool:
     if text in _TRUE:
         return True
     if text in _FALSE:
+        return False
+    # Negation outranks the affirmative word it negates: "not included in
+    # box" / "not true" must not read True via the word after "not".
+    if re.match(r"(not|no|never)\s+\w", text) or text.startswith("לא "):
         return False
     if re.search(r"\b(yes|true|included|includes)\b", text):
         return True
@@ -219,8 +269,13 @@ MAX_STR = 120
 
 
 def to_str(value) -> str:
-    text = re.sub(r"\s+", " ", str(value).replace("\ufffd", " ")).strip(" ,;")
-    if not text or text.lower() in PLACEHOLDERS:
+    # Structural garbage (list/dict/set) is dropped, never stringified into
+    # a shipped spec value ("['Ryzen']" as a model name).
+    if isinstance(value, (list, tuple, dict, set, frozenset)):
+        raise InvalidValue(f"not a string: {value!r}")
+    text = re.sub(r"\s+", " ", str(value).replace("\ufffd", " ")).strip(" ,;.")
+    text = _PLACEHOLDER_STRIP_RE.sub("", text).strip()
+    if not text or _placeholder_key(text) in PLACEHOLDERS:
         raise InvalidValue(f"empty string: {value!r}")
     if len(text) > MAX_STR:
         raise InvalidValue(f"string too long ({len(text)}): {value!r}")
@@ -265,6 +320,10 @@ def _split_list(value) -> list[str]:
     if isinstance(value, (list, tuple)):
         parts: list[str] = []
         for v in value:
+            # Structural elements (dicts, nested lists, bools) are dropped,
+            # never stringified into spec values ("{'HDMI': 2}", "True").
+            if isinstance(v, bool) or not isinstance(v, (str, int, float)):
+                continue
             # One vendor ships the list as tokens, another comma-glues it
             # into a single cell ("ATX, Micro ATX, Mini ITX"); splitting
             # inside elements makes both spellings converge instead of
@@ -315,15 +374,17 @@ def to_dict_int(value) -> dict[str, int]:
 
 
 def parse_range(value) -> tuple[float, float] | None:
-    """'600-1500 RPM' / '650 - 2000' / [650, 2000] -> (min, max)."""
+    """'600-1500 RPM' / '650 - 2000' / [650, 2000] -> (min, max).
+
+    Zero is a real endpoint (rpm_min allows 0), negatives keep their sign,
+    and thousands commas are marks, not decimals ('1,000-2,000')."""
     if isinstance(value, (list, tuple)) and len(value) >= 2:
         try:
             return float(value[0]), float(value[1])
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             return None
-    tokens = _NUM.findall(str(value or ""))
-    numbers = [n for n in (_number_to_float(t) for t in tokens)
-               if n is not None and n > 0]
+    tokens = _SIGNED_NUM.findall(_de_thousands(str(value or "")))
+    numbers = [n for n in (_number_to_float(t) for t in tokens) if n is not None]
     if len(numbers) >= 2:
         return min(numbers[0], numbers[-1]), max(numbers[0], numbers[-1])
     if len(numbers) == 1:
@@ -375,6 +436,88 @@ def m2_slot_count(value) -> int | None:
     return result if 0 <= result <= 24 else None
 
 
+# Unit suffixes are stripped by to_int/to_float — but a *convertible* suffix
+# must scale, not vanish ("512MB" in a GB field is 0.512GB, not 512GB;
+# "12 ס\"מ" is a 120mm fan). Families key off the field-name suffix, since
+# units live there (capacity_gb, fan_size_mm, weight_g, voltage_v, *_mhz).
+_UNIT_FACTORS: dict[str, dict[str, float]] = {
+    "capacity": {"kb": 1e-6, "mb": 0.001, "gb": 1.0, "tb": 1000.0,
+                 "kib": 1024.0**-3, "mib": 1024.0**-2, "gib": 1024.0**-1, "tib": 1024.0},
+    "mass": {"mg": 0.001, "g": 1.0, "kg": 1000.0},
+    "length": {"mm": 1.0, "מ\"מ": 1.0, "cm": 10.0, "ס\"מ": 10.0, "ס״מ": 10.0,
+               "m": 1000.0, "inch": 25.4, "in": 25.4},
+    "voltage": {"mv": 0.001, "v": 1.0, "kv": 1000.0},
+    # Frequencies convert through Hz (the three families share one map; the
+    # field's own suffix picks the target base below).
+    "frequency": {"hz": 1.0, "khz": 1e3, "mhz": 1e6, "ghz": 1e9},
+}
+# Field-family -> (group, divisor): the value in group-base units divided by
+# the field unit's size in group-base units ("256MB" on cache_mb is base 0.256
+# GB / 0.001 = 256; "500g" on weight_kg is 500 g / 1000 = 0.5 kg).
+_UNIT_GROUP_BASE = {
+    "capacity": ("capacity", 1.0),
+    "capacity_mb": ("capacity", 0.001),
+    "mass": ("mass", 1.0),
+    "mass_kg": ("mass", 1000.0),
+    "length": ("length", 1.0),
+    "voltage": ("voltage", 1.0),
+    "frequency_mhz": ("frequency", 1e6),
+    "frequency_ghz": ("frequency", 1e9),
+    "frequency_hz": ("frequency", 1.0),
+}
+_UNIT_TOKEN_RE = re.compile(
+    r"^\s*(-?[\d][\d.,]*)\s*(kb|mb|gb|tb|kib|mib|gib|tib|mg|kg|mm|cm|ס[\"״]?מ|מ[\"״]?מ|"
+    r"inch|in|mv|kv|khz|mhz|ghz|hz|v|g|m)\s*\.?\s*$",
+    re.I,
+)
+
+
+def _field_unit_family(field: FieldSpec) -> str | None:
+    name = field.name
+    if name.endswith("_gb"):
+        return "capacity"
+    if name.endswith("_mb"):
+        return "capacity_mb"
+    if name.endswith("_mm"):
+        return "length"
+    if name.endswith("_mhz"):
+        return "frequency_mhz"
+    if name.endswith("_ghz"):
+        return "frequency_ghz"
+    if name.endswith("_hz"):
+        return "frequency_hz"
+    if name.endswith("_v"):
+        return "voltage"
+    if name.endswith("_kg"):
+        return "mass_kg"
+    if name == "weight_g":
+        return "mass"
+    return None
+
+
+def _scaled_unit_value(value, field: FieldSpec) -> float | None:
+    """Number scaled from its stated unit into the field's unit, or None when
+    the value carries no convertible unit suffix. A stated unit from another
+    family ("512MB" on a gram field) is a wrong-unit claim: InvalidValue."""
+    if not isinstance(value, str):
+        return None
+    match = _UNIT_TOKEN_RE.match(value)
+    if not match:
+        return None
+    unit = match.group(2).lower().replace("״", '"')
+    family = _field_unit_family(field)
+    number = _number_to_float(_de_thousands(match.group(1)))
+    if number is None:
+        return None
+    for fam, factors in _UNIT_FACTORS.items():
+        if unit in factors:
+            group = _UNIT_GROUP_BASE.get(family) if family else None
+            if group is not None and group[0] == fam:
+                return number * factors[unit] / group[1]
+            raise InvalidValue(f"unit {unit!r} does not belong to field {field.name!r}")
+    return None
+
+
 def coerce(field: FieldSpec, value, category: str | None = None):
     """Convert `value` to the field's declared type, applying canonical
     forms and enum checks. Raises InvalidValue so callers drop + count."""
@@ -397,6 +540,14 @@ def coerce(field: FieldSpec, value, category: str | None = None):
     # A TB value in a _gb field is a unit conversion, not a parse: 2TB -> 2000.
     if _GB_FIELD_RE.search(field.name):
         scaled = gb_magnitude(value)
+        if scaled is not None:
+            return to_int(scaled, field.lo, field.hi) if field.type == "int" \
+                else to_float(scaled, field.lo, field.hi)
+    # Any other stated convertible unit scales the same way ("512MB" ->
+    # 0.512GB -> rejected below range, never shipped as 512GB; "0.5kg" ->
+    # 500g; a foreign-family unit is a wrong-unit claim -> InvalidValue).
+    if field.type in ("int", "float"):
+        scaled = _scaled_unit_value(value, field)
         if scaled is not None:
             return to_int(scaled, field.lo, field.hi) if field.type == "int" \
                 else to_float(scaled, field.lo, field.hi)

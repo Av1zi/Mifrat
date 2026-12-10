@@ -52,7 +52,11 @@ def parse_page(page: str) -> dict:
         label, value = _clean(label), _clean(value)
         if label and value:
             rows.setdefault(label, value)
-    ids = {kind: value.strip() for kind, value in _ATTR.findall(page)}
+    # First span wins, like the spec rows above: a second MPN/EAN block on
+    # the page (recommendations rail) must not replace the product's own.
+    ids: dict[str, str] = {}
+    for kind, value in _ATTR.findall(page):
+        ids.setdefault(kind, value.strip())
     title = _TITLE.search(page)
     return {"rows": rows, "mpn": ids.get("MPN"), "ean": ids.get("EAN"),
             "title": _clean(title.group(1)) if title else None}

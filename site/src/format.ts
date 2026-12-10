@@ -56,7 +56,10 @@ export async function ensureFxRate(): Promise<void> {
 }
 
 export function formatPrice(priceIls: number | null, currency: Currency, lang: Lang): string {
-  if (priceIls === null) return lang === "he" ? "מחיר לא זמין" : "Price unavailable";
+  // Zero/absent scraped prices mean "unknown", never "free" (ui/price.ts):
+  // the same guard here keeps direct callers from rendering ₪0/₪NaN/₪∞.
+  if (priceIls === null || !Number.isFinite(priceIls) || priceIls <= 0)
+    return lang === "he" ? "מחיר לא זמין" : "Price unavailable";
 
   const locale = lang === "he" ? "he-IL" : "en-US";
 

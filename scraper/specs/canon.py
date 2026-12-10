@@ -69,8 +69,11 @@ def canon_color(value) -> str:
     found: list[str] = []
     for word in words:
         for color in COLOR_WORDS:
-            if word == color or (len(word) >= 5 and word.startswith(color[:4])
-                                 and color in word):
+            # Exact word, or the color with a harmless suffix ("silvers",
+            # "blackish") — never a substring of a longer word ("greenhouse"
+            # is not Green).
+            suffix = word[len(color):] if word.startswith(color) else None
+            if word == color or suffix in ("s", "es", "ish"):
                 display = _COLOR_DISPLAY.get(color, color.title())
                 if display not in found:
                     found.append(display)
@@ -79,7 +82,9 @@ def canon_color(value) -> str:
         return text
     if len(found) == 1:
         return found[0]
-    return " / ".join(found[:2])
+    # Every stated color is kept: truncating a three-color cell to two
+    # invents a two-tone fact the vendor never claimed.
+    return " / ".join(found)
 
 
 # --------------------------------------------------------------------------
@@ -191,14 +196,15 @@ def canon_form_factor_mb(value) -> str:
 
 _STORAGE_FORM_FACTORS = {
     "m.2": "M.2", "m2": "M.2", "m.2 2280": "M.2-2280", "m2 2280": "M.2-2280",
-    "m.2-2280": "M.2-2280", "2.5": '2.5"', '2.5"': '2.5"',
-    "3.5": '3.5"', '3.5"': '3.5"', "3.5 inch": '3.5"', "u.2": "U.2",
+    "m.2-2280": "M.2-2280", "m2-2280": "M.2-2280", "2.5": '2.5"', '2.5"': '2.5"',
+    "2.5 inch": '2.5"', "3.5": '3.5"', '3.5"': '3.5"', "3.5 inch": '3.5"', "u.2": "U.2",
     "u.3": "U.3", "pcie add-in card": "PCIe Add-In Card", "aik": "PCIe Add-In Card",
 }
 
 
 def canon_storage_form_factor(value) -> str:
-    key = re.sub(r"\s+", " ", str(value).strip().lower())
+    # Curly inch quotes (” from vendor CMSs) must not fork the filter value.
+    key = re.sub(r"\s+", " ", str(value).strip().lower()).replace("”", '"').replace("“", '"')
     return _STORAGE_FORM_FACTORS.get(key, str(value).strip())
 
 
@@ -211,7 +217,9 @@ _SERIES_VENDOR_WORDS = ("AMD", "INTEL", "NVIDIA", "ASUS", "MSI", "GIGABYTE",
 
 def canon_series(value) -> str:
     text = re.sub(r"\s+", " ", str(value).strip())
-    for word in _SERIES_VENDOR_WORDS:
+    # Longest prefix first: "ASROCK RACK" must win over "ASROCK", or the
+    # series keeps a dangling "Rack".
+    for word in sorted(_SERIES_VENDOR_WORDS, key=len, reverse=True):
         if text.upper().startswith(f"{word} "):
             return text[len(word) + 1:].strip()
     return text
@@ -294,11 +302,12 @@ def canon_modular(value) -> str:
     ambiguous (could be semi), so it stays as-is and fails the enum check
     rather than inventing a fact."""
     key = str(value).strip().lower()
-    if key.startswith("full") or key in ("yes", "true", "1"):
+    if key.startswith("full"):
         return "full"
     if key.startswith("semi"):
         return "semi"
-    if key.startswith(("no", "non")) or key in ("false", "0"):
+    # Word-boundary negatives only: "nominal" must not read as "no".
+    if key in ("no", "false", "0") or key.startswith(("no ", "no-", "non ", "non-")):
         return "no"
     return str(value).strip()
 
@@ -313,14 +322,21 @@ def canon_packaging(value) -> str:
     key = str(value).strip().lower()
     if key in _PACKAGING_CANON:
         return _PACKAGING_CANON[key]
-    if "tray" in key or "oem" in key:
-        return "tray"
-    if "box" in key or "retail" in key:
-        return "boxed"
-    # "Bulk - בשקית" (a bagged part) reached the enum check as-is and was
-    # dropped; the word is the fact.
-    if "bulk" in key or "בשקית" in key:
-        return "bulk"
+    # Word-boundary facts only (never substrings: "toolbox" is not boxed),
+    # and a negated claim ("לא בשקית") or two competing claims ("Boxed
+    # (Tray)") stay unchanged for the enum check to refuse — canon.py never
+    # guesses between stated alternatives.
+    if re.search(r"(^|\s)(לא|ללא)\s", key):
+        return str(value).strip()
+    found = set()
+    if re.search(r"\b(box|boxed|boxes|retail)\b", key):
+        found.add("boxed")
+    if re.search(r"\b(tray|oem|mpk)\b", key):
+        found.add("tray")
+    if re.search(r"\bbulk\b", key) or "בשקית" in key:
+        found.add("bulk")
+    if len(found) == 1:
+        return found.pop()
     return str(value).strip()
 
 
@@ -347,10 +363,12 @@ def canon_storage_type(value) -> str:
     key = re.sub(r"\s+", " ", str(value).strip().lower())
     if key in _STORAGE_TYPE_CANON:
         return _STORAGE_TYPE_CANON[key]
-    if "ssd" in key or "nvme" in key:
-        return "SSD"
+    # Hybrid first: "Hybrid SSD" / "NVMe hybrid drive" are Hybrid drives,
+    # and an ssd-substring test first would silently make them plain SSDs.
     if "sshd" in key or "hybrid" in key:
         return "Hybrid"
+    if "ssd" in key or "nvme" in key:
+        return "SSD"
     if "hdd" in key or "hard" in key:
         return "HDD"
     return str(value).strip()
@@ -382,8 +400,13 @@ def canon_storage_interface(value) -> str:
 
 
 def canon_memory_type(value) -> str:
-    match = re.search(r"DDR\s?([345])", str(value), re.I)
-    return f"DDR{match.group(1)}" if match else str(value).strip()
+    # Two stated generations ("DDR4/DDR5", "supports DDR5 and DDR4") are
+    # ambiguous for a single-valued field: unchanged, so the enum refuses
+    # it instead of silently keeping the first hit.
+    gens = {m.group(1) for m in re.finditer(r"DDR\s?([345])", str(value), re.I)}
+    if len(gens) == 1:
+        return f"DDR{gens.pop()}"
+    return str(value).strip()
 
 
 # A socket TOKEN anywhere in the value is the socket; everything else in the
@@ -527,13 +550,16 @@ def canon_wireless(value) -> str:
     """
     text = str(value).strip()
     low = text.lower()
-    match = re.search(r"wi-?fi\s?([67])\s?(e)?", low)
+    # Negations outrank the standard they negate ("No Wi-Fi 6" is No, and
+    # "no wifi" is No, not a forked spelling of it).
+    if low in ("no", "n", "false", "0", "none", "without") or re.match(
+            r"(no|not|without)(\s|-|$)", low):
+        return "No"
+    match = re.search(r"wi-?fi\s?([67])(e)?(?![0-9])", low)
     if match:
         return f"Wi-Fi {match.group(1)}{(match.group(2) or '').upper()}"
     if low in ("yes", "y", "true", "1", "wifi", "wi-fi", "wireless"):
         return "Yes"
-    if low in ("no", "n", "false", "0", "none", "without"):
-        return "No"
     return text
 
 

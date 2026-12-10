@@ -12,7 +12,10 @@ the gate is hard (13 hits, 13 real, before the fix):
   4. every `spec_sources` label is ranked by `cross_check` (`_TIER_ORDER` or
      `derived:<rule>`), so a new label never fights at rank 99 again;
   5. every board chipset is a `CHIPSET_INFO` key or on `CHIPSET_UNKNOWN`
-     (audit 2026-11-10 M: "INTELHM770" and "CHIPSET" shipped as chipsets).
+     (audit 2026-11-10 M: "INTELHM770" and "CHIPSET" shipped as chipsets);
+  6. every shipped value carries its schema type (2026-12-10 audit: a float
+     core count or a list model name passed validate_fact and shipped,
+     invisible to the numeric invariants above).
 
 And one report check (audit 2026-11-10 M): every vendor value an enum
 refused this run (`data/site/spec_report.json` `schema_misses`) is on
@@ -61,10 +64,41 @@ def check(products: list[dict]) -> list[str]:
     sockets: list[str] = []
     chipsets: list[str] = []
     labels: dict[str, list[str]] = {}
+    typed: list[str] = []
+    field_maps: dict[str, dict] = {}
     for product in products:
         pid = str(product.get("product_id"))
         category = product.get("category")
         specs = product.get("specs") or {}
+        # Typed-value invariant: a shipped spec must carry its schema type
+        # (7.5 cores, a list as a model name, NaN clocks are breaches even
+        # when the numeric comparisons below cannot see them).
+        cat_key = category if isinstance(category, str) else ""
+        if cat_key and cat_key not in field_maps:
+            try:
+                field_maps[cat_key] = schema.field_map(cat_key)
+            except Exception:
+                field_maps[cat_key] = {}
+        fmap = field_maps.get(cat_key) or {}
+        for fname_value, value in specs.items():
+            if value is None:
+                continue
+            fname = str(fname_value)
+            fspec = fmap.get(fname)
+            if fspec is None:
+                continue
+            bad = (
+                (fspec.type == "int" and (isinstance(value, bool) or not isinstance(value, int)))
+                or (fspec.type == "float" and (isinstance(value, bool)
+                    or not isinstance(value, (int, float))
+                    or (isinstance(value, float) and value != value)))
+                or (fspec.type == "bool" and not isinstance(value, bool))
+                or (fspec.type in ("str", "enum") and not isinstance(value, str))
+                or (fspec.type == "list_str" and not isinstance(value, list))
+                or (fspec.type == "dict_int" and not isinstance(value, dict))
+            )
+            if bad:
+                typed.append(f"{pid}.{fname}={value!r} (want {fspec.type})")
         cores, thread_count = specs.get("core_count"), specs.get("thread_count")
         if (category == "cpu" and isinstance(cores, int) and isinstance(thread_count, int)
                 and thread_count < cores):
@@ -100,6 +134,9 @@ def check(products: list[dict]) -> list[str]:
     for label, where in sorted(labels.items()):
         problems.append(f"spec source label {label!r} is not ranked in validate._TIER_ORDER "
                         f"({len(where)} value(s), e.g. {_sample(where, 3)})")
+    if typed:
+        problems.append(f"{len(typed)} spec value(s) with the wrong schema type: "
+                        f"{_sample(typed)}")
     return problems
 
 
@@ -129,8 +166,11 @@ def check_report(report: dict) -> list[str]:
 
 def self_test() -> int:
     failures: list[str] = []
+    total = 0
 
     def case(name: str, products: list[dict], expect: str | None) -> None:
+        nonlocal total
+        total += 1
         detail = " | ".join(check(products))
         ok = not detail if expect is None else expect in detail
         if not ok:
@@ -168,8 +208,16 @@ def self_test() -> int:
          "not in schema.CHIPSET_INFO")
     case("label word as chipset trips", [p("motherboard", {"chipset": "CHIPSET"})],
          "not in schema.CHIPSET_INFO")
+    case("float core count trips the type invariant",
+         [p("cpu", {"core_count": 7.5, "thread_count": 4})], "wrong schema type")
+    case("list as a model name trips the type invariant",
+         [p("cpu", {"model": ["Ryzen"]})], "wrong schema type")
+    case("NaN clock trips the type invariant",
+         [p("cpu", {"base_clock_ghz": float("nan")})], "wrong schema type")
 
     def report_case(name: str, report: dict, expect: str | None) -> None:
+        nonlocal total
+        total += 1
         detail = " | ".join(check_report(report))
         ok = not detail if expect is None else expect in detail
         if not ok:
@@ -199,7 +247,6 @@ def self_test() -> int:
                 {"schema_misses": [miss("psu", "efficiency", "Cybenetics Platinum")],
                  "counts": {"schema_misses": 1}}, None)
 
-    total = 18
     if failures:
         print(f"[spec-invariants] self-test FAIL - {len(failures)} of {total}")
         for failure in failures:

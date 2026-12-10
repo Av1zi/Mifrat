@@ -26,6 +26,7 @@ answered, so a partial run never reads as "not sold in Eilat".
 from __future__ import annotations
 
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
@@ -58,8 +59,10 @@ def snapshot_uins(path: Path) -> list[str]:
                 row = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            uin = str((row or {}).get("vendor_sku") or "").strip()
-            if uin.isdigit() and uin not in seen:
+            if not isinstance(row, dict):
+                continue  # a JSONL line that is not an object has no uin
+            uin = str(row.get("vendor_sku") or "").strip()
+            if uin.isascii() and uin.isdigit() and uin not in seen:
                 seen.add(uin)
                 uins.append(uin)
     return uins
@@ -82,7 +85,11 @@ def parse_bms(payload) -> dict[str, dict] | None:
         out[str(uin)] = {
             "price": _as_int(row.get("price")),
             "eilat": eilat,
-            "eilat_sale": round(float(sale)) if isinstance(sale, (int, float)) and sale > 0 else None,
+            # bool is an int subclass (True > 0 would invent a ₪1 sale) and
+            # inf/nan must drop, never raise round(float(...)).
+            "eilat_sale": round(sale) if (
+                isinstance(sale, (int, float)) and not isinstance(sale, bool)
+                and math.isfinite(sale) and sale > 0) else None,
         }
     return out
 

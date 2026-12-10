@@ -37,7 +37,8 @@ from scraper.matching import enrich_listing, offer_from_listing  # noqa: E402
 from scraper.site_data import _trim_product  # noqa: E402
 from scraper.spiders.detail_pages import IvoryDetailSpider, ivory_detail_eilat_price  # noqa: E402
 from scraper.spiders.ivory_eilat import parse_tiles  # noqa: E402
-from scraper.spiders.ksp_eilat import parse_bms  # noqa: E402
+from scraper.spiders.ksp import _as_int  # noqa: E402
+from scraper.spiders.ksp_eilat import parse_bms, snapshot_uins  # noqa: E402
 from scraper.spiders.tms_eilat import eilat_branch_stock, eilat_url  # noqa: E402
 from datetime import datetime, timezone
 from unittest.mock import patch
@@ -166,6 +167,27 @@ def check_ksp() -> None:
     expect("ksp Eilat sale price kept aside", (rows or {}).get("369217", {}).get("eilat_sale"), 3483)
     expect("ksp no-session answer is a failure, not 'not in Eilat'",
            parse_bms({"result": "Error Code: 851"}), None)
+    # 2026-12-10 audit: KSP numeric coercion — thousands commas are marks,
+    # signs survive for the <=0 gates, non-finite floats drop (never crash),
+    # and a bool sale value invents no ₪1 discount.
+    expect("ksp _as_int thousands", _as_int("1,299"), 1299)
+    expect("ksp _as_int keeps the sign", _as_int("-50"), -50)
+    expect("ksp _as_int rounds fractions", _as_int(499.6), 500)
+    expect("ksp _as_int drops NaN", _as_int(float("nan")), None)
+    expect("ksp _as_int drops inf", _as_int(float("inf")), None)
+    bool_sale = parse_bms({"result": {"42": {
+        "eilat_price": 1507, "is_eilat": True, "price": 1600,
+        "discount": {"value_eilat": True}}}})
+    expect("ksp bool sale value is no sale", (bool_sale or {}).get("42", {}).get("eilat_sale"), None)
+    inf_sale = parse_bms({"result": {"42": {
+        "eilat_price": 1507, "is_eilat": True, "price": 1600,
+        "discount": {"value_eilat": float("inf")}}}})
+    expect("ksp inf sale value drops instead of crashing",
+           (inf_sale or {}).get("42", {}).get("eilat_sale"), None)
+    with tempfile.TemporaryDirectory() as tmp:
+        snap = Path(tmp) / "snap.jsonl"
+        snap.write_text('[1,2,3]\n"hello"\n{"vendor_sku": "42"}\nnot json\n', encoding="utf-8")
+        expect("snapshot_uins skips non-object lines", snapshot_uins(snap), ["42"])
 
 
 def check_tms() -> None:

@@ -371,12 +371,19 @@ export function parseRoute(): Route {
     } else if (key.startsWith("r.")) {
       const attrKey = key.slice(2);
       const [minStr, maxStr] = value.split(",");
-      const min = minStr ? parseFloat(minStr) : null;
-      const max = maxStr ? parseFloat(maxStr) : null;
-      const minValid = min !== null && !isNaN(min);
-      const maxValid = max !== null && !isNaN(max);
-      if (minValid || maxValid) {
-        params.ranges[attrKey] = { min: minValid ? min : null, max: maxValid ? max : null };
+      // Full-string numeric parse: parseFloat would accept "12abc" as 12 and
+      // "Infinity" as a bound. Junk bounds drop; an inverted pair swaps.
+      const bound = (raw: string | undefined): number | null => {
+        const text = (raw ?? "").trim();
+        if (!text) return null;
+        const value = Number(text);
+        return Number.isFinite(value) ? value : null;
+      };
+      let min = bound(minStr);
+      let max = bound(maxStr);
+      if (min !== null && max !== null && min > max) [min, max] = [max, min];
+      if (min !== null || max !== null) {
+        params.ranges[attrKey] = { min, max };
       }
     }
   }

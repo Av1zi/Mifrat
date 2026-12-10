@@ -15,8 +15,12 @@ export function getCompare(): CompareList {
   if (!raw || typeof raw !== "object") return { category: null, items: [] };
   const list = raw as { category?: unknown; items?: unknown };
   const items = Array.isArray(list.items) ? list.items.filter(isPartRef) : [];
-  const category = typeof list.category === "string" && items.length > 0 ? list.category : null;
-  return { category, items: items.filter((p) => p.category === category).slice(0, COMPARE_MAX) };
+  // Corrupt/older storage can repeat an id; keep the first occurrence so the
+  // compare tray never shows the same product twice.
+  const seen = new Set<string>();
+  const unique = items.filter((p) => (seen.has(p.id) ? false : (seen.add(p.id), true)));
+  const category = typeof list.category === "string" && unique.length > 0 ? list.category : null;
+  return { category, items: unique.filter((p) => p.category === category).slice(0, COMPARE_MAX) };
 }
 
 export type CompareResult = "added" | "removed" | "full" | "switched";

@@ -32,6 +32,7 @@ from scraper import download_images, image_score, image_urls  # noqa: E402
 from scraper.image_pixels import rgb_of  # noqa: E402
 from scraper.image_quality import DARK_SHARE, border_black_share  # noqa: E402
 from scraper.download_images import (  # noqa: E402
+    COVER_MAX_BYTES,
     _row_candidate_urls,
     build_image_plan,
     encode_cover,
@@ -85,6 +86,14 @@ def check_url_vocabulary(c: Checks) -> None:
     c.eq(image_urls.strip_size_suffix(IVORY_ORG), None,
          "Ivory's org URLs are already originals")
     c.eq(image_urls.strip_size_suffix(""), None, "empty URL derives nothing")
+    # 2026-12-10 audit: query/fragment ride through the derivation intact
+    # (and no longer defeat the $-anchored TMS suffix match).
+    c.eq(image_urls.strip_size_suffix(ONEPC_510 + "?v=2#frag"), ONEPC_FULL + "?v=2#frag",
+         "1PC derivation keeps query and fragment")
+    c.eq(image_urls.strip_size_suffix(TMS_1000 + "?v=2"), TMS_ORIGINAL + "?v=2",
+         "TMS derivation keeps the query string")
+    c.eq(image_urls.strip_size_suffix(TMS_1000.replace("/image/cache/", "/image/") + "?v=2"),
+         TMS_ORIGINAL + "?v=2", "TMS non-cache render with query still strips")
 
     c.eq(image_urls.candidate_urls(TMS_TILE), [TMS_ORIGINAL, TMS_TILE],
          "candidates put the original first and keep the tile as fallback")
@@ -370,6 +379,21 @@ def check_dark_skip(c: Checks) -> None:
             c.ok(not site_data._url_is_dark("/images/tms/MISSING.webp"),
                  "an unreadable file fails open (served as before)")
 
+            # 2026-12-10 audit: a malformed dark-cover allowlist ledger
+            # falls back to empty instead of crashing the publish check.
+            from scraper import image_quality
+            original_allowlist = image_quality.DARK_COVER_ALLOWLIST
+            try:
+                for payload, label in (("{not json", "malformed JSON"),
+                                       ('["x"]', "non-object JSON")):
+                    bad = Path(tmp) / "allow.json"
+                    bad.write_text(payload, encoding="utf-8")
+                    image_quality.DARK_COVER_ALLOWLIST = bad
+                    c.eq(image_quality.load_dark_cover_allowlist(), {},
+                         f"allowlist with {label} falls back to empty")
+            finally:
+                image_quality.DARK_COVER_ALLOWLIST = original_allowlist
+
             product = {
                 "image_url": "https://tms.co.il/dark",
                 "offers": [
@@ -420,6 +444,10 @@ def check_alpha_flatten(c: Checks) -> None:
          "palette+tRNS index 0 is transparent, so it flattens to white")
     c.ok(border_black_share(Image.new("RGB", (120, 120), (5, 5, 5))) >= DARK_SHARE,
          "the gate flags an all-black border (the alpha-bug signature)")
+    c.eq(border_black_share(Image.new("RGB", (4, 4), (0, 0, 0))), 1.0,
+         "a tiny all-black image is all border, not a reassuring 0.0")
+    c.eq(border_black_share(Image.new("RGB", (4, 4), (255, 255, 255))), 0.0,
+         "a tiny white image has no black border")
     c.ok(border_black_share(flat) < 0.5,
          "a flattened transparent cover has no black border")
     opaque = Image.new("RGB", (10, 10), (12, 34, 56))
@@ -442,6 +470,14 @@ def check_alpha_flatten(c: Checks) -> None:
         encode_cover(small, dest)
         with Image.open(dest) as out:
             c.eq(out.size, (300, 200), "covers are never upscaled")
+        # 2026-12-10 audit: an incompressible noise photo must shrink down
+        # the ladder instead of writing an over-budget file (which the
+        # integrity check would turn into a publish block).
+        import os
+        noise = Image.frombytes("RGB", (640, 640), os.urandom(640 * 640 * 3))
+        encode_cover(noise, dest)
+        c.ok(dest.stat().st_size <= COVER_MAX_BYTES,
+             f"noise cover stays within budget ({dest.stat().st_size} > {COVER_MAX_BYTES})")
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
 

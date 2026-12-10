@@ -18,6 +18,7 @@ Two layers:
 
 from __future__ import annotations
 
+import math
 import re
 
 from .ports import has_board_storage_interface
@@ -105,6 +106,10 @@ def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
     if field.type in ("int", "float"):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             return f"expected a number, got {type(value).__name__}"
+        if not math.isfinite(value):
+            return f"{value} is not a finite number"
+        if field.type == "int" and not (isinstance(value, int) and not isinstance(value, bool)):
+            return f"expected an integer, got {value!r}"
         if field.lo is not None and value < field.lo:
             return f"{value} below minimum {field.lo}"
         if field.hi is not None and value > field.hi:
@@ -112,6 +117,25 @@ def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
     elif field.type == "bool":
         if not isinstance(value, bool):
             return f"expected a boolean, got {type(value).__name__}"
+    elif field.type in ("str", "enum"):
+        if not isinstance(value, str):
+            return f"expected text, got {type(value).__name__}"
+        if _looks_like_junk(value):
+            return "content looks like Hebrew prose / mojibake / promo copy"
+    elif field.type == "list_str":
+        if not isinstance(value, (list, tuple)):
+            return f"expected a list, got {type(value).__name__}"
+        for token in value:
+            if not isinstance(token, str):
+                return f"expected text items, got {type(token).__name__}"
+            if _looks_like_junk(token):
+                return "content looks like Hebrew prose / mojibake / promo copy"
+    elif field.type == "dict_int":
+        if not isinstance(value, dict):
+            return f"expected a map, got {type(value).__name__}"
+        for token in value:
+            if isinstance(token, str) and _looks_like_junk(token):
+                return "content looks like Hebrew prose / mojibake / promo copy"
     else:
         if not isinstance(value, (str, list, dict)):
             return f"expected text, got {type(value).__name__}"
@@ -297,9 +321,11 @@ def cross_check(category: str | None, specs: dict, sources: dict,
                     return
                 left_rank, right_rank = _tier_rank(sources, left), _tier_rank(sources, right)
                 if left_rank < right_rank:
-                    drop(right, detail, left)
+                    keep = left
+                    drop(right, detail, keep)
                 elif right_rank < left_rank:
-                    drop(left, detail, right)
+                    keep = right
+                    drop(left, detail, keep)
                 else:
                     keep = prefer or right
                     drop(left if keep == right else right, detail, keep)
@@ -423,7 +449,10 @@ def fill_derived(category: str | None, specs: dict, sources: dict) -> None:
     if category != "motherboard":
         return
     if not specs.get("memory_type") and specs.get("socket"):
-        memory = schema.SOCKET_MEMORY.get(str(specs["socket"]).upper())
+        # SOCKET_MEMORY keys keep vendor casing ("sTR5", "sWRX8"); look up
+        # case-insensitively or mixed-case server sockets never fill.
+        memory_by_upper = {key.upper(): val for key, val in schema.SOCKET_MEMORY.items()}
+        memory = memory_by_upper.get(str(specs["socket"]).upper())
         if memory and str(specs["socket"]).upper() != "LGA1700":
             specs["memory_type"] = memory
             sources["memory_type"] = "derived:motherboard.socket_memory"

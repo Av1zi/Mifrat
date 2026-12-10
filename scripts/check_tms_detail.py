@@ -815,6 +815,15 @@ PAIR_CASES = [
         "expect_gaps": (),
     },
     {
+        # 2026-12-10 audit: "Unregistered" contains "registered" — negatives
+        # must win, or an unregistered kit ships as registered=True.
+        "name": "Unregistered memory type is registered=False (memory)",
+        "category": "memory",
+        "rows": {"סוג זכרון": "DDR5 Unregistered"},
+        "expect_specs": {"registered": False},
+        "expect_gaps": (),
+    },
+    {
         "name": "Case notes GPU clearance is read, nothing else (case)",
         "category": "case",
         "rows": {"הערות": "Max GPU Length ≤ 408mm"},
@@ -1242,6 +1251,23 @@ def check_socket_canon(failures: list[str]) -> int:
     return checked
 
 
+FALLBACK_VALUE_PAGE = (
+    "<html><body>"
+    "<div class='product-attribute-item'><h3 class='specification-title'>Socket</h3>"
+    "<div class='something'>AM5</div></div>"
+    "<div class='product-attribute-item'><h3 class='specification-title'>Cores</h3></div>"
+    "</body></html>"
+)
+
+JSONLD_GRAPH_PAGE = (
+    "<html><body><script type='application/ld+json'>"
+    '{"@graph": [{"@type": "Product", "additionalProperty": '
+    '[{"@type": "PropertyValue", "name": "Socket", "value": "AM5"}, '
+    '{"@type": "PropertyValue", "name": "TDP", "value": 65}]}]}'
+    "</script></body></html>"
+)
+
+
 def check_template_fallbacks(failures: list[str]) -> int:
     checked = 0
     spider = TmsDetailSpider()
@@ -1249,6 +1275,12 @@ def check_template_fallbacks(failures: list[str]) -> int:
         ("definition-list page", DL_PAGE, "definition-list",
          {"Socket": "AM5", "Cores": "8"}),
         ("empty page", EMPTY_PAGE, "none", {}),
+        # 2026-12-10 audit: whole-row fallback stripped of its label (never
+        # "Socket AM5"), and a label-only row yields no spec at all.
+        ("value-selector fallback strips the label", FALLBACK_VALUE_PAGE,
+         "attribute-item", {"Socket": "AM5"}),
+        ("JSON-LD @graph product", JSONLD_GRAPH_PAGE, "json-ld",
+         {"Socket": "AM5", "TDP": "65"}),
     ):
         response = HtmlResponse(url="https://tms.co.il/x", body=body.encode("utf-8"),
                                 encoding="utf-8")

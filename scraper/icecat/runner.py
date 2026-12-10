@@ -70,7 +70,7 @@ def _codes(product: dict) -> tuple[list[str], list[str]]:
 def _sheet_keys(data: dict) -> set[str]:
     info = data.get("GeneralInfo") or {}
     keys = {norm_mpn(info.get("BrandPartCode")), base_mpn(info.get("BrandPartCode"))}
-    for code in info.get("BrandPartCode", "").split(","):
+    for code in str(info.get("BrandPartCode") or "").split(","):
         keys.add(norm_mpn(code))
     for gtin in info.get("GTIN") or []:
         keys.add(norm_upc(gtin))

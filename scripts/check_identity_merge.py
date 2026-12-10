@@ -675,6 +675,47 @@ def check_i6_catalog(catalog: dict) -> int:
     return checked
 
 
+def check_spelling_variants() -> int:
+    """2026-12-10 edge audit: spaced CPU suffixes and joined/spaced brand
+    spellings must not fork identity; non-positive prices are no price."""
+    from scraper.matching import enrich_listing, normalize_price
+    checked = 0
+
+    def expect(actual, expected, label):
+        nonlocal checked
+        checked += 1
+        if actual != expected:
+            fail("%s: got %r, expected %r" % (label, actual, expected))
+
+    expect(identity.cpu_model_code("Intel", "Intel Core Ultra 5 250K PLUS"), "250kplus",
+           "spaced PLUS suffix after attached K")
+    expect(identity.cpu_model_code("Intel", "Intel Core Ultra 5 245K F"), "245kf",
+           "spaced F suffix after attached K")
+    expect(identity.cpu_model_code("Intel", "Intel Core Ultra 5 250K"), "250k",
+           "plain suffix control")
+    expect(identity.cpu_model_code("Intel", "Intel Core Ultra 5 250KPlus"), "250kplus",
+           "attached PLUS control")
+
+    def code(title):
+        row = enrich_listing({"vendor_id": "tms", "title_raw": title,
+                              "price_ils": 100, "category_guess": "memory"})
+        return identity.model_code("memory", row)
+
+    for joined, spaced in (
+        ("TeamGroup T-Force Delta RGB 32GB 6000", "Team Group T-Force Delta RGB 32GB 6000"),
+        ("LianLi O11 Dynamic", "Lian Li O11 Dynamic"),
+        ("bequiet Pure Base 500", "be quiet! Pure Base 500"),
+        ("CoolerMaster Hyper 212", "Cooler Master Hyper 212"),
+    ):
+        expect(code(joined), code(spaced), f"brand spelling converges: {joined!r} vs {spaced!r}")
+
+    expect(normalize_price(-500), None, "negative price is no price")
+    expect(normalize_price(0), None, "zero price is no price")
+    expect(normalize_price(499.9), 500, "price rounding control")
+    expect(normalize_price("1,299"), 1299, "thousands price control")
+    return checked
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--catalog", default=str(ROOT / "data" / "catalog.json"))
@@ -709,6 +750,7 @@ def main() -> int:
         ("I5 twin aliases", "data", lambda: check_i5_catalog(catalog)),
         ("I6 fixtures", "fixtures", lambda: check_i6_unit() + check_i6_resolve()),
         ("I6 cpu products", "data", lambda: check_i6_catalog(catalog)),
+        ("spelling variants", "fixtures", check_spelling_variants),
     ]
     checked = {label: run() for label, half, run in plan
                if (fixtures if half == "fixtures" else data)}

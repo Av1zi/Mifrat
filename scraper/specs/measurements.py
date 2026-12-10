@@ -55,9 +55,17 @@ def hybrid_clocks(value: str) -> dict[str, float] | None:
             scoped[core + "_turbo"] = float(last.replace(",", "."))
             spans.append(match.span())
     for match in _NAMED.finditer(value):
+        # A named clock inside an already-read range span is the same number
+        # twice; and a named claim that contradicts a range-stated base must
+        # not silently overwrite it (mixing "base 2.5" from one statement
+        # with "turbo 5.0" from another invents a pair nobody stated). The
+        # explicit range evidence, read first, wins each slot.
+        if any(start < match.end() and match.start() < end for start, end in spans):
+            continue
         core = _core_type(match["core"]) if match["core"] else "overall"
         role = "base" if "base" in match["label"].casefold() else "turbo"
-        scoped[core + "_" + role] = float(match.groups()[-1].replace(",", "."))
+        scoped.setdefault(core + "_" + role,
+                          float(match.groups()[-1].replace(",", ".")))
     return scoped
 
 

@@ -229,6 +229,8 @@ CHECKS: list[Check] = [
     Check("image_fetch", CODE, "Image fetch limits (local server)",
           py("scripts/check_image_fetch.py"), (CODE_SUITE,)),
     Check("qa_tool", CODE, "QA tool refuses cross-site writes", py("scripts/check_qa_tool.py"), (CODE_SUITE,)),
+    Check("review_queue", CODE, "Review queue escapes scraped text; decisions follow the pair",
+          py("scripts/check_review_queue.py"), (CODE_SUITE,)),
     Check("ops_notify", CODE, "Nano run notifier", ["bash", "scripts/check_ops_notify.sh"], (CODE_SUITE,)),
     Check("nano_night", CODE, "Nano 1PC run: one folder per scrape night",
           ["bash", "scripts/check_nano_night.sh"], (CODE_SUITE,)),
@@ -324,16 +326,31 @@ def _iso(at: datetime) -> str:
     return at.astimezone(timezone.utc).isoformat(timespec="seconds")
 
 
+def _parse_since(raw) -> datetime | None:
+    """A previous run's `since`, or None when absent/unparsable. A corrupt or
+    legacy checks.json must never crash the gate: the streak just restarts."""
+    if not isinstance(raw, str) or not raw:
+        return None
+    try:
+        return datetime.fromisoformat(raw)
+    except ValueError:
+        return None
+
+
 def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite: str) -> dict:
     """data/ops/checks.json. A warning keeps the `since` of the previous run's
     open warning of the same name, so `nights` counts the streak."""
-    before = {c.get("name"): c for c in (previous or {}).get("checks") or []}
+    before = {c["name"]: c for c in (previous or {}).get("checks") or []
+              if isinstance(c, dict) and isinstance(c.get("name"), str)}
     rows = []
     for o in outcomes:
         since = None
+        since_at = None
         if o.status != "pass":
             old = before.get(o.check.name) or {}
-            since = old.get("since") if old.get("status") == o.status and old.get("since") else _iso(now)
+            carried = _parse_since(old.get("since")) if old.get("status") == o.status else None
+            since_at = carried if carried is not None else now
+            since = _iso(since_at)
         detail = "\n".join(o.tail)
         if len(detail) > DETAIL_CHARS:
             detail = "..." + detail[-(DETAIL_CHARS - 3):]
@@ -345,7 +362,9 @@ def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite:
             "exit": o.exit,
             "seconds": round(o.seconds, 1),
             "since": since,
-            "nights": nights_between(datetime.fromisoformat(since), now) if since else 0,
+            # Clock skew can put a carried `since` in the future; a streak
+            # is never negative.
+            "nights": max(1, nights_between(since_at, now)) if since_at else 0,
             "detail": detail if o.status != "pass" else "",
         })
     return {
@@ -487,6 +506,16 @@ def self_test() -> int:
     expect("schema", third["schema"], SCHEMA_VERSION)
     expect("night", third["night"], "2026-11-15")
     expect("pass has no detail", second["checks"][1]["detail"], "")
+
+    # A corrupt/legacy previous checks.json must not crash the gate: the
+    # streak restarts, and a future `since` (clock skew) never goes negative.
+    corrupt = {"checks": [{"name": "a", "status": "warn", "since": "not-a-date"},
+                          {"name": "b", "status": "warn", "since": "2027-01-01T00:00:00+00:00"},
+                          "junk-row", {"name": 7}]}
+    healed = report([outcome("a", QUALITY, 1), outcome("b", QUALITY, 1)], corrupt, t0, PUBLISH)
+    expect("malformed since restarts", healed["checks"][0]["since"], _iso(t0))
+    expect("malformed since is night 1", healed["checks"][0]["nights"], 1)
+    expect("future since clamps to night 1", healed["checks"][1]["nights"], 1)
 
     # Two runs in one night (a re-run): still the same night.
     late = datetime(2026, 11, 15, 20, 59, tzinfo=timezone.utc)

@@ -388,9 +388,12 @@ def normalize_price(value):
 
     try:
         d = Decimal(s)
-        return int(d.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+        result = int(d.quantize(Decimal("1"), rounding=ROUND_HALF_UP))
     except Exception:
         return None
+    # A shekel price is positive by definition (cf. eilat._price): zero or
+    # negative vendor junk is "no price", never a minimum-setting offer.
+    return result if result > 0 else None
 
 
 # --------------------------------------------------------------------------
@@ -1421,6 +1424,16 @@ def match_text(listing: dict) -> str:
     return _clean(f"{listing.get('vendor_sku', '')} {listing.get('title_raw', '')}")
 
 
+# Compact brand forms ("lianli", "teamgroup", "bequiet"): vendors print the
+# same brand joined or spaced, and the spaced-alias search alone missed the
+# joined spelling (brand undetected -> its token leaked into model codes).
+_BRAND_COMPACTS: dict[str, str] = {}
+for _alias, _brand in BRAND_ALIASES.items():
+    _BRAND_COMPACTS.setdefault(re.sub(r"[^a-z0-9]", "", _alias), _brand)
+    _BRAND_COMPACTS.setdefault(re.sub(r"[^a-z0-9]", "", _brand.lower()), _brand)
+_BRAND_COMPACT_ORDER = sorted(_BRAND_COMPACTS, key=len, reverse=True)
+
+
 def detect_brand(text: str) -> str | None:
     t = " " + _clean(text).lower() + " "
     best_len = 0
@@ -1432,7 +1445,24 @@ def detect_brand(text: str) -> str | None:
                 best_len = len(alias)
                 best_brand = brand
 
-    return best_brand
+    if best_brand is not None:
+        return best_brand
+
+    # Joined/spaced variants: a run of title tokens whose concatenation is a
+    # known brand compact ("lianli ...", "team group ...", "bequiet ...").
+    tokens = [tok for tok in re.split(r"[^a-z0-9]+", t) if tok]
+    for compact in _BRAND_COMPACT_ORDER:
+        if len(compact) < 4:
+            continue  # short brands are already token-exact above
+        for start in range(len(tokens)):
+            joined = ""
+            for token in tokens[start:]:
+                joined += token
+                if joined == compact:
+                    return _BRAND_COMPACTS[compact]
+                if len(joined) > len(compact):
+                    break
+    return None
 
 
 def extract_mpn(text: str) -> str | None:
@@ -2166,6 +2196,15 @@ def load_manual(path: Path | str | None):
         products[pid] = product
 
         for listing_key_value in product.get("listing_keys", []):
+            previous = key_to_product.get(listing_key_value)
+            if previous is not None and previous != pid:
+                # One listing belongs to one product: a duplicate assignment
+                # must surface, not be decided silently by file order. The
+                # last entry still wins (shipped grouping unchanged) until
+                # the owner cleans the data.
+                print(f"[matching] WARNING duplicate manual listing key "
+                      f"{listing_key_value!r} in {previous!r} and {pid!r}; "
+                      f"assigning to {pid!r}", file=sys.stderr)
             key_to_product[listing_key_value] = pid
 
     for pair in data.get("blocked_pairs", []):

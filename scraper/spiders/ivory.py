@@ -152,7 +152,7 @@ class IvorySpider(scrapy.Spider):
             return
         # PHP may serialize an explicitly empty map as an array.
         rows = products.values() if isinstance(products, dict) else ()
-        if any(not isinstance(prod, dict) or not str(prod.get("id") or "").isdigit()
+        if any(not isinstance(prod, dict) or not re.fullmatch(r"[0-9]+", str(prod.get("id") or ""))
                or not isinstance(prod.get("title"), str) or not prod["title"].strip()
                or str(prod.get("parent")) != str(source_parent) for prod in rows):
             self.logger.warning("[ivory] invalid product or mismatched parent for category %s", source_parent)

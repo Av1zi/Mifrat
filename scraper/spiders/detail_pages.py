@@ -438,7 +438,16 @@ class TmsDetailSpider(scrapy.Spider):
             specs = {}
             for row in rows:
                 label = self._row_text(row.css(self._SPEC_LABEL))
-                value = self._row_text(row.css(self._SPEC_VALUE)) or self._row_text(row)
+                value = self._row_text(row.css(self._SPEC_VALUE))
+                if not value:
+                    # Fallback to the whole row, minus the label itself: the
+                    # raw row text starts with the label, so an unmissed value
+                    # selector must not store "Socket AM5" (or a bare label).
+                    whole = self._row_text(row)
+                    if whole.lower().startswith(label.lower()) and label:
+                        value = whole[len(label):].strip(" :|-")
+                    else:
+                        value = whole
                 if label and value:
                     specs[label] = value
             if specs:
@@ -508,13 +517,23 @@ class TmsDetailSpider(scrapy.Spider):
             for obj in objects:
                 if not isinstance(obj, dict):
                     continue
-                for row in obj.get("additionalProperty", []) or []:
-                    if not isinstance(row, dict):
+                # "@graph"-wrapped documents carry the Product one level down.
+                graph = obj.get("@graph")
+                candidates: list = graph if isinstance(graph, list) else [obj]
+                for cand in candidates:
+                    if not isinstance(cand, dict):
                         continue
-                    label = str(row.get("name") or "").strip()
-                    value = str(row.get("value") or "").strip()
-                    if label and value:
-                        specs[label] = value
+                    props = cand.get("additionalProperty") or []
+                    if isinstance(props, dict):
+                        props = [props]
+                    for row in props:
+                        if not isinstance(row, dict):
+                            continue
+                        label = str(row.get("name") or "").strip()
+                        raw_value = row.get("value")
+                        value = "" if raw_value is None else str(raw_value).strip()
+                        if label and value:
+                            specs[label] = value
         return specs
 
     def _register_block(self, response) -> bool:
@@ -864,17 +883,34 @@ class YahavDetailSpider(scrapy.Spider):
             label = re.sub(r"\s+", " ", label).strip().rstrip(":").strip()
             if not label:
                 continue
-            value = "".join(
-                key.xpath("following-sibling::node()[1]/descendant-or-self::text()").getall()
-            )
-            value = re.sub(r"\s+", " ", _html.unescape(value)).strip()
+            value = ""
+            # The value is the next sibling carrying text: a <br> between the
+            # label and its value must not swallow the row (the text then
+            # sits in the <br>'s tail). Per sibling, in document order:
+            # text-node siblings are their own text, elements contribute
+            # descendant text, then their tail.
+            for sibling in key.xpath("following-sibling::node()[position() <= 3]"):
+                root = sibling.root
+                if root is None:
+                    continue
+                if isinstance(root, str):
+                    text = str(root)
+                else:
+                    text = "".join(root.itertext()) or (root.tail or "")
+                text = re.sub(r"\s+", " ", _html.unescape(text)).strip()
+                if text:
+                    value = text
+                    break
             if not value:
                 continue
             # The same label can legitimately repeat (a board listing two
-            # memory types as separate rows); keep both like the other
-            # vendors do, rather than letting the last one win.
+            # memory types as separate rows); keep each occurrence under its
+            # own suffix — " 2" for every repeat would lose the middle rows.
             if label in specs and specs[label] != value:
-                label = f"{label} 2"
+                n = 2
+                while f"{label} {n}" in specs:
+                    n += 1
+                label = f"{label} {n}"
             specs[label] = value
         return specs
 

@@ -547,6 +547,128 @@ def check_storage_detail_note(c: Checks) -> None:
          "multiple drive formats are ambiguous")
 
 
+def check_values_coercion(c: Checks) -> None:
+    """2026-12-10 edge audit (values.py): coercion never guesses, scales
+    stated units, and drops (InvalidValue) instead of crashing."""
+    from scraper.specs.schema import field_for_key
+    from scraper.specs.values import InvalidValue, coerce, first_number, parse_range, to_bool, to_int
+
+    def field(cat, name):
+        found = field_for_key(cat, name)
+        assert found is not None, (cat, name)
+        return found
+
+    def invalid(fn, label):
+        try:
+            fn()
+        except InvalidValue:
+            c.ok(True, label)
+        except Exception as exc:  # wrong exception type is a failure too
+            c.ok(False, label, f"raised {type(exc).__name__}, want InvalidValue")
+        else:
+            c.ok(False, label, "accepted, want InvalidValue")
+
+    # Non-finite / overflow inputs drop as InvalidValue, never OverflowError.
+    invalid(lambda: to_int(float("inf")), "to_int(inf) drops")
+    invalid(lambda: to_int(float("nan")), "to_int(nan) drops")
+    invalid(lambda: to_int(10**400), "to_int(huge int) drops")
+    c.eq(first_number(float("inf")), None, "first_number(inf) is None")
+
+    # Thousands commas are marks; a lone comma stays a decimal comma.
+    c.eq(coerce(field("storage", "mtbf_hours"), "2,000,000"), 2000000, "thousands MTBF")
+    c.eq(coerce(field("memory", "speed_mhz"), "5,600MHz"), 5600, "thousands speed")
+    c.eq(first_number("1,5"), 1.5, "decimal comma stays decimal")
+
+    # Signs and ranges: never collapse to the first unsigned endpoint.
+    invalid(lambda: coerce(field("cpu", "tdp_w"), "-65W"), "negative TDP drops (below lo)")
+    invalid(lambda: coerce(field("memory", "voltage_v"), "1.2-1.35V"), "voltage range drops")
+    invalid(lambda: coerce(field("memory", "cas_latency"), "16-18"), "CL range drops")
+
+    # Stated convertible units scale into the field unit.
+    invalid(lambda: coerce(field("storage", "capacity_gb"), "512MB"), "512MB is not 512GB")
+    c.eq(coerce(field("storage", "weight_g"), "0.5kg"), 500, "kg scales to g")
+    c.eq(coerce(field("cooler_air", "fan_size_mm"), "12cm"), 120, "cm scales to mm")
+    c.eq(coerce(field("cooler_air", "fan_size_mm"), '12 ס"מ'), 120, "Hebrew cm scales to mm")
+    c.eq(coerce(field("memory", "speed_mhz"), "5.6GHz"), 5600, "GHz scales to MHz")
+    c.eq(coerce(field("memory", "voltage_v"), "1350mV"), 1.35, "mV scales to V")
+    invalid(lambda: coerce(field("storage", "weight_g"), "512MB"), "foreign unit drops")
+
+    # Negated prose is False, not True via the negated word.
+    c.eq(to_bool("not included in box"), False, "not included is False")
+    c.eq(to_bool("not true"), False, "not true is False")
+    c.eq(to_bool("yes"), True, "plain yes stays True")
+
+    # Placeholder punctuation / invisible marks do not smuggle a value.
+    invalid(lambda: coerce(field("cpu", "model"), "None."), "'None.' is a placeholder")
+    invalid(lambda: coerce(field("cpu", "model"), "‏None"), "RLM-prefixed None is a placeholder")
+
+    # Structural garbage is dropped, never stringified into a spec.
+    invalid(lambda: coerce(field("cpu", "model"), ["Ryzen"]), "list model drops")
+    invalid(lambda: coerce(field("cpu", "model"), {"a": 1}), "dict model drops")
+    invalid(lambda: coerce(field("cpu", "part_numbers"), [True]), "bool part number drops")
+    invalid(lambda: coerce(field("gpu", "dp_outputs"), [{"HDMI": 2}]), "dict dp element drops")
+
+    # Ranges keep zero endpoints, signs and thousands marks.
+    c.eq(parse_range("0-1500 RPM"), (0.0, 1500.0), "range keeps the 0 endpoint")
+    c.eq(parse_range("-5 - -1"), (-5.0, -1.0), "range keeps signs")
+    c.eq(parse_range("1,000-2,000"), (1000.0, 2000.0), "range keeps thousands")
+
+    # Control values still coerce exactly as before.
+    c.eq(coerce(field("storage", "cache_mb"), "256MB"), 256, "MB field keeps MB (no foreign-unit drop)")
+    c.eq(coerce(field("cpu", "tdp_w"), "65W"), 65, "plain TDP control")
+    c.eq(coerce(field("storage", "capacity_gb"), "2TB"), 2000, "TB control")
+    c.eq(coerce(field("storage", "capacity_gb"), "512GB"), 512, "GB control")
+
+
+def check_derive_guards(c: Checks) -> None:
+    """2026-12-10 edge audit (derive.py): architecture rules outrank count
+    arithmetic, mobile suffixes are never guessed desktop, PRO APUs do not
+    inherit the Athlon microarchitecture by token collision."""
+    from scraper.specs.derive import (cpu_generation, expected_microarchitecture,
+                                      infer_specs)
+
+    def infer(category, specs):
+        out = dict(specs)
+        infer_specs(category, out, {})
+        return out
+
+    arrow = infer("cpu", {"model": "Core Ultra 7 265K", "core_count": 8, "thread_count": 16})
+    c.eq(arrow.get("smt"), False, "Arrow Lake has no SMT even when counts claim 2x threads")
+    gen13 = infer("cpu", {"model": "Core i5-13600K", "core_count": 14, "thread_count": 14})
+    c.eq(gen13.get("smt"), True, "desktop 13th gen ships HT even when counts claim 1x")
+    for mobile in ("Core i7-13700P", "Core i7-13700H"):
+        got = infer("cpu", {"model": mobile})
+        c.eq(got.get("socket"), None, f"{mobile}: no desktop socket guessed")
+        c.eq(got.get("includes_cooler"), None, f"{mobile}: no boxed-cooler guess")
+    c.eq(infer("cpu", {"model": "Core i5-13600K"}).get("socket"), "LGA1700",
+         "desktop 13600K still gets its platform socket (control)")
+    c.eq(expected_microarchitecture("Ryzen 5 PRO 3000G"), "Zen+",
+         "Ryzen PRO 3000G is Picasso, not the Athlon Zen-token collision")
+    c.eq(expected_microarchitecture("Athlon 3000G"), "Zen", "Athlon 3000G stays Zen (control)")
+    c.eq(cpu_generation("Core i5-13600K"), "Gen 13", "hyphenated Intel model keeps its generation")
+    c.eq(cpu_generation("Core i5 13600K"), "Gen 13", "spaced Intel model generation (control)")
+    c.eq(infer("storage", {"interface": "PCIe Gen4 x4"}).get("pcie_gen"), 4,
+         "'PCIe Gen4' spelling infers the generation")
+    c.eq(infer("storage", {"interface": "PCIe 4.0 x4"}).get("pcie_gen"), 4,
+         "'PCIe 4.0' spelling (control)")
+
+
+def check_reference_score_guards(c: Checks) -> None:
+    """2026-12-10 edge audit (pcpartdb._score): the strong-match shortcut
+    must not fire when the query carries tokens the row lacks ("ti" against
+    a plain RTX 4070 would otherwise tie with the real Ti at 95)."""
+    from scraper.pcpartdb import _norm_name, _score
+
+    def score(query, name):
+        return _score(_norm_name(query), {"name": name})
+
+    c.ok(score("rtx 4070 ti", "GeForce RTX 4070") < 95.0,
+         "unmatched 'ti' token blocks the 95 shortcut")
+    c.eq(score("4070", "GeForce RTX 4070"), 95.0, "bare model token still shortcuts (control)")
+    c.eq(score("ryzen 7 7800x3d", "AMD Ryzen 7 7800X3D"), 98.0,
+         "full containment still shortcuts (control)")
+
+
 def main() -> int:
     checks = Checks()
     for group in (check_part_number_shape, check_model_prefers_a_name,
@@ -554,7 +676,8 @@ def main() -> int:
                   check_validation_and_unknowns,
                   check_curated_tables, check_equality_helpers,
                   check_model_codes, check_yahav_bundle_title, check_psu_atx_revision,
-                  check_storage_detail_note):
+                  check_storage_detail_note, check_values_coercion, check_derive_guards,
+                  check_reference_score_guards):
         group(checks)
 
     if checks.failures:

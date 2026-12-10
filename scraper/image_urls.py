@@ -42,7 +42,7 @@ asks it questions.
 from __future__ import annotations
 
 import re
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlsplit, urlunsplit
 
 # TMS/OpenCart cached resize: "-1000x1000.jpg", "-74x74.jpeg", "-222x222.jpg".
 _CACHE_SIZE_RE = re.compile(r"-\d{2,4}x\d{2,4}(\.[A-Za-z0-9]+)$")
@@ -116,8 +116,16 @@ def strip_size_suffix(url: str) -> str | None:
     """
     if not url:
         return None
+    # Work on the path only: query/fragment ride through untouched (the
+    # TMS regexes are $-anchored, so a "?v=2" suffix used to defeat them,
+    # and the 1PC rewrite dropped the query despite the keep-intact rule).
+    try:
+        parts = urlsplit(url)
+    except Exception:
+        return None
+    path = parts.path
     changed = False
-    stripped = url
+    stripped = path
 
     if _CACHE_SEGMENT_RE.search(stripped) and _CACHE_SIZE_RE.search(stripped):
         stripped = _CACHE_SIZE_RE.sub(r"\1", stripped)
@@ -127,16 +135,18 @@ def strip_size_suffix(url: str) -> str | None:
         stripped = _CACHE_SIZE_RE.sub(r"\1", stripped)
         changed = True
     else:
-        match = _APPENDED_SIZE_RE.search(_basename(stripped))
+        basename = path.rsplit("/", 1)[-1]
+        match = _APPENDED_SIZE_RE.search(basename)
         if match:
             size = int(match.group(1))
             if _MIN_SUFFIX_SIZE <= size <= _MAX_SUFFIX_SIZE:
-                # Only the basename is touched — keep query strings intact.
-                head, sep, _tail = stripped.rpartition("/")
-                stripped = f"{head}{sep}{_basename(stripped)[:match.start()]}{match.group(2)}"
+                head, sep, _tail = path.rpartition("/")
+                stripped = f"{head}{sep}{basename[:match.start()]}{match.group(2)}"
                 changed = True
 
-    return stripped if changed and stripped != url else None
+    if not changed or stripped == path:
+        return None
+    return urlunsplit(parts._replace(path=stripped))
 
 
 def _resize_size(url: str) -> int | None:

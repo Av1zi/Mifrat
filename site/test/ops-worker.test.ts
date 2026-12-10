@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  adminAuth,
   handleAdmin,
   handleAdminPage,
   handleEvent,
@@ -667,6 +668,44 @@ describe("POST /api/ops/event", () => {
     expect((await handleEvent(big, t.env, new Date())).status).toBe(413);
   });
 
+  it("rejects wrong-shaped bodies instead of coercing them (2026-12-10 audit)", async () => {
+    const t = setup();
+    const at = new Date();
+    // JSON null used to throw on body.vendor (unhandled 500).
+    expect((await handleEvent(event(null), t.env, at)).status).toBe(400);
+    expect((await handleEvent(event(["tms"]), t.env, at)).status).toBe(400);
+    expect((await handleEvent(event({ vendor: ["tms"], outcome: "ok" }), t.env, at)).status).toBe(400);
+    expect((await handleEvent(event({ vendor: "tms", outcome: "ok", items: -5 }), t.env, at)).status).toBe(400);
+    expect((await handleEvent(event({ vendor: "tms", outcome: "ok", items: "12" }), t.env, at)).status).toBe(400);
+    expect((await handleEvent(event({ vendor: "tms", outcome: "ok", items: 12.9 }), t.env, at)).status).toBe(201);
+    expect(t.db.runs.at(-1)?.items).toBe(12);
+    expect((await handleEvent(event({ vendor: "tms", outcome: "ok" }), t.env, at)).status).toBe(201);
+    expect(t.db.runs.at(-1)?.items).toBeNull();
+  });
+
+  it("caps the event body by bytes, not characters, without buffering it whole", async () => {
+    const t = setup();
+    // ~850 chars but ~2,450 UTF-8 bytes: over the 2,048-byte cap on bytes alone.
+    const payload = JSON.stringify({ vendor: "tms", outcome: "ok", detail: "₪".repeat(800) });
+    expect(payload.length).toBeLessThan(2048);
+    expect(new TextEncoder().encode(payload).length).toBeGreaterThan(2048);
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        controller.enqueue(new TextEncoder().encode(payload));
+        controller.close();
+      },
+    });
+    const req = new Request("https://mifrat.example/api/ops/event", {
+      method: "POST",
+      headers: { authorization: "Bearer nano-secret-token", "content-type": "application/json" },
+      body: stream,
+      duplex: "half",
+    } as RequestInit);
+    expect(req.headers.get("content-length")).toBeNull();
+    expect((await handleEvent(req, t.env, new Date())).status).toBe(413);
+    expect(t.db.runs).toHaveLength(0);
+  });
+
   it("records a block immediately without a separate phone message", async () => {
     const t = setup();
     const at = new Date("2026-11-12T01:00:00Z"); // 03:00 Israel
@@ -808,6 +847,39 @@ describe("admin password", () => {
         )
       ).status
     ).toBe(401);
+  });
+
+  it("rate-limits a whole IPv6 /64, not just one address (2026-12-10 audit)", () => {
+    const t = withPassword();
+    const wrong = (ip: string) => adminAuth(req("/api/admin/runs", basic("nope"), ip), t.env)?.status;
+    for (let i = 1; i <= 10; i++) {
+      expect(wrong(`2001:db8:abcd:12::${i}`)).toBe(401);
+    }
+    // One more host inside the same /64 is locked out; a neighbouring /64 is not.
+    expect(wrong("2001:db8:abcd:12::99")).toBe(429);
+    expect(wrong("2001:db8:abcd:13::1")).toBe(401);
+  });
+
+  it("a flood of headerless requests cannot wipe the failure counters", () => {
+    const t = withPassword();
+    const target = "203.0.113.200";
+    const wrong = () => adminAuth(req("/api/admin/runs", basic("nope"), target), t.env)?.status;
+    for (let i = 0; i < 9; i++) expect(wrong()).toBe(401);
+    for (let i = 0; i < 5002; i++) {
+      const ip = `198.18.${(i >> 8) & 255}.${i & 255}`;
+      expect(adminAuth(req("/api/admin/runs", undefined, ip), t.env)?.status).toBe(401);
+    }
+    expect(wrong()).toBe(401); // 10th failure, still counted
+    expect(wrong()).toBe(429); // locked now
+  });
+
+  it("accepts a non-ASCII password sent as UTF-8 Basic credentials", () => {
+    const t = withPassword();
+    t.env.ADMIN_PASSWORD = "pässwörd";
+    const utf8Basic = `Basic ${btoa(
+      String.fromCharCode(...new TextEncoder().encode("admin:pässwörd"))
+    )}`;
+    expect(adminAuth(req("/api/admin/runs", utf8Basic), t.env)).toBeNull();
   });
 
   it("Rebuild report dispatches ops-report.yml once per 5 minutes", async () => {

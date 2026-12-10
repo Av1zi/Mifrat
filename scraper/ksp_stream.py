@@ -90,7 +90,10 @@ def parse_stream(body: bytes | str, expected_keys: list[str]) -> list[Component]
         if not lines:
             event, lines = "message", []
             return
-        event_count += 1
+        # The budget bounds component events; the terminal `done` event is
+        # not a component (a valid 100-component batch is 100 partials + done).
+        if event != "done":
+            event_count += 1
         if event_count > MAX_EVENTS:
             raise StreamError("too many stream events")
         if event not in ("partial", "done"):
@@ -126,7 +129,11 @@ def parse_stream(body: bytes | str, expected_keys: list[str]) -> list[Component]
                 raise StreamError("component has no data")
             payload = unwrap(data["data"])
             if isinstance(payload, dict):
-                status = payload.get("statusCode", payload.get("status"))
+                # A present-but-null statusCode must not mask a failing
+                # `status`: fall through when statusCode carries no verdict.
+                status = payload.get("statusCode")
+                if status is None:
+                    status = payload.get("status")
                 if status in (403, 429, "403", "429"):
                     raise StreamBlocked("component access blocked")
                 if status is not None and status not in (200, "200", "ok", "success"):
@@ -170,7 +177,12 @@ def category_payload(body: bytes | str) -> dict:
     ):
         raise StreamError("category component has invalid pagination")
     for row in data["items"]:
-        if not isinstance(row, dict) or not str(row.get("uin") or "").isdigit():
+        if not isinstance(row, dict):
+            raise StreamError("category component has an invalid product id")
+        uin = str(row.get("uin") or "")
+        # ASCII digits only: str.isdigit() also accepts superscripts and
+        # non-Latin digits ("²²", Arabic-Indic), which are not KSP uins.
+        if not uin.isascii() or not uin.isdigit():
             raise StreamError("category component has an invalid product id")
     return data
 

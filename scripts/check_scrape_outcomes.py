@@ -81,7 +81,7 @@ def main() -> int:
             crawler, spider = make_crawler(cls)
             engine = Engine()
             middleware = StopOnBlockMiddleware(crawler)
-            crawler.engine = engine
+            setattr(crawler, "engine", engine)  # stub engine, not Scrapy's ExecutionEngine
             for url in ("https://ksp.co.il/robots.txt", "https://ksp.co.il/m_action/api/category/2?page=1"):
                 request = Request(url)
                 try:

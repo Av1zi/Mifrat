@@ -63,6 +63,68 @@ check("ldlc fury keys (code printed with the K2 kit suffix)", ldlc.page_keys(fur
       {"KF560C36BBE2K232", "0740617345841"})
 check("ldlc no-LED memory", ldlc.specs_for("memory", fury["rows"]).get("lighting"), "No")
 
+# --- 2026-12-10 edge-audit regressions (pure parsers, no network) ----------
+from scraper.icecat import mapping as icecat_mapping  # noqa: E402
+from scraper.icecat.runner import _sheet_keys  # noqa: E402
+from scraper.mfr import common as mfr_common  # noqa: E402
+from scraper.mfr.client import PoliteClient  # noqa: E402
+from scraper.xref import overclockers  # noqa: E402
+
+_mpns = ('<span class="product-attributes-label">MPN</span>'
+         '<span class="product-attributes-value">FIRST</span>'
+         '<span class="product-attributes-label">MPN</span>'
+         '<span class="product-attributes-value">SECOND</span>')
+check("overclockers MPN first span wins", overclockers.parse_page(_mpns)["mpn"], "FIRST")
+
+try:
+    _storage = icecat_mapping.specs_for(
+        "storage", {"HDD capacity": "4TB", "Width": "-", "Depth": "80", "Height": "20"})
+    _dims_ok = True
+except Exception as exc:  # noqa: BLE001 - recorded as a check failure below
+    _storage, _dims_ok = {}, False
+    print(f"dims-drive raised {type(exc).__name__}: {exc}")
+check("icecat dims placeholder does not crash", _dims_ok, True)
+check("icecat unbuffered is not registered",
+      icecat_mapping.specs_for("memory", {"Buffered memory type": "Unbuffered"}).get("registered"), False)
+check("icecat soldered is not SO-DIMM",
+      icecat_mapping.specs_for("memory", {"Memory form factor": "Soldered"}).get("form_factor"), None)
+check("icecat SO-DIMM still detected (control)",
+      icecat_mapping.specs_for("memory", {"Memory form factor": "SO-DIMM"}).get("form_factor"), "SO-DIMM")
+check("icecat features_of skips junk groups",
+      icecat_mapping.features_of({"FeaturesGroups": ["junk", {"Features": [
+          {"Feature": {"Name": {"Value": "Width"}}, "Value": ""},
+          {"Feature": {"Name": {"Value": "Width"}}, "Value": "80"}]}]}),
+      {"Width": "80"})
+check("icecat sheet keys survive null BrandPartCode",
+      "1234567890123" in _sheet_keys({"GeneralInfo": {"BrandPartCode": None, "GTIN": ["1234567890123"]}}),
+      True)
+
+check("mfr html_rows keeps unclosed-cell rows",
+      mfr_common.html_rows("<table><tr><td>L1<td>V1</tr><tr><td>L2<td>V2</tr></table>"),
+      [("L1", "V1"), ("L2", "V2")])
+check("mfr section spacer does not reset the section",
+      mfr_common.html_section_rows(
+          "<table><tr><td>Section A</td></tr><tr><td></td></tr><tr><td>L</td><td>V</td></tr></table>"),
+      [("section a", "L", "V")])
+check("mfr norm_name strips punctuated brand",
+      mfr_common.norm_name("be quiet! Pure Base 500", "be quiet!"), "purebase500")
+check("mfr strict_name strips punctuated brand",
+      mfr_common.strict_name("be quiet! Pure Base 500", "be quiet!"), "pure base 500")
+check("mfr clean does not corrupt legacy entity prefixes",
+      mfr_common.clean("&amplifier &copy2024 x&amp;y"), "&amplifier &copy2024 x&y")
+
+_client = object.__new__(PoliteClient)
+_client.base_url = "https://www.example.com"
+setattr(_client, "_fetch", lambda url, cache=True: "OK")  # seam stub, no network
+check("mfr client accepts uppercase host", _client.get("https://WWW.EXAMPLE.COM/page"), "OK")
+check("mfr client accepts explicit port", _client.get("https://www.example.com:443/page"), "OK")
+try:
+    _client.get("https://evil.example.net/page")
+    _escaped = "no error"
+except ValueError:
+    _escaped = "ValueError"
+check("mfr client still refuses a foreign host", _escaped, "ValueError")
+
 if failures:
     print(f"[xref-fixtures] {failures} failure(s)")
     sys.exit(1)

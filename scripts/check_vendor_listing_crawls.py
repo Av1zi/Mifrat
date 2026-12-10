@@ -13,7 +13,9 @@ from scrapy.http import HtmlResponse, TextResponse
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from scraper.crawl_outcome import outcome
 from scraper.settings import TWISTED_REACTOR
-from scraper.spiders import ivory, onepc, yahav
+from scraper.spiders import ivory, onepc, tms, yahav
+from scraper.spiders.detail_pages import YahavDetailSpider
+from scraper.spiders.ksp_detail import parse_specification
 
 IVORY_ROUTES = [("cpu", "intel", 2674), ("motherboard", "amd", 2676)]
 YAHAV_SLOTS = dict(list(yahav.SCOPED_SLOTS.items())[:2])
@@ -169,6 +171,53 @@ class ListingCrawlTests(unittest.TestCase):
                                ("<s>600</s><span>₪499.50</span>", 500)):
             page = HtmlResponse("https://1pc.co.il/web/cat/428", body=cards_page(text).encode(), encoding="utf8")
             self.assertEqual(onepc.OnePcSpider._card_price(page.css("article")[0]), expected)
+
+    def test_parser_edge_cases_2026_12_10(self):
+        """Audit regressions: malformed tile/page text drops instead of
+        crashing; zero/negative vendor prices are no price; repeated spec
+        labels keep every occurrence."""
+        # TMS tile prices: commas-only captures are not prices.
+        self.assertEqual(tms.parse_tile_prices("", ",,,", "")["price_ils"], None)
+        self.assertEqual(tms.parse_tile_prices("", None, "₪,,,")["price_ils"], None)
+        self.assertEqual(tms.parse_tile_prices("", "₪1,299", "")["price_ils"], 1299)
+        # TMS page identity: a junk page param reads as page 1, never raises.
+        self.assertEqual(tms.TmsSpider._page_id("https://tms.co.il/cat?page=abc"), ("/cat", 1))
+        self.assertEqual(tms.TmsSpider._page_id("https://tms.co.il/cat?page=3"), ("/cat", 3))
+        # TMS claris keys: RLM entities strip like LRM ones.
+        self.assertEqual(tms.TmsSpider._claris_key("&rlm;CODE123"), "CODE123")
+        self.assertEqual(tms.TmsSpider._claris_key("&#8207;CODE123"), "CODE123")
+        self.assertEqual(tms.TmsSpider._claris_key("&#x200F;CODE123"), "CODE123")
+        # 1PC/Yahav listing prices: negative is no price (Yahav still drops
+        # its documented ₪0 builder inclusions outright).
+        onepc_spider = object.__new__(onepc.OnePcSpider)
+        row = onepc_spider._to_listing({"id": "123", "name": "Widget", "price": -50}, "cpu")
+        assert row is not None
+        self.assertIsNone(row["price_ils"])
+        yahav_spider = object.__new__(yahav.YahavSpider)
+        yahav_spider._seen = {}
+        row = yahav_spider._to_listing({"id": 7, "name": "Widget", "price": -50}, "cpu")
+        assert row is not None
+        self.assertIsNone(row["price_ils"])
+        yahav_spider._seen = {}
+        self.assertIsNone(yahav_spider._to_listing({"id": 8, "name": "Free option", "price": 0}, "cpu"))
+        # Yahav detail attributes: a <br> before the value must not swallow
+        # the row, and a third repeated label keeps the middle value too.
+        detail = object.__new__(YahavDetailSpider)
+        page = HtmlResponse(
+            "https://yahavpc.co.il/x",
+            body=('<div class="p-attr"><span class="p-key">RAM :</span><br>8GB</div>').encode(),
+            encoding="utf8")
+        self.assertEqual(detail._parse_attributes(page), {"RAM": "8GB"})
+        rows = "".join(
+            f'<div class="p-attr"><span class="p-key">RAM</span>{v}</div>'
+            for v in ("8GB", "16GB", "32GB"))
+        page = HtmlResponse("https://yahavpc.co.il/x", body=rows.encode(), encoding="utf8")
+        self.assertEqual(detail._parse_attributes(page),
+                         {"RAM": "8GB", "RAM 2": "16GB", "RAM 3": "32GB"})
+        # KSP detail specification: same per-occurrence suffix rule.
+        spec = parse_specification({"result": {"specification": {"items": [
+            {"head": "X", "body": "1"}, {"head": "X", "body": "2"}, {"head": "X", "body": "3"}]}}})
+        self.assertEqual(spec, {"X": "1", "X 2": "2", "X 3": "3"})
 
 
 if __name__ == "__main__":

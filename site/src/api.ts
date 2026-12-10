@@ -68,14 +68,24 @@ const historyPromises = new Map<string, Promise<PriceHistoryFile | null>>();
 
 export function loadMeta(): Promise<SiteMeta> {
   if (!metaPromise) {
-    metaPromise = fetchJson<SiteMeta>(`${DATA_BASE}/meta.json`);
+    const promise = fetchJson<SiteMeta>(`${DATA_BASE}/meta.json`);
+    metaPromise = promise;
+    // Evict on failure (same pattern as loadIndex): one transient error must
+    // not reject this loader for the rest of the session.
+    promise.catch(() => {
+      if (metaPromise === promise) metaPromise = null;
+    });
   }
   return metaPromise;
 }
 
 export function loadQa(): Promise<QaFile> {
   if (!qaPromise) {
-    qaPromise = fetchJson<QaFile>(`${DATA_BASE}/qa.json`);
+    const promise = fetchJson<QaFile>(`${DATA_BASE}/qa.json`);
+    qaPromise = promise;
+    promise.catch(() => {
+      if (qaPromise === promise) qaPromise = null;
+    });
   }
   return qaPromise;
 }
@@ -93,11 +103,18 @@ export async function resolveProductAlias(productId: string): Promise<string | n
     const aliases = meta.pid_aliases;
     if (!aliases) return null;
     let current = productId;
+    const seen = new Set<string>([productId]);
     for (let hop = 0; hop < 8; hop += 1) {
       const next = aliases[current];
       if (!next || next === current) break;
+      if (seen.has(next)) return null; // cycle: no live successor exists
+      seen.add(next);
       current = next;
     }
+    // Still aliasing after the hop budget: the chain is truncated, so
+    // `current` is itself a retired id — report unresolved, not a guess.
+    const tail = aliases[current];
+    if (tail && tail !== current) return null;
     return current === productId ? null : current;
   } catch {
     return null;
@@ -111,9 +128,14 @@ export async function resolveProductAlias(productId: string): Promise<string | n
  */
 export function loadSpecReport(): Promise<SpecReport | null> {
   if (!specReportPromise) {
-    specReportPromise = fetchJson<SpecReport>(`${DATA_BASE}/spec_report.json`).catch(
-      () => null
-    );
+    const promise = fetchJson<SpecReport>(`${DATA_BASE}/spec_report.json`).catch(() => null);
+    specReportPromise = promise;
+    // A null (absent file / transient failure) is not cached: a later deploy
+    // or recovered network should be picked up on the next call (loadHistory
+    // does the same). Concurrent callers still share the in-flight promise.
+    void promise.then((report) => {
+      if (report === null && specReportPromise === promise) specReportPromise = null;
+    });
   }
   return specReportPromise;
 }

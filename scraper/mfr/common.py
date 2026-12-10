@@ -39,14 +39,25 @@ class _RowParser(HTMLParser):
         self._skip = 0                   # inside <script>/<style>
         self._carry: list = []           # [label, rows left] of a rowspan label
 
+    def _close_cell(self) -> None:
+        if self._cell is None or not self._stack:
+            return
+        text = re.sub(r"\s+", " ", "".join(self._cell)).strip(" / ")
+        self._stack[-1]["cells"].append(text)
+        self._cell = None
+
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
             self._skip += 1
         elif tag == "tr":
+            self._close_cell()  # an unclosed cell of the previous row ends here
             self._stack.append({"cells": [], "nested": False, "span": 1})
         elif tag == "table" and self._stack:
             self._stack[-1]["nested"] = True
         elif tag in ("td", "th") and self._stack:
+            # HTML5 auto-closes the previous cell: an unclosed <td> must not
+            # lose its text when the next cell opens.
+            self._close_cell()
             self._cell = []
             if not self._stack[-1]["cells"]:
                 span = dict(attrs).get("rowspan") or "1"
@@ -57,11 +68,14 @@ class _RowParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style"):
             self._skip = max(0, self._skip - 1)
+        elif tag == "table" and not self._stack:
+            # Outermost table closed: a rowspan carry never leaks into the
+            # next table's rows.
+            self._carry = []
         elif tag in ("td", "th") and self._stack and self._cell is not None:
-            text = re.sub(r"\s+", " ", "".join(self._cell)).strip(" / ")
-            self._stack[-1]["cells"].append(text)
-            self._cell = None
+            self._close_cell()
         elif tag == "tr" and self._stack:
+            self._close_cell()
             frame = self._stack.pop()
             if frame["nested"] or not frame["cells"]:
                 return
@@ -104,7 +118,11 @@ def html_section_rows(page: str) -> list[tuple[str, str, str]]:
     section = ""
     for cells in parser.rows:
         if len(cells) == 1:
-            section = re.sub(r"\s+", " ", cells[0]).strip().lower()
+            # An empty one-cell row is a spacer, not a heading: it must not
+            # reset the section the following pairs belong to.
+            heading = re.sub(r"\s+", " ", cells[0]).strip().lower()
+            if heading:
+                section = heading
             continue
         label, value = cells[0], cells[1]
         if label and value:
@@ -112,8 +130,19 @@ def html_section_rows(page: str) -> list[tuple[str, str, str]]:
     return out
 
 
+# Mirrors text_hygiene.ENTITY_RE: decode only matched entities, so a whole-
+# string unescape cannot read "&amplifier" as "&amp"+"lifier" (or "&copy2024"
+# as "©2024") inside vendor prose.
+_ENTITY_RE = re.compile(
+    r"&#\d+;?|&#x[0-9a-f]+;?|&(?:amp|quot|lt|gt|nbsp|apos)(?:;|(?![a-z0-9]))", re.I)
+
+
 def clean(text: str) -> str:
-    return re.sub(r"\s+", " ", html_lib.unescape(text or "")).strip()
+    decoded = _ENTITY_RE.sub(
+        lambda m: html_lib.unescape(m.group(0) if m.group(0).endswith(";")
+                                    else m.group(0) + ";"),
+        text or "")
+    return re.sub(r"\s+", " ", decoded).strip()
 
 
 def norm_mpn(value) -> str:
@@ -143,11 +172,17 @@ def norm_upc(value) -> str:
     return digits if len(digits) >= 8 else ""
 
 
+def _strip_brand(text: str, brand: str) -> str:
+    """Remove the brand phrase: lookarounds on alphanumerics, not \b, so a
+    brand ending in punctuation ("be quiet!") still matches."""
+    if not brand:
+        return text
+    return re.sub(rf"(?<![a-z0-9]){re.escape(brand.lower())}(?![a-z0-9])", " ", text)
+
+
 def norm_name(value, brand: str = "") -> str:
     """Brand-stripped alphanumeric name used for slug-prefix matching."""
-    text = str(value or "").lower()
-    if brand:
-        text = re.sub(rf"\b{re.escape(brand.lower())}\b", " ", text)
+    text = _strip_brand(str(value or "").lower(), brand)
     return re.sub(r"[^a-z0-9]", "", text)
 
 
@@ -210,9 +245,7 @@ def strict_name(value, brand: str = "") -> str:
     keeps hyphens and word breaks: "B650-E" (B650 chipset, E variant) and
     "B650E" (B650E chipset) are different boards and must not share a key.
     """
-    text = str(value or "").lower()
-    if brand:
-        text = re.sub(rf"\b{re.escape(brand.lower())}\b", " ", text)
+    text = _strip_brand(str(value or "").lower(), brand)
     text = re.sub(r"[^a-z0-9-]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 

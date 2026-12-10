@@ -70,24 +70,32 @@ function signalFor(
   let from = end - 1;
   while (from > 0 && (lastDate - Date.parse(file.dates[from - 1])) / 86_400_000 < windowDays) from--;
 
-  const vendors = Object.values(series)
-    .filter((prices) => Array.isArray(prices))
-    .map((prices) => filledSeries(prices, from, end));
+  // Vendor order is a JSON serialization detail, never a signal input:
+  // sort names so a tie on today's price resolves the same way for every
+  // key order, and try each tied vendor until one carries a signal.
+  const vendors = Object.entries(series)
+    .filter(([, prices]) => Array.isArray(prices))
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([, prices]) => filledSeries(prices, from, end));
   const today = vendors.map((v) => v[v.length - 1]);
   const current = Math.min(...today.filter((p): p is number => p !== null));
   if (!Number.isFinite(current)) return null;
 
-  const own = vendors[today.indexOf(current)].filter((p): p is number => p !== null);
-  if (own.length < minDaysFor(windowDays)) return null;
   // Lowest of every vendor on every day of the window, not just of its own.
   const windowLow = Math.min(...vendors.flat().filter((p): p is number => p !== null));
 
-  const typical = median(own);
-  const high = Math.max(...own);
-  const dropPct = Math.max(0, Math.round(((typical - current) / typical) * 100));
-  const lowest = current <= windowLow && (high - current) / high >= MIN_LOW_GAP;
-  if (dropPct < MIN_DROP_PCT && !lowest) return null;
-  return { current, typical: Math.round(typical), dropPct, lowest, days: own.length };
+  for (const tied of vendors) {
+    if (tied[tied.length - 1] !== current) continue;
+    const own = tied.filter((p): p is number => p !== null);
+    if (own.length < minDaysFor(windowDays)) continue;
+    const typical = median(own);
+    const high = Math.max(...own);
+    const dropPct = Math.max(0, Math.round(((typical - current) / typical) * 100));
+    const lowest = current <= windowLow && (high - current) / high >= MIN_LOW_GAP;
+    if (dropPct < MIN_DROP_PCT && !lowest) continue;
+    return { current, typical: Math.round(typical), dropPct, lowest, days: own.length };
+  }
+  return null;
 }
 
 /** Every product of the file that currently carries a signal. */
@@ -109,8 +117,22 @@ export function loadSignals(category: string, windowDays = SIGNAL_WINDOW_DAYS): 
   const key = `${category}:${windowDays}`;
   let promise = cache.get(key);
   if (!promise) {
-    promise = loadHistory(category).then((file) => (file ? computeSignals(file, windowDays) : new Map()));
+    // A missing history file resolves empty here, but must not be cached as
+    // the final answer: loadHistory already evicts its own null, so evict
+    // ours too and let the next call retry (transient failure or a deploy
+    // that publishes history later). A file that loaded but simply carries
+    // no signals IS cached.
+    const inner = loadHistory(category).then((file) =>
+      file ? computeSignals(file, windowDays) : null
+    );
+    promise = inner.then((signals) => signals ?? new Map());
     cache.set(key, promise);
+    const evict = () => {
+      if (cache.get(key) === promise) cache.delete(key);
+    };
+    inner.then((signals) => {
+      if (signals === null) evict();
+    }, evict);
   }
   return promise;
 }

@@ -107,7 +107,7 @@ class PoliteClient:
     def allowed(self, url: str) -> bool:
         parsed = urllib.parse.urlparse(url)
         if any(parsed.path.startswith(prefix)
-               for prefix in ROBOTS_OVERRIDES.get(parsed.netloc, ())):
+               for prefix in ROBOTS_OVERRIDES.get((parsed.hostname or "").lower(), ())):
             return True
         return self._load_robots().can_fetch("*", url)
 
@@ -148,6 +148,9 @@ class PoliteClient:
     def get(self, url: str) -> str | None:
         """Page text (cached), or None when robots disallow / the page is gone."""
         parsed = urllib.parse.urlparse(url)
-        if parsed.netloc and parsed.netloc != urllib.parse.urlparse(self.base_url).netloc:
+        # Hostname comparison (case/port-insensitive): "WWW.EXAMPLE.COM" and
+        # the explicit ":443" are the same host, not an escape to outside.
+        base_host = (urllib.parse.urlparse(self.base_url).hostname or "").lower()
+        if parsed.hostname and parsed.hostname.lower() != base_host:
             raise ValueError(f"{url} is outside {self.base_url}")
         return self._fetch(url, cache=True)

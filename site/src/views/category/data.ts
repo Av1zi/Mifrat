@@ -259,28 +259,36 @@ function applyFilters(products: Product[], params: CategoryParams, query: string
 function sortProducts(products: Product[], sort: SortKey, query = ""): Product[] {
   const arr = [...products];
   // Unknown prices sort last in both directions (in Eilat mode: not sold there).
+  // Comparing the Infinity sentinel directly would put unknowns FIRST when
+  // descending, so unknowns are split out before the numeric comparison.
   const region = getRegion();
-  const asc = (p: Product): number => regionMinPrice(p, region) ?? Infinity;
+  const byPrice = (dir: 1 | -1) => (a: Product, b: Product): number => {
+    const pa = regionMinPrice(a, region);
+    const pb = regionMinPrice(b, region);
+    if (pa === null || pb === null) return pa === pb ? 0 : pa === null ? 1 : -1;
+    return dir * (pa - pb);
+  };
+  const ascPrice = byPrice(1);
 
   switch (sort) {
     case "relevance": {
       const tokens = searchTokens(query);
       if (tokens.length === 0) {
-        arr.sort((a, b) => asc(a) - asc(b));
+        arr.sort(ascPrice);
         break;
       }
       const scores = new Map(arr.map((p) => [p, searchScore(tokens, productSearchHay(p))]));
-      arr.sort((a, b) => (scores.get(b) ?? 0) - (scores.get(a) ?? 0) || asc(a) - asc(b));
+      arr.sort((a, b) => (scores.get(b) ?? 0) - (scores.get(a) ?? 0) || ascPrice(a, b));
       break;
     }
     case "price_asc":
-      arr.sort((a, b) => asc(a) - asc(b));
+      arr.sort(ascPrice);
       break;
     case "price_desc":
-      arr.sort((a, b) => asc(b) - asc(a));
+      arr.sort(byPrice(-1));
       break;
     case "vendors_desc":
-      arr.sort((a, b) => b.vendor_count - a.vendor_count || asc(a) - asc(b));
+      arr.sort((a, b) => b.vendor_count - a.vendor_count || ascPrice(a, b));
       break;
     case "name":
       arr.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));

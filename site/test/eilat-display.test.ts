@@ -178,6 +178,34 @@ describe("Eilat price display", () => {
     expect(buildPricing(ctx)).toEqual({ total: 1000, incomplete: true, priced: 1 });
   });
 
+  it("marks a main-region build with an Eilat-only part as incomplete (subtotal, not total)", () => {
+    region.value = "main";
+    const eilatOnly = { ...p, id: "gpu:eilat-only", min_price: null, offers: [] };
+    const ctx = {
+      parts: new Map([
+        ["cpu", [p]],
+        ["gpu", [eilatOnly]],
+      ]),
+    } as BuilderCtx;
+    expect(buildPricing(ctx)).toEqual({ total: 1180, incomplete: true, priced: 1 });
+  });
+
+  it("sorts unknown prices last in both directions", async () => {
+    region.value = "main";
+    const { currentList } = await import("../src/views/category/data");
+    const priced = (id: string, price: number | null) =>
+      product(id, id, {}, { category: "cpu", min_price: price, offers: [] });
+    const products = [priced("p300", 300), priced("p100", 100), priced("pUnknown", null), priced("p200", 200)];
+    const ctx = (sort: string) =>
+      ({
+        products,
+        query: "",
+        params: { q: "", sort, stockOnly: false, filters: {}, ranges: {}, productId: null, pick: null },
+      }) as unknown as Parameters<typeof currentList>[0];
+    expect(currentList(ctx("price_desc")).map((x) => x.id)).toEqual(["p300", "p200", "p100", "pUnknown"]);
+    expect(currentList(ctx("price_asc")).map((x) => x.id)).toEqual(["p100", "p200", "p300", "pUnknown"]);
+  });
+
   it("includes Eilat prices on similar product cards", () => {
     const base = product(
       "cpu:base",

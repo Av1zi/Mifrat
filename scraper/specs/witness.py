@@ -43,7 +43,7 @@ _SOCK_RE = re.compile(
 _DDR_RE = re.compile(r"\b(DDR[345])\b", re.I)
 _GPU_MEM_RE = re.compile(r"\b(G?DDR\d+X?|HBM\d?E?)\b", re.I)
 _GPU_MEM_SHORT_RE = re.compile(r"\d+G(?:B)?D(\d)\b|\bD(\d)\b")
-_CAPACITY_RE = re.compile(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(TB|GB)\b", re.I)
+_CAPACITY_RE = re.compile(r"(?<![\d.])(\d+(?:[.,]\d+)?)\s*(TB|GB)\b", re.I)
 _NO_COOLER_RE = re.compile(
     r"ללא\s+(?:קירור|מאוורר|קולר)|without\s+(?:cooler|fan)|no\s+cooler|\bWOF\b", re.I)
 _WITH_COOLER_RE = re.compile(r"כולל\s+(?:קירור|מאוורר|קולר)|with\s+(?:cooler|fan)|wraith", re.I)
@@ -240,8 +240,20 @@ def title_capacity_gb(title: str) -> set[int]:
     match = _CAPACITY_RE.search(title or "")
     if not match:
         return set()
-    number = float(match.group(1))
-    return {int(round(number * 1000)) if match.group(2).upper() == "TB" else int(number)}
+    token, unit = match.group(1), match.group(2).upper()
+    if "," in token:
+        whole, frac = token.split(",", 1)
+        # Decimal comma is the TB convention ("1,5TB", "1,92TB" are 1500 /
+        # 1920 GB — a dot-only regex read the "5" as 5000 GB and could
+        # replace a correct capacity). In GB a 3-digit group is a thousands
+        # mark instead ("2,000GB"), the vendor_struct convention.
+        if unit == "GB" and len(frac) == 3:
+            number = float(whole + frac)
+        else:
+            number = float(f"{whole}.{frac}")
+    else:
+        number = float(token)
+    return {int(round(number * 1000)) if unit == "TB" else int(number)}
 
 
 _CACHE_RE = re.compile(r"(?<![\d.,])(\d{1,4})\s*MB\b(\s*(?:cache|מטמון|buffer))?", re.I)

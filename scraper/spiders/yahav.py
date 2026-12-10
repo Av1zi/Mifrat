@@ -102,6 +102,7 @@ Scrapy >=2.13 uses `async def start()`; older environments only call
 removing either silently yields a 0-request, 0-item, instant close.
 """
 import json
+import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
@@ -330,7 +331,7 @@ class YahavSpider(scrapy.Spider):
         else:
             products = data.get("products") if isinstance(data, dict) else None
             if not isinstance(products, list) or any(
-                not isinstance(row, dict) or not str(row.get("id") or "").isdigit()
+                not isinstance(row, dict) or not re.fullmatch(r"[0-9]+", str(row.get("id") or ""))
                 or not isinstance(row.get("name"), str) or not row["name"].strip()
                 for row in products
             ):
@@ -384,6 +385,8 @@ class YahavSpider(scrapy.Spider):
         self._seen[sku] = guess
 
         price = _round_price(raw.get("price"))
+        if price is not None and price < 0:
+            price = None  # negative vendor junk is no price, not a bargain
         if price == 0:
             # BuildSearch also returns the builder's "included in ..." slot
             # options (BIC-GPU integrated graphics, BIC-CPU boxed cooler,

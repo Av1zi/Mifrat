@@ -155,7 +155,10 @@ def _dims_drive(f) -> str | None:
     values = [f.get(k) for k in ("Width", "Depth", "Height")]
     if not all(values):
         return None
-    return " x ".join(f"{_num(v):g}" for v in values) + " mm"
+    numbers = [_num(v) for v in values]
+    if any(n is None for n in numbers):
+        return None  # a "-" placeholder dimension is not a dimension
+    return " x ".join(f"{n:g}" for n in numbers) + " mm"
 
 
 def _color(value) -> str | None:
@@ -282,12 +285,21 @@ def specs_for(category: str, features: dict) -> dict:
         put("cas_latency", _int(f.get("CAS latency")))
         put("voltage_v", _num(f.get("Memory voltage")))
         form = str(f.get("Memory form factor") or "")
-        put("form_factor", "SO-DIMM" if "SO" in form.upper() else ("DIMM" if "DIMM" in form.upper() else None))
+        # Token-compact match: "SOLDERED" contains "SO" but is not SO-DIMM.
+        form_compact = re.sub(r"[^A-Za-z0-9]", "", form).upper()
+        put("form_factor", "SO-DIMM" if form_compact.startswith("SODIMM")
+            else ("DIMM" if "DIMM" in form_compact else None))
         if "ECC" in f:
             put("ecc", _yes(f.get("ECC")))
         buffered = str(f.get("Buffered memory type") or "").lower()
         if buffered:
-            put("registered", not buffered.startswith("unregistered"))
+            # "Unbuffered" is the unregistered module type, not a positive
+            # claim: negatives ("unregistered"/"unbuffered"/"not registered")
+            # outrank the "registered" substring inside them.
+            if any(neg in buffered for neg in ("unregistered", "unbuffered", "not registered", "non-registered")):
+                put("registered", False)
+            elif "registered" in buffered or "buffered" in buffered:
+                put("registered", True)
         put("lighting", _lighting(f))
     elif category == "storage":
         put("capacity_gb", _int(f.get("SSD capacity") or f.get("HDD capacity")))
@@ -403,8 +415,15 @@ def features_of(data: dict) -> dict:
     """{feature name: raw Value} from an Icecat `data` object."""
     out: dict = {}
     for group in data.get("FeaturesGroups") or []:
+        if not isinstance(group, dict):
+            continue
         for feature in group.get("Features") or []:
+            if not isinstance(feature, dict):
+                continue
             name = (((feature.get("Feature") or {}).get("Name") or {}).get("Value"))
-            if name and name not in out:
-                out[name] = feature.get("Value")
+            value = feature.get("Value")
+            # First occurrence wins, except an empty first value yields to a
+            # later stated one (a blank placeholder must not shadow data).
+            if name and (name not in out or (not out[name] and value)):
+                out[name] = value
     return out

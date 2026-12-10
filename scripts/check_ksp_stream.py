@@ -74,6 +74,27 @@ def main():
     equal("CRLF and UTF-8 BOM", category_payload("\ufeff" + body.replace("\n", "\r\n")), data)
     equal("EOF without final blank", category_payload(body.rstrip()), data)
     equal("comment heartbeat", category_payload(": keepalive\n\n" + body), data)
+    # 2026-12-10 audit: a present-but-null statusCode must not mask a failing
+    # status, non-ASCII "digits" are not uins, and a maximal 100-component
+    # batch (100 partials + done) is valid, not "too many events".
+    refuses("null statusCode does not mask failing status",
+            stream(("partial", {"requestId": "r1", "key": "k1", "ok": True,
+                                 "data": {"statusCode": None, "status": 403, "uin": "1"}}),
+                   ("done", done)), ["k1"])
+    bad_uin = {"requestId": "r1", "key": CATEGORY_COMPONENT, "ok": True,
+               "data": {"items": [{"uin": "²²"}], "products_total": 1}}
+    assertions += 1
+    try:
+        category_payload(stream(("partial", bad_uin), ("done", done)))
+        failures.append("non-ASCII uin: accepted an invalid category payload")
+    except StreamError:
+        pass
+    hundred = stream(
+        *[("partial", {"requestId": f"r{i + 1}", "key": f"k{i}", "ok": True,
+                       "data": {"uin": str(i)}}) for i in range(100)],
+        ("done", done))
+    equal("100 components plus done accepted",
+          len(parse_stream(hundred, [f"k{i}" for i in range(100)])), 100)
     equal("nested data/result envelope", unwrap({"data": {"result": {"x": 1}}, "seo": {"title": "x"}}), {"x": 1, "seo": {"title": "x"}})
     equal("terminal list", unwrap({"result": [1, 2], "seo": {}}), [1, 2])
     equal("outer envelope siblings are not unwrapped twice",

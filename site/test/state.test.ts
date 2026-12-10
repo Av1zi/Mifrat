@@ -159,6 +159,17 @@ describe("parseRoute: category and product", () => {
     });
   });
 
+  it("drops junk range bounds and swaps an inverted range", () => {
+    at("/#/c/cpu?r.price=12abc,200&r.weight=Infinity,300&r.depth=200,100&r.height=x,y");
+    const route = parseRoute();
+    if (route.view !== "category") throw new Error("expected a category route");
+    expect(route.params.ranges).toEqual({
+      price: { min: null, max: 200 },
+      weight: { min: null, max: 300 },
+      depth: { min: 100, max: 200 },
+    });
+  });
+
   it("returns notfound for malformed percent-encoding on product and category routes", () => {
     at("/#/p/%E0%A4%A/x");
     expect(parseRoute()).toEqual({ view: "notfound" });

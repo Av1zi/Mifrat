@@ -9,6 +9,7 @@ automatic matcher until they are promoted to manual_products.json.
 """
 from __future__ import annotations
 
+import html
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -40,25 +41,49 @@ def listing_index() -> dict[str, dict[str, Any]]:
     }
 
 
+def _safe_href(url) -> str:
+    """Escaped http(s) href, or "#" for anything else (titles/URLs are
+    scraped, untrusted text — never interpolated raw into the page)."""
+    text = str(url or "")
+    if urlparse(text).scheme not in ("http", "https"):
+        return "#"
+    return html.escape(text, quote=True)
+
+
+def _pair_key(listing_a: str, listing_b: str) -> str:
+    return f"{listing_a}\n{listing_b}"
+
+
 def render_page() -> bytes:
     queue, decisions = load_data()
     listings = listing_index()
+    # Decisions follow the listing PAIR, not the queue index: a regenerated
+    # queue inserts/shifts rows, and an index-keyed decision would label the
+    # wrong pair. Legacy index-keyed entries still resolve by their stored
+    # listing_a/b values.
+    by_pair = {
+        (str(v.get("listing_a") or ""), str(v.get("listing_b") or "")): v.get("decision")
+        for v in decisions.values() if isinstance(v, dict)
+    }
     rows = []
     for index, item in enumerate(queue):
-        decision = decisions.get(str(index), {}).get("decision")
-        a = listings.get(str(item.get("listing_a") or ""), {})
-        b = listings.get(str(item.get("listing_b") or ""), {})
+        pair = (str(item.get("listing_a") or ""), str(item.get("listing_b") or ""))
+        decision = by_pair.get(pair) or decisions.get(str(index), {}).get("decision")
+        a = listings.get(pair[0], {})
+        b = listings.get(pair[1], {})
+        a_title = html.escape(str(a.get("title_raw", item.get("title_a", ""))))
+        b_title = html.escape(str(b.get("title_raw", item.get("title_b", ""))))
         rows.append(
             f"""<article class="card" data-index="{index}">
-<div><b>#{index}</b> {item.get("category","")} · score {item.get("score","")}</div>
-<p><a target="_blank" href="{a.get("url","")}">{a.get("title_raw", item.get("title_a",""))}</a></p>
-<p><a target="_blank" href="{b.get("url","")}">{b.get("title_raw", item.get("title_b",""))}</a></p>
+<div><b>#{index}</b> {html.escape(str(item.get("category","")))} · score {html.escape(str(item.get("score","")))}</div>
+<p><a target="_blank" href="{_safe_href(a.get("url",""))}">{a_title}</a></p>
+<p><a target="_blank" href="{_safe_href(b.get("url",""))}">{b_title}</a></p>
 <button onclick="decide({index},'match')">Match</button>
 <button onclick="decide({index},'not_match')">Not a match</button>
-<span class="decision">{decision or ""}</span>
+<span class="decision">{html.escape(str(decision or ""))}</span>
 </article>"""
         )
-    html = """<!doctype html><meta charset="utf-8"><title>Mifrat review queue</title>
+    page_html = """<!doctype html><meta charset="utf-8"><title>Mifrat review queue</title>
 <style>body{font:16px system-ui;max-width:1000px;margin:2rem auto;background:#111;color:#eee}
 .card{border:1px solid #555;padding:1rem;margin:1rem 0}.card a{color:#8cf}
 button{margin-right:.5rem;padding:.4rem .8rem}.decision{margin-left:1rem;color:#8f8}</style>
@@ -67,7 +92,7 @@ button{margin-right:.5rem;padding:.4rem .8rem}.decision{margin-left:1rem;color:#
 async function decide(index,decision){let r=await fetch('/decision?index='+index+'&decision='+decision,{method:'POST'});
 if(r.ok){location.reload()}else{alert(await r.text())}}
 </script>"""
-    return html.encode("utf-8")
+    return page_html.encode("utf-8")
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -93,7 +118,12 @@ class Handler(BaseHTTPRequestHandler):
         if not index.isdigit() or int(index) >= len(queue):
             self.send_error(400, "invalid queue index")
             return
-        decisions[index] = {"decision": decision, "listing_a": queue[int(index)]["listing_a"], "listing_b": queue[int(index)]["listing_b"]}
+        item = queue[int(index)]
+        pair_key = _pair_key(str(item["listing_a"]), str(item["listing_b"]))
+        decisions[pair_key] = {"decision": decision, "listing_a": item["listing_a"], "listing_b": item["listing_b"]}
+        # Retire the legacy index-keyed slot for this position so the same
+        # pair can never be promoted twice under two keys.
+        decisions.pop(str(int(index)), None)
         DECISIONS_PATH.parent.mkdir(parents=True, exist_ok=True)
         DECISIONS_PATH.write_text(json.dumps(decisions, ensure_ascii=False, indent=2), encoding="utf-8")
         self.send_response(204)

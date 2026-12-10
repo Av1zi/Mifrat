@@ -178,8 +178,11 @@ def parse_tile_prices(sticker_text: str, normal_text: str | None,
     if normal_text:
         m = PRICE_RE.search(normal_text)
         if m:
-            current = int(m.group(1).replace(",", ""))
-    amounts = [int(a.replace(",", "")) for a in SHEKEL_RE.findall(block_text or "")]
+            digits = m.group(1).replace(",", "")
+            current = int(digits) if digits else None
+    # A commas-only capture (",,,") is not a price: skip it, never crash.
+    amounts = [int(a.replace(",", "")) for a in SHEKEL_RE.findall(block_text or "")
+               if a.replace(",", "")]
     if out["new_pc_deal"]:
         regular = current if current is not None else (max(amounts) if amounts else None)
         out["price_ils"] = regular
@@ -313,9 +316,17 @@ class TmsSpider(scrapy.Spider):
         )
 
     @staticmethod
+    def _query_page(query) -> int:
+        """The `page` param as an int; a non-numeric value reads as page 1
+        (the range checks downstream still guard page identity) instead of
+        crashing the parse."""
+        raw = str((query.get("page") or ["1"])[0])
+        return int(raw) if raw.isascii() and raw.isdigit() else 1
+
+    @staticmethod
     def _page_id(url):
         parsed = urlparse(url)
-        return parsed.path.rstrip("/"), int(parse_qs(parsed.query).get("page", ["1"])[0])
+        return parsed.path.rstrip("/"), TmsSpider._query_page(parse_qs(parsed.query))
 
     def _reject_page(self, page: tuple[str, int], reason: str) -> None:
         self._incomplete = True
@@ -522,6 +533,9 @@ class TmsSpider(scrapy.Spider):
         seen = self._page_keys.setdefault(category, set())
         visible = " ".join(" ".join(response.xpath("//body//text()").getall()).split())
         page_range = PAGE_RANGE_RE.search(visible)
+        if page_range and not all(any(ch.isdigit() for ch in group)
+                                  for group in page_range.groups()):
+            page_range = None  # commas-only capture: no usable range evidence
         range_ok = False
         if not tiles and page == 1 and not next_url and EMPTY_CATEGORY_RE.search(visible):
             pass
@@ -653,7 +667,7 @@ class TmsSpider(scrapy.Spider):
         total_pages = int(m.group(1))
         parsed = urlparse(response.url)
         query = parse_qs(parsed.query)
-        current_page = int((query.get("page") or ["1"])[0])
+        current_page = TmsSpider._query_page(query)
 
         if current_page >= total_pages:
             return None
@@ -699,6 +713,6 @@ class TmsSpider(scrapy.Spider):
             return None
 
         cleaned = re.sub(r"[‎‏\ufeff]", "", code)
-        cleaned = re.sub(r"&lrm;|&#8206;|&#x200E;", "", cleaned, flags=re.I)
+        cleaned = re.sub(r"&lrm;|&rlm;|&#8206;|&#8207;|&#x200E;|&#x200F;", "", cleaned, flags=re.I)
         cleaned = cleaned.strip().upper()
         return cleaned or None

@@ -549,3 +549,89 @@ describe("B-6: short links are created on request and deduplicated per build", (
     expect(posts(env)).toEqual([]);
   });
 });
+
+describe("2026-12-10 edge audit: transient failures must not poison session caches", () => {
+  it("loadMeta and loadQa retry after a failed first fetch", async () => {
+    const files: Record<string, unknown> = {};
+    install({ files });
+    const api = await import("../src/api");
+    await expect(api.loadMeta()).rejects.toThrow();
+    await expect(api.loadQa()).rejects.toThrow();
+    files["/data/site/meta.json"] = { pid_aliases: {} };
+    files["/data/site/qa.json"] = { cases: [] };
+    await expect(api.loadMeta()).resolves.toEqual({ pid_aliases: {} });
+    await expect(api.loadQa()).resolves.toEqual({ cases: [] });
+  });
+
+  it("loadSpecReport retries after an absent first fetch", async () => {
+    const files: Record<string, unknown> = {};
+    install({ files });
+    const api = await import("../src/api");
+    await expect(api.loadSpecReport()).resolves.toBeNull();
+    files["/data/site/spec_report.json"] = { generated_at: "2026-12-10" };
+    await expect(api.loadSpecReport()).resolves.toEqual({ generated_at: "2026-12-10" });
+  });
+
+  it("loadSignals retries when the history file appears later", async () => {
+    const files: Record<string, unknown> = {};
+    install({ files });
+    const { loadSignals } = await import("../src/signals");
+    expect((await loadSignals("cpu")).size).toBe(0);
+    const dates = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, "0")}`);
+    files["/data/site/history/cpu.json"] = {
+      dates,
+      "cpu:drop": { v: { tms: [...Array(29).fill(200), 100] } },
+    };
+    const signals = await loadSignals("cpu");
+    expect(signals.get("cpu:drop")?.current).toBe(100);
+  });
+
+  it("alias resolution gives up (null) on a cycle or an over-long chain, but resolves a normal chain", async () => {
+    const aliases: Record<string, string> = { ok1: "ok2", ok2: "live" };
+    for (let i = 0; i < 10; i++) aliases[`a${i}`] = `a${i + 1}`;
+    Object.assign(aliases, { cyc1: "cyc2", cyc2: "cyc3", cyc3: "cyc2" });
+    install({ files: { "/data/site/meta.json": { pid_aliases: aliases } } });
+    const { resolveProductAlias } = await import("../src/api");
+    await expect(resolveProductAlias("ok1")).resolves.toBe("live");
+    await expect(resolveProductAlias("cyc1")).resolves.toBeNull();
+    await expect(resolveProductAlias("a0")).resolves.toBeNull();
+  });
+
+  it("a price-drop signal does not depend on JSON vendor key order when vendors tie", async () => {
+    install();
+    const { computeSignals } = await import("../src/signals");
+    const dates = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, "0")}`);
+    const seriesA = [...Array(30).fill(100)];
+    const seriesB = [...Array(29).fill(200), 100];
+    for (const v of [{ a: seriesA, b: seriesB }, { b: seriesB, a: seriesA }]) {
+      const file = { dates, "cpu:x": { v } };
+      const signal = computeSignals(file).get("cpu:x");
+      expect(signal?.current).toBe(100);
+      expect(signal?.dropPct).toBe(50);
+    }
+  });
+
+  it("formatPrice renders non-positive and non-finite prices as unavailable, never ₪0/₪NaN", async () => {
+    install();
+    const { formatPrice } = await import("../src/format");
+    for (const bad of [0, -100, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(formatPrice(bad, "ILS", "en")).toBe("Price unavailable");
+      expect(formatPrice(bad, "ILS", "he")).toBe("מחיר לא זמין");
+    }
+    expect(formatPrice(100, "ILS", "en")).toContain("100");
+  });
+
+  it("getCompare deduplicates stored items by id", async () => {
+    const ref = (id: string) => ({ id, category: "cpu", name: id, brand: "AMD", thumb: null });
+    install({
+      storage: memStorage({
+        "mifrat:compare": JSON.stringify({
+          category: "cpu",
+          items: [ref("cpu:a"), ref("cpu:a"), ref("cpu:b"), ref("cpu:b")],
+        }),
+      }),
+    });
+    const { getCompare } = await import("../src/compare");
+    expect(getCompare().items.map((p) => p.id)).toEqual(["cpu:a", "cpu:b"]);
+  });
+});
