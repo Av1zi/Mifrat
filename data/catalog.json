@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T18:10:47.143519+00:00",
+  "generated_at": "2026-12-10T18:40:45.064006+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -504574,10 +504574,10 @@
         "vendor_brand": "Intel",
         "model": "Core i5 14600K",
         "model_name": "Core i5 14600K",
-        "part_numbers": "C14600KT",
-        "part_number": "C14600KT",
-        "mpn": "C14600KT",
-        "upc": "C14600KT",
+        "part_numbers": "C14600KT, CM8071504821015, SRN43",
+        "part_number": "C14600KT, CM8071504821015, SRN43",
+        "mpn": "C14600KT, CM8071504821015, SRN43",
+        "upc": "C14600KT, CM8071504821015, SRN43",
         "series": "Core i5",
         "family": "Core i5",
         "generation": "Gen 14",
@@ -505019,7 +505019,9 @@
         "manufacturer": "Intel",
         "model": "Core i5 14600K",
         "part_numbers": [
-          "C14600KT"
+          "C14600KT",
+          "CM8071504821015",
+          "SRN43"
         ],
         "series": "Core i5",
         "generation": "Gen 14",
@@ -505063,7 +505065,7 @@
         "packaging": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
-        "part_numbers": "vendor",
+        "part_numbers": "override",
         "series": "vendor",
         "generation": "vendor",
         "chipset_support": "vendor",
@@ -575455,7 +575457,7 @@
         "type": "Mid Tower",
         "form_factor": "Mid Tower",
         "case_type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -575555,7 +575557,7 @@
           "CFV235-MESH-VISION-BLACK"
         ],
         "type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "mb_form_factors": null,
         "max_gpu_length_mm": null,
@@ -575582,7 +575584,7 @@
         "psu_included": "vendor",
         "lighting": "vendor",
         "type": "vendor",
-        "side_panel": "vendor",
+        "side_panel": "override",
         "color": "vendor",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack"
@@ -575606,7 +575608,7 @@
         "type": "Mid Tower",
         "form_factor": "Mid Tower",
         "case_type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -575706,7 +575708,7 @@
           "CFV235-MESH-VISION-WHITE"
         ],
         "type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "mb_form_factors": null,
         "max_gpu_length_mm": null,
@@ -575733,7 +575735,7 @@
         "manufacturer": "vendor",
         "psu_included": "vendor",
         "lighting": "vendor",
-        "side_panel": "vendor",
+        "side_panel": "override",
         "type": "vendor",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack"
@@ -584290,7 +584292,7 @@
         "type": "Mid Tower",
         "form_factor": "Mid Tower",
         "case_type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -584580,7 +584582,7 @@
           "LAN206RX"
         ],
         "type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "mb_form_factors": [
           "ATX",
@@ -584625,7 +584627,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "psu_included": "vendor",
-        "side_panel": "vendor",
+        "side_panel": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -587218,7 +587220,7 @@
         "type": "Mid Tower",
         "form_factor": "Mid Tower",
         "case_type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -587322,7 +587324,7 @@
           "PC-LAN216X"
         ],
         "type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "mb_form_factors": null,
         "max_gpu_length_mm": null,
@@ -587350,7 +587352,7 @@
         "lighting": "vendor",
         "psu_included": "vendor",
         "manufacturer": "vendor",
-        "side_panel": "vendor",
+        "side_panel": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "rackmount": "derived:case.type_rack"
@@ -587376,7 +587378,7 @@
         "type": "Mid Tower",
         "form_factor": "Mid Tower",
         "case_type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -587480,7 +587482,7 @@
           "PC-LAN216RX"
         ],
         "type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "mb_form_factors": null,
         "max_gpu_length_mm": null,
@@ -587506,7 +587508,7 @@
         "manufacturer": "vendor",
         "lighting": "vendor",
         "psu_included": "vendor",
-        "side_panel": "vendor",
+        "side_panel": "override",
         "type": "vendor",
         "color": "vendor",
         "model": "vendor",
@@ -605199,7 +605201,7 @@
         "type": "Mid Tower",
         "form_factor": "Mid Tower",
         "case_type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -605321,7 +605323,7 @@
           "MCB-D500D-WGNN-S01"
         ],
         "type": "Mid Tower",
-        "side_panel": "Windowed",
+        "side_panel": "Tempered Glass",
         "psu_included": "Not included",
         "mb_form_factors": [
           "E-ATX"
@@ -605352,7 +605354,7 @@
         "color": "White"
       },
       "spec_sources": {
-        "side_panel": "manufacturer",
+        "side_panel": "override",
         "manufacturer": "vendor",
         "psu_included": "vendor",
         "lighting": "manufacturer",
@@ -875831,7 +875833,7 @@
         "chipset_support": "vendor",
         "thread_count": "vendor",
         "base_clock_ghz": "override",
-        "boost_clock_ghz": "reference",
+        "boost_clock_ghz": "override",
         "l2_cache_mb": "vendor",
         "l3_cache_mb": "vendor",
         "tdp_w": "override",
@@ -876435,7 +876437,7 @@
         "model": "vendor",
         "packaging": "vendor",
         "base_clock_ghz": "reference",
-        "boost_clock_ghz": "reference",
+        "boost_clock_ghz": "override",
         "l3_cache_mb": "vendor",
         "socket": "vendor",
         "core_count": "reference",
@@ -877017,7 +877019,7 @@
         "chipset_support": "vendor",
         "thread_count": "vendor",
         "base_clock_ghz": "override",
-        "boost_clock_ghz": "reference",
+        "boost_clock_ghz": "override",
         "l2_cache_mb": "vendor",
         "l3_cache_mb": "vendor",
         "tdp_w": "reference",
@@ -887966,7 +887968,7 @@
         "unlocked": false
       },
       "spec_sources": {
-        "integrated_graphics": "reference",
+        "integrated_graphics": "override",
         "socket": "vendor",
         "series": "vendor",
         "core_count": "reference",
@@ -888277,7 +888279,7 @@
         "generation": "vendor",
         "socket": "vendor",
         "core_count": "reference",
-        "integrated_graphics": "reference",
+        "integrated_graphics": "override",
         "chipset_support": "vendor",
         "thread_count": "vendor",
         "base_clock_ghz": "reference",
@@ -889011,7 +889013,7 @@
         "integrated_graphics": "reference",
         "thread_count": "vendor",
         "base_clock_ghz": "override",
-        "boost_clock_ghz": "reference",
+        "boost_clock_ghz": "override",
         "tdp_w": "reference",
         "packaging": "vendor",
         "manufacturer": "vendor",
@@ -896167,9 +896169,9 @@
         "integrated_graphics": "manufacturer",
         "socket": "manufacturer",
         "series": "vendor",
-        "core_count": "reference",
+        "core_count": "override",
         "chipset_support": "vendor",
-        "thread_count": "manufacturer",
+        "thread_count": "override",
         "base_clock_ghz": "reference",
         "boost_clock_ghz": "reference",
         "tdp_w": "reference",
@@ -912707,7 +912709,7 @@
         "tdp_w": "reference",
         "packaging": "vendor",
         "manufacturer": "vendor",
-        "model": "vendor",
+        "model": "override",
         "part_numbers": "vendor",
         "max_memory_gb": "manufacturer",
         "generation": "vendor",
@@ -941127,7 +941129,7 @@
         "memory_speed_gbps": "vendor",
         "memory_bus_bit": "vendor",
         "interface": "vendor",
-        "max_displays": "vendor",
+        "max_displays": "override",
         "max_resolution": "vendor",
         "length_mm": "vendor",
         "cooling": "vendor",
@@ -979923,7 +979925,7 @@
         "interface": "vendor",
         "dp_outputs": "vendor",
         "hdmi_outputs": "vendor",
-        "max_displays": "vendor",
+        "max_displays": "override",
         "max_resolution": "vendor",
         "length_mm": "override",
         "cooling": "vendor",
@@ -981501,9 +981503,9 @@
         "opengl_version": "4.6",
         "interface": "PCIe 5.0 x16",
         "bus_interface": "PCIe 5.0 x16",
-        "max_displays": 4,
-        "maximum_displays": 4,
-        "multi_display": 4,
+        "max_displays": 3,
+        "maximum_displays": 3,
+        "multi_display": 3,
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
@@ -981919,7 +981921,7 @@
         "directx": "12 Ultimate",
         "opengl": "4.6",
         "interface": "PCIe 5.0 x16",
-        "max_displays": 4,
+        "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 300,
         "tdp_w": null,
@@ -981946,7 +981948,7 @@
         "core_clock_mhz": "vendor",
         "memory_gb": "title",
         "memory_type": "vendor",
-        "max_displays": "vendor",
+        "max_displays": "override",
         "directx": "vendor",
         "opengl": "vendor",
         "recommended_psu_w": "vendor",
@@ -982012,9 +982014,9 @@
         "opengl_version": "4.6",
         "interface": "PCIe 5.0 x16",
         "bus_interface": "PCIe 5.0 x16",
-        "max_displays": 4,
-        "maximum_displays": 4,
-        "multi_display": 4,
+        "max_displays": 3,
+        "maximum_displays": 3,
+        "multi_display": 3,
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
@@ -982430,7 +982432,7 @@
         "directx": "12 Ultimate",
         "opengl": "4.6",
         "interface": "PCIe 5.0 x16",
-        "max_displays": 4,
+        "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 240,
         "tdp_w": null,
@@ -982457,7 +982459,7 @@
         "core_clock_mhz": "vendor",
         "memory_gb": "title",
         "memory_type": "vendor",
-        "max_displays": "vendor",
+        "max_displays": "override",
         "directx": "vendor",
         "opengl": "vendor",
         "recommended_psu_w": "vendor",
@@ -982887,9 +982889,9 @@
         "opengl_version": "4.6",
         "interface": "PCIe 5.0 x16",
         "bus_interface": "PCIe 5.0 x16",
-        "max_displays": 4,
-        "maximum_displays": 4,
-        "multi_display": 4,
+        "max_displays": 3,
+        "maximum_displays": 3,
+        "multi_display": 3,
         "max_resolution": "7680x4320",
         "maximum_resolution": "7680x4320",
         "digital_max_resolution": "7680x4320",
@@ -983280,7 +983282,7 @@
         "directx": "12 Ultimate",
         "opengl": "4.6",
         "interface": "PCIe 5.0 x16",
-        "max_displays": 4,
+        "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 220,
         "tdp_w": null,
@@ -983305,7 +983307,7 @@
         "memory_speed_gbps": "vendor",
         "core_clock_mhz": "vendor",
         "memory_type": "vendor",
-        "max_displays": "vendor",
+        "max_displays": "override",
         "directx": "vendor",
         "opengl": "vendor",
         "external_power": "vendor",
@@ -1008996,8 +1008998,8 @@
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
-        "model": "Dominator 2x32GB 6000 CL30 EXPO XMP 3.0",
-        "model_name": "Dominator 2x32GB 6000 CL30 EXPO XMP 3.0",
+        "model": "Dominator Platinum RGB",
+        "model_name": "Dominator Platinum RGB",
         "part_numbers": "CMT64GX5M2B6000Z30",
         "part_number": "CMT64GX5M2B6000Z30",
         "mpn": "CMT64GX5M2B6000Z30",
@@ -1009192,7 +1009194,7 @@
       },
       "specs": {
         "manufacturer": "Corsair",
-        "model": "Dominator 2x32GB 6000 CL30 EXPO XMP 3.0",
+        "model": "Dominator Platinum RGB",
         "part_numbers": [
           "CMT64GX5M2B6000Z30"
         ],
@@ -1009222,7 +1009224,7 @@
         "cas_latency": "manufacturer",
         "voltage_v": "manufacturer",
         "color": "manufacturer",
-        "model": "vendor",
+        "model": "override",
         "speed": "vendor",
         "first_word_latency_ns": "vendor",
         "part_numbers": "vendor",
@@ -1015096,8 +1015098,8 @@
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
-        "model": "Dominator 4x16GB 6400 CL32 XMP 3.0",
-        "model_name": "Dominator 4x16GB 6400 CL32 XMP 3.0",
+        "model": "Dominator Platinum RGB",
+        "model_name": "Dominator Platinum RGB",
         "part_numbers": "CMT64GX5M4B6400C32",
         "part_number": "CMT64GX5M4B6400C32",
         "mpn": "CMT64GX5M4B6400C32",
@@ -1015292,7 +1015294,7 @@
       },
       "specs": {
         "manufacturer": "Corsair",
-        "model": "Dominator 4x16GB 6400 CL32 XMP 3.0",
+        "model": "Dominator Platinum RGB",
         "part_numbers": [
           "CMT64GX5M4B6400C32"
         ],
@@ -1015322,7 +1015324,7 @@
         "cas_latency": "manufacturer",
         "voltage_v": "manufacturer",
         "color": "manufacturer",
-        "model": "vendor",
+        "model": "override",
         "speed": "vendor",
         "first_word_latency_ns": "vendor",
         "part_numbers": "vendor",
@@ -1022530,7 +1022532,7 @@
         "color": "Black"
       },
       "spec_sources": {
-        "total_gb": "vendor",
+        "total_gb": "override",
         "memory_type": "vendor",
         "module_count": "vendor",
         "module_size_gb": "vendor",
@@ -1026186,7 +1026188,7 @@
         "color": "Silver"
       },
       "spec_sources": {
-        "total_gb": "vendor",
+        "total_gb": "override",
         "speed_mhz": "vendor",
         "color": "vendor",
         "registered": "vendor",
@@ -1052764,7 +1052766,7 @@
         "color": null
       },
       "spec_sources": {
-        "total_gb": "vendor",
+        "total_gb": "override",
         "memory_type": "vendor",
         "module_count": "vendor",
         "module_size_gb": "override",
@@ -1074803,8 +1074805,8 @@
         "brand": "Team Group",
         "maker": "Team Group",
         "vendor_brand": "Team Group",
-        "model": "Team Group ELITE CL46 TPBD532G5600HC4601",
-        "model_name": "Team Group ELITE CL46 TPBD532G5600HC4601",
+        "model": "ELITE PLUS",
+        "model_name": "ELITE PLUS",
         "part_numbers": "TPBD532G5600HC4601",
         "part_number": "TPBD532G5600HC4601",
         "mpn": "TPBD532G5600HC4601",
@@ -1074964,7 +1074966,7 @@
       },
       "specs": {
         "manufacturer": "TeamGroup",
-        "model": "Team Group ELITE CL46 TPBD532G5600HC4601",
+        "model": "ELITE PLUS",
         "part_numbers": [
           "TPBD532G5600HC4601"
         ],
@@ -1074986,7 +1074988,7 @@
       },
       "spec_sources": {
         "manufacturer": "vendor",
-        "model": "vendor",
+        "model": "override",
         "total_gb": "vendor",
         "memory_type": "vendor",
         "speed_mhz": "vendor",
@@ -1081735,7 +1081737,7 @@
         "color": "Black"
       },
       "spec_sources": {
-        "total_gb": "vendor",
+        "total_gb": "override",
         "memory_type": "vendor",
         "color": "vendor",
         "lighting": "vendor",
@@ -1082055,7 +1082057,7 @@
         "color": "White"
       },
       "spec_sources": {
-        "total_gb": "vendor",
+        "total_gb": "override",
         "memory_type": "vendor",
         "color": "vendor",
         "lighting": "vendor",
@@ -1378003,7 +1378005,7 @@
       },
       "spec_sources": {
         "manufacturer": "vendor",
-        "model": "vendor",
+        "model": "override",
         "wattage_w": "vendor",
         "modular": "vendor",
         "fan_size_mm": "vendor",
@@ -1378846,7 +1378848,7 @@
       },
       "spec_sources": {
         "manufacturer": "vendor",
-        "model": "vendor",
+        "model": "override",
         "wattage_w": "reference",
         "modular": "vendor",
         "fan_size_mm": "vendor",
@@ -1380493,7 +1380495,7 @@
       },
       "spec_sources": {
         "manufacturer": "vendor",
-        "model": "vendor",
+        "model": "override",
         "wattage_w": "catalog",
         "modular": "catalog",
         "fan_size_mm": "vendor",
@@ -1383507,7 +1383509,7 @@
       },
       "spec_sources": {
         "manufacturer": "vendor",
-        "model": "vendor",
+        "model": "override",
         "wattage_w": "vendor",
         "modular": "vendor",
         "fan_size_mm": "vendor",
@@ -1390266,7 +1390268,7 @@
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
         "eps8_connectors": "vendor",
-        "model": "vendor",
+        "model": "override",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "modular": "manufacturer",
@@ -1390608,8 +1390610,8 @@
         "brand": "MSI",
         "maker": "MSI",
         "vendor_brand": "MSI",
-        "model": "MPG A1000G",
-        "model_name": "MPG A1000G",
+        "model": "MPG A1000G PCIE5",
+        "model_name": "MPG A1000G PCIE5",
         "part_numbers": "4719072972196",
         "part_number": "4719072972196",
         "mpn": "4719072972196",
@@ -1390738,7 +1390740,7 @@
       },
       "specs": {
         "manufacturer": "MSI",
-        "model": "MPG A1000G",
+        "model": "MPG A1000G PCIE5",
         "part_numbers": [
           "4719072972196"
         ],
@@ -1390762,7 +1390764,7 @@
         "color": "Black"
       },
       "spec_sources": {
-        "model": "vendor",
+        "model": "override",
         "wattage_w": "reference",
         "fan_size_mm": "catalog",
         "molex4_connectors": "vendor",
@@ -1413309,8 +1413311,8 @@
         "dram_cache": 256,
         "rpm": 5400,
         "spindle_speed": "5400 RPM",
-        "series": "III 256MB",
-        "family": "III 256MB",
+        "series": "SkyHawk",
+        "family": "SkyHawk",
         "dimensions_mm": "101.6 x 146.99 x 26.1 mm",
         "dimensions": "101.6 x 146.99 x 26.1 mm",
         "dimension": "101.6 x 146.99 x 26.1 mm",
@@ -1413532,7 +1413534,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "III 256MB",
+        "series": "SkyHawk",
         "dimensions_mm": "101.6 x 146.99 x 26.1 mm",
         "mtbf_hours": 1000000,
         "warranty_years": null,
@@ -1413546,7 +1413548,7 @@
         "rpm": "vendor",
         "cache_mb": "catalog",
         "model": "vendor",
-        "series": "vendor",
+        "series": "override",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "mtbf_hours": "catalog",
@@ -1414144,8 +1414146,8 @@
         "dram_cache": 256,
         "rpm": 5400,
         "spindle_speed": "5400 RPM",
-        "series": "III 256MB",
-        "family": "III 256MB",
+        "series": "BarraCuda",
+        "family": "BarraCuda",
         "dimensions_mm": "101.6 x 146.99 x 20.17 mm",
         "dimensions": "101.6 x 146.99 x 20.17 mm",
         "dimension": "101.6 x 146.99 x 20.17 mm",
@@ -1414377,7 +1414379,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "III 256MB",
+        "series": "BarraCuda",
         "dimensions_mm": "101.6 x 146.99 x 20.17 mm",
         "mtbf_hours": null,
         "warranty_years": null,
@@ -1414391,7 +1414393,7 @@
         "rpm": "reference",
         "cache_mb": "reference",
         "model": "vendor",
-        "series": "vendor",
+        "series": "override",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "weight_g": "catalog",
@@ -1414434,8 +1414436,8 @@
         "dram_cache": 256,
         "rpm": 5400,
         "spindle_speed": "5400 RPM",
-        "series": "III 256MB",
-        "family": "III 256MB",
+        "series": "BarraCuda",
+        "family": "BarraCuda",
         "dimensions_mm": "101.85 x 146.99 x 26.11 mm",
         "dimensions": "101.85 x 146.99 x 26.11 mm",
         "dimension": "101.85 x 146.99 x 26.11 mm",
@@ -1414667,7 +1414669,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "III 256MB",
+        "series": "BarraCuda",
         "dimensions_mm": "101.85 x 146.99 x 26.11 mm",
         "mtbf_hours": null,
         "warranty_years": null,
@@ -1414681,7 +1414683,7 @@
         "rpm": "reference",
         "cache_mb": "reference",
         "model": "vendor",
-        "series": "vendor",
+        "series": "override",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "weight_g": "catalog",
@@ -1417101,8 +1417103,8 @@
         "dram_cache": 512,
         "rpm": 7200,
         "spindle_speed": "7200 RPM",
-        "series": "Toshiba 18TB",
-        "family": "Toshiba 18TB"
+        "series": "X300 PRO",
+        "family": "X300 PRO"
       },
       "matched_by": "identity",
       "vendor_count": 2,
@@ -1417282,7 +1417284,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "Toshiba 18TB",
+        "series": "X300 PRO",
         "dimensions_mm": null,
         "mtbf_hours": null,
         "warranty_years": null,
@@ -1417295,7 +1417297,7 @@
         "form_factor": "vendor",
         "rpm": "vendor",
         "cache_mb": "vendor",
-        "series": "vendor",
+        "series": "override",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
@@ -1468534,7 +1468536,7 @@
         "series": "vendor",
         "socket": "vendor",
         "core_count": "reference",
-        "integrated_graphics": "reference",
+        "integrated_graphics": "override",
         "thread_count": "vendor",
         "base_clock_ghz": "reference",
         "boost_clock_ghz": "reference",
@@ -1497038,14 +1497040,10 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "fdc901ec3749292e85972f5638ca4526be573ec4",
+  "source_revision": "0bf779d1b0ab18a7b5bacd478ca6b2d77ecdfac6",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
-      "part_numbers"
-    ],
-    [
-      "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
       "part_numbers"
     ],
     [
@@ -1497113,32 +1497111,8 @@
       "color"
     ],
     [
-      "model:case:16-1x120mm-1x360mm-2x160mm-9-argb-aurora-black-cfv235-ips-lcd-mesh-mid-rgb-tower-unity-vision-black",
-      "side_panel"
-    ],
-    [
-      "model:case:16-1x120mm-1x360mm-2x160mm-9-argb-aurora-cfv235-ips-lcd-mesh-mid-rgb-tower-unity-vision-white-white",
-      "side_panel"
-    ],
-    [
-      "model:case:206-case-lancool-black",
-      "side_panel"
-    ],
-    [
-      "model:case:216-case-mesh-mid-tower-black",
-      "side_panel"
-    ],
-    [
-      "model:case:216r-case-mesh-mid-tower-black",
-      "side_panel"
-    ],
-    [
       "model:case:3500x-black",
       "drive_bays_25"
-    ],
-    [
-      "model:case:3x-fans-masterbox-mesh-td500-white",
-      "side_panel"
     ],
     [
       "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black",
@@ -1497345,54 +1497319,6 @@
       "tdp_w"
     ],
     [
-      "model:cpu:285",
-      "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:285k",
-      "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:285k-tray",
-      "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:5755g-tray",
-      "chipset_support"
-    ],
-    [
-      "model:cpu:5800x",
-      "chipset_support"
-    ],
-    [
-      "model:cpu:7500",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:7500-tray",
-      "integrated_graphics"
-    ],
-    [
-      "model:cpu:7600-tray",
-      "boost_clock_ghz"
-    ],
-    [
-      "model:cpu:8400f-tray",
-      "core_count"
-    ],
-    [
-      "model:cpu:8400f-tray",
-      "thread_count"
-    ],
-    [
-      "model:cpu:corei712700f",
-      "chipset_support"
-    ],
-    [
-      "model:cpu:ryzen79800x3d-tray",
-      "model"
-    ],
-    [
       "model:gpu:128bit-gt740-low-profile-4gb",
       "memory_type"
     ],
@@ -1497403,10 +1497329,6 @@
     [
       "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb",
       "chipset"
-    ],
-    [
-      "model:gpu:16gb-9060-amd-challenger-oc-radeon-rx-xt-16gb",
-      "max_displays"
     ],
     [
       "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
@@ -1497450,10 +1497372,6 @@
     ],
     [
       "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
-      "max_displays"
-    ],
-    [
-      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
       "recommended_psu_w"
     ],
     [
@@ -1497466,47 +1497384,19 @@
     ],
     [
       "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
-      "max_displays"
-    ],
-    [
-      "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
       "recommended_psu_w"
     ],
     [
       "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
-      "max_displays"
-    ],
-    [
-      "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
       "recommended_psu_w"
-    ],
-    [
-      "model:gpu:9060-gddr6-reaper-rx-xt-16gb",
-      "max_displays"
     ],
     [
       "model:gpu:arc-b50-pro-16gb",
       "color"
     ],
     [
-      "model:memory:0-2x32gb-3-6000-cl30-dominator-expo-xmp-64gb-x2-6000mhz-cl30-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:0-3-4x16gb-6400-cl32-dominator-xmp-64gb-x4-6400mhz-cl32-rgb-black",
-      "model"
-    ],
-    [
-      "model:memory:16gbit-2x16-3200mhz-32gb-8-cl22-cp2k16g4dfra32a-ddr4-dimm-kit-pro-32gb-x2-3200mhz-cl22-black-dimm",
-      "total_gb"
-    ],
-    [
       "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
       "lighting"
-    ],
-    [
-      "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm",
-      "total_gb"
     ],
     [
       "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey",
@@ -1497521,16 +1497411,8 @@
       "lighting"
     ],
     [
-      "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
-      "model"
-    ],
-    [
       "model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black",
       "model"
-    ],
-    [
-      "model:memory:3200-cl22-sodimm-16gb-x1-3200mhz-cl22-sodimm",
-      "total_gb"
     ],
     [
       "model:memory:64-kf432c16bbk2-64gb-x2-3200mhz-cl17-black-dimm",
@@ -1497541,20 +1497423,8 @@
       "speed_mhz"
     ],
     [
-      "model:memory:cl46-elite-tpbd532g5600hc4601-32gb-5600mhz-cl46-black",
-      "model"
-    ],
-    [
       "model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black",
       "voltage_v"
-    ],
-    [
-      "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black",
-      "total_gb"
-    ],
-    [
-      "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white",
-      "total_gb"
     ],
     [
       "model:motherboard:a-b550m-csm-prime-microatx",
@@ -1497673,36 +1497543,12 @@
       "color"
     ],
     [
-      "model:psu:450-h3-450w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:550-h3-550w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:650-h3-650w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:750-hd2-750w-no-black",
-      "model"
-    ],
-    [
       "model:psu:750w-current-gamer-gold-high-psu-750w",
       "modular"
     ],
     [
       "model:psu:750w-g12-gm-750w-semi-black",
       "wattage_w"
-    ],
-    [
-      "model:psu:9020279-cp-cx750-eu-750w-no-black",
-      "model"
-    ],
-    [
-      "model:psu:a1000g-mpg-1000w",
-      "model"
     ],
     [
       "model:psu:a1000gl-mag-pcie5-white",
@@ -1497749,22 +1497595,6 @@
       "interface"
     ],
     [
-      "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35",
-      "series"
-    ],
-    [
-      "model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35",
-      "series"
-    ],
-    [
       "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25",
       "form_factor"
     ],
@@ -1497785,10 +1497615,6 @@
       "model"
     ],
     [
-      "sku:cpu:100000001476-tray",
-      "integrated_graphics"
-    ],
-    [
       "storage:msi:spatium-s270-480gb",
       "dimensions_mm"
     ],
@@ -1497799,19 +1497625,20 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16416,
+      "conflicts": 16468,
       "issues": 89,
       "invalid": 1338
     },
-    "distinct_disagreements": 6170,
+    "distinct_disagreements": 6182,
     "distinct_product_fields": 5079,
-    "open_product_fields": 189,
-    "audit_only_spec_comparisons": 4526,
+    "open_product_fields": 145,
+    "audit_only_spec_comparisons": 4522,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
       "compatible_capacity": 20,
       "compatible_case_roles": 135,
+      "compatible_chipset_support": 3,
       "compatible_color": 54,
       "compatible_cpu_support": 12,
       "compatible_dimensions": 12,
@@ -1497832,25 +1497659,25 @@
       "compatible_video_scope": 103,
       "estimated_filter": 32,
       "exact_primary_source": 132,
-      "inferred_model": 1059,
-      "listing_identifiers": 22,
-      "matching_projection": 711,
-      "model_repeats_kit_specs": 144,
+      "inferred_model": 1054,
+      "listing_identifiers": 21,
+      "matching_projection": 710,
+      "model_repeats_kit_specs": 145,
       "model_repeats_specs": 23,
-      "part_number_label": 82,
+      "part_number_label": 81,
       "part_number_spelling": 117,
       "ranked_source": 315,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 209,
+    "open_total": 165,
     "open_by_kind": {
       "packaging_conflict": 17,
-      "spec_conflict": 192
+      "spec_conflict": 148
     },
     "sampled_open_by_kind": {
       "packaging_conflict": 3,
-      "spec_conflict": 20
+      "spec_conflict": 18
     },
     "reopened_reviews": 0,
     "legacy_unverified": 879,
@@ -1498559,8 +1498386,8 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "side_panel",
-        "disposition": "open",
-        "count": 6
+        "disposition": "fixed",
+        "count": 12
       },
       {
         "kind": "spec_conflict",
@@ -1499000,14 +1498827,14 @@
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "boost_clock_ghz",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 4
       },
       {
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "chipset_support",
-        "disposition": "open",
+        "disposition": "audit_only",
         "count": 3
       },
       {
@@ -1499021,7 +1498848,7 @@
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "core_count",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 1
       },
       {
@@ -1499071,14 +1498898,7 @@
         "category": "cpu",
         "field": "integrated_graphics",
         "disposition": "fixed",
-        "count": 10
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "cpu",
-        "field": "integrated_graphics",
-        "disposition": "open",
-        "count": 3
+        "count": 13
       },
       {
         "kind": "spec_conflict",
@@ -1499105,7 +1498925,7 @@
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "model",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 1
       },
       {
@@ -1499113,7 +1498933,7 @@
         "category": "cpu",
         "field": "part_numbers",
         "disposition": "audit_only",
-        "count": 22
+        "count": 21
       },
       {
         "kind": "spec_conflict",
@@ -1499127,14 +1498947,7 @@
         "category": "cpu",
         "field": "part_numbers",
         "disposition": "fixed",
-        "count": 12
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "cpu",
-        "field": "part_numbers",
-        "disposition": "open",
-        "count": 1
+        "count": 15
       },
       {
         "kind": "spec_conflict",
@@ -1499168,7 +1498981,7 @@
         "kind": "spec_conflict",
         "category": "cpu",
         "field": "thread_count",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 1
       },
       {
@@ -1499315,7 +1499128,7 @@
         "kind": "spec_conflict",
         "category": "gpu",
         "field": "max_displays",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 5
       },
       {
@@ -1499483,8 +1499296,15 @@
         "kind": "spec_conflict",
         "category": "memory",
         "field": "model",
+        "disposition": "fixed",
+        "count": 4
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "memory",
+        "field": "model",
         "disposition": "open",
-        "count": 5
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1499546,7 +1499366,7 @@
         "kind": "spec_conflict",
         "category": "memory",
         "field": "total_gb",
-        "disposition": "open",
+        "disposition": "fixed",
         "count": 5
       },
       {
@@ -1500044,7 +1499864,7 @@
         "category": "psu",
         "field": "model",
         "disposition": "audit_only",
-        "count": 98
+        "count": 92
       },
       {
         "kind": "spec_conflict",
@@ -1500057,8 +1499877,8 @@
         "kind": "spec_conflict",
         "category": "psu",
         "field": "model",
-        "disposition": "open",
-        "count": 6
+        "disposition": "fixed",
+        "count": 13
       },
       {
         "kind": "spec_conflict",
@@ -1500344,8 +1500164,8 @@
         "kind": "spec_conflict",
         "category": "storage",
         "field": "series",
-        "disposition": "open",
-        "count": 4
+        "disposition": "fixed",
+        "count": 8
       },
       {
         "kind": "spec_conflict",
@@ -1500617,13 +1500437,6 @@
       },
       {
         "category": "case",
-        "field": "side_panel",
-        "decisions": 6,
-        "applicable": 603,
-        "per_1000": 9.95
-      },
-      {
-        "category": "case",
         "field": "type",
         "decisions": 1,
         "applicable": 603,
@@ -1500714,55 +1500527,6 @@
         "per_1000": 8.37
       },
       {
-        "category": "cpu",
-        "field": "boost_clock_ghz",
-        "decisions": 4,
-        "applicable": 211,
-        "per_1000": 18.96
-      },
-      {
-        "category": "cpu",
-        "field": "chipset_support",
-        "decisions": 3,
-        "applicable": 211,
-        "per_1000": 14.22
-      },
-      {
-        "category": "cpu",
-        "field": "core_count",
-        "decisions": 1,
-        "applicable": 211,
-        "per_1000": 4.74
-      },
-      {
-        "category": "cpu",
-        "field": "integrated_graphics",
-        "decisions": 3,
-        "applicable": 211,
-        "per_1000": 14.22
-      },
-      {
-        "category": "cpu",
-        "field": "model",
-        "decisions": 1,
-        "applicable": 211,
-        "per_1000": 4.74
-      },
-      {
-        "category": "cpu",
-        "field": "part_numbers",
-        "decisions": 1,
-        "applicable": 211,
-        "per_1000": 4.74
-      },
-      {
-        "category": "cpu",
-        "field": "thread_count",
-        "decisions": 1,
-        "applicable": 211,
-        "per_1000": 4.74
-      },
-      {
         "category": "gpu",
         "field": "boost_clock_mhz",
         "decisions": 2,
@@ -1500810,13 +1500574,6 @@
         "decisions": 1,
         "applicable": 257,
         "per_1000": 3.89
-      },
-      {
-        "category": "gpu",
-        "field": "max_displays",
-        "decisions": 5,
-        "applicable": 257,
-        "per_1000": 19.46
       },
       {
         "category": "gpu",
@@ -1500870,9 +1500627,9 @@
       {
         "category": "memory",
         "field": "model",
-        "decisions": 5,
+        "decisions": 1,
         "applicable": 387,
-        "per_1000": 12.92
+        "per_1000": 2.58
       },
       {
         "category": "memory",
@@ -1500880,13 +1500637,6 @@
         "decisions": 3,
         "applicable": 387,
         "per_1000": 7.75
-      },
-      {
-        "category": "memory",
-        "field": "total_gb",
-        "decisions": 5,
-        "applicable": 387,
-        "per_1000": 12.92
       },
       {
         "category": "memory",
@@ -1500974,13 +1500724,6 @@
       },
       {
         "category": "psu",
-        "field": "model",
-        "decisions": 6,
-        "applicable": 306,
-        "per_1000": 19.61
-      },
-      {
-        "category": "psu",
         "field": "modular",
         "decisions": 1,
         "applicable": 306,
@@ -1501058,13 +1500801,6 @@
       },
       {
         "category": "storage",
-        "field": "series",
-        "decisions": 4,
-        "applicable": 257,
-        "per_1000": 15.56
-      },
-      {
-        "category": "storage",
         "field": "write_speed_mbs",
         "decisions": 1,
         "applicable": 257,
@@ -1501081,7 +1500817,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T17:44:06.888767+00:00",
+      "previous_generated_at": "2026-12-10T18:10:47.143519+00:00",
       "families": [
         {
           "category": "aio",
@@ -1501505,26 +1501241,6 @@
         },
         {
           "category": "case",
-          "field": "side_panel",
-          "applicable": 603,
-          "audited": 0,
-          "counts": {
-            "open": 6,
-            "new": 0,
-            "recurring": 6,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 9.95,
-            "new": 0.0,
-            "recurring": 9.95,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case",
           "field": "type",
           "applicable": 603,
           "audited": 0,
@@ -1501784,146 +1501500,6 @@
           }
         },
         {
-          "category": "cpu",
-          "field": "boost_clock_ghz",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 4,
-            "new": 0,
-            "recurring": 4,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 18.96,
-            "new": 0.0,
-            "recurring": 18.96,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "chipset_support",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 3,
-            "new": 0,
-            "recurring": 3,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 14.22,
-            "new": 0.0,
-            "recurring": 14.22,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "core_count",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 4.74,
-            "new": 0.0,
-            "recurring": 4.74,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "integrated_graphics",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 3,
-            "new": 0,
-            "recurring": 3,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 14.22,
-            "new": 0.0,
-            "recurring": 14.22,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "model",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 4.74,
-            "new": 0.0,
-            "recurring": 4.74,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "part_numbers",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 4.74,
-            "new": 0.0,
-            "recurring": 4.74,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "thread_count",
-          "applicable": 211,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 4.74,
-            "new": 0.0,
-            "recurring": 4.74,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
           "category": "gpu",
           "field": "boost_clock_mhz",
           "applicable": 257,
@@ -1502059,26 +1501635,6 @@
             "open": 3.89,
             "new": 0.0,
             "recurring": 3.89,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "max_displays",
-          "applicable": 257,
-          "audited": 0,
-          "counts": {
-            "open": 5,
-            "new": 0,
-            "recurring": 5,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 19.46,
-            "new": 0.0,
-            "recurring": 19.46,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502229,16 +1501785,16 @@
           "applicable": 387,
           "audited": 0,
           "counts": {
-            "open": 5,
+            "open": 1,
             "new": 0,
-            "recurring": 5,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 12.92,
+            "open": 2.58,
             "new": 0.0,
-            "recurring": 12.92,
+            "recurring": 2.58,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502259,26 +1501815,6 @@
             "open": 7.75,
             "new": 0.0,
             "recurring": 7.75,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "memory",
-          "field": "total_gb",
-          "applicable": 387,
-          "audited": 0,
-          "counts": {
-            "open": 5,
-            "new": 0,
-            "recurring": 5,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 12.92,
-            "new": 0.0,
-            "recurring": 12.92,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502525,26 +1502061,6 @@
         },
         {
           "category": "psu",
-          "field": "model",
-          "applicable": 306,
-          "audited": 0,
-          "counts": {
-            "open": 6,
-            "new": 0,
-            "recurring": 6,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 19.61,
-            "new": 0.0,
-            "recurring": 19.61,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "psu",
           "field": "modular",
           "applicable": 306,
           "audited": 0,
@@ -1502759,26 +1502275,6 @@
             "open": 6.99,
             "new": 0.0,
             "recurring": 6.99,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "storage",
-          "field": "series",
-          "applicable": 257,
-          "audited": 0,
-          "counts": {
-            "open": 4,
-            "new": 0,
-            "recurring": 4,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 15.56,
-            "new": 0.0,
-            "recurring": 15.56,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
