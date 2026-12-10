@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T16:36:15.539409+00:00",
+  "generated_at": "2026-12-10T16:53:45.900820+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -559432,7 +559432,7 @@
     },
     {
       "product_id": "model:aio:coreliquid-e240-light-mag-mystic-240mm-black",
-      "canonical_name": "MSI MAG CORELIQUID E240",
+      "canonical_name": "MSI MAG Coreliquid E240 White Mystic 240mm ARGB",
       "description": "קירור נוזלי למעבד חברת MSI דגם MAG Coreliquid E240 White 240mm ARGB Mystic Light 75.04CFM",
       "category": "aio",
       "brand": "MSI",
@@ -559463,8 +559463,8 @@
         "socket": "LGA1700, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
-        "color": "Black",
-        "colour": "Black"
+        "color": "White",
+        "colour": "White"
       },
       "matched_by": "identity",
       "vendor_count": 2,
@@ -559622,10 +559622,10 @@
         ],
         "connectors": null,
         "lighting": "ARGB",
-        "color": "Black"
+        "color": "White"
       },
       "spec_sources": {
-        "color": "reference",
+        "color": "override",
         "radiator_size_mm": "reference",
         "fan_size_mm": "catalog",
         "fan_count": "catalog",
@@ -1245590,6 +1245590,13 @@
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
         "supported_cpus": "AMD Ryzen 9000 / 8000 / 7000",
         "cpu_compatibility": "AMD Ryzen 9000 / 8000 / 7000",
+        "form_factor": "ATX",
+        "motherboard_form_factor": "ATX",
+        "board_form_factor": "ATX",
+        "spec_form_factor": "ATX",
+        "motherboard_size": "ATX",
+        "board_size": "ATX",
+        "format": "ATX",
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
@@ -1245765,7 +1245772,7 @@
         "socket": "AM5",
         "chipset": "B850",
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
-        "form_factor": null,
+        "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": null,
         "memory_max_gb": 256,
@@ -1245804,6 +1245811,7 @@
         "bluetooth": "vendor",
         "model": "vendor",
         "manufacturer": "vendor",
+        "form_factor": "override",
         "thunderbolt_ports": "derived:motherboard.no_thunderbolt_in_rich_table",
         "lighting": "derived:motherboard.no_lighting_mention"
       }
@@ -1306704,6 +1306712,13 @@
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
         "supported_cpus": "AMD Ryzen 9000 / 8000 / 7000",
         "cpu_compatibility": "AMD Ryzen 9000 / 8000 / 7000",
+        "form_factor": "ATX",
+        "motherboard_form_factor": "ATX",
+        "board_form_factor": "ATX",
+        "spec_form_factor": "ATX",
+        "motherboard_size": "ATX",
+        "board_size": "ATX",
+        "format": "ATX",
         "memory_type": "DDR5",
         "memory_support": "DDR5",
         "ram_type": "DDR5",
@@ -1306836,7 +1306851,7 @@
         "socket": "AM5",
         "chipset": "X870E",
         "cpu_support": "AMD Ryzen 9000 / 8000 / 7000",
-        "form_factor": null,
+        "form_factor": "ATX",
         "memory_type": "DDR5",
         "memory_slots": null,
         "memory_max_gb": null,
@@ -1306871,6 +1306886,7 @@
         "color": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "form_factor": "override",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "thunderbolt_ports": "derived:motherboard.no_thunderbolt_in_rich_table",
         "lighting": "derived:motherboard.no_lighting_mention"
@@ -1497021,7 +1497037,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "1c54678f9d5d3a407c00ae3611075195696fa57d",
+  "source_revision": "eb1bb4260be24658f7bffc660a66017327d04f3a",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497089,10 +1497105,6 @@
     ],
     [
       "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2",
-      "color"
-    ],
-    [
-      "model:aio:coreliquid-e240-light-mag-mystic-240mm-black",
       "color"
     ],
     [
@@ -1497581,10 +1497593,6 @@
     ],
     [
       "model:motherboard:am5-b-b840m-pro-microatx",
-      "audio"
-    ],
-    [
-      "model:motherboard:am5-b-b840m-pro-microatx",
       "memory_speeds"
     ],
     [
@@ -1497982,14 +1497990,14 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16365,
+      "conflicts": 16366,
       "issues": 89,
       "invalid": 1338
     },
     "distinct_disagreements": 6161,
     "distinct_product_fields": 5079,
-    "open_product_fields": 239,
-    "audit_only_spec_comparisons": 4516,
+    "open_product_fields": 237,
+    "audit_only_spec_comparisons": 4517,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
@@ -1498021,37 +1498029,22 @@
       "model_repeats_specs": 23,
       "part_number_label": 82,
       "part_number_spelling": 117,
-      "ranked_source": 323,
+      "ranked_source": 324,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 294,
+    "open_total": 280,
     "open_by_kind": {
-      "core_gap": 2,
-      "duplicate_vendor": 1,
-      "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 242,
-      "variant_conflict": 6
+      "spec_conflict": 240
     },
     "sampled_open_by_kind": {
-      "core_gap": 2,
-      "duplicate_vendor": 1,
-      "identity_merge": 3,
       "packaging_conflict": 3,
-      "spec_conflict": 20,
-      "variant_conflict": 3
+      "spec_conflict": 20
     },
     "reopened_reviews": 0,
     "legacy_unverified": 879,
     "by_scope": [
-      {
-        "kind": "core_gap",
-        "category": "motherboard",
-        "field": "",
-        "disposition": "open",
-        "count": 2
-      },
       {
         "kind": "duplicate_vendor",
         "category": "aio",
@@ -1498085,14 +1498078,7 @@
         "category": "gpu",
         "field": "",
         "disposition": "dismissed",
-        "count": 3
-      },
-      {
-        "kind": "duplicate_vendor",
-        "category": "gpu",
-        "field": "",
-        "disposition": "open",
-        "count": 1
+        "count": 4
       },
       {
         "kind": "duplicate_vendor",
@@ -1498127,14 +1498113,7 @@
         "category": "aio",
         "field": "",
         "disposition": "dismissed",
-        "count": 13
-      },
-      {
-        "kind": "identity_merge",
-        "category": "aio",
-        "field": "",
-        "disposition": "open",
-        "count": 2
+        "count": 15
       },
       {
         "kind": "identity_merge",
@@ -1498183,14 +1498162,7 @@
         "category": "motherboard",
         "field": "",
         "disposition": "dismissed",
-        "count": 5
-      },
-      {
-        "kind": "identity_merge",
-        "category": "motherboard",
-        "field": "",
-        "disposition": "open",
-        "count": 1
+        "count": 6
       },
       {
         "kind": "identity_merge",
@@ -1498259,8 +1498231,15 @@
         "kind": "spec_conflict",
         "category": "aio",
         "field": "color",
+        "disposition": "fixed",
+        "count": 1
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "aio",
+        "field": "color",
         "disposition": "open",
-        "count": 4
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1499786,7 +1499765,7 @@
         "category": "motherboard",
         "field": "audio",
         "disposition": "audit_only",
-        "count": 31
+        "count": 32
       },
       {
         "kind": "spec_conflict",
@@ -1499794,13 +1499773,6 @@
         "field": "audio",
         "disposition": "dismissed",
         "count": 3
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "audio",
-        "disposition": "open",
-        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1500647,14 +1500619,7 @@
         "category": "aio",
         "field": "",
         "disposition": "dismissed",
-        "count": 38
-      },
-      {
-        "kind": "variant_conflict",
-        "category": "aio",
-        "field": "",
-        "disposition": "open",
-        "count": 2
+        "count": 40
       },
       {
         "kind": "variant_conflict",
@@ -1500689,28 +1500654,14 @@
         "category": "gpu",
         "field": "",
         "disposition": "dismissed",
-        "count": 6
-      },
-      {
-        "kind": "variant_conflict",
-        "category": "gpu",
-        "field": "",
-        "disposition": "open",
-        "count": 2
+        "count": 8
       },
       {
         "kind": "variant_conflict",
         "category": "memory",
         "field": "",
         "disposition": "dismissed",
-        "count": 25
-      },
-      {
-        "kind": "variant_conflict",
-        "category": "memory",
-        "field": "",
-        "disposition": "open",
-        "count": 2
+        "count": 27
       },
       {
         "kind": "variant_conflict",
@@ -1500738,9 +1500689,9 @@
       {
         "category": "aio",
         "field": "color",
-        "decisions": 4,
+        "decisions": 3,
         "applicable": 234,
-        "per_1000": 17.09
+        "per_1000": 12.82
       },
       {
         "category": "aio",
@@ -1501157,13 +1501108,6 @@
       },
       {
         "category": "motherboard",
-        "field": "audio",
-        "decisions": 1,
-        "applicable": 605,
-        "per_1000": 1.65
-      },
-      {
-        "category": "motherboard",
         "field": "bluetooth",
         "decisions": 1,
         "applicable": 605,
@@ -1501411,7 +1501355,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T16:17:28.743225+00:00",
+      "previous_generated_at": "2026-12-10T16:36:15.539409+00:00",
       "families": [
         {
           "category": "aio",
@@ -1501419,16 +1501363,16 @@
           "applicable": 234,
           "audited": 0,
           "counts": {
-            "open": 4,
+            "open": 3,
             "new": 0,
-            "recurring": 4,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 17.09,
+            "open": 12.82,
             "new": 0.0,
-            "recurring": 17.09,
+            "recurring": 12.82,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502635,26 +1502579,6 @@
         },
         {
           "category": "motherboard",
-          "field": "audio",
-          "applicable": 605,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 1.65,
-            "new": 0.0,
-            "recurring": 1.65,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "bluetooth",
           "applicable": 605,
           "audited": 0,
@@ -1503335,12 +1503259,6 @@
         }
       ]
     },
-    "critical": [
-      {
-        "key": "core-compatibility",
-        "title": "2 products have a core compatibility gap",
-        "detail": "Required compatibility facts are unknown. See the private QA workbench."
-      }
-    ]
+    "critical": []
   }
 }
