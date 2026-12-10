@@ -115,7 +115,7 @@ class ReuseTests(unittest.TestCase):
                 list(spider._parse_page(response, "gpu"))
                 self.assertEqual(spider._validation_failure, f"/test page 2 {failure}")
 
-    def test_repeated_cards_log_diagnostic_evidence(self):
+    def test_single_repeated_card_tolerated_when_range_agrees(self):
         spider = TmsSpider()
         card = tile("MOBO-A", 500).replace("data-claris-code", "data-fixture-code")
         page1 = HtmlResponse("https://tms.co.il/motherboards",
@@ -128,10 +128,29 @@ class ReuseTests(unittest.TestCase):
         with self.assertLogs(level="WARNING") as logs:
             list(spider._parse_page(page2, "motherboard"))
         joined = "\n".join(logs.output)
-        self.assertIn("repeated_product_cards", joined)
+        self.assertIn("tolerated_repeated_cards", joined)
         self.assertIn("MOBO-A", joined)
         self.assertIn("range=", joined)
+        self.assertIsNone(spider._validation_failure)
+        self.assertEqual(spider._tolerated_repeats, 1)
+
+    def test_large_repeated_overlap_still_rejected(self):
+        spider = TmsSpider()
+
+        def cards(codes):
+            return "".join(tile(code, 500).replace("data-claris-code", "data-fixture-code")
+                           for code in codes)
+
+        page1 = HtmlResponse("https://tms.co.il/motherboards",
+                             body=f"<body>{cards('ABCDE')}<footer>מציג 1 - 5 מתוך 10 (2 עמודים)</footer></body>".encode(),
+                             encoding="utf-8")
+        list(spider._parse_page(page1, "motherboard"))
+        page2 = HtmlResponse("https://tms.co.il/motherboards?page=2",
+                             body=f"<body>{cards('ABCDF')}<footer>מציג 6 - 10 מתוך 10 (2 עמודים)</footer></body>".encode(),
+                             encoding="utf-8")
+        list(spider._parse_page(page2, "motherboard"))
         self.assertEqual(spider._validation_failure, "/motherboards page 2 repeated_product_cards")
+        self.assertEqual(spider._tolerated_repeats, 0)
 
     def test_short_server_psu_landing_page_without_pagination(self):
         for spider in (TmsSpider(), TmsEilatSpider()):
@@ -218,10 +237,10 @@ class ReuseTests(unittest.TestCase):
         assert lost_stats is not None and wrong_mode_stats is not None
         self.assertEqual(good_stats.get_value("downloader/request_method_count/POST"), 2)
         self.assertEqual(outcome(good_stats.get_stats(), len(items)), "ok")
-        self.assertEqual(outcome(repeated_stats.get_stats(), 1), "partial")
+        self.assertEqual(outcome(repeated_stats.get_stats(), 1), "ok")
         self.assertEqual(outcome(lost_stats.get_stats(), 1), "partial")
-        self.assertEqual(repeated_stats.get_value("tms/validation_failure"),
-                         "/repeat page 2 repeated_product_cards")
+        self.assertIsNone(repeated_stats.get_value("tms/validation_failure"))
+        self.assertEqual(repeated_stats.get_value("tms/tolerated_repeated_cards"), 1)
         self.assertEqual(lost_stats.get_value("tms/validation_failure"),
                          "/lost page 2 page_not_parsed")
         self.assertEqual(outcome(wrong_mode_stats.get_stats(), 0), "partial")

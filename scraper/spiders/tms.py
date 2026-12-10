@@ -202,6 +202,11 @@ PAGE_COUNT_RE = re.compile(r"(\d+)\s*עמודים")
 PAGE_RANGE_RE = re.compile(r"([\d,]+)\s*[-–]\s*([\d,]+)\s+מתוך\s+([\d,]+)")
 EMPTY_CATEGORY_RE = re.compile(r"(?:אין מוצרים(?: להצגה)? בקטגוריה|לא נמצאו מוצרים|0\s*[-–]\s*0\s+מתוך\s+0)")
 CARDS_PER_PAGE = 30
+# TMS pagination occasionally repeats a card at a page boundary (observed:
+# exactly 1 per affected page, ranges/totals intact, 2026-12-09/10). Tolerate
+# a small overlap only when the footer range checks all pass; a large overlap
+# still rejects the page. Every tolerated repeat is logged and counted.
+MAX_TOLERATED_REPEATED_CARDS = 3
 
 BLOCK_STATUS_CODES = {403, 429}
 
@@ -278,6 +283,7 @@ class TmsSpider(scrapy.Spider):
         self._page_keys = {}
         self._category_ranges = {}
         self._incomplete = False
+        self._tolerated_repeats = 0
         self._validation_failure: str | None = None
 
     # ------------------------------------------------------------------ #
@@ -326,6 +332,7 @@ class TmsSpider(scrapy.Spider):
         complete = bool(self._expected_pages) and self._expected_pages == self._parsed_pages and not self._incomplete
         stats.set_value("tms/expected_pages", len(self._expected_pages))
         stats.set_value("tms/parsed_pages", len(self._parsed_pages))
+        stats.set_value("tms/tolerated_repeated_cards", self._tolerated_repeats)
         if not complete:
             stats.set_value("crawl/incomplete", True)
         if self._validation_failure:
@@ -515,6 +522,7 @@ class TmsSpider(scrapy.Spider):
         seen = self._page_keys.setdefault(category, set())
         visible = " ".join(" ".join(response.xpath("//body//text()").getall()).split())
         page_range = PAGE_RANGE_RE.search(visible)
+        range_ok = False
         if not tiles and page == 1 and not next_url and EMPTY_CATEGORY_RE.search(visible):
             pass
         elif page_range:
@@ -528,6 +536,8 @@ class TmsSpider(scrapy.Spider):
                 self._reject_page((category, page), "product_card_count_mismatch")
             elif bool(next_url) != (last < total):
                 self._reject_page((category, page), "pagination_range_mismatch")
+            else:
+                range_ok = True
             self._category_ranges[category] = (last, total)
         elif not tiles:
             self._reject_page((category, page), "missing_product_cards")
@@ -540,16 +550,20 @@ class TmsSpider(scrapy.Spider):
             self._reject_page((category, page), "duplicate_or_malformed_product_card")
         repeated = seen.intersection(page_keys)
         if repeated:
-            # Diagnostic evidence for the overlap decision: which cards repeat
-            # across pages, and whether the footer range still agrees.
+            tolerated = (range_ok and len(page_keys) == len(tiles)
+                         and len(repeated) <= MAX_TOLERATED_REPEATED_CARDS)
             self.logger.warning(
-                "[tms] repeated_product_cards category=%s page=%d repeated=%d "
+                "[tms] %s category=%s page=%d repeated=%d "
                 "example=%s range=%s tiles=%d seen=%d",
+                "tolerated_repeated_cards" if tolerated else "repeated_product_cards",
                 category, page, len(repeated), sorted(repeated)[:3],
                 page_range.groups() if page_range else None,
                 len(tiles), len(seen),
             )
-            self._reject_page((category, page), "repeated_product_cards")
+            if tolerated:
+                self._tolerated_repeats += len(repeated)
+            else:
+                self._reject_page((category, page), "repeated_product_cards")
         seen.update(page_keys)
         self._parsed_pages.add((category, page))
         if next_url:
