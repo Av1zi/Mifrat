@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T15:35:59.720886+00:00",
+  "generated_at": "2026-12-10T15:54:28.733761+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -565660,9 +565660,9 @@
         "mb_form_factors": "ATX, Micro ATX, Mini ITX",
         "supported_mb_form_factors": "ATX, Micro ATX, Mini ITX",
         "motherboard_support": "ATX, Micro ATX, Mini ITX",
-        "max_gpu_length_mm": 360,
-        "maximum_video_card_length": "360mm",
-        "gpu_max_length_mm": 360,
+        "max_gpu_length_mm": 341,
+        "maximum_video_card_length": "341mm",
+        "gpu_max_length_mm": 341,
         "max_cooler_height_mm": 165,
         "cooler_max_height_mm": 165,
         "drive_bays_35": 2,
@@ -565886,7 +565886,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
-        "max_gpu_length_mm": 360,
+        "max_gpu_length_mm": 341,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
         "drive_bays_25": 4,
@@ -565923,7 +565923,7 @@
         "max_cooler_height_mm": "vendor",
         "front_usb": "vendor",
         "dimensions_mm": "vendor",
-        "max_gpu_length_mm": "reference",
+        "max_gpu_length_mm": "override",
         "volume_l": "vendor",
         "rackmount": "derived:case.type_rack"
       }
@@ -591399,7 +591399,7 @@
       "spec_sources": {
         "color": "manufacturer",
         "lighting": "manufacturer",
-        "type": "manufacturer",
+        "type": "override",
         "model": "vendor",
         "manufacturer": "vendor",
         "mb_form_factors": "manufacturer",
@@ -591578,7 +591578,7 @@
       "spec_sources": {
         "color": "vendor",
         "lighting": "manufacturer",
-        "type": "manufacturer",
+        "type": "override",
         "model": "vendor",
         "manufacturer": "vendor",
         "mb_form_factors": "manufacturer",
@@ -611429,7 +611429,7 @@
         "color": "White"
       },
       "spec_sources": {
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
         "drive_bays_35": "manufacturer",
@@ -632520,7 +632520,7 @@
       },
       "spec_sources": {
         "color": "vendor",
-        "max_gpu_length_mm": "reference",
+        "max_gpu_length_mm": "override",
         "type": "vendor",
         "mb_form_factors": "vendor",
         "max_cooler_height_mm": "vendor",
@@ -640779,7 +640779,7 @@
       },
       "spec_sources": {
         "color": "manufacturer",
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
         "max_cooler_height_mm": "manufacturer",
@@ -641259,7 +641259,7 @@
       },
       "spec_sources": {
         "color": "manufacturer",
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
         "max_cooler_height_mm": "manufacturer",
@@ -646389,7 +646389,7 @@
         "color": "Black"
       },
       "spec_sources": {
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
         "drive_bays_35": "manufacturer",
@@ -647698,7 +647698,7 @@
       },
       "spec_sources": {
         "color": "manufacturer",
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "lighting": "manufacturer",
         "max_cooler_height_mm": "manufacturer",
@@ -649304,9 +649304,9 @@
         "part_numbers": "A3X",
         "part_number": "A3X",
         "mpn": "A3X",
-        "type": "Mid Tower",
-        "form_factor": "Mid Tower",
-        "case_type": "Mid Tower",
+        "type": "Micro ATX",
+        "form_factor": "Micro ATX",
+        "case_type": "Micro ATX",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -649574,7 +649574,7 @@
         "part_numbers": [
           "A3X"
         ],
-        "type": "Mid Tower",
+        "type": "Micro ATX",
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": [
@@ -649606,7 +649606,7 @@
       },
       "spec_sources": {
         "color": "vendor",
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "vendor",
         "max_cooler_height_mm": "vendor",
         "front_usb": "vendor",
@@ -649639,9 +649639,9 @@
         "part_numbers": "A3W",
         "part_number": "A3W",
         "mpn": "A3W",
-        "type": "Mid Tower",
-        "form_factor": "Mid Tower",
-        "case_type": "Mid Tower",
+        "type": "Micro ATX",
+        "form_factor": "Micro ATX",
+        "case_type": "Micro ATX",
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
@@ -649909,7 +649909,7 @@
         "part_numbers": [
           "A3W"
         ],
-        "type": "Mid Tower",
+        "type": "Micro ATX",
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": [
@@ -649941,7 +649941,7 @@
       },
       "spec_sources": {
         "color": "vendor",
-        "type": "vendor",
+        "type": "override",
         "mb_form_factors": "vendor",
         "max_cooler_height_mm": "vendor",
         "front_usb": "vendor",
@@ -651183,7 +651183,7 @@
       },
       "spec_sources": {
         "color": "vendor",
-        "type": "vendor",
+        "type": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -683768,7 +683768,7 @@
       },
       "spec_sources": {
         "color": "vendor",
-        "max_gpu_length_mm": "reference",
+        "max_gpu_length_mm": "override",
         "type": "vendor",
         "mb_form_factors": "vendor",
         "lighting": "vendor",
@@ -687492,7 +687492,7 @@
         "color": "White"
       },
       "spec_sources": {
-        "type": "manufacturer",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "lighting": "vendor",
         "drive_bays_35": "manufacturer",
@@ -708387,7 +708387,7 @@
       },
       "spec_sources": {
         "color": "vendor",
-        "type": "manufacturer",
+        "type": "override",
         "mb_form_factors": "manufacturer",
         "max_cooler_height_mm": "manufacturer",
         "front_usb": "manufacturer",
@@ -715757,9 +715757,9 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
-        "max_gpu_length_mm": 267,
-        "maximum_video_card_length": "267mm",
-        "gpu_max_length_mm": 267,
+        "max_gpu_length_mm": 270,
+        "maximum_video_card_length": "270mm",
+        "gpu_max_length_mm": 270,
         "max_cooler_height_mm": 61,
         "cooler_max_height_mm": 61,
         "drive_bays_35": 1,
@@ -715974,7 +715974,7 @@
           "Mini-DTX",
           "Mini ITX"
         ],
-        "max_gpu_length_mm": 267,
+        "max_gpu_length_mm": 270,
         "max_cooler_height_mm": 61,
         "drive_bays_35": 1,
         "drive_bays_25": 1,
@@ -716013,7 +716013,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "max_gpu_length_mm": "reference",
+        "max_gpu_length_mm": "override",
         "expansion_slots": "manufacturer",
         "weight_kg": "manufacturer",
         "fan_front": "manufacturer",
@@ -1497021,7 +1497021,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "bd50cb45aa1d5bcdb5697a36c3ee63d2ad7e224e",
+  "source_revision": "d195ac7df51b35d3f5d3475c35740826541aca29",
   "qa_open_product_fields": [
     [
       "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1497104,10 +1497104,6 @@
       "color"
     ],
     [
-      "model:case:01-7-c-compact-def7c-define-fd-black",
-      "max_gpu_length_mm"
-    ],
-    [
       "model:case:16-1x120mm-1x360mm-2x160mm-9-argb-aurora-black-cfv235-ips-lcd-mesh-mid-rgb-tower-unity-vision-black",
       "side_panel"
     ],
@@ -1497128,14 +1497124,6 @@
       "side_panel"
     ],
     [
-      "model:case:2800x-r-rs-black",
-      "type"
-    ],
-    [
-      "model:case:2800x-r-rs-white",
-      "type"
-    ],
-    [
       "model:case:3500x-black",
       "drive_bays_25"
     ],
@@ -1497150,10 +1497138,6 @@
     [
       "model:case:3x120mm-5000t-fans-icue-mid-series-tower-white",
       "max_gpu_length_mm"
-    ],
-    [
-      "model:case:3x140mm-800-argb-base-bgw64-fans-fx-shadow-white",
-      "type"
     ],
     [
       "model:case:4-tk-wood-black",
@@ -1497172,10 +1497156,6 @@
       "lighting"
     ],
     [
-      "model:case:5000d-tg-white",
-      "max_gpu_length_mm"
-    ],
-    [
       "model:case:5000x-icue-ql-black",
       "color"
     ],
@@ -1497192,40 +1497172,12 @@
       "model"
     ],
     [
-      "model:case:600-base-dx-light-black",
-      "type"
-    ],
-    [
-      "model:case:600-base-dx-light-white",
-      "type"
-    ],
-    [
       "model:case:7000x-full-icue-series-tower-black",
       "lighting"
     ],
     [
-      "model:case:800dx-base-shadow-black",
-      "type"
-    ],
-    [
-      "model:case:900-base-dx-light-black",
-      "type"
-    ],
-    [
-      "model:case:a3-case-black",
-      "type"
-    ],
-    [
-      "model:case:a3-case-white",
-      "type"
-    ],
-    [
       "model:case:a3-matx-wood-white",
       "color"
-    ],
-    [
-      "model:case:a3-wood-white",
-      "type"
     ],
     [
       "model:case:argb-omnyx-white",
@@ -1497272,16 +1497224,8 @@
       "part_numbers"
     ],
     [
-      "model:case:coolermaster-h500m-mastercase-black",
-      "max_gpu_length_mm"
-    ],
-    [
       "model:case:cs-ww-y70tti-white",
       "front_usb"
-    ],
-    [
-      "model:case:cx-mirror-white-white",
-      "type"
     ],
     [
       "model:case:cx200m-cx200mrgbelitew-elite-black",
@@ -1497304,20 +1497248,12 @@
       "fan_rear"
     ],
     [
-      "model:case:nx200m-black",
-      "type"
-    ],
-    [
       "model:case:nx800-black",
       "fan_front"
     ],
     [
       "model:case:nx800-white",
       "fan_front"
-    ],
-    [
-      "model:case:sg13-sugo-white",
-      "max_gpu_length_mm"
     ],
     [
       "model:case:silver-t7-wood",
@@ -1498182,19 +1498118,19 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16347,
+      "conflicts": 16354,
       "issues": 89,
       "invalid": 1338
     },
-    "distinct_disagreements": 6160,
+    "distinct_disagreements": 6162,
     "distinct_product_fields": 5080,
-    "open_product_fields": 289,
-    "audit_only_spec_comparisons": 4538,
+    "open_product_fields": 273,
+    "audit_only_spec_comparisons": 4534,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 78,
       "compatible_capacity": 20,
-      "compatible_case_roles": 139,
+      "compatible_case_roles": 135,
       "compatible_color": 56,
       "compatible_cpu_support": 12,
       "compatible_dimensions": 12,
@@ -1498225,13 +1498161,13 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 344,
+    "open_total": 328,
     "open_by_kind": {
       "core_gap": 2,
       "duplicate_vendor": 1,
       "identity_merge": 3,
       "packaging_conflict": 40,
-      "spec_conflict": 292,
+      "spec_conflict": 276,
       "variant_conflict": 6
     },
     "sampled_open_by_kind": {
@@ -1498837,8 +1498773,15 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "max_gpu_length_mm",
+        "disposition": "fixed",
+        "count": 4
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "case",
+        "field": "max_gpu_length_mm",
         "disposition": "open",
-        "count": 6
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1498964,7 +1498907,7 @@
         "category": "case",
         "field": "type",
         "disposition": "audit_only",
-        "count": 48
+        "count": 44
       },
       {
         "kind": "spec_conflict",
@@ -1498977,8 +1498920,15 @@
         "kind": "spec_conflict",
         "category": "case",
         "field": "type",
+        "disposition": "fixed",
+        "count": 18
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "case",
+        "field": "type",
         "disposition": "open",
-        "count": 13
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1501029,9 +1500979,9 @@
       {
         "category": "case",
         "field": "max_gpu_length_mm",
-        "decisions": 6,
+        "decisions": 2,
         "applicable": 603,
-        "per_1000": 9.95
+        "per_1000": 3.32
       },
       {
         "category": "case",
@@ -1501064,9 +1501014,9 @@
       {
         "category": "case",
         "field": "type",
-        "decisions": 13,
+        "decisions": 1,
         "applicable": 603,
-        "per_1000": 21.56
+        "per_1000": 1.66
       },
       {
         "category": "case_fan",
@@ -1501597,7 +1501547,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-10T15:08:44.200157+00:00",
+      "previous_generated_at": "2026-12-10T15:35:59.720886+00:00",
       "families": [
         {
           "category": "aio",
@@ -1501945,16 +1501895,16 @@
           "applicable": 603,
           "audited": 2,
           "counts": {
-            "open": 6,
+            "open": 2,
             "new": 0,
-            "recurring": 6,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 9.95,
+            "open": 3.32,
             "new": 0.0,
-            "recurring": 9.95,
+            "recurring": 3.32,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502045,16 +1501995,16 @@
           "applicable": 603,
           "audited": 0,
           "counts": {
-            "open": 13,
+            "open": 1,
             "new": 0,
-            "recurring": 13,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 21.56,
+            "open": 1.66,
             "new": 0.0,
-            "recurring": 21.56,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }

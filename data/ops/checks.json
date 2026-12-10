@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-10T15:38:58+00:00",
+ "generated_at": "2026-12-10T15:57:24+00:00",
  "night": "2026-12-10",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.3,
+   "seconds": 2.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.7,
+   "seconds": 1.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.0,
+   "seconds": 4.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 8.2,
+   "seconds": 8.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 16.4,
+   "seconds": 20.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "Spec golden fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 10.5,
+   "seconds": 10.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 36.9,
+   "seconds": 33.6,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 2,
-   "detail": "...8])\n  [fail] override model:case:sg13-sugo-white changes no output on model:case:sg13-sugo-white (fields ['max_cooler_height_mm']: [61])\n  [fail] override model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb changes no output on model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb (fields ['length_mm']: [340])\n  [fail] override model:gpu:5080-gddr7-oc-prime-rtx-16gb changes no output on model:gpu:5080-gddr7-oc-prime-rtx-16gb (fields ['length_mm']: [304])\n  [fail] override model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb changes no output on model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb (fields ['length_mm']: [240])\n  [fail] override model:gpu:9060-gddr6-reaper-rx-xt-16gb changes no output on model:gpu:9060-gddr6-reaper-rx-xt-16gb (fields ['length_mm']: [220])\n  [fail] override model:cpu:7713 changes no output on model:cpu:7713 (fields ['tdp_w']: [225])\n  [fail] override model:cpu:9124-tray changes no output on model:cpu:9124-tray (fields ['tdp_w']: [200])\n  [fail] override model:cpu:epyc9654-tray changes no output on model:cpu:epyc9654-tray (fields ['tdp_w']: [360])\n  [fail] qa_dismissed keys with no case: 29 > budget 10\n[check-ledgers] 82 failure(s)"
+   "detail": "...erride model:case:600-base-dx-light-black changes no output on model:case:600-base-dx-light-black (fields ['type']: ['Mid Tower'])\n  [fail] override model:case:600-base-dx-light-white changes no output on model:case:600-base-dx-light-white (fields ['type']: ['Mid Tower'])\n  [fail] override model:case:800dx-base-shadow-black changes no output on model:case:800dx-base-shadow-black (fields ['type']: ['Mid Tower'])\n  [fail] override model:case:900-base-dx-light-black changes no output on model:case:900-base-dx-light-black (fields ['type']: ['Full Tower'])\n  [fail] override model:case:a3-wood-white changes no output on model:case:a3-wood-white (fields ['type']: ['Micro ATX'])\n  [fail] override model:case:cx-mirror-white-white changes no output on model:case:cx-mirror-white-white (fields ['type']: ['Mid Tower'])\n  [fail] override model:case:nx200m-black changes no output on model:case:nx200m-black (fields ['type']: ['Mini Tower'])\n  [fail] override model:case:01-7-c-compact-def7c-define-fd-black changes no output on model:case:01-7-c-compact-def7c-define-fd-black (fields ['max_gpu_length_mm']: [341])\n  [fail] qa_dismissed keys with no case: 29 > budget 10\n[check-ledgers] 93 failure(s)"
   },
   {
    "name": "backtest",
@@ -606,7 +606,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.8,
+   "seconds": 4.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -617,7 +617,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
