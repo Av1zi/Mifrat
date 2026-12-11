@@ -1181,7 +1181,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3155,
+        "price": 3150,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1203,7 +1203,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2680,
+        "price": 2677,
         "alias_of": "1pc:216274"
       }
     ]
@@ -8054,51 +8054,6 @@
     "model_code": "2x8gb-3200-cl16-orion",
     "manufacturer_pn": [
       "GAOSG416GB3200C16BDC"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:175452",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2E6000Z36W",
-        "title": "זיכרון למחשב Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL36 CMH32GX5M2E6000Z36W",
-        "price": 2703
-      },
-      {
-        "listing_key": "tms:CMH32GX5M2E6000Z36W",
-        "vendor": "tms",
-        "vendor_sku": "CMH32GX5M2E6000Z36W",
-        "title": "Corsair Vengeance RGB DDR5 32GB (2x16GB) 6000 CL36 White EXPO/XMP 3.0",
-        "price": 2638
-      }
-    ],
-    "model_code": "rgb-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2E6000Z36W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:214272",
-        "vendor": "1pc",
-        "vendor_sku": "CMH32GX5M2E6000C36W",
-        "title": "זיכרון CORSAIR Vengeance RGB DDR5 32GB (2x16GB) 6000 CL36 בצבע לבן",
-        "price": 2391
-      }
-    ],
-    "model_code": "rgb-vengeance",
-    "manufacturer_pn": [
-      "CMH32GX5M2E6000C36W"
     ]
   },
   {
@@ -15938,7 +15893,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSPROX3DICE",
         "title": "לוח אם Gigabyte X870E AORUS PRO X3D ICE",
-        "price": 1651
+        "price": 1924
       },
       {
         "listing_key": "tms:GX870EAORUSPROX3DICE",

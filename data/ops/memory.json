@@ -1729,7 +1729,7 @@
 "1pc:210591":"model:storage:0-2242-gen4x4-mp600-pcie4-2000gb-m2pcie-m22242",
 "1pc:210592":"model:storage:elite-gen5x4-mp700-4000gb-m2pcie-m22280",
 "1pc:210593":"model:storage:0-2242-5-mp700-2000gb-m2pcie-m22242",
-"1pc:210594":"model:storage:0-5-elite-gen5x4-mp700-4000gb-pcie5-m2",
+"1pc:210594":"model:storage:0-5-elite-gen5x4-mp700-4000gb-m2pcie-m22280",
 "1pc:210599":"model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
 "1pc:210668":"model:motherboard:b760m-gaming-x-microatx",
 "1pc:210669":"model:motherboard:aorus-stealth-x870-atx",
@@ -8224,7 +8224,7 @@
 "tms:CSSD-F4000GBMP600PRO":"model:storage:mp600-pcie4-pro-x4-4000gb-m2pcie-m22280",
 "tms:CSSD-F4000GBMP600PXT":"model:storage:mp600-pro-s-series-xt-4000gb-m2pcie-m2",
 "tms:CSSD-F4000GBMP700EHS":"model:storage:elite-gen5x4-mp700-4000gb-m2pcie-m22280",
-"tms:CSSD-F4000GBMP700ENH":"model:storage:0-5-elite-gen5x4-mp700-4000gb-pcie5-m2",
+"tms:CSSD-F4000GBMP700ENH":"model:storage:0-5-elite-gen5x4-mp700-4000gb-m2pcie-m22280",
 "tms:CSSD-F4000GBMP700PHXS":"model:storage:0tb-4-cssd-f4000gbmp700phxs-hydro-mp700-pro-se-series-ssd-x-4000gb-m2-m22280",
 "tms:CSSD-F4000GBMP700PNH":"model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
 "tms:CSSD-F4000GBMP700PRO":"model:storage:air-cooler-mp700-pcie5x4-pro-4000gb-pcie5-m22280",
@@ -27762,7 +27762,7 @@
 "Samsung 9100 PRO 8TB SSD PCIe 5.0 NVMe M.2",
 "storage"
 ],
-"model:storage:0-5-elite-gen5x4-mp700-4000gb-pcie5-m2":[
+"model:storage:0-5-elite-gen5x4-mp700-4000gb-m2pcie-m22280":[
 "Corsair MP700 Elite GEN5X4 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
