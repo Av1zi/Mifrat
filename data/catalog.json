@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:54:08.280801+00:00",
+  "generated_at": "2026-12-11T01:06:59.203096+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1441318,7 +1441318,7 @@
     },
     {
       "product_id": "model:storage:hdwt720uzsva-s300-2000gb",
-      "canonical_name": "Toshiba HDWT720UZSVA 2TB",
+      "canonical_name": "Toshiba HDWT720UZSVA 2TB 3.5\"",
       "description": "דיסק קשיח Toshiba S300 – נפח 2TB – מהירות 5400RPM – מטמון 128MB – דגם HDWT720UZSVA",
       "category": "storage",
       "brand": "Toshiba",
@@ -1441337,6 +1441337,9 @@
         "capacity": "2TB",
         "drive_capacity": 2000,
         "total_capacity_gb": 2000,
+        "form_factor": "3.5\"",
+        "drive_form_factor": "3.5\"",
+        "storage_form_factor": "3.5\"",
         "cache_mb": 128,
         "cache": 128,
         "dram_cache": 128,
@@ -1441440,7 +1441443,7 @@
         ],
         "capacity_gb": 2000,
         "type": null,
-        "form_factor": null,
+        "form_factor": "3.5\"",
         "interface": null,
         "nvme": null,
         "pcie_gen": null,
@@ -1441462,12 +1441465,13 @@
         "series": "vendor",
         "rpm": "vendor",
         "model": "vendor",
-        "part_numbers": "vendor"
+        "part_numbers": "vendor",
+        "form_factor": "override"
       }
     },
     {
       "product_id": "model:storage:hdwt860uzsva-s300-6000gb-sata",
-      "canonical_name": "Toshiba HDWT860UZSVA 6TB",
+      "canonical_name": "Toshiba HDWT860UZSVA 6TB 3.5\"",
       "description": "דיסק קשיח Toshiba S300 – נפח 6TB – מהירות 5400RPM – מטמון 256MB – דגם HDWT860UZSVA",
       "category": "storage",
       "brand": "Toshiba",
@@ -1441486,6 +1441490,9 @@
         "capacity": "6TB",
         "drive_capacity": 6000,
         "total_capacity_gb": 6000,
+        "form_factor": "3.5\"",
+        "drive_form_factor": "3.5\"",
+        "storage_form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
@@ -1441606,7 +1441613,7 @@
         ],
         "capacity_gb": 6000,
         "type": null,
-        "form_factor": null,
+        "form_factor": "3.5\"",
         "interface": "SATA 6.0 Gb/s",
         "nvme": false,
         "pcie_gen": null,
@@ -1441631,6 +1441638,7 @@
         "interface": "vendor",
         "rpm": "vendor",
         "part_numbers": "vendor",
+        "form_factor": "override",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
     },
@@ -1487526,7 +1487534,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "7b6f80547ae3a66031b5d29e98e0a0bbeab00b47",
+  "source_revision": "1fee96af9ba2279ea2a1c448a17c10613a4de319",
   "qa_open_product_fields": [
     [
       "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black",
@@ -1487621,15 +1487629,13 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 28,
+    "open_total": 26,
     "open_by_kind": {
-      "core_gap": 2,
       "duplicate_vendor": 1,
       "packaging_conflict": 14,
       "spec_conflict": 11
     },
     "sampled_open_by_kind": {
-      "core_gap": 2,
       "duplicate_vendor": 1,
       "packaging_conflict": 3,
       "spec_conflict": 8
@@ -1487637,13 +1487643,6 @@
     "reopened_reviews": 0,
     "legacy_unverified": 872,
     "by_scope": [
-      {
-        "kind": "core_gap",
-        "category": "storage",
-        "field": "",
-        "disposition": "open",
-        "count": 2
-      },
       {
         "kind": "duplicate_vendor",
         "category": "aio",
@@ -1490226,7 +1490225,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-11T00:50:49.878347+00:00",
+      "previous_generated_at": "2026-12-11T00:54:08.280801+00:00",
       "families": [
         {
           "category": "case",
@@ -1490430,12 +1490429,6 @@
         }
       ]
     },
-    "critical": [
-      {
-        "key": "core-compatibility",
-        "title": "2 products have a core compatibility gap",
-        "detail": "Required compatibility facts are unknown. See the private QA workbench."
-      }
-    ]
+    "critical": []
   }
 }
