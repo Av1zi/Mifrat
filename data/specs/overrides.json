@@ -1627,6 +1627,12 @@
     },
     "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white": {
       "color": "White"
+    },
+    "model:storage:hdwt720uzsva-s300-2000gb": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:hdwt860uzsva-s300-6000gb-sata": {
+      "form_factor": "3.5\""
     }
   }
 }
