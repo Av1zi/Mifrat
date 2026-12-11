@@ -248,7 +248,10 @@ class IvoryDetailSpider(scrapy.Spider):
                 callback=self.parse_detail,
                 priority=-1 if refresh else 0,
                 meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"]),
-                      "ivory_catalog_url": entry["url"], "price_refresh": refresh},
+                      "ivory_catalog_url": entry["url"], "price_refresh": refresh,
+                      "ivory_refresh_reason": entry.get("ivory_refresh_reason"),
+                      "listing_regular_price_ils": entry.get("listing_regular_price_ils"),
+                      "previous_eilat_price_ils": entry.get("previous_eilat_price_ils")},
             )
 
     def parse_detail(self, response):
@@ -268,6 +271,13 @@ class IvoryDetailSpider(scrapy.Spider):
                 checked_url = response.meta.get("ivory_catalog_url", "")
             if (catalog_id is not None and ivory_catalog_id(checked_url) == catalog_id
                     and len(response.css("#pricetotalitemjs .print-actual-price")) == 1):
+                outcome = ("redirect_unverified" if seo_product_url else
+                           "price_observed" if observed else "no_price_observed")
+                check = {"outcome": outcome}
+                for key in ("ivory_refresh_reason", "listing_regular_price_ils", "previous_eilat_price_ils"):
+                    if response.meta.get(key) is not None:
+                        check[key] = response.meta[key]
+                extra["ivory_eilat_check"] = check
                 yield DetailItem(
                     vendor_id="ivory", vendor_sku=sku, url=checked_url,
                     scraped_at=datetime.now(timezone.utc).isoformat(), price_refresh=True,

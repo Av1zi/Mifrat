@@ -47,6 +47,8 @@ except ImportError:
 
 EILAT_CHANNEL = "eilat"
 DETAIL_MAX_AGE = timedelta(days=3)
+IVORY_NO_PRICE_RETRY = timedelta(days=7)
+IVORY_SAMPLE_LIMIT = 20
 
 
 @dataclass(frozen=True)
@@ -139,15 +141,32 @@ def ivory_price_refresh_queue(
     listings: list[dict], detail_rows: list[dict], pending: list[dict],
     now: datetime, limit: int,
 ) -> list[dict]:
-    """Fill spare detail capacity with the oldest unchecked Ivory product pages."""
+    """Use spare detail slots for missing prices, expiry, and a bounded sample."""
+    if limit <= 0:
+        return []
     oldest = datetime.min.replace(tzinfo=timezone.utc)
-    latest_visit: dict[str, datetime] = {}
+    latest_visit: dict[str, dict] = {}
+    latest_verified: dict[str, dict] = {}
+
+    def record(row):
+        extra = row.get("extra")
+        return extra if isinstance(extra, dict) else {}
+
+    def check_of(row):
+        check = record(row).get("ivory_eilat_check")
+        return check if isinstance(check, dict) else {}
+
     for row in detail_rows:
         catalog_id = ivory_catalog_id(str(row.get("url") or ""))
         stamp = _stamp(row)
-        if (row.get("vendor_id") == "ivory" and catalog_id
-                and latest_visit.get(catalog_id, oldest) < stamp <= now):
-            latest_visit[catalog_id] = stamp
+        if row.get("vendor_id") != "ivory" or not catalog_id or not (oldest < stamp <= now):
+            continue
+        for table in (latest_visit, latest_verified):
+            if (table is latest_verified
+                    and check_of(row).get("outcome") == "redirect_unverified"):
+                continue
+            if stamp >= _stamp(table.get(catalog_id, {})):
+                table[catalog_id] = row
 
     night = scrape_night(now)
     seen = {ivory_catalog_id(entry["url"]) for entry in pending}
@@ -156,14 +175,66 @@ def ivory_price_refresh_queue(
         url = str(row.get("url") or "")
         catalog_id = ivory_catalog_id(url)
         sku = row.get("vendor_sku")
-        if not catalog_id or catalog_id in seen or not sku or _price(row.get("price_ils")) is None:
+        regular = _price(row.get("price_ils"))
+        if not catalog_id or catalog_id in seen or not sku or regular is None:
             continue
         seen.add(catalog_id)
-        visited = latest_visit.get(catalog_id)
-        if visited is None or scrape_night(visited) != night:
-            candidates.append((visited or oldest, {"vendor_sku": sku, "url": url, "price_refresh": True}))
-    candidates.sort(key=lambda entry: entry[0])
-    return [entry for _, entry in candidates[:limit]]
+        visit = latest_visit.get(catalog_id, {})
+        checked = _stamp(visit)
+        if visit and scrape_night(checked) == night:
+            continue
+
+        verified = latest_verified.get(catalog_id, {})
+        obs = record(verified).get("eilat_listing_price")
+        obs = obs if isinstance(obs, dict) else {}
+        old_regular = _price(obs.get("regular_price_ils"))
+        old_eilat = _price(obs.get("price_ils"))
+        check = check_of(visit)
+        attempted_regular = _price(check.get("listing_regular_price_ils"))
+        valid_price = old_eilat is not None and old_regular is not None and plausible(old_eilat, old_regular)
+
+        if not visit:
+            rank, reason = 0, "unvisited"
+        elif (attempted_regular or old_regular) not in (None, regular):
+            rank, reason = 0, "regular_price_changed"
+        elif check.get("outcome") == "redirect_unverified":
+            # Leave time before repeating an unverifiable response.
+            if now - checked < IVORY_NO_PRICE_RETRY:
+                continue
+            rank, reason = 2, "retry_unverified_redirect"
+        elif valid_price and now - _stamp(verified) >= DETAIL_MAX_AGE:
+            rank, reason = 0, "expired_price"
+        elif valid_price and now - _stamp(verified) >= DETAIL_MAX_AGE - timedelta(days=1):
+            rank, reason = 1, "expiring_price"
+        elif not valid_price:
+            # Legacy attempts had no explicit verdict. Let old ones get one
+            # bounded backfill attempt, then use the longer recorded cooldown.
+            cooldown = IVORY_NO_PRICE_RETRY if check else DETAIL_MAX_AGE
+            if now - checked < cooldown:
+                continue
+            rank, reason = 2, "retry_no_price"
+        else:
+            if old_regular != regular:
+                continue
+            rank, reason = 3, "unchanged_sample"
+
+        entry = {"vendor_sku": sku, "url": url, "price_refresh": True,
+                 "ivory_refresh_reason": reason, "listing_regular_price_ils": regular}
+        if reason == "unchanged_sample":
+            entry["previous_eilat_price_ils"] = old_eilat
+        candidates.append((rank, checked, catalog_id, entry))
+
+    result = []
+    sampled = 0
+    for rank, _, _, entry in sorted(candidates, key=lambda x: x[:3]):
+        if rank == 3:
+            if sampled >= IVORY_SAMPLE_LIMIT:
+                break
+            sampled += 1
+        result.append(entry)
+        if len(result) == limit:
+            break
+    return result
 
 
 def tms_run_id(rows: list[dict]) -> str | None:
@@ -253,6 +324,10 @@ def ivory_detail_rows(
                 continue
             catalog_id = ivory_catalog_id(str(row.get("url") or ""))
             if catalog_id not in by_id:
+                continue
+            extra = row.get("extra")
+            check = extra.get("ivory_eilat_check") if isinstance(extra, dict) else None
+            if isinstance(check, dict) and check.get("outcome") == "redirect_unverified":
                 continue
             stamp = _stamp(row)
             if not (now - DETAIL_MAX_AGE <= stamp <= now):

@@ -124,7 +124,7 @@ if __name__ == "__main__":
                 listing.write_text("\n".join(map(json.dumps, listings)), encoding="utf-8")
                 history = [dict(listings[i - 1], specs={"model": "previous specs"},
                                 scraped_at=(now - age).isoformat())
-                           for i, age in [(1, timedelta(days=2)), (3, timedelta()), (4, timedelta(days=1))]]
+                           for i, age in [(1, timedelta(days=4)), (3, timedelta()), (4, timedelta(days=1))]]
                 existing += "".join(json.dumps(row) + "\n" for row in history)
                 output.write_text(existing, encoding="utf-8")
                 with patch.object(runner, "CrawlerProcess", Process), \
@@ -139,7 +139,11 @@ if __name__ == "__main__":
                 assert refreshed[0]["extra"]["eilat_listing_price"] == {
                     "price_ils": 850, "regular_price_ils": 1000,
                 }
-                assert "extra" not in refreshed[1], "a page with no price fabricated an observation"
+                assert "eilat_listing_price" not in refreshed[1]["extra"], "a page with no price fabricated an observation"
+                assert refreshed[1]["extra"]["ivory_eilat_check"] == {
+                    "outcome": "no_price_observed", "ivory_refresh_reason": "retry_no_price",
+                    "listing_regular_price_ils": 1000,
+                }
                 priced = ivory_detail_rows(output, [dict(row, listing_key=row["vendor_sku"]) for row in listings],
                                            datetime.now(timezone.utc))
                 assert set(priced) == {"2"} and priced["2"]["price_ils"] == 850

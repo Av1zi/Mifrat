@@ -5,6 +5,7 @@ but already captured rows remain available for ledger marking/publication.
 Never use a successful Scrapy CLI exit as proof the crawl succeeded.
 """
 import argparse
+from collections import Counter
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -36,6 +37,8 @@ def run(vendor: str) -> int:
             _load_jsonl(_listing(vendor)), _load_jsonl(output), entries,
             datetime.now(timezone.utc), IVORY_DETAIL_LIMIT - len(entries),
         )
+        print(f"ivory Eilat refresh queue: {dict(Counter(row['ivory_refresh_reason'] for row in refresh))}",
+              flush=True)
     if not (entries or refresh):
         write_result(f"{vendor}_detail", "ok", 0)
         return 0
@@ -47,11 +50,22 @@ def run(vendor: str) -> int:
     process = CrawlerProcess(settings)
     crawler = process.create_crawler(SPIDERS[vendor])
     usable = 0
+    samples: Counter[str] = Counter()
 
     def accepted(item, response, spider):
         nonlocal usable
         if _usable_specs(item.get("specs")):
             usable += 1
+        extra = item.get("extra") or {}
+        check = extra.get("ivory_eilat_check") or {}
+        if check.get("ivory_refresh_reason") == "unchanged_sample":
+            observed = extra.get("eilat_listing_price") or {}
+            if observed.get("regular_price_ils") != check.get("listing_regular_price_ils"):
+                samples[check.get("outcome") if not observed else "regular_changed_during_visit"] += 1
+            elif observed.get("price_ils") == check.get("previous_eilat_price_ils"):
+                samples["same_eilat_price"] += 1
+            else:
+                samples["changed_eilat_price"] += 1
 
     crawler.signals.connect(accepted, signal=signals.item_scraped, weak=False)
     if vendor == "ivory":
@@ -59,6 +73,8 @@ def run(vendor: str) -> int:
     else:
         process.crawl(crawler)
     process.start()
+    if vendor == "ivory":
+        print(f"ivory unchanged-price sample: {dict(samples)}", flush=True)
     stats = crawler.stats.get_stats() if crawler.stats else {}
     count = int(stats.get("item_scraped_count", 0))
     result = outcome(stats, count)

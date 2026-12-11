@@ -69,6 +69,48 @@ def check_ivory() -> None:
     expect("ivory tile without an Eilat price gives no row", "85530" in cpu, False)
 
 
+def check_ivory_queue() -> None:
+    from datetime import timedelta
+
+    now = datetime(2026, 12, 11, 5, tzinfo=timezone.utc)
+
+    def listing(i, regular=135):
+        return {"vendor_sku": str(i), "listing_key": f"ivory:{i}", "price_ils": regular,
+                "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
+
+    def visit(i, age, regular=135, outcome=None):
+        row = {**listing(i), "vendor_id": "ivory",
+               "scraped_at": (now - timedelta(hours=age)).isoformat(), "extra": {}}
+        if regular is not None:
+            row["extra"]["eilat_listing_price"] = {"price_ils": 114, "regular_price_ils": regular}
+        if outcome:
+            row["extra"]["ivory_eilat_check"] = {"outcome": outcome, "listing_regular_price_ils": 135}
+        return row
+
+    details = [visit(1, 90), visit(2, 24, 145), visit(4, 90, None),
+               visit(5, 80, None, "no_price_observed"), visit(6, 48),
+               visit(7, 30), visit(8, 1), visit(9, 40),
+               visit(10, 30), visit(10, 24, None, "redirect_unverified")]
+    rows = [listing(i) for i in range(1, 11)]
+    pending = [listing(9)]
+    queue = eilat.ivory_price_refresh_queue(rows, details, pending, now, 20)
+    expect("Ivory prioritizes backlog and avoids retrying recent no-price pages",
+           [(x["vendor_sku"], x["ivory_refresh_reason"]) for x in queue],
+           [("3", "unvisited"), ("1", "expired_price"), ("2", "regular_price_changed"),
+            ("6", "expiring_price"), ("4", "retry_no_price"), ("7", "unchanged_sample")])
+    with tempfile.TemporaryDirectory() as tmp:
+        detail = Path(tmp) / "ivory.jsonl"
+        detail.write_text("\n".join(json.dumps(row) for row in details), encoding="utf-8")
+        expect("unverified redirect does not erase an earlier verified price",
+               bool(eilat.ivory_detail_rows(detail, [listing(10)], now)), True)
+    many = [listing(i) for i in range(100, 130)]
+    sample = eilat.ivory_price_refresh_queue(many, [visit(i, 30) for i in range(100, 130)], [], now, 200)
+    expect("Ivory unchanged sample is capped", len(sample), 20)
+    expect("Ivory queue fits the remaining budget",
+           len(eilat.ivory_price_refresh_queue(rows, details, pending, now, 2)), 2)
+
+
+
 def check_ivory_detail() -> None:
     from scraper.normalize_and_match import _attach_eilat
 
@@ -98,7 +140,7 @@ def check_ivory_detail() -> None:
     attempts = [dict(item) for item in IvoryDetailSpider().parse_detail(refresh)]
     expect("a redirected refresh advances the queue without recording a price",
            [(o.get("url"), o.get("price_refresh"), o.get("extra")) for o in attempts],
-           [(url, True, None)])
+           [(url, True, {"ivory_eilat_check": {"outcome": "redirect_unverified"}})])
     other = refresh.replace(url="https://www.ivory.co.il/catalog.php?id=1")
     expect("a mismatched catalog ID does not count as a successful visit",
            list(IvoryDetailSpider().parse_detail(other)), [])
@@ -500,7 +542,7 @@ def check_tms_partial():
 
 
 def main() -> int:
-    for check in (check_ivory, check_ivory_detail, check_ksp, check_tms, check_attach, check_inline, check_site_row, check_matching,
+    for check in (check_ivory, check_ivory_queue, check_ivory_detail, check_ksp, check_tms, check_attach, check_inline, check_site_row, check_matching,
                   check_history, check_site_meta, check_tms_pair, check_tms_partial):
         try:
             check()
