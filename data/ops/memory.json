@@ -422,7 +422,7 @@
 "1pc:155797":"model:cpu:ryzen75800x3d-tray",
 "1pc:156606":"model:motherboard:a-b760m-csm-d4-prime-microatx",
 "1pc:156695":"storage:1pc:1pc-156695",
-"1pc:156696":"model:storage:4tb-hdd-hdwt840uzsva-s300-smr-surveillance-4000gb",
+"1pc:156696":"model:storage:4tb-hdd-hdwt840uzsva-s300-smr-surveillance-4000gb-sata",
 "1pc:156745":"model:storage:2-3-512g-512g-512gb-beetle-c-gen2-portable-s1cg00-skhpu3-skhpu3-ssd-usb-x31-512gb-usb",
 "1pc:156754":"model:gpu:1sdv-730-e3bx-geforce-gt-lp-n730-sddr3-2gb",
 "1pc:156762":"model:motherboard:aero-b650-g-atx",
@@ -1446,7 +1446,7 @@
 "1pc:206332":"model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w",
 "1pc:206333":"model:motherboard:b840m-eagle-wifi6-microatx",
 "1pc:206362":"model:memory:cl46-48gb-x1-5600mhz-cl46-no",
-"1pc:206381":"model:case:4000d-frame-modular-rs-black-3",
+"1pc:206381":"model:case:4000d-frame-modular-rs-black-2",
 "1pc:206382":"model:case:4000d-frame-modular-rs-white-2",
 "1pc:206383":"model:case:4500x-frame-rs-white",
 "1pc:206384":"model:case:4500x-frame-link-lx-black",
@@ -1816,7 +1816,7 @@
 "1pc:213828":"model:motherboard:b850-gaming-max-plus-wifi-atx",
 "1pc:213829":"model:motherboard:evo-pro-s-wifi-x870e-atx",
 "1pc:213830":"model:motherboard:gaming-mag-max-wifi-x870e",
-"1pc:213831":"model:motherboard:mag-max-tomahawk-wifi-x870e",
+"1pc:213831":"model:motherboard:mag-max-tomahawk-wifi-x870e-atx",
 "1pc:213833":"model:gpu:16g-3x-5080-inspire-oc-rtx-8gb",
 "1pc:213835":"mpn:gpu:4711377301060",
 "1pc:213842":"model:storage:2230-lnmplay001t-play-rnnng-1000gb-nvme-m22230",
@@ -2374,7 +2374,7 @@
 "1pc:222414":"case:1pc:1pc-222414",
 "1pc:222415":"model:case:4000d-frame-mid-tower-white",
 "1pc:222416":"model:psu:650w-rm650e-rme-series-650w",
-"1pc:222418":"model:case:4000d-frame-modular-rs-black-2",
+"1pc:222418":"model:case:4000d-frame-modular-rs-black",
 "1pc:222419":"model:case:4000d-frame-modular-rs-white",
 "1pc:222421":"model:case_fan:120mm-3-argb-pcs-pwm-r-rs120-120mm-3-rgb-black",
 "1pc:222422":"model:case_fan:120mm-3-argb-pcs-pwm-r-rs120-120mm-3-rgb-white",
@@ -2447,7 +2447,7 @@
 "1pc:222840":"model:memory:2-cmp32gx5m2b6400c32-32gb-cl32-rgb-black",
 "1pc:222843":"model:storage:c715-cras-512gb-nvme",
 "1pc:222848":"model:storage:c715-cras-1000gb-nvme",
-"1pc:222849":"model:storage:mz-v9v1t0bw-1000gb",
+"1pc:222849":"model:storage:0-4-990-1000gb-pciegen40-m22280",
 "1pc:222852":"model:case:0-0-10236-761345",
 "1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "1pc:222854":"model:case:801",
@@ -2580,9 +2580,9 @@
 "1pc:223695":"model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb",
 "1pc:223696":"model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx",
 "1pc:223697":"model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx",
-"1pc:223712":"model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-white",
-"1pc:223713":"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-white",
-"1pc:223714":"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-grey",
+"1pc:223712":"model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-x1-white",
+"1pc:223713":"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
+"1pc:223714":"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
 "1pc:223715":"model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
@@ -3052,7 +3052,7 @@
 "ivory:131388":"model:case_fan:9051054-co-ww-120mm-3-rgb-white",
 "ivory:131511":"model:gpu:16gb-2000-4xmini-ada-dp-ecc-gddr6-generation-rtx-16gb",
 "ivory:131649":"model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb",
-"ivory:131664":"mpn:storage:hdwt840uzsva",
+"ivory:131664":"model:storage:4tb-hdd-hdwt840uzsva-s300-smr-surveillance-4000gb-sata",
 "ivory:131889":"mpn:storage:sfyr2s4t0",
 "ivory:131943":"model:gpu:5060-8gb-edge-gaming-geforce-rtx-ti-twin-8gb",
 "ivory:131955":"model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb",
@@ -3494,7 +3494,7 @@
 "ivory:170248":"mpn:gpu:sb580g12g",
 "ivory:171049":"model:storage:2-480gb-e100-gen4-m-nvme-pcie-ssd-480gb-pciegen4x4-m22280",
 "ivory:171628":"mpn:case_fan:12rslin1w3b",
-"ivory:171700":"model:storage:mz-v9v1t0bw-1000gb",
+"ivory:171700":"model:storage:0-4-990-1000gb-pciegen40-m22280",
 "ivory:172309":"model:storage:exceria-g3-2000gb-pciegen40-m22280",
 "ivory:172312":"model:storage:exceria-g4-1000gb-pciegen50-m22280",
 "ivory:172729":"model:storage:exceria-g3-2000gb-pciegen50-m22280",
@@ -3609,6 +3609,11 @@
 "ivory:180169":"model:memory:cl40-elite-ted516g4800c4001-16gb-x1-4800mhz-cl40-black",
 "ivory:180253":"model:gpu:32gb-5090-astral-gddr7-geforce-oc-rog-rtx-32gb",
 "ivory:180256":"model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+"ivory:180560":"model:storage:hdwt720uzsva-s300-2000gb",
+"ivory:180653":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-black",
+"ivory:180656":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-white",
+"ivory:180665":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-black",
+"ivory:180668":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-white",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
 "ivory:22070":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
 "ivory:22993":"mpn:storage:wd10purz",
@@ -6479,7 +6484,7 @@
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
 "plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
-"plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
+"plonter:MZ-V9V1T0BW":"model:storage:0-4-990-1000gb-pciegen40-m22280",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "plonter:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
@@ -7952,7 +7957,7 @@
 "tms:CC-9011308-WW":"model:case:5000d-frame-rs-white",
 "tms:CC-9011309-WW":"model:case:5000d-frame-rs-black-2",
 "tms:CC-9011310-WW":"model:case:5000d-frame-rs-white-2",
-"tms:CC-9011312-WW":"model:case:4000d-frame-modular-rs-black-3",
+"tms:CC-9011312-WW":"model:case:4000d-frame-modular-rs-black-2",
 "tms:CC-9011313-WW":"model:case:4000d-frame-modular-rs-white-2",
 "tms:CC-9011314-WW":"model:case:4500x-frame-rs-black",
 "tms:CC-9011315-WW":"model:case:4500x-frame-rs-white",
@@ -10299,6 +10304,7 @@
 "yahav:11832":"model:cpu:7500x3d",
 "yahav:11843":"mpn:accessories:tgc001r",
 "yahav:11847":"model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+"yahav:11853":"model:gpu:16gb-1xhdmi-3xdp-5060ti-gaming-gddr7-oc-prime-rtx-16gb",
 "yahav:2001":"mpn:accessories:bxatxsbc",
 "yahav:289":"model:gpu:1030-2g-2gl-d4-gt-gv-low-n1030d4-profile-2gb",
 "yahav:3279":"model:case_fan:120mm-1800rpm-led-red-sickleflow-120mm-rgb-red",
@@ -11915,7 +11921,7 @@
 "aio"
 ],
 "model:aio:360-aio-icue-ii-link-rx-titan-360mm-black":[
-"Corsair Titan II RX Black 360mm ARGB",
+"Corsair Titan II RX 360mm ARGB Black",
 "aio"
 ],
 "model:aio:360-aio-icue-ii-link-rx-titan-360mm-white":[
@@ -13507,14 +13513,10 @@
 "case"
 ],
 "model:case:4000d-frame-modular-rs-black":[
-"Corsair Frame 4000D RS ARGB Black (CC-9011296-WW)",
-"case"
-],
-"model:case:4000d-frame-modular-rs-black-2":[
 "Corsair Frame 4000D RS ARGB Black",
 "case"
 ],
-"model:case:4000d-frame-modular-rs-black-3":[
+"model:case:4000d-frame-modular-rs-black-2":[
 "Corsair Frame 4000D RS Modular Black",
 "case"
 ],
@@ -13951,7 +13953,7 @@
 "case"
 ],
 "model:case:7000d-airflow-atx-black-case-full-pc-tower-black":[
-"Corsair 7000D Airflow Black (CC-9011218-WW)",
+"Corsair 7000D Airflow Black",
 "case"
 ],
 "model:case:7000d-airflow-full-icue-series-tower-black":[
@@ -20050,6 +20052,10 @@
 "Gigabyte Eagle GeForce RTX 5060 Ti 16GB (N506TEAGLEOCICE16GD)",
 "gpu"
 ],
+"model:gpu:16gb-1xhdmi-3xdp-5060ti-gaming-gddr7-oc-prime-rtx-16gb":[
+"ASUS Prime GeForce RTX 5060 Ti 16GB",
+"gpu"
+],
 "model:gpu:16gb-1xhdmi-3xdp-5070ti-epic-fan-gddr7-gpu-overclocked-rgb-rtx-triple-x-16gb":[
 "PNY GeForce RTX 5070 Ti 16GB (VCG5070T16TFXXPB1-O)",
 "gpu"
@@ -20979,7 +20985,7 @@
 "gpu"
 ],
 "model:gpu:9070-rx-swift-xt-16gb":[
-"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3W9)",
+"XFX Swift Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:90yv0m1g-gaming-m0na00-o12g-rtx5070-t1-12gb":[
@@ -21806,11 +21812,11 @@
 "Corsair DDR5 32GB",
 "memory"
 ],
-"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-grey":[
+"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey":[
 "Corsair VENGEANCE DDR5 32 GB (CMK32GX5M2D5600Z40)",
 "memory"
 ],
-"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-white":[
+"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white":[
 "Corsair VENGEANCE DDR5 32 GB (CMK32GX5M2D5600Z40W)",
 "memory"
 ],
@@ -23118,7 +23124,7 @@
 "Corsair Vengeance RGB 16GB DDR5 (1x16GB) 6000MHz CL38",
 "memory"
 ],
-"model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-white":[
+"model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-x1-white":[
 "Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40",
 "memory"
 ],
@@ -23819,7 +23825,7 @@
 "motherboard"
 ],
 "model:motherboard:a-b760m-csm-prime-microatx":[
-"ASUS Prime B760M-A-CSM (90MB1EK0-M0EAYC)",
+"ASUS Prime B760M-A-CSM",
 "motherboard"
 ],
 "model:motherboard:a-b760m-csm-prime-microatx-2":[
@@ -25327,7 +25333,7 @@
 "motherboard"
 ],
 "model:motherboard:b850m-gaming-wifi6e-microatx":[
-"MSI B850M Gaming Plus WIFI6E",
+"MSI B850M Gaming Plus WIFI6",
 "motherboard"
 ],
 "model:motherboard:b850m-gaming-wifi6e-x-microatx":[
@@ -26006,8 +26012,8 @@
 "Supermicro WRX80 MB M12SWA-TF",
 "motherboard"
 ],
-"model:motherboard:mag-max-tomahawk-wifi-x870e":[
-"MSI X870E MAG Tomahawk MAX WiFi",
+"model:motherboard:mag-max-tomahawk-wifi-x870e-atx":[
+"MSI X870E MAG Tomahawk MAX WIFI7",
 "motherboard"
 ],
 "model:motherboard:mag-tomahawk-wifi-x870e-atx":[
@@ -27682,6 +27688,10 @@
 "Samsung 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
+"model:storage:0-4-990-1000gb-pciegen40-m22280":[
+"SSD SAMSUNG MZ",
+"storage"
+],
 "model:storage:0-4-990-evo-1000gb-pcie4-m22280":[
 "Samsung EVO Plus 1TB NVMe Gen4 M.2-2280",
 "storage"
@@ -28474,8 +28484,8 @@
 "SanDisk Optimus GX PRO 4TB NVMe M.2-2280",
 "storage"
 ],
-"model:storage:4tb-hdd-hdwt840uzsva-s300-smr-surveillance-4000gb":[
-"Toshiba S300 Surveillance SMR HDWT840UZSVA 4TB 3.5\" Hdd",
+"model:storage:4tb-hdd-hdwt840uzsva-s300-smr-surveillance-4000gb-sata":[
+"Toshiba HDWT840UZSVA 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:4tb-purple-4000gb":[
@@ -28946,8 +28956,12 @@
 "Western Digital WD Green WDS500G5G0A III 500GB SATA SSD 2.5-inch",
 "storage"
 ],
+"model:storage:hdwt720uzsva-s300-2000gb":[
+"Toshiba HDWT720UZSVA 2TB",
+"storage"
+],
 "model:storage:hdwt860uzsva-s300-6000gb-sata":[
-"Toshiba HDWT860UZSVA 6TB 3.5\"",
+"Toshiba HDWT860UZSVA 6TB",
 "storage"
 ],
 "model:storage:iii-sata-vi550-2000gb-sata-25":[
@@ -29028,10 +29042,6 @@
 ],
 "model:storage:mp700-pro-2000gb-nvme-m22280":[
 "Corsair MP700 PRO 2TB NVMe M.2-2280",
-"storage"
-],
-"model:storage:mz-v9v1t0bw-1000gb":[
-"Samsung MZ-V9V1T0BW 1TB M.2-2280 Ssd",
 "storage"
 ],
 "model:storage:n300-pro-14000gb-sata-35":[
