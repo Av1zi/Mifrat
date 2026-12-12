@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:14:38.937920+00:00",
+  "generated_at": "2026-12-12T20:50:43.416060+00:00",
   "gaps": [
     {
       "category": "case",
@@ -374,16 +374,6 @@
     {
       "category": "motherboard",
       "label": "DISPLAY PORT",
-      "count": 15,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "wifi + BT",
       "count": 15,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
@@ -849,6 +839,16 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "wifi + BT",
+      "count": 12,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:a520m-pro-s-microatx",
+        "model:motherboard:b-b650m-pro-microatx"
       ]
     },
     {
@@ -5208,15 +5208,6 @@
     },
     {
       "category": "motherboard",
-      "label": "News & Updates",
-      "count": 2,
-      "products": [
-        "model:motherboard:b550m-k-prime-microatx",
-        "model:motherboard:b760m-btf-gaming-tuf-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "Graphics",
       "count": 2,
       "products": [
@@ -7360,7 +7351,7 @@
       "label": "קצב רענון",
       "count": 1,
       "products": [
-        "model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46-no"
+        "model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46"
       ]
     },
     {
@@ -8481,6 +8472,14 @@
       "count": 1,
       "products": [
         "model:motherboard:b550-gaming-mpg-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "News & Updates",
+      "count": 1,
+      "products": [
+        "model:motherboard:b550m-k-prime-microatx"
       ]
     },
     {

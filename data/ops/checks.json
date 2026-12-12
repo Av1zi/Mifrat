@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T15:17:56+00:00",
+ "generated_at": "2026-12-12T20:53:31+00:00",
  "night": "2026-12-12",
  "suite": "publish",
  "escalate_nights": 3,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.3,
+   "seconds": 2.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.5,
+   "seconds": 3.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -111,7 +111,7 @@
    "title": "Identity reader fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -166,7 +166,7 @@
    "title": "KSP listing-tag mapper",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.8,
+   "seconds": 1.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.0,
+   "seconds": 3.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -243,7 +243,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -265,7 +265,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.7,
+   "seconds": 2.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.5,
+   "seconds": 8.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -364,7 +364,7 @@
    "title": "Spec invariants self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 1.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.2,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 18.0,
+   "seconds": 18.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -507,7 +507,7 @@
    "title": "Publish set coherence",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,10 +529,10 @@
    "title": "Spec golden fixtures",
    "status": "warn",
    "exit": 2,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": "2026-12-11T00:57:26+00:00",
    "nights": 2,
-   "detail": "[golden] warn: model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280\n[golden] pass (identity churn) — 85 assertions over 13 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280"
+   "detail": "...9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280\n[golden] note: 12 product(s) were re-keyed since the previous catalog\n  - model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-no -> model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black\n  - model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22-no -> model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22\n  - model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22-no -> model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22\n  - model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21-no -> model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21\n  - model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-no-dimm -> model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-dimm\n  - ... and 7 more\n[golden] pass (identity churn) — 85 assertions over 13 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280"
   },
   {
    "name": "identity",
@@ -540,10 +540,10 @@
    "title": "Identity-merge invariants",
    "status": "warn",
    "exit": 1,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": "2026-12-12T03:36:50+00:00",
    "nights": 1,
-   "detail": "  I1 products      1713 checked\n  I2 identities    3439 checked\n  I3 cpu products  208 checked\n  I4 products      1713 checked\n  I5 twin aliases  33 checked\n  I6 cpu products  208 checked\n  [fail] I2: cpu / 14600kf held by 2 products ['manual:cpu:1pc-199732-tms-c14600kft-yahav-8755', 'model:cpu:14600kf-tray']\n[fail] 1 identity invariant(s) broken"
+   "detail": "  I1 products      1713 checked\n  I2 identities    3437 checked\n  I3 cpu products  208 checked\n  I4 products      1713 checked\n  I5 twin aliases  33 checked\n  I6 cpu products  208 checked\n  [fail] I2: cpu / 14600kf held by 2 products ['manual:cpu:1pc-199732-tms-c14600kft-yahav-8755', 'model:cpu:14600kf-tray']\n[fail] 1 identity invariant(s) broken"
   },
   {
    "name": "categories",
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 12.4,
+   "seconds": 10.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,96 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 58.6,
+   "seconds": 23.0,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 4,
-   "detail": "...2])\n  [fail] override model:storage:750-series-400gb-pciex4-pciecard changes no output on model:storage:750-series-400gb-pciex4-pciecard (fields ['capacity_gb']: [400])\n  [fail] override model:case:dynamic-o11-v2-black changes no output on model:case:dynamic-o11-v2-black (fields ['drive_bays_35']: [2])\n  [fail] override model:case:m-o11-vision-black changes no output on model:case:m-o11-vision-black (fields ['type']: ['Mini Tower'])\n  [fail] override model:case_fan:f140-fan-retail-single-140mm-1-rgb-black changes no output on model:case_fan:f140-fan-retail-single-140mm-1-rgb-black (fields ['size_mm']: [140])\n  [fail] override model:case_fan:120mm-megacool-pack-single-120mm-1-black changes no output on model:case_fan:120mm-megacool-pack-single-120mm-1-black (fields ['color']: ['Black'])\n  [fail] override model:case:c5-curve-white changes no output on model:case:c5-curve-white (fields ['color']: ['White'])\n  [fail] override model:psu:a1000gl-mag-pcie5-white changes no output on model:psu:a1000gl-mag-pcie5-white (fields ['color']: ['White'])\n  [fail] blocked pairs naming a gone key: 11 > budget 8\n  [fail] qa_dismissed keys with no case: 15 > budget 10\n[check-ledgers] 198 failure(s)"
+   "detail": "...: review_only\n  [fail] override model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25 on model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25: form_factor: review_only\n  [fail] override model:storage:750-series-400gb-pciex4-pciecard on model:storage:750-series-400gb-pciex4-pciecard: capacity_gb: review_only\n  [fail] override model:storage:990-evo-4000gb-pcie4-m22280 on model:storage:990-evo-4000gb-pcie4-m22280: interface: review_only\n  [fail] override model:storage:990-evo-4000gb-pcie4-m22280 on model:storage:990-evo-4000gb-pcie4-m22280: pcie_gen: review_only\n  [fail] override model:storage:enterprise-exos-x-24000gb-sata-35 on model:storage:enterprise-exos-x-24000gb-sata-35: model: review_only\n  [fail] override model:storage:wd23purz-1000gb-sata on model:storage:wd23purz-2000gb-sata: capacity_gb: provenance_only\n  [fail] override sku:cpu:100000001476-tray on sku:cpu:100000001476-tray: integrated_graphics: review_only\n  [fail] override storage:msi:spatium-s270-480gb on storage:msi:spatium-s270-480gb: dimensions_mm: review_only\n  [fail] qa_dismissed keys with no case: 15 > budget 10\n[check-ledgers] 263 failure(s)",
+   "reasons": [
+    {
+     "reason": "Override fields · provenance only",
+     "count": 58,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "Override fields · review only",
+     "count": 198,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "Override fields · unverified catalog-wide effect",
+     "count": 190,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "Overrides deferred for a paused source",
+     "count": 8,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "Overrides deferred for a temporarily missing listing",
+     "count": 0,
+     "since": null,
+     "nights": 0
+    },
+    {
+     "reason": "Shadowed override routes",
+     "count": 2,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "Unreachable overrides",
+     "count": 4,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "blocked pairs naming a gone key",
+     "count": 8,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "cover files no listing uses",
+     "count": 413,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "detail ledger drift",
+     "count": 5,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "enrichment entries no listing reaches",
+     "count": 1619,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "image blocklist entries matching nothing",
+     "count": 1,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "manual products with no live listing",
+     "count": 5,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    },
+    {
+     "reason": "qa_dismissed keys with no case",
+     "count": 15,
+     "since": "2026-12-12T20:53:31+00:00",
+     "nights": 1
+    }
+   ]
   },
   {
    "name": "backtest",
@@ -606,7 +692,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.1,
+   "seconds": 4.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -617,7 +703,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -628,7 +714,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""

@@ -393,7 +393,7 @@
 "1pc:153087":"model:case_fan:120-fan-fusion-120mm-1-rgb-white",
 "1pc:153134":"model:memory:dominator-rgb-titanium-48gb-x2-7200mhz-cl36-rgb-black",
 "1pc:153135":"model:memory:3200-3rd-party-32gb-x1-3200mhz-black",
-"1pc:153136":"model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21-no",
+"1pc:153136":"model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21",
 "1pc:153840":"model:storage:990-heatsink-pro-1000gb-m2-m22280",
 "1pc:153841":"model:storage:990-pro-4000gb-m2-m22280",
 "1pc:153876":"model:aio:9060079-cooler-cooler-cpu-cw-elite-h150i-icue-liquid-rgb-white-ww-360mm-white",
@@ -679,7 +679,7 @@
 "1pc:171359":"model:aio:aura-gl360-v2-wh-360mm-white",
 "1pc:171360":"model:aio:360-chione-e4-wh-360mm-white",
 "1pc:171361":"model:aio:360-chione-e4-360mm",
-"1pc:171377":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46-no",
+"1pc:171377":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46",
 "1pc:171382":"model:gpu:3050-6gb-90yv0k60-dual-geforce-m0na00-oc-rtx-6gb",
 "1pc:171389":"model:motherboard:eagle-wifi7-x870-atx",
 "1pc:171390":"model:motherboard:gaming-wifi7-x-x870-atx",
@@ -1446,7 +1446,7 @@
 "1pc:206331":"model:case:011-case-dynamic-full-pc-tower-white",
 "1pc:206332":"model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w",
 "1pc:206333":"model:motherboard:b840m-eagle-wifi6-microatx",
-"1pc:206362":"model:memory:cl46-48gb-x1-5600mhz-cl46-no",
+"1pc:206362":"model:memory:cl46-48gb-x1-5600mhz-cl46",
 "1pc:206381":"model:case:4000d-frame-modular-rs-black-2",
 "1pc:206382":"model:case:4000d-frame-modular-rs-white-2",
 "1pc:206383":"model:case:4500x-frame-rs-white",
@@ -1640,7 +1640,7 @@
 "1pc:208482":"model:cpu:epyc9575f-tray",
 "1pc:208483":"sku:cpu:100000001476-tray",
 "1pc:208484":"model:cpu:epyc9655p-tray",
-"1pc:208486":"model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-no-dimm",
+"1pc:208486":"model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-dimm",
 "1pc:208502":"model:psu:1-atx3-modular-pg5-v2-850w",
 "1pc:208504":"model:gpu:1xhdmi-3xdp-5060-8gb-dual-fan-gddr7-geforce-oc-rtx-8gb",
 "1pc:208583":"model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25",
@@ -1673,9 +1673,9 @@
 "1pc:209158":"model:case:5400-air-argb-chamber-r-rs-triple-white",
 "1pc:209159":"model:memory:4x128gb-512gb-6000-cl38-ddr5-dimm-expo-oc-r-workstation-512gb-x4-6000mhz-cl38-dimm",
 "1pc:209160":"model:memory:dimm-oc-r-workstation-512gb-x4-5600mhz-cl38-dimm",
-"1pc:209161":"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-no-dimm",
+"1pc:209161":"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-dimm",
 "1pc:209162":"model:memory:3rd-5600-cl46-party-16gb-x1-5600mhz-cl46",
-"1pc:209163":"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-no-dimm",
+"1pc:209163":"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-dimm",
 "1pc:209188":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
 "1pc:209189":"model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black",
 "1pc:209190":"model:storage:0-5-mp700-pro-xt-1000gb-m2pcie-m22280",
@@ -2296,7 +2296,7 @@
 "1pc:221507":"model:motherboard:b550-eagle-wifi6e-x-atx",
 "1pc:221508":"model:motherboard:aorus-b550m-elite-wifi7-x-microatx",
 "1pc:221509":"model:motherboard:aorus-b550m-elite-x-microatx",
-"1pc:221510":"model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-no-dimm",
+"1pc:221510":"model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm",
 "1pc:221512":"model:motherboard:b550-gaming-x-atx",
 "1pc:221513":"model:storage:0-4-sn5100-wd-4000gb-nvme-m22280",
 "1pc:221514":"model:gpu:ai-gddr6-pro-r9700-radeon-32gb",
@@ -2791,7 +2791,7 @@
 "1pc:94247":"model:cooler_air:218pc-ma610p-map-masterair-r1-t6pn-170mm-120mm",
 "1pc:94248":"model:aio:coolermaster-liquid-mirror-ml360-tr4-360mm-black",
 "1pc:94249":"model:cooler_air:ma620p-masterair-170mm-120mm-black",
-"1pc:94252":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-no",
+"1pc:94252":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black",
 "1pc:94260":"model:psu:750v-afbag-mpy-750w-full",
 "1pc:94263":"mpn:psu:mpe8501afaagwo",
 "1pc:94881":"model:psu:80-850w-fully-gold-modular-pfc-psu-850w-full",
@@ -8321,9 +8321,9 @@
 "tms:D-413ASE":"model:case:4u-rackmount",
 "tms:D416G3200MI3RD":"model:memory:3200-3rd-party-16gb-x1-3200mhz-green",
 "tms:D432G3200SA3RD":"model:memory:3200-3rd-party-32gb-x1-3200mhz-black",
-"tms:D48G3200SA3RD":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-no",
+"tms:D48G3200SA3RD":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black",
 "tms:D516G5600MI3RD":"model:memory:3rd-5600-cl46-party-16gb-x1-5600mhz-cl46",
-"tms:D532G5600SA3RD":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46-no",
+"tms:D532G5600SA3RD":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46",
 "tms:DD-FAN402VX":"model:case_fan:0000-40x40x25mm-g99-mb40201vx-40mm-black",
 "tms:DD-FAN80151S3":"model:case_fan:0000-80x80x15mm-c99-ee80151s3-80mm-black",
 "tms:DEF-S2V-RGB-BKO-TGD":"model:case:bko-blackout-def-define-rgb-rgb-s2-s2v-tgd-vision-black",
@@ -8479,7 +8479,7 @@
 "tms:GAOSG432GB3200C16BDC":"model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-rgb-grey",
 "tms:GAP416GB3200C22SC":"model:memory:3200-cl22-pristine-16gb-x1-3200mhz-cl22-black",
 "tms:GAP48GB3200C22SC":"model:memory:3200-cl22-pristine-8gb-x1-3200mhz-cl22-black",
-"tms:GAP516GB5600C46SC":"model:memory:5600-cl46-pristine-v-16gb-x1-5600mhz-cl46-no",
+"tms:GAP516GB5600C46SC":"model:memory:5600-cl46-pristine-v-16gb-x1-5600mhz-cl46",
 "tms:GAQSG532GB6000C36CDC":"model:memory:amd-aquarius-diamond-rgb-32gb-x2-6000mhz-cl36-rgb-black-dimm",
 "tms:GASG532GB6000C36CDC":"model:memory:2x16gb-6000-cl36-spear-v-32gb-x2-6000mhz-cl36-grey",
 "tms:GAVG516GB5600C38ASC":"model:memory:5600-amd-cl38-orion-v-16gb-x1-5600mhz-cl38-black",
@@ -8783,7 +8783,7 @@
 "tms:HMA84GR7CJR4N-WMT8":"model:memory:2933-ecc-reg-32gb-x1-2933mhz",
 "tms:HMAG78DXNUB096N":"model:memory:3200-bulk-cl22-16gb-x1-3200mhz-cl22",
 "tms:HMCGY4MHBRB492N":"model:memory:6400-ecc-rdimm-48gb-x1-6400mhz",
-"tms:HMCGY8MGBUB252N":"model:memory:cl46-48gb-x1-5600mhz-cl46-no",
+"tms:HMCGY8MGBUB252N":"model:memory:cl46-48gb-x1-5600mhz-cl46",
 "tms:HMCT14AGERA645N":"model:memory:256gb-5600mhz-ddr5-dimm-ecc-reg-256gb-x1-5600mhz-dimm",
 "tms:HVN-CA-BF360-03":"model:case:360-bf-flow-white",
 "tms:HVN-CA-BF360-04":"model:case:360-bf-flow-black",
@@ -8836,7 +8836,7 @@
 "tms:KL-R1000FG":"model:psu:0-3-regulator-1000w",
 "tms:KL-R1200FG":"model:psu:0-3-regulator-1200w",
 "tms:KVR32N22S8-16":"mpn:memory:kvr32n22s816",
-"tms:KVR32N22S8-8WP":"model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-no-dimm",
+"tms:KVR32N22S8-8WP":"model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-dimm",
 "tms:KVR56U46BS8-16":"mpn:memory:kvr56u46bs816",
 "tms:LAN206RX":"model:case:206-case-lancool-black",
 "tms:LAN207DX":"model:case:207-digital-lancool-black",
@@ -8855,11 +8855,11 @@
 "tms:M321RAJA0MB0-CWM":"model:memory:5600hz-cl46-ecc-rdimm-reg-128gb-x1-5600mhz-cl46",
 "tms:M321RBGA0B40-CWK":"model:memory:3ds-4800-ecc-reg-256gb-x1-4800mhz",
 "tms:M321RYGA0BB0-CQK":"model:memory:4800-ecc-reg-96gb-x1-4800mhz",
-"tms:M323R4GA3PB0-CWM":"model:memory:5600-udimm-32gb-x1-5600mhz-no",
-"tms:M333R1GB4PB1-CCP":"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-no-dimm",
-"tms:M333R2GA3PB1-CCP":"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-no-dimm",
-"tms:M333R4GA3EB1-CCP":"model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-no-dimm",
-"tms:M378A1K43EB2-CWE":"model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21-no",
+"tms:M323R4GA3PB0-CWM":"model:memory:5600-udimm-32gb-x1-5600mhz",
+"tms:M333R1GB4PB1-CCP":"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-dimm",
+"tms:M333R2GA3PB1-CCP":"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-dimm",
+"tms:M333R4GA3EB1-CCP":"model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm",
+"tms:M378A1K43EB2-CWE":"model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21",
 "tms:M386AAG40AM3-CWE":"model:memory:3200-ecc-lrdimm-reg-128gb-x1-3200mhz",
 "tms:M386AAG40DM3-CWE":"model:memory:3200-cl22-ecc-lrdimm-reg-128gb-x1-3200mhz-cl22",
 "tms:M393A4G43AB3-CWE":"model:memory:3200-ecc-reg-32gb-x1-3200mhz",
@@ -8897,8 +8897,8 @@
 "tms:MCY-B5P2-KWGN-03":"model:case:5-masterbox-pro-black",
 "tms:MEGA1000":"mpn:psu:mega1000",
 "tms:MEGA850":"model:psu:1-atx3-fully-mega-modular-850w-full",
-"tms:MEM6289":"model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22-no",
-"tms:MEM6919":"model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22-no",
+"tms:MEM6289":"model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22",
+"tms:MEM6919":"model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22",
 "tms:MFL-B2DN-183PA-R1":"model:case_fan:1-3-3-argb-controller-halo-in-masterfan-mf120-pack-triple-120mm-3-rgb-black",
 "tms:MFW-B2DN-18NPA-S3":"model:case_fan:18npa-b2dn-fan-masterfan-mf120-mfw-s3-s3-120mm-rgb-black",
 "tms:MFX-B2D2-18NPA-R1":"model:case_fan:2-fan-masterfan-sf240r-120mm-2-rgb-black",
@@ -22469,15 +22469,15 @@
 "Samsung 128GB DDR4 (1x128GB) 3200MHz CL26",
 "memory"
 ],
-"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-no":[
+"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black":[
 "Samsung 8GB DDR4 (1x8GB) 3200MHz CL19",
 "memory"
 ],
-"model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22-no":[
+"model:memory:3200-3rd-cl22-k4a8g085wr-u16gb32-16gb-x1-3200mhz-cl22":[
 "Samsung 16GB DDR4 (1x16GB) 3200MHz CL22",
 "memory"
 ],
-"model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22-no":[
+"model:memory:3200-3rd-cl22-k4a8g085wr-u8gb32-8gb-x1-3200mhz-cl22":[
 "Samsung 8GB DDR4 (1x8GB) 3200MHz CL22",
 "memory"
 ],
@@ -22509,11 +22509,11 @@
 "Corsair Vengeance RGB 16GB DDR4 (1x16GB) 3200MHz CL16 (CMG16GX4M1E3200C16)",
 "memory"
 ],
-"model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21-no":[
+"model:memory:3200-cl21-udimm-8gb-x1-3200mhz-cl21":[
 "Samsung 8GB DDR4 (1x8GB) 3200MHz CL21",
 "memory"
 ],
-"model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-no-dimm":[
+"model:memory:3200-cl22-dimm-8gb-x1-3200mhz-cl22-dimm":[
 "Kingston 8GB DDR4 (1x8GB) 3200MHz CL22",
 "memory"
 ],
@@ -22649,7 +22649,7 @@
 "Samsung 256GB DDR5 (1x256GB) 4800MHz",
 "memory"
 ],
-"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46-no":[
+"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46":[
 "Samsung 32GB DDR5 (1x32GB) 5600MHz CL46",
 "memory"
 ],
@@ -22737,7 +22737,7 @@
 "Lexar 16GB DDR5 (1x16GB) 5600MHz CL46 (LD5S16G56C46ST-HGN)",
 "memory"
 ],
-"model:memory:5600-cl46-pristine-v-16gb-x1-5600mhz-cl46-no":[
+"model:memory:5600-cl46-pristine-v-16gb-x1-5600mhz-cl46":[
 "GeIL 16GB DDR5 (1x16GB) 5600MHz CL46",
 "memory"
 ],
@@ -22749,7 +22749,7 @@
 "Samsung 64GB DDR5 (1x64GB) 5600MHz",
 "memory"
 ],
-"model:memory:5600-udimm-32gb-x1-5600mhz-no":[
+"model:memory:5600-udimm-32gb-x1-5600mhz":[
 "Samsung 32GB DDR5 (1x32GB) 5600MHz (M323R4GA3PB0-CWM)",
 "memory"
 ],
@@ -22889,11 +22889,11 @@
 "Samsung 16GB DDR5 (1x16GB) 6400MHz CL52",
 "memory"
 ],
-"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-no-dimm":[
+"model:memory:6400-cl52-cudimm-16gb-x1-6400mhz-cl52-dimm":[
 "Samsung 16GB DDR5 (1x16GB) 6400MHz CL52 (M333R2GA3PB1-CCP)",
 "memory"
 ],
-"model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-no-dimm":[
+"model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm":[
 "Samsung 32GB DDR5 (1x32GB) 6400MHz CL52",
 "memory"
 ],
@@ -22901,7 +22901,7 @@
 "Crucial 64GB DDR5 (1x64GB) 6400MHz CL52",
 "memory"
 ],
-"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-no-dimm":[
+"model:memory:6400-cl52-cudimm-8gb-x1-6400mhz-cl52-dimm":[
 "Samsung 8GB DDR5 (1x8GB) 6400MHz CL52",
 "memory"
 ],
@@ -23105,7 +23105,7 @@
 "Team Group ELITE DDR5 4800MHz 16GB CL40",
 "memory"
 ],
-"model:memory:cl46-48gb-x1-5600mhz-cl46-no":[
+"model:memory:cl46-48gb-x1-5600mhz-cl46":[
 "SK Hynix 48GB DDR5 (1x48GB) 5600MHz CL46",
 "memory"
 ],
