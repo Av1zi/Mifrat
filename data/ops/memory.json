@@ -29,8 +29,8 @@
 "1pc:104189":"model:case:0-1-761345-80034-cube-dark-black",
 "1pc:104191":"model:psu:0-0-3-5-850w-active-atx-full-gold-modular-ne850gm-neoeco-pcie-pfc-ready-850w-full-black",
 "1pc:104416":"other:1pc:1pc-104416",
-"1pc:104613":"mpn:memory:ad4u32008g22sgn",
-"1pc:104614":"mpn:memory:ad4s320016g22sgn",
+"1pc:104613":"model:memory:3200-dimm-u-8gb-3200mhz-dimm",
+"1pc:104614":"model:memory:1024x16-3200-ad4s320016g22-dimm-sgn-so-16gb-3200mhz-black-sodimm",
 "1pc:104615":"model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-sodimm",
 "1pc:104616":"model:memory:ad4u320032g22-dimm-sgn-u-32gb-dimm",
 "1pc:104846":"model:cpu:10105f",
@@ -461,7 +461,7 @@
 "1pc:158410":"model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
 "1pc:158414":"model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm",
 "1pc:158416":"model:memory:ad5u560032g-dimm-s-u-32gb-5600mhz-dimm",
-"1pc:158417":"mpn:memory:ad5s560016gs",
+"1pc:158417":"model:memory:16gb-5600mhz-ddr5-dimm-so-16gb-5600mhz-sodimm",
 "1pc:158418":"model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-sodimm",
 "1pc:158549":"model:cooler_air:622-halo-hyper-160mm-120mm-black",
 "1pc:158562":"model:cooler_air:1700-coolermaster-i70c-lga-70mm-120mm",
@@ -21513,6 +21513,10 @@
 "Kingston 32GB DDR4 (1x32GB) 3200MT/s CL22",
 "memory"
 ],
+"model:memory:1024x16-3200-ad4s320016g22-dimm-sgn-so-16gb-3200mhz-black-sodimm":[
+"ADATA 16GB DDR4 (1x16GB) 3200MHz (AD4S320016G22-SGN)",
+"memory"
+],
 "model:memory:16-kf432c16bb-16gb-x1-3200mhz-cl16-dimm":[
 "Kingston Fury Beast DDR4 16GB (1x16GB) 3200MHz CL16",
 "memory"
@@ -21655,6 +21659,10 @@
 ],
 "model:memory:16gb-3600mhz-ddr4-delta-force-t-tf4d416g3600hc18j01-16gb-3600mhz-cl18-rgb-white":[
 "TeamGroup T-Force Delta RGB DDR4 16GB (1x16GB) 3600MHz CL18 (TF4D416G3600HC18J01)",
+"memory"
+],
+"model:memory:16gb-5600mhz-ddr5-dimm-so-16gb-5600mhz-sodimm":[
+"ADATA 16GB DDR5 5600MHz",
 "memory"
 ],
 "model:memory:16gb-5600mhz-ddr5-sodimm-16gb-x1-5600mhz-cl46-sodimm":[
@@ -22537,6 +22545,10 @@
 "Crucial 16GB DDR4 (1x16GB) 3200MHz CL22 (CT16G4SFRA32A)",
 "memory"
 ],
+"model:memory:3200-dimm-u-8gb-3200mhz-dimm":[
+"ADATA 8GB DDR4 3200MHz (AD4U32008G22-SGN)",
+"memory"
+],
 "model:memory:3200-ecc-lrdimm-reg-128gb-x1-3200mhz":[
 "Samsung 128GB DDR4 (1x128GB) 3200MHz",
 "memory"
@@ -22958,11 +22970,11 @@
 "memory"
 ],
 "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-sodimm":[
-"ADATA 8GB DDR4 3200MHz",
+"ADATA 8GB DDR4 3200MHz (AD4S32008G22-SGN)",
 "memory"
 ],
 "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-dimm":[
-"ADATA 16GB DDR4 (1x16GB) 3200MHz",
+"ADATA 16GB DDR4 (1x16GB) 3200MHz (AD4U320016G22-SGN)",
 "memory"
 ],
 "model:memory:ad4u3200316g22-premier-sgn-16gb-x1-cl22-green-dimm":[
@@ -32979,14 +32991,6 @@
 ],
 "mpn:memory:ad4u2666j4g19r":[
 "ADATA AD4U2666J4G19-R DDR4 4GB (1x4GB) 2666MHz",
-"memory"
-],
-"mpn:memory:ad4u32008g22sgn":[
-"ADATA 8GB DDR4 3200MHz",
-"memory"
-],
-"mpn:memory:ad5s560016gs":[
-"ADATA 16GB DDR5 5600MHz",
 "memory"
 ],
 "mpn:memory:ad5s560016gsx2":[
