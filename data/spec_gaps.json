@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T20:50:43.416060+00:00",
+  "generated_at": "2026-12-12T21:43:30.978209+00:00",
   "gaps": [
     {
       "category": "case",
@@ -462,16 +462,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "יבואן",
-      "count": 14,
-      "products": [
-        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
-        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
-        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "כרטיס גרפי",
       "count": 14,
@@ -609,6 +599,16 @@
         "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
         "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
         "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "יבואן",
+      "count": 13,
+      "products": [
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
+        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white"
       ]
     },
     {
@@ -1183,16 +1183,6 @@
     },
     {
       "category": "memory",
-      "label": "זמן השהיה (CL)",
-      "count": 9,
-      "products": [
-        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
-        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
-        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "תצורת מודול",
       "count": 9,
       "products": [
@@ -1384,6 +1374,16 @@
     {
       "category": "memory",
       "label": "תמיכה ב-ECC",
+      "count": 8,
+      "products": [
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
+        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "זמן השהיה (CL)",
       "count": 8,
       "products": [
         "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
