@@ -144,6 +144,28 @@
   },
   {
     "score": 90,
+    "category": "cpu",
+    "brand": "Intel",
+    "listing_a": "1pc:152183",
+    "listing_b": "1pc:199732",
+    "title_a": "מעבד Intel Core i5 14600KF / 1700 Tray",
+    "title_b": "מעבד Intel Core i5 14600KF / 1700 Tray",
+    "match_text_a": "152183 Intel Core i5 14600KF / 1700 Tray",
+    "match_text_b": "CM8071504821014S RN42 Intel Core i5 14600KF / 1700 Tray"
+  },
+  {
+    "score": 90,
+    "category": "cpu",
+    "brand": "Intel",
+    "listing_a": "1pc:152183",
+    "listing_b": "tms:C14600KFT",
+    "title_a": "מעבד Intel Core i5 14600KF / 1700 Tray",
+    "title_b": "Intel Core i5 14600KF / 1700 Tray",
+    "match_text_a": "152183 Intel Core i5 14600KF / 1700 Tray",
+    "match_text_b": "C14600KFT Intel Core i5 14600KF / 1700 Tray"
+  },
+  {
+    "score": 90,
     "category": "storage",
     "brand": "Kingston",
     "listing_a": "ivory:107886",
@@ -1071,7 +1093,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3150,
+        "price": 3154,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1093,7 +1115,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2677,
+        "price": 2679,
         "alias_of": "1pc:216274"
       }
     ]
@@ -9714,7 +9736,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1008
+        "price": 1020
       },
       {
         "listing_key": "tms:49353",
@@ -9763,7 +9785,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2436
+        "price": 2466
       },
       {
         "listing_key": "tms:CT4000T705SSD5",

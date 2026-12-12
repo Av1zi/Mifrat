@@ -367,6 +367,7 @@
 "1pc:151970":"model:storage:lpx-mp600-pro-8000gb-m2pcie-m22280",
 "1pc:151973":"model:memory:0-2x32gb-3-5600-cl40-vengeance-xmp-64gb-x2-5600mhz-cl40-rgb-black",
 "1pc:152181":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+"1pc:152183":"model:cpu:14600kf-tray",
 "1pc:152184":"model:cpu:14700k",
 "1pc:152185":"model:cpu:corei714700k-tray",
 "1pc:152187":"model:cpu:corei714700kf-tray",
@@ -2683,7 +2684,7 @@
 "1pc:68407":"model:case:crystal-p120-black",
 "1pc:69063":"model:memory:0-2-2x32gb-3200-cl16-pro-vengeance-xmp-64gb-x2-3200mhz-cl16-rgb-black",
 "1pc:70280":"model:gpu:128bit-4g-gt730-4gb",
-"1pc:70612":"model:case:01-7-c-def7a-define-fd-black",
+"1pc:70612":"model:case:7-define-black",
 "1pc:73261":"model:case:h210-black",
 "1pc:73498":"model:case_fan:a6x25-fan-flx-nf-60mm-whitebrown",
 "1pc:73506":"model:case:nx300-white",
@@ -2738,7 +2739,7 @@
 "1pc:84134":"model:case:011-air-case-mid-tower-black",
 "1pc:84138":"model:case:chp-era-era-gold-itx-itx-tg-gold",
 "1pc:84139":"model:case:7-define-xl-black",
-"1pc:84387":"mpn:psu:gpp750gm",
+"1pc:84387":"model:psu:gpp750gm-750w",
 "1pc:84415":"mpn:memory:cmk16gx4m1z3600c18",
 "1pc:85162":"model:case:c700m-cosmos-black",
 "1pc:85166":"model:case:masterbox-mb511-black",
@@ -8382,7 +8383,7 @@
 "tms:FB12S-6-WH":"model:cooler_air:6-cooler-cpu-fb12s-155mm-120mm-white",
 "tms:FBL09A12M2CX":"model:case_fan:90mm-case-fan-oem-panasonic-pwm-vapochill-black",
 "tms:FC7-BK-1IN1":"model:case_fan:fan-fc7-120mm-rgb-black",
-"tms:FD-C-DEF7A-01":"model:case:01-7-c-def7a-define-fd-black",
+"tms:FD-C-DEF7A-01":"model:case:7-define-black",
 "tms:FD-C-DEF7C-01":"model:case:01-7-c-compact-def7c-define-fd-black",
 "tms:FD-C-DEF7C-04":"model:case:7-clear-compact-define-tg-tint-white",
 "tms:FD-C-DEF7X-01":"model:case:7-define-xl-black",
@@ -9574,7 +9575,7 @@
 "tms:TMXSAL1660830KWK":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black",
 "tms:TMXSAL1660830WWK":"model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
 "tms:TMXSAL1664832KWK":"model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black",
-"tms:TMXSAL1664832WWK":"mpn:memory:tmxsal1664832wwk",
+"tms:TMXSAL1664832WWK":"model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-white",
 "tms:TMXSAL8G60830KWK":"mpn:memory:tmxsal8g60830kwk",
 "tms:TRA5128G56Q438Q":"model:memory:dimm-oc-r-workstation-512gb-x4-5600mhz-cl38-dimm",
 "tms:TRA5128G60Q438Q":"model:memory:4x128gb-512gb-6000-cl38-ddr5-dimm-expo-oc-r-workstation-512gb-x4-6000mhz-cl38-dimm",
@@ -11305,7 +11306,7 @@
 "cpu"
 ],
 "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755":[
-"Intel Core i5 14600KF Tray",
+"Intel Core i5 14600KF Tray (CM8071504821014)",
 "cpu"
 ],
 "manual:cpu:1pc-32632-tms-g4400t":[
@@ -12684,10 +12685,6 @@
 "Fractal Design Define Compact FD-C-DEF7C-01 Black",
 "case"
 ],
-"model:case:01-7-c-def7a-define-fd-black":[
-"Fractal Design Define FD-C-DEF7A-01 Black",
-"case"
-],
 "model:case:01-black-c-compact-dark-fd-tg-tint-tor1c-torrent-black":[
 "Fractal Design Torrent Compact Dark",
 "case"
@@ -13942,6 +13939,10 @@
 ],
 "model:case:7-clear-compact-define-tg-tint-white":[
 "Fractal Design C DEF7C 04 Define White",
+"case"
+],
+"model:case:7-define-black":[
+"Fractal Design C DEF7A 01 Define Black",
 "case"
 ],
 "model:case:7-define-xl-black":[
@@ -18936,6 +18937,10 @@
 "Intel Core i5 14600KF Box",
 "cpu"
 ],
+"model:cpu:14600kf-tray":[
+"Intel Core i5 14600KF Tray (CM8071504821014)",
+"cpu"
+],
 "model:cpu:14700-tray":[
 "Intel Core i7 14700 Tray",
 "cpu"
@@ -20221,7 +20226,7 @@
 "gpu"
 ],
 "model:gpu:1xhdmi-3xdp-5070-gddr7-oc-prime-rtx-12gb":[
-"ASUS Prime GeForce RTX 5070 12GB (PRIME-RTX5070-O12G)",
+"ASUS Prime GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:1xhdmi-3xdp-5080-gddr7-oc-prime-rtx-16gb":[
@@ -22121,7 +22126,11 @@
 "memory"
 ],
 "model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black":[
-"V-Color ARGB 32GB DDR5 (2x16GB) 6400MHz CL32",
+"V-Color ARGB 32GB DDR5 (2x16GB) 6400MHz CL32 (TMXSAL1664832KWK)",
+"memory"
+],
+"model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-white":[
+"V-Color ARGB 32GB DDR5 (2x16GB) 6400MHz CL32 (TMXSAL1664832WWK)",
 "memory"
 ],
 "model:memory:2x16gb-6800mt-cl34-m5-ripjaws-s-32gb-x2-6800mhz-cl34-rgb-white-dimm":[
@@ -27468,6 +27477,10 @@
 "Gigabyte GP-P750BS 750W",
 "psu"
 ],
+"model:psu:gpp750gm-750w":[
+"Gigabyte GPP750GM 750W 80 PLUS Gold Black",
+"psu"
+],
 "model:psu:hx1000i-shift-1000w-full-black":[
 "Corsair HX1000i SHIFT 1000W Platinum ATX 14cm",
 "psu"
@@ -28369,7 +28382,7 @@
 "storage"
 ],
 "model:storage:24tb-512mb-7200rpm-barracuda-hdd-sata3-24000gb-sata-35":[
-"Seagate III 7200RPM 512MB 24TB 3.5\" Hdd",
+"Seagate 512MB 7200RPM Barracuda 24TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:250g-g28-sdssda-250gb-sata-25":[
@@ -34558,10 +34571,6 @@
 ],
 "mpn:memory:tmxfl6464832kwk":[
 "V-Color ARGB 128GB DDR5 (2x64GB) 6400MHz CL32",
-"memory"
-],
-"mpn:memory:tmxsal1664832wwk":[
-"V-Color RGB 32GB DDR5 (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "mpn:memory:tmxsal8g60830kwk":[
