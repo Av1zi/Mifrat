@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T01:51:58.031508+00:00",
+  "generated_at": "2026-12-12T02:08:58.090745+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1484922,7 +1484922,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "76c7256534c38dbf55fd77077b39ad4c52b29580",
+  "source_revision": "7914f3539375733c449d436d13c31246f1c4de6a",
   "qa_open_product_fields": [
     [
       "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black",
@@ -1487613,7 +1487613,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-11T13:15:25.940092+00:00",
+      "previous_generated_at": "2026-12-12T01:51:58.031508+00:00",
       "families": [
         {
           "category": "case",
@@ -1487693,46 +1487693,6 @@
             "recurring": 8.4,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "boost_clock_mhz",
-          "applicable": 250,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "color",
-          "applicable": 250,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.0
           }
         },
         {
@@ -1487833,26 +1487793,6 @@
             "recurring": 2.65,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "color",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
           }
         },
         {
