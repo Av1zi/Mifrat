@@ -375,11 +375,36 @@ def self_test() -> int:
     finally:
         raw.close()
 
+    # 13. A published regular partial resets misses and cannot certify a crawl.
+    raw = Raw()
+    try:
+        key = "tms:returning"
+        for hours, skus in ((0, [*big, "returning"]), (24, big), (60, big), (96, big),
+                            (120, [*big, "returning"])):
+            at = T0 + timedelta(hours=hours)
+            raw.write(at.date().isoformat(), "tms", _rows("tms", at, skus))
+        partial_at = T0 + timedelta(hours=48)
+        partial = _rows("tms", partial_at, ["\u200ereturning", "regional-only"])
+        partial[1]["channel"] = "eilat"
+        raw.write(partial_at.date().isoformat(), "tms_partial", partial)
+        at = T0 + timedelta(hours=60)
+        after_partial = _replay(raw, now=at)
+        check("13 partial resets misses without recording a complete crawl",
+              after_partial.listings[key].state == "missing" and after_partial.listings[key].misses == 1
+              and "tms:regional-only" not in after_partial.listings and len(after_partial.crawls) == 3)
+        gone = _replay(raw, now=T0 + timedelta(hours=96))
+        check("13 two post-sighting absences 36 hours apart confirm gone", gone.listings[key].state == "gone")
+        returned = _replay(raw, now=T0 + timedelta(hours=121))
+        check("13 newer snapshots do not affect older replay; a gone listing can return",
+              returned.listings[key].state == "active" and len(_types(returned, "returned")) == 1)
+    finally:
+        raw.close()
+
     for failure in failures:
         print(f"[ops-report] FAIL {failure}")
     if failures:
         return 1
-    print("[ops-report] self-test pass - 12 rule groups")
+    print("[ops-report] self-test pass - 13 rule groups")
     return 0
 
 

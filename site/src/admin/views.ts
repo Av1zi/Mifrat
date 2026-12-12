@@ -719,6 +719,7 @@ export function checksPanel(checks: OpsChecks | null): Html {
   }
   const open = checks.checks.filter((c) => c.status !== "pass");
   const passed = checks.checks.length - open.length;
+  const ledgerReasons = checks.checks.find((c) => c.name === "ledgers")?.reasons;
   return html`<section class="panel">
     <h2 class="panel__title">Publish checks <span class="count">${open.length}</span></h2>
     <p class="panel__lede">From the build of night ${checks.night}. Quality checks only warn: the site still publishes, and a warning open ${checks.escalate_nights}+ nights is pushed as urgent. Code and integrity checks block the publish. ${passed} of ${checks.checks.length} passed.</p>
@@ -730,6 +731,16 @@ export function checksPanel(checks: OpsChecks | null): Html {
             ${c.detail ? html`<pre class="finding__detail">${c.detail}</pre>` : ""}</div>
         </li>`)}</ul>`
       : html`<p class="allclear">Every check passed.</p>`}
+    ${ledgerReasons?.length ? html`<details>
+      <summary>Ledger findings by reason</summary>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th>Reason</th><th class="num">Count</th><th>Recorded since</th></tr></thead>
+        <tbody>${ledgerReasons.map((row) => html`<tr>
+          <td>${row.reason}</td><td class="num">${row.count ?? "Unverified"}</td>
+          <td class="nowrap">${row.since ? `${ilDateTime(row.since)} (${row.nights} nights)` : "–"}</td>
+        </tr>`)}</tbody>
+      </table></div>
+    </details>` : ""}
   </section>`;
 }
 

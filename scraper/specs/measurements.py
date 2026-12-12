@@ -1,8 +1,10 @@
-"""Extract explicitly labelled CPU and memory metrics from vendor cells."""
+"""Extract explicitly labelled measurements from vendor cells."""
 
 from __future__ import annotations
 
 import re
+from decimal import Decimal
+from itertools import pairwise
 
 _CORE = r"(?:performance|efficient|efficiency)(?:[ -]+cores?)?|[pe][ -]cores?"
 _SCOPE = re.compile(r"\b(?P<core>" + _CORE + r")\b", re.I)
@@ -19,6 +21,87 @@ _PROFILE = re.compile(r"\b(?:XMP|EXPO|tested|rated|JEDEC|SPD)\b", re.I)
 _RATED = {"xmp", "expo", "tested", "rated"}
 _PROFILE_RATE = re.compile(r"(?<![\d.])(\d{3,5})\s*(?:MT/s|MHz)\b|\bDDR[345]-(\d{3,5})\b", re.I)
 _PROFILE_VOLTAGE = re.compile(r"(?<![\d.])(\d[.,]\d+)\s*V\b", re.I)
+
+_GPU_AXES = {"l": "length", "length": "length", "אורך": "length",
+             "w": "width", "width": "width", "רוחב": "width",
+             "h": "height", "height": "height", "גובה": "height",
+             "d": "depth", "depth": "depth", "עומק": "depth",
+             "thickness": "thickness", "עובי": "thickness"}
+_GPU_AXIS = r"(?P<label>" + "|".join(_GPU_AXES) + r")\b"
+_GPU_NUMBER = r"(?P<number>\d{1,4}(?:[.,]\d{1,4})?)"
+_GPU_UNIT = r'''(?P<unit>mm\b|cm\b|inch(?:es)?\b|in\b|[מס]["״]?מ\b|["”″])'''
+_GPU_PREFIX = re.compile(r"\b" + _GPU_AXIS + r"\s*[:=]\s*" + _GPU_NUMBER
+                         + r"(?:\s*" + _GPU_UNIT + r")?(?!\w|[.,]\d)", re.IGNORECASE)
+_GPU_POSTFIX = re.compile(r"(?<![\w.,+-])" + _GPU_NUMBER + r"\s*" + _GPU_UNIT
+                          + r"\s*=?\s*" + _GPU_AXIS + r"(?!\s*[:=])", re.IGNORECASE)
+_GPU_LENGTH_ROW = re.compile(r"\s*" + _GPU_NUMBER + r"(?:\s*" + _GPU_UNIT + r")?\s*", re.IGNORECASE)
+_GPU_LABEL_UNIT = re.compile(r"(?:[\s_(])" + _GPU_UNIT + r"(?=$|[\s)])", re.IGNORECASE)
+_GPU_OBJECT = re.compile(
+    r"\b(?P<object>board|card|pcb|bracket|packaging|package|box|cooler|heatsink|cable)\b"
+    r"\s*(?:(?:(?:dimensions?|size)\s*)?[:=]\s*|"
+    r"(?=\b(?:length|width|height|depth|thickness)\s*[:=]))", re.IGNORECASE)
+_GPU_CONFIGURATION = re.compile(r"\b(?:with(?:out)?|incl(?:uding)?\.?|excl(?:uding)?\.?)\s+"
+                                r"(?:the\s+)?(?:bracket|cooler|heatsink)\b", re.IGNORECASE)
+
+
+def _gpu_unit(unit: str) -> tuple[str, Decimal]:
+    normalized = unit.casefold()
+    if normalized == "mm" or normalized.startswith("מ"):
+        return "mm", Decimal(1)
+    if normalized == "cm" or normalized.startswith("ס"):
+        return "cm", Decimal(10)
+    return "in", Decimal("25.4")
+
+
+def gpu_dimension_axes(value: str, *, length_label: str | None = None) -> list[dict]:
+    """Read dimension observations with explicit axes and each measurement's scope.
+
+    TMS and 1PC put a shared suffix on complete labelled cells such as
+    ``L=170 W=69 H=40mm``. In that shape the suffix supplies units, and only
+    the labels supply axes. Unmarked vectors and W/H/D rows convey no length.
+    """
+    axes: list[dict] = []
+
+    def add(match, axis, label, raw_unit, part, configuration):
+        unit, scale = _gpu_unit(raw_unit) if raw_unit else (None, None)
+        number = Decimal(match["number"].replace(",", "."))
+        length_mm = number * scale if scale is not None else None
+        axes.append({"axis": axis, "axis_label": label,
+                     "object": part, "configuration": configuration,
+                     "raw": match[0].strip(), "magnitude": str(number), "unit": unit,
+                     "printed_unit": match["unit"],
+                     "mm": float(length_mm) if length_mm is not None else None})
+
+    if length_label and (scalar := _GPU_LENGTH_ROW.fullmatch(value)):
+        label_unit = _GPU_LABEL_UNIT.search(length_label)
+        unit = scalar["unit"] or (label_unit["unit"] if label_unit else None)
+        if not label_unit or not scalar["unit"] or _gpu_unit(label_unit["unit"]) == _gpu_unit(scalar["unit"]):
+            add(scalar, "length", length_label, unit, "card", None)
+        return axes
+
+    markers = list(_GPU_OBJECT.finditer(value))
+    scopes = [("card", 0, markers[0].start() if markers else len(value))]
+    scopes.extend((marker["object"].casefold(), marker.end(),
+                   markers[index + 1].start() if index + 1 < len(markers) else len(value))
+                  for index, marker in enumerate(markers))
+    for part, start, end in scopes:
+        for portion in re.split(r"[|;•\n]+", value[start:end]):
+            configuration = _GPU_CONFIGURATION.search(portion)
+            condition = configuration[0] if configuration else None
+            prefix = list(_GPU_PREFIX.finditer(portion))
+            postfix = [match for match in _GPU_POSTFIX.finditer(portion)
+                       if not any(match.start() < item.end() and item.start() < match.end()
+                                  for item in prefix)]
+            shared_unit = None
+            if (len(prefix) > 1 and not postfix and prefix[-1]["unit"]
+                    and not any(match["unit"] for match in prefix[:-1])
+                    and all(re.fullmatch(r"[\s,x×]*", portion[left.end():right.start()])
+                            for left, right in pairwise(prefix))):
+                shared_unit = prefix[-1]["unit"]
+            for match in sorted(prefix + postfix, key=lambda row: row.start()):
+                label = match["label"]
+                add(match, _GPU_AXES[label.casefold()], label, match["unit"] or shared_unit, part, condition)
+    return axes
 
 
 def _core_type(label: str) -> str:

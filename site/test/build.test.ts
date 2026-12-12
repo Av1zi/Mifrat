@@ -236,6 +236,14 @@ describe("picker filtering and implied filters", () => {
     expect(isProductCompatibleWithBuild(big, "case", parts)).toBe(true);
   });
 
+  it("uses the Sapphire card's 244 mm length for case clearance", () => {
+    const parts = { gpu: product("11350-04-20G", "Sapphire PULSE Radeon RX 9060 XT", { length_mm: 244 }) };
+    const tooShort = product("short", "Compact case", { max_gpu_length_mm: 200 });
+    const fitsExactly = product("exact", "Case", { max_gpu_length_mm: 244 });
+    expect(isProductCompatibleWithBuild(tooShort, "case", parts)).toBe(false);
+    expect(isProductCompatibleWithBuild(fitsExactly, "case", parts)).toBe(true);
+  });
+
   it("derives implied filter values from the build", () => {
     expect(impliedFilterValues("motherboard", { cpu: am5Cpu })).toEqual({
       socket: ["AM5"],

@@ -20,6 +20,9 @@ ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT = ROOT / "tmp/qa-replay.json"
 DECISIONS = ROOT / "data/matching/qa_dismissal_evidence.json"
 VERSION = 1
+IDENTITY_REVIEW_KINDS = frozenset({"identity_merge", "identity_review", "variant_conflict",
+                                    "packaging_conflict", "duplicate_vendor", "naming_conflict",
+                                    "split_candidate"})
 
 
 def read_json(path: Path, default):
@@ -159,6 +162,49 @@ def same_review(a: dict, b: dict) -> bool:
                ("values", "category", "metric", "listing_keys", "reviewed_scope", "published"))
 
 
+def identity_review_record(case: dict, catalog: dict, listings: dict | None = None) -> dict | None:
+    """Fingerprint the involved listings and their identity evidence, independent of prices and ids."""
+    from scraper.identity_review import _physical_axes
+
+    kind, category = case.get("kind"), case.get("category")
+    if kind not in IDENTITY_REVIEW_KINDS:
+        return None
+    if listings is None:
+        listings = {row["listing_key"]: row for row in catalog.get("listings", []) if row.get("listing_key")}
+    keys = sorted({offer["listing_key"] for offer in case.get("offers") or [] if offer.get("listing_key")})
+    if not keys or not all(key in listings for key in keys):
+        return None
+    members = []
+    for key in keys:
+        row = listings[key]
+        attrs = row.get("attributes") or {}
+        members.append({"key": key, "mpn": _canonical("part_numbers", row.get("mpn")),
+                        "model": _canonical("model", row.get("model") or attrs.get("model")),
+                        "model_code": _canonical("model", row.get("model_code")),
+                        "axes": _canonical(None, _physical_axes(category, row)),
+                        "listed_packaging": _canonical("packaging", attrs.get("packaging")),
+                        "packaging_basis": row.get("packaging_basis")})
+    facts = {"category": category, "kind": kind, "vendor": case.get("vendor") or "",
+             "relation": case.get("relation"), "packaging_basis": case.get("packaging_basis"),
+             "model_code": _canonical("model", case.get("model_code")),
+             "manufacturer_pn": _canonical("part_numbers", case.get("manufacturer_pn")),
+             "members": members}
+    return {"scope": "identity", "case_id": case_id(case), "listing_keys": keys,
+            "fingerprint": digest(facts), "facts": facts, "reviewed_at_build": catalog.get("generated_at"),
+            "source_revision": catalog.get("source_revision")}
+
+
+def settled_identity(cases: list[dict], catalog: dict, decisions: list[dict]) -> set[int]:
+    """Return object identities so two rows sharing a legacy case key can differ."""
+    fingerprints = {row.get("fingerprint") for row in decisions if row.get("scope") == "identity"}
+    if not fingerprints:
+        return set()
+    listings = {row["listing_key"]: row for row in catalog.get("listings", []) if row.get("listing_key")}
+    return {id(case) for case in cases
+            if (record := identity_review_record(case, catalog, listings)) is not None
+            and record["fingerprint"] in fingerprints}
+
+
 def reconcile(cases: list[dict], spec_report: dict, catalog: dict,
               decisions: list[dict]) -> dict:
     """Evaluate a versioned receipt against current, alias-resolved evidence."""
@@ -169,6 +215,11 @@ def reconcile(cases: list[dict], spec_report: dict, catalog: dict,
     products = {p["product_id"]: p for p in catalog["products"]}
     live_keys = {row["listing_key"] for row in catalog.get("listings", []) if row.get("listing_key")}
     aliases = catalog.get("pid_aliases") or {}
+    identity_closed = settled_identity(cases, catalog, decisions)
+    for case in cases:
+        if id(case) in identity_closed:
+            case["dismissed"] = True
+    decisions = [row for row in decisions if row.get("scope") != "identity"]
     evidence = evidence_by_field(spec_report) if decisions else {}
     history = []
     active = set()
@@ -261,12 +312,25 @@ def source_revision() -> str | None:
         return None
 
 
+def published_trend_baseline(previous: dict | None, revision: str | None) -> dict | None:
+    """A cover-triggered CI rebuild still measures trends from the last publish."""
+    if not (previous and revision and os.environ.get("GITHUB_ACTIONS") == "true"
+            and previous.get("source_revision") == revision):
+        return previous
+    try:
+        payload = subprocess.check_output(["git", "show", "HEAD:data/catalog.json"], cwd=ROOT,
+                                          stderr=subprocess.DEVNULL)
+        return json.loads(payload)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+
+
 def input_hashes() -> dict[str, str]:
     """Fingerprint snapshot/spec inputs, ledgers and previous output state before writes."""
     folders = ("raw", "detail_scraped", "extract", "matching", "mfr", "icecat",
                "pckombo", "pcpartdb", "specs", "xref", "site/history")
     data = ROOT / "data"
-    paths = [data / entry for entry in ("catalog.json", "ivory_cut_labels.json")]
+    paths = [data / entry for entry in ("catalog.json", "site/meta.json", "ivory_cut_labels.json")]
     paths += [path for folder in folders for path in (data / folder).rglob("*")
               if path.name.endswith((".json", ".jsonl", ".csv", ".csv.gz"))
               and not any(part.startswith(".") for part in path.relative_to(data).parts)]
@@ -276,17 +340,56 @@ def input_hashes() -> dict[str, str]:
         if path.is_file():
             with path.open("rb") as stream:
                 result[path.relative_to(ROOT).as_posix()] = hashlib.file_digest(stream, "sha256").hexdigest()
+    from scraper import pcpartdb
+    result["optional_reference_index"] = (_file_hash(pcpartdb.INDEX_PATH)
+                                           if pcpartdb.INDEX_PATH.is_file() else "absent")
+    for key in ("MIFRAT_NO_EXTRACT", "MIFRAT_NO_ICECAT"):
+        result[f"setting:{key}"] = str(bool(os.environ.get(key)))
     return result
 
 
+def _file_hash(path: Path) -> str:
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _overwritten_input(path: str) -> bool:
+    return path in {"data/catalog.json", "data/site/meta.json"} or path.startswith("data/site/history/")
+
+
 def artifact_matches(report: dict, catalog: dict) -> bool:
-    return bool(catalog.get("generated_at") and report.get("schema") == VERSION
+    return bool(isinstance(report, dict) and catalog.get("generated_at") and report.get("schema") == VERSION
                 and report.get("generated_at") == catalog.get("generated_at")
                 and report.get("source_revision") == catalog.get("source_revision")
                 and isinstance(report.get("qa"), dict))
 
 
-def write_artifact(catalog: dict, spec: dict, qa: dict, inputs: dict, write) -> None:
+def override_evidence(report: dict, catalog: dict, catalog_path: Path) -> tuple[dict | None, str | None]:
+    """Only compare effects from the actual build and unchanged evidence inputs."""
+    if not artifact_matches(report, catalog) or not catalog.get("source_revision"):
+        return None, "same-run replay missing or build revision/clock does not match"
+    replay = report.get("override_audit")
+    inputs = report.get("input_hashes")
+    if (not isinstance(replay, dict) or not isinstance(replay.get("products"), dict)
+            or not isinstance(inputs, dict) or "optional_reference_index" not in inputs
+            or "data/specs/overrides.json" not in inputs
+            or "data/site/meta.json" not in inputs):
+        return None, "replay lacks override effects or input fingerprints"
+    try:
+        if replay.get("catalog_sha256") != _file_hash(catalog_path):
+            return None, "catalog bytes differ from the audited output"
+        current = input_hashes()
+    except OSError as exc:
+        return None, f"cannot read replay input fingerprints ({exc.strerror or type(exc).__name__})"
+    changed = sorted(path for path in inputs.keys() | current.keys()
+                     if not _overwritten_input(path) and inputs.get(path) != current.get(path))
+    if changed:
+        return None, f"build input fingerprints differ ({', '.join(changed[:3])})"
+    return replay["products"], None
+
+
+def write_artifact(catalog: dict, spec: dict, qa: dict, inputs: dict, write, *,
+                   override_effects: dict | None = None, catalog_path: Path | None = None) -> None:
     previous = read_json(ARTIFACT, {})
     old_inputs = previous.get("input_hashes")
     changes = None
@@ -295,14 +398,15 @@ def write_artifact(catalog: dict, spec: dict, qa: dict, inputs: dict, write) -> 
                        if inputs.get(path) != old_inputs.get(path))
         changes = {
             "rules": [path for path in paths if path.startswith("scraper/")],
-            "previous_build_state": [path for path in paths if path == "data/catalog.json"
-                                     or path.startswith("data/site/history/")],
-            "evidence": [path for path in paths if path.startswith("data/")
-                         and path != "data/catalog.json" and not path.startswith("data/site/history/")],
+            "previous_build_state": [path for path in paths if _overwritten_input(path)],
+            "evidence": [path for path in paths if not path.startswith("scraper/")
+                         and not _overwritten_input(path)],
         }
     write(ARTIFACT, {
         "schema": VERSION, "generated_at": catalog["generated_at"],
         "source_revision": catalog["source_revision"], "input_hashes": inputs,
         "previous_generated_at": previous.get("generated_at"), "input_changes": changes,
         "qa": qa, "spec_report": spec,
+        **({"override_audit": {"catalog_sha256": _file_hash(catalog_path), "products": override_effects}}
+           if override_effects is not None and catalog_path is not None else {}),
     })

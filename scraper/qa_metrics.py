@@ -70,7 +70,8 @@ def _audit(catalog: dict, qa: dict, entries: dict) -> tuple[dict, list]:
 
 
 def add_metrics(qa: dict, catalog: dict, previous: dict | None,
-                spec_report: dict, *, audits: dict | None = None) -> None:
+                spec_report: dict, *, audits: dict | None = None,
+                override_effects: dict | None = None) -> None:
     """Persist the minimum previous state needed for reproducible trend counts."""
     previous = previous or {}
     summary = qa["summary"]
@@ -132,6 +133,8 @@ def add_metrics(qa: dict, catalog: dict, previous: dict | None,
                                                        if value is not None and applicable else None
                                                        for state, value in counts.items()}})
     summary["trends"] = {"previous_generated_at": previous.get("generated_at"), "families": families}
+    if override_effects is not None:
+        _decision_changes(qa, catalog, previous, spec_report, override_effects)
     summary["confirmed_wrong_shipped"] = summary["audit"]["wrong_published"]
     audited_wrong = {r.get("review_id") for r in qa["audit_evidence"] if r["status"] == "incorrect_merge"}
     critical = [{"key": case["review_id"], "title": "Mixed product needs identity review",
@@ -144,3 +147,43 @@ def add_metrics(qa: dict, catalog: dict, previous: dict | None,
         critical.append({"key": "core-compatibility", "title": f"{gaps} products have a core compatibility gap",
                          "detail": "Required compatibility facts are unknown. See the private QA workbench."})
     summary["critical"] = critical
+
+
+def _decision_changes(qa: dict, catalog: dict, previous: dict, spec: dict, effects: dict) -> None:
+    """Track independent evidence changes even where a legacy disposition survives."""
+    contested = qa_reporting.evidence_by_field(spec)
+    closed = {(c["product_id"], c["field"]) for c in qa["cases"]
+              if c["kind"] == "spec_conflict" and qa_reporting.disposition(c) in {"dismissed", "fixed"}}
+    overrides = {(data["winner"]["key"], field): row for data in effects.values()
+                 for field, row in data["fields"].items()}
+    fields = closed | {(pid, field) for pid, effects_at_pid in effects.items()
+                       for field in effects_at_pid["fields"]}
+    products = {product["product_id"]: product for product in catalog["products"]}
+    index = {}
+    for pid, field in sorted(fields):
+        product = products[pid]
+        claims = [claim for claim in contested.get((pid, field), []) if claim.get("tier") != "override"]
+        key = (pid, field)
+        anchors = sorted({offer["listing_key"] for offer in product.get("offers", []) if offer.get("listing_key")})
+        index[key] = qa_reporting.digest([anchors, claims])
+    catalog["qa_closed_evidence"] = [[pid, field, hash_value] for (pid, field), hash_value in index.items()]
+    catalog["qa_override_assignments"] = [[key, field, qa_reporting.digest(row.get("entered"))]
+                                           for (key, field), row in sorted(overrides.items())]
+    aliases = catalog.get("pid_aliases") or {}
+    previous_groups = {}
+    for pid, field, fingerprint in previous.get("qa_closed_evidence", []):
+        previous_groups.setdefault((aliases.get(pid, pid), field), set()).add(fingerprint)
+    changed = [{"product_id": pid, "field": field, "category": products[pid]["category"]}
+               for (pid, field), fingerprint in index.items() if (pid, field) in previous_groups
+               and previous_groups[pid, field] != {fingerprint}]
+    prior_overrides = {(key, field): fingerprint for key, field, fingerprint
+                       in previous.get("qa_override_assignments", [])}
+    non_corrections = [{"override": key, "field": field, "effect": row["effect"]}
+                       for (key, field), row in overrides.items() if row["effect"] != "correction"
+                       and prior_overrides.get((key, field)) != qa_reporting.digest(row.get("entered"))]
+    qa["decision_changes"] = {
+        "changed_evidence": changed if "qa_closed_evidence" in previous else None,
+        "new_overrides_without_shipped_change": non_corrections if "qa_override_assignments" in previous else None,
+    }
+    qa["summary"]["decision_changes"] = {name: len(entries) if entries is not None else None
+                                          for name, entries in qa["decision_changes"].items()}

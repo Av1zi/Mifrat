@@ -13,8 +13,8 @@ any independent reviewers return evidence. Use an isolated checkout for rebuilds
 
 Count open workbench cases by kind/category and save `python scripts/report_identity_delta.py`
 before editing. The workbench reads the matching run's `tmp/qa-replay.json` and
-real pairs from `data/review_queue.json`; `data/site/qa.json` is a public sample.
-Rebuild in isolation for a full pass; label any sample-only result. Use the actual
+real pairs from `data/review_queue.json`. The public sample is read-only in the
+workbench. Rebuild in isolation for a full pass. Use the actual
 case id, product id and `offers[].key` to find original listings in `data/catalog.json`.
 
 ## Evidence standard
@@ -46,20 +46,24 @@ request/s under their [source rules](../../scraper/mfr/README.md). First block,
 
 ## Decisions by case kind
 
-Use `scraper.qa_tool.act` for validated ledger actions. Confirm the result after
-normalize; a successful write alone does not settle a case.
+Use `scraper.qa_tool.act` with the current case and edit token. Review the full
+`preview_set` response before applying a typed correction with its signature.
+Include the exact variant, label, unit, conditions, reason and source URL or
+`listing:<listing key>`. Scoped confirmations include an independent source URL
+and what it confirms. Check the result after normalize.
 
 | Case | Action when proved |
 |---|---|
 | `spec_conflict`, `core_gap` | `dismiss` the current case id if the kept answer is correct; otherwise `set` its `product_id`, `category`, `field` and typed `value`. Overrides must change the final answer. |
 | `identity_merge`, `split_candidate`, `variant_conflict`, `packaging_conflict` | Dismiss a correct grouping/distinction. For a wrong merge, `split` **one wrong pair** of listing keys at a time: the tool blocks every combination passed. For a proved merge outside the fuzzy queue, use a manual group only when the pass authorizes it. Respect existing manual groups and vetoes. |
 | `duplicate_vendor` | Dismiss a verified relisting, bundle or clearance twin; split only distinct physical SKUs. |
-| Fuzzy pair | Decide by **both listing keys**: `match` on verified common PN/EAN and axes; `not_match` on a demonstrated difference. Use a writer that preserves old decisions, e.g. `python tmp/qa/fuzzy_decide.py <batch.json> --dry-run`, then apply the verified batch. A shifting queue index is neither a durable key nor a dismissal id. |
+| Fuzzy pair | Decide by **both listing keys**. Use `match` on verified common maker part number or EAN and variant axes. Use `not_match` on a demonstrated difference. The workbench writes the resulting manual group or blocked pair. |
 | `unflagged_deal` or other code defect | Leave open; report the module, rule and example ids for a later fix. |
 
-The tool writes overrides, manual groups/blocked pairs, review decisions and
-dismissals under `data/specs/` and `data/matching/`. Spec dismissals use scoped
-evidence; keep the legacy ledger and existing human decisions. [Ledger and replay
+The tool writes overrides, manual groups, blocked pairs and scoped confirmations
+under `data/specs/` and `data/matching/`. Keep the legacy ledger and existing human
+decisions. Check hand-edited overrides with `python scripts/check_ledgers.py
+--override-base <reviewed-revision>` after the isolated normalize. [Ledger and replay
 rules](../ops-alerts.md#addressing-open-check-warnings) cover changed or expired cases.
 
 ## Verify each round and hand off

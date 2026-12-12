@@ -55,6 +55,7 @@ SCHEMA_VERSION = 1
 ESCALATE_NIGHTS = 3
 DETAIL_LINES = 12
 DETAIL_CHARS = 1200
+LEDGER_REASONS_PREFIX = "[ledger-reasons] "
 
 CODE, INTEGRITY, QUALITY = "code", "integrity", "quality"
 BLOCKING = {CODE, INTEGRITY}
@@ -272,6 +273,7 @@ class Outcome:
     exit: int
     seconds: float
     tail: list[str]
+    reasons: dict[str, int | None] = field(default_factory=dict)
 
 
 def status_for(check: Check, code: int) -> str:
@@ -282,7 +284,7 @@ def status_for(check: Check, code: int) -> str:
     return status
 
 
-def _run_command(argv: list[str], echo: bool = True) -> tuple[int, list[str]]:
+def _run_command(argv: list[str], echo: bool = True, *, reasons: dict | None = None) -> tuple[int, list[str]]:
     baseline = _baseline_path() if "{baseline}" in argv else None
     if "{baseline}" in argv:
         if baseline:
@@ -300,6 +302,12 @@ def _run_command(argv: list[str], echo: bool = True) -> tuple[int, list[str]]:
         return 1, [f"could not start {argv[0]}: {exc}"]
     assert proc.stdout is not None
     for line in proc.stdout:
+        if reasons is not None and line.startswith(LEDGER_REASONS_PREFIX):
+            try:
+                reasons.update(json.loads(line.removeprefix(LEDGER_REASONS_PREFIX)))
+            except (ValueError, TypeError):
+                tail.append("[check-ledgers] unreadable reason summary")
+            continue
         if echo:
             sys.stdout.write(line)
         if line.strip():
@@ -309,6 +317,7 @@ def _run_command(argv: list[str], echo: bool = True) -> tuple[int, list[str]]:
 
 def run_one(check: Check) -> Outcome:
     started = time.monotonic()
+    reasons = {}
     if check.func is not None:
         try:
             code, lines = check.func()
@@ -318,8 +327,8 @@ def run_one(check: Check) -> Outcome:
             print(line)
         tail = lines[-DETAIL_LINES:]
     else:
-        code, tail = _run_command(check.argv)
-    return Outcome(check, status_for(check, code), code, time.monotonic() - started, tail)
+        code, tail = _run_command(check.argv, reasons=reasons if check.name == "ledgers" else None)
+    return Outcome(check, status_for(check, code), code, time.monotonic() - started, tail, reasons)
 
 
 def _iso(at: datetime) -> str:
@@ -354,6 +363,17 @@ def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite:
         detail = "\n".join(o.tail)
         if len(detail) > DETAIL_CHARS:
             detail = "..." + detail[-(DETAIL_CHARS - 3):]
+        old_reasons = {row["reason"]: row for row in (before.get(o.check.name, {}).get("reasons") or [])
+                       if isinstance(row, dict) and isinstance(row.get("reason"), str)}
+        reason_rows = []
+        for reason, count in sorted(o.reasons.items()):
+            prior = old_reasons.get(reason, {})
+            prior_count = prior.get("count")
+            carried = _parse_since(prior.get("since")) if (count is None) == (prior_count is None) else None
+            active_since = (carried or now) if count is None or count > 0 else None
+            reason_rows.append({"reason": reason, "count": count,
+                                "since": _iso(active_since) if active_since else None,
+                                "nights": max(1, nights_between(active_since, now)) if active_since else 0})
         rows.append({
             "name": o.check.name,
             "level": o.check.level,
@@ -366,6 +386,7 @@ def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite:
             # is never negative.
             "nights": max(1, nights_between(since_at, now)) if since_at else 0,
             "detail": detail if o.status != "pass" else "",
+            **({"reasons": reason_rows} if reason_rows else {}),
         })
     return {
         "schema": SCHEMA_VERSION,
@@ -539,6 +560,13 @@ def self_test() -> int:
     # The detail is capped.
     big = Outcome(Check("big", QUALITY, "big", ["x"]), "warn", 1, 0.0, ["x" * 5000])
     expect("detail cap", len(report([big], None, t0, PUBLISH)["checks"][0]["detail"]), DETAIL_CHARS)
+    big.reasons = {"old finding": 2, "missing replay": None}
+    original = report([big], None, t0, PUBLISH)
+    big.reasons = {"old finding": 1, "missing replay": 0, "new finding": 1}
+    present = report([big], original, t2, PUBLISH)
+    ages = {r["reason"]: r["nights"] for r in present["checks"][0]["reasons"]}
+    expect("ledger ages survive independently of truncated output", ages,
+           {"old finding": 3, "missing replay": 0, "new finding": 1})
 
     # A real subprocess: exit codes reach the verdict, output is kept.
     code, tail = _run_command([sys.executable, "-c", "print('hello'); raise SystemExit(2)"], echo=False)

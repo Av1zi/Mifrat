@@ -23,6 +23,7 @@ Guards kept from the old code (they prevented real, visible bugs):
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
@@ -35,6 +36,10 @@ SOURCE_DETAIL = "vendor:detail"
 SOURCE_META = "vendor:meta"
 SOURCE_CUTS = "ivory:cut-label"
 SOURCE_COMPUTED = "matching:computed"
+
+# The scoped reader is ready for isolated replay. Enable after reviewing the
+# unresolved positional rows and checking picker coverage against both runs.
+GPU_DIMENSIONS_MODE = "off"
 
 # Detail rows nobody filters on / that merely echo the title.
 DETAIL_KEY_BLACKLIST = frozenset({
@@ -499,6 +504,25 @@ def _emit_gpu_dimensions(facts: dict, category: str, value, source: str) -> None
     number = float(match.group(1).replace(",", ".")) if match else first_number(text)
     if number is not None:
         _emit(facts, category, "length_mm", number, source, 0.8)
+
+
+def _emit_scoped_gpu_length(facts: dict, label, raw, *, scalar: bool, gaps) -> None:
+    axes = measurements.gpu_dimension_axes(str(raw or ""), length_label=str(label) if scalar else None)
+    before = len(facts.get("length_mm", []))
+    for axis in axes:
+        if (axis["axis"] != "length" or axis["object"] not in {"card", "board"}
+                or axis["configuration"] is not None or axis["mm"] is None):
+            continue
+        # The picker compares an integer to case clearance. Round fractional
+        # millimetres up to avoid accepting a card beyond the available space.
+        _emit(facts, "gpu", "length_mm", math.ceil(axis["mm"]), SOURCE_DETAIL,
+              0.9 if scalar else 0.8,
+              evidence={"label": str(label), "raw": raw, "unit": "mm",
+                        "object": axis["object"], "configuration": axis["configuration"],
+                        "metric": "card_length",
+                        "measurement": axis, "axes": axes})
+    if raw and len(facts.get("length_mm", [])) == before:
+        _record_gap(gaps, f"{label} [GPU length axis or unit unverified]")
 
 
 def _emit_gpu_outputs(facts: dict, category: str, value, source: str) -> None:
@@ -2008,6 +2032,11 @@ def parse_detail_specs(category: str | None, detail_specs,
         if cat == "memory":
             _emit_memory_ecc(facts, cat, value, SOURCE_DETAIL)
         token = labels.translate_vendor_label(key, cat)
+        if cat == "gpu" and GPU_DIMENSIONS_MODE == "enabled":
+            explicit_length = token == "length_mm" or labels.normalize_label(key) == "אורך"
+            if token == labels.GPU_DIMENSIONS or explicit_length:
+                _emit_scoped_gpu_length(facts, key, value, scalar=explicit_length, gaps=gaps)
+                continue
         if token is None and cat == "memory":
             key_text = str(key).strip()
             for label_test, field_name in ((r"\b(?:speed|frequency|data rate)\b", "speed_mhz"),

@@ -133,6 +133,8 @@ export interface OpsCheck {
   nights: number;
   /** Last lines of the check's output (empty on a pass). */
   detail: string;
+  /** Counts retained independently of the check log's output limit. */
+  reasons?: { reason: string; count: number | null; since: string | null; nights: number }[];
 }
 
 export interface OpsChecks {

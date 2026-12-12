@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scraper.specs.merge import Fact, TIER_MANUFACTURER, TIER_TITLE, TIER_VENDOR, merge_facts, same_value
 from scraper.specs.report import CoverageReport, _same_model_without_brand, _wording_only, case_id, qa_cases
 from scraper.specs.derive import cpu_generation, infer_specs
-from scraper.specs import build, schema
+from scraper.specs import build, labels, schema
 from scraper.specs import resolution
 from scraper.specs.resolvers.vendor_struct import parse_detail_specs
 from scraper.specs.merge import TIER_OVERRIDE
@@ -26,6 +26,77 @@ from scraper.mfr import store
 from scraper.site_data import _prefer_independent
 from scraper import normalize_and_match as normalize
 from scraper import qa_tool
+
+
+class GpuLengthCandidateTests(unittest.TestCase):
+    def setUp(self):
+        reader = patch.object(build.vendor_struct, "GPU_DIMENSIONS_MODE", "enabled")
+        reader.start()
+        self.addCleanup(reader.stop)
+
+    def test_sapphire_width_is_unverified_and_exact_ivory_length_survives(self):
+        from scraper.specs.measurements import gpu_dimension_axes
+
+        observations = (
+            ("tms:11350-04-20G", "מימדים", "W=111 H=46 D=244mm"),
+            ("ivory:133692", "מידות כרטיס מסך כ-", 'אורך: 244 מ"מ רוחב: 124 מ"מ עובי: 46.1 מ"מ'),
+        )
+        listings = [dict(listing_key=key, vendor_id=key.split(":")[0], product_id="sapphire",
+                         mpn="11350-04-20G", title_raw="Sapphire PULSE Radeon RX 9060 XT 8GB",
+                         category_normalized="gpu", vendor_meta={"detail_specs": {label: raw}})
+                    for key, label, raw in observations]
+        product = {"product_id": "sapphire", "category": "gpu", "brand": "Sapphire",
+                   "offers": listings, "attributes": {}}
+        self.assertNotIn("length_mm", build.build_listing_attributes(listings[0]))
+        axes = gpu_dimension_axes(observations[0][2])
+        self.assertEqual([(axis["axis"], axis["mm"]) for axis in axes],
+                         [("width", 111), ("height", 46), ("depth", 244)])
+        report = build.build_product_specs([product], listings, verbose=False)
+        self.assertEqual(product["specs"]["length_mm"], 244)
+        fact = report["selected_evidence"]["sapphire"]["length_mm"]
+        self.assertEqual(fact["listing_key"], "ivory:133692")
+        self.assertEqual(fact["evidence"]["raw"], observations[1][2])
+        self.assertTrue(any("מימדים" in row["label"] for row in report["label_gaps"]))
+
+        sibling = {"vendor_meta": {"detail_specs": {
+            "מידות כרטיס מסך כ-": 'אורך: 240 מ"מ רוחב: 124 מ"מ עובי: 46.1 מ"מ'}},
+            "listing_key": "ivory:133689", "category_normalized": "gpu", "mpn": "11350-03-20G"}
+        self.assertEqual(build.build_listing_attributes(sibling)["length_mm"], 240)
+
+    def test_only_an_explicit_length_axis_sets_card_length(self):
+        samples = (
+            ("L=170 W=69 H=40mm", 170),
+            ("W=69 H=40 L=170mm", 170),
+            ("L=17 cm", 170),
+            ('H=4.4” x 9.5”=L', 242),
+            ('אורך: 24.4 ס"מ רוחב: 124 מ"מ', 244),
+            ("Bracket: L=120mm | Board: L=211mm W=103mm", 211),
+            ("Packaging dimensions:\nL=300mm\nBoard dimensions: L=211mm W=103mm", 211),
+        )
+        for raw, expected in samples:
+            with self.subTest(raw=raw):
+                facts = parse_detail_specs("gpu", {"מימדים": raw})
+                self.assertEqual([claim.value for claim in facts["length_mm"]], [expected])
+        for raw in ("W=332 H=127 D=50mm", "W=111 H=46 D=244mm", "W=305 H=137mm",
+                    "244 x 124 x 46 mm", "L=170 W=69", "L=24 GB",
+                    "Bracket: L=120mm | PCB: L=222mm", "Without bracket: L=230mm"):
+            with self.subTest(raw=raw):
+                self.assertNotIn("length_mm", parse_detail_specs("gpu", {"מימדים": raw}))
+
+    def test_conflicting_lengths_in_one_listing_keep_both_labels_and_values(self):
+        raw = "Length: 250 mm | Length: 244 mm"
+        facts = parse_detail_specs("gpu", {"מימדים": raw, "אורך": "240 mm"})
+        self.assertEqual([claim.value for claim in facts["length_mm"]], [250, 244, 240])
+        self.assertEqual((facts["length_mm"][0].evidence or {}).get("label"), "מימדים")
+        self.assertEqual((facts["length_mm"][2].evidence or {}).get("label"), "אורך")
+        merged = merge_facts("gpu", facts)
+        self.assertEqual(len(merged.conflicts), 2)
+
+    def test_singular_rows_require_a_stated_unit(self):
+        facts = parse_detail_specs("gpu", {"length_mm": 244})
+        self.assertEqual([claim.value for claim in facts["length_mm"]], [244])
+        self.assertNotIn("length_mm", parse_detail_specs("gpu", {"Length": 244}))
+        self.assertNotIn("length_mm", parse_detail_specs("gpu", {"length_mm": "24.4 cm"}))
 
 
 class ComparisonTests(unittest.TestCase):
@@ -130,7 +201,7 @@ class ComparisonTests(unittest.TestCase):
                                        'Front USB 3.2 | Rear USB 2.0'))
         self.assertFalse(_wording_only('model', original, 'USB Type-C | 2 x USB 3.2 Gen 1 Type-A'))
 
-    def test_workbench_ignores_typed_rows_and_keeps_actual_queue_indexes(self):
+    def test_workbench_ignores_typed_rows_and_uses_listing_pair_keys(self):
         files = {
             qa_tool.CATALOG: {'products': [], 'listings': []},
             qa_tool.QUEUE: [
@@ -145,8 +216,10 @@ class ComparisonTests(unittest.TestCase):
         }
         with patch.object(qa_tool, '_read', side_effect=lambda path, default: files.get(path, default)):
             cases = qa_tool.build_cases()
-        self.assertEqual([(case['id'], case['index'], case['state']) for case in cases],
-                         [('fuzzy|1|', 1, 'fixed')])
+        self.assertEqual([(sorted(o['key'] for o in c['offers']), c['state']) for c in cases],
+                         [(['onepc:123', 'tms:456'], 'fixed')])
+        self.assertTrue(cases[0]['id'].startswith('fuzzy|'))
+        self.assertTrue(cases[0]['read_only'])
 
     def test_generic_network_presence_never_overrules_a_precise_claim(self):
         self.assertTrue(_wording_only('wireless', 'Wi-Fi 6E', 'Yes'))
@@ -233,6 +306,74 @@ class ComparisonTests(unittest.TestCase):
         sources = {'max_memory_gb': 'manufacturer'}
         infer_specs('cpu', specs, sources)
         self.assertEqual((specs['max_memory_gb'], sources['max_memory_gb']), (256, 'manufacturer'))
+
+
+class UnknownColourTests(unittest.TestCase):
+    def test_unknown_phrase_is_distinct_from_an_explicit_negative(self):
+        for raw in ('לא ידוע', '\u200fלא\u00a0ידוע.', 'אין מידע', 'No information'):
+            with self.subTest(raw=raw):
+                self.assertIsNone(labels.clean_detail_value(raw))
+        self.assertEqual(labels.clean_detail_value('ללא מעבד גרפי'), 'no')
+        self.assertFalse(parse_detail_specs('psu', {'fanless': 'לא'})['fanless'][0].value)
+
+    def test_colour_rejects_boolean_cells_and_keeps_both_real_tones(self):
+        for raw in ('No', 'yes', 'False', '0', '1', 'לא', 'כן', True):
+            with self.subTest(raw=raw):
+                self.assertNotIn('color', parse_detail_specs('memory', {'צבע': raw}))
+        facts = parse_detail_specs('memory', {'צבע': 'שחור / כסוף'})
+        self.assertEqual(facts['color'][0].value, 'Black / Silver')
+
+    def test_real_colour_difference_remains_a_conflict(self):
+        from scraper.identity import variant_conflict
+
+        black = parse_detail_specs('memory', {'צבע': 'שחור'})['color'][0]
+        white = parse_detail_specs('memory', {'צבע': 'לבן'})['color'][0]
+        self.assertTrue(variant_conflict('memory', {'attributes': {'color': black.value}},
+                                         {'attributes': {'color': white.value}}))
+        merged = merge_facts('memory', {'color': [black, white]})
+        self.assertEqual([(case.field, case.kept.value, case.dropped.value) for case in merged.conflicts],
+                         [('color', 'Black', 'White')])
+
+    def test_samsung_colour_follows_the_1pc_title(self):
+        from scraper.matching import enrich_listing, match_listings
+
+        tms = {
+            'vendor_id': 'tms', 'vendor_sku': 'D432G3200SA3RD', 'category_guess': 'ram',
+            'url': 'https://tms.co.il/desktop-ram/samsung-ddr4-32gb-3200-3rd-party',
+            'title_raw': 'Samsung DDR4 32GB 3200 3rd Party', 'price_ils': 1099,
+            'in_stock': True, 'vendor_meta': {'detail_specs': {
+                'סוג זכרון': 'DDR4', 'ערכת זיכרון': '1x32GB',
+                'מהירות זיכרון (Max)': '3200', 'צבע': 'לא ידוע',
+            }},
+        }
+        onepc = {
+            'vendor_id': '1pc', 'vendor_sku': 'D432G3200SA3RD', 'category_guess': 'memory',
+            'url': 'https://1pc.co.il/web/product/153135', 'price_ils': 1136,
+            'in_stock': True, 'vendor_meta': {'detail_specs': {'נפח זיכרון': '32GB'}},
+        }
+        for title, expected in (('זיכרון Samsung DDR4 32GB צבע שחור', 'Black'),
+                                ('זיכרון Samsung DDR4 32GB', None)):
+            with (self.subTest(title=title), tempfile.TemporaryDirectory() as directory,
+                  ExitStack() as stack):
+                stack.enter_context(patch.object(build.reference, '_load_reference', return_value=(None, None)))
+                stack.enter_context(patch.object(build.reference, 'overrides_for', return_value={}))
+                for source_store in (build.mfr_store, build.icecat_store, build.extract_store, build.xref_store):
+                    stack.enter_context(patch.object(source_store, 'facts_for', return_value={}))
+                manual = Path(directory) / 'manual.json'
+                manual.write_text('{"products": [], "blocked_pairs": []}', encoding='utf-8')
+                listings = [enrich_listing(copy.deepcopy(tms)),
+                            enrich_listing({**onepc, 'title_raw': title})]
+                self.assertNotIn('color', listings[0]['attributes'])
+                self.assertEqual(listings[1]['attributes'].get('color'), expected)
+                matched = match_listings(listings, manual_path=manual)
+                keys = {'tms:D432G3200SA3RD', '1pc:153135'}
+                self.assertEqual(matched['assignments'].keys(), keys)
+                self.assertEqual(len(set(matched['assignments'].values())), 1)
+                for listing in listings:
+                    listing['product_id'] = matched['assignments'][listing['listing_key']]
+                report = build.build_product_specs(matched['products'], listings)
+                self.assertEqual(matched['products'][0]['specs']['color'], expected)
+                self.assertFalse(any(case['field'] == 'color' for case in qa_cases(report, limit=None)))
 
 
 class ManufacturerTests(unittest.TestCase):
@@ -1936,13 +2077,40 @@ class QaPreventionTests(unittest.TestCase):
                 self.assertEqual(len(spec_cases), 5)
                 self.assertEqual(len({c["id"] for c in spec_cases}), 5)
                 target = next(c for c in spec_cases if c["dropped"] == ["1"])
-                qa_tool.act({"action": "dismiss", "id": target["id"]})
+                qa_tool.act({"action": "dismiss", "id": target["id"], "edit_token": target["edit_token"],
+                             "citation": {"source": "https://maker.example/spec", "reason": "Exact board layout"}})
                 states = {c["id"]: c["state"] for c in qa_tool.build_cases()}
                 self.assertEqual(states[target["id"]], "dismissed")
                 self.assertEqual(sum(state == "dismissed" for state in states.values()), 2)
-                qa_tool.act({"action": "undismiss", "id": target["id"]})
+                reviewed = next(c for c in qa_tool.build_cases() if c["id"] == target["id"])
+                qa_tool.act({"action": "undismiss", "id": reviewed["id"], "edit_token": reviewed["edit_token"]})
                 self.assertEqual(qa.read_decisions(), [])
                 self.assertEqual(qa.read_json(dismissed, {}), {key: True for key in legacy})
+
+    def test_identity_receipt_distinguishes_member_sets_and_changed_evidence(self):
+        from scraper import qa_reporting as qa
+
+        catalog = {"generated_at": "old", "listings": [
+            {"listing_key": "a:1", "mpn": "MP-100", "attributes": {"packaging": "Box"},
+             "packaging_basis": "title"},
+            {"listing_key": "b:1", "mpn": "MP-100", "attributes": {"packaging": "Box"}},
+            {"listing_key": "b:2", "mpn": "MP-100", "attributes": {"packaging": "Tray"}},
+        ]}
+        case = {"kind": "identity_merge", "category": "cpu", "product_id": "same",
+                "offers": [{"listing_key": "a:1"}, {"listing_key": "b:1"}]}
+        sibling = {**case, "offers": [{"listing_key": "a:1"}, {"listing_key": "b:2"}]}
+        record = qa.identity_review_record(case, catalog)
+        assert record is not None
+        self.assertEqual(qa.settled_identity([case, sibling], catalog, [record]), {id(case)})
+        rekeyed = {**case, "product_id": "renamed", "offers": [
+            {"listing_key": "b:1", "price": 200}, {"listing_key": "a:1", "price": 300}]}
+        self.assertEqual(qa.settled_identity([rekeyed], {**catalog, "generated_at": "later"}, [record]),
+                         {id(rekeyed)})
+        catalog["listings"][1]["attributes"]["packaging"] = "Tray"
+        self.assertEqual(qa.settled_identity([case], catalog, [record]), set())
+        catalog["listings"][1]["attributes"]["packaging"] = "Box"
+        catalog["listings"][1]["mpn"] = "MP-102"
+        self.assertEqual(qa.settled_identity([case], catalog, [record]), set())
 
     def test_review_receipt_rekeys_and_reopens_on_new_evidence(self):
         from scraper import qa_reporting as qa
@@ -2025,7 +2193,7 @@ class QaPreventionTests(unittest.TestCase):
         data = {qa_tool.CATALOG: catalog, qa_tool.QA: sample}
         with patch.object(qa_tool, "_read", side_effect=lambda path, default: data.get(path, default)), \
                 patch.object(qa, "read_json", return_value={}), patch.object(qa_tool, "_write") as write:
-            with self.assertRaisesRegex(ValueError, "Rebuild data"):
+            with self.assertRaisesRegex(ValueError, "Public sample is read-only"):
                 qa_tool.act({"action": "undismiss", "id": "spec_conflict|p|m2_slots"})
             write.assert_not_called()
 

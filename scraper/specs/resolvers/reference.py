@@ -32,6 +32,7 @@ import json
 import re
 from collections import defaultdict
 from pathlib import Path
+from typing import NamedTuple
 
 from .. import schema
 from ..merge import (TIER_OVERRIDE, TIER_REFERENCE, TIER_REFERENCE_FUZZY, Fact,
@@ -437,76 +438,71 @@ def load_overrides() -> dict:
     return _OVERRIDES_CACHE
 
 
+class OverrideRoute(NamedTuple):
+    key: str
+    method: str
+    entry: dict
+
+
+def override_routes(product: dict, *, overrides: dict | None = None,
+                    aliases: dict | None = None):
+    """Yield ledger entries in build precedence, including entries it shadows."""
+    from ...extract import store
+
+    overrides = load_overrides() if overrides is None else overrides
+    pid = str(product.get("product_id") or "")
+    category = product.get("category")
+    yielded = set()
+    exact = overrides.get(pid)
+    if isinstance(exact, dict):
+        yielded.add(pid)
+        yield OverrideRoute(pid, "exact", exact)
+    olds = (store._alias_sources().get(pid, ()) if aliases is None else
+            sorted(str(old) for old in aliases if store._resolve(str(old), aliases) == pid))
+    for old in olds:
+        entry = overrides.get(old)
+        if old not in yielded and isinstance(entry, dict):
+            yielded.add(old)
+            yield OverrideRoute(old, "alias", entry)
+    if not category:
+        return
+    raws: dict[str, None] = {}
+    for offer in product.get("offers") or []:
+        attrs = offer.get("attributes") or {}
+        for value in (offer.get("mpn"), offer.get("vendor_sku"),
+                      attrs.get("part_numbers"), attrs.get("part_number"), attrs.get("mpn")):
+            values = value if isinstance(value, (list, tuple, set)) else [value]
+            for raw in values:
+                if raw:
+                    raws[str(raw)] = None
+    for raw in raws:
+        key = re.sub(r"[^a-z0-9]+", "", raw.lower())
+        if len(key) > 5 and key.startswith("gv") and re.search(r"\d", key[2:]):
+            key = key[2:]
+        if not key:
+            continue
+        for prefix in ("mpn", "sku"):
+            candidate = f"{prefix}:{category}:{key}"
+            entry = overrides.get(candidate)
+            if candidate not in yielded and isinstance(entry, dict):
+                yielded.add(candidate)
+                yield OverrideRoute(candidate, "part_number", entry)
+
+
 def override_entry_for(product: dict, *, overrides: dict | None = None,
                        aliases: dict | None = None) -> tuple[str | None, dict]:
-    """The effective ledger key and entry, shared by specs and the QA tool.
-
-    Overrides are keyed by product id, so an identity rework that renames the
-    pid would silently drop them (every identity rework moves thousands of
-    pids). Part numbers are stable across rekeys, so fall back to the same
-    ``mpn:<category>:<key>`` / ``sku:<category>:<key>`` lookups the matcher
-    uses when the exact id misses.
-    """
-    category = product.get("category")
-    overrides = load_overrides() if overrides is None else overrides
-    entry_key = str(product.get("product_id") or "")
-    entry = overrides.get(entry_key)
-    if not isinstance(entry, dict):
-        # A retired pid that aliases to this product (review 2, 2026-11-12):
-        # the same resolver the extract store uses (previous build + this run).
-        try:
-            from ...extract import store as _store
-            if aliases is None:
-                olds = _store._alias_sources().get(str(product.get("product_id") or ""), ())
-            else:
-                olds = sorted(str(old) for old, target in aliases.items()
-                              if _store._resolve(str(target), aliases) == entry_key)
-        except ImportError:  # pragma: no cover
-            olds = ()
-        entry_key = next((old for old in olds if isinstance(overrides.get(old), dict)), None)
-        entry = overrides.get(entry_key) if entry_key is not None else None
-    if not isinstance(entry, dict):
-        entry = None
-        if category:
-            raws: list[str] = []
-            for offer in product.get("offers") or []:
-                for value in (offer.get("mpn"), offer.get("vendor_sku")):
-                    if value and str(value) not in raws:
-                        raws.append(str(value))
-                attrs = offer.get("attributes") or {}
-                for name in ("part_numbers", "part_number", "mpn"):
-                    raw_attrs = attrs.get(name)
-                    values = (raw_attrs if isinstance(raw_attrs, (list, tuple, set))
-                              else [raw_attrs])
-                    for value in values:
-                        if value and str(value) not in raws:
-                            raws.append(str(value))
-            for raw in raws:
-                key = re.sub(r"[^a-z0-9]+", "", str(raw).lower())
-                if len(key) > 5 and key.startswith("gv"):
-                    rest = key[2:]
-                    if len(rest) >= 3 and re.search(r"\d", rest):
-                        key = rest
-                if not key:
-                    continue
-                for prefix in ("mpn", "sku"):
-                    candidate_key = f"{prefix}:{category}:{key}"
-                    found = overrides.get(candidate_key)
-                    if isinstance(found, dict):
-                        entry_key = candidate_key
-                        entry = found
-                        break
-                if entry is not None:
-                    break
-    if not isinstance(entry, dict):
-        return None, {}
-    return entry_key, entry
+    """The effective ledger key and entry, shared by specs and the QA tool."""
+    route = next(override_routes(product, overrides=overrides, aliases=aliases), None)
+    return (route.key, route.entry) if route is not None else (None, {})
 
 
 def overrides_for(product: dict) -> dict[str, list[Fact]]:
     """Typed manual override facts for one product (highest tier)."""
-    category = product.get("category")
     _, entry = override_entry_for(product)
+    return override_facts(product.get("category"), entry)
+
+
+def override_facts(category: str | None, entry: dict) -> dict[str, list[Fact]]:
     facts: dict[str, list[Fact]] = {}
     for key, value in entry.items():
         field = schema.field_for_key(category, key) or schema.field_map(category).get(key)

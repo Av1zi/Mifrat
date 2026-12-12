@@ -71,6 +71,18 @@ def main():
                 detail._listing("ivory").write_text(json.dumps(rows[0]), encoding="utf-8")
                 detail.make(["ivory"], 200)
                 assert json.loads(detail._pending("ivory").read_text()) == []
+            detail._ledger("tms").write_text(json.dumps(["\u200e1", "2", "3"]), encoding="utf-8")
+            detail._detail("tms").write_text("\n".join(json.dumps(row) for row in (
+                {"vendor_sku": "1", "specs": good[0]},
+                {"vendor_sku": "2", "specs": good[0], "price_refresh": True},
+                {"vendor_sku": "3", "specs": {}},
+            )), encoding="utf-8")
+            with patch.object(detail, "_core_gap_priorities", return_value={}):
+                detail.make(["tms"], 200)
+                detail.mark(["tms"])
+            pending = json.loads(detail._pending("tms").read_text(encoding="utf-8"))
+            assert {row["vendor_sku"] for row in pending} == {"2", "3", "4", "5"}
+            assert json.loads(detail._ledger("tms").read_text(encoding="utf-8")) == ["\u200e1", "2", "3"]
         finally:
             os.chdir(old)
     print("[detail-pending] pass - spec acceptance, make/mark and no repeated completed requests")

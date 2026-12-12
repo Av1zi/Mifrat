@@ -333,18 +333,55 @@ class MemoryKitCellTests(unittest.TestCase):
 
 
 class QaWorkbenchTests(unittest.TestCase):
-    def test_override_records_current_listing_anchors(self):
-        data = {
-            qa_tool.CATALOG: {'products': [{'product_id': 'p', 'category': 'case_fan'}],
-                              'listings': [{'product_id': 'p', 'listing_key': 'ivory:124293'},
-                                           {'product_id': 'other', 'listing_key': 'tms:other'}]},
-            qa_tool.OVERRIDES: {'products': {}, 'listing_keys': {'other': ['tms:other']}},
-        }
-        with patch.object(qa_tool, '_read', side_effect=lambda path, default: data.get(path, default)), \
-             patch.object(qa_tool, '_write') as write:
-            qa_tool.act({'action': 'set', 'product_id': 'p', 'field': 'model', 'value': 'AF120'})
-        self.assertEqual(write.call_args.args[1]['listing_keys'],
-                         {'other': ['tms:other'], 'p': ['ivory:124293']})
+    def test_previewed_override_records_evidence_and_anchors_on_disposable_ledger(self):
+        from scraper import qa_reporting
+
+        specs = {"rpm_max": 1200}
+        catalog = {"generated_at": "2026-12-12T01:00:00+00:00", "source_revision": "fixture",
+                   "products": [{"product_id": "p", "category": "case_fan", "specs": specs}],
+                   "listings": [{"product_id": "p", "listing_key": "ivory:124293"}]}
+        fake_diff = {"products": {"p": {"values": {"rpm_max": {
+            "before": 1200, "after": 1400, "source": "override"}}}}, "gained": [], "lost": []}
+        case = {"id": "case", "product_id": "p", "field": "rpm_max"}
+        with tempfile.TemporaryDirectory() as tmp, ExitStack() as stack:
+            root = Path(tmp)
+            paths = {key: root / (key.lower() + ".json") for key in
+                     ("CATALOG", "OVERRIDES", "MANUAL", "DISMISSED", "DECISIONS", "QA", "QUEUE")}
+            for key, path in paths.items():
+                stack.enter_context(patch.object(qa_tool, key, path))
+            replay = root / "replay.json"
+            stack.enter_context(patch.object(qa_tool, "ROOT", root))
+            stack.enter_context(patch.object(qa_reporting, "ARTIFACT", replay))
+            stack.enter_context(patch.object(qa_reporting, "DECISIONS", root / "scoped.json"))
+            stack.enter_context(patch.object(qa_reporting, "input_hashes", return_value={"test": "input"}))
+            stack.enter_context(patch.object(qa_tool, "build_cases", return_value=[case]))
+            stack.enter_context(patch.object(qa_tool.subprocess, "run", return_value=
+                               type("Preview", (), {"returncode": 0, "stdout": json.dumps(fake_diff)})()))
+            paths["CATALOG"].write_text(json.dumps(catalog), encoding="utf-8")
+            token = qa_tool._edit_token(catalog)
+            body = {"action": "preview_set", "edit_token": token, "id": "case",
+                    "product_id": "p", "field": "rpm_max", "value": 1400}
+            with self.assertRaisesRegex(ValueError, "Public sample is read-only"):
+                qa_tool.act(body)
+            replay.write_text(json.dumps({"generated_at": catalog["generated_at"],
+                                          "source_revision": "fixture", "schema": 1, "qa": {}}), encoding="utf-8")
+            body["edit_token"] = qa_tool._edit_token(catalog)
+            with self.assertRaisesRegex(ValueError, "Each correction needs"):
+                qa_tool.act(body)
+            body["evidence"] = {"source": "listing:ivory:124293", "variant": "example",
+                                "label": "Maximum RPM", "unit": "RPM", "conditions": "rated",
+                                "reason": "the label gives maximum speed"}
+            with self.assertRaisesRegex(ValueError, "already has this value"):
+                qa_tool.act({**body, "value": 1200})
+            preview = qa_tool.act(body)
+            self.assertFalse(paths["OVERRIDES"].exists())
+            qa_tool.act({**body, "action": "set", "signature": preview["signature"]})
+            written = json.loads(paths["OVERRIDES"].read_text(encoding="utf-8"))
+            self.assertEqual(written["listing_keys"], {"p": ["ivory:124293"]})
+            self.assertEqual(written["products"], {"p": {"rpm_max": 1400}})
+            self.assertEqual(written["field_evidence"]["p"]["rpm_max"], body["evidence"])
+            with self.assertRaisesRegex(ValueError, "ledger changed"):
+                qa_tool.act({**body, "action": "set", "signature": preview["signature"]})
 
     def test_dismissal_cannot_be_written_for_a_case_that_disappeared(self):
         with patch.object(qa_tool, 'build_cases', return_value=[]), patch.object(qa_tool, '_write') as write:
@@ -389,11 +426,12 @@ class QaWorkbenchTests(unittest.TestCase):
             qa_tool.OVERRIDES: {'products': {'old': {'cas_latency': 30},
                                            'other': {'cas_latency': 36}}},
         }
-        writes = []
-        with patch.object(qa_tool, '_read', side_effect=lambda path, default: copy.deepcopy(data.get(path, default))), \
-             patch.object(qa_tool, '_write', side_effect=lambda path, value: writes.append(value)):
-            qa_tool.act({'action': 'clear', 'product_id': 'new', 'field': 'cas_latency'})
-        self.assertEqual(writes[0], {'products': {'other': {'cas_latency': 36}}})
+        replay = {"override_audit": {"products": {"new": {"winner": {"key": "old"}}}}}
+        with patch.object(qa_tool, "_read_for_write", return_value=copy.deepcopy(data[qa_tool.OVERRIDES])), \
+             patch.object(qa_tool.qa_reporting, "read_json", return_value=replay):
+            ledger, _, _ = qa_tool._override_change(
+                {"product_id": "new", "field": "cas_latency"}, data[qa_tool.CATALOG], remove=True)
+        self.assertEqual(ledger, {"products": {"other": {"cas_latency": 36}}})
 
     def test_rekey_aliases_do_not_borrow_evidence_across_a_split(self):
         from scraper.normalize_and_match import _carry_pid_aliases
@@ -409,12 +447,15 @@ class QaWorkbenchTests(unittest.TestCase):
     def test_clear_last_override_field_removes_empty_entry(self):
         data={'products':{'p':{'rpm_max':1600},'other':{'rpm_max':1700}},
               'listing_keys': {'p': ['tms:p'], 'other': ['tms:other']}}
-        writes=[]
-        with patch.object(qa_tool,'_read',return_value=data), \
-             patch.object(qa_tool,'_write',side_effect=lambda path,data:writes.append(data)):
-            qa_tool.act({'action':'clear','product_id':'p','field':'rpm_max'})
-        self.assertEqual(writes[0],{'products':{'other':{'rpm_max':1700}},
-                                    'listing_keys': {'other': ['tms:other']}})
+        catalog = {"products": [{"product_id": "p", "category": "case_fan"}]}
+        replay = {"override_audit": {"products": {"p": {"winner": {"key": "p"}}}}}
+        with patch.object(qa_tool, "_read_for_write", return_value=data), \
+             patch.object(qa_tool.qa_reporting, "read_json", return_value=replay):
+            ledger, _, _ = qa_tool._override_change(
+                {"product_id": "p", "field": "rpm_max"}, catalog, remove=True)
+        self.assertEqual(ledger, {"products": {"other": {"rpm_max": 1700}},
+                                  "listing_keys": {"other": ["tms:other"]}})
+
     def test_alias_dismissal_state_matches_public_page(self):
         pid = 'model:case:live'
         data = {
@@ -425,16 +466,18 @@ class QaWorkbenchTests(unittest.TestCase):
         with patch.object(qa_tool, '_read', side_effect=lambda path, default: data.get(path, default)):
             self.assertEqual(qa_tool.build_cases()[0]['state'], 'dismissed')
 
-    def test_fuzzy_decision_uses_fresh_key_without_overwriting_history(self):
-        pair = {'listing_a': 'a:1', 'listing_b': 'b:2'}
-        old = {'0': {'decision': 'not_match', 'listing_a': 'old:1', 'listing_b': 'old:2'}}
+    def test_fuzzy_decision_uses_both_current_listing_keys(self):
+        pair = {"listing_a": "a:1", "listing_b": "b:2"}
+        data = {qa_tool.QUEUE: [pair], qa_tool.CATALOG: {"listings": [
+            {"listing_key": "a:1"}, {"listing_key": "b:2"}]}}
         writes = []
-        with patch.object(qa_tool, '_read', side_effect=lambda path, default: [pair] if path == qa_tool.QUEUE else old), \
-             patch.object(qa_tool, '_write', side_effect=lambda path, value: writes.append(value)), \
-             patch.object(qa_tool.subprocess, 'run'):
-            qa_tool.act({'action': 'not_match', 'index': 0})
-        self.assertEqual(writes[0]['0']['listing_a'], 'old:1')
-        self.assertEqual(writes[0]['1'], {**pair, 'decision': 'not_match'})
+        with patch.object(qa_tool, "_read_for_write", side_effect=lambda path, default: data.get(path, default)), \
+             patch.object(qa_tool, "_ready", return_value=True), patch.object(qa_tool, "_edit_token", return_value="test"), \
+             patch.object(qa_tool, "_write", side_effect=lambda path, value: writes.append((path, value))):
+            qa_tool.act({"action": "not_match", "keys": ["b:2", "a:1"], "edit_token": "test"})
+            with self.assertRaisesRegex(ValueError, "listing pair changed"):
+                qa_tool.act({"action": "match", "keys": ["old:1", "b:2"], "edit_token": "test"})
+        self.assertEqual(writes, [(qa_tool.MANUAL, {"products": [], "blocked_pairs": [["a:1", "b:2"]]})])
 
     def test_issue_case_retains_dropped_value_and_rule(self):
         report = {'issues': [{'kind': 'spec_conflict', 'product_id': 'p', 'category': 'memory',
@@ -449,10 +492,11 @@ class QaWorkbenchTests(unittest.TestCase):
                                {'product_id': 'manual:case:other', 'listing_keys': ['other:1']}],
                   'blocked_pairs': []}
         writes = []
-        with patch.object(qa_tool, '_read', return_value=manual), \
+        with patch.object(qa_tool, '_read_for_write', return_value=manual), \
+             patch.object(qa_tool, '_ready', return_value=True), patch.object(qa_tool, '_edit_token', return_value='test'), \
              patch.object(qa_tool, '_write', side_effect=lambda path, data: writes.append(data)):
             qa_tool.act({'action': 'repartition', 'product_id': 'manual:case:old',
-                         'groups': [['ksp:a'], ['ksp:b']]})
+                         'groups': [['ksp:a'], ['ksp:b']], 'edit_token': 'test'})
         products = writes[0]['products']
         self.assertEqual(products[0]['listing_keys'], ['ksp:a'])
         self.assertEqual(products[1]['listing_keys'], ['other:1'])
@@ -461,9 +505,11 @@ class QaWorkbenchTests(unittest.TestCase):
 
     def test_repartition_refuses_dropped_members_before_writing(self):
         manual = {'products': [{'product_id': 'manual:case:old', 'listing_keys': ['ksp:a', 'ksp:b']}], 'blocked_pairs': []}
-        with patch.object(qa_tool, '_read', return_value=manual), patch.object(qa_tool, '_write') as write:
+        with patch.object(qa_tool, '_read_for_write', return_value=manual), \
+             patch.object(qa_tool, '_ready', return_value=True), patch.object(qa_tool, '_edit_token', return_value='test'), \
+             patch.object(qa_tool, '_write') as write:
             with self.assertRaises(ValueError):
-                qa_tool.act({'action': 'repartition', 'product_id': 'manual:case:old', 'groups': [['ksp:a']]})
+                qa_tool.act({'action': 'repartition', 'product_id': 'manual:case:old', 'groups': [['ksp:a']], 'edit_token': 'test'})
             write.assert_not_called()
 
 

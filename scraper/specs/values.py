@@ -563,6 +563,8 @@ def coerce(field: FieldSpec, value, category: str | None = None):
         return to_dict_int(value)
 
     text = to_str(value)
+    if field.name == "color" and (text.casefold() in _TRUE or text.casefold() in _FALSE):
+        raise InvalidValue(f"boolean token in color: {value!r}")
     if field.type == "enum" and field.enum:
         for allowed in field.enum:
             if text.lower() == allowed.lower():

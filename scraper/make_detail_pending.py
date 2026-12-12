@@ -43,9 +43,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 try:
-    from scraper.eilat import ivory_catalog_id, ivory_requested_id
+    from scraper.eilat import ivory_requested_id
+    from scraper.text_hygiene import clean_text
 except ModuleNotFoundError:
-    from eilat import ivory_catalog_id, ivory_requested_id
+    from eilat import ivory_requested_id
+    from text_hygiene import clean_text
 
 # Plonter dropped 2026-09-29 (see decisions.md) — no new plonter detail is
 # queued or marked. Explicit `plonter` args still work (no validation against
@@ -204,11 +206,16 @@ def _usable_specs(specs) -> bool:
                    for key, value in specs.items() if value is not None)
 
 
-def _load_ledger(v: str) -> set:
+def detail_sku(value) -> str:
+    return clean_text(str(value or "")).strip()
+
+
+def _load_ledger(v: str, *, preserve_spelling: bool = False) -> set[str]:
     p = _ledger(v)
     if not p.exists():
         return set()
-    return set(json.loads(p.read_text(encoding="utf-8")))
+    values = json.loads(p.read_text(encoding="utf-8"))
+    return set(values) if preserve_spelling else {detail_sku(value) for value in values}
 
 
 def _detail_key(v: str, item: dict) -> str:
@@ -216,10 +223,14 @@ def _detail_key(v: str, item: dict) -> str:
         catalog_id = ivory_requested_id(item)
         if catalog_id:
             return f"ivory:{catalog_id}"
-    return str(item.get("vendor_sku") or "").strip()
+    return detail_sku(item.get("vendor_sku"))
 
 
-def _usable_spec_keys(v: str) -> set:
+def accepts_detail_specs(item: dict) -> bool:
+    return not item.get("price_refresh") and _usable_specs(item.get("specs"))
+
+
+def _usable_spec_keys(v: str, observations: list[dict] | None = None) -> set[str]:
     """vendor_skus in the CURRENT detail file that still carry usable specs.
 
     The ledger means "we scraped this SKU's specs once"; the detail file is the
@@ -230,9 +241,9 @@ def _usable_spec_keys(v: str) -> set:
     Re-fetching them is cheap; losing them silently is not.
     """
     skus: set[str] = set()
-    for item in _load_jsonl(_detail(v)):
+    for item in _load_jsonl(_detail(v)) if observations is None else observations:
         key = _detail_key(v, item)
-        if key and _usable_specs(item.get("specs")):
+        if key and accepts_detail_specs(item):
             skus.add(key)
     return skus
 
@@ -241,7 +252,7 @@ def _ivory_spec_keys_with_legacy(listings: list[dict], keys: set[str]) -> set[st
     """Use barcode-only spec history when it maps to a single current catalog ID."""
     catalog_ids: dict[str, set[str]] = {}
     for item in listings:
-        sku = str(item.get("vendor_sku") or "").strip()
+        sku = detail_sku(item.get("vendor_sku"))
         if sku and sku in keys:
             catalog_ids.setdefault(sku, set()).add(_detail_key("ivory", item))
     return keys | {next(iter(ids)) for ids in catalog_ids.values() if len(ids) == 1}
@@ -294,9 +305,10 @@ def make(vendors: list, limit: int | None) -> None:
             # Ledger-marked AND still on disk with usable specs = done.
             # Anything else is pending, including a ledger entry whose specs
             # are missing from the current detail file (re-queued below).
-            if sku in done and key in have_specs:
+            marked = detail_sku(sku) in done
+            if marked and key in have_specs:
                 continue
-            if sku in done:
+            if marked:
                 requeued += 1
             score = priorities.get((_normalize_vendor(v), str(url)), 0)
             pending.append((score, {"vendor_sku": sku, "url": url}))
@@ -318,19 +330,20 @@ def make(vendors: list, limit: int | None) -> None:
 
 def mark(vendors: list) -> None:
     for v in vendors:
-        done = _load_ledger(v)
+        stored = _load_ledger(v, preserve_spelling=True)
+        done = {detail_sku(value) for value in stored}
         added = 0
         rejected = 0
         empty_pages = 0
         unmapped_pages = 0
         for item in _load_jsonl(_detail(v)):
-            sku = item.get("vendor_sku")
+            sku = detail_sku(item.get("vendor_sku"))
             if not sku or item.get("price_refresh"):
                 continue
             # A DetailItem can still be emitted for a challenge/error page
             # or a page whose specification selector matched nothing. Such
             # rows must remain pending so they can be retried.
-            if not _usable_specs(item.get("specs")):
+            if not accepts_detail_specs(item):
                 rejected += 1
                 # Separating "the page had no spec rows" from "the page had
                 # rows we could not map" is the difference between a broken
@@ -344,11 +357,12 @@ def mark(vendors: list) -> None:
             if sku in done:
                 continue
             done.add(sku)
+            stored.add(sku)
             added += 1
         if added:
             _ledger(v).parent.mkdir(parents=True, exist_ok=True)
             _ledger(v).write_text(
-                json.dumps(sorted(done), ensure_ascii=False, indent=1),
+                json.dumps(sorted(stored), ensure_ascii=False, indent=1),
                 encoding="utf-8",
             )
         dropped = _prune_pending(v, done)
@@ -375,11 +389,11 @@ def _prune_pending(v: str, done: set) -> int:
         return 0
     if not isinstance(rows, list):
         return 0
+    known_specs = _usable_spec_keys(v)
     if v == "ivory":
-        known_specs = _ivory_spec_keys_with_legacy(_load_jsonl(_listing(v)), _usable_spec_keys(v))
-        keep = [r for r in rows if _detail_key(v, r or {}) not in known_specs]
-    else:
-        keep = [r for r in rows if str((r or {}).get("vendor_sku") or "") not in done]
+        known_specs = _ivory_spec_keys_with_legacy(_load_jsonl(_listing(v)), known_specs)
+    keep = [r for r in rows if detail_sku((r or {}).get("vendor_sku")) not in done
+            or _detail_key(v, r or {}) not in known_specs]
     if len(keep) != len(rows):
         path.write_text(json.dumps(keep, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(rows) - len(keep)

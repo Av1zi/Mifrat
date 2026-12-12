@@ -27,10 +27,12 @@ from __future__ import annotations
 
 import hmac
 import json
+import os
 import secrets
 import subprocess
 import sys
 import threading
+from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import combinations
 
@@ -65,9 +67,48 @@ def _read(path: Path, default: Any) -> Any:
 
 
 def _write(path: Path, data: Any) -> None:
+    _write_json_atomic(path, data, indent=2)
+    if _read_for_write(path, None) != data:
+        raise OSError(f"Could not verify the write to {path.name}.")
+
+
+def _read_for_write(path: Path, default: Any) -> Any:
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return default
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"Cannot read {path.name}. Fix it before editing.") from exc
+    if default is not None and not isinstance(data, type(default)):
+        raise ValueError(f"Unexpected structure in {path.name}.")
+    return data
+
+
+@contextmanager
+def _write_lock():
+    path = ROOT / "tmp/qa-workbench.lock"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
-                    encoding="utf-8")
+    with _lock, path.open("a+b") as handle:
+        handle.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+        # Closing the descriptor releases the OS lock after either success or failure.
+
+
+def _edit_token(catalog: dict) -> str:
+    entries = [CATALOG, QA, QUEUE, OVERRIDES, MANUAL, DECISIONS, DISMISSED,
+               qa_reporting.DECISIONS, qa_reporting.ARTIFACT]
+    files = [qa_reporting._file_hash(path) if path.is_file() else None for path in entries]
+    return qa_reporting.digest([catalog.get("generated_at"), catalog.get("source_revision"), files])
+
+
+def _ready(catalog: dict) -> bool:
+    return qa_reporting.artifact_matches(qa_reporting.read_json(qa_reporting.ARTIFACT, {}), catalog)
 
 
 def _offer(o: dict) -> dict:
@@ -110,6 +151,10 @@ def build_cases() -> list[dict]:
     decisions = _read(DECISIONS, {})
     dismissed = _read(DISMISSED, {})
     from scraper.specs.resolvers.reference import override_entry_for
+    artifact = qa_reporting.read_json(qa_reporting.ARTIFACT, {})
+    fresh = qa_reporting.artifact_matches(artifact, catalog)
+    effects = (artifact.get("override_audit") or {}).get("products") or {} if fresh else {}
+    edit_token = _edit_token(catalog) if fresh else None
     dismissed_ids = follow_aliases(
         frozenset(key for key, active in dismissed.items() if active),
         catalog.get("pid_aliases"))
@@ -131,6 +176,7 @@ def build_cases() -> list[dict]:
             "id": cid, "kind": kind, "category": c.get("category"),
             "product_id": pid, "name": product.get("canonical_name") or pid,
             "offers": offers, "state": "open", "specs": product.get("specs") or {},
+            "read_only": not fresh, "edit_token": edit_token,
         }
         if kind == "spec_conflict":
             field = c["field"]
@@ -146,8 +192,15 @@ def build_cases() -> list[dict]:
                 # stale evidence cannot authorize a newer disagreement.
                 case["id"] = qa_reporting.disagreement_id(c) + "|" + qa_reporting.digest(receipt)
                 case["receipt"] = receipt
-            _, entry = override_entry_for(
-                product, overrides=overrides, aliases=catalog.get("pid_aliases") or {})
+            route = effects.get(pid)
+            if route:
+                key = route["winner"]["key"]
+                entry = overrides.get(key, {})
+                case["override_route"] = route["winner"]
+                case["shadowed_overrides"] = route["shadowed"]
+            else:
+                _, entry = override_entry_for(
+                    product, overrides=overrides, aliases=catalog.get("pid_aliases") or {})
             from scraper.specs.merge import same_value
             if (c["field"] in entry and c.get("fixed")
                     and (product.get("spec_sources") or {}).get(c["field"]) == "override"
@@ -180,6 +233,13 @@ def build_cases() -> list[dict]:
             pairs = [frozenset(p) for p in combinations(keys, 2)]
             if pairs and all(p in blocked for p in pairs):
                 case["state"] = "fixed"
+        if kind in qa_reporting.IDENTITY_REVIEW_KINDS:
+            receipt = qa_reporting.identity_review_record(c, catalog, listings)
+            if receipt is not None:
+                case["id"] = cid + "|" + receipt["fingerprint"]
+                case["identity_receipt"] = receipt
+                case["legacy_dismissal"] = cid in dismissed_ids
+                case["offers"] = [_offer(listings[key]) for key in receipt["listing_keys"]]
         if cid in dismissed_ids or c.get("dismissed"):
             case["state"] = "dismissed"
         elif case["state"] == "open" and c.get("auto_resolved"):
@@ -195,21 +255,25 @@ def build_cases() -> list[dict]:
     # regenerated on every rebuild and its indexes shift.
     by_pair = {frozenset((d.get("listing_a"), d.get("listing_b"))): d.get("decision")
                for d in decisions.values()}
+    curated = {key: group.get("product_id") for group in manual.get("products", [])
+               for key in group.get("listing_keys", [])}
     for i, item in enumerate(queue):
         key_a, key_b = item.get("listing_a"), item.get("listing_b")
         if not key_a or not key_b or key_a == key_b:
             continue
         a = listings.get(key_a, {})
         b = listings.get(key_b, {})
-        decision = by_pair.get(frozenset((key_a, key_b)))
-        cid = f"fuzzy|{i}|"
+        pair = frozenset((key_a, key_b))
+        decision = ("not_match" if pair in blocked else "match"
+                    if curated.get(key_a) and curated[key_a] == curated.get(key_b) else by_pair.get(pair))
+        cid = "fuzzy|" + qa_reporting.digest(sorted((key_a, key_b))) + "|"
         state = {"match": "fixed", "not_match": "fixed"}.get(str(decision or ""), "open")
-        if dismissed.get(cid):
+        if dismissed.get(cid) or dismissed.get(f"fuzzy|{i}|"):
             state = "dismissed"
         cases.append({
             "id": cid, "kind": "fuzzy", "category": item.get("category"),
             "name": f"score {item.get('score')}", "state": state,
-            "decision": decision, "index": i,
+            "decision": decision, "read_only": not fresh, "edit_token": edit_token,
             "offers": [_offer(a) | {"key": key_a,
                                     "title": a.get("title_raw") or item.get("title_a")},
                        _offer(b) | {"key": key_b,
@@ -237,26 +301,15 @@ def _coerce_value(category: str, field: str, raw: Any) -> Any:
     return raw
 
 
-def _dismiss(cid: str, dismiss: bool) -> None:
-    if not cid.startswith("spec_conflict|"):
-        if dismiss and not any(case["id"] == cid for case in build_cases()):
-            raise ValueError("The case changed. Reload the workbench.")
-        ledger = _read(DISMISSED, {})
-        if dismiss:
-            ledger[cid] = True
-        else:
-            ledger.pop(cid, None)
-        _write(DISMISSED, ledger)
-        return
-
+def _dismiss(cid: str, dismiss: bool, citation: dict | None = None) -> None:
     current = next((case for case in build_cases() if case["id"] == cid), None)
     if current is None:
         raise ValueError("The disagreement changed. Reload the workbench.")
-    receipt = current.get("receipt")
-    aliases = _read(CATALOG, {}).get("pid_aliases") or {}
+    receipt = current.get("receipt") or current.get("identity_receipt")
+    aliases = _read_for_write(CATALOG, {}).get("pid_aliases") or {}
     if not dismiss and current.get("legacy_dismissal"):
-        legacy = _read(DISMISSED, {})
-        field_key = "|".join(cid.split("|")[:3])
+        legacy = _read_for_write(DISMISSED, {})
+        field_key = receipt["case_id"] if receipt else "|".join(cid.split("|")[:3])
         for key in list(legacy):
             if field_key in follow_aliases(frozenset({key}), aliases):
                 legacy.pop(key)
@@ -264,58 +317,176 @@ def _dismiss(cid: str, dismiss: bool) -> None:
         return
 
     if receipt is None:
-        raise ValueError("Rebuild data before reviewing this disagreement.")
+        raise ValueError("This case needs a current evidence-scoped review.")
     records = qa_reporting.read_decisions()
+    identity = receipt.get("scope") == "identity"
+
+    def same_scope(old):
+        if identity:
+            return old.get("scope") == "identity" and old.get("fingerprint") == receipt["fingerprint"]
+        return (old.get("scope") != "identity"
+                and receipt["case_id"] in follow_aliases(frozenset({old["case_id"]}), aliases)
+                and qa_reporting.same_review(old, receipt))
+
     if dismiss:
-        if receipt not in records:
-            records.append(receipt)
+        source = citation.get("source", "").strip() if isinstance(citation, dict) else ""
+        reason = citation.get("reason", "").strip() if isinstance(citation, dict) else ""
+        if not reason or not _citation_matches(source, []) or any(
+                source == offer.get("url") for offer in current.get("offers", [])):
+            raise ValueError("Cite an independent source URL and state what its evidence confirms.")
+        if not identity and current.get("published_source") == "override":
+            raise ValueError("Review the natural answer in a replay with the existing override withheld.")
+        if not any(same_scope(old) for old in records):
+            records.append({**receipt, "citation": {"source": source, "reason": reason}})
     else:
-        records = [old for old in records
-                   if receipt["case_id"] not in follow_aliases(frozenset({old["case_id"]}), aliases)
-                   or not qa_reporting.same_review(old, receipt)]
-    _write_json_atomic(qa_reporting.DECISIONS, {"version": qa_reporting.VERSION, "decisions": records})
+        records = [old for old in records if not same_scope(old)]
+    _write(qa_reporting.DECISIONS, {"version": qa_reporting.VERSION, "decisions": records})
+
+
+def _override_change(body: dict, catalog: dict, *, remove: bool) -> tuple[dict, str, object]:
+    from scraper.specs.merge import same_value
+    from scraper.specs.resolvers.reference import override_entry_for
+
+    pid, field = body["product_id"], body["field"]
+    product = next((p for p in catalog["products"] if p["product_id"] == pid), None)
+    if product is None:
+        raise ValueError("The product changed. Reload the workbench.")
+    data = _read_for_write(OVERRIDES, {})
+    entries = data.setdefault("products", {})
+    if not isinstance(entries, dict) or any(not isinstance(entry, dict) for entry in entries.values()):
+        raise ValueError("Malformed override entries. Fix the ledger before editing.")
+    anchors = sorted({row["listing_key"] for row in catalog.get("listings", [])
+                      if row.get("product_id") == pid and row.get("listing_key")})
+    artifact = qa_reporting.read_json(qa_reporting.ARTIFACT, {})
+    effects = (artifact.get("override_audit") or {}).get("products") or {}
+    route = effects.get(pid, {}).get("winner")
+    key = route["key"] if route else pid
+    if route is None:
+        apparent, _ = override_entry_for(product, overrides=entries, aliases=catalog.get("pid_aliases"))
+        if apparent is not None:
+            raise ValueError("Rebuild to verify the effective override before editing it.")
+    if remove:
+        if field not in entries.get(key, {}):
+            raise ValueError("The override field changed. Reload the workbench.")
+        entries[key].pop(field)
+        data.get("field_evidence", {}).get(key, {}).pop(field, None)
+        if not entries[key]:
+            del entries[key]
+            data.get("listing_keys", {}).pop(key, None)
+            data.get("field_evidence", {}).pop(key, None)
+        return data, key, None
+
+    if key != pid:
+        fields = ", ".join(sorted(entries[key]))
+        raise ValueError(f"An exact-id edit would shadow {key} and its fields ({fields}). Review that entry first.")
+    value = _coerce_value(product["category"], field, body.get("value"))
+    if same_value(value, (product.get("specs") or {}).get(field), field=field):
+        raise ValueError("The published answer already has this value. Confirm the disagreement with its evidence.")
+    evidence = body.get("evidence")
+    required = ("source", "variant", "label", "unit", "conditions", "reason")
+    if not anchors or not isinstance(evidence, dict) or any(
+            not isinstance(evidence.get(name), str) or not evidence[name].strip() for name in required):
+        raise ValueError("Each correction needs listing anchors, exact variant, source, label, unit, conditions and reason.")
+    source = evidence["source"].strip()
+    if not _citation_matches(source, anchors):
+        raise ValueError("Use a source URL or listing:<listing key> for an observation on this product.")
+    entries.setdefault(key, {})[field] = value
+    data.setdefault("listing_keys", {})[key] = anchors
+    data.setdefault("field_evidence", {}).setdefault(key, {})[field] = {
+        name: evidence[name].strip() for name in required}
+    return data, key, value
+
+
+def _citation_matches(source: str, anchors: list[str]) -> bool:
+    from urllib.parse import urlsplit
+
+    parsed = urlsplit(source)
+    return ((parsed.scheme in {"http", "https"} and bool(parsed.hostname))
+            or (source.startswith("listing:") and source.removeprefix("listing:") in anchors))
+
+
+def _preview_signature(data: dict, body: dict, inputs: dict) -> str:
+    scope = [body.get(key) for key in ("edit_token", "id", "product_id", "field", "value", "evidence")]
+    return hmac.digest(TOKEN.encode(), qa_reporting.encode([scope, data, inputs]).encode(), "sha256").hex()
+
+
+def _preview_override(body: dict, catalog: dict, *, remove: bool) -> dict:
+    data, _, value = _override_change(body, catalog, remove=remove)
+    inputs = qa_reporting.input_hashes()
+    proc = subprocess.run([sys.executable, "-m", "scraper.qa_override_preview"], cwd=ROOT,
+                          input=json.dumps({"overrides": data["products"]}), text=True,
+                          encoding="utf-8", capture_output=True, timeout=900)
+    if proc.returncode:
+        lines = (proc.stderr or "").splitlines()
+        raise ValueError(lines[-1] if lines else "Catalog preview failed.")
+    diff = json.loads(proc.stdout)
+    if inputs != qa_reporting.input_hashes() or body["edit_token"] != _edit_token(catalog):
+        raise ValueError("The evidence changed during preview. Reload and preview again.")
+    pid, field = body["product_id"], body["field"]
+    change = diff["products"].get(pid, {}).get("values", {}).get(field)
+    if not remove and (not change or change["after"] != value or change["source"] != "override"):
+        raise ValueError("The catalog preview did not ship the proposed correction.")
+    if not remove and (diff["products"].keys() - {pid} or
+                       diff["products"].get(pid, {}).get("values", {}).keys() - {field}):
+        raise ValueError("This correction changes additional answers. Review the dependent fields in a full replay.")
+    return {"ok": True, "preview": diff, "signature": _preview_signature(data, body, inputs)}
+
+
+def _manual_owners(manual: dict, keys: list[str]) -> dict[str, list[str]]:
+    owners: dict[str, list[str]] = {key: [] for key in keys}
+    for product in manual.get("products", []):
+        for key in product.get("listing_keys", []):
+            if key in owners:
+                owners[key].append(product["product_id"])
+    overlap = next((key for key, groups in owners.items() if len(groups) > 1), None)
+    if overlap:
+        raise ValueError(f"{overlap} appears in more than one manual product. Review its membership first.")
+    return owners
 
 
 def act(body: dict) -> dict:
     kind = body.get("action")
     cid = body.get("id", "")
-    with _lock:
-        if kind == "set":
-            pid, field = body["product_id"], body["field"]
-            catalog = _read(CATALOG, {})
-            product = next((p for p in catalog.get("products", []) if p.get("product_id") == pid), None)
-            if product is None:
-                raise ValueError("The product changed. Reload the workbench.")
-            value = _coerce_value(product["category"], field, body.get("value"))
-            data = _read(OVERRIDES, {"products": {}})
-            data.setdefault("products", {}).setdefault(pid, {})[field] = value
-            anchors = sorted({row["listing_key"] for row in catalog.get("listings", [])
-                              if row.get("product_id") == pid and row.get("listing_key")})
-            if anchors:
-                data.setdefault("listing_keys", {})[pid] = anchors
-            _write(OVERRIDES, data)
-        elif kind == "clear":
-            data = _read(OVERRIDES, {"products": {}})
-            pid = body["product_id"]
-            if pid not in data.get("products", {}):
-                from scraper.specs.resolvers.reference import override_entry_for
-                catalog = _read(CATALOG, {})
-                product = next((p for p in catalog.get("products", [])
-                                if p.get("product_id") == pid), {"product_id": pid})
-                entry_key, _ = override_entry_for(
-                    product, overrides=data.get("products", {}),
-                    aliases=catalog.get("pid_aliases") or {})
-                pid = entry_key or pid
-            (data.get("products", {}).get(pid) or {}).pop(body["field"], None)
-            if not data.get("products", {}).get(pid):
-                data.get("products", {}).pop(pid, None)
-                data.get("listing_keys", {}).pop(pid, None)
+    with _write_lock():
+        if _rebuild["running"]:
+            raise ValueError("Wait for the current rebuild before editing decisions.")
+        catalog = _read_for_write(CATALOG, {})
+        if not _ready(catalog):
+            raise ValueError("Public sample is read-only. Rebuild the catalog for the uncapped evidence replay.")
+        if not hmac.compare_digest(str(body.get("edit_token") or ""), _edit_token(catalog)):
+            raise ValueError("The build, evidence or ledger changed. Reload the workbench.")
+        if kind in ("preview_set", "preview_clear", "set", "clear"):
+            current = next((c for c in build_cases() if c["id"] == cid), None)
+            if (current is None or current.get("product_id") != body.get("product_id")
+                    or body.get("field") not in [current.get("field"), *(current.get("fields") or [])]):
+                raise ValueError("The product field or its evidence changed. Reload the workbench.")
+            remove = kind.endswith("clear")
+            if kind.startswith("preview_"):
+                return _preview_override(body, catalog, remove=remove)
+            data, _, _ = _override_change(body, catalog, remove=remove)
+            signature = _preview_signature(data, body, qa_reporting.input_hashes())
+            if not hmac.compare_digest(signature, str(body.get("signature") or "")):
+                raise ValueError("Review a fresh preview before writing this override.")
+            if remove:
+                prior = _read_for_write(OVERRIDES, {})
+                backup = qa_reporting.digest(prior)
+                _write(ROOT / "tmp" / "qa-override-archive" / f"{backup}.json", prior)
             _write(OVERRIDES, data)
         elif kind == "split":
-            keys = [k for k in body.get("keys", []) if k]
-            manual = _read(MANUAL, {"products": [], "blocked_pairs": []})
+            current = next((c for c in build_cases() if c["id"] == cid), None)
+            if current is None or current["kind"] in {"fuzzy", "spec_conflict", "core_gap"}:
+                raise ValueError("The identity case changed. Reload the workbench.")
+            involved = {o["key"] for o in current["offers"] if o["key"]
+                        and (current["kind"] != "duplicate_vendor" or o["vendor"] == current["vendor"])}
+            keys = sorted(set(body.get("keys") or []))
+            if len(keys) != 2 or not involved.issuperset(keys):
+                raise ValueError("Choose one reviewed pair of listings from the current case.")
+            manual = _read_for_write(MANUAL, {"products": [], "blocked_pairs": []})
+            owners = _manual_owners(manual, keys)
             have = {frozenset(p) for p in manual.setdefault("blocked_pairs", [])}
             for a, b in combinations(keys, 2):
+                if owners[a] and owners[a] == owners[b]:
+                    raise ValueError("This pair belongs to a manual product. Review and repartition that product.")
                 if frozenset((a, b)) not in have:
                     manual["blocked_pairs"].append(sorted((a, b)))
             _write(MANUAL, manual)
@@ -327,7 +498,7 @@ def act(body: dict) -> dict:
             import copy
             from scraper.promote_decisions import _manual_product_id
 
-            manual = _read(MANUAL, {"products": [], "blocked_pairs": []})
+            manual = _read_for_write(MANUAL, {"products": [], "blocked_pairs": []})
             product = next((p for p in manual.get("products", [])
                             if p.get("product_id") == body["product_id"]), None)
             if product is None:
@@ -339,6 +510,7 @@ def act(body: dict) -> dict:
             if (len(keys) != len(set(keys))
                     or set(keys) != set(product.get("listing_keys") or [])):
                 raise ValueError("groups must preserve every manual listing exactly once")
+            _manual_owners(manual, keys)
             new_products = []
             have_ids = {p.get("product_id") for p in manual.get("products", [])}
             for group in groups[1:]:
@@ -361,22 +533,29 @@ def act(body: dict) -> dict:
             manual["products"].extend(new_products)
             _write(MANUAL, manual)
         elif kind in ("match", "not_match"):
-            queue = _read(QUEUE, [])
-            idx = int(body["index"])
-            decisions = _read(DECISIONS, {})
-            a, b = queue[idx]["listing_a"], queue[idx]["listing_b"]
-            pair = frozenset((a, b))
-            existing = next((key for key, decision in decisions.items()
-                             if frozenset((decision.get("listing_a"),
-                                           decision.get("listing_b"))) == pair), None)
-            key = existing if existing is not None else str(
-                max((int(key) for key in decisions if str(key).isdigit()), default=-1) + 1)
-            decisions[key] = {"decision": kind, "listing_a": a, "listing_b": b}
-            _write(DECISIONS, decisions)
-            subprocess.run([sys.executable, "-m", "scraper.promote_decisions"],
-                           cwd=ROOT, capture_output=True, check=False)
+            queue = _read_for_write(QUEUE, [])
+            pair = body.get("keys")
+            if not isinstance(pair, list) or len(pair) != 2 or len(set(pair)) != 2:
+                raise ValueError("Supply both listing keys for the fuzzy decision.")
+            a, b = sorted(pair)
+            if not any({a, b} == {row.get("listing_a"), row.get("listing_b")} for row in queue):
+                raise ValueError("The listing pair changed. Reload the workbench.")
+            from scraper.promote_decisions import apply_decisions
+
+            manual = _read_for_write(MANUAL, {"products": [], "blocked_pairs": []})
+            owners = _manual_owners(manual, [a, b])
+            veto = any(set(p) == {a, b} for p in manual.get("blocked_pairs", []))
+            if (kind == "match" and (veto or any(owners.values()))) or (
+                    kind == "not_match" and owners[a] and owners[a] == owners[b]):
+                raise ValueError("This pair conflicts with a curated group or blocked pair. Review membership first.")
+            listings = {row["listing_key"]: row for row in catalog.get("listings", []) if row.get("listing_key")}
+            if a not in listings or b not in listings:
+                raise ValueError("One of the listings is missing from the catalog. Rebuild before reviewing the pair.")
+            decision = {"0": {"decision": kind, "listing_a": a, "listing_b": b}}
+            apply_decisions(manual, decision, listings)
+            _write(MANUAL, manual)
         elif kind in ("dismiss", "undismiss"):
-            _dismiss(cid, kind == "dismiss")
+            _dismiss(cid, kind == "dismiss", body.get("citation"))
         else:
             raise ValueError("unknown action")
     return {"ok": True}
@@ -387,15 +566,18 @@ def start_rebuild() -> None:
         return
 
     def run() -> None:
-        _rebuild.update(running=True, log="running normalize_and_match…")
-        proc = subprocess.run(
-            [sys.executable, "scraper/normalize_and_match.py"], cwd=ROOT,
-            capture_output=True, text=True, encoding="utf-8", errors="replace")
-        tail = (proc.stdout + proc.stderr).strip().splitlines()[-6:]
-        _rebuild.update(running=False,
-                        log=("done" if proc.returncode == 0 else "FAILED") +
-                        "\n" + "\n".join(tail))
+        try:
+            with _write_lock():
+                proc = subprocess.run(
+                    [sys.executable, "scraper/normalize_and_match.py"], cwd=ROOT,
+                    capture_output=True, text=True, encoding="utf-8", errors="replace")
+                tail = (proc.stdout + proc.stderr).strip().splitlines()[-6:]
+                log = ("done" if proc.returncode == 0 else "FAILED") + "\n" + "\n".join(tail)
+        except OSError as exc:
+            log = f"FAILED: {exc}"
+        _rebuild.update(running=False, log=log)
 
+    _rebuild.update(running=True, log="running normalize_and_match…")
     threading.Thread(target=run, daemon=True).start()
 
 
@@ -430,6 +612,7 @@ main{padding:10px 14px;max-width:1250px}
 <button id="rebuild" title="runs normalize_and_match.py (~3 min)">Rebuild data</button><span id="rb" class="dim"></span>
 <span id="msg"></span>
 </header>
+<p id="mode" role="status"></p>
 <main id="list"></main>
 <script nonce="__NONCE__">
 let cases=[],page=0;const $=id=>document.getElementById(id);
@@ -439,8 +622,8 @@ const show=v=>typeof v==='string'?v:JSON.stringify(v);
 const link=(u,t)=>/^https?:\/\//i.test(u||'')?`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t}</a>`:`<span>${t}</span>`;
 async function post(body){const r=await fetch('/api/act',{method:'POST',headers:HDRS,body:JSON.stringify(body)});
  const j=await r.json().catch(()=>({error:'bad response'}));
- if(!r.ok){$('msg').textContent=j.error||'error';return false}$('msg').textContent='';return true}
-async function load(){cases=await (await fetch('/api/cases')).json();fill();render()}
+ if(!r.ok){$('msg').textContent=j.error||'error';return false}$('msg').textContent='';return j}
+async function load(){cases=await (await fetch('/api/cases')).json();$('mode').textContent=cases.some(c=>c.read_only)?'Public sample · read-only until a matching rebuild':'';fill();render()}
 function fill(){for(const [id,key] of [['kind','kind'],['cat','category'],['field','field']]){
  const sel=$(id),cur=sel.value,vals=[...new Set(cases.map(c=>c[key]).filter(Boolean))].sort();
  sel.innerHTML='<option value="">all '+id+'</option>'+vals.map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('')}}
@@ -504,7 +687,7 @@ function acts(c){
  }else if(c.kind==='fuzzy'){
   h+=`<div class="acts">${d('Same product','match','go')}${d('Different','not_match','no')}`;
  }else{
-  h+=`<div class="acts">${d('Different products (block pairs)','split','no')}`;
+  h+=`<div class="acts">${d('Block a listing pair','split','no')}`;
  }
   if(c.state==='fixed'&&c.kind==='spec_conflict')h+=` ${d('Undo override','clear')} <span class="dim">now ${esc(show(c.fixed_value))}</span>`;
   if(c.state==='auto_resolved')h+=` <span class="dim">${esc(c.resolution?.reason||'')} · ${esc(c.resolution?.rule||'')} · proof ${esc(c.resolution?.evidence_ref||'')}</span>`;
@@ -512,10 +695,10 @@ function acts(c){
   h+='<span class="dim">Rebuild data to review this disagreement.</span>';
  }else{
   h+=c.state==='dismissed'?d(c.legacy_dismissal?'Reopen legacy field dismissal':'Reopen','undismiss')
-   :c.kind!=='spec_conflict'||c.receipt?d('Looks fine','dismiss'):'';
+   :c.identity_receipt||c.receipt?d('Confirm with evidence','dismiss'):'';
  }
 
- return h+'</div>'}
+ return c.read_only?h.replace(/<button\b[^>]*>[\s\S]*?<\/button>|<input\b[^>]*>/g,'')+'</div>':h+'</div>'}
 function render(){const k=$('kind').value,cat=$('cat').value,f=$('field').value,st=$('state').value,q=$('q').value.toLowerCase();
  const rows=cases.filter(c=>(!k||c.kind===k)&&(!cat||c.category===cat)&&(!f||c.field===f||(c.fields||[]).includes(f))&&(!st||c.state===st)
   &&(!q||(c.name+c.product_id+c.offers.map(o=>o.title).join(' ')).toLowerCase().includes(q)));
@@ -527,14 +710,35 @@ function render(){const k=$('kind').value,cat=$('cat').value,f=$('field').value,
   <div class="top"><span class="tag k-${esc(c.kind)}">${esc(c.kind)}${c.field?': '+esc(c.field):''}</span><b>${esc(c.name)}</b>
   <span class="dim">${esc(c.category||'')} ${c.kind==='fuzzy'?'':esc(c.product_id||'')}</span></div>${offers(c)}${acts(c)}</div>`).join('')}
 document.addEventListener('click',async e=>{const b=e.target.closest('button[data-a]');if(!b)return;
- const c=cases.find(x=>x.id===b.dataset.id);const a=b.dataset.a;let body={action:a,id:c.id,category:c.category,product_id:c.product_id};
+ const c=cases.find(x=>x.id===b.dataset.id);const a=b.dataset.a;let body={action:a,id:c.id,category:c.category,product_id:c.product_id,edit_token:c.edit_token};
  const inp=n=>document.querySelector(`[data-in="${CSS.escape(n)}"]`);
  if(a==='set'){body.field=c.field;body.value=b.dataset.v==='kept'?c.kept:c.dropped}
  else if(a==='setin'){const v=inp(c.id).value;if(!v)return;body.action='set';body.field=c.field;body.value=v}
- else if(a==='setgap'){for(const f of c.fields){const v=inp(c.id+'|'+f).value;if(v){if(!await post({...body,action:'set',field:f,value:v}))return}}await load();return}
+ else if(a==='setgap'){for(const f of c.fields){const v=inp(c.id+'|'+f).value;if(v){body.action='set';body.field=f;body.value=v;break}}if(!body.field)return}
  else if(a==='clear'){body.field=c.field}
- else if(a==='match'||a==='not_match'){body.index=c.index}
- else if(a==='split'){body.keys=c.kind==='duplicate_vendor'?c.offers.filter(o=>o.vendor===c.vendor).map(o=>o.key):c.offers.map(o=>o.key)}
+ else if(a==='match'||a==='not_match'){body.keys=c.offers.map(o=>o.key)}
+ else if(a==='split'){
+  const keys=c.offers.filter(o=>c.kind!=='duplicate_vendor'||o.vendor===c.vendor).map(o=>o.key);
+  body.keys=keys.length===2?keys:prompt('Enter the two listing keys to block, separated by a space.\n'+keys.join('\n'))?.trim().split(/\s+/);
+  if(body.keys?.length!==2)return;
+ }
+ if(body.action==='dismiss'){
+  const source=prompt('Independent source URL');if(!source)return;
+  const reason=prompt('What does this source confirm about this exact variant?');if(!reason)return;
+  body.citation={source,reason};
+ }
+ if(body.action==='set'){
+  body.evidence={};
+  for(const [key,label] of Object.entries({source:'Source URL or listing:<listing key>',variant:'Exact variant or part number',label:'Source label',unit:'Unit (use unitless for a label)',conditions:'Measurement conditions or configuration',reason:'Reason for the correction'})){
+   const value=prompt(label);if(!value)return;body.evidence[key]=value;
+  }
+ }
+ if(body.action==='set'||body.action==='clear'){
+  $('msg').textContent='Building catalog preview…';
+  const preview=await post({...body,action:'preview_'+body.action});if(!preview)return;
+  if(!confirm('Review the catalog changes before writing.\n'+JSON.stringify(preview.preview,null,2)))return;
+  body.signature=preview.signature;
+ }
  if(await post(body))await load()});
 const resetPage=()=>{page=0;render()};
 for(const id of['kind','cat','field','state'])$(id).onchange=resetPage;$('q').oninput=resetPage;

@@ -147,9 +147,10 @@ def _event(kind: str, at: datetime, key: str, state: ListingState,
 def _replay_vendor(vendor: str, crawls: list[Crawl], out: Replay, onboarding: bool) -> None:
     recent: list[int] = []
     listings, view = out.listings, out.view
-    for index, crawl in enumerate(crawls):
-        baseline = index == 0
-        reason = None if baseline else suspect_reason(crawl, recent)
+    for crawl in crawls:
+        baseline = not recent
+        reason = "verified partial snapshot" if crawl.partial else (
+            None if baseline else suspect_reason(crawl, recent))
         summary = {
             "vendor": vendor, "file_day": crawl.file_day, "start": iso(crawl.start),
             "end": iso(crawl.end), "rows": crawl.rows, "keys": crawl.keys,
@@ -203,7 +204,10 @@ def _replay_vendor(vendor: str, crawls: list[Crawl], out: Replay, onboarding: bo
                     summary["gone"] += 1
                     out.events.append(_event("gone", at, key, state, view,
                                              last_seen=iso(state.last)))
-        out.crawls.append(summary)
+        # Separate verified partials supply positive evidence only. Do not
+        # expose them as complete-crawl summaries to the schedule or Eilat checks.
+        if not crawl.partial:
+            out.crawls.append(summary)
 
 
 def _product_events(out: Replay) -> list[dict]:

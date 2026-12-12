@@ -7,8 +7,7 @@ expired snapshots of paused vendors are reported separately from orphaned data:
 
     hard    a spec override that no product reaches (exact pid, a pid alias,
             or the `mpn:`/`sku:` part-number fallback of
-            `specs.resolvers.reference.overrides_for`), or one that changes
-            no shipped value (rebuilt with and without it)
+            `specs.resolvers.reference.overrides_for`), or an override field with no value effect in the same-run comparison
     warn    an override reached only through an alias or that fallback (it
             applies; rekey it to the live pid when convenient)
     budget  curated manual products none of whose listings is in the
@@ -27,8 +26,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
-from datetime import date, datetime, timedelta, timezone
+from collections import Counter
+from datetime import datetime, timedelta
 from itertools import chain
 from pathlib import Path
 from typing import NamedTuple
@@ -36,12 +37,15 @@ from typing import NamedTuple
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from scraper import qa_reporting  # noqa: E402
 from scraper.night import STALE_LOOKBACK_DAYS, scrape_night  # noqa: E402
-from scraper.make_detail_pending import _detail_key, _ivory_spec_keys_with_legacy, _usable_specs  # noqa: E402
+from scraper.make_detail_pending import (  # noqa: E402
+    _detail_key, _ivory_spec_keys_with_legacy, _usable_spec_keys, accepts_detail_specs, detail_sku,
+)
 from scraper.ops.lifecycle import replay  # noqa: E402
 from scraper.ops.registry import VENDORS, VENDOR_OF_ID  # noqa: E402
 from scraper.ops.report import WINDOW_DAYS  # noqa: E402
-from scraper.ops.snapshots import DAY_RE, load_crawls, read_rows, split_crawls  # noqa: E402
+from scraper.ops.snapshots import DAY_RE, Crawl, load_crawls, read_rows, split_crawls  # noqa: E402
 from scraper.site_data import _image_vendor_key, _safe_image_stem, follow_aliases  # noqa: E402
 from scraper.specs.resolvers import reference  # noqa: E402
 
@@ -75,32 +79,33 @@ def _read(path: Path, default):
         return default
 
 
-def check_overrides(catalog: dict, paused: PausedListings | None = None) -> tuple[list[str], list[str]]:
+def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
+                    effects: dict | None = None) -> tuple[list[str], list[str]]:
     overrides = reference.load_overrides()
-    live = {str(p.get("product_id")): p for p in catalog.get("products") or []}
-    aliases = catalog.get("pid_aliases") or {}
-    reached: dict[str, str] = {}
-    for pid, product in live.items():
-        if pid in overrides:
-            reached[pid] = "exact"
-    for old_pid, target in aliases.items():
-        if old_pid in overrides and target in live:
-            reached.setdefault(old_pid, f"alias -> {target}")
-    # The part-number fallback: which entry each product without an exact
-    # entry would pick (same lookup as `overrides_for`).
-    by_entry = {id(entry): key for key, entry in overrides.items()}
-    for pid, product in live.items():
-        if pid in overrides:
-            continue
-        entry = _entry_of(product)
-        key = by_entry.get(id(entry)) if entry is not None else None
-        if key and key not in reached:
-            reached[key] = f"part number -> {pid}"
+    reached: dict[str, list[str]] = {}
+    shadowed: dict[str, set[str]] = {}
+    if effects is None:
+        # Offline reachability fixtures; the publish check requires captured routes.
+        effects = {}
+        for product in catalog.get("products") or []:
+            routes = list(reference.override_routes(product, overrides=overrides,
+                                                     aliases=catalog.get("pid_aliases") or {}))
+            if routes:
+                effects[product["product_id"]] = {
+                    "winner": routes[0]._asdict(), "shadowed": [route._asdict() for route in routes[1:]],
+                }
+    for pid, evidence in effects.items():
+        winner = evidence["winner"]
+        reached.setdefault(winner["key"], []).append(f"{winner['method']} -> {pid}")
+        for route in evidence["shadowed"]:
+            shadowed.setdefault(route["key"], set()).add(f"{winner['key']} on {pid}")
     hard = []
-    warn = [f"override {key} applies via {how}" for key, how in sorted(reached.items())
-            if how != "exact"]
+    warn = [f"override {key} applies via {how}" for key, routes in sorted(reached.items())
+            for how in routes if not how.startswith("exact ->") or len(routes) > 1]
+    warn.extend(f"override {key} shadowed by {', '.join(sorted(shadowed[key]))}"
+                for key in sorted(shadowed.keys() - reached.keys()))
     anchors = _read(reference.OVERRIDES_PATH, {}).get("listing_keys", {})
-    unreached = sorted(overrides.keys() - reached.keys())
+    unreached = sorted(overrides.keys() - reached.keys() - shadowed.keys())
     paused_keys = paused.keys if paused else set()
     held = {key for key in unreached if anchors.get(key) and paused_keys.issuperset(anchors[key])}
     missing = _temporarily_missing_entries(catalog,
@@ -116,77 +121,79 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None) -> tupl
     return hard, warn
 
 
-def _rebuilt(product: dict, listings: list[dict], overrides: dict) -> dict:
-    """The product's merged specs rebuilt with `overrides` as the ledger."""
-    import copy
-
-    from scraper.matching import merge_offer_attributes
-    from scraper.specs import build
-
-    saved = reference._OVERRIDES_CACHE
-    reference._OVERRIDES_CACHE = overrides
-    try:
-        clone = copy.deepcopy(product)
-        # The shipped product `attributes` are the previous build's output
-        # (they echo an override's value back in as a vendor fact); rebuild
-        # from the listings' own attributes, as matching does.
-        clone["attributes"] = merge_offer_attributes(copy.deepcopy(listings))[0]
-        build.build_product_specs([clone], copy.deepcopy(listings), verbose=False)
-    finally:
-        reference._OVERRIDES_CACHE = saved
-    return clone.get("specs") or {}
+def check_override_effect(effects: dict) -> list[str]:
+    """Report each field, including ineffective siblings of real corrections."""
+    findings = []
+    for pid, evidence in sorted(effects.items()):
+        for field, details in sorted(evidence["fields"].items()):
+            effect = details.get("disposition") or details["effect"]
+            # A locally changed typed answer is already enough to protect this
+            # field. Its catalog-wide replay requirement remains a diagnostic.
+            if effect == "correction":
+                continue
+            if details.get("requires_full_replay"):
+                effect = f"unverified globally (local result: {effect})"
+            findings.append(f"override {evidence['winner']['key']} on {pid}: {field}: {effect}")
+    return findings
 
 
-def check_override_effect(catalog: dict, overrides: dict | None = None) -> list[str]:
-    """Overrides that change nothing (audit 2026-11-10 L).
-
-    Each reached product is rebuilt with and without its entry. An entry is
-    dead weight when every field it sets ships the same value either way
-    (the sources already say it) or ships a value other than the override's
-    (a validator or invariant refused it). Either way it changes no output.
-    """
-    overrides = reference.load_overrides() if overrides is None else overrides
-    if not overrides:
-        return []
-    live = {str(p.get("product_id")): p for p in catalog.get("products") or []}
-    by_pid: dict[str, list[dict]] = {}
-    for listing in catalog.get("listings") or []:
-        by_pid.setdefault(str(listing.get("product_id")), []).append(listing)
-    aliases = catalog.get("pid_aliases") or {}
-    out = []
-    for key, entry in overrides.items():
-        if not isinstance(entry, dict):
-            continue
-        pid = key if key in live else aliases.get(key)
-        if pid not in live:
-            continue
-        with_entry = _rebuilt(live[pid], by_pid.get(pid, []), overrides)
-        without = _rebuilt(live[pid], by_pid.get(pid, []),
-                           {k: v for k, v in overrides.items() if k != key})
-        changed = [field for field in entry
-                   if with_entry.get(field) != without.get(field)]
-        if not changed:
-            out.append(f"override {key} changes no output on {pid} "
-                       f"(fields {sorted(entry)}: {[with_entry.get(f) for f in sorted(entry)]})")
-    return out
+def check_override_diff(before: dict, candidate: dict, effects: dict) -> list[str]:
+    """Require cited corrections on every route affected by an added or edited field."""
+    findings = []
+    old = before.get("products", {})
+    routes: dict[str, list[dict]] = {}
+    for detail in effects.values():
+        routes.setdefault(detail["winner"]["key"], []).append(detail["fields"])
+    for key, fields in candidate.get("products", {}).items():
+        for field, value in fields.items():
+            if field in old.get(key, {}) and old[key][field] == value:
+                continue
+            evidence = candidate.get("field_evidence", {}).get(key, {}).get(field) or {}
+            label = f"new override {key}: {field}"
+            if not candidate.get("listing_keys", {}).get(key) or not all(
+                    isinstance(evidence.get(name), str) and evidence[name].strip()
+                    for name in ("source", "variant", "label", "unit", "conditions", "reason")):
+                findings.append(f"{label} needs listing anchors and per-field evidence")
+            applied = [fields.get(field, {}) for fields in routes.get(key, [])]
+            if not applied or any(row.get("effect") != "correction" or row.get("disposition") or
+                                  field not in row.get("values", {}) for row in applied):
+                findings.append(f"{label} has no verified changed answer on every reached product")
+            elif any(row.get("requires_full_replay") for row in applied):
+                findings.append(f"{label} needs a full input-matched replay for catalog-wide effects")
+    return findings
 
 
 def self_test() -> int:
-    """The no-op check flags an override equal to the sourced value and
-    passes one that changes it (live catalog product, synthetic ledger)."""
-    catalog = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
-    product = next(p for p in catalog["products"]
-                   if p.get("category") == "gpu"
-                   and (p.get("spec_sources") or {}).get("memory_type") == "vendor")
-    pid, value = product["product_id"], product["specs"]["memory_type"]
-    other = "GDDR6" if value != "GDDR6" else "GDDR7"
+    from scraper.specs.build import resolve_product_specs
+    from scraper.specs.merge import Fact, TIER_VENDOR
+
+    facts = {"memory_type": [Fact("GDDR6", TIER_VENDOR, "fixture")]}
+    base = resolve_product_specs("gpu", facts, [], [], {}, {})[0]
     fails = 0
-    for label, entry, want in (("same value", {"memory_type": value}, 1),
-                               ("new value", {"memory_type": other}, 0)):
-        got = len(check_override_effect(catalog, {pid: entry}))
-        ok = got == want
+    for label, value, changes in (("same value", "GDDR6", False), ("new value", "GDDR7", True)):
+        selected = reference.override_facts("gpu", {"memory_type": value})
+        got = resolve_product_specs("gpu", facts, [], [], {}, selected)[0]
+        ok = (got.specs["memory_type"] != base.specs["memory_type"]) is changes
         fails += not ok
-        print(f"  [{'ok' if ok else 'FAIL'}] override effect, {label}: {got} flag(s), want {want}")
+        print(f"  [{'ok' if ok else 'FAIL'}] override effect, {label}")
+    product = {"product_id": "model:gpu:live", "category": "gpu",
+               "offers": [{"mpn": "MP-777"}]}
+    pid, other = product["product_id"], "GDDR7"
+    aliases = {"model:gpu:retired-pid": "model:gpu:intermediate",
+               "model:gpu:intermediate": pid, "model:gpu:zz": pid,
+               "model:gpu:split": "model:gpu:other"}
+    entries = {key: {"memory_type": other} for key in [pid, *aliases, "mpn:gpu:mp777"]}
+    route_keys = [route.key for route in reference.override_routes(product, overrides=entries, aliases=aliases)]
+    expected = [pid, "model:gpu:intermediate", "model:gpu:retired-pid", "model:gpu:zz", "mpn:gpu:mp777"]
+    ok = route_keys == expected
+    fails += not ok
+    print(f"  [{'ok' if ok else 'FAIL'}] exact, chained aliases, split and part-number precedence: {route_keys}")
+    fallback = {"mpn:gpu:mp777": {"memory_type": other}}
+    reached = [reference.override_entry_for(dict(product, product_id=key), overrides=fallback, aliases={})[0]
+               for key in (pid, "model:gpu:sibling")]
+    ok = reached == ["mpn:gpu:mp777"] * 2
+    fails += not ok
+    print(f"  [{'ok' if ok else 'FAIL'}] one part-number entry can reach multiple products")
     # overrides_for follows pid aliases (the gate's "reached via alias" must
     # be how the code applies it, review 2 2026-11-12).
     from scraper.extract import store
@@ -204,8 +211,36 @@ def self_test() -> int:
     fails += _self_test_churn()
     fails += _self_test_paused()
     fails += _self_test_missing_override()
+    fails += _self_test_field_effects()
     print("[check-ledgers] self-test %s" % ("passed" if not fails else "FAILED"))
     return 1 if fails else 0
+
+
+def _self_test_field_effects() -> int:
+    from scraper.site_data import collect_qa
+    from scraper.specs.build import build_product_specs
+    from scraper.specs.override_audit import OverrideAudit
+
+    product = {"product_id": "fixture:fan", "category": "case_fan", "offers": []}
+    # Two old field names may coerce to one field. Dropping either equal
+    # claim leaves the shipped answer, provenance and QA identical.
+    entry = {"rpm_max": 1400, "rpm": 1400, "size_mm": 120}
+    audit = OverrideAudit()
+    spec = build_product_specs([product], [], overrides={"fixture:fan": entry},
+                               capture=audit.capture, verbose=False)
+    catalog = {"products": [product], "listings": [], "pid_aliases": {},
+               "generated_at": "2026-12-12T01:00:00+00:00"}
+    qa = collect_qa(catalog, spec, frozenset())
+    effects = audit.compare(catalog, qa, spec, frozenset(), [], lambda *_: None)
+    fields = effects["fixture:fan"]["fields"]
+    candidate = {"products": {"fixture:fan": entry}}
+    findings = check_override_diff({}, candidate, effects)
+    ok = (fields["rpm"]["effect"] == fields["rpm_max"]["effect"] == "no_effect"
+          and fields["size_mm"]["effect"] == "correction"
+          and any("rpm_max has no verified changed answer" in line for line in findings)
+          and any("size_mm needs listing anchors" in line for line in findings))
+    print(f"  [{'ok' if ok else 'FAIL'}] effect and hand-edit checks isolate each sibling field")
+    return int(not ok)
 
 
 def _self_test_churn() -> int:
@@ -224,11 +259,24 @@ def _self_test_churn() -> int:
             (raw / day / "ksp.jsonl").write_text(
                 "".join(json.dumps({"vendor_id": "ksp", "vendor_sku": k.split(":")[1]}) + "\n"
                         for k in rows), encoding="utf-8")
+        at = datetime.fromisoformat("2026-11-15T01:00:00+00:00")
         got = _seen_recently({"ksp:old", "ksp:edge", "ksp:recent", "ksp:never"},
-                             sorted(raw.iterdir()))
+                             load_crawls(raw, at, ABSENT_DAYS), at)
         ok = got == {"ksp:edge", "ksp:recent"}
         fails += not ok
         print(f"  [{'ok' if ok else 'FAIL'}] seen in the last {ABSENT_DAYS} days only: {sorted(got)}")
+        ivory = [{"vendor_sku": "\u200eABC", "url": f"https://example.test/catalog.php?id={key}"}
+                 for key in (100, 101)]
+        same_listing = [{"vendor_sku": sku, "url": "https://example.test/web/item/202"}
+                        for sku in ("old", "new")]
+        for vendor, observations in (("ivory", ivory), ("onepc", same_listing)):
+            (raw / "2026-11-14" / f"{vendor}.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in observations), encoding="utf-8")
+        keys = {"ivory:100", "ivory:101", "ivory:ABC", "1pc:202", "1pc:old", "1pc:new"}
+        got = _seen_recently(keys, load_crawls(raw, at, ABSENT_DAYS), at)
+        ok = got == {"ivory:100", "ivory:101", "1pc:202"}
+        fails += not ok
+        print(f"  [{'ok' if ok else 'FAIL'}] recent sightings use cleaned stable URL ids: {sorted(got)}")
     with tempfile.TemporaryDirectory() as tmp:
         raw = Path(tmp)
         floor = VENDORS["ksp"].min_rows
@@ -245,7 +293,8 @@ def _self_test_churn() -> int:
                         for sku in skus), encoding="utf-8")
         # A newer folder from another vendor advances the catalog's freshness window.
         (raw / "2026-12-03").mkdir()
-        got = _gone_blocked_keys({"ksp:missing", "ksp:gone", "ksp:unseen"}, raw)
+        at = datetime.fromisoformat("2026-12-03T01:00:00+00:00")
+        got = _gone_blocked_keys({"ksp:missing", "ksp:gone", "ksp:unseen"}, raw, at)
         ok = got == {"ksp:gone"}
         fails += not ok
         print(f"  [{'ok' if ok else 'FAIL'}] only confirmed absences count past the freshness window: {sorted(got)}")
@@ -265,33 +314,6 @@ def _self_test_churn() -> int:
     fails += not ok
     print(f"  [{'ok' if ok else 'FAIL'}] stale dismissals preserve live/aliased/fuzzy/inactive decisions: {got}")
     return fails
-
-
-def _entry_of(product: dict):
-    """The override entry `overrides_for` would pick for a product (same lookup)."""
-    import re
-
-    overrides = reference.load_overrides()
-    category = product.get("category")
-    for offer in product.get("offers") or []:
-        raws = [offer.get("mpn"), offer.get("vendor_sku")]
-        attrs = offer.get("attributes") or {}
-        for name in ("part_numbers", "part_number", "mpn"):
-            value = attrs.get(name)
-            raws += list(value) if isinstance(value, (list, tuple, set)) else [value]
-        for raw in raws:
-            key = re.sub(r"[^a-z0-9]+", "", str(raw or "").lower())
-            if len(key) > 5 and key.startswith("gv"):
-                rest = key[2:]
-                if len(rest) >= 3 and re.search(r"\d", rest):
-                    key = rest
-            if not key:
-                continue
-            for prefix in ("mpn", "sku"):
-                found = overrides.get(f"{prefix}:{category}:{key}")
-                if isinstance(found, dict):
-                    return found
-    return None
 
 
 def _self_test_paused() -> int:
@@ -370,6 +392,14 @@ class PausedListings(NamedTuple):
     covers: set[str]
 
 
+def _catalog_clock(catalog: dict) -> datetime | None:
+    try:
+        at = datetime.fromisoformat(catalog["generated_at"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    return at if at.tzinfo is not None else None
+
+
 def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
     """Positive sightings in the last snapshot of a skipped, paused vendor."""
     result = PausedListings(set(), set())
@@ -378,10 +408,10 @@ def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
     source_keys = catalog.get("source_listing_keys")
     if not candidates or not isinstance(source_keys, list) or not raw.is_dir():
         return result
-    try:
-        night = scrape_night(datetime.fromisoformat(catalog["generated_at"]))
-    except (KeyError, TypeError, ValueError):
+    at = _catalog_clock(catalog)
+    if at is None:
         return result
+    night = scrape_night(at)
     live_keys = (row.get("listing_key") or "" for row in catalog.get("listings") or [])
     for key in chain(source_keys, live_keys):
         vendor = key.split(":", 1)[0]
@@ -390,20 +420,21 @@ def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
                    and p.name <= night.isoformat()), reverse=True)
     cutoff = night - timedelta(days=ABSENT_DAYS)
     for vendor in candidates:
-        path = next((day / f"{vendor}.jsonl" for day in days
-                     if (day / f"{vendor}.jsonl").is_file()), None)
-        if path is None or path.parent.name >= cutoff.isoformat():
-            continue
-        crawls = split_crawls(vendor, path.parent.name, read_rows(path))
-        if not crawls:
-            continue
-        latest = crawls[-1]
-        if latest.keys < VENDORS[vendor].min_rows or scrape_night(latest.start) >= cutoff:
-            continue
-        for key, row in latest.items.items():
-            result.keys.add(key)
-            if row.sku:
-                result.covers.add(f"{_image_vendor_key(vendor)}/{_safe_image_stem(row.sku)}.webp")
+        for day in days:
+            path = day / f"{vendor}.jsonl"
+            if not path.is_file():
+                continue
+            crawls = [crawl for crawl in split_crawls(vendor, day.name, read_rows(path)) if crawl.end <= at]
+            if not crawls:
+                continue
+            latest = crawls[-1]
+            if (day.name < cutoff.isoformat() and latest.keys >= VENDORS[vendor].min_rows
+                    and scrape_night(latest.start) < cutoff):
+                for key, row in latest.items.items():
+                    result.keys.add(key)
+                    if row.sku:
+                        result.covers.add(f"{_image_vendor_key(vendor)}/{_safe_image_stem(row.sku)}.webp")
+            break
     return result
 
 
@@ -412,11 +443,8 @@ def _temporarily_missing_entries(catalog: dict, anchors: dict[str, list[str]], r
     source_keys = catalog.get("source_listing_keys")
     if not anchors or not isinstance(source_keys, list):
         return {}
-    try:
-        at = datetime.fromisoformat(catalog["generated_at"])
-    except (KeyError, TypeError, ValueError):
-        return {}
-    if at.tzinfo is None:
+    at = _catalog_clock(catalog)
+    if at is None:
         return {}
     seen = set(source_keys) | {row.get("listing_key") for row in catalog.get("listings") or []}
     candidates = {key: keys for key, keys in anchors.items() if seen.isdisjoint(keys)}
@@ -425,8 +453,8 @@ def _temporarily_missing_entries(catalog: dict, anchors: dict[str, list[str]], r
     crawls = load_crawls(raw, at, WINDOW_DAYS)
     vendor_ids = {key.split(":", 1)[0] for keys in candidates.values() for key in keys}
     vendors = {VENDOR_OF_ID.get(vendor, vendor) for vendor in vendor_ids}
-    states = replay({vendor: [crawl for crawl in crawls[vendor] if crawl.end <= at]
-                     for vendor in vendors if vendor in crawls}, {}, None, set()).listings
+    states = replay({vendor: crawls[vendor] for vendor in vendors if vendor in crawls},
+                    {}, None, set()).listings
     cutoff = scrape_night(at) - timedelta(days=ABSENT_DAYS)
     missing = {}
     for key, keys in candidates.items():
@@ -438,43 +466,22 @@ def _temporarily_missing_entries(catalog: dict, anchors: dict[str, list[str]], r
     return missing
 
 
-def _seen_recently(keys: set[str], days: list[Path]) -> set[str]:
-    """The `keys` some crawl in the last ABSENT_DAYS day folders carried.
-
-    A listing absent for under 14 days can come back (the stale-forward
-    window, `decisions.md`), so a blocked pair naming one is not dead yet.
-    Days count back from the newest folder, not the clock, so the verdict is
-    the same on any machine for the same data."""
-    if not days or not keys:
-        return set()
-    newest = date.fromisoformat(days[-1].name)
-    cutoff = (newest - timedelta(days=ABSENT_DAYS)).isoformat()
-    seen: set[str] = set()
-    for day in days:
-        if day.name < cutoff:
-            continue
-        for path in day.glob("*.jsonl"):
-            for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
-                try:
-                    row = json.loads(line)
-                except ValueError:
-                    continue
-                key = f"{row.get('vendor_id') or path.stem}:{row.get('vendor_sku')}"
-                if key in keys:
-                    seen.add(key)
-    return seen
+def _seen_recently(keys: set[str], crawls: dict[str, list[Crawl]], at: datetime) -> set[str]:
+    """Positive sightings inside the inclusive catalog freshness window."""
+    cutoff = scrape_night(at) - timedelta(days=ABSENT_DAYS)
+    return {key for vendor_crawls in crawls.values() for crawl in vendor_crawls
+            if scrape_night(crawl.start) >= cutoff for key in keys.intersection(crawl.items)}
 
 
-def _gone_blocked_keys(absent: set[str], raw: Path) -> set[str]:
+def _gone_blocked_keys(absent: set[str], raw: Path, at: datetime | None) -> set[str]:
     """Find expired keys the vendor lifecycle also confirms are gone."""
-    if not absent or not raw.is_dir():
+    if not absent or at is None:
         return set()
-    days = sorted(p for p in raw.iterdir() if p.is_dir() and DAY_RE.fullmatch(p.name))
-    candidates = absent - _seen_recently(absent, days)
-    if not days or not candidates:
+    crawls = load_crawls(raw, at, WINDOW_DAYS)
+    candidates = absent - _seen_recently(absent, crawls, at)
+    if not candidates:
         return set()
-    newest = datetime.fromisoformat(days[-1].name).replace(tzinfo=timezone.utc)
-    states = replay(load_crawls(raw, newest, WINDOW_DAYS), {}, None, set()).listings
+    states = replay(crawls, {}, None, set()).listings
     return {key for key in candidates if key in states and states[key].state == "gone"}
 
 
@@ -496,7 +503,7 @@ def _unmatched_manual_products(catalog: dict, products: list[dict], retained: se
 
 
 def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
-                  qa: dict | None = None) -> dict[str, list[str]]:
+                  qa: dict | None = None, detail_diagnostics: dict | None = None) -> dict[str, list[str]]:
     listing_keys = {str(e.get("listing_key")) for e in catalog.get("listings") or []}
     paused = paused if paused is not None else _expired_paused_listings(catalog, RAW)
     manual = _read(MATCHING / "manual_products.json", {})
@@ -506,7 +513,7 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
         catalog, manual.get("products") or [], listing_keys | paused.keys)
     absent = {k for pair in manual.get("blocked_pairs") or [] for k in pair
               if k not in listing_keys}
-    dead = _gone_blocked_keys(absent, RAW)
+    dead = _gone_blocked_keys(absent, RAW, _catalog_clock(catalog))
     out["blocked pairs naming a gone key"] = [
         " / ".join(pair) for pair in manual.get("blocked_pairs") or []
         if any(k in dead for k in pair)
@@ -552,24 +559,29 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     drift = []
     for vendor in ("tms", "onepc", "ivory", "yahav", "ksp"):
         pending = _read(ROOT / "data" / "detail_pending" / f"{vendor}.json", [])
-        scraped = {str(s) for s in _read(ROOT / "data" / "detail_scraped" / f"{vendor}.json", [])}
+        scraped = {detail_sku(s) for s in _read(ROOT / "data" / "detail_scraped" / f"{vendor}.json", [])}
         raw = ROOT / "data" / "raw" / "detail" / f"{vendor}.jsonl"
-        observed = read_rows(raw) if raw.exists() and scraped else []
+        observed = read_rows(raw) if raw.exists() else []
+        have_specs = _usable_spec_keys(vendor, observed)
+        if detail_diagnostics is not None:
+            counts = Counter("price_refresh" if row.get("price_refresh") else "usable"
+                             if accepts_detail_specs(row) else "unusable" for row in observed)
+            accepted_skus = {detail_sku(row.get("vendor_sku")) for row in observed if accepts_detail_specs(row)}
+            counts["marked_without_usable_specs"] = len(scraped - accepted_skus)
+            detail_diagnostics[vendor] = dict(counts)
         if vendor == "ivory":
-            ivory_done = _ivory_spec_keys_with_legacy(
+            have_specs = _ivory_spec_keys_with_legacy(
                 [row for row in catalog.get("listings", []) if row.get("vendor_id") == "ivory"],
-                {_detail_key(vendor, row) for row in observed if _usable_specs(row.get("specs"))},
+                have_specs,
             )
         for row in pending if isinstance(pending, list) else []:
-            sku = str((row or {}).get("vendor_sku") or "")
-            if sku and sku in scraped:
-                if vendor == "ivory" and _detail_key(vendor, row) not in ivory_done:
-                    continue
+            sku = detail_sku((row or {}).get("vendor_sku"))
+            if sku and sku in scraped and _detail_key(vendor, row) in have_specs:
                 drift.append(f"{vendor}: pending and scraped {sku}")
         seen = set()
         for row in observed:
-            sku = str(row.get("vendor_sku") or "")
-            if sku and sku not in scraped and sku not in seen:
+            sku = detail_sku(row.get("vendor_sku"))
+            if sku and sku not in scraped and sku not in seen and accepts_detail_specs(row):
                 seen.add(sku)
                 drift.append(f"{vendor}: raw detail row not in scraped ledger {sku}")
     out["detail ledger drift"] = drift
@@ -591,6 +603,9 @@ def main() -> int:
     parser.add_argument("--catalog", default=str(ROOT / "data" / "catalog.json"))
     parser.add_argument("--qa", type=Path, default=ROOT / "data" / "site" / "qa.json",
                         help="QA output from the same normalize run as the catalog")
+    parser.add_argument("--replay", type=Path, default=qa_reporting.ARTIFACT)
+    parser.add_argument("--override-base", default="HEAD",
+                        help="compare override additions/edits to this git revision (default: HEAD)")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
@@ -609,15 +624,54 @@ def main() -> int:
         return 1
 
     paused = _expired_paused_listings(catalog, RAW)
-    hard, warn = check_overrides(catalog, paused)
-    hard += check_override_effect(catalog)
+    hard, warn = [], []
+    reasons: dict[str, int | None] = {}
+    replay = qa_reporting.read_json(args.replay, {})
+    effects, reason = qa_reporting.override_evidence(replay, catalog, path)
+    if effects is None:
+        hard.append(f"override reach and effect unverified: {reason}")
+        reasons["Override reach and effect unverified"] = None
+    else:
+        hard, warn = check_overrides(catalog, paused, effects=effects)
+        reasons["Unreachable overrides"] = len(hard)
+        reasons["Overrides deferred for a paused source"] = sum("retained for a paused source" in w for w in warn)
+        reasons["Overrides deferred for a temporarily missing listing"] = sum("temporarily missing listing" in w for w in warn)
+        for evidence in effects.values():
+            if evidence["shadowed"]:
+                reasons["Shadowed override routes"] = (reasons.get("Shadowed override routes") or 0) + len(evidence["shadowed"])
+            for result in evidence["fields"].values():
+                category = result.get("disposition") or result["effect"]
+                if result.get("requires_full_replay"):
+                    category = "unverified catalog-wide effect"
+                elif category == "correction":
+                    continue
+                key = f"Override fields · {category.replace('_', ' ')}"
+                reasons[key] = (reasons.get(key) or 0) + 1
+        hard.extend(check_override_effect(effects))
+        try:
+            base = subprocess.check_output(
+                ["git", "show", f"{args.override_base}:data/specs/overrides.json"],
+                cwd=ROOT, stderr=subprocess.DEVNULL)
+            hard.extend(check_override_diff(json.loads(base), _read(reference.OVERRIDES_PATH, {}), effects))
+        except (OSError, ValueError, subprocess.CalledProcessError):
+            hard.append("override diff unverified: baseline revision or its ledger could not be read")
+    full_cases = (replay["qa"].get("cases") if qa_reporting.artifact_matches(replay, catalog) else None)
+    if not isinstance(full_cases, list):
+        hard.append("QA dismissal reach unverified: uncapped same-run cases unavailable")
     for line in warn:
         print("  [warn] " + line)
     if paused.keys:
         print(f"  [info] last expired snapshot of paused sources: {len(paused.keys)} listings; "
               "matching manual groups and covers retained")
     failed = list(hard)
-    for label, items in check_budgets(catalog, paused, qa=qa).items():
+    detail_diagnostics = {}
+    for label, items in check_budgets(catalog, paused, qa={"cases": full_cases or []},
+                                      detail_diagnostics=detail_diagnostics).items():
+        if label == "qa_dismissed keys with no case" and not isinstance(full_cases, list):
+            reasons[label] = None
+            print(f"  {label:42} unverified (budget {BUDGETS[label]})")
+            continue
+        reasons[label] = len(items)
         budget = BUDGETS[label]
         print("  %-42s %4d (budget %d)" % (label, len(items), budget))
         if args.verbose or len(items) > budget:
@@ -625,6 +679,10 @@ def main() -> int:
                 print("      " + item)
         if len(items) > budget:
             failed.append(f"{label}: {len(items)} > budget {budget}")
+    if args.verbose:
+        for vendor, detail in detail_diagnostics.items():
+            print(f"  [info] {vendor} detail evidence: {json.dumps(detail, sort_keys=True)}")
+    print("[ledger-reasons] " + json.dumps(reasons, sort_keys=True))
     if failed:
         for line in failed:
             print("  [fail] " + line)

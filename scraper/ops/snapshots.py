@@ -53,6 +53,7 @@ class Crawl:
     rows: int                       # raw lines, repeats included
     items: dict[str, Row] = field(default_factory=dict)
     crawls_in_file: int = 1
+    partial: bool = False
 
     @property
     def keys(self) -> int:
@@ -152,17 +153,31 @@ def load_crawls(raw_dir: Path, today: datetime, days: int) -> dict[str, list[Cra
     ignored (the registry is the list of vendors that exist).
     """
     oldest = (today - timedelta(days=days)).strftime("%Y-%m-%d")
+    newest = scrape_night(today).isoformat()
     out: dict[str, list[Crawl]] = {v: [] for v in VENDORS}
     if not raw_dir.is_dir():
         return out
     for day_dir in sorted(raw_dir.iterdir()):
-        if not day_dir.is_dir() or not DAY_RE.match(day_dir.name) or day_dir.name < oldest:
+        if (not day_dir.is_dir() or not DAY_RE.fullmatch(day_dir.name)
+                or not oldest <= day_dir.name <= newest):
             continue
         for vendor in VENDORS:
             path = day_dir / f"{vendor}.jsonl"
             if not path.is_file():
                 continue
-            out[vendor].extend(split_crawls(vendor, day_dir.name, read_rows(path)))
+            out[vendor].extend(crawl for crawl in split_crawls(vendor, day_dir.name, read_rows(path))
+                               if crawl.end <= today)
+        partial = day_dir / "tms_partial.jsonl"
+        if partial.is_file():
+            # The publication path already verifies this file. Admit only
+            # dated regular TMS observations from it, even during an old replay.
+            rows = [row for row in read_rows(partial)
+                    if row.get("vendor_id") == "tms" and row.get("channel") in (None, "main")
+                    and _EPOCH < _stamp(row.get("scraped_at")) <= today
+                    and (row.get("url") or row.get("vendor_sku"))]
+            for crawl in split_crawls("tms", day_dir.name, rows):
+                crawl.partial = True
+                out["tms"].append(crawl)
     for crawls in out.values():
         crawls.sort(key=lambda c: c.start)
     return out

@@ -264,7 +264,7 @@ def _collapse_doubled(value: str) -> str:
     return value
 
 
-def _recompute_canonical_names(products: list[dict], enriched: list[dict]) -> None:
+def _recompute_canonical_names(products: list[dict], enriched: list[dict], *, quiet: bool = False) -> None:
     """Rebuild generated canonical names from the VALIDATED spec attributes.
 
     Names are built inside match_listings from raw merged attributes; the
@@ -342,7 +342,7 @@ def _recompute_canonical_names(products: list[dict], enriched: list[dict]) -> No
         if rebuilt and rebuilt != product.get("canonical_name"):
             product["canonical_name"] = rebuilt
             updated += 1
-    if updated:
+    if updated and not quiet:
         print(f"  recomputed {updated} canonical names from validated specs")
 
 
@@ -527,7 +527,7 @@ def _unify_spelling_variants(products: list[dict]) -> None:
         print(f"  unified {changed} spelling-only filter value variant(s)")
 
 
-def _sync_partner_manufacturer(products: list[dict], enriched: list[dict]) -> None:
+def _sync_partner_manufacturer(products: list[dict], enriched: list[dict], *, quiet: bool = False) -> None:
     """A board/card whose brand is now its partner drops the chip maker from
     its spec, attributes and name (audit 2026-11-12 RC-002).
 
@@ -566,7 +566,7 @@ def _sync_partner_manufacturer(products: list[dict], enriched: list[dict]) -> No
             if rebuilt:
                 product["canonical_name"] = rebuilt
         synced += 1
-    if synced:
+    if synced and not quiet:
         print(f"  partner brand: {synced} board/card spec manufacturer(s) and names synced")
 
 
@@ -999,7 +999,7 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
     return eilat_only, states
 
 
-def build_catalog(today: datetime):
+def build_catalog(today: datetime, *, override_audit=None, overrides: dict | None = None):
     all_listings = []
     source_listing_keys = set()
     skipped_vendors = []
@@ -1113,12 +1113,17 @@ def build_catalog(today: datetime):
     except ImportError:  # script-path run
         from extract import store as extract_store  # type: ignore[no-redef]
     extract_store.set_run_aliases(match_result.get("pid_aliases"))
-    spec_report = build_product_specs(match_result["products"], enriched)
-    _recompute_canonical_names(match_result["products"], enriched)
-    _disambiguate_duplicate_names(match_result["products"])
-    _fill_empty_brands(match_result["products"])
-    _sync_partner_manufacturer(match_result["products"], enriched)
-    _unify_spelling_variants(match_result["products"])
+    spec_report = build_product_specs(match_result["products"], enriched, overrides=overrides,
+                                      capture=override_audit.capture if override_audit is not None else None)
+    original_identity = match_result.get("identity_cases") or []
+    alias_map = dict(match_result.get("pid_aliases") or {})
+    if override_audit is not None and override_audit.withhold:
+        override_audit.prepare_group(
+            match_result["products"], spec_report,
+            lambda products: _finalize_products(products, enriched),
+            lambda products: _collect_identity_cases(products, enriched, original_identity, alias_map),
+        )
+    _finalize_products(match_result["products"], enriched)
 
     exclude_multi_keys = {
         listing_key_value
@@ -1145,29 +1150,7 @@ def build_catalog(today: datetime):
     except Exception:
         pass
 
-    # Identity cases are emitted while pids are still moving (reconciliation
-    # and the code-merge tier absorb pids), so a case can name one the
-    # catalog no longer ships: point it at the survivor, and keep it only
-    # when that survivor exists.
-    product_pids = {str(p.get("product_id"))
-                    for p in match_result["products"]}
-    identity_cases = _remap_identity_cases(
-        match_result.get("identity_cases") or [],
-        dict(match_result.get("pid_aliases") or {}),
-        product_pids,
-    )
-    # The shipped grouping is the final word on which products share one
-    # identity; this is the pass `scripts/check_identity_merge.py` (I2)
-    # replays, and it runs after the spec merge so both read the same
-    # offer attributes.
-    identity_cases += flag_identity_collisions(
-        match_result["products"], identity_cases)
-    # One vendor's decorated twin (`-PC`, clearance) in another product.
-    identity_cases += find_cross_product_twin_cases(match_result["products"])
-    # Titles of one product stating two colours / lighting / GPU chips (A2).
-    identity_cases += flag_title_axis_conflicts(match_result["products"], identity_cases)
-    from scraper.identity_review import candidates as identity_review_candidates
-    identity_cases += identity_review_candidates(enriched, MANUAL_PATH)
+    identity_cases = _collect_identity_cases(match_result["products"], enriched, original_identity, alias_map)
     review_queue = list(review_queue) + identity_cases
 
     catalog = {
@@ -1194,8 +1177,45 @@ def build_catalog(today: datetime):
     from scraper.site_data import _load_qa_dismissed, follow_aliases
     from scraper.specs.resolution import reopen_uncertain
     dismissed = follow_aliases(_load_qa_dismissed(), catalog.get("pid_aliases"))
-    reopen_uncertain(spec_report, identity_cases, dismissed)
+    settled = qa_reporting.settled_identity(identity_cases, catalog, qa_reporting.read_decisions())
+    reopen_uncertain(spec_report, [case for case in identity_cases if id(case) not in settled], dismissed)
     return catalog, review_queue, spec_report
+
+
+def _finalize_products(products: list[dict], listings: list[dict]) -> None:
+    _recompute_canonical_names(products, listings)
+    _disambiguate_duplicate_names(products)
+    _fill_empty_brands(products)
+    _sync_partner_manufacturer(products, listings)
+    _unify_spelling_variants(products)
+
+
+def _collect_identity_cases(products: list[dict], enriched: list[dict], original: list[dict],
+                            aliases: dict) -> list[dict]:
+    # Identity cases are emitted while pids are still moving (reconciliation
+    # and the code-merge tier absorb pids), so a case can name one the
+    # catalog no longer ships: point it at the survivor, and keep it only
+    # when that survivor exists.
+    product_pids = {str(p.get("product_id"))
+                    for p in products}
+    identity_cases = _remap_identity_cases(
+        original,
+        aliases,
+        product_pids,
+    )
+    # The shipped grouping is the final word on which products share one
+    # identity; this is the pass `scripts/check_identity_merge.py` (I2)
+    # replays, and it runs after the spec merge so both read the same
+    # offer attributes.
+    identity_cases += flag_identity_collisions(
+        products, identity_cases)
+    # One vendor's decorated twin (`-PC`, clearance) in another product.
+    identity_cases += find_cross_product_twin_cases(products)
+    # Titles of one product stating two colours / lighting / GPU chips (A2).
+    identity_cases += flag_title_axis_conflicts(products, identity_cases)
+    from scraper.identity_review import candidates as identity_review_candidates
+    identity_cases += identity_review_candidates(enriched, MANUAL_PATH)
+    return identity_cases
 
 
 def _carry_pid_aliases(catalog: dict, previous: dict | None) -> None:
@@ -1265,8 +1285,11 @@ def main():
         pass
     today = datetime.now(timezone.utc)
 
+    from scraper.specs.override_audit import OverrideAudit
+    from scraper.site_data import _load_qa_dismissed, follow_aliases
     input_hashes = qa_reporting.input_hashes()
-    catalog, review_queue, spec_report = build_catalog(today)
+    override_audit = OverrideAudit()
+    catalog, review_queue, spec_report = build_catalog(today, override_audit=override_audit)
 
     # Resolve earlier builds' product ids before anything is written: the
     # previous catalog is still on disk at this point (§3.6).
@@ -1280,9 +1303,14 @@ def main():
     _carry_pid_aliases(catalog, previous)
 
     catalog["source_revision"] = qa_reporting.source_revision()
-    qa_result = collect_qa(catalog, spec_report, decisions=qa_reporting.read_decisions())
+    decisions = qa_reporting.read_decisions()
+    dismissed = follow_aliases(_load_qa_dismissed(), catalog["pid_aliases"])
+    qa_result = collect_qa(catalog, spec_report, decisions=decisions)
+    override_effects = override_audit.compare(catalog, qa_result, spec_report, dismissed,
+                                              decisions, _finalize_override_candidate)
     from scraper.qa_metrics import add_metrics
-    add_metrics(qa_result, catalog, previous, spec_report)
+    trend_baseline = qa_reporting.published_trend_baseline(previous, catalog["source_revision"])
+    add_metrics(qa_result, catalog, trend_baseline, spec_report, override_effects=override_effects)
     catalog["qa_summary"] = qa_result["summary"]
 
     DATA_DIR.mkdir(exist_ok=True)
@@ -1341,7 +1369,13 @@ def main():
     # Per-category price history for the product pages' charts
     # (data/site/history/*.json) — see scraper/build_price_history.py.
     build_price_history(catalog)
-    qa_reporting.write_artifact(catalog, spec_report, qa_result, input_hashes, _write_json_atomic)
+    qa_reporting.write_artifact(catalog, spec_report, qa_result, input_hashes, _write_json_atomic,
+                                override_effects=override_effects, catalog_path=OUTPUT_PATH)
+
+
+def _finalize_override_candidate(product: dict, listings: list[dict]) -> None:
+    _recompute_canonical_names([product], listings, quiet=True)
+    _sync_partner_manufacturer([product], listings, quiet=True)
 
 
 

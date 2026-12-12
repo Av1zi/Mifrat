@@ -499,14 +499,18 @@ def _load_cover_overrides() -> dict:
         return {}
 
 
-def _write_json_atomic(path: Path, value: object) -> None:
+def _write_json_atomic(path: Path, value: object, *, indent: int | None = None) -> None:
     """Replace derived output atomically so transient file locks do not truncate it."""
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=f".{path.stem}.", suffix=".tmp", dir=path.parent)
     temp_path = Path(temp_name)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
-            json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
+            if indent is None:
+                json.dump(value, f, ensure_ascii=False, separators=(",", ":"))
+            else:
+                json.dump(value, f, ensure_ascii=False, indent=indent)
+                f.write("\n")
         for attempt in range(3):
             try:
                 os.replace(temp_path, path)

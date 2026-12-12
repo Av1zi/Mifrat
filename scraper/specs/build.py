@@ -215,8 +215,90 @@ def _projection_evidence(fact: Fact, inputs: list[Fact], field: str) -> Fact:
     return replace(fact, evidence=evidence)
 
 
+def resolve_product_specs(category: str | None, facts: dict[str, list[Fact]],
+                          per_listing: list[tuple[dict, dict[str, list[Fact]]]],
+                          offers: list[dict], context: dict,
+                          override_facts: dict[str, list[Fact]]):
+    """Resolve a matched product from the source facts and a choice of overrides."""
+    if override_facts:
+        facts = dict(facts)
+        for field, values in override_facts.items():
+            facts[field] = facts.get(field, []) + values
+
+    merged = merge_facts(category, facts)
+    if "part_numbers" in merged.specs:
+        merged.specs["part_numbers"] = with_model_code(
+            merged.specs.get("part_numbers"), offers)
+    # The product's own titles witness the merged value (audit 2026-11-10
+    # F/G): two independent sources against it replace it, one flags it.
+    issues, title_supported = witness.apply_title_witness(
+        category, merged.specs, merged.sources, per_listing, facts)
+    fill_derived(category, merged.specs, merged.sources)
+    # cross_check FIRST, then inference. The order matters: a consistency
+    # rule may null a contradictory value (a tray CPU that claims a bundled
+    # cooler), and inference only ever fills nulls — running it before the
+    # drop left those fields empty even though the rule that emptied them
+    # implies the answer. Inference reads packaging/socket/etc., never the
+    # fields cross_check drops, so nothing it writes is checked afterwards.
+    issues.extend(cross_check(category, merged.specs, merged.sources,
+                              title_supported=title_supported))
+    derived_fields = infer_specs(
+        category, merged.specs, merged.sources,
+        context=context)
+    # Inference is intentionally untrusted output: validate both its
+    # individual values and any new cross-field relationships.
+    issues.extend(revalidate_derived(
+        category, merged.specs, merged.sources))
+    # Derived values face the titles too (review 2, 2026-11-12): the first
+    # witness pass ran before inference filled them. Only the fields a
+    # rule wrote are re-checked, so a merged value is witnessed once.
+    if derived_fields:
+        more, supported_now = witness.apply_title_witness(
+            category, merged.specs, merged.sources, per_listing, facts,
+            only=set(derived_fields))
+        issues.extend(more)
+        title_supported |= supported_now
+    issues.extend(cross_check(category, merged.specs, merged.sources,
+                              title_supported=title_supported))
+    return merged, issues, derived_fields
+
+
+def record_product_specs(product: dict, merged, issues: list[dict], offers: list[dict],
+                         ref_info: dict, label_gaps: dict[str, int], report) -> None:
+    category = product.get("category")
+    product["specs"] = merged.specs
+    product["spec_sources"] = merged.sources
+    product["attributes"] = legacy.to_attributes(
+        category, merged.specs, passthrough=_extras(product))
+    # The reference sidecars are redundant now: their facts are merged.
+    product.pop("pcpartdb", None)
+    product.pop("pckombo", None)
+
+    report.add_product(
+        product_id=str(product.get("product_id") or ""),
+        category=category,
+        specs=merged.specs,
+        sources=merged.sources,
+        conflicts=merged.conflicts_as_dicts(),
+        invalid=merged.invalid_as_dicts(),
+        reference=ref_info,
+        issues=issues,
+        identity_uncertain=_identity_uncertain(product),
+        listing_identifiers={listing["listing_key"]: {
+            _compact(listing[key]) for key in ("mpn", "vendor_sku") if listing.get(key)
+        } for listing in offers if listing.get("listing_key")},
+        selected_evidence={field: _fact_payload(fact) for field, fact in merged.selected.items()
+                           if fact.evidence and fact.evidence.get("match_method") != "projection"
+                           and merged.sources.get(field) == fact.tier_name
+                           and same_value(merged.specs.get(field), fact.value, field=field)},
+        label_gaps=[{"label": label, "count": count} for label, count
+                    in sorted(label_gaps.items(), key=lambda item: -item[1])],
+    )
+
+
 def build_product_specs(products: list[dict], listings: list[dict] | None = None,
-                        *, report=None, verbose: bool = True) -> dict:
+                        *, report=None, verbose: bool = True,
+                        overrides: dict | None = None, capture=None) -> dict:
     """Merge and validate specs for every product (mutates `products`)."""
     from .report import CoverageReport
 
@@ -312,77 +394,25 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
                     product.get("product_id"), category, offers).items():
                 facts.setdefault(key, []).extend(value)
 
-        # Manual overrides are king.
-        for key, value in reference.overrides_for(product).items():
-            facts.setdefault(key, []).extend(value)
-
-        merged = merge_facts(category, facts)
-        if "part_numbers" in merged.specs:
-            merged.specs["part_numbers"] = with_model_code(
-                merged.specs.get("part_numbers"), offers)
-        # The product's own titles witness the merged value (audit 2026-11-10
-        # F/G): two independent sources against it replace it, one flags it.
-        issues, title_supported = witness.apply_title_witness(
-            category, merged.specs, merged.sources, per_listing, facts)
-        fill_derived(category, merged.specs, merged.sources)
-        # cross_check FIRST, then inference. The order matters: a consistency
-        # rule may null a contradictory value (a tray CPU that claims a bundled
-        # cooler), and inference only ever fills nulls — running it before the
-        # drop left those fields empty even though the rule that emptied them
-        # implies the answer. Inference reads packaging/socket/etc., never the
-        # fields cross_check drops, so nothing it writes is checked afterwards.
-        issues.extend(cross_check(category, merged.specs, merged.sources,
-                                  title_supported=title_supported))
-        derived_fields = infer_specs(
-            category, merged.specs, merged.sources,
-            context=_evidence_context(by_product.get(str(product.get("product_id")), [])))
-        # Inference is intentionally untrusted output: validate both its
-        # individual values and any new cross-field relationships.
-        issues.extend(revalidate_derived(
-            category, merged.specs, merged.sources))
-        # Derived values face the titles too (review 2, 2026-11-12): the first
-        # witness pass ran before inference filled them. Only the fields a
-        # rule wrote are re-checked, so a merged value is witnessed once.
-        if derived_fields:
-            more, supported_now = witness.apply_title_witness(
-                category, merged.specs, merged.sources, per_listing, facts,
-                only=set(derived_fields))
-            issues.extend(more)
-            title_supported |= supported_now
-        issues.extend(cross_check(category, merged.specs, merged.sources,
-                                  title_supported=title_supported))
+        ref_info = {"matched": reference_row is not None, "method": method,
+                    "score": round(score, 1) if score is not None else None,
+                    "name": (reference_row or {}).get("name")}
+        context = _evidence_context(offers)
+        if capture is not None:
+            routes = tuple(reference.override_routes(product, overrides=overrides))
+            override_facts = reference.override_facts(category, routes[0].entry) if routes else {}
+            if routes:
+                capture(product.copy(), routes, facts, per_listing, offers, context, ref_info, label_gaps)
+        elif overrides is not None:
+            _, entry = reference.override_entry_for(product, overrides=overrides)
+            override_facts = reference.override_facts(category, entry)
+        else:
+            override_facts = reference.overrides_for(product)
+        merged, issues, derived_fields = resolve_product_specs(
+            category, facts, per_listing, offers, context, override_facts)
         derived_total += len(derived_fields)
 
-        product["specs"] = merged.specs
-        product["spec_sources"] = merged.sources
-        product["attributes"] = legacy.to_attributes(
-            category, merged.specs, passthrough=_extras(product))
-        # The reference sidecars are redundant now: their facts are merged.
-        product.pop("pcpartdb", None)
-        product.pop("pckombo", None)
-
-        report.add_product(
-            product_id=str(product.get("product_id") or ""),
-            category=category,
-            specs=merged.specs,
-            sources=merged.sources,
-            conflicts=merged.conflicts_as_dicts(),
-            invalid=merged.invalid_as_dicts(),
-            reference={"matched": reference_row is not None, "method": method,
-                       "score": round(score, 1) if score is not None else None,
-                       "name": (reference_row or {}).get("name")},
-            issues=issues,
-            identity_uncertain=_identity_uncertain(product),
-            listing_identifiers={listing["listing_key"]: {
-                _compact(listing[key]) for key in ("mpn", "vendor_sku") if listing.get(key)
-            } for listing in offers if listing.get("listing_key")},
-            selected_evidence={field: _fact_payload(fact) for field, fact in merged.selected.items()
-                               if fact.evidence and fact.evidence.get("match_method") != "projection"
-                               and merged.sources.get(field) == fact.tier_name
-                               and same_value(merged.specs.get(field), fact.value, field=field)},
-            label_gaps=[{"label": label, "count": count} for label, count
-                        in sorted(label_gaps.items(), key=lambda item: -item[1])],
-        )
+        record_product_specs(product, merged, issues, offers, ref_info, label_gaps, report)
 
     report.schema_misses = [
         {"category": category, "field": field, "value": value, "count": count}

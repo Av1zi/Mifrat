@@ -40,43 +40,10 @@ def _manual_product_id(category: str, keys: list[str]) -> str:
     return f"manual:{_slug(category) or 'other'}:{stem or 'pair'}"
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--dry-run", action="store_true",
-        help="report what would change without writing manual_products.json",
-    )
-    args = parser.parse_args()
-
-    if not DECISIONS_PATH.exists():
-        print("no decisions file (run the review tool first), nothing to do")
-        return 0
-    decisions = json.loads(DECISIONS_PATH.read_text(encoding="utf-8"))
-    if not decisions:
-        print("no decisions recorded, nothing to do")
-        return 0
-
-    manual = (
-        json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
-        if MANUAL_PATH.exists()
-        else {}
-    )
+def apply_decisions(manual: dict, decisions: dict, listings: dict) -> tuple[int, int, int]:
+    """Apply supplied listing-pair decisions to a caller-owned ledger object."""
     manual.setdefault("products", [])
     manual.setdefault("blocked_pairs", [])
-
-    listings: dict[str, dict] = {}
-    if CATALOG_PATH.exists():
-        try:
-            catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-            listings = {
-                item["listing_key"]: item
-                for item in catalog.get("listings", [])
-                if item.get("listing_key")
-            }
-        except (ValueError, OSError) as exc:
-            print(f"warning: cannot read catalog ({exc}); "
-                  f"metadata will be sparse")
-
     key_to_pid: dict[str, str] = {}
     for product in manual["products"]:
         for lk in product.get("listing_keys", []):
@@ -159,6 +126,48 @@ def main() -> int:
     manual["blocked_pairs"] = sorted(ordered_pairs)
     manual["products"] = sorted(
         manual["products"], key=lambda p: str(p.get("product_id", "")))
+
+    return added_products, added_blocks, skipped
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--dry-run", action="store_true",
+        help="report what would change without writing manual_products.json",
+    )
+    args = parser.parse_args()
+
+    if not DECISIONS_PATH.exists():
+        print("no decisions file (run the review tool first), nothing to do")
+        return 0
+    decisions = json.loads(DECISIONS_PATH.read_text(encoding="utf-8"))
+    if not decisions:
+        print("no decisions recorded, nothing to do")
+        return 0
+
+    manual = (
+        json.loads(MANUAL_PATH.read_text(encoding="utf-8"))
+        if MANUAL_PATH.exists()
+        else {}
+    )
+    manual.setdefault("products", [])
+    manual.setdefault("blocked_pairs", [])
+
+    listings: dict[str, dict] = {}
+    if CATALOG_PATH.exists():
+        try:
+            catalog = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+            listings = {
+                item["listing_key"]: item
+                for item in catalog.get("listings", [])
+                if item.get("listing_key")
+            }
+        except (ValueError, OSError) as exc:
+            print(f"warning: cannot read catalog ({exc}); "
+                  f"metadata will be sparse")
+
+    added_products, added_blocks, skipped = apply_decisions(manual, decisions, listings)
 
     print(f"decisions: {len(decisions)}, new manual products: "
           f"{added_products}, new blocked pairs: {added_blocks}, "

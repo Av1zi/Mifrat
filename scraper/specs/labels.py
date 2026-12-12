@@ -37,6 +37,7 @@ import re
 
 from . import schema
 from .canon import HE_COLOR_WORDS
+from .values import is_placeholder
 
 # --------------------------------------------------------------------------
 # Special action tokens (implemented in resolvers/vendor_struct.py)
@@ -1104,7 +1105,8 @@ def clean_detail_value(value) -> str | None:
     if not isinstance(value, str):
         return value
     text = re.sub(r"\s+", " ", str(value)).strip()
-    if not text:
+    # Check the whole cell before a negation turns "לא ידוע" into "no".
+    if is_placeholder(text):
         return None
     if _MOJIBAKE_RE.search(text) or _PROMO_RE.search(text):
         return None
