@@ -3610,7 +3610,7 @@
 "ivory:180169":"model:memory:cl40-elite-ted516g4800c4001-16gb-x1-4800mhz-cl40-black",
 "ivory:180253":"model:gpu:32gb-5090-astral-gddr7-geforce-oc-rog-rtx-32gb",
 "ivory:180256":"model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
-"ivory:180560":"model:storage:hdwt720uzsva-s300-2000gb",
+"ivory:180560":"model:storage:hdwt720uzsva-s300-2000gb-sata",
 "ivory:180653":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-black",
 "ivory:180656":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-white",
 "ivory:180665":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-black",
@@ -28969,7 +28969,7 @@
 "Western Digital WD Green WDS500G5G0A III 500GB SATA SSD 2.5-inch",
 "storage"
 ],
-"model:storage:hdwt720uzsva-s300-2000gb":[
+"model:storage:hdwt720uzsva-s300-2000gb-sata":[
 "Toshiba HDWT720UZSVA 2TB 3.5\"",
 "storage"
 ],

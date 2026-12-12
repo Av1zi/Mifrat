@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-12T03:36:50+00:00",
+ "generated_at": "2026-12-12T10:44:53+00:00",
  "night": "2026-12-12",
  "suite": "publish",
  "escalate_nights": 3,
@@ -12,7 +12,7 @@
    "title": "Spec schema <-> frontend drift",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -23,7 +23,7 @@
    "title": "Manufacturer data at the schema version",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -56,7 +56,7 @@
    "title": "Spec merge-layer rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -111,7 +111,7 @@
    "title": "Identity reader fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -166,7 +166,7 @@
    "title": "KSP listing-tag mapper",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP delayed recovery and captured routes",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.3,
+   "seconds": 4.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -243,7 +243,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -265,7 +265,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 1.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 7.3,
+   "seconds": 8.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -331,7 +331,7 @@
    "title": "AI-extraction verifier and client",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -364,7 +364,7 @@
    "title": "Spec invariants self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 1.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 1.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 14.9,
+   "seconds": 23.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -474,7 +474,7 @@
    "title": "Site is not a wall of placeholder covers",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -496,7 +496,7 @@
    "title": "Ops report files",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -507,7 +507,7 @@
    "title": "Publish set coherence",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,10 +529,10 @@
    "title": "Spec golden fixtures",
    "status": "warn",
    "exit": 2,
-   "seconds": 1.0,
+   "seconds": 1.2,
    "since": "2026-12-11T00:57:26+00:00",
    "nights": 2,
-   "detail": "[golden] warn: model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280\n[golden] note: 1 product(s) were re-keyed since the previous catalog\n  - model:case:01-7-c-def7a-define-fd-black -> model:case:7-define-black\n[golden] pass (identity churn) — 85 assertions over 13 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280"
+   "detail": "[golden] warn: model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280\n[golden] note: 1 product(s) were re-keyed since the previous catalog\n  - model:storage:hdwt720uzsva-s300-2000gb -> model:storage:hdwt720uzsva-s300-2000gb-sata\n[golden] pass (identity churn) — 85 assertions over 13 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:storage:mz-v9v1t0bw-1000gb (Samsung 990 1TB SSD (MZ-V9V1T0BW)): its product id is gone; an anchor still resolves it to model:storage:0-4-990-1000gb-pciegen40-m22280"
   },
   {
    "name": "identity",
@@ -540,10 +540,10 @@
    "title": "Identity-merge invariants",
    "status": "warn",
    "exit": 1,
-   "seconds": 0.9,
+   "seconds": 1.2,
    "since": "2026-12-12T03:36:50+00:00",
    "nights": 1,
-   "detail": "  I1 products      1713 checked\n  I2 identities    3435 checked\n  I3 cpu products  208 checked\n  I4 products      1713 checked\n  I5 twin aliases  33 checked\n  I6 cpu products  208 checked\n  [fail] I2: cpu / 14600kf held by 2 products ['manual:cpu:1pc-199732-tms-c14600kft-yahav-8755', 'model:cpu:14600kf-tray']\n[fail] 1 identity invariant(s) broken"
+   "detail": "  I1 products      1713 checked\n  I2 identities    3439 checked\n  I3 cpu products  208 checked\n  I4 products      1713 checked\n  I5 twin aliases  33 checked\n  I6 cpu products  208 checked\n  [fail] I2: cpu / 14600kf held by 2 products ['manual:cpu:1pc-199732-tms-c14600kft-yahav-8755', 'model:cpu:14600kf-tray']\n[fail] 1 identity invariant(s) broken"
   },
   {
    "name": "categories",
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 10.4,
+   "seconds": 12.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,7 +595,7 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 45.7,
+   "seconds": 56.6,
    "since": "2026-12-09T04:32:11+00:00",
    "nights": 4,
    "detail": "...2])\n  [fail] override model:storage:750-series-400gb-pciex4-pciecard changes no output on model:storage:750-series-400gb-pciex4-pciecard (fields ['capacity_gb']: [400])\n  [fail] override model:case:dynamic-o11-v2-black changes no output on model:case:dynamic-o11-v2-black (fields ['drive_bays_35']: [2])\n  [fail] override model:case:m-o11-vision-black changes no output on model:case:m-o11-vision-black (fields ['type']: ['Mini Tower'])\n  [fail] override model:case_fan:f140-fan-retail-single-140mm-1-rgb-black changes no output on model:case_fan:f140-fan-retail-single-140mm-1-rgb-black (fields ['size_mm']: [140])\n  [fail] override model:case_fan:120mm-megacool-pack-single-120mm-1-black changes no output on model:case_fan:120mm-megacool-pack-single-120mm-1-black (fields ['color']: ['Black'])\n  [fail] override model:case:c5-curve-white changes no output on model:case:c5-curve-white (fields ['color']: ['White'])\n  [fail] override model:psu:a1000gl-mag-pcie5-white changes no output on model:psu:a1000gl-mag-pcie5-white (fields ['color']: ['White'])\n  [fail] blocked pairs naming a gone key: 11 > budget 8\n  [fail] qa_dismissed keys with no case: 15 > budget 10\n[check-ledgers] 198 failure(s)"
@@ -606,7 +606,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.0,
+   "seconds": 6.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -617,7 +617,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -628,7 +628,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -639,7 +639,7 @@
    "title": "Site image resolvability (2% budget)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
