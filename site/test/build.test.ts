@@ -237,7 +237,9 @@ describe("picker filtering and implied filters", () => {
   });
 
   it("uses the Sapphire card's 244 mm length for case clearance", () => {
-    const parts = { gpu: product("11350-04-20G", "Sapphire PULSE Radeon RX 9060 XT", { length_mm: 244 }) };
+    const parts = {
+      gpu: product("11350-04-20G", "Sapphire PULSE Radeon RX 9060 XT", { length_mm: 244 }),
+    };
     const tooShort = product("short", "Compact case", { max_gpu_length_mm: 200 });
     const fitsExactly = product("exact", "Case", { max_gpu_length_mm: 244 });
     expect(isProductCompatibleWithBuild(tooShort, "case", parts)).toBe(false);
