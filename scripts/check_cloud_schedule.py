@@ -37,7 +37,10 @@ def main() -> int:
     crawl = _run_step(jobs["scrape"], "crawl")
     assert "scrape-cloud-fallback-" in workflow, "fallback must not wait for detail jobs"
     assert "group: cloud-listing-" in workflow, "both schedules must share the same vendor lock"
-    assert "needs.schedule-gate.outputs.fallback != 'true'" in workflow, "fallback only recovers listing snapshots"
+    assert "needs.schedule-gate.outputs.fallback != 'true'" not in workflow, "fallback must recover detail too"
+    assert "group: cloud-detail-" in workflow, "detail check and marker must share a vendor lock"
+    assert "cloud-detail-attempt-$night-$VENDOR" in workflow
+    detail_attempt = _run_step(jobs["detail-scrape"], "attempt")
     detail_crawl = _run_step(jobs["detail-scrape"], "crawl")
     detail_images = _run_step(jobs["detail-scrape"], "images")
 
@@ -46,14 +49,17 @@ def main() -> int:
         output = folder / "output"
 
         def run(script: str, now: str, cron: str = primary, *,
-                prior: str = "0", spider: str = "ivory", expected_exit: int = 0) -> tuple[str, str]:
+                prior: str = "0", spider: str = "ivory", expected_exit: int = 0,
+                snapshot: str = "yes", block: str = "0") -> tuple[str, str]:
             output.write_text("", encoding="utf-8")
             env = dict(os.environ, MIFRAT_NOW=now, SCHEDULE=cron, SPIDER=spider,
                        EVENT="schedule", FALLBACK="false", VENDOR=spider, GITHUB_REPOSITORY="fixture/fixture",
                        GITHUB_OUTPUT=output.as_posix(), GITHUB_ENV=(folder / "env").as_posix(),
                        RUNNER_TEMP=folder.as_posix(), FIXTURE_PYTHON=Path(sys.executable).as_posix(),
-                       FIXTURE_PRIOR=prior)
-            env.pop("MIFRAT_NIGHT", None)
+                       FIXTURE_PRIOR=prior, FIXTURE_SNAPSHOT=snapshot, FIXTURE_BLOCK=block,
+                       MIFRAT_NIGHT="2026-12-02")
+            if cron != primary:
+                env["FALLBACK"] = "true"
             stub = """
             sleep() {
               case "$1" in
@@ -72,6 +78,7 @@ def main() -> int:
                 -m)
                   case "$2" in
                     scraper.run_cloud_detail|scraper.download_images) echo "fixture ran $2" ;;
+                    scraper.cloud_detail_gate) test "$FIXTURE_SNAPSHOT" = yes ;;
                     *) return 45 ;;
                   esac
                   ;;
@@ -80,7 +87,11 @@ def main() -> int:
             }
             python3() { python "$@"; }
             gh() {
-              test "$6" = "name=cloud-listing-attempt-2026-12-02-$SPIDER" || return 43
+              case "$6" in
+                name=cloud-vendor-block-2026-12-02-$SPIDER) echo "$FIXTURE_BLOCK"; return ;;
+                name=cloud-listing-attempt-2026-12-02-$SPIDER|name=cloud-detail-attempt-2026-12-02-$SPIDER) ;;
+                *) return 43 ;;
+              esac
               test "$FIXTURE_PRIOR" != error || return 42
               echo "$FIXTURE_PRIOR"
             }
@@ -137,6 +148,15 @@ def main() -> int:
         assert not result and "no published listing snapshot" in log
         assert "completed=true" in run(detail_crawl, pre_cutoff, spider="onepc")[0]
         assert "fixture ran scraper.download_images" in run(detail_images, pre_cutoff)[1]
+        for vendor in ("ivory", "yahav"):
+            for cron in (primary, fallback):
+                result, _ = run(detail_attempt, pre_cutoff, cron, spider=vendor)
+                assert f"marker=cloud-detail-attempt-2026-12-02-{vendor}" in result
+                assert not run(detail_attempt, pre_cutoff, cron, spider=vendor, prior="1")[0]
+                assert not run(detail_attempt, pre_cutoff, cron, spider=vendor, block="1")[0]
+                assert not run(detail_attempt, pre_cutoff, cron, spider=vendor, snapshot="no")[0]
+        assert not run(detail_attempt, pre_cutoff, prior="error", expected_exit=42)[0]
+        assert not run(detail_attempt, pre_cutoff, fallback, spider="onepc")[0]
     print("[cloud-schedule] pass - early queue, morning cutoff, and per-vendor attempt guard")
     return 0
 

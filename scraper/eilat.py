@@ -137,15 +137,29 @@ def ivory_catalog_id(url: str) -> str | None:
     return values[0] if len(values) == 1 and re.fullmatch(r"[0-9]+", values[0]) else None
 
 
+def ivory_requested_id(row: dict) -> str | None:
+    """Attempt identity, distinct from a page identity that can verify prices."""
+    extra = row.get("extra")
+    check = extra.get("ivory_eilat_check") if isinstance(extra, dict) else None
+    requested = check.get("requested_catalog_id") if isinstance(check, dict) else None
+    if isinstance(requested, str) and re.fullmatch(r"[0-9]+", requested):
+        return requested
+    return ivory_catalog_id(str(row.get("url") or ""))
+
+
 def ivory_price_refresh_queue(
     listings: list[dict], detail_rows: list[dict], pending: list[dict],
-    now: datetime, limit: int,
+    now: datetime, limit: int, *, metrics: dict | None = None,
 ) -> list[dict]:
-    """Use spare detail slots for missing prices, expiry, and a bounded sample."""
-    if limit <= 0:
-        return []
+    """Protect prices due before the next nightly slot, then fund first checks.
+
+    Use the next night's hard cutoff as the refresh deadline, so an early
+    queue does not spend slots sampling prices that expire before a late run.
+    Metrics count all eligible work, including overflow when no slots remain.
+    """
     oldest = datetime.min.replace(tzinfo=timezone.utc)
     latest_visit: dict[str, dict] = {}
+    latest_check: dict[str, dict] = {}
     latest_verified: dict[str, dict] = {}
 
     def record(row):
@@ -157,18 +171,25 @@ def ivory_price_refresh_queue(
         return check if isinstance(check, dict) else {}
 
     for row in detail_rows:
-        catalog_id = ivory_catalog_id(str(row.get("url") or ""))
+        catalog_id = ivory_requested_id(row)
         stamp = _stamp(row)
         if row.get("vendor_id") != "ivory" or not catalog_id or not (oldest < stamp <= now):
             continue
-        for table in (latest_visit, latest_verified):
-            if (table is latest_verified
-                    and check_of(row).get("outcome") == "redirect_unverified"):
+        for table in (latest_visit, latest_check, latest_verified):
+            check = check_of(row)
+            if table is latest_check and not (check or record(row).get("eilat_listing_price")
+                                              or row.get("price_refresh")):
+                continue
+            if table is latest_verified and (
+                    ivory_catalog_id(str(row.get("url") or "")) != catalog_id
+                    or check.get("outcome") in {"redirect_unverified", "request_failed"}):
                 continue
             if stamp >= _stamp(table.get(catalog_id, {})):
                 table[catalog_id] = row
 
     night = scrape_night(now)
+    from zoneinfo import ZoneInfo
+    next_cutoff = datetime.combine(night + timedelta(days=1), time(9), ZoneInfo("Asia/Jerusalem"))
     seen = {ivory_catalog_id(entry["url"]) for entry in pending}
     candidates = []
     for row in listings:
@@ -180,60 +201,71 @@ def ivory_price_refresh_queue(
             continue
         seen.add(catalog_id)
         visit = latest_visit.get(catalog_id, {})
-        checked = _stamp(visit)
-        if visit and scrape_night(checked) == night:
+        if visit and scrape_night(_stamp(visit)) == night:
             continue
+        attempt = latest_check.get(catalog_id, {})
+        checked = _stamp(attempt)
 
         verified = latest_verified.get(catalog_id, {})
         obs = record(verified).get("eilat_listing_price")
         obs = obs if isinstance(obs, dict) else {}
         old_regular = _price(obs.get("regular_price_ils"))
         old_eilat = _price(obs.get("price_ils"))
-        check = check_of(visit)
+        check = check_of(attempt)
         attempted_regular = _price(check.get("listing_regular_price_ils"))
         valid_price = old_eilat is not None and old_regular is not None and plausible(old_eilat, old_regular)
 
-        if not visit:
-            rank, reason = 0, "unvisited"
-        elif (attempted_regular or old_regular) not in (None, regular):
-            rank, reason = 0, "regular_price_changed"
-        elif check.get("outcome") == "redirect_unverified":
+        if check.get("outcome") in {"redirect_unverified", "request_failed"}:
             # Leave time before repeating an unverifiable response.
             if now - checked < IVORY_NO_PRICE_RETRY:
                 continue
-            rank, reason = 2, "retry_unverified_redirect"
+            rank, reason = 3, "retry_unverified_redirect" if check["outcome"] == "redirect_unverified" else "retry_no_price"
+        elif (attempted_regular or old_regular) not in (None, regular):
+            rank, reason = 0, "regular_price_changed"
         elif valid_price and now - _stamp(verified) >= DETAIL_MAX_AGE:
             rank, reason = 0, "expired_price"
-        elif valid_price and now - _stamp(verified) >= DETAIL_MAX_AGE - timedelta(days=1):
+        elif valid_price and _stamp(verified) + DETAIL_MAX_AGE <= next_cutoff:
             rank, reason = 1, "expiring_price"
+        elif not attempt:
+            rank, reason = 2, "first_price_check"
         elif not valid_price:
             # Legacy attempts had no explicit verdict. Let old ones get one
             # bounded backfill attempt, then use the longer recorded cooldown.
             cooldown = IVORY_NO_PRICE_RETRY if check else DETAIL_MAX_AGE
             if now - checked < cooldown:
                 continue
-            rank, reason = 2, "retry_no_price"
+            rank, reason = 3, "retry_no_price"
         else:
             if old_regular != regular:
                 continue
-            rank, reason = 3, "unchanged_sample"
+            rank, reason = 4, "unchanged_sample"
 
         entry = {"vendor_sku": sku, "url": url, "price_refresh": True,
                  "ivory_refresh_reason": reason, "listing_regular_price_ils": regular}
         if reason == "unchanged_sample":
             entry["previous_eilat_price_ils"] = old_eilat
-        candidates.append((rank, checked, catalog_id, entry))
+        deadline = _stamp(verified) + DETAIL_MAX_AGE if valid_price else _stamp(visit)
+        candidates.append((rank, deadline, catalog_id, entry))
 
     result = []
     sampled = 0
     for rank, _, _, entry in sorted(candidates, key=lambda x: x[:3]):
-        if rank == 3:
+        if len(result) >= max(0, limit):
+            break
+        if rank == 4:
             if sampled >= IVORY_SAMPLE_LIMIT:
                 break
             sampled += 1
         result.append(entry)
-        if len(result) == limit:
-            break
+    if metrics is not None:
+        from collections import Counter
+        due = Counter(entry["ivory_refresh_reason"] for rank, _, _, entry in candidates if rank <= 1)
+        selected = Counter(entry["ivory_refresh_reason"] for entry in result)
+        metrics.update(eligible=len(candidates), selected=dict(selected), due=dict(due),
+                       due_overflow=sum(due.values()) - sum(selected[reason] for reason in due),
+                       first_check_count=sum(entry["ivory_refresh_reason"] == "first_price_check"
+                                             for _, _, _, entry in candidates),
+                       refresh_deadline=next_cutoff.isoformat())
     return result
 
 
@@ -327,7 +359,8 @@ def ivory_detail_rows(
                 continue
             extra = row.get("extra")
             check = extra.get("ivory_eilat_check") if isinstance(extra, dict) else None
-            if isinstance(check, dict) and check.get("outcome") == "redirect_unverified":
+            if isinstance(check, dict) and (check.get("outcome") in {"redirect_unverified", "request_failed"}
+                                           or ivory_requested_id(row) != catalog_id):
                 continue
             stamp = _stamp(row)
             if not (now - DETAIL_MAX_AGE <= stamp <= now):

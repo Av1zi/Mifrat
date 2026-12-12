@@ -48,7 +48,7 @@ on:
   workflow_dispatch: {}
 
 # Keep primary and manual detail runs serialized through publication.
-# The listing-only fallbacks must be able to proceed while detail work runs.
+# Fallback listings can proceed while detail work runs; detail has its own lock.
 concurrency:
   group: ${{ github.event.schedule != '' && github.event.schedule != '7 19 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
   cancel-in-progress: false
@@ -220,6 +220,7 @@ jobs:
         if: steps.attempt.outputs.run == 'true'
         env:
           EVENT: ${{ github.event_name }}
+          MIFRAT_CRAWL_RESULT: ${{ runner.temp }}/listing-result.json
         run: |
           if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
             echo "::warning::$SPIDER reached its start step outside the scrape window; skipping"
@@ -227,6 +228,20 @@ jobs:
           fi
           python scraper/run_spider.py "$SPIDER"
           echo 'completed=true' >> "$GITHUB_OUTPUT"
+      - name: Preserve a listing block for later detail gates
+        id: blocked
+        if: "!cancelled() && steps.crawl.outcome == 'failure'"
+        run: |
+          if [ -f "$RUNNER_TEMP/listing-result.json" ] && python -c 'import json,os,sys; sys.exit(json.load(open(os.environ["RUNNER_TEMP"]+"/listing-result.json"))["outcome"] != "blocked")'; then
+            echo "marker=cloud-vendor-block-$MIFRAT_NIGHT-$SPIDER" >> "$GITHUB_OUTPUT"
+          fi
+      - if: "!cancelled() && steps.blocked.outputs.marker != ''"
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ${{ steps.blocked.outputs.marker }}
+          path: ${{ runner.temp }}/listing-result.json
+          retention-days: 2
+          if-no-files-found: error
       # Publish ONLY this job's own snapshot file. Never `data/raw/` — the
       # matrix jobs run in parallel on stale checkouts, and `git add` on a
       # shared directory stages the siblings' files as DELETED (Sep 2026
@@ -301,6 +316,7 @@ jobs:
   detail-scrape:
     permissions:
       contents: read
+      actions: read
     # publish-scrape too, so the detail push lands after the snapshot pushes
     # exactly as when the scrape legs pushed themselves.
     needs: [schedule-gate, scrape, publish-scrape]
@@ -311,13 +327,18 @@ jobs:
     # The failed vendor is covered by normalize's 14-day stale-forward.
     # (Plonter dropped 2026-09-29 — its detail loop entries are removed
     # below, but its committed detail file + images stay as history.)
-    if: "!cancelled() && needs.schedule-gate.outputs.run == 'true' && needs.schedule-gate.outputs.fallback != 'true'"
+    if: "!cancelled() && needs.schedule-gate.outputs.run == 'true'"
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
         vendor: [ivory, onepc, yahav]
+    # Primary/fallback/manual share the check-and-record critical section.
+    # The durable night marker holds exclusion beyond this job's publication.
+    concurrency:
+      group: cloud-detail-${{ github.ref }}-${{ matrix.vendor }}
+      cancel-in-progress: false
     env:
       VENDOR: ${{ matrix.vendor }}
       EVENT: ${{ github.event_name }}
@@ -330,16 +351,58 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt --break-system-packages
+      - name: Check published night and previous detail attempts
+        id: attempt
+        env:
+          FALLBACK: ${{ needs.schedule-gate.outputs.fallback }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 1PC's Nano listing schedule remains independent of cloud fallback.
+          if [ "$VENDOR" = "onepc" ]; then
+            if [ "$FALLBACK" = "true" ]; then exit 0; fi
+          elif ! python -m scraper.cloud_detail_gate "$VENDOR"; then
+            echo "$VENDOR needs a published current snapshot and an open window; skipping detail"
+            exit 0
+          fi
+          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then exit 0; fi
+          night="$(python scraper/night.py)"
+          for marker in "cloud-vendor-block-$night-$VENDOR" "cloud-detail-attempt-$night-$VENDOR"; do
+            attempts="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$marker" --jq '.total_count')"
+            if [ "$attempts" -gt 0 ]; then
+              echo "$VENDOR blocked or detail already attempted this night; skipping"
+              exit 0
+            fi
+          done
+          echo "MIFRAT_NIGHT=$night" >> "$GITHUB_ENV"
+          echo "$night $VENDOR" > "$RUNNER_TEMP/cloud-detail-attempt"
+          echo "marker=cloud-detail-attempt-$night-$VENDOR" >> "$GITHUB_OUTPUT"
+          echo 'run=true' >> "$GITHUB_OUTPUT"
+      - name: Record detail attempt before contacting the vendor
+        if: steps.attempt.outputs.run == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ${{ steps.attempt.outputs.marker }}
+          path: ${{ runner.temp }}/cloud-detail-attempt
+          retention-days: 2
+          if-no-files-found: error
       # Build pending lists: diff listing output vs the detail_scraped ledger
       # (TMS excluded — it's not cloud-run; the Nano handles it. Plonter
       # dropped 2026-09-29, see decisions.md).
-      - run: python -m scraper.make_detail_pending make "$VENDOR" --limit 200
+      - if: steps.attempt.outputs.run == 'true'
+        run: |
+          python -m scraper.make_detail_pending mark "$VENDOR"
+          if [ "$VENDOR" = "ivory" ]; then
+            python -m scraper.make_detail_pending make "$VENDOR"
+          else
+            python -m scraper.make_detail_pending make "$VENDOR" --limit 200
+          fi
       # Run detail spiders, skipping vendors with nothing pending. `-o`
       # APPENDS — never `-O` overwrite: the committed detail file holds
       # the full history, and a small nightly chunk must not wipe it
       # (an -O + tiny-pending run would destroy thousands of rows).
       - name: Crawl detail and inspect real outcome
         id: crawl
+        if: steps.attempt.outputs.run == 'true'
         continue-on-error: true
         run: |
           if [ "$EVENT" = "schedule" ]; then
@@ -354,6 +417,8 @@ jobs:
               exit 0
             fi
           fi
+          if [ "$(python scraper/night.py)" != "$MIFRAT_NIGHT" ]; then exit 0; fi
+          if [ "$VENDOR" != "onepc" ] && ! python -m scraper.cloud_detail_gate "$VENDOR"; then exit 0; fi
           python -m scraper.run_cloud_detail "$VENDOR"
           echo 'completed=true' >> "$GITHUB_OUTPUT"
       # Download and resize cover images (files already on disk are

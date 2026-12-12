@@ -160,6 +160,23 @@ SHEKEL_RE = re.compile(r"₪\s*([\d,]+)")
 TILE_PARSER_VERSION = 2
 
 
+def missing_price_diagnostic(header) -> dict:
+    """Bounded, inert price-block evidence; no links, attributes or scripts."""
+    blocks = header.css(".product-card__price")
+    texts = blocks.xpath(".//text()[not(ancestor::script) and not(ancestor::style)]").getall()
+    text = " ".join(" ".join(texts).split())
+    quote = any(label in text.casefold() for label in (
+        "מחיר לפי בקשה", "מחיר בהצעת מחיר", "לקבלת הצעת מחיר", "price on request", "call for price",
+    ))
+    reason = "explicit_quote" if quote else "empty_price_block" if not text else "unreadable_price_text"
+    # A shape is only tag names plus whether the known normal-price hook exists.
+    # Examples are plain text, never raw HTML capable of carrying session data.
+    tags = [node.root.tag for node in blocks.css("*") if isinstance(node.root.tag, str)]
+    return {"reason": reason, "shape": "/".join(tags[:24]),
+            "normal_hook": bool(blocks.css(".product-card__price-normal")),
+            "block_present": bool(blocks), "text": text[:240]}
+
+
 def parse_tile_prices(sticker_text: str, normal_text: str | None,
                       block_text: str) -> dict:
     """Read one tile's price block (owner live check, 2026-11-12).
@@ -288,6 +305,7 @@ class TmsSpider(scrapy.Spider):
         self._incomplete = False
         self._tolerated_repeats = 0
         self._validation_failure: str | None = None
+        self._missing_price_shapes = set()
 
     # ------------------------------------------------------------------ #
     # Start requests – async style (Scrapy 2.13+), yields category URLs
@@ -430,6 +448,19 @@ class TmsSpider(scrapy.Spider):
             new_pc_deal = prices["new_pc_deal"]
             price_ils = prices["price_ils"]
             price_promo_ils = prices.get("price_promo_ils")
+            missing_price = None
+            if price_ils is None:
+                missing_price = missing_price_diagnostic(header)
+                stats = getattr(getattr(self, "crawler", None), "stats", None)
+                if stats is not None:
+                    stats.inc_value(f"tms/missing_price/{missing_price['reason']}")
+                shape = (missing_price["reason"], missing_price["shape"], missing_price["normal_hook"])
+                if shape not in self._missing_price_shapes and len(self._missing_price_shapes) < 12:
+                    self._missing_price_shapes.add(shape)
+                else:
+                    # Every missing row retains the reason; at most 12 rows
+                    # per pass retain the sanitized example for fixture review.
+                    missing_price = {"reason": missing_price["reason"]}
 
             tile_text = " ".join(tile.css("*::text").getall())
             bundle_only = BUNDLE_ONLY_MARKER in tile_text
@@ -468,6 +499,8 @@ class TmsSpider(scrapy.Spider):
             if self.region == "eilat":
                 item["channel"] = "eilat"
             vendor_meta = {}
+            if missing_price:
+                vendor_meta["missing_price"] = missing_price
             if self._run_id:
                 vendor_meta["tms_run"] = self._run_id
             if vendor_meta:

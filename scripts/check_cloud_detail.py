@@ -14,7 +14,23 @@ sys.path.insert(0, str(ROOT))
 
 
 def main():
+    from scraper.cloud_detail_gate import eligible
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        now = datetime(2026, 12, 13, 1, 47, tzinfo=timezone.utc)
+        path = root / "data/raw/2026-12-13/ivory.jsonl"
+        assert not eligible("ivory", now, root)
+        path.parent.mkdir(parents=True)
+        row = {"vendor_id": "ivory", "vendor_sku": "SKU", "url": "https://www.ivory.co.il/catalog.php?id=1",
+               "scraped_at": "2026-12-12T23:00:00+00:00"}
+        path.write_text(json.dumps(row), encoding="utf-8")
+        assert eligible("ivory", now, root)
+        assert not eligible("ivory", now.replace(hour=7), root)
+        for stamp in ("2026-12-11T23:00:00+00:00", "2026-12-13T02:00:00+00:00", "invalid"):
+            path.write_text(json.dumps({**row, "scraped_at": stamp}), encoding="utf-8")
+            assert not eligible("ivory", now, root)
     workflow = (ROOT / ".github/workflows/scrape-cloud.yml").read_text(encoding="utf-8")
+    assert 'if: "!cancelled() && steps.blocked.outputs.marker' in workflow, "block marker must survive failed listing"
     detail = workflow.split("  detail-scrape:\n", 1)[1].split("  publish-detail:\n", 1)[0]
     publish = workflow.split("  publish-detail:\n", 1)[1]
     for job in (detail, publish):
@@ -34,7 +50,7 @@ def main():
     for vendor in ("ivory", "onepc", "yahav"):
         cases = ["success", "blocked", "crashed", "empty", "no_specs"]
         if vendor == "ivory":
-            cases.append("price_refresh")
+            cases.extend(["price_refresh", "spec_prices", "request_failed"])
         for case in cases:
             result = subprocess.run([sys.executable, str(Path(__file__)), "--engine", vendor, case],
                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
@@ -42,7 +58,7 @@ def main():
             if result.returncode:
                 print(f"[cloud-detail] FAIL {vendor}/{case}: {result.stdout[-2000:]} {result.stderr[-2000:]}")
                 return 1
-    print("[cloud-detail] pass - workflow checks and 16 real-engine cases, including Ivory Eilat refresh")
+    print("[cloud-detail] pass - workflow checks and 18 real-engine cases, including Ivory spec prices and failures")
     return 0
 
 
@@ -70,11 +86,15 @@ if __name__ == "__main__":
             requests.append(request.url)
             status = 403 if case == "blocked" and request.url.endswith("/2") else 200
             body = b"<html>fixture</html>"
-            if case == "price_refresh":
+            if case in {"price_refresh", "spec_prices", "request_failed"}:
+                if case == "request_failed":
+                    return succeed(HtmlResponse(request.url, request=request, status=404, body=b"missing"))
                 regional = (b'<div class="eilatprice_product"><span id="priceforeilat">850</span></div>'
                             if ivory_catalog_id(request.url) == "2" else b"")
                 body = (b'<div id="pricetotalitemjs"><span class="print-actual-price">1000</span>'
-                        + regional + b"</div>")
+                         + regional + b"</div>")
+                if case == "spec_prices":
+                    body += b'<div id="panel2"><li><div>Model</div><div>Fixture</div></li></div>'
             return succeed(HtmlResponse(request.url, request=request, status=status,
                                         body=body, encoding="utf-8"))
 
@@ -86,7 +106,7 @@ if __name__ == "__main__":
             "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False, "LOG_LEVEL": "ERROR"}
 
         def parse_detail(self, response):
-            if case == "price_refresh":
+            if case in {"price_refresh", "spec_prices", "request_failed"}:
                 yield from super().parse_detail(response)
                 return
             if case == "crashed":
@@ -112,6 +132,22 @@ if __name__ == "__main__":
             output.parent.mkdir(parents=True)
             existing = '{"vendor_sku":"old","specs":{"model":"existing"}}\n'
             output.write_text(existing)
+            if case in {"spec_prices", "request_failed"}:
+                entries = [{"vendor_sku": str(i), "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
+                           for i in (1, 2, 3)]
+                pending.write_text(json.dumps(entries))
+                with patch.object(runner, "CrawlerProcess", Process), patch.object(runner, "IVORY_DETAIL_LIMIT", 2):
+                    assert runner.run(vendor) == (0 if case == "spec_prices" else 1)
+                saved = [json.loads(line) for line in output.read_text()[len(existing):].splitlines()]
+                assert len(requests) == len(saved) == 2, "pending specs escaped the shared detail cap"
+                assert all(row["extra"]["ivory_eilat_check"]["requested_catalog_id"] for row in saved)
+                if case == "spec_prices":
+                    assert all(row["specs"] and not row.get("price_refresh") for row in saved)
+                    assert sum("eilat_listing_price" in row["extra"] for row in saved) == 1
+                else:
+                    assert all(row["extra"]["ivory_eilat_check"]["outcome"] == "request_failed" for row in saved)
+                    assert all(not row.get("specs") for row in saved)
+                raise SystemExit(0)
             if case == "price_refresh":
                 now = datetime.now(timezone.utc)
                 listings = [
@@ -141,7 +177,8 @@ if __name__ == "__main__":
                 }
                 assert "eilat_listing_price" not in refreshed[1]["extra"], "a page with no price fabricated an observation"
                 assert refreshed[1]["extra"]["ivory_eilat_check"] == {
-                    "outcome": "no_price_observed", "ivory_refresh_reason": "retry_no_price",
+                    "outcome": "missing_price_field", "ivory_refresh_reason": "first_price_check",
+                    "requested_catalog_id": "1", "page_catalog_id": "1",
                     "listing_regular_price_ils": 1000,
                 }
                 priced = ivory_detail_rows(output, [dict(row, listing_key=row["vendor_sku"]) for row in listings],

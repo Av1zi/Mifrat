@@ -32,13 +32,19 @@ def run(vendor: str) -> int:
     entries = json.loads(pending.read_text(encoding="utf-8")) if pending.exists() else []
     output = Path(f"data/raw/detail/{vendor}.jsonl")
     refresh = []
-    if vendor == "ivory" and len(entries) < IVORY_DETAIL_LIMIT:
+    if vendor == "ivory":
+        pending_count = len(entries)
+        entries = entries[:IVORY_DETAIL_LIMIT]
+        listings = _load_jsonl(_listing(vendor))
+        prices = {row.get("url"): row.get("price_ils") for row in listings}
+        entries = [{**entry, "listing_regular_price_ils": prices.get(entry["url"])} for entry in entries]
+        metrics = {"pending_specs": pending_count, "spec_overflow": max(0, pending_count - len(entries))}
         refresh = ivory_price_refresh_queue(
-            _load_jsonl(_listing(vendor)), _load_jsonl(output), entries,
+            listings, _load_jsonl(output), entries,
             datetime.now(timezone.utc), IVORY_DETAIL_LIMIT - len(entries),
+            metrics=metrics,
         )
-        print(f"ivory Eilat refresh queue: {dict(Counter(row['ivory_refresh_reason'] for row in refresh))}",
-              flush=True)
+        print(f"ivory Eilat refresh queue: {json.dumps(metrics, sort_keys=True)}", flush=True)
     if not (entries or refresh):
         write_result(f"{vendor}_detail", "ok", 0)
         return 0
@@ -61,7 +67,7 @@ def run(vendor: str) -> int:
         if check.get("ivory_refresh_reason") == "unchanged_sample":
             observed = extra.get("eilat_listing_price") or {}
             if observed.get("regular_price_ils") != check.get("listing_regular_price_ils"):
-                samples[check.get("outcome") if not observed else "regular_changed_during_visit"] += 1
+                samples[str(check.get("outcome") or "unknown") if not observed else "regular_changed_during_visit"] += 1
             elif observed.get("price_ils") == check.get("previous_eilat_price_ils"):
                 samples["same_eilat_price"] += 1
             else:

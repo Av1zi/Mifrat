@@ -43,7 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from scrapy.exceptions import CloseSpider
-from scraper.eilat import ivory_catalog_id
+from scraper.eilat import ivory_catalog_id, plausible
 from scraper.items import DetailItem  # add this to items.py — shape shown at bottom of file
 from scraper.image_urls import candidate_urls, is_probably_not_a_photo, photo_key
 from scraper.settings import PLAIN_HTTP_SETTINGS as NON_PLAYWRIGHT_DOWNLOAD_HANDLERS
@@ -201,17 +201,17 @@ def _gallery_images(response) -> list[str]:
     return out
 
 
-def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int] | None:
+def ivory_price_check(response, catalog_id: str | None) -> tuple[dict[str, int] | None, str]:
     """Read the two actual checkout prices from the product's own price box."""
     if catalog_id is None or ivory_catalog_id(response.url) != catalog_id:
-        return None
+        return None, "redirect_unverified"
     box = response.css("#pricetotalitemjs")
     if len(box) != 1:
-        return None
+        return None, "missing_price_box" if not box else "ambiguous_price_box"
     regional = box.css(".eilatprice_product #priceforeilat")
     regular = box.css(".print-actual-price")
     if len(regional) != 1 or len(regular) != 1:
-        return None
+        return None, "missing_price_field" if not regional or not regular else "ambiguous_price_field"
 
     def shekels(value: str) -> int | None:
         match = re.fullmatch(r"\s*([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)\s*₪?\s*", value)
@@ -220,8 +220,24 @@ def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int]
     main = shekels(regular.xpath("string(.)").get() or "")
     eilat = shekels(regional.xpath("string(.)").get() or "")
     if main is None or eilat is None or not (0 < eilat <= main):
-        return None
-    return {"price_ils": eilat, "regular_price_ils": main}
+        return None, "unreadable_price"
+    if not plausible(eilat, main):
+        return None, "implausible_price"
+    return {"price_ils": eilat, "regular_price_ils": main}, "price_observed"
+
+
+def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int] | None:
+    return ivory_price_check(response, catalog_id)[0]
+
+
+def _ivory_check(meta, outcome, response_id=None):
+    check = {"outcome": outcome, "requested_catalog_id": meta.get("ivory_catalog_id")}
+    if response_id:
+        check["page_catalog_id"] = response_id
+    for key in ("ivory_refresh_reason", "listing_regular_price_ils", "previous_eilat_price_ils"):
+        if meta.get(key) is not None:
+            check[key] = meta[key]
+    return check
 
 
 class IvoryDetailSpider(scrapy.Spider):
@@ -246,6 +262,7 @@ class IvoryDetailSpider(scrapy.Spider):
             yield scrapy.Request(
                 url=entry["url"],
                 callback=self.parse_detail,
+                errback=self.price_failed,
                 priority=-1 if refresh else 0,
                 meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"]),
                       "ivory_catalog_url": entry["url"], "price_refresh": refresh,
@@ -258,34 +275,25 @@ class IvoryDetailSpider(scrapy.Spider):
         catalog_id = response.meta.get("ivory_catalog_id")
         response_id = ivory_catalog_id(response.url)
         sku = str(response.meta["vendor_sku"])
-        observed = ivory_detail_eilat_price(response, catalog_id)
-        extra = {"eilat_listing_price": observed} if observed else {}
+        observed, outcome = ivory_price_check(response, catalog_id)
+        if observed and response.meta.get("listing_regular_price_ils") not in (None, observed["regular_price_ils"]):
+            outcome = "regular_price_mismatch"
+        check = _ivory_check(response.meta, outcome, response_id)
+        extra = {"ivory_eilat_check": check}
+        if observed:
+            extra["eilat_listing_price"] = observed
         target = urlparse(response.url)
         seo_product_url = (response_id is None and target.hostname in {"ivory.co.il", "www.ivory.co.il"}
                            and target.path.endswith(".html"))
-        if response.meta.get("price_refresh"):
-            # SEO redirects can account for a queue visit when the destination
-            # has a product price box. Only the exact ID contributes prices.
-            checked_url = response.url
-            if seo_product_url:
-                checked_url = response.meta.get("ivory_catalog_url", "")
-            if (catalog_id is not None and ivory_catalog_id(checked_url) == catalog_id
-                    and len(response.css("#pricetotalitemjs .print-actual-price")) == 1):
-                outcome = ("redirect_unverified" if seo_product_url else
-                           "price_observed" if observed else "no_price_observed")
-                check = {"outcome": outcome}
-                for key in ("ivory_refresh_reason", "listing_regular_price_ils", "previous_eilat_price_ils"):
-                    if response.meta.get(key) is not None:
-                        check[key] = response.meta[key]
-                extra["ivory_eilat_check"] = check
-                yield DetailItem(
-                    vendor_id="ivory", vendor_sku=sku, url=checked_url,
-                    scraped_at=datetime.now(timezone.utc).isoformat(), price_refresh=True,
-                    **({"extra": extra} if extra else {}),
-                )
-            return
-        if catalog_id is not None and response_id != catalog_id and not seo_product_url:
-            self.logger.warning("[ivory_detail] response changed catalog ID")
+        if response.meta.get("price_refresh") or (response_id != catalog_id and not seo_product_url):
+            # A rejected page is still a price attempt, never a successful spec
+            # visit. Keep its destination for diagnosis and requested ID for
+            # cooldowns; the join continues to require the exact page URL.
+            yield DetailItem(
+                vendor_id="ivory", vendor_sku=sku, url=response.url,
+                scraped_at=datetime.now(timezone.utc).isoformat(), price_refresh=True,
+                extra=extra,
+            )
             return
         specs = {}
         # Real structure (verified against catalog.php?id=30398, Ryzen 3
@@ -328,6 +336,21 @@ class IvoryDetailSpider(scrapy.Spider):
             image_urls=_gallery_images(response),
             scraped_at=datetime.now(timezone.utc).isoformat(),
             **({"extra": extra} if extra else {}),
+        )
+
+    def price_failed(self, failure):
+        # The block middleware owns the stop. Do not invent checks for queued
+        # requests it refused after the first block.
+        if getattr(self, "_blocked", False):
+            return
+        request = failure.request
+        if self.crawler.stats is not None:
+            self.crawler.stats.set_value("crawl/failed", True)
+        yield DetailItem(
+            vendor_id="ivory", vendor_sku=str(request.meta["vendor_sku"]),
+            url=request.url, price_refresh=True,
+            scraped_at=datetime.now(timezone.utc).isoformat(),
+            extra={"ivory_eilat_check": _ivory_check(request.meta, "request_failed")},
         )
 
 

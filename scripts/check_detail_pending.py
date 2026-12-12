@@ -55,6 +55,15 @@ def main():
                 "one completed Ivory product suppressed another product with the same barcode"
             )
             legacy = {**rows[0], "url": "https://www.ivory.co.il/product.html", "specs": good[0]}
+            requested = {**legacy, "extra": {"ivory_eilat_check": {
+                "requested_catalog_id": "100", "outcome": "redirect_unverified"}}}
+            detail._detail("ivory").write_text(json.dumps(requested), encoding="utf-8")
+            with patch.object(detail, "_core_gap_priorities", return_value={}):
+                detail.mark(["ivory"])
+                detail.make(["ivory"], 200)
+                assert json.loads(detail._pending("ivory").read_text()) == [rows[1]], (
+                    "requested-ID specs on a descriptive URL were selected again or hid a shared-barcode sibling"
+                )
             detail._detail("ivory").write_text(json.dumps(legacy), encoding="utf-8")
             with patch.object(detail, "_core_gap_priorities", return_value={}):
                 detail.make(["ivory"], 200)

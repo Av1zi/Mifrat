@@ -43,9 +43,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 try:
-    from scraper.eilat import ivory_catalog_id
+    from scraper.eilat import ivory_catalog_id, ivory_requested_id
 except ModuleNotFoundError:
-    from eilat import ivory_catalog_id
+    from eilat import ivory_catalog_id, ivory_requested_id
 
 # Plonter dropped 2026-09-29 (see decisions.md) — no new plonter detail is
 # queued or marked. Explicit `plonter` args still work (no validation against
@@ -213,7 +213,7 @@ def _load_ledger(v: str) -> set:
 
 def _detail_key(v: str, item: dict) -> str:
     if v == "ivory":
-        catalog_id = ivory_catalog_id(str(item.get("url") or ""))
+        catalog_id = ivory_requested_id(item)
         if catalog_id:
             return f"ivory:{catalog_id}"
     return str(item.get("vendor_sku") or "").strip()

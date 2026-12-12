@@ -16,6 +16,7 @@ from scraper.settings import TWISTED_REACTOR
 from scraper.spiders import ivory, onepc, tms, yahav
 from scraper.spiders.detail_pages import YahavDetailSpider
 from scraper.spiders.ksp_detail import parse_specification
+from scraper.spiders.tms_eilat import TmsEilatSpider
 
 IVORY_ROUTES = [("cpu", "intel", 2674), ("motherboard", "amd", 2676)]
 YAHAV_SLOTS = dict(list(yahav.SCOPED_SLOTS.items())[:2])
@@ -107,6 +108,47 @@ class FixtureDownloader:
 
 
 class ListingCrawlTests(unittest.TestCase):
+    def test_missing_price_diagnostics(self):
+        fixture = Path(__file__).resolve().parents[1] / "scraper/fixtures/eilat/tms_missing_prices.html"
+        response = HtmlResponse("https://tms.co.il/fixture", body=fixture.read_bytes(), encoding="utf8")
+        for key, reason in (("quote", "explicit_quote"), ("empty", "empty_price_block"),
+                            ("unknown", "unreadable_price_text")):
+            header = response.css(f"#{key}")
+            diagnostic = tms.missing_price_diagnostic(header)
+            self.assertEqual(diagnostic["reason"], reason)
+            self.assertIsNone(tms.parse_tile_prices("", None, diagnostic["text"])["price_ils"])
+            self.assertNotIn("privateScript", json.dumps(diagnostic))
+            self.assertNotIn("must-not-survive", json.dumps(diagnostic))
+        # Exercise actual tile emission and the per-pass evidence bound.
+        tiles = "".join(f'<div class="product-card"><div class="product-card__header">'
+                        f'<div class="product-card__model"><a>{i}</a></div>'
+                        f'<div class="product-card__name"><a href="/{i}">Fixture</a></div>'
+                        '<div class="product-card__price"><span>מחיר מיוחד</span></div></div></div>'
+                        for i in range(15))
+        response = HtmlResponse("https://tms.co.il/fixture", body=tiles.encode(), encoding="utf8")
+        from scrapy.crawler import Crawler
+        from scrapy.statscollectors import MemoryStatsCollector
+        for base in (tms.TmsSpider, TmsEilatSpider):
+            crawler = Crawler(base)
+            crawler.stats = MemoryStatsCollector(crawler)
+            spider = base.from_crawler(crawler)
+            rows = [dict(row) for row in spider._parse_page(response, "cpu") if not hasattr(row, "method")]
+            self.assertEqual(len(rows), 15)
+            self.assertEqual(crawler.stats.get_value("tms/missing_price/unreadable_price_text"), 15)
+            self.assertEqual(sum("text" in row["vendor_meta"]["missing_price"] for row in rows), 1)
+            self.assertTrue(all(row["price_ils"] is None for row in rows))
+
+    def test_builder_candidate_is_not_a_price_source(self):
+        product = {"id": 123, "parent": 2674, "title": "Fixture", "barcode": "SKU", "price": 100,
+                   "eilat_price": 85}
+        response = TextResponse("https://www.ivory.co.il/fixture", encoding="utf8", body=json.dumps({
+            "Build": {"categories": [{"source_parent": 2674, "products": {"itm-123": product}}]}
+        }).encode())
+        row = dict(next(ivory.IvorySpider().parse(response, "cpu", 2674)))
+        self.assertEqual(row["vendor_meta"]["regional_field_candidates"], {"eilat_price": 85})
+        self.assertNotIn("eilat", row["vendor_meta"])
+        self.assertEqual(row["price_ils"], 100)
+
     def test_sections_and_runner_verdicts(self):
         checks = [
             (ivory.IvorySpider, "complete", 2, 2, "ok"),

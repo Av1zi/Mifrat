@@ -163,6 +163,14 @@ class IvorySpider(scrapy.Spider):
             if pid in self._seen_ids:
                 continue
             self._seen_ids.add(pid)
+            # Inspect already-fetched fields without promoting an unverified
+            # builder amount into the catalog. Values stay diagnostic until
+            # exact product-page pairs establish the field's meaning.
+            regional_fields = sorted(key for key in prod if re.search(r"eilat|אילת", key, re.I))[:8]
+            stats = getattr(getattr(self, "crawler", None), "stats", None)
+            if stats is not None:
+                stats.inc_value("ivory/builder_regional_fields/present" if regional_fields
+                                else "ivory/builder_regional_fields/absent")
 
             # The builder API returns a per-product `picture` path
             # (e.g. "files/catalog/reg/....webp") — free photo coverage
@@ -196,6 +204,10 @@ class IvorySpider(scrapy.Spider):
                     # decoded downstream via data/ivory_cut_labels.json
                     # (the table is committed; it is not inferred at runtime).
                     "cuts": prod.get("cuts"),
+                    **({"regional_field_candidates": {
+                        key: prod[key] for key in regional_fields
+                        if type(prod[key]) in (int, float, bool) or prod[key] is None
+                    }} if regional_fields else {}),
                 },
                 scraped_at=datetime.now(timezone.utc).isoformat(),
             )

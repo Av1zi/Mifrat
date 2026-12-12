@@ -39,8 +39,16 @@ consumed. Further recovery needs a KSP-approved price source; see the
 
 **Ivory** collects both prices from ordinary product pages as part of the
 nightly cloud job. The builder feed supplies regular prices. In the detail
-phase, pending specs go first, then the oldest unchecked product pages fill
-the existing 200-page nightly limit. Eilat observations expire after three
+phase, pending specs go first, then changed and deadline-due prices, first
+price checks, cooled-down misses and a bounded unchanged-price sample fill
+the existing 200-page nightly limit. The queue reports due work and overflow;
+its deadline is the next night's 09:00 Israel cutoff. Primary and fallback
+share a vendor/night detail attempt marker and vendor lock, requiring a
+published current listing snapshot, an open window and no recorded block.
+Every spec visit also records a price attempt, including the requested ID
+and a bounded rejection reason; usable specs and price checks have separate
+bookkeeping. Descriptive redirects can supply specs but cannot verify prices.
+Eilat observations expire after three
 days, require the same catalog ID and regular price, and leave branch stock
 unknown. The legacy Eilat category route stays disabled after the 2026-11-17
 block.

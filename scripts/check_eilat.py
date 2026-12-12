@@ -78,7 +78,7 @@ def check_ivory_queue() -> None:
         return {"vendor_sku": str(i), "listing_key": f"ivory:{i}", "price_ils": regular,
                 "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
 
-    def visit(i, age, regular=135, outcome=None):
+    def visit(i, age, regular: int | None = 135, outcome=None):
         row = {**listing(i), "vendor_id": "ivory",
                "scraped_at": (now - timedelta(hours=age)).isoformat(), "extra": {}}
         if regular is not None:
@@ -96,8 +96,23 @@ def check_ivory_queue() -> None:
     queue = eilat.ivory_price_refresh_queue(rows, details, pending, now, 20)
     expect("Ivory prioritizes backlog and avoids retrying recent no-price pages",
            [(x["vendor_sku"], x["ivory_refresh_reason"]) for x in queue],
-           [("3", "unvisited"), ("1", "expired_price"), ("2", "regular_price_changed"),
-            ("6", "expiring_price"), ("4", "retry_no_price"), ("7", "unchanged_sample")])
+           [("1", "expired_price"), ("2", "regular_price_changed"),
+            ("6", "expiring_price"), ("3", "first_price_check"), ("4", "first_price_check"),
+            ("7", "unchanged_sample")])
+    metrics = {}
+    eilat.ivory_price_refresh_queue(rows, details, pending, now, 0, metrics=metrics)
+    expect("zero spare capacity still reports due overflow", metrics["due_overflow"], 3)
+    limited = eilat.ivory_price_refresh_queue(rows, details, pending, now, 3)
+    expect("first checks never displace deadline work", [r["vendor_sku"] for r in limited], ["1", "2", "6"])
+    # The same deadline work is protected when the scheduler runs at midnight.
+    early = now.replace(hour=0)
+    expect("early run protects next-cutoff expiry", [r["vendor_sku"] for r in
+           eilat.ivory_price_refresh_queue(rows, details, pending, early, 3)], ["1", "2", "6"])
+    redirected = visit(10, 24, None, "redirect_unverified")
+    redirected["url"] = "https://www.ivory.co.il/product.html"
+    redirected["extra"]["ivory_eilat_check"]["requested_catalog_id"] = "10"
+    expect("spec redirect gets its own requested-ID cooldown",
+           eilat.ivory_price_refresh_queue([listing(10)], [redirected], [], now, 200), [])
     with tempfile.TemporaryDirectory() as tmp:
         detail = Path(tmp) / "ivory.jsonl"
         detail.write_text("\n".join(json.dumps(row) for row in details), encoding="utf-8")
@@ -128,25 +143,34 @@ def check_ivory_detail() -> None:
            ivory_detail_eilat_price(response(), catalog_id), want)
     item = dict(next(IvoryDetailSpider().parse_detail(response())))
     expect("Ivory ordinary detail item keeps observed prices",
-           item.get("extra"), {"eilat_listing_price": want})
+           item.get("extra"), {"eilat_listing_price": want, "ivory_eilat_check": {
+               "outcome": "price_observed", "requested_catalog_id": catalog_id, "page_catalog_id": catalog_id}})
     slug_response = response(markup + b'<div id="panel2"><li><div>Model</div><div>Fixture</div></li></div>')
     slug_response = slug_response.replace(url="https://www.ivory.co.il/example-product.html")
     slug_item = dict(next(IvoryDetailSpider().parse_detail(slug_response)))
     expect("Ivory SEO redirect preserves ordinary specs", slug_item.get("specs", {}).get("Model"), "Fixture")
-    expect("Ivory SEO redirect does not verify an Eilat price", slug_item.get("extra"), None)
+    expect("Ivory SEO redirect records rejection", slug_item.get("extra"), {
+        "ivory_eilat_check": {"outcome": "redirect_unverified", "requested_catalog_id": catalog_id}})
     refresh_request = request.replace(meta={**request.meta, "price_refresh": True,
                                             "ivory_catalog_url": url})
     refresh = slug_response.replace(request=refresh_request)
     attempts = [dict(item) for item in IvoryDetailSpider().parse_detail(refresh)]
     expect("a redirected refresh advances the queue without recording a price",
            [(o.get("url"), o.get("price_refresh"), o.get("extra")) for o in attempts],
-           [(url, True, {"ivory_eilat_check": {"outcome": "redirect_unverified"}})])
+           [(slug_response.url, True, {"ivory_eilat_check": {
+               "outcome": "redirect_unverified", "requested_catalog_id": catalog_id}})])
     other = refresh.replace(url="https://www.ivory.co.il/catalog.php?id=1")
-    expect("a mismatched catalog ID does not count as a successful visit",
-           list(IvoryDetailSpider().parse_detail(other)), [])
+    mismatch = dict(next(IvoryDetailSpider().parse_detail(other)))
+    expect("a mismatched ID is only a rejected price attempt", mismatch.get("price_refresh"), True)
+    expect("a mismatched catalog ID retains both IDs", mismatch["extra"]["ivory_eilat_check"], {
+        "outcome": "redirect_unverified", "requested_catalog_id": catalog_id, "page_catalog_id": "1"})
     offsite = refresh.replace(url="https://example.test/example-product.html")
-    expect("an offsite redirect does not count as a visit",
-           list(IvoryDetailSpider().parse_detail(offsite)), [])
+    offsite_item = dict(next(IvoryDetailSpider().parse_detail(offsite)))
+    expect("an offsite redirect cannot supply specs or prices",
+           (offsite_item.get("specs"), offsite_item["extra"].get("eilat_listing_price")), (None, None))
+    empty = dict(next(IvoryDetailSpider().parse_detail(response(b"<html></html>"))))
+    expect("empty ordinary spec page records price failure",
+           empty["extra"]["ivory_eilat_check"]["outcome"], "missing_price_box")
     expect("Ivory wrong catalog ID rejected", ivory_detail_eilat_price(response(), "1"), None)
     expect("missing current price never uses unrelated amount",
            ivory_detail_eilat_price(response(markup.replace(b"priceforeilat", b"other")), catalog_id), None)
@@ -165,6 +189,11 @@ def check_ivory_detail() -> None:
         def put(rows):
             path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
 
+        put([detail])
+        put([detail, {**mismatch, "scraped_at": "2026-12-03T10:15:00+00:00"}])
+        expect("rejected foreign ID cannot attach to the redirected product",
+               eilat.ivory_detail_rows(path, [listing("ivory", sku, 135,
+                   "https://www.ivory.co.il/catalog.php?id=1")], now), {})
         put([detail])
         sibling = listing("ivory", sku, 135, "https://www.ivory.co.il/catalog.php?id=1")
         expect("Ivory shared barcode only attaches on the matching ID",
