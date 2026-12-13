@@ -1,4 +1,4 @@
-import { loadCategory, loadIndex } from "../api";
+import { loadCategory, loadIndex, resolveProductAlias } from "../api";
 import { COMPARE_MAX, getCompare, removeCompare } from "../compare";
 import { formatPrice } from "../format";
 import { attributeLabel, categoryLabel, specGroupLabel, t, vendorsCount } from "../i18n";
@@ -66,7 +66,7 @@ function headCell(p: Product, category: string, lang: Lang, currency: Currency):
     ${button({ label: `${t(lang, "compareRemoveItem")}: ${name}`, icon: icon("close", 14), size: "sm", iconOnly: true, className: "cmp-head__x", data: { remove: p.id } })}
     <a class="cmp-head__img" href="${href}" tabindex="-1" aria-hidden="true">${thumb(p.image ?? p.thumb, initialsOf(p.brand, p.name), "lg")}</a>
     <a class="cmp-head__name" href="${href}" dir="auto">${name}</a>
-    <span class="cmp-head__price">${priceCell(regionMinPrice(p, region), currency, lang)}${offer ? vendorTag(offer.vendor) : ""}${altPriceLine(p.min_price, p.eilat_min_price, isEilatOnly(p), region, currency, lang)}</span>
+    <span class="cmp-head__price">${priceCell(regionMinPrice(p, region), currency, lang)}${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}${altPriceLine(p.min_price, p.eilat_min_price, isEilatOnly(p), region, currency, lang)}</span>
     <a class="btn btn--primary btn--sm btn--block" href="${href}">${t(lang, "allPrices")}</a>
   </th>`;
 }
@@ -166,7 +166,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
           <a class="btn btn--ghost" href="${savedHash()}">${icon("heart", 16)}${t(lang, "compareFromSaved")}</a>`,
       })}`;
 
-  const ids = (urlIds.length > 0 ? urlIds : getCompare().items.map((p) => p.id)).slice(0, COMPARE_MAX);
+  let ids = (urlIds.length > 0 ? urlIds : getCompare().items.map((p) => p.id)).slice(0, COMPARE_MAX);
   if (ids.length === 0) {
     mount(container, empty());
     return;
@@ -178,6 +178,8 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
   try {
     const index = await loadIndex();
     const categoryOf = new Map(index.map((row) => [row[0], row[1]]));
+    ids = [...new Set(await Promise.all(ids.map(async (id) =>
+      categoryOf.has(id) ? id : await resolveProductAlias(id) ?? id)))];
     const first = ids.map((id) => categoryOf.get(id)).find((c): c is string => c !== undefined);
     if (!first) {
       mount(container, empty());

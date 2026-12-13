@@ -16,7 +16,7 @@ const knownLinks = new Map<string, string>();
 /** Explicit requests for the same build share one pending POST. */
 const inflight = new Map<string, Promise<string>>();
 
-/** The Worker's dedup key: slot order, id order and repeats do not change the link. */
+/** The Worker's dedup key: slot order and id order do not change the link. */
 function shareKey(build: BuildMap): string {
   return JSON.stringify(canonicalizeListBuild(build, SLOT_ORDER));
 }

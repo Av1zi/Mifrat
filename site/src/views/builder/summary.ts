@@ -1,4 +1,4 @@
-import { checkCompatibility, numSpec, type CompatCode, type CompatIssue } from "../../build";
+import { canConfirmFit, checkCompatibility, numSpec, type CompatCode, type CompatIssue } from "../../build";
 import { formatPrice } from "../../format";
 import { compatMessage, compatOkMessage, issuesSummary, partsCount, t, vendorLabel, wattOf } from "../../i18n";
 import { icon } from "../../icons";
@@ -20,15 +20,18 @@ interface Summary {
 
 export function summarize(ctx: BuilderCtx): Summary {
   const watts = buildWatts(ctx);
-  const issues = checkCompatibility(firstPicks(ctx), watts);
+  const picks = firstPicks(ctx);
+  const selections = [...ctx.parts].flatMap(([slotId, parts]) => parts.map((product) => ({ slotId, product })));
+  const issues = checkCompatibility(picks, watts, selections);
   const hasParts = buildItemCount(ctx.build) > 0;
-  const level: StripLevel = !hasParts
+  const applicable = CHECKS.filter((check) => check.needs.every((slot) => picks[slot]) && (check.key !== "psu" || watts > 0));
+  const level: StripLevel = !hasParts || !applicable.length
     ? "idle"
     : issues.some((i) => i.level === "err")
       ? "err"
       : issues.length > 0
         ? "warn"
-        : "ok";
+        : applicable.every((check) => canConfirmFit(check.codes[0], picks, ctx.parts)) ? "ok" : "idle";
   return { issues, level, watts, hasParts };
 }
 
@@ -41,7 +44,7 @@ export function statusMarkup(ctx: BuilderCtx, summary: Summary): Html {
   const errors = issues.filter((i) => i.level === "err").length;
   const message =
     level === "idle"
-      ? t(lang, "compatibilityIdle")
+      ? t(lang, hasParts ? "compatIncomplete" : "compatibilityIdle")
       : level === "ok"
         ? t(lang, "compatStripOk")
         : issuesSummary(lang, errors, issues.length - errors);
@@ -52,7 +55,7 @@ export function statusMarkup(ctx: BuilderCtx, summary: Summary): Html {
     <a class="build-status__compat build-status__compat--${level}" href="#compat" data-jump="compat">
       ${icon(STRIP_ICON[level], 18)}<span>${message}</span>${hasParts ? html`<u>${t(lang, "detailsLink")}</u>` : ""}
     </a>
-    ${hasParts
+    ${watts > 0
       ? html`<span class="build-status__watts">
           ${icon("bolt", 16)}<span>${t(lang, "wattageEstimate")}: <b class="num">${watts}W</b></span>
           ${capacity !== null
@@ -66,7 +69,7 @@ export function statusMarkup(ctx: BuilderCtx, summary: Summary): Html {
 /** Which pair of parts each check needs; a check runs only when both are picked. */
 const CHECKS: Array<{ codes: CompatCode[]; needs: string[]; key: Parameters<typeof compatOkMessage>[1] }> = [
   { codes: ["socket"], needs: ["cpu", "motherboard"], key: "socket" },
-  { codes: ["memoryType", "memoryMax"], needs: ["memory", "motherboard"], key: "memoryType" },
+  { codes: ["memoryType", "memoryMax", "memorySlots"], needs: ["memory", "motherboard"], key: "memoryType" },
   { codes: ["memorySpeed"], needs: ["memory", "motherboard"], key: "memorySpeed" },
   { codes: ["coolerSocket"], needs: ["cpu", "cooler"], key: "coolerSocket" },
   { codes: ["boardForm"], needs: ["motherboard", "case"], key: "boardForm" },
@@ -81,10 +84,15 @@ export function checksMarkup(ctx: BuilderCtx, summary: Summary): Html {
   const { lang } = ctx;
   const picks = firstPicks(ctx);
   const rows: Html[] = [];
+  let incomplete = false;
   for (const check of CHECKS) {
     if (!check.needs.every((slot) => picks[slot])) continue;
     if (check.key === "psu" && summary.watts === 0) continue;
     const found = summary.issues.filter((i) => check.codes.includes(i.code));
+    if (!found.length && !canConfirmFit(check.codes[0], picks, ctx.parts)) {
+      incomplete = true;
+      continue;
+    }
     if (found.length === 0) {
       rows.push(html`<li class="chk chk--ok">${icon("circle-check", 18)}<span>${compatOkMessage(lang, check.key, picks, summary.watts)}</span></li>`);
     } else {
@@ -97,7 +105,8 @@ export function checksMarkup(ctx: BuilderCtx, summary: Summary): Html {
     <h2 class="card__title">${t(lang, "compatChecksTitle")}</h2>
     ${rows.length > 0
       ? html`<ul class="chk-list">${rows}</ul>`
-      : html`<p class="build-card__empty">${t(lang, "compatChecksEmpty")}</p>`}
+      : incomplete ? "" : html`<p class="build-card__empty">${t(lang, "compatChecksEmpty")}</p>`}
+    ${incomplete ? html`<p class="fineprint">${t(lang, "compatIncomplete")}</p>` : ""}
     <p class="fineprint"><b>${t(lang, "compatNoteTitle")}</b> ${t(lang, "compatNoteBody")}</p>
   </section>`;
 }

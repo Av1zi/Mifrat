@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  canConfirmFit,
   checkCompatibility,
   impliedFilterValues,
   isProductCompatibleWithBuild,
@@ -64,10 +65,67 @@ describe("socket compatibility", () => {
     expect(codes({ cpu: unknownCpu, motherboard: am5Board })).toEqual([]);
   });
 
+  it("supports the 115X family and checks the selected cooler when picking CPUs", () => {
+    const cooler = product("k", "Cooler", { sockets: ["LGA115X", "AM4"] });
+    const cpu = product("i", "Intel", { socket: "LGA1151" });
+    expect(codes({ cpu, cooler })).toEqual([]);
+    expect(isProductCompatibleWithBuild(cpu, "cpu", { cooler })).toBe(true);
+    expect(isProductCompatibleWithBuild(am5Cpu, "cpu", { cooler })).toBe(false);
+    expect(isProductCompatibleWithBuild(cooler, "cooler", { cpu: am5Cpu })).toBe(false);
+  });
+
   it("warns when the cooler lists sockets that exclude the CPU", () => {
     const cooler = product("k", "Cooler X", { sockets: ["LGA1700", "LGA1200"] });
     const issues = checkCompatibility({ cpu: am5Cpu, cooler }, 0);
     expect(issues).toEqual([{ level: "warn", code: "coolerSocket", params: { cpu: "AM5" } }]);
+  });
+});
+
+describe("complete selections", () => {
+  const motherboard = product("b", "board", {
+    socket: "LGA1700",
+    memory_type: "DDR4",
+    memory_max_gb: 32,
+    memory_slots: 2,
+  });
+  it.each(["LGA3647", "LGA4189", "LGA4677", "LGA4710", "sWRX8"])(
+    "rejects %s on LGA1700",
+    (socket) => {
+      const cpu = product("c", "cpu", { socket });
+      expect(codes({ cpu, motherboard })).toContain("socket");
+      expect(isProductCompatibleWithBuild(motherboard, "motherboard", { cpu })).toBe(false);
+    }
+  );
+  it("checks every kit, combined capacity and module count", () => {
+    const memory = product("a", "first", { memory_type: "DDR4", total_gb: 32, module_count: 2 });
+    const other = product("b", "second", { memory_type: "DDR5", total_gb: 8, module_count: 1 });
+    const items = [memory, other].map((product) => ({ slotId: "memory", product }));
+    expect(checkCompatibility({ motherboard, memory }, 0, items).map((i) => i.code)).toEqual(
+      expect.arrayContaining(["memoryType", "memoryMax", "memorySlots"])
+    );
+    expect(
+      isProductCompatibleWithBuild(memory, "memory", { motherboard, memory }, items.slice(0, 1))
+    ).toBe(false);
+  });
+  it("checks the second GPU and withholds clearance claims when dimensions are missing", () => {
+    const enclosure = product("case", "case", { max_gpu_length_mm: 300 });
+    const gpu = product("first", "first", { length_mm: 250 });
+    const cards = [gpu, product("second", "second", { length_mm: 310 })];
+    const items = cards.map((product) => ({ slotId: "gpu", product }));
+    expect(checkCompatibility({ gpu, case: enclosure }, 0, items).map((i) => i.code)).toContain(
+      "gpuLength"
+    );
+    expect(isProductCompatibleWithBuild(enclosure, "case", { gpu }, items)).toBe(false);
+    expect(
+      canConfirmFit(
+        "gpuLength",
+        { case: enclosure },
+        new Map([["gpu", [gpu, product("missing", "missing")]]])
+      )
+    ).toBe(false);
+  });
+  it("does not count a cooler's TDP rating as electrical draw", () => {
+    expect(knownPartWattage("cooler", product("fan", "fan", { tdp_w: 250 }))).toBe(0);
   });
 });
 

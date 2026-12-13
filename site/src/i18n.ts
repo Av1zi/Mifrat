@@ -331,7 +331,8 @@ const STRINGS = {
     markdownItem: "פריט",
     addAdditionalLabel: "הוספת",
     compatNoteTitle: "הערת תאימות:",
-    compatNoteBody: "בדיקת התאימות מבוססת על נתונים ידועים בלבד. אישורים פיזיים כמו מרווח לקירור לא נבדקים אוטומטית.",
+    compatIncomplete: "חסרים נתונים לאימות חלק מהבדיקות. יש לבדוק את המפרטים לפני הקנייה.",
+    compatNoteBody: "הבדיקות מבוססות על מפרטים זמינים. יש לוודא מרווחים פיזיים והתאמת חלקים לפני הקנייה.",
     sharedBuildTitle: "רשימת חלקים",
     builderPageTitle: "בניית מחשב",
     allCategoriesTitle: "כל הקטגוריות",
@@ -484,7 +485,7 @@ const STRINGS = {
     searchInCategory: "חיפוש ב{c}",
     pricesFrom: "מחירים מ-",
     resetLabel: "איפוס",
-    pickHeroSub: "מוצגים רק חלקים שמתאימים לרכיבים שכבר בחרת",
+    pickHeroSub: "מסנן התאימות מסתיר רכיבים עם אי־התאמות ידועות.",
     pagesLabel: "עמודים",
     nameHeading: "שם",
     storesHeading: "חנויות",
@@ -527,7 +528,7 @@ const STRINGS = {
     deleteBuild: "מחיקת הרשימה",
     duplicateBuild: "שכפול",
     copyLabel: "עותק",
-    allCompatible: "כל הרכיבים תואמים",
+    allCompatible: "לא נמצאו התנגשויות ידועות",
     hasConflicts: "יש התנגשויות",
     hasWarnings: "יש הערות תאימות",
     nfPageTitle: "הדף לא נמצא",
@@ -683,7 +684,8 @@ const STRINGS = {
     markdownItem: "Item",
     addAdditionalLabel: "Add Additional",
     compatNoteTitle: "Compatibility note:",
-    compatNoteBody: "Some physical constraints (RAM clearance, cooler height, GPU length) are not automatically checked. Verify case fit manually.",
+    compatIncomplete: "Some checks could not be verified with the available specifications.",
+    compatNoteBody: "Checks use available specifications. Verify physical clearances and fit before buying.",
     sharedBuildTitle: "Shared Build",
     builderPageTitle: "PC Builder",
     allCategoriesTitle: "All categories",
@@ -775,7 +777,7 @@ const STRINGS = {
     dealSale: "Sale",
     dealSaleWas: "was",
     dealSaleTip: "sale price for every buyer",
-    bundleOnlyCta: "Bundle only",
+    bundleOnlyCta: "Only with a PC",
     qaFilterAll: "All",
     qaSamplesWithoutCaps: "Showing examples of open cases.",
     qaSample: "Sample of open cases · up to {spec} spec disagreements per category",
@@ -836,7 +838,7 @@ const STRINGS = {
     searchInCategory: "Search {c}",
     pricesFrom: "prices from ",
     resetLabel: "Reset",
-    pickHeroSub: "Only parts that fit the components you already picked are shown",
+    pickHeroSub: "Use the compatibility filter to hide known conflicts.",
     pagesLabel: "Pages",
     nameHeading: "Name",
     storesHeading: "Stores",
@@ -879,7 +881,7 @@ const STRINGS = {
     deleteBuild: "Delete the list",
     duplicateBuild: "Duplicate",
     copyLabel: "copy",
-    allCompatible: "All parts compatible",
+    allCompatible: "No known conflicts",
     hasConflicts: "Has conflicts",
     hasWarnings: "Has compatibility notes",
     nfPageTitle: "Page not found",
@@ -1028,6 +1030,10 @@ const COMPAT_MESSAGES: Record<CompatCode, Record<Lang, (p: CompatParams) => stri
     he: (p) => `סוג הזיכרון (${p.memory}) אינו תואם ללוח האם (${p.board})`,
     en: (p) => `Memory type (${p.memory}) does not match motherboard memory type (${p.board})`,
   },
+  memorySlots: {
+    he: () => "מספר מודולי הזיכרון גדול ממספר החריצים בלוח האם",
+    en: () => "More memory modules than motherboard slots",
+  },
   memoryMax: {
     he: () => "נפח הזיכרון חורג מהמקסימום של לוח האם",
     en: () => "Memory kit exceeds the motherboard maximum capacity",
@@ -1094,10 +1100,10 @@ export function updatedText(lang: Lang, iso: string): string | null {
   return lang === "he" ? `המחירים עודכנו ב-${date}` : `Prices updated ${date}`;
 }
 
-export function homeCatsSub(lang: Lang, cats: number, parts: string): string {
+export function homeCatsSub(lang: Lang, cats: number, parts: string, vendors: number = ACTIVE_VENDORS.length): string {
   return lang === "he"
-    ? `${cats} קטגוריות, ${parts} מוצרים מ-${ACTIVE_VENDORS.length} חנויות`
-    : `${cats} categories, ${parts} parts from ${ACTIVE_VENDORS.length} stores`;
+    ? `${cats} קטגוריות, ${parts} מוצרים מ-${vendors} חנויות`
+    : `${cats} categories, ${parts} parts from ${vendors} stores`;
 }
 
 export function dropsCount(lang: Lang, n: number, days: number): string {

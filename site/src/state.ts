@@ -126,6 +126,20 @@ export function getStoredBuild(): BuildMap {
  */
 let openSharedBuild: BuildMap | null = null;
 
+/** Keep the source of a slot pick across reload and Back without publishing
+ * a visitor's draft in a category URL or changing localStorage. */
+export function syncPickContext(route: Route): void {
+  const picking = route.view === "category" ? route.params.pick
+    : route.view === "product" && new URLSearchParams(location.hash.split("?")[1]).get("pick");
+  if (!picking) {
+    openSharedBuild = null;
+    return;
+  }
+  const prior = history.state?.pickBase;
+  if (prior) openSharedBuild = prior;
+  else if (openSharedBuild) history.replaceState({ pickBase: openSharedBuild }, "", location.href);
+}
+
 export function setStoredBuild(build: BuildMap): void {
   writeItem(BUILD_KEY, JSON.stringify(build));
   openSharedBuild = null;
@@ -502,7 +516,7 @@ In-page state changes: updates address bar without adding history entry.
 Does NOT fire hashchange — callers re-render locally.
 */
 export function replaceRoute(hash: string): void {
-  history.replaceState(null, "", hash);
+  history.replaceState(hash.startsWith("#/c/") ? history.state : null, "", hash);
 }
 
 /**

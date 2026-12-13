@@ -3,7 +3,7 @@ import { regionPrice } from "../../offers";
 import { slotForCategory } from "../../build";
 import { categoryLabel, productMetaDesc, t } from "../../i18n";
 import { icon } from "../../icons";
-import { addToBuild, buildHash, categoriesHash, categoryHash, getRegion, getStoredBuild, navigate, productHash, setStoredBuild } from "../../state";
+import { addToBuild, buildHash, categoriesHash, categoryHash, getRegion, getPickBaseBuild, getStoredBuild, navigate, productHash, setStoredBuild } from "../../state";
 import type { Currency, Lang } from "../../types";
 import { formatPrice } from "../../format";
 import { loadSignals } from "../../signals";
@@ -57,7 +57,8 @@ export async function renderProduct(
     if (successor) {
       const moved = products.find((p) => p.id === successor);
       if (moved) {
-        navigate(productHash(category, successor));
+        const pick = new URLSearchParams(location.hash.split("?")[1]).get("pick");
+        navigate(productHash(category, successor) + (pick ? "?pick=" + encodeURIComponent(pick) : ""));
         return;
       }
     }
@@ -146,7 +147,8 @@ export async function renderProduct(
   const add = container.querySelector<HTMLButtonElement>("#pdp-add");
   if (add && slot) {
     add.addEventListener("click", () => {
-      const build = getStoredBuild();
+      const picking = new URLSearchParams(location.hash.split("?")[1]).get("pick") === slot.id;
+      const build = picking ? getPickBaseBuild() : getStoredBuild();
       addToBuild(build, slot.id, product.id);
       setStoredBuild(build);
       navigate(buildHash(build));

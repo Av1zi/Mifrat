@@ -19,6 +19,7 @@
 }
 
 .sheet.is-open {
+  transition-property: transform;
   transform: none;
   visibility: visible;
 }

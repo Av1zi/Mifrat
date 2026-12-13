@@ -1068,7 +1068,7 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
     categories_meta.sort(key=lambda c: c["id"])
 
     # Lightweight global lookup (Phase 6): [id, category, min_price,
-    # brand, name] per product (~500KB minified vs ~4.4MB of category
+    # brand, name, eilat_min_price, part numbers] per product (~500KB minified vs ~4.4MB of category
     # JSON). Powers instant global search (match on id/brand/category/
     # name without fetching any category file) and build-part resolution
     # (group wanted ids by category, fetch only those files). Built from
@@ -1084,6 +1084,8 @@ def write_site_data(catalog: dict, site_dir: Path = SITE_DIR,
                 item.get("name"),
                 # Cheapest Eilat price (scraper/eilat.py), null when none.
                 item.get("eilat_min_price"),
+                # A merge can remove the disambiguating SKU from the name.
+                " ".join((item.get("specs") or {}).get("part_numbers") or []),
             ])
     index_rows.sort(key=lambda row: str(row[0]))
     _write_json_atomic(site_dir / "index.json", index_rows)

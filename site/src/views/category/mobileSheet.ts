@@ -33,11 +33,13 @@ export function bindMobileSheet(container: HTMLElement): { open(open: boolean): 
     if (head && head.getBoundingClientRect().bottom < 0) head.scrollIntoView({ block: "start", behavior: "instant" });
   };
 
+  const background = container.querySelector<HTMLElement>(".catalog__main")!;
   const isOpen = (): boolean => sheet.classList.contains("is-open");
   const open = (on: boolean): void => {
     if (on === isOpen()) return;
     sheet.classList.toggle("is-open", on);
     backdrop.hidden = !on;
+    background.inert = on;
     opener?.setAttribute("aria-expanded", String(on));
     if (on) {
       lock();
@@ -56,7 +58,16 @@ export function bindMobileSheet(container: HTMLElement): { open(open: boolean): 
     if (role === "filters-close" || role === "filters-apply") open(false);
   });
   const onKey = (e: KeyboardEvent): void => {
-    if (e.key === "Escape" && isOpen()) open(false);
+    if (!isOpen()) return;
+    if (e.key === "Escape") open(false);
+    if (e.key !== "Tab") return;
+    const targets = Array.from(sheet.querySelectorAll<HTMLElement>("button:enabled, input:enabled, summary, a[href], select:enabled"))
+      .filter((el) => el.getClientRects().length && el.tabIndex >= 0);
+    const first = targets[0], last = targets[targets.length - 1];
+    if (!sheet.contains(document.activeElement) || document.activeElement === (e.shiftKey ? first : last)) {
+      e.preventDefault();
+      (e.shiftKey ? last : first)?.focus();
+    }
   };
   document.addEventListener("keydown", onKey);
   // Rotating or resizing into the desktop layout turns the sheet into the inline rail.
@@ -70,6 +81,7 @@ export function bindMobileSheet(container: HTMLElement): { open(open: boolean): 
     dispose() {
       document.removeEventListener("keydown", onKey);
       desktop.removeEventListener("change", onBreakpoint);
+      background.inert = false;
       sheet.classList.remove("is-open");
       // The next view starts at the top (main.ts), so no position to restore.
       lockedAt = null;

@@ -39,7 +39,7 @@ export interface BuilderCtx {
 
 /**
  * Normalises an incoming build (shared URL, list link or stored draft) to the
- * valid slots: single slots keep one entry, multi slots dedupe.
+ * valid slots: single slots keep one entry, multi slots preserve quantities.
  */
 export function cleanBuild(source: BuildMap): BuildMap {
   const validSlots = new Set(BUILD_SLOTS.map((slot) => slot.id));
@@ -47,7 +47,7 @@ export function cleanBuild(source: BuildMap): BuildMap {
   for (const [slotId, productIds] of Object.entries(source)) {
     if (!validSlots.has(slotId)) continue;
     const ids = productIds.filter(Boolean);
-    if (ids.length > 0) build[slotId] = MULTI_SLOTS.has(slotId) ? [...new Set(ids)] : [ids[0]];
+    if (ids.length > 0) build[slotId] = MULTI_SLOTS.has(slotId) ? ids : [ids[0]];
   }
   return build;
 }
@@ -56,24 +56,20 @@ export function cleanBuild(source: BuildMap): BuildMap {
  * Find one build id in the slot's categories, following the retired-id alias
  * map (§3.6) once when the raw id is no longer in the catalog.
  */
-async function findProduct(
+export async function findProduct(
   categories: readonly string[],
   productId: string
 ): Promise<Product | undefined> {
   const search = async (id: string): Promise<Product | undefined> => {
     for (const category of categories) {
-      try {
-        const match = (await loadCategory(category)).find((p) => p.id === id);
-        if (match) return match;
-      } catch {
-        // Try the next category.
-      }
+      const match = (await loadCategory(category)).find((p) => p.id === id);
+      if (match) return match;
     }
     return undefined;
   };
   const direct = await search(productId);
   if (direct) return direct;
-  const successor = await resolveProductAlias(productId);
+  const successor = await resolveProductAlias(productId, true);
   return successor ? search(successor) : undefined;
 }
 
@@ -116,7 +112,7 @@ export function persist(ctx: BuilderCtx): void {
   }
 }
 
-/** First pick per slot: drives wattage and compatibility checks. */
+/** Representative per slot for labels and single-part checks. */
 export function firstPicks(ctx: BuilderCtx): Record<string, Product> {
   const out: Record<string, Product> = {};
   for (const [slotId, list] of ctx.parts) if (list[0]) out[slotId] = list[0];
@@ -169,13 +165,14 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
     for (const product of ctx.parts.get(slot.id) ?? []) {
       const price = regionPrice(product, region);
       const priceText = price === null ? t(lang, region === "eilat" ? eilatMissingPriceLabel(product) : "notListed") : formatPrice(price, currency, lang);
+      const offer = bestRegionOffer(product, region);
+      const condition = offer?.bundle_only ? " (" + t(lang, "bundleOnlyCta") + ")" : "";
       if (mode === "markdown") {
-        const offer = bestRegionOffer(product, region);
         const where = offer ? ` @ ${vendorLabel(offer.vendor)}` : "";
         const url = origin + productHash(product.category, product.id);
-        lines.push(`**${slot.label[lang]}** | [${displayName(product)}](${url}) | ${priceText}${where}`);
+        lines.push(`**${slot.label[lang]}** | [${displayName(product)}](${url}) | ${priceText}${condition}${where}`);
       } else {
-        lines.push(`${slot.label[lang]}: ${displayName(product)} - ${priceText}`);
+        lines.push(`${slot.label[lang]}: ${displayName(product)} - ${priceText}${condition}`);
       }
     }
   }

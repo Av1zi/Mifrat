@@ -2,7 +2,6 @@ import { impliedFilterValues, isProductCompatibleWithBuild, optionMatchesTokens 
 import { formatPrice } from "../../format";
 import { attributeLabel, t, vendorLabel } from "../../i18n";
 import { filterableSpecs, isNumericSpec, specFieldMap, specUnit } from "../../specs";
-import { categoryHash, replaceRoute } from "../../state";
 import { chip } from "../../ui/chip";
 import { button } from "../../ui/button";
 import { html, type Html } from "../../ui/html";
@@ -88,7 +87,6 @@ export function activeFilterChips(ctx: CategoryCtx): Html {
 export function applyImpliedFilters(ctx: CategoryCtx): void {
   if (!ctx.compatOn || !ctx.targetSlotId) return;
   const implied = impliedFilterValues(ctx.targetSlotId, ctx.build.first);
-  let applied = false;
   for (const [key, tokens] of Object.entries(implied)) {
     if ((ctx.params.filters[key] ?? []).length > 0) continue;
     const matched = (ctx.filterable.get(key) ?? [])
@@ -97,10 +95,8 @@ export function applyImpliedFilters(ctx: CategoryCtx): void {
     if (matched.length > 0) {
       ctx.params.filters[key] = matched;
       ctx.compatAutoKeys.add(key);
-      applied = true;
     }
   }
-  if (applied) replaceRoute(categoryHash(ctx.category, { ...ctx.params, q: ctx.query }));
 }
 
 /** Option values at least one build-compatible product carries, per filter key. */
@@ -108,7 +104,7 @@ function compatibleOptions(ctx: CategoryCtx): Map<string, Set<string>> {
   const good = new Map<string, Set<string>>();
   if (ctx.build.items.length === 0 || !ctx.targetSlotId) return good;
   for (const p of ctx.products) {
-    if (!isProductCompatibleWithBuild(p, ctx.targetSlotId, ctx.build.first)) continue;
+    if (!isProductCompatibleWithBuild(p, ctx.targetSlotId, ctx.build.first, ctx.build.items)) continue;
     for (const key of ctx.filterable.keys()) {
       let set = good.get(key);
       if (!set) {

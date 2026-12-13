@@ -56,7 +56,7 @@ function resultRow(row: IndexRow, product: Product | undefined, lang: Lang, curr
     </div>
     <div class="sr-row__buy">
       <b>${price !== null ? formatPrice(price, currency, lang) : emptyValue(lang)}</b>
-      ${offer ? vendorTag(offer.vendor) : ""}
+      ${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}
       ${product ? altPriceLine(effectivePrice(product), eilatPrice(product), isEilatOnly(product), region, currency, lang) : ""}
     </div>
     <div class="sr-row__tools">${product ? saveButton(product, lang) : ""}<a class="btn btn--primary btn--sm" href="${href}">${t(lang, "allPrices")}</a></div>

@@ -75,8 +75,9 @@ export async function renderCategory(
   const build = await loadBuildParts(storedBuild);
   const targetSlotId = pickSlot?.id ?? slotForCategory(category)?.id ?? null;
 
-  const products = pickSlot
-    ? all.filter((p) => isProductCompatibleWithBuild(p, pickSlot.id, build.first))
+  const products = all;
+  const available = pickSlot
+    ? all.filter((p) => isProductCompatibleWithBuild(p, pickSlot.id, build.first, build.items))
     : all;
 
   // An explicit sort from the URL is respected; otherwise searching ranks by relevance.
@@ -92,7 +93,7 @@ export async function renderCategory(
     products,
     byId: new Map(products.map((p) => [p.id, p])),
     pickSlot,
-    hiddenIncompatible: all.length - products.length,
+    hiddenIncompatible: all.length - available.length,
     storedBuild,
     build,
     targetSlotId,
@@ -171,7 +172,11 @@ export async function renderCategory(
   const actions: CategoryActions = {
     update() {
       ctx.page = 0;
-      replaceRoute(categoryHash(category, { ...ctx.params, q: ctx.query }));
+      // Keep automatic constraints out of shared URLs. Recompute them from
+      // the current build so turning compatibility off also works on reload.
+      const filters = { ...ctx.params.filters };
+      for (const key of ctx.compatAutoKeys) delete filters[key];
+      replaceRoute(categoryHash(category, { ...ctx.params, q: ctx.query, filters }));
       refreshRailStates(ctx);
       actions.redrawList();
     },

@@ -117,6 +117,7 @@ Once the scrape pipeline improves, we can make this stricter.
 */
 
 const SOCKET_TOKENS = [
+  "LGA3647", "LGA4189", "LGA4677", "LGA4710", "SWRX8", "LGA775", "LGA1954",
   "LGA2011V3",
   "LGA20113",
   "LGA2011",
@@ -219,6 +220,7 @@ function socketTokensFromText(text?: string | null): string[] {
   if (!v) return [];
 
   const found: string[] = [];
+  if (v.includes("LGA115X")) found.push("LGA1150", "LGA1151", "LGA1155", "LGA1156");
 
   for (const token of SOCKET_TOKENS) {
     if (v.includes(token)) {
@@ -431,9 +433,7 @@ function aioFitsCase(aio: Product, case_: Product): boolean {
 }
 
 /** Kit speed above every speed the board lists is a likely no-boot. */
-function memorySpeedFitsBoard(memory: Product, board: Product): boolean {
-  const kitSpeed = numSpec(memory, ["speed_mhz"]);
-  if (kitSpeed === null) return true;
+function boardMaxSpeed(board: Product): number | null {
   const listed: number[] = [];
   for (const field of ["memory_speeds", "speed"]) {
     const value = board.specs?.[field];
@@ -443,8 +443,13 @@ function memorySpeedFitsBoard(memory: Product, board: Product): boolean {
       if (match) listed.push(Number(match[1]));
     }
   }
-  if (listed.length === 0) return true;
-  return kitSpeed <= Math.max(...listed);
+  return listed.length ? Math.max(...listed) : null;
+}
+
+function memorySpeedFitsBoard(memory: Product, board: Product): boolean {
+  const speed = numSpec(memory, ["speed_mhz"]);
+  const max = boardMaxSpeed(board);
+  return speed === null || max === null || speed <= max;
 }
 
 /** The card's own PSU recommendation vs the selected supply. */
@@ -453,14 +458,6 @@ function psuMeetsGpuRecommendation(psu: Product, gpu: Product): boolean {
   const recommended = numSpec(gpu, ["recommended_psu_w"]);
   if (capacity === null || recommended === null) return true;
   return capacity >= recommended;
-}
-
-/** Memory kit within the board's max capacity when both are known. */
-function memoryFitsBoard(memory: Product, board: Product): boolean {
-  const kit = memoryCapacityGb(memory);
-  const max = boardMemoryMaxGb(board);
-  if (kit === null || max === null) return true;
-  return kit <= max;
 }
 
 /*
@@ -475,6 +472,8 @@ If nothing is known, estimated wattage is 0.
 export function knownPartWattage(slotId: string, p: Product): number {
   // PSU supplies power; it does not consume system wattage.
   if (slotId === "psu") return 0;
+  // Cooler TDP is cooling capacity, never electrical draw.
+  if (slotId === "cooler") return numSpec(p, ["wattage_w"]) ?? 0;
 
   // CPU TDP is a per-model official spec (not per-SKU like GPU length), so
   // the Tier-0 reference value merged into `specs` is trustworthy here — and
@@ -510,6 +509,7 @@ export type CompatCode =
   | "socket"
   | "memoryType"
   | "memoryMax"
+  | "memorySlots"
   | "memorySpeed"
   | "gpuLength"
   | "boardForm"
@@ -527,9 +527,47 @@ export interface CompatIssue {
   params: Record<string, string | number | null>;
 }
 
+/** A missing conflict alone cannot certify that a check had enough data. */
+export function canConfirmFit(code: CompatCode, parts: Record<string, Product>, lists: Map<string, Product[]>): boolean {
+  const { cpu, motherboard, cooler, psu } = parts;
+  const enclosure = parts.case;
+  const kits = lists.get("memory") ?? [];
+  const cards = lists.get("gpu") ?? [];
+  switch (code) {
+    case "socket": return hasCommonValue(cpuSocketsForProduct(cpu), motherboardSocketsForProduct(motherboard));
+    case "memoryType": return !!memoryTypeForProduct(motherboard) && boardMemoryMaxGb(motherboard) !== null &&
+      kits.every((p) => memoryTypeForProduct(p) && memoryCapacityGb(p) !== null);
+    case "memorySpeed": return boardMaxSpeed(motherboard) !== null && kits.every((p) => numSpec(p, ["speed_mhz"]) !== null);
+    case "gpuLength": return caseMaxGpuLength(enclosure) !== null && cards.every((p) => gpuLengthForProduct(p) !== null);
+    case "boardForm": return !!boardFormFactor(motherboard) && supportedBoardSizes(enclosure.specs?.mb_form_factors).length > 0;
+    case "coolerSocket": return hasCommonValue(cpuSocketsForProduct(cpu), coolerSocketsForProduct(cooler));
+    case "coolerHeight": {
+      const radiator = numSpec(cooler, ["radiator_size_mm"]);
+      if (radiator !== null) return caseRadiatorSizes(enclosure).includes(radiator);
+      return numSpec(cooler, ["height_mm"]) !== null && numSpec(enclosure, ["max_cooler_height_mm"]) !== null;
+    }
+    case "psuGpu": return numSpec(psu, ["wattage_w"]) !== null && cards.every((p) => numSpec(p, ["recommended_psu_w"]) !== null);
+    case "psuLow": return numSpec(psu, ["wattage_w"]) !== null && !!cpu && knownPartWattage("cpu", cpu) > 0 &&
+      cards.every((p) => knownPartWattage("gpu", p) > 0);
+    default: return false;
+  }
+}
+
+export interface Selection { slotId: string; product: Product }
+
+function selected(items: readonly Selection[], slot: string, fallback?: Product): Product[] {
+  const list = items.filter((item) => item.slotId === slot).map((item) => item.product);
+  return list.length || !fallback ? list : [fallback];
+}
+
+function sumSpec(products: Product[], key: string): number {
+  return products.reduce((sum, p) => sum + (numSpec(p, [key]) ?? 0), 0);
+}
+
 export function checkCompatibility(
   parts: Record<string, Product>,
-  estWatts: number
+  estWatts: number,
+  selections: readonly Selection[] = []
 ): CompatIssue[] {
   const issues: CompatIssue[] = [];
   const add = (
@@ -555,19 +593,27 @@ export function checkCompatibility(
     }
   }
 
-  if (memory && motherboard) {
+  const kits = selected(selections, "memory", memory);
+  if (motherboard) {
+    const max = boardMemoryMaxGb(motherboard);
+    const slots = numSpec(motherboard, ["memory_slots"]);
+    if (max !== null && sumSpec(kits, "total_gb") > max) add("err", "memoryMax");
+    if (slots !== null && sumSpec(kits, "module_count") > slots) add("err", "memorySlots");
+  }
+  for (const memory of kits) {
+    if (!motherboard) break;
     const boardMemory = memoryTypeForProduct(motherboard);
     const memMemory = memoryTypeForProduct(memory);
     if (boardMemory && memMemory && boardMemory !== memMemory) {
       add("err", "memoryType", { memory: memMemory, board: boardMemory });
     }
-    if (!memoryFitsBoard(memory, motherboard)) add("err", "memoryMax");
     if (!memorySpeedFitsBoard(memory, motherboard)) {
       add("warn", "memorySpeed", { speed: numSpec(memory, ["speed_mhz"]) });
     }
   }
 
-  if (gpu && case_ && !gpuFitsCase(gpu, case_)) add("err", "gpuLength");
+  const cards = selected(selections, "gpu", gpu);
+  if (case_ && cards.some((card) => !gpuFitsCase(card, case_))) add("err", "gpuLength");
 
   if (motherboard && case_ && !boardFitsCase(motherboard, case_)) {
     add("err", "boardForm", { form: boardFormFactor(motherboard) });
@@ -607,7 +653,8 @@ export function checkCompatibility(
     }
   }
 
-  if (psu && gpu && !psuMeetsGpuRecommendation(psu, gpu)) {
+  for (const gpu of cards) {
+    if (!psu || psuMeetsGpuRecommendation(psu, gpu)) continue;
     add("warn", "psuGpu", {
       capacity: numSpec(psu, ["wattage_w"]),
       recommended: numSpec(gpu, ["recommended_psu_w"]),
@@ -677,9 +724,19 @@ It filters products based on the currently selected build parts.
 export function isProductCompatibleWithBuild(
   product: Product,
   slotId: string,
-  parts: Record<string, Product>
+  parts: Record<string, Product>,
+  items: readonly Selection[] = []
 ): boolean {
+  if (slotId === "memory" || slotId === "motherboard") {
+    const board = slotId === "motherboard" ? product : parts.motherboard;
+    const kits = selected(items, "memory", parts.memory);
+    if (slotId === "memory") kits.push(product);
+    if (board && checkCompatibility({ motherboard: board }, 0,
+      kits.map((product) => ({ slotId: "memory", product }))).some((issue) => issue.level === "err")) return false;
+  }
+  if (slotId === "case" && selected(items, "gpu", parts.gpu).some((gpu) => !gpuFitsCase(gpu, product))) return false;
   if (slotId === "cpu") {
+    if (parts.cooler && !isProductCompatibleWithBuild(parts.cooler, "cooler", { cpu: product })) return false;
     const motherboard = parts.motherboard;
 
     if (motherboard) {
@@ -711,38 +768,6 @@ export function isProductCompatibleWithBuild(
         return false;
       }
     }
-
-    const memory = parts.memory;
-
-    if (memory) {
-      const boardMemory = memoryTypeForProduct(product);
-      const memMemory = memoryTypeForProduct(memory);
-
-      if (boardMemory && memMemory && boardMemory !== memMemory) {
-        return false;
-      }
-
-      if (!memoryFitsBoard(memory, product)) {
-        return false;
-      }
-    }
-  }
-
-  if (slotId === "memory") {
-    const motherboard = parts.motherboard;
-
-    if (motherboard) {
-      const boardMemory = memoryTypeForProduct(motherboard);
-      const productMemory = memoryTypeForProduct(product);
-
-      if (boardMemory && productMemory && boardMemory !== productMemory) {
-        return false;
-      }
-
-      if (!memoryFitsBoard(product, motherboard)) {
-        return false;
-      }
-    }
   }
 
   if (slotId === "gpu" && parts.case) {
@@ -752,9 +777,6 @@ export function isProductCompatibleWithBuild(
   }
 
   if (slotId === "case") {
-    if (parts.gpu && !gpuFitsCase(parts.gpu, product)) {
-      return false;
-    }
     if (parts.motherboard && !boardFitsCase(parts.motherboard, product)) {
       return false;
     }
@@ -795,7 +817,7 @@ export function isProductCompatibleWithBuild(
   }
 
   if (slotId === "psu") {
-    const estWatts = estimateWattage(parts);
+    const estWatts = items.length ? items.reduce((w, item) => w + knownPartWattage(item.slotId, item.product), 0) : estimateWattage(parts);
 
     if (estWatts > 0) {
       const capacity = numSpec(product, ["wattage_w"]);

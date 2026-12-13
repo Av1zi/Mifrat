@@ -1,6 +1,6 @@
 import { loadCategory, loadIndex } from "./api";
 import { categoryLabel, t } from "./i18n";
-import { eilatPrice, isEilatOnly, regionMinPrice } from "./offers";
+import { bestRegionOffer, eilatPrice, isEilatOnly, regionMinPrice } from "./offers";
 import { getRegion, navigate, productHash, searchHash } from "./state";
 import type { Currency, IndexRow, Lang, Product } from "./types";
 import { displayName, normSearch, searchScore, searchTokens } from "./utils";
@@ -42,7 +42,7 @@ async function ensureIndex(lang: Lang): Promise<IndexHit[]> {
   const hits = rows.map((row) => ({
     row,
     haystack: normSearch(
-      `${row[4] ?? ""} ${row[3] ?? ""} ${row[0]} ${row[1]} ${categoryLabel(row[1], lang)}`
+      `${row[4] ?? ""} ${row[3] ?? ""} ${row[0]} ${row[6] ?? ""} ${row[1]} ${categoryLabel(row[1], lang)}`
     ),
     nameHay: normSearch(String(row[4] ?? row[0] ?? "")),
     brandHay: normSearch(String(row[3] ?? "")),
@@ -60,12 +60,13 @@ function hitMarkup(
   imageSrc: string | null | undefined,
   price: number | null,
   box: SearchBox,
-  alternate: Html
+  alternate: Html,
+  bundle = false
 ): Html {
   return html`<a class="search-hit" role="option" aria-selected="false" href="${productHash(category, id)}">
     ${thumb(imageSrc, initialsOf(brand, name), "sm")}
     <span class="search-hit__name">${name}<span class="search-hit__cat">${categoryLabel(category, box.lang)}</span></span>
-    <span class="search-hit__prices">${priceCell(price, box.currency, box.lang)}${alternate}</span>
+    <span class="search-hit__prices">${priceCell(price, box.currency, box.lang)}${bundle ? t(box.lang, "bundleOnlyCta") : ""}${alternate}</span>
   </a>`;
 }
 
@@ -84,7 +85,8 @@ function fullHit(product: Product, box: SearchBox): Html {
     product.thumb ?? product.image,
     regionMinPrice(product, getRegion()),
     box,
-    altPriceLine(product.min_price, eilatPrice(product), isEilatOnly(product), getRegion(), box.currency, box.lang)
+    altPriceLine(product.min_price, eilatPrice(product), isEilatOnly(product), getRegion(), box.currency, box.lang),
+    bestRegionOffer(product, getRegion())?.bundle_only
   );
 }
 

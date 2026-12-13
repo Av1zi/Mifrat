@@ -108,7 +108,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
       <header class="sec-head">
         <div>
           <h2 id="home-cats">${t(lang, "homeCatsTitle")}</h2>
-          <p>${homeCatsSub(lang, cats.length, totalParts.toLocaleString(locale))}</p>
+          <p>${homeCatsSub(lang, cats.length, totalParts.toLocaleString(locale), Object.keys(meta.vendor_updated_at ?? {}).length)}</p>
         </div>
         <div class="sec-head__end">
           <a class="sec-head__link" href="${categoriesHash()}">${t(lang, "browseAllCategories")}</a>

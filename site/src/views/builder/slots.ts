@@ -33,11 +33,11 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
   const price = regionPrice(product, region);
   const inStock = region === "main" ? product.in_stock : eilatStock(product);
   const buy = offer ? safeUrl(offer.url) : null;
-  const href = productHash(product.category, product.id);
+  const href = productHash(product.category, product.id) + "?pick=" + slot.id;
   const name = displayName(product);
   const specs = partSpecs(product, lang);
   return html`<tr class="bt-row${first ? "" : " bt-row--extra"}">
-    <th scope="row" class="bt-slot">${first ? html`<a href="${categoryHash(slot.categories[0])}">${slot.label[lang]}</a>` : html`<span class="visually-hidden">${slot.label[lang]}</span>`}</th>
+    <th scope="row" class="bt-slot">${first ? html`<a href="${chooseHref(slot)}">${slot.label[lang]}</a>` : html`<span class="visually-hidden">${slot.label[lang]}</span>`}</th>
     <td class="bt-part">
       <a class="bt-part__thumb" href="${href}" tabindex="-1" aria-hidden="true">${thumb(product.thumb ?? product.image, initialsOf(product.brand, product.name), "sm")}</a>
       <span class="bt-part__text">
@@ -64,7 +64,7 @@ function slotRows(ctx: BuilderCtx, slot: BuildSlot): Html {
   const label = slot.label[lang];
   if (list.length === 0) {
     return html`<tr class="bt-row bt-row--empty">
-      <th scope="row" class="bt-slot"><a href="${categoryHash(slot.categories[0])}">${label}</a></th>
+      <th scope="row" class="bt-slot"><a href="${chooseHref(slot)}">${label}</a></th>
       <td colspan="5" class="bt-choose"><a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${icon("plus", 15)}<span>${slot.choose[lang]}</span></a></td>
     </tr>`;
   }

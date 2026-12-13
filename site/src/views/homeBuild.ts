@@ -1,3 +1,4 @@
+import { findProduct } from "./builder/parts";
 import { loadCategory } from "../api";
 import { BUILD_SLOTS, isProductCompatibleWithBuild, knownPartWattage, numSpec } from "../build";
 import { formatPrice } from "../format";
@@ -54,7 +55,7 @@ async function sampleBuild(): Promise<Row[]> {
     let pool = products.filter(
       (p) =>
         (region === "main" ? p.in_stock : regionInStock(p, region)) &&
-        regionPrice(p, region) !== null &&
+        regionPrice(p, region) !== null && !bestRegionOffer(p, region)?.bundle_only &&
         isProductCompatibleWithBuild(p, step.slot, chosen)
     );
     if (step.slot === "storage") {
@@ -80,13 +81,8 @@ async function storedRows(build: BuildMap): Promise<Row[]> {
   const rows: Row[] = [];
   for (const slot of BUILD_SLOTS) {
     for (const id of build[slot.id] ?? []) {
-      for (const category of slot.categories) {
-        const match = (await loadCategory(category).catch(() => [] as Product[])).find((p) => p.id === id);
-        if (match) {
-          rows.push({ slot: slot.id, product: match });
-          break;
-        }
-      }
+      const match = await findProduct(slot.categories, id);
+      if (match) rows.push({ slot: slot.id, product: match });
     }
   }
   return rows;
@@ -102,7 +98,7 @@ function rowMarkup(row: Row, lang: Lang, currency: Currency): Html {
   return html`<li class="hb__row">
     <a class="hb__slot" href="${categoryHash(product.category)}">${slot ? slot.label[lang] : product.category}</a>
     <a class="hb__part" href="${href}">${thumb(product.thumb ?? product.image, initialsOf(product.brand, product.name), "sm")}<span class="hb__name" dir="auto">${displayName(product)}</span></a>
-    <span class="hb__price"><b>${price !== null ? formatPrice(price, currency, lang) : ""}</b>${offer ? vendorTag(offer.vendor) : ""}</span>
+    <span class="hb__price"><b>${price !== null ? formatPrice(price, currency, lang) : ""}</b>${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}</span>
   </li>`;
 }
 
@@ -136,6 +132,7 @@ export async function fillHomeBuild(host: HTMLElement, lang: Lang, currency: Cur
   for (const row of rows) map[row.slot] = [...(map[row.slot] ?? []), row.product.id];
   const region = getRegion();
   const total = rows.reduce((sum, row) => sum + (regionPrice(row.product, region) ?? 0), 0);
+  const incomplete = (own && rows.length < buildItemCount(stored)) || rows.some(({product}) => regionPrice(product, region) === null);
   const extra = rows.length - MAX_ROWS;
   const vendors = new Set(rows.map((row) => bestRegionOffer(row.product, region)?.vendor).filter(Boolean)).size;
 
@@ -149,7 +146,7 @@ export async function fillHomeBuild(host: HTMLElement, lang: Lang, currency: Cur
     ${extra > 0 ? html`<p class="hb__more">${t(lang, "andMoreParts").replace("{n}", String(extra))}</p>` : ""}
     <footer class="hb__foot">
       <a class="btn btn--primary" href="${own ? "#/build" : buildHash(map)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>
-      <span class="hb__total"><span>${t(lang, "totalShort")}${vendors > 1 ? html` · ${t(lang, "fromStores").replace("{n}", String(vendors))}` : ""}</span><b>${formatPrice(total, currency, lang)}</b></span>
+      <span class="hb__total"><span>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}${vendors > 1 ? html` · ${t(lang, "fromStores").replace("{n}", String(vendors))}` : ""}</span><b>${incomplete && total === 0 ? "—" : formatPrice(total, currency, lang)}</b></span>
     </footer>`
   );
   bindThumbs(host);

@@ -97,7 +97,7 @@ export function loadQa(): Promise<QaFile> {
  * no map). Chains are already collapsed by the scraper, but the loop stays
  * bounded in case an old file carries a cycle.
  */
-export async function resolveProductAlias(productId: string): Promise<string | null> {
+export async function resolveProductAlias(productId: string, strict = false): Promise<string | null> {
   try {
     const meta = await loadMeta();
     const aliases = meta.pid_aliases;
@@ -116,7 +116,8 @@ export async function resolveProductAlias(productId: string): Promise<string | n
     const tail = aliases[current];
     if (tail && tail !== current) return null;
     return current === productId ? null : current;
-  } catch {
+  } catch (err) {
+    if (strict) throw err;
     return null;
   }
 }

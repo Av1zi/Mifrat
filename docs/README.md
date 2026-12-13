@@ -27,6 +27,9 @@ private backup/history must remain local-only.
 
 ## Plans and evidence
 
+- [Website audit, Dec 13](audits/2026-12-13-website.md) documents 12
+  reproducible issues in build planning, prices, search and mobile filters,
+  with examples and checks for each fix.
 - [QA prevention plan — Dec 5](qa-prevention-plan-2026-12-05.md) turns the
   resolution reports into proposed pipeline changes, regression fixtures and
   release criteria for catalog accuracy. See the

@@ -1,6 +1,6 @@
 import { loadMeta } from "./api";
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "./contact";
-import { ACTIVE_VENDORS, categoryLabel, storesCount, t, updatedText } from "./i18n";
+import { categoryLabel, storesCount, t, updatedText } from "./i18n";
 import { CATEGORY_ICONS, icon } from "./icons";
 import { bindSearch, closeSearchResults } from "./search";
 import {
@@ -296,7 +296,7 @@ function fillMenuData(root: ParentNode, lang: Lang): void {
         const dot = document.createElement("span");
         dot.className = "live-dot";
         dot.setAttribute("aria-hidden", "true");
-        status.replaceChildren(dot, `${text} · ${storesCount(lang, ACTIVE_VENDORS.length)}`);
+        status.replaceChildren(dot, `${text} · ${storesCount(lang, Object.keys(meta.vendor_updated_at ?? {}).length)}`);
         status.hidden = false;
       }
     })

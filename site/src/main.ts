@@ -18,6 +18,7 @@ import {
   setLang,
   setRegion,
   setTheme,
+  syncPickContext,
   type Theme,
 } from "./state";
 import { setPageTitle } from "./titles";
@@ -95,6 +96,7 @@ function routeError(main: HTMLElement, err: unknown): void {
 function renderRoute(): void {
   const main = document.getElementById("main-content")!;
   const route = parseRoute();
+  syncPickContext(route);
   syncNav();
   const guard = (task: Promise<void> | void): void => {
     if (task) task.catch((err) => routeError(main, err));

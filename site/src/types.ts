@@ -231,9 +231,9 @@ export interface SpecReport {
 
 /**
  * One row of data/site/index.json: [id, category, min_price, brand,
- * name, eilat_min_price]. Compact global lookup — match searches and resolve
+ * name, eilat_min_price, part_numbers]. Compact global lookup — match searches and resolve
  * build-part categories without fetching any per-category file. Older files
- * have no sixth column.
+ * can omit the last two columns.
  */
 export type IndexRow = [
   id: string,
@@ -242,6 +242,7 @@ export type IndexRow = [
   brand: string | null,
   name: string | null,
   eilat_min_price?: number | null,
+  part_numbers?: string,
 ];
 
 /** Whose prices the site shows: the regular stores, or the Eilat stores. */

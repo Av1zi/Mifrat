@@ -106,7 +106,7 @@ function priceBlock(ctx: CategoryCtx, p: Product, region: Region, view: ListView
 
 function cardRow(ctx: CategoryCtx, p: Product): Html {
   const { lang } = ctx;
-  const href = productHash(ctx.category, p.id);
+  const href = productHash(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
   const name = displayName(p);
   const chips = ctx.columns.map((f) => chipText(p, f, lang)).filter(Boolean);
   return html`<article class="row${p.in_stock ? "" : " is-out"}" data-id="${p.id}" data-href="${href}">
@@ -133,7 +133,7 @@ function sortHeader(ctx: CategoryCtx, label: string, asc: SortKey, desc: SortKey
 
 function tableRow(ctx: CategoryCtx, p: Product, region: Region): Html {
   const { lang, currency } = ctx;
-  const href = productHash(ctx.category, p.id);
+  const href = productHash(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
   const eilatOffer = region === "main" ? bestRegionOffer(p, "eilat") : null;
   return html`<tr class="list-row${p.in_stock ? "" : " is-out"}" data-id="${p.id}" data-href="${href}">
     ${ctx.pickSlot ? "" : html`<td class="col-cmp">${compareCell(ctx, p)}</td>`}

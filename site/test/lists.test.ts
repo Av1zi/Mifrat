@@ -128,14 +128,14 @@ describe("validateListBuild", () => {
 });
 
 describe("canonicalizeListBuild", () => {
-  it("orders slots, de-duplicates and sorts ids", () => {
+  it("orders slots and sorts ids without losing quantities", () => {
     const out = canonicalizeListBuild({ memory: ["b", "a", "b"], cpu: ["z"] }, [
       "cpu",
       "motherboard",
       "memory",
     ]);
     expect(Object.keys(out)).toEqual(["cpu", "memory"]);
-    expect(out).toEqual({ cpu: ["z"], memory: ["a", "b"] });
+    expect(out).toEqual({ cpu: ["z"], memory: ["a", "b", "b"] });
   });
 
   it("appends unknown slots last, sorted by name, and drops empty ones", () => {

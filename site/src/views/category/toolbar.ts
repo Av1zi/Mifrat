@@ -1,11 +1,11 @@
 import { knownPartWattage } from "../../build";
 import { formatPrice } from "../../format";
-import { ACTIVE_VENDORS, categoryLabel, inStockCount, showResultsCount, storesCount, t } from "../../i18n";
+import { categoryLabel, inStockCount, showResultsCount, storesCount, t } from "../../i18n";
 import { icon } from "../../icons";
-import { getRegion, setListView, type ListView } from "../../state";
+import { buildHash, buildItemCount, getRegion, setListView, type ListView } from "../../state";
 import type { Product, SortKey } from "../../types";
 import { html, mount, type Html } from "../../ui/html";
-import { regionInStock, regionPrice } from "../../offers";
+import { regionInStock, regionOffers, regionPrice } from "../../offers";
 import { activeFilterChips, activeFilterCount } from "./filters";
 import { type CategoryActions, type CategoryCtx } from "./data";
 
@@ -35,14 +35,14 @@ export function buildCardMarkup(ctx: CategoryCtx): Html {
   if (build.items.length === 0) return html``;
   const region = getRegion();
   const total = build.items.reduce((sum, { product }) => sum + (regionPrice(product, region) ?? 0), 0);
-  const incomplete = build.items.some(({ product }) => regionPrice(product, region) === null);
+  const incomplete = build.items.length < buildItemCount(ctx.storedBuild) || build.items.some(({ product }) => regionPrice(product, region) === null);
   const watts = build.items.reduce((sum, { slotId, product }) => sum + knownPartWattage(slotId, product), 0);
   const showCompat = ctx.targetSlotId !== null;
   return html`<section class="card rail-build" aria-label="${t(lang, "yourBuildTitle")}">
-    <header class="rail-build__head"><span>${t(lang, "yourBuildTitle")}</span><a href="#/build">${t(lang, "toBuild")}</a></header>
+    <header class="rail-build__head"><span>${t(lang, "yourBuildTitle")}</span><a href="${buildHash(ctx.storedBuild)}">${t(lang, "toBuild")}</a></header>
     <dl class="rail-build__stats">
       <div><dt>${t(lang, "partsShort")}</dt><dd>${build.items.length}</dd></div>
-      <div><dt>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</dt><dd>${formatPrice(total, currency, lang)}</dd></div>
+      <div><dt>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</dt><dd>${incomplete && total === 0 ? "—" : formatPrice(total, currency, lang)}</dd></div>
       ${watts > 0 ? html`<div><dt>${t(lang, "wattageShort")}</dt><dd>${watts}W</dd></div>` : ""}
     </dl>
     ${showCompat
@@ -88,13 +88,16 @@ export function toolbarMarkup(ctx: CategoryCtx): Html {
 export function updateResultsBar(ctx: CategoryCtx, filtered: Product[]): void {
   const root = ctx.container;
   const locale = ctx.lang === "he" ? "he-IL" : "en-US";
+  const hiddenChip = root.querySelector<HTMLElement>(".pick-banner .chip");
+  if (hiddenChip) hiddenChip.hidden = !ctx.compatOn;
   const countEl = root.querySelector<HTMLElement>('[data-role="count"]');
   if (countEl) countEl.textContent = `${filtered.length.toLocaleString(locale)} ${categoryLabel(ctx.category, ctx.lang)}`;
   const subEl = root.querySelector<HTMLElement>('[data-role="count-sub"]');
   if (subEl) {
     const region = getRegion();
     const inStock = filtered.filter((p) => (region === "main" ? p.in_stock : regionInStock(p, region))).length;
-    subEl.textContent = `${inStockCount(ctx.lang, inStock.toLocaleString(locale))} · ${t(ctx.lang, "pricesFrom")}${storesCount(ctx.lang, ACTIVE_VENDORS.length)}`;
+    const vendors = new Set(filtered.flatMap((p) => regionOffers(p, region).filter((o) => o.price != null).map((o) => o.vendor)));
+    subEl.textContent = `${inStockCount(ctx.lang, inStock.toLocaleString(locale))} · ${t(ctx.lang, "pricesFrom")}${storesCount(ctx.lang, vendors.size)}`;
   }
 
   const apply = root.querySelector<HTMLElement>('[data-role="filters-apply"] > span');
@@ -125,6 +128,7 @@ export function bindToolbar(ctx: CategoryCtx, actions: CategoryActions): void {
   search.addEventListener("input", () => {
     window.clearTimeout(timer);
     timer = window.setTimeout(() => {
+      if (!search.isConnected) return;
       ctx.query = search.value;
       // An explicit sort sticks; otherwise searching ranks by relevance.
       if (!ctx.sortTouched) {

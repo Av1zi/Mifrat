@@ -245,12 +245,33 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     });
   });
 
+  it("preserves the draft when the category download fails", async () => {
+    const env = install({ storage: memStorage({ "mifrat:build": DRAFT }), files: {} });
+    const { refreshParts } = await import("../src/views/builder/parts");
+    await expect(refreshParts(builderCtx({ cpu: ["cpu:mine"] }))).rejects.toThrow();
+    expect(env.storage.getItem("mifrat:build")).toBe(DRAFT);
+  });
+
+  it("global search finds a manufacturer part number absent from the display name", async () => {
+    install({
+      files: {
+        "/data/site/index.json": [
+          ["manual:cpu:1", "cpu", 918, "Intel", "Core i5 Tray", null, "CM8071504821014"],
+        ],
+      },
+    });
+    const { searchIndex } = await import("../src/search");
+    expect((await searchIndex("en", "CM8071504821014")).map((row) => row[0])).toEqual([
+      "manual:cpu:1",
+    ]);
+  });
+
   it("the stored draft still prunes stale ids on open", async () => {
     const env = install({
       storage: memStorage({
         "mifrat:build": JSON.stringify({ cpu: ["cpu:gone"], gpu: ["gpu:theirs"] }),
       }),
-      files: CATALOG,
+      files: { ...CATALOG, "/data/site/meta.json": { pid_aliases: {} } },
     });
     const { cleanBuild, refreshParts } = await import("../src/views/builder/parts");
     const { getStoredBuild } = await import("../src/state");

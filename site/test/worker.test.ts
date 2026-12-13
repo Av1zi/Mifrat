@@ -172,11 +172,18 @@ describe("POST /api/lists: storage", () => {
     expect(db.rows).toHaveLength(1);
 
     const before = db.sql.length;
-    const again = await send(postBuild({ gpu: ["a.b-c:9", "a.b-c:9"], cpu: ["tms:1"] }));
+    const again = await send(postBuild({ gpu: ["a.b-c:9"], cpu: ["tms:1"] }));
     expect(again.status).toBe(200);
     expect(await again.json()).toEqual({ id });
     expect(db.sql.slice(before)).toEqual(["SELECT id FROM lists WHERE build_hash = ?"]);
     expect(db.rows).toHaveLength(1);
+  });
+
+  it("distinguishes one drive from two copies of the same drive", async () => {
+    const { send } = setup();
+    const one = await created(await send(postBuild({ storage: ["ssd"] })));
+    const two = await created(await send(postBuild({ storage: ["ssd", "ssd"] })));
+    expect(one).not.toBe(two);
   });
 
   it("never issues a COUNT on the POST path", async () => {

@@ -66,6 +66,7 @@ pip install playwright
 python -m playwright install chromium
 npm --prefix site run build
 npm --prefix site run smoke
+python site/scripts/builder_smoke.py
 python site/scripts/eilat_smoke.py
 python site/scripts/admin_smoke.py
 python site/scripts/header_smoke.py

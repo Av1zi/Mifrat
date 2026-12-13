@@ -1,5 +1,5 @@
-import { loadCategory, loadIndex } from "../../api";
-import { BUILD_SLOTS, type BuildSlot } from "../../build";
+import { loadCategory, loadIndex, resolveProductAlias } from "../../api";
+import { BUILD_SLOTS, isProductCompatibleWithBuild, type BuildSlot } from "../../build";
 import {
   filterableSpecs,
   formatSpecValue,
@@ -28,7 +28,7 @@ export interface CategoryCtx {
   currency: Currency;
   category: string;
   params: CategoryParams;
-  /** The universe on show: all products, or the slot-compatible ones when picking. */
+  /** The unfiltered category, so clearing compatibility restores every option. */
   products: Product[];
   byId: Map<string, Product>;
   pickSlot: BuildSlot | null;
@@ -228,6 +228,9 @@ function applyFilters(products: Product[], params: CategoryParams, query: string
 
   const region = getRegion();
   return products.filter((p) => {
+    const vendors = params.filters.vendor;
+    if (vendors?.length && params.stockOnly &&
+        !regionOffers(p, region).some((o) => vendors.includes(o.vendor) && o.in_stock && (region === "main" || o.price !== null))) return false;
     if (params.stockOnly && !(region === "main" ? p.in_stock : regionInStock(p, region))) return false;
     if (tokens.length > 0 && searchScore(tokens, productSearchHay(p)) < 0) return false;
 
@@ -287,9 +290,11 @@ function sortProducts(products: Product[], sort: SortKey, query = ""): Product[]
     case "price_desc":
       arr.sort(byPrice(-1));
       break;
-    case "vendors_desc":
-      arr.sort((a, b) => b.vendor_count - a.vendor_count || ascPrice(a, b));
+    case "vendors_desc": {
+      const counts = new Map(arr.map((p) => [p, new Set(regionOffers(p, region).map((o) => o.vendor)).size]));
+      arr.sort((a, b) => counts.get(b)! - counts.get(a)! || ascPrice(a, b));
       break;
+    }
     case "name":
       arr.sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true }));
       break;
@@ -301,7 +306,12 @@ function sortProducts(products: Product[], sort: SortKey, query = ""): Product[]
 }
 
 export function currentList(ctx: CategoryCtx): Product[] {
-  return sortProducts(applyFilters(ctx.products, ctx.params, ctx.query), ctx.params.sort, ctx.query);
+  const filtered = applyFilters(ctx.products, ctx.params, ctx.query);
+  const slot = ctx.targetSlotId;
+  const visible = ctx.compatOn && slot
+    ? filtered.filter((p) => isProductCompatibleWithBuild(p, slot, ctx.build.first, ctx.build.items))
+    : filtered;
+  return sortProducts(visible, ctx.params.sort, ctx.query);
 }
 
 // ---- current build ------------------------------------------------------------
@@ -335,6 +345,7 @@ export async function loadBuildParts(build: BuildMap): Promise<LoadedBuild> {
   }
   const byCategory = new Map<string, typeof wanted>();
   for (const w of wanted) {
+    if (!catOf.has(w.productId)) w.productId = await resolveProductAlias(w.productId) ?? w.productId;
     const category = catOf.get(w.productId);
     if (!category) continue;
     byCategory.set(category, [...(byCategory.get(category) ?? []), w]);

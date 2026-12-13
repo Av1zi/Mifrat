@@ -1,4 +1,4 @@
-import { loadCategory, loadIndex } from "../api";
+import { loadCategory, loadIndex, resolveProductAlias } from "../api";
 import { BUILD_SLOTS, checkCompatibility, knownPartWattage, slotForCategory } from "../build";
 import { formatPrice } from "../format";
 import { categoryLabel, partsCount, t } from "../i18n";
@@ -38,13 +38,19 @@ async function resolve(ids: string[]): Promise<Map<string, Product>> {
   if (ids.length === 0) return out;
   const index = await loadIndex().catch(() => []);
   const categoryOf = new Map(index.map((row) => [row[0], row[1]]));
-  const categories = [...new Set(ids.map((id) => categoryOf.get(id)).filter((c): c is string => !!c))];
+  const current = await Promise.all(ids.map(async (id) =>
+    categoryOf.has(id) ? id : await resolveProductAlias(id) ?? id));
+  const categories = [...new Set(current.map((id) => categoryOf.get(id)).filter((c): c is string => !!c))];
   await Promise.all(
     categories.map(async (category) => {
       const products = await loadCategory(category).catch(() => [] as Product[]);
-      for (const p of products) if (ids.includes(p.id)) out.set(p.id, p);
+      for (const p of products) if (current.includes(p.id)) out.set(p.id, p);
     })
   );
+  current.forEach((id, i) => {
+    const product = out.get(id);
+    if (product) out.set(ids[i], product);
+  });
   return out;
 }
 
@@ -62,7 +68,7 @@ function productCard(ref: SavedPart, product: Product | undefined, lang: Lang, c
       <a class="pcard__name" href="${href}" dir="auto">${ref.name}</a>
       <div class="pcard__price">
         <b>${price !== null ? formatPrice(price, currency, lang) : emptyValue(lang)}</b>
-        ${offer ? vendorTag(offer.vendor) : product ? "" : html`<span class="pcard__gone">${t(lang, "savedGone")}</span>`}
+        ${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : product ? "" : html`<span class="pcard__gone">${t(lang, "savedGone")}</span>`}
         ${product ? altPriceLine(effectivePrice(product), eilatPrice(product), isEilatOnly(product), region, currency, lang) : ""}
       </div>
       <div class="pcard__actions">
@@ -102,11 +108,11 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
   const title = buildTitle(b, lang);
   const region = getRegion();
   const total = rows.reduce((sum, r) => sum + (regionPrice(r.product, region) ?? 0), 0);
-  const incomplete = rows.some((r) => regionPrice(r.product, region) === null);
+  const incomplete = rows.length < Object.values(saved.build).flat().length || rows.some((r) => regionPrice(r.product, region) === null);
   const first: Record<string, Product> = {};
   for (const r of rows) first[r.slot] ??= r.product;
   const watts = rows.reduce((sum, r) => sum + knownPartWattage(r.slot, r.product), 0);
-  const issues = checkCompatibility(first, watts);
+  const issues = checkCompatibility(first, watts, rows.map(({ slot, product }) => ({ slotId: slot, product })));
   const errors = issues.filter((i) => i.level === "err").length;
   const gpu = rows.find((r) => r.slot === "gpu");
   const sub = saved.name && first.cpu ? `${displayName(first.cpu)}${gpu ? ` · ${displayName(gpu.product)}` : ""}` : gpu ? `${t(lang, "withLabel")} ${displayName(gpu.product)}` : "";
@@ -120,7 +126,7 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
         ${sub ? html`<p class="bcard__sub" dir="auto">${sub}</p>` : ""}
         <p class="bcard__meta">
           <span>${partsCount(lang, rows.length)}</span>
-          ${rows.length > 1
+          ${!incomplete && rows.length > 1
             ? issues.length === 0
               ? html`<span class="ok-tag">${icon("check", 13)}${t(lang, "allCompatible")}</span>`
               : html`<span class="ok-tag ${errors > 0 ? "ok-tag--err" : "ok-tag--warn"}">${icon("alert", 13)}${errors > 0 ? t(lang, "hasConflicts") : t(lang, "hasWarnings")}</span>`
@@ -132,11 +138,11 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
     <div class="bcard__thumbs">${rows.map((r) => html`<a class="bcard__thumb" href="${productHash(r.product.category, r.product.id)}" title="${displayName(r.product)}">${thumb(r.product.thumb ?? r.product.image, initialsOf(r.product.brand, r.product.name), "sm")}</a>`)}</div>
     <ul class="bcard__parts">${key.map((r) => {
       const price = regionPrice(r.product, region);
-      return html`<li><span class="bcard__k">${label(r.slot)}</span><span class="bcard__v" dir="auto">${displayName(r.product)}</span><span class="bcard__pr">${price !== null ? formatPrice(price, currency, lang) : ""}</span></li>`;
+      return html`<li><span class="bcard__k">${label(r.slot)}</span><span class="bcard__v" dir="auto">${displayName(r.product)}</span><span class="bcard__pr">${price !== null ? formatPrice(price, currency, lang) : ""}${bestRegionOffer(r.product, region)?.bundle_only ? " " + t(lang, "bundleOnlyCta") : ""}</span></li>`;
     })}</ul>
     ${more > 0 ? html`<p class="bcard__more">${t(lang, "andMoreParts").replace("{n}", String(more))}</p>` : ""}
     <footer class="bcard__foot">
-      <span class="bcard__total"><span>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</span><b>${formatPrice(total, currency, lang)}</b></span>
+      <span class="bcard__total"><span>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</span><b>${incomplete && total === 0 ? "—" : formatPrice(total, currency, lang)}</b></span>
       <span class="bcard__actions">
         <button type="button" class="btn btn--ghost btn--sm" data-duplicate="${saved.id}" data-name="${title}">${icon("copy", 15)}<span>${t(lang, "duplicateBuild")}</span></button>
         <a class="btn btn--primary btn--sm" href="${buildHash(saved.build)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>

@@ -1,4 +1,4 @@
-import type { BuildMap } from "./state";
+import { MULTI_SLOTS, type BuildMap } from "./state";
 
 /**
  * Short permanent build links: https://mifrat.avizi.workers.dev/list/<id>.
@@ -130,7 +130,7 @@ export function validateListBuild(
 
 /**
  * Deterministic form for storage + dedup: slots in `slotOrder`, ids
- * de-duplicated and sorted (twin-drive order carries no meaning).
+ * sorted with quantities preserved (twin-drive order carries no meaning).
  */
 export function canonicalizeListBuild(
   build: BuildMap,
@@ -139,7 +139,7 @@ export function canonicalizeListBuild(
   const out: BuildMap = {};
   for (const slot of slotOrder) {
     const ids = build[slot];
-    if (ids && ids.length > 0) out[slot] = [...new Set(ids)].sort();
+    if (ids && ids.length > 0) out[slot] = MULTI_SLOTS.has(slot) ? [...ids].sort() : [ids[0]];
   }
   // Slots outside the known order (shouldn't happen post-validation, but
   // belt-and-braces for forward compatibility) come last, sorted by name.
