@@ -321,6 +321,13 @@ export function evaluate(status: OpsStatus, now: Date, live: LiveFacts = {}): Fi
     // A retired channel keeps its dated reason in status.json but is no
     // longer a nightly expectation, so it never raises a daily warning.
     if (!regular || channel.state === "no_store" || channel.dropped) continue;
+    // Ivory refreshes in batches. Older offers keep their individual stale
+    // flags. A full set of unexpired exact matches still needs a current batch.
+    const coverage = channel.measurements;
+    if (vendor === "ivory" && !channel.paused && channel.state === "stale" &&
+        coverage?.listing_count && coverage.listing_count === coverage.priced_count &&
+        coverage.detail_matches === coverage.listing_count && (coverage.fresh_price_count ?? 0) > 0 &&
+        Date.parse(status.catalog.generated_at ?? "") >= nightStart(now).getTime()) continue;
     if (channel.paused || (regular.state === "fresh" &&
         now.getTime() >= dueAt(regular.vendor, nightStart(now)).getTime() &&
         ["missing", "partial", "stale"].includes(channel.state))) {

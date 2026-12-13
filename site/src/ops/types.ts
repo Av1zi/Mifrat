@@ -98,6 +98,13 @@ export interface OpsCatalog {
     {
       state: string;
       last_seen: string | null;
+        measurements?: {
+          listing_count?: number;
+          priced_count?: number;
+          fresh_price_count?: number;
+          detail_matches?: number;
+          [key: string]: string | number | undefined;
+        };
       /** Still scheduled/awaited; the daily report warns while it is paused. */
       paused?: string;
       /** Retired channel: dated reason kept, but no daily warning. */

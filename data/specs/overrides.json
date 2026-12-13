@@ -39,14 +39,8 @@
     "model:cpu:265f": [
       "ksp:368564"
     ],
-    "model:cpu:14900kf": [
-      "ivory:80279"
-    ],
     "model:storage:wd60efpx-6000gb-sata": [
       "ivory:75806"
-    ],
-    "model:gpu:6000-96g-blackwell-pro-rtx-server": [
-      "tms:900-2G153-0000-000"
     ]
   },
   "products": {
@@ -78,13 +72,7 @@
       "model": "IX120"
     },
     "model:gpu:01-11349-20g-9070-gaming-nitro-oc-rx-16gb": {
-      "interface": "PCIe 5.0 x16",
-      "hdmi_outputs": {
-        "HDMI": 2
-      },
-      "dp_outputs": {
-        "DisplayPort": 2
-      }
+      "interface": "PCIe 5.0 x16"
     },
     "model:storage:0-2-3-7300-pro-u-x4-7680gb-u2-25": {
       "interface": "PCIe 3.0 x4"
@@ -100,7 +88,6 @@
       "sata_ports": 4
     },
     "model:storage:wd23purz-1000gb-sata": {
-      "capacity_gb": 2000,
       "form_factor": "3.5\""
     },
     "model:psu:0-20035-6-761345-atom-g750-black": {
@@ -255,8 +242,7 @@
       "module_size_gb": 24
     },
     "model:memory:3200-cl22-sodimm-16gb-x1-3200mhz-cl22-sodimm": {
-      "module_size_gb": 16,
-      "total_gb": 16
+      "module_size_gb": 16
     },
     "model:cooler_air:120-chromax-nh-ram-u12s-158mm-120mm-black": {
       "model": "NH-U12S chromax.black"
@@ -274,10 +260,7 @@
       "model": "NF-A14 PWM chromax.black.swap"
     },
     "model:cpu:14400": {
-      "thread_count": 16,
-      "part_numbers": [
-        "BX8071514400"
-      ]
+      "thread_count": 16
     },
     "model:case_fan:140-a14x25r-chromax-g2-g2-nf-pwm-140mm-2-black": {
       "model": "NF-A14x25r G2 PWM chromax.black"
@@ -293,41 +276,29 @@
       "integrated_graphics": "Intel Graphics",
       "part_numbers": [
         "BX80768225"
-      ],
-      "generation": "Ultra Series 2"
+      ]
     },
     "model:cpu:225-tray": {
       "max_memory_gb": 256,
       "integrated_graphics": "Intel Graphics",
       "part_numbers": [
         "AT8076806415"
-      ],
-      "generation": "Ultra Series 2"
+      ]
     },
     "model:cpu:225f": {
-      "max_memory_gb": 256,
-      "part_numbers": [
-        "BX80768225F"
-      ],
-      "generation": "Ultra Series 2"
+      "max_memory_gb": 256
     },
     "model:cpu:225f-tray": {
       "max_memory_gb": 256,
       "part_numbers": [
         "AT8076806416"
-      ],
-      "generation": "Ultra Series 2"
-    },
-    "model:cpu:14900k-tray-2": {
-      "thread_count": 32,
-      "ecc_support": true
+      ]
     },
     "model:cpu:14700-tray": {
       "ecc_support": true
     },
     "model:cpu:265f-tray": {
-      "max_memory_gb": 256,
-      "generation": "Ultra Series 2"
+      "max_memory_gb": 256
     },
     "model:gpu:9070-gddr6-oc-prime-rx-xt-16gb": {
       "chipset": "Radeon RX 9070 XT"
@@ -338,26 +309,22 @@
       ]
     },
     "model:cpu:245k": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256,
       "integrated_graphics": "Intel Graphics",
       "ecc_support": true
     },
     "model:cpu:245k-tray": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256,
       "integrated_graphics": "Intel Graphics",
       "ecc_support": true
     },
     "model:cpu:245kf": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256,
       "part_numbers": [
         "BX80768245KF"
       ]
     },
     "model:cpu:245kf-tray": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256
     },
     "model:cpu:235-tray": {
@@ -370,18 +337,15 @@
       ]
     },
     "model:cpu:245-tray": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256,
       "ecc_support": true,
       "base_clock_ghz": 3.5
     },
     "model:cpu:250k": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256,
       "ecc_support": true
     },
     "model:cpu:250k-tray": {
-      "generation": "Ultra Series 2",
       "max_memory_gb": 256,
       "ecc_support": true,
       "base_clock_ghz": 4.2,
@@ -394,21 +358,12 @@
     },
     "model:cpu:14700k-tray": {
       "thread_count": 28,
-      "ecc_support": true,
-      "part_numbers": [
-        "CM8071504820721"
-      ]
-    },
-    "model:cpu:14900kf": {
-      "thread_count": 32
+      "ecc_support": true
     },
     "model:cpu:14600kf-tray-2": {
       "part_numbers": [
         "CM8071504821014"
       ]
-    },
-    "model:cpu:14700f": {
-      "thread_count": 28
     },
     "model:cpu:14700f-tray": {
       "part_numbers": [
@@ -434,7 +389,6 @@
       ]
     },
     "model:case:1x120mm-2x200mm-500-haf-mid-tower-black": {
-      "color": "Black",
       "front_usb": [
         "2 x USB 3.2 Gen 1 Type-A",
         "1 x USB 3.2 Gen 2 Type-C"
@@ -444,7 +398,6 @@
       "efficiency": "80+ Titanium"
     },
     "model:cpu:250kf-tray": {
-      "generation": "Ultra Series 2",
       "base_clock_ghz": 4.2
     },
     "model:cpu:265": {
@@ -516,13 +469,7 @@
     "cpu:amd:ryzen-9-9950x3d": {
       "integrated_graphics": "AMD Radeon Graphics"
     },
-    "model:gpu:6000-96g-blackwell-pro-rtx-server": {
-      "memory_type": "GDDR7"
-    },
     "model:motherboard:a-b760m-csm-prime-microatx": {
-      "memory_max_gb": 256
-    },
-    "model:motherboard:a-b760m-csm-prime-microatx-2": {
       "memory_max_gb": 256
     },
     "model:motherboard:b650-e-gaming-tuf-wifi-atx-2": {
@@ -576,26 +523,10 @@
     "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx": {
       "memory_max_gb": 256
     },
-    "model:motherboard:a-gaming-rog-strix-wifi-z890-atx": {
-      "memory_max_gb": 256
-    },
-    "model:motherboard:creator-proart-wifi-x870e-atx": {
-      "memory_max_gb": 256
-    },
-    "model:motherboard:p-prime-wifi-z790-atx": {
-      "memory_max_gb": 192
-    },
     "model:motherboard:ax-b650-gaming-v2-x-atx": {
-      "memory_max_gb": 256,
-      "bluetooth": "Bluetooth 5.3"
+      "memory_max_gb": 256
     },
     "model:motherboard:b-b650m-pro-microatx": {
-      "memory_max_gb": 128
-    },
-    "model:motherboard:b760m-bomber-wifi-microatx": {
-      "memory_max_gb": 128
-    },
-    "model:motherboard:b760m-ddr4-p-pro-microatx": {
       "memory_max_gb": 128
     },
     "model:motherboard:b760m-e-pro-microatx": {
@@ -607,33 +538,11 @@
     "model:motherboard:ddr4-g-h610m-pro-microatx": {
       "memory_max_gb": 64
     },
-    "model:motherboard:gaming-h810m-wifi6e-microatx": {
-      "memory_max_gb": 128
-    },
     "model:motherboard:p-pro-wifi-z790-atx": {
       "memory_max_gb": 256
     },
-    "model:motherboard:h610m-k-lga1700-microatx-prime-microatx": {
-      "memory_max_gb": 96
-    },
-    "model:motherboard:b550m-ds3h-r2-microatx": {
-      "memory_max_gb": 128
-    },
     "model:motherboard:b760m-gaming-wifi-microatx": {
       "memory_max_gb": 128
-    },
-    "model:motherboard:e-h610m-pro-microatx": {
-      "memory_max_gb": 96,
-      "memory_slots": 2
-    },
-    "model:motherboard:a620m-h-microatx": {
-      "ethernet": "LAN 1 Gb/s"
-    },
-    "model:motherboard:a620m-s2h-microatx": {
-      "ethernet": "LAN 1 Gb/s"
-    },
-    "model:motherboard:h610m-s2h-v2-microatx": {
-      "ethernet": "LAN 1 Gb/s"
     },
     "model:motherboard:aorus-b850i-pro-miniitx": {
       "ethernet": "LAN 2.5 Gb/s",
@@ -645,17 +554,11 @@
         "2"
       ]
     },
-    "model:motherboard:b850m-f-prime-wifi-microatx": {
-      "ethernet": "LAN 1 Gb/s"
-    },
     "model:motherboard:hero-maximus-rog-z890-atx": {
       "ethernet": "LAN 2.5 Gb/s + LAN 5 Gb/s"
     },
     "model:motherboard:b760itx-challenger-d5-wifi-miniitx": {
       "ethernet": "LAN 1 Gb/s + LAN 2.5 Gb/s"
-    },
-    "model:motherboard:am5-b-b840m-pro-microatx": {
-      "wireless": "No"
     },
     "model:motherboard:aorus-b850m-elite-wifi6e-microatx": {
       "wireless": "Wi-Fi 6E"
@@ -673,43 +576,13 @@
       "wireless": "Wi-Fi 6E",
       "form_factor": "ATX"
     },
-    "model:motherboard:b850m-dark-pro-terminator-wifi-microatx": {
-      "wireless": "Wi-Fi 6E"
-    },
-    "model:motherboard:b850m-eagle-ice-wifi6e-microatx": {
-      "wireless": "Wi-Fi 6E"
-    },
     "model:motherboard:b850m-force-wifi6e-microatx": {
       "wireless": "Wi-Fi 6E"
-    },
-    "model:psu:1000w-black-edge-gold-1000w-black": {
-      "efficiency": "80+ Gold"
-    },
-    "model:psu:850w-black-edge-gold-850w-black": {
-      "efficiency": "80+ Gold"
-    },
-    "model:psu:650w-bronze-zillion-650w": {
-      "efficiency": "80+ Bronze"
-    },
-    "model:psu:650w-g12-gm-650w-semi-black": {
-      "efficiency": "80+ Gold"
-    },
-    "model:psu:750w-g12-gm-750w-semi-black": {
-      "efficiency": "80+ Gold",
-      "wattage_w": 750
-    },
-    "model:psu:850w-g12-gm-850w-semi-black": {
-      "efficiency": "80+ Gold"
-    },
-    "model:psu:750w-current-gamer-gold-high-psu-750w": {
-      "efficiency": "80+ Gold",
-      "modular": "full"
     },
     "model:psu:gp-p650g-p650g-650w": {
       "efficiency": "80+ Gold"
     },
     "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753": {
-      "base_clock_ghz": 3.5,
       "part_numbers": [
         "C14600KT",
         "CM8071504821015",
@@ -719,191 +592,40 @@
     "model:cpu:270k-tray": {
       "base_clock_ghz": 3.7
     },
-    "model:cpu:285": {
-      "base_clock_ghz": 2.5,
-      "tdp_w": 65,
-      "boost_clock_ghz": 5.6
-    },
-    "model:cpu:285-tray": {
-      "base_clock_ghz": 2.5
-    },
-    "model:cpu:285k-tray": {
-      "base_clock_ghz": 3.7,
-      "boost_clock_ghz": 5.7
-    },
-    "model:cpu:7600-tray": {
-      "base_clock_ghz": 3.5,
-      "boost_clock_ghz": 4.1
-    },
     "model:cpu:7700-tray": {
       "base_clock_ghz": 3.8
-    },
-    "model:cpu:8500g": {
-      "base_clock_ghz": 4.1
-    },
-    "model:cpu:8500g-tray": {
-      "base_clock_ghz": 4.1
-    },
-    "model:cpu:8500g-tray-ryzen5": {
-      "base_clock_ghz": 4.1
-    },
-    "model:cpu:corei712700f": {
-      "base_clock_ghz": 2.1
-    },
-    "model:cpu:corei714700kf-tray": {
-      "base_clock_ghz": 3.4
-    },
-    "model:cpu:corei914900k-tray": {
-      "base_clock_ghz": 3.2
-    },
-    "model:case:21-3l-b4-case-compact-mesh-black": {
-      "max_cooler_height_mm": 159
-    },
-    "model:case:21-3l-b4-case-compact-mesh-white": {
-      "max_cooler_height_mm": 159
-    },
-    "model:case:2x-3x-700-berserker-haf-mastercase-black": {
-      "max_cooler_height_mm": 166
-    },
-    "model:case:2x200mm-nr200p-black": {
-      "max_cooler_height_mm": 155
-    },
-    "model:case:2x200mm-nr200p-white": {
-      "max_cooler_height_mm": 155
-    },
-    "model:case:313-fara-black": {
-      "max_cooler_height_mm": 156
-    },
-    "model:case:360-4u-chassis-rackmount-rm45-server": {
-      "max_cooler_height_mm": 148
-    },
-    "model:case:3x-argb-clear-crystal-fans-masterbox-td500-black": {
-      "max_cooler_height_mm": 165
-    },
-    "model:case:3x-fans-masterbox-mesh-td500-black": {
-      "max_cooler_height_mm": 165
-    },
-    "model:case:3x120mm-fans-flow-h6-included-mid-tower-white": {
-      "max_cooler_height_mm": 163
-    },
-    "model:case:4u-chassis-rackmount-rm44-server-black": {
-      "max_cooler_height_mm": 148
-    },
-    "model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black": {
-      "max_cooler_height_mm": 155
     },
     "model:case:4x120mm-fans-mid-p7-pwm-s-tower-tower-black": {
       "max_cooler_height_mm": 165
     },
-    "model:case:4x140mm-c700m-cosmos-full-tower-black": {
-      "max_cooler_height_mm": 198
-    },
-    "model:case:5-coolermaster-masterbox-pro-black": {
-      "max_cooler_height_mm": 167
-    },
-    "model:case:c200-mid-tower-black": {
-      "max_cooler_height_mm": 165
-    },
-    "model:case:compact-o11-vision-black": {
-      "max_cooler_height_mm": 167
-    },
     "model:case:compact-o11-vision-white": {
-      "max_cooler_height_mm": 167,
       "part_numbers": [
         "O11VPW",
         "O11VPX-WHITE"
-      ],
-      "expansion_slots": "6+1"
-    },
-    "model:case:coolermaster-masterbox-nr200": {
-      "max_cooler_height_mm": 155
+      ]
     },
     "model:case:cx200m-cx200mrgbelitew-elite-black": {
-      "max_cooler_height_mm": 164,
       "color": "White"
     },
-    "model:case:nx300-white": {
-      "max_cooler_height_mm": 165
-    },
-    "model:case:nx410-black": {
-      "max_cooler_height_mm": 168
-    },
-    "model:case:nx410-white": {
-      "max_cooler_height_mm": 168
-    },
     "model:case:sg13-sugo-white": {
-      "max_cooler_height_mm": 61,
       "max_gpu_length_mm": 270
     },
     "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb": {
       "length_mm": 340
     },
-    "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb": {
-      "length_mm": 288
-    },
-    "model:gpu:16gb-16gd-9070-gaming-gddr6-gv-r9070gaming-radeon-rx-16gb": {
-      "length_mm": 288
-    },
     "model:gpu:5080-gddr7-oc-prime-rtx-16gb": {
       "length_mm": 304
     },
-    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
-      "length_mm": 240,
-      "max_displays": 3,
-      "recommended_psu_w": 450
-    },
     "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
       "length_mm": 300,
-      "max_displays": 3,
-      "recommended_psu_w": 450
+      "max_displays": 3
     },
     "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": {
       "length_mm": 240,
-      "max_displays": 3,
-      "recommended_psu_w": 450
-    },
-    "model:gpu:9060-gddr6-reaper-rx-xt-16gb": {
-      "length_mm": 220,
       "max_displays": 3
     },
-    "model:cpu:7713": {
-      "tdp_w": 225
-    },
-    "model:cpu:9124-tray": {
-      "tdp_w": 200
-    },
-    "model:cpu:epyc9334-tray": {
-      "tdp_w": 210
-    },
-    "model:cpu:epyc9554-tray": {
-      "tdp_w": 360
-    },
-    "model:cpu:epyc9654-tray": {
-      "tdp_w": 360
-    },
-    "model:cpu:epyc9754-tray": {
-      "tdp_w": 360
-    },
-    "model:case:2800x-r-rs-black": {
-      "type": "Micro ATX"
-    },
-    "model:case:2800x-r-rs-white": {
-      "type": "Micro ATX"
-    },
-    "model:case:3x140mm-800-argb-base-bgw64-fans-fx-shadow-white": {
-      "type": "Mid Tower"
-    },
-    "model:case:600-base-dx-light-black": {
-      "type": "Mid Tower"
-    },
-    "model:case:600-base-dx-light-white": {
-      "type": "Mid Tower"
-    },
-    "model:case:800dx-base-shadow-black": {
-      "type": "Mid Tower"
-    },
-    "model:case:900-base-dx-light-black": {
-      "type": "Full Tower"
+    "model:gpu:9060-gddr6-reaper-rx-xt-16gb": {
+      "max_displays": 3
     },
     "model:case:a3-case-black": {
       "type": "Micro ATX"
@@ -911,24 +633,11 @@
     "model:case:a3-case-white": {
       "type": "Micro ATX"
     },
-    "model:case:a3-wood-white": {
-      "type": "Micro ATX"
-    },
-    "model:case:cx-mirror-white-white": {
-      "type": "Mid Tower"
-    },
     "model:case:nx200m-black": {
-      "type": "Mini Tower",
       "fan_rear": "1 x 120 mm"
     },
     "model:case:01-7-c-compact-def7c-define-fd-black": {
       "max_gpu_length_mm": 341
-    },
-    "model:case:5000d-tg-white": {
-      "max_gpu_length_mm": 420
-    },
-    "model:case:coolermaster-h500m-mastercase-black": {
-      "max_gpu_length_mm": 412
     },
     "model:storage:990-evo-1000gb-pcie4-m22280": {
       "interface": "M.2 PCIe 5.0 x2"
@@ -936,15 +645,10 @@
     "model:storage:990-evo-2000gb-pcie4-m22280": {
       "interface": "M.2 PCIe 5.0 x2"
     },
-    "model:storage:990-evo-4000gb-pcie4-m22280": {
-      "interface": "M.2 PCIe 5.0 x2",
-      "pcie_gen": 5
-    },
     "model:storage:exceria-g3-2000gb-pciegen50-m22280": {
       "interface": "M.2 PCIe 5.0 x4"
     },
     "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha": {
-      "interface": "PCIe 5.0 x16",
       "chipset": "Radeon RX 9070 XT",
       "part_numbers": [
         "90YV0L71-M0NA00",
@@ -958,56 +662,7 @@
       "interface": "PCIe 5.0 x16"
     },
     "model:gpu:2270-512m-amd-ex1-firepro-pci": {
-      "interface": "PCI-Ex1",
-      "memory_type": "DDR3",
       "chipset": "FirePro 2270"
-    },
-    "model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black": {
-      "rpm_max": 1600,
-      "airflow_cfm": 51.5,
-      "noise_db": 25.5
-    },
-    "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black": {
-      "rpm_max": 1600
-    },
-    "model:case_fan:3-light-pwm-wings-120mm-3-rgb-black": {
-      "rpm_max": 1700,
-      "airflow_cfm": 41.51,
-      "noise_db": 20.6
-    },
-    "model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown": {
-      "rpm_max": 800
-    },
-    "model:case_fan:a-p12-pro-rgb-120mm-1-rgb-black": {
-      "rpm_max": 3000
-    },
-    "model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white": {
-      "rpm_max": 2500,
-      "noise_db": 25.0
-    },
-    "model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white": {
-      "rpm_max": 2500,
-      "noise_db": 25.0
-    },
-    "model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm": {
-      "rpm_max": 1100
-    },
-    "model:case_fan:af120-elite-icue-series-single-120mm-1-rgb": {
-      "rpm_max": 2100,
-      "airflow_cfm": 65.57,
-      "noise_db": 34.1
-    },
-    "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black": {
-      "color": "Black"
-    },
-    "model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black": {
-      "color": "Black"
-    },
-    "model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black": {
-      "color": "Black"
-    },
-    "model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black": {
-      "color": "Black"
     },
     "model:case_fan:a6x25-fan-flx-nf-60mm-whitebrown": {
       "color": "Brown"
@@ -1015,110 +670,43 @@
     "model:case_fan:a6x25-fan-nf-pwm-60mm-whitebrown": {
       "color": "Brown"
     },
-    "model:case_fan:14-al-prisma-pwm-140mm-rgb-black": {
-      "color": "Black"
-    },
-    "model:case_fan:14-al-prisma-pwm-140mm-rgb-white": {
-      "color": "White"
-    },
-    "model:case:4-tk-wood-black": {
-      "color": "Black"
-    },
-    "model:case:black-t7-black": {
-      "color": "Black"
-    },
-    "model:case:black-v12-black": {
-      "color": "Black"
-    },
-    "model:case:d33-white-wood-white": {
-      "color": "White"
-    },
     "model:case:silver-t7-wood": {
       "color": "Silver"
-    },
-    "model:case:v12-white-white": {
-      "color": "White"
-    },
-    "model:case:a3-matx-wood-white": {
-      "color": "White"
     },
     "model:case:bw-cs-y60-black": {
       "color": "Black / White"
     },
-    "model:case:c8-curve-wood-blackbrown": {
-      "color": "Black / Brown"
-    },
     "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx": {
-      "color": "White",
       "model": "ROG STRIX X870E-A GAMING WIFI7 NEO"
     },
     "model:case_fan:140-fan-neo-prizm-t3-140mm-rgb-black": {
       "rpm_max": 1500
     },
-    "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black": {
-      "rpm_max": 2150
-    },
-    "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white": {
-      "rpm_max": 2150
-    },
     "model:case_fan:2018-af140-fan-led-140mm-rgb-black": {
-      "rpm_max": 1150,
       "color": "Red"
     },
     "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": {
-      "rpm_max": 1150,
       "color": "Blue"
     },
     "model:motherboard:gaming-mag-max-wifi-x870e": {
-      "form_factor": "ATX",
-      "model": "MAG X870E GAMING MAX WIFI"
+      "form_factor": "ATX"
     },
     "model:aio:coreliquid-e240-light-mag-mystic-240mm-black": {
       "color": "White"
     },
     "model:motherboard:apex-crosshair-rog-x870e-atx": {
-      "m2_slots": [
-        "5"
-      ],
       "memory_slots": 2
     },
     "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760": {
       "m2_slots": [
         "3"
-      ],
-      "chipset": "B850"
-    },
-    "model:motherboard:crosshair-extreme-rog-x870e-eatx": {
-      "m2_slots": [
-        "5"
-      ],
-      "memory_slots": 4
-    },
-    "model:motherboard:eagle-wifi7-x870-atx": {
-      "m2_slots": [
-        "3"
       ]
     },
     "model:motherboard:gaming-wifi6-x870-atx": {
-      "m2_slots": [
-        "3"
-      ],
       "part_numbers": [
         "GX870GAMINGWIFI6",
         "X870GAMINGXWIFI6"
       ]
-    },
-    "model:motherboard:a520m-h-microatx": {
-      "memory_slots": 2
-    },
-    "model:motherboard:a620am-b-evo-pro-microatx": {
-      "memory_slots": 2
-    },
-    "model:motherboard:apex-maximus-rog-z890-atx": {
-      "memory_slots": 2
-    },
-    "model:motherboard:b550-eagle-x-atx": {
-      "memory_slots": 4
     },
     "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx": {
       "pcie_x16_slots": 3
@@ -1133,19 +721,11 @@
       "pcie_x16_slots": 2
     },
     "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx": {
-      "pcie_x16_slots": 2,
-      "chipset": "X870E"
+      "pcie_x16_slots": 2
     },
     "model:motherboard:p-prime-wifi-x870-atx": {
       "pcie_x16_slots": 4,
       "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)"
-    },
-    "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx": {
-      "chipset": "X670E",
-      "sata_ports": 2
-    },
-    "model:motherboard:prime-pro-wifi-x670e-atx": {
-      "chipset": "X670E"
     },
     "model:motherboard:aorus-master-z890-atx": {
       "onboard_video": "2 x Thunderbolt 4 | 1 x HDMI"
@@ -1165,51 +745,8 @@
         "SATA3"
       ]
     },
-    "model:motherboard:b550m-pro-vdh-microatx": {
-      "memory_speeds": [
-        "1866",
-        "2133",
-        "2400",
-        "2667",
-        "2800",
-        "2933",
-        "3000",
-        "3066",
-        "3200",
-        "3466",
-        "3600",
-        "3733",
-        "3866",
-        "4000",
-        "4133",
-        "4266",
-        "4400"
-      ]
-    },
-    "model:motherboard:b760m-d3hp-microatx-ddr4": {
-      "sata_ports": 4
-    },
     "model:motherboard:ib75-ma5-retail-microatx": {
       "sata_ports": 4
-    },
-    "model:cpu:285k": {
-      "boost_clock_ghz": 5.7
-    },
-    "model:cpu:7500": {
-      "integrated_graphics": "Intel HD Graphics 630"
-    },
-    "model:cpu:7500-tray": {
-      "integrated_graphics": "Intel HD Graphics 630"
-    },
-    "sku:cpu:100000001476-tray": {
-      "integrated_graphics": "Radeon"
-    },
-    "model:cpu:8400f-tray": {
-      "core_count": 6,
-      "thread_count": 12
-    },
-    "model:cpu:ryzen79800x3d-tray": {
-      "model": "Ryzen 7 9800X3D"
     },
     "model:case:16-1x120mm-1x360mm-2x160mm-9-argb-aurora-black-cfv235-ips-lcd-mesh-mid-rgb-tower-unity-vision-black": {
       "side_panel": "Tempered Glass"
@@ -1229,38 +766,8 @@
     "model:case:3x-fans-masterbox-mesh-td500-white": {
       "side_panel": "Tempered Glass"
     },
-    "model:psu:450-h3-450w-no-black": {
-      "model": "H3-450"
-    },
-    "model:psu:550-h3-550w-no-black": {
-      "model": "H3-550"
-    },
-    "model:psu:650-h3-650w-no-black": {
-      "model": "H3-650"
-    },
-    "model:psu:750-hd2-750w-no-black": {
-      "model": "HD2-750"
-    },
-    "model:psu:9020279-cp-cx750-eu-750w-no-black": {
-      "model": "CP-9020279-EU"
-    },
     "model:psu:a1000g-mpg-1000w": {
       "model": "MPG A1000G PCIE5"
-    },
-    "model:gpu:16gb-9060-amd-challenger-oc-radeon-rx-xt-16gb": {
-      "max_displays": 3
-    },
-    "model:memory:16gbit-2x16-3200mhz-32gb-8-cl22-cp2k16g4dfra32a-ddr4-dimm-kit-pro-32gb-x2-3200mhz-cl22-black-dimm": {
-      "total_gb": 32
-    },
-    "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm": {
-      "total_gb": 48
-    },
-    "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black": {
-      "total_gb": 32
-    },
-    "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white": {
-      "total_gb": 32
     },
     "model:memory:0-2x32gb-3-6000-cl30-dominator-expo-xmp-64gb-x2-6000mhz-cl30-rgb-black": {
       "model": "Dominator Platinum RGB"
@@ -1283,18 +790,6 @@
     "model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35": {
       "series": "X300 PRO"
     },
-    "model:motherboard:aorus-elite-wifi7-x870-atx": {
-      "model": "X870 AORUS ELITE WIFI7"
-    },
-    "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx": {
-      "form_factor": "Micro-ATX"
-    },
-    "model:motherboard:plus-prime-wifi-z890m-atx": {
-      "form_factor": "Micro-ATX"
-    },
-    "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx": {
-      "form_factor": "ATX"
-    },
     "model:motherboard:challenger-h810m-k-microatx": {
       "part_numbers": [
         "MS-CHA-H810M-K",
@@ -1310,54 +805,8 @@
     "model:motherboard:b760-ds3h-atx-2": {
       "expansion_slots": "1 x PCIe 4.0 x16 | 4 x PCIe 3.0 x1"
     },
-    "model:motherboard:gaming-max-wifi7-x870-atx": {
-      "expansion_slots": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode) | PCIe 3.0 x16 (x1 mode)"
-    },
-    "model:case:5000d-frame-rs-black": {
-      "lighting": "No"
-    },
-    "model:case:5000d-frame-rs-white": {
-      "lighting": "No"
-    },
-    "model:case:7000x-full-icue-series-tower-black": {
-      "lighting": "ARGB"
-    },
-    "model:case:case-digital-m-o11-vision-black": {
-      "lighting": "LCD"
-    },
-    "model:case:case-digital-m-o11-vision-white": {
-      "lighting": "LCD"
-    },
     "model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black": {
       "lighting": "ARGB"
-    },
-    "model:aio:360-nautilus-rs-360mm-black-rgb": {
-      "lighting": "ARGB"
-    },
-    "model:aio:360-nautilus-rs-360mm-white": {
-      "lighting": "ARGB"
-    },
-    "model:cooler_air:36-a-black-freezer-rgb-s-156mm-120mm-black": {
-      "lighting": "ARGB"
-    },
-    "model:cooler_air:36-a-freezer-rgb-s-white-156mm-120mm-white": {
-      "lighting": "ARGB"
-    },
-    "model:case_fan:120mm-light-pwm-wings-120mm-rgb-black": {
-      "airflow_cfm": 41.5
-    },
-    "model:gpu:9060-dual-gddr6-rx-xt-16gb": {
-      "boost_clock_mhz": 3230
-    },
-    "model:gpu:9060-dual-gddr6-rx-xt-16gb-white": {
-      "boost_clock_mhz": 3250
-    },
-    "manual:gpu:1pc-222751-tms-90yv0l75-m0na00": {
-      "core_clock_mhz": 2460
-    },
-    "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb": {
-      "core_clock_mhz": 2565,
-      "model": "DUAL-RTX5060-O8G"
     },
     "model:gpu:128bit-gt740-low-profile-4gb": {
       "memory_type": "DDR3"
@@ -1368,26 +817,11 @@
     "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb": {
       "chipset": "Quadro GP100"
     },
-    "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb": {
-      "model": "GeForce RTX 5060 8G VENTUS 2X OC V1"
-    },
-    "model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-white-360mm-black": {
-      "fan_rpm_max": 3000
-    },
     "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm": {
       "fan_rpm_max": 2400
     },
     "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white": {
       "fan_rpm_max": 2400
-    },
-    "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black": {
-      "color": "Black"
-    },
-    "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2": {
-      "color": "Black"
-    },
-    "model:aio:flux-pl360-360mm-black-2": {
-      "color": "Black"
     },
     "model:aio:360-omni-240mm": {
       "radiator_size_mm": 360
@@ -1395,74 +829,15 @@
     "model:aio:360l-core-masterliquid-360mm-white": {
       "fan_rpm_min": 650
     },
-    "model:aio:360mm-70-7cfm-amd-argb-coreliquid-i360-light-mag-mystic-support-white-360mm-white": {
-      "manufacturer": "MSI"
-    },
-    "model:aio:42-420-lc1-nl-420mm-blackbrown": {
-      "model": "NL-LC1-42 420"
-    },
-    "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey": {
-      "speed_mhz": 5600
-    },
-    "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey": {
-      "speed_mhz": 5600
-    },
-    "model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm": {
-      "speed_mhz": 6400
-    },
-    "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black": {
-      "lighting": "ARGB"
-    },
     "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black": {
       "lighting": "RGB"
-    },
-    "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
-      "model": "KLEVV CRAS C715 3.0",
-      "form_factor": "M.2-2280"
     },
     "model:storage:blue-wd-8000gb-sata-35": {
       "model": "WD Blue",
       "series": "Blue"
     },
-    "model:storage:enterprise-exos-x-24000gb-sata-35": {
-      "model": "Seagate Exos Enterprise ST24000NM002H"
-    },
-    "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25": {
-      "form_factor": "2.5\""
-    },
-    "model:storage:0-5-9100-pro-4000gb-usb-m22280": {
-      "interface": "NVMe"
-    },
-    "model:storage:0-5-9100-pro-8000gb-pciecard-m22280": {
-      "interface": "M.2 PCIe 5.0 x4"
-    },
-    "model:case:argb-omnyx-white": {
-      "front_usb": [
-        "2 x USB 20Gbps (Type-C)",
-        "4 x USB 5Gbps (Type-A)",
-        "Earphone/Mic"
-      ]
-    },
-    "model:case:cs-ww-y70tti-white": {
-      "front_usb": [
-        "USB 3.2 Gen 2 (Type-C)",
-        "2 x USB 3.2 Gen 1 (Type-A)",
-        "Earphone/Mic"
-      ]
-    },
-    "model:case:nx800-black": {
-      "fan_front": "3 x 120 mm, 3 x 140 mm"
-    },
-    "model:case:nx800-white": {
-      "fan_front": "3 x 120 mm, 3 x 140 mm"
-    },
     "model:case:3500x-black": {
       "drive_bays_25": 2
-    },
-    "model:case:500fx-base-pure-black": {
-      "drive_bays_25": 4,
-      "model": "Pure Base 500FX",
-      "dimensions_mm": "W=232 H=463 D=450mm"
     },
     "model:case:4000d-frame-mid-tower-white": {
       "model": "FRAME 4000D"
@@ -1473,28 +848,17 @@
         "CX300-ARGB-WHITE"
       ]
     },
-    "model:cooler_air:140-black-phantom-spirit-157mm-120mm-black": {
-      "fan_size_mm": 120
-    },
-    "model:cooler_air:140-phantom-spirit-157mm-120mm-blacksilver": {
-      "fan_size_mm": 120
-    },
-    "model:cooler_air:140-phantom-spirit-white-157mm-120mm-white": {
-      "fan_size_mm": 120
-    },
     "model:cooler_air:400-frigusair-160mm-120mm-black": {
       "part_numbers": [
         "0-761345-74007-4",
         "FRIGUSAIR-400"
-      ],
-      "color": "Black"
+      ]
     },
     "model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black": {
       "part_numbers": [
         "NH-U9SCH-BK",
         "FNT1-CL1-0052-02"
-      ],
-      "height_mm": 125
+      ]
     },
     "model:cooler_air:d15-g2-nh-170mm-140mm-brown": {
       "part_numbers": [
@@ -1505,17 +869,8 @@
     "model:cooler_air:140-d15-nh-170mm-140mm-brown": {
       "model": "NH-D15"
     },
-    "model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white": {
-      "connector": "4-pin"
-    },
-    "model:case_fan:9050169-co-ww-120mm-3-rgb-white": {
-      "connector": "4-pin"
-    },
     "model:case_fan:140-a14x25r-g2-g2-nf-pwm-140mm-1-brown": {
       "model": "NF-A14x25r G2 PWM"
-    },
-    "model:case_fan:140-a14x25r-g2-nf-pp-pull-push-pwm-sx2-140mm-2-brown": {
-      "model": "NF-A14x25r G2 PWM SX2-PP Push-Pull 140"
     },
     "model:psu:fully-modular-rm1000x-shift-1000w-full-black": {
       "part_numbers": [
@@ -1535,55 +890,19 @@
         "840006687276"
       ]
     },
-    "model:psu:fully-modular-rm750x-shift-750w-full-black": {
-      "color": "Black"
-    },
-    "model:psu:sfx-sp750-v2-750w-black": {
-      "color": "Black"
-    },
-    "model:motherboard:b860-p-pro": {
-      "socket": "LGA1851"
-    },
     "model:motherboard:b760-gaming-i-rog-strix-wifi-miniitx": {
       "memory_type": "DDR5"
     },
     "model:motherboard:b550m-k-microatx": {
       "color": "Black"
     },
-    "model:motherboard:b850m-e-gaming-tuf-wifi-microatx": {
-      "color": "Black"
-    },
-    "model:gpu:arc-b50-pro-16gb": {
-      "color": "Black"
-    },
-    "model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb": {
-      "external_power": [
-        "16 Pin x1"
-      ]
-    },
     "model:gpu:64bit-gddr5-gt1030-2gb": {
       "interface": "PCIe 3.0 x16"
-    },
-    "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb": {
-      "memory_gb": 8
     },
     "model:memory:64-kf432c16bbk2-64gb-x2-3200mhz-cl17-black-dimm": {
       "cas_latency": 16
     },
-    "model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black": {
-      "model": "Pro 2x32GB 6400 CL40 OC Gaming"
-    },
-    "model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black": {
-      "voltage_v": 1.35
-    },
-    "model:psu:1-3-9020328-cp-cx650-eu-650w-white": {
-      "pcie8_connectors": 2
-    },
-    "model:storage:750-series-400gb-pciex4-pciecard": {
-      "capacity_gb": 400
-    },
     "storage:msi:spatium-s270-480gb": {
-      "dimensions_mm": "100.2x69.85x7mm",
       "part_numbers": [
         "4711377001168",
         "SPATIUM-S270-480GB"
@@ -1592,23 +911,11 @@
     "model:storage:0-2280-4-e100-1000gb-nvme-m22280": {
       "write_speed_mbs": 4500
     },
-    "model:case:dynamic-o11-v2-black": {
-      "drive_bays_35": 2
-    },
     "model:case:c102-ice-white": {
       "mb_form_factors": [
         "Micro ATX",
         "Mini ITX"
       ]
-    },
-    "model:case:m-o11-vision-black": {
-      "type": "Mini Tower"
-    },
-    "model:case_fan:f140-fan-retail-single-140mm-1-rgb-black": {
-      "size_mm": 140
-    },
-    "model:case_fan:120mm-megacool-pack-single-120mm-1-black": {
-      "color": "Black"
     },
     "model:cooler_air:cooler-cpu-etian-p60t-performance-v2-white-155mm-130mm-black": {
       "color": "White"
@@ -1617,9 +924,6 @@
       "model": "A4"
     },
     "model:case:5000x-icue-ql-black": {
-      "color": "White"
-    },
-    "model:case:c5-curve-white": {
       "color": "White"
     },
     "model:psu:a1000gl-mag-pcie5-white": {

@@ -5,7 +5,7 @@ from collections import defaultdict
 
 from .. import qa_reporting
 from ..site_data import _trim_product, collect_qa
-from .build import record_product_specs, resolve_product_specs
+from .build import record_product_specs, resolve_product_specs, with_model_code
 from .report import CoverageReport
 from .resolution import reopen_uncertain
 from .resolvers.reference import override_facts
@@ -130,12 +130,15 @@ class OverrideAudit:
                     catalog, current, local, capture, reduced, cases_by_pid[pid], flags_by_pid[pid],
                     local_dismissals, decisions, finalize)
                 entered = single[field.name][0].value
+                # Resolution appends a unanimous offer model code after the
+                # override wins. Keep the original claim in the audit trail.
+                expected = with_model_code(entered, offers) if field.name == "part_numbers" else entered
                 shipped = current["specs"].get(field.name)
                 comparison.update(entered=entered, shipped=shipped,
                                   source=current["spec_sources"].get(field.name))
                 if (pid, field.name) in rejected:
                     comparison["disposition"] = "rejected"
-                elif shipped != entered or comparison["source"] != "override":
+                elif shipped != expected or comparison["source"] != "override":
                     comparison["disposition"] = "overwritten"
                 fields[raw_field] = comparison
             removal = self._compare_entry(

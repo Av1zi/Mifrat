@@ -376,6 +376,32 @@ describe("findings", () => {
     expect(pending.map((f) => f.key)).not.toContain("eilat:ksp");
   });
 
+  it("accepts a full Ivory rotation only with a current batch and complete detail matches", () => {
+    const ivory = {
+      state: "stale",
+      last_seen: "2026-11-12",
+      measurements: {
+        listing_count: 618,
+        priced_count: 618,
+        fresh_price_count: 330,
+        detail_matches: 618,
+      },
+    };
+    const warnings = () =>
+      evaluate(status({}, { catalog: catalog({ eilat: { ivory } }) }), TEN_AM).filter(
+        (f) => f.key === "eilat:ivory"
+      );
+    expect(warnings()).toHaveLength(0);
+    ivory.measurements.fresh_price_count = 0;
+    expect(warnings()).toHaveLength(1);
+    ivory.measurements.fresh_price_count = 330;
+    ivory.measurements.priced_count = 617;
+    expect(warnings()).toHaveLength(1);
+    ivory.state = "partial";
+    ivory.measurements.priced_count = 618;
+    expect(warnings()).toHaveLength(1);
+  });
+
   it("a retired Eilat channel keeps its reason but raises no daily warning", () => {
     const s = status(
       {},

@@ -62,9 +62,12 @@ Nano scrape unit ──OnFailure / ExecStartPost──► nano/ops_notify.sh ─
 - Nano events use `ksp_eilat`, `ksp_detail` and `ksp_covers` as phase keys
   in the existing run table. A successful regular snapshot cannot clear an
   optional phase's block. Crawler results, not Scrapy's process exit status,
-  identify blocks/crashes. The report also shows missing/stale/partial Eilat
-  prices; neither means regular prices failed. Ivory's Eilat channel is retired
-  (2026-11-25), so its dated reason stays visible without a daily warning.
+  identify blocks/crashes. The report tracks regional prices separately from
+  regular prices. Ivory retired its Eilat category crawl on 2026-11-25.
+  Product pages now supply a rolling set of verified prices. Older offers keep
+  their stale flags. A mixed-age set clears the regional warning only when
+  every listing has an unexpired detail match and this night's catalog includes
+  fresh observations. Partial coverage still warns.
 - Immediate block-event ingestion updates that alert only. Unrelated open
   alerts are resolved only by the cron's full health evaluation.
   Neither ingestion nor evaluation sends individual phone notifications.

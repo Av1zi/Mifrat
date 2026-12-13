@@ -240,7 +240,27 @@ def _self_test_field_effects() -> int:
           and any("rpm_max has no verified changed answer" in line for line in findings)
           and any("size_mm needs listing anchors" in line for line in findings))
     print(f"  [{'ok' if ok else 'FAIL'}] effect and hand-edit checks isolate each sibling field")
-    return int(not ok)
+    pid = "fixture:board"
+    offer = {"product_id": pid, "listing_key": "fixture:board", "model_code": "X870 GAMING WIFI6",
+             "vendor_id": "fixture", "title_raw": "X870 GAMING WIFI6"}
+    board = {"product_id": pid, "category": "motherboard", "offers": [offer]}
+    numbers = ["GX870GAMINGWIFI6", "X870GAMINGXWIFI6"]
+    audit = OverrideAudit()
+    spec = build_product_specs([board], [offer], overrides={pid: {"part_numbers": numbers}},
+                               capture=audit.capture, verbose=False)
+    catalog.update(products=[board], listings=[offer])
+    qa = collect_qa(catalog, spec, frozenset())
+
+    def result():
+        return audit.compare(catalog, qa, spec, frozenset(), [], lambda *_: None)[pid]["fields"]["part_numbers"]
+
+    field = result()
+    preserved = (field["entered"] == numbers and field["shipped"] == numbers + [offer["model_code"]]
+                 and field["effect"] == "correction" and not field.get("disposition"))
+    board["specs"]["part_numbers"] = numbers + ["UNRELATED"]
+    preserved = preserved and result().get("disposition") == "overwritten"
+    print(f"  [{'ok' if preserved else 'FAIL'}] only the verified model code may extend corrected part numbers")
+    return int(not ok) + int(not preserved)
 
 
 def _self_test_churn() -> int:

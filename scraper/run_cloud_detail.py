@@ -23,8 +23,9 @@ from scraper.spiders.detail_pages import IvoryDetailSpider, OnePcDetailSpider, Y
 from scraper.make_detail_pending import _listing, _load_jsonl, _pending, _usable_specs
 
 SPIDERS = {"ivory": IvoryDetailSpider, "onepc": OnePcDetailSpider, "yahav": YahavDetailSpider}
-# Same cap as the normal cloud spec queue. Price refreshes use its spare slots.
-IVORY_DETAIL_LIMIT = 200
+# Ivory shares one budget between specs and observed regional prices.
+# Two nightly passes can cover the current catalog before the 72h expiry.
+IVORY_DETAIL_LIMIT = 330
 
 
 def run(vendor: str) -> int:

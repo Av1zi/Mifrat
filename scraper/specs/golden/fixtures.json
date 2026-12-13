@@ -204,15 +204,15 @@
       }
     },
     {
-      "product_id": "model:storage:mz-v9v1t0bw-1000gb",
+      "product_id": "model:storage:0-4-990-1000gb-pciegen40-m22280",
       "category": "storage",
       "name": "Samsung 990 1TB SSD (MZ-V9V1T0BW)",
       "expect": {
         "form_factor": "M.2-2280"
       },
       "anchors": {
-        "ids": ["model:storage:mz-v9v1t0bw-1000gb"],
-        "listing_keys": ["1pc:222849"],
+        "ids": ["model:storage:mz-v9v1t0bw-1000gb", "model:storage:0-4-990-1000gb-pciegen40-m22280"],
+        "listing_keys": ["1pc:222849", "ivory:171700"],
         "part_numbers": ["MZ-V9V1T0BW"],
         "manufacturer": "Samsung"
       }

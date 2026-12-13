@@ -202,15 +202,17 @@ def check_ivory_detail() -> None:
              patch("scraper.normalize_and_match.find_latest_snapshot", return_value=None), \
              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             new, states = _attach_eilat([main], {"ivory": {"stale": False}}, now)
+            _, incomplete = _attach_eilat([main.copy(), sibling], {"ivory": {"stale": False}}, now)
         expect("Ivory detail joins the normal offer", main.get("eilat_price_ils"), 114)
         expect("Ivory detail never guesses Eilat stock from regular stock", main.get("eilat_in_stock"), None)
         expect("same-night price is fresh at offer level", main.get("eilat_stale"), False)
-        expect("partial Ivory detail coverage is not a fresh complete snapshot", states["ivory"]["state"], eilat.PARTIAL)
+        expect("all Ivory listings have current observed prices", states["ivory"]["state"], eilat.FRESH)
+        expect("a missing sibling price keeps Ivory partial", incomplete["ivory"]["state"], eilat.PARTIAL)
         expect("Ivory fresh coverage measurement survives site export",
                eilat.site_meta(states)["vendors"]["ivory"].get("measurements"),
                {"listing_count": 1, "priced_count": 1, "fresh_price_count": 1, "detail_matches": 1})
         expect("an active partial Ivory source is not marked dropped",
-               "dropped" in eilat.site_meta(states)["vendors"]["ivory"], False)
+               "dropped" in eilat.site_meta(incomplete)["vendors"]["ivory"], False)
         expect("Ivory product details can't create Eilat-only listings", new, [])
         expect("changed regular price invalidates the observed pair",
                eilat.ivory_detail_rows(path, [{**main, "price_ils": 139}], now), {})

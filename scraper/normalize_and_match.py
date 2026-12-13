@@ -974,7 +974,10 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             vendor, vendor_listings, latest,
             eilat_stale=is_stale, main_stale=bool(main.get("stale", True)),
             seen_day=seen_day, snapshot_day=snapshot_date, paired=paired)
-        if partial or (not rows and (detail or (inline and len(inline) < len(vendor_listings)))):
+        # Detail prices count only after joining. Inline feeds can also
+        # explicitly report absence, which is a complete observation.
+        observed = result.matched if detail else len(inline)
+        if partial or (not rows and (detail or inline) and observed < len(vendor_listings)):
             # Inline null/missing fields are unknown, unlike an explicitly
             # absent item in a verified separate Eilat catalog crawl.
             result.state = eilat.PARTIAL

@@ -41,7 +41,7 @@ consumed. Further recovery needs a KSP-approved price source; see the
 nightly cloud job. The builder feed supplies regular prices. In the detail
 phase, pending specs go first, then changed and deadline-due prices, first
 price checks, cooled-down misses and a bounded unchanged-price sample fill
-the existing 200-page nightly limit. The queue reports due work and overflow;
+Ivory's 330-page nightly limit. The queue reports due work and overflow;
 its deadline is the next night's 09:00 Israel cutoff. Primary and fallback
 share a vendor/night detail attempt marker and vendor lock, requiring a
 published current listing snapshot, an open window and no recorded block.
