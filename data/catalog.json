@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T14:16:53.168139+00:00",
+  "generated_at": "2026-12-13T15:00:11.966600+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1487851,7 +1487851,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "39fa65356d85cdd5fb033fd2dcc2049b00924bc3",
+  "source_revision": "f872ae23ee68f177d830cea8ce270c5b7b3bbee5",
   "qa_open_product_fields": [
     [
       "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black",
@@ -1498563,7 +1498563,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-13T02:06:14.209695+00:00",
+      "previous_generated_at": "2026-12-13T14:16:53.168139+00:00",
       "families": [
         {
           "category": "case",
@@ -1498748,7 +1498748,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 199,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": []
