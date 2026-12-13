@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T16:43:15.398256+00:00",
+  "generated_at": "2026-12-13T22:28:58.750840+00:00",
   "gaps": [
     {
       "category": "case",
@@ -1172,6 +1172,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "יבואן",
+      "count": 9,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
+        "model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "עומק",
       "count": 9,
@@ -1729,16 +1739,6 @@
         "model:cpu:245kf-tray",
         "model:cpu:250kplus-tray",
         "model:cpu:265k-tray"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "יבואן",
-      "count": 6,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb",
-        "model:gpu:24g-4000-blackwell-pro-rtx-24gb"
       ]
     },
     {
@@ -3429,6 +3429,16 @@
         "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
         "model:psu:1-3-9020329-cp-cx750-eu-750w-white",
         "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "יבואן",
+      "count": 3,
+      "products": [
+        "model:psu:1-3-ngdp-850w",
+        "model:psu:650w-80-ar-gold-650w",
+        "model:psu:750w-80-gold-modular-pfc-psu-750w"
       ]
     },
     {
@@ -5465,15 +5475,6 @@
       "products": [
         "model:psu:1-3-fully-modular-rm750e-750w-full-black",
         "model:psu:750-csk-dc-750w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "יבואן",
-      "count": 2,
-      "products": [
-        "model:psu:1-3-ngdp-850w",
-        "model:psu:650w-80-ar-gold-650w"
       ]
     },
     {

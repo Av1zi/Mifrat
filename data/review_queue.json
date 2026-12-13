@@ -4875,6 +4875,29 @@
     "manufacturer_pn": []
   },
   {
+    "kind": "identity_merge",
+    "category": "case_fan",
+    "product_id": "model:case_fan:14-al-prisma-pwm-140mm-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:FD-FAN-PRI-AL14-PWM",
+        "vendor": "tms",
+        "vendor_sku": "FD-FAN-PRI-AL14-PWM",
+        "title": "Fractal Design Prisma AL-14 ARGB PWM",
+        "price": 103
+      },
+      {
+        "listing_key": "1pc:155603",
+        "vendor": "1pc",
+        "vendor_sku": "FD-FAN-PRI-AL14-PWM-WT",
+        "title": "מאוורר למארז Fractal Design Prisma AL-14 ARGB PWM בצבע לבן",
+        "price": 114
+      }
+    ],
+    "model_code": "14-al-prisma-pwm"
+  },
+  {
     "kind": "variant_conflict",
     "category": "case_fan",
     "product_id": "model:case_fan:140-a14-black-chromax-nf-pwm-swap-140mm-1-black",
@@ -6104,7 +6127,7 @@
         "vendor": "tms",
         "vendor_sku": "C12100T",
         "title": "Intel Core i3 12100 / 1700 Tray",
-        "price": 569
+        "price": 506
       },
       {
         "listing_key": "ivory:43970",
@@ -6134,7 +6157,7 @@
         "vendor": "tms",
         "vendor_sku": "C12600KFT",
         "title": "Intel Core i5 12600KF / 1700 Tray",
-        "price": 762
+        "price": 645
       }
     ],
     "model_code": "12600kf"
@@ -6157,7 +6180,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700T",
         "title": "Intel Core i7 12700 / 1700 Tray",
-        "price": 1359
+        "price": 1240
       },
       {
         "listing_key": "ivory:43097",
@@ -6203,7 +6226,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700FT",
         "title": "Intel Core i7 12700F / 1700 Tray",
-        "price": 1345
+        "price": 1187
       },
       {
         "listing_key": "ivory:43412",
@@ -6233,7 +6256,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700KFT",
         "title": "Intel Core i7 12700KF / 1700 Tray",
-        "price": 1402
+        "price": 989
       }
     ],
     "model_code": "12700kf"
@@ -6302,7 +6325,7 @@
         "vendor": "tms",
         "vendor_sku": "C14700KB",
         "title": "Intel Core i7 14700K / 1700 Box no Fan",
-        "price": 1532
+        "price": 1473
       }
     ],
     "model_code": "14700k"
@@ -6576,7 +6599,7 @@
         "vendor": "tms",
         "vendor_sku": "100-100000065",
         "title": "AMD Ryzen 5 5600X AM4 Tray",
-        "price": 572
+        "price": 528
       }
     ],
     "model_code": "5600x"
@@ -6662,7 +6685,7 @@
         "vendor": "tms",
         "vendor_sku": "100-100000651WOF",
         "title": "AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1661
+        "price": 1603
       }
     ],
     "model_code": "5800x3d",
@@ -6725,7 +6748,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000593",
         "title": "AMD Ryzen 5 7600X AM5 Tray",
-        "price": 791
+        "price": 769
       }
     ],
     "model_code": "7600x"
@@ -6755,7 +6778,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000592",
         "title": "AMD Ryzen 7 7700 AM5 Tray",
-        "price": 875
+        "price": 809
       }
     ],
     "model_code": "7700"
@@ -6792,7 +6815,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000591",
         "title": "מעבד AMD Ryzen 7 7700X AM5 Tray",
-        "price": 1033
+        "price": 989
       }
     ],
     "model_code": "7700x"
@@ -6845,7 +6868,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001591",
         "title": "AMD Ryzen 5 8400F AM5 Tray",
-        "price": 506
+        "price": 475
       },
       {
         "listing_key": "ivory:154048",
@@ -6875,7 +6898,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001183",
         "title": "AMD Ryzen 5 PRO 8500G AM5 Tray",
-        "price": 638
+        "price": 616
       }
     ],
     "model_code": "8500g"
@@ -7221,7 +7244,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001978",
         "title": "AMD Ryzen 9 9950X3D2 Dual Edition AM5 Tray",
-        "price": 4073
+        "price": 3986
       },
       {
         "listing_key": "ivory:161527",
@@ -8930,49 +8953,6 @@
     "manufacturer_pn": []
   },
   {
-    "kind": "variant_conflict",
-    "category": "psu",
-    "product_id": "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:216309",
-        "vendor": "1pc",
-        "vendor_sku": "GSK850V2-W",
-        "title": "ספק כוח Antec GSK 850 V2 850W מודולרי לחלוטין בצבע לבן",
-        "price": 468
-      },
-      {
-        "listing_key": "tms:GSK850V2-W",
-        "vendor": "tms",
-        "vendor_sku": "GSK850V2-W",
-        "title": "ספק כוח Antec GSK 850 V2 850W ATX3.1 80+ Gold Full Modular White",
-        "price": 444
-      }
-    ],
-    "model_code": "1-850-atx3-full-gsk-modular-v2",
-    "manufacturer_pn": [
-      "GSK850V2W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "psu",
-    "product_id": "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:GSK850V2",
-        "vendor": "tms",
-        "vendor_sku": "GSK850V2",
-        "title": "ספק כוח Antec GSK 850 V2 850W ATX3.1 80+ Gold Full Modular",
-        "price": 426
-      }
-    ],
-    "model_code": "1-850-atx3-full-gsk-modular-v2",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "identity_merge",
     "category": "psu",
     "product_id": "model:psu:1-atx3-full-gsk-modular-v2-750w-full",
@@ -9613,7 +9593,7 @@
         "vendor": "tms",
         "vendor_sku": "ST12000VN0008",
         "title": "Seagate HDD 12TB 7200 256MB SATA3 NAS IronWolf",
-        "price": 2352
+        "price": 2117
       }
     ],
     "model_code": "24-7-ironwolf-nas",
@@ -9639,7 +9619,7 @@
         "vendor": "tms",
         "vendor_sku": "ST20000VE002",
         "title": "Seagate 20TB 256MB 7200 SATA3 3.5\" HDD Skyhawk AI HDD",
-        "price": 3737
+        "price": 3438
       }
     ],
     "model_code": "ai-skyhawk",
@@ -9818,7 +9798,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000910",
         "title": "AMD Ryzen 7 7800X3D AM5 Tray",
-        "price": 1341
+        "price": 1350
       },
       {
         "listing_key": "yahav:8631",
@@ -9856,7 +9836,7 @@
         "vendor": "tms",
         "vendor_sku": "C14600KT",
         "title": "Intel Core i5 14600K / 1700 Tray",
-        "price": 1032
+        "price": 963
       },
       {
         "listing_key": "yahav:8753",
@@ -9893,7 +9873,7 @@
         "vendor": "tms",
         "vendor_sku": "C14600KFT",
         "title": "Intel Core i5 14600KF / 1700 Tray",
-        "price": 945
+        "price": 923
       },
       {
         "listing_key": "yahav:8755",
@@ -9953,7 +9933,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000719",
         "title": "AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3035
+        "price": 3021
       },
       {
         "listing_key": "yahav:10512",
@@ -9984,7 +9964,7 @@
         "vendor": "tms",
         "vendor_sku": "C265KT",
         "title": "Intel Core Ultra 7 265K / 1851 Tray",
-        "price": 1307
+        "price": 1294
       }
     ],
     "model_code": "265k"
@@ -10076,7 +10056,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001084",
         "title": "AMD Ryzen 7 9800X3D AM5 Tray",
-        "price": 1890
+        "price": 1925
       },
       {
         "listing_key": "1pc:175540",
@@ -10295,7 +10275,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000651",
         "title": "AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1661
+        "price": 1582
       },
       {
         "listing_key": "1pc:155797",
@@ -10341,7 +10321,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000927",
         "title": "AMD Ryzen 5 5600 AM4 Tray",
-        "price": 545
+        "price": 514
       },
       {
         "listing_key": "1pc:163368",
@@ -10523,7 +10503,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700FB",
         "title": "Intel Core i7 12700F / 1700 Box",
-        "price": 1345
+        "price": 1218
       },
       {
         "listing_key": "1pc:109579",
@@ -11220,14 +11200,14 @@
         "vendor": "tms",
         "vendor_sku": "C12700FB",
         "title": "Intel Core i7 12700F / 1700 Box",
-        "price": 1345
+        "price": 1218
       },
       {
         "listing_key": "tms:C12700FT",
         "vendor": "tms",
         "vendor_sku": "C12700FT",
         "title": "Intel Core i7 12700F / 1700 Tray",
-        "price": 1345
+        "price": 1187
       }
     ],
     "model_code": "12700f",
@@ -11251,14 +11231,14 @@
         "vendor": "tms",
         "vendor_sku": "C270KPLUSB",
         "title": "Intel Core Ultra 7 270K Plus / 1851 Box",
-        "price": 1618
+        "price": 1510
       },
       {
         "listing_key": "tms:C270KPLUST",
         "vendor": "tms",
         "vendor_sku": "C270KPLUST",
         "title": "Intel Core Ultra 7 270K Plus / 1851 Tray",
-        "price": 1553
+        "price": 1489
       }
     ],
     "model_code": "270kplus",
@@ -11313,14 +11293,14 @@
         "vendor": "tms",
         "vendor_sku": "100-000000651",
         "title": "AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1661
+        "price": 1582
       },
       {
         "listing_key": "tms:100-100000651WOF",
         "vendor": "tms",
         "vendor_sku": "100-100000651WOF",
         "title": "AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1661
+        "price": 1603
       }
     ],
     "model_code": "5800x3d",
@@ -13868,60 +13848,67 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless-120mm-1-rgb-white",
+    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "tms:12RSL1W1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSL1W1W",
-        "title": "Lian-Li UNI SL Wireless 120mm Reverse White Fan",
-        "price": 121
+        "listing_key": "1pc:208029",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
+        "price": 216
       },
       {
-        "listing_key": "yahav:10981",
+        "listing_key": "tms:12SLIN1W1B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
+        "price": 136
+      },
+      {
+        "listing_key": "yahav:10987",
         "vendor": "yahav",
-        "vendor_sku": "12RSL1W1W",
-        "title": "מאוורר חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Single Pack",
-        "price": 120
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
+        "price": 130
       }
     ],
-    "model_code": "120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless",
+    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
     "manufacturer_pn": [
-      "12RSL1W1W"
+      "12SLIN1W1B"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless-120mm-3-rgb-white",
+    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:208032",
+        "listing_key": "1pc:208007",
         "vendor": "1pc",
-        "vendor_sku": "12RSL1W3W",
-        "title": "מאווררי Lian-Li UNI SL Wireless 120mm Reverse White x3",
-        "price": 402
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
+        "price": 419
       },
       {
-        "listing_key": "tms:12RSL1W3W",
+        "listing_key": "tms:12SLIN1W3B",
         "vendor": "tms",
-        "vendor_sku": "12RSL1W3W",
-        "title": "Lian-Li UNI SL Wireless 120mm Reverse White x3 Fans",
-        "price": 392
+        "vendor_sku": "12SLIN1W3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
+        "price": 422
       },
       {
-        "listing_key": "yahav:10983",
+        "listing_key": "yahav:10993",
         "vendor": "yahav",
-        "vendor_sku": "12RSL1W3W",
-        "title": "מאווררים חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Triple Pack",
-        "price": 390
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 410
       }
     ],
-    "model_code": "120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless",
+    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
     "manufacturer_pn": [
-      "12RSL1W3W"
+      "12SLIN1W3B"
     ]
   },
   {
@@ -13988,6 +13975,65 @@
     "model_code": "120mm-fan-inf-pack-sl-triple-uni-white-wireless",
     "manufacturer_pn": [
       "12SLIN1W3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:12RSL1W1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSL1W1W",
+        "title": "Lian-Li UNI SL Wireless 120mm Reverse White Fan",
+        "price": 121
+      },
+      {
+        "listing_key": "yahav:10981",
+        "vendor": "yahav",
+        "vendor_sku": "12RSL1W1W",
+        "title": "מאוורר חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Single Pack",
+        "price": 120
+      }
+    ],
+    "model_code": "120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless",
+    "manufacturer_pn": [
+      "12RSL1W1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208032",
+        "vendor": "1pc",
+        "vendor_sku": "12RSL1W3W",
+        "title": "מאווררי Lian-Li UNI SL Wireless 120mm Reverse White x3",
+        "price": 402
+      },
+      {
+        "listing_key": "tms:12RSL1W3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSL1W3W",
+        "title": "Lian-Li UNI SL Wireless 120mm Reverse White x3 Fans",
+        "price": 392
+      },
+      {
+        "listing_key": "yahav:10983",
+        "vendor": "yahav",
+        "vendor_sku": "12RSL1W3W",
+        "title": "מאווררים חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Triple Pack",
+        "price": 390
+      }
+    ],
+    "model_code": "120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless",
+    "manufacturer_pn": [
+      "12RSL1W3W"
     ]
   },
   {
