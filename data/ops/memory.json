@@ -2585,6 +2585,8 @@
 "1pc:223713":"model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
 "1pc:223714":"model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
 "1pc:223715":"model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm",
+"1pc:223783":"model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb",
+"1pc:223784":"model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -19789,6 +19791,14 @@
 "ZOTAC Twin Edge GeForce RTX 5060 Ti 16GB",
 "gpu"
 ],
+"model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb":[
+"ZOTAC AMP GeForce RTX 5060 Ti 8GB AMP",
+"gpu"
+],
+"model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb":[
+"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE",
+"gpu"
+],
 "model:gpu:10p-b50710j3-zt-16gb":[
 "ZOTAC Solid GeForce RTX 5070 Ti 16GB",
 "gpu"
@@ -20606,7 +20616,7 @@
 "gpu"
 ],
 "model:gpu:5060-8gb-edge-gaming-geforce-rtx-ti-twin-8gb":[
-"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE",
+"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE (ZT-B50610E-10M)",
 "gpu"
 ],
 "model:gpu:5060-8gb-gddr7-geforce-oc-prime-rtx-ti-8gb":[
@@ -21694,7 +21704,7 @@
 "memory"
 ],
 "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm":[
-"ADATA RGB 16GB DDR5 6400MHz (AX5U6400C3216G-SLABRBK)",
+"ADATA RGB 16GB DDR5 6400MHz",
 "memory"
 ],
 "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6400mhz-rgb-white-dimm":[
@@ -29122,7 +29132,7 @@
 "storage"
 ],
 "model:storage:purple-wd-18000gb-sata-35":[
-"Western Digital Purple PRO 18TB 3.5\" Hdd",
+"WD 512MB Purple PRO 18TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:purple-wd-3000gb-sata-35":[

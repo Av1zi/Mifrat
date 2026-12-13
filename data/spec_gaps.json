@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T22:28:58.750840+00:00",
+  "generated_at": "2026-12-13T23:42:32.862186+00:00",
   "gaps": [
     {
       "category": "case",
@@ -622,16 +622,6 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "מפרט",
-      "count": 13,
-      "products": [
-        "model:storage:0-5-9100-pro-1000gb-nvme-m22280",
-        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
-        "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280"
-      ]
-    },
-    {
       "category": "cooler_air",
       "label": "גודל מאורר",
       "count": 12,
@@ -872,6 +862,16 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "מפרט",
+      "count": 12,
+      "products": [
+        "model:storage:0-5-9100-pro-1000gb-nvme-m22280",
+        "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
+        "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280"
+      ]
+    },
+    {
       "category": "aio",
       "label": "אורח חיים",
       "count": 11,
@@ -929,36 +929,6 @@
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
         "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מתח עבודה",
-      "count": 11,
-      "products": [
-        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "טמפרטורת עבודה",
-      "count": 11,
-      "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "יחידת תפקוד",
-      "count": 11,
-      "products": [
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
-        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
       ]
     },
     {
@@ -1029,6 +999,36 @@
         "model:cpu:225",
         "model:cpu:225-tray",
         "model:cpu:225f-tray"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מתח עבודה",
+      "count": 10,
+      "products": [
+        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "טמפרטורת עבודה",
+      "count": 10,
+      "products": [
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "יחידת תפקוד",
+      "count": 10,
+      "products": [
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
+        "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm"
       ]
     },
     {
@@ -1422,16 +1422,6 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "חיבור USB קדמי",
-      "count": 8,
-      "products": [
-        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
-        "model:motherboard:apex-maximus-rog-z890-atx",
-        "model:motherboard:ax-eagle-z790-atx"
-      ]
-    },
-    {
       "category": "psu",
       "label": "תקן PCIE",
       "count": 8,
@@ -1549,6 +1539,16 @@
         "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-h810m-pro-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חיבור USB קדמי",
+      "count": 7,
+      "products": [
+        "model:motherboard:apex-maximus-rog-z890-atx",
+        "model:motherboard:ax-eagle-z790-atx",
+        "model:motherboard:b760-ds3h-atx-2"
       ]
     },
     {
@@ -2653,16 +2653,6 @@
     },
     {
       "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 4,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:nm990-1000gb-pciecard-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מידע על המוצר",
       "count": 4,
       "products": [
@@ -3529,6 +3519,16 @@
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
         "model:storage:c715-cras-1000gb-nvme",
         "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מק\"ט יצרן",
+      "count": 3,
+      "products": [
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:sa53p-3840gb-sata-25"
       ]
     },
     {
@@ -7361,14 +7361,6 @@
       "count": 1,
       "products": [
         "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קצב רענון",
-      "count": 1,
-      "products": [
-        "model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46"
       ]
     },
     {

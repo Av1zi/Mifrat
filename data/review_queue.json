@@ -456,7 +456,7 @@
         "listing_key": "1pc:152181",
         "vendor_sku": "C14600KT",
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1155,
+        "price": 1069,
         "alias_of": "1pc:199729"
       }
     ]
@@ -478,7 +478,7 @@
         "listing_key": "1pc:152183",
         "vendor_sku": "152183",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 1041,
+        "price": 1008,
         "alias_of": "1pc:199732"
       }
     ]
@@ -807,7 +807,7 @@
         "listing_key": "1pc:152191",
         "vendor_sku": "C14900KFT",
         "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
-        "price": 2357,
+        "price": 2332,
         "alias_of": "1pc:199721"
       }
     ]
@@ -864,17 +864,17 @@
     "collapsed": true,
     "offers": [
       {
-        "listing_key": "1pc:109579",
-        "vendor_sku": "C12700FB",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1425
-      },
-      {
         "listing_key": "1pc:116096",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1437,
-        "alias_of": "1pc:109579"
+        "price": 1269
+      },
+      {
+        "listing_key": "1pc:109579",
+        "vendor_sku": "C12700FB",
+        "title": "מעבד Intel Core i7 12700F צבע שחור",
+        "price": 1291,
+        "alias_of": "1pc:116096"
       }
     ]
   },
@@ -3532,7 +3532,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3X-WD",
         "title": "מארז מחשב Lian-Li A3 Wood Black",
-        "price": 496
+        "price": 449
       },
       {
         "listing_key": "tms:A3X-WD",
@@ -6120,7 +6120,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12100T",
         "title": "מעבד Intel Core i3 12100 Tray",
-        "price": 636
+        "price": 569
       },
       {
         "listing_key": "tms:C12100T",
@@ -6150,7 +6150,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12600KFT",
         "title": "מעבד Intel Core i5 12600KF צבע שחור",
-        "price": 907
+        "price": 769
       },
       {
         "listing_key": "tms:C12600KFT",
@@ -6173,7 +6173,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12700T",
         "title": "מעבד Intel Core i7 12700 צבע טרי",
-        "price": 1619
+        "price": 1452
       },
       {
         "listing_key": "tms:C12700T",
@@ -6203,7 +6203,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1437
+        "price": 1269
       },
       {
         "listing_key": "ivory:43099",
@@ -6678,7 +6678,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-100000651WOF",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1905
+        "price": 1787
       },
       {
         "listing_key": "tms:100-100000651WOF",
@@ -6794,7 +6794,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000591",
         "title": "מעבד AMD Ryzen 7 7700X AM5 צבע לא ידוע",
-        "price": 1116
+        "price": 1069
       },
       {
         "listing_key": "yahav:8630",
@@ -6891,7 +6891,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001183",
         "title": "מעבד AMD Ryzen™ 5 PRO 8500G AM5 עם גרפיקה מובנית Tray",
-        "price": 664
+        "price": 642
       },
       {
         "listing_key": "tms:100-000001183",
@@ -7200,7 +7200,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001277",
         "title": "מעבד AMD Ryzen™ 9 9950X AM5 - TRAY",
-        "price": 1961
+        "price": 2110
       },
       {
         "listing_key": "yahav:9898",
@@ -7994,13 +7994,6 @@
     "product_id": "model:motherboard:a-b760m-d4-prime-wifi-microatx",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:174958",
-        "vendor": "1pc",
-        "vendor_sku": "90MB1CX0-M1EAY0",
-        "title": "לוח אם Asus PRIME B760M-A WiFi D4 Micro-ATX",
-        "price": 831
-      },
       {
         "listing_key": "ivory:62172",
         "vendor": "ivory",
@@ -9822,7 +9815,7 @@
         "vendor": "1pc",
         "vendor_sku": "C14600KT",
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1155
+        "price": 1069
       },
       {
         "listing_key": "1pc:199729",
@@ -9859,7 +9852,7 @@
         "vendor": "1pc",
         "vendor_sku": "152183",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 1041
+        "price": 1008
       },
       {
         "listing_key": "1pc:199732",
@@ -9926,7 +9919,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000719",
         "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3629
+        "price": 3578
       },
       {
         "listing_key": "tms:100-000000719",
@@ -9957,7 +9950,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KT",
         "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2056
+        "price": 2036
       },
       {
         "listing_key": "tms:C265KT",
@@ -10282,7 +10275,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000651",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1840
+        "price": 1703
       }
     ],
     "model_code": "5800x3d",
@@ -10510,14 +10503,14 @@
         "vendor": "1pc",
         "vendor_sku": "C12700FB",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1425
+        "price": 1291
       },
       {
         "listing_key": "1pc:116096",
         "vendor": "1pc",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1437
+        "price": 1269
       },
       {
         "listing_key": "ivory:43099",
@@ -10679,7 +10672,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245KT",
         "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 984
+        "price": 1003
       }
     ],
     "model_code": "245k",
@@ -10729,7 +10722,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KT",
         "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2056
+        "price": 2036
       }
     ],
     "model_code": "265k",
@@ -10779,7 +10772,7 @@
         "vendor": "1pc",
         "vendor_sku": "C270KPLUSB",
         "title": "מעבד Intel® Core™ Ultra 7 270K Plus תושבת FCLGA1851 - BOX",
-        "price": 1695
+        "price": 1584
       }
     ],
     "model_code": "270kplus",
@@ -10803,14 +10796,14 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000651",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1840
+        "price": 1703
       },
       {
         "listing_key": "1pc:164657",
         "vendor": "1pc",
         "vendor_sku": "100-100000651WOF",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1905
+        "price": 1787
       }
     ],
     "model_code": "5800x3d",
@@ -12092,7 +12085,7 @@
         "vendor": "1pc",
         "vendor_sku": "C14600KT",
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1155
+        "price": 1069
       },
       {
         "listing_key": "1pc:199729",
@@ -12121,7 +12114,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KT",
         "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2056
+        "price": 2036
       }
     ],
     "model_code": "265k",
@@ -12331,7 +12324,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245KT",
         "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 984
+        "price": 1003
       }
     ],
     "model_code": "245k",
@@ -12709,14 +12702,14 @@
         "vendor": "1pc",
         "vendor_sku": "C12700FB",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1425
+        "price": 1291
       },
       {
         "listing_key": "1pc:116096",
         "vendor": "1pc",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1437
+        "price": 1269
       }
     ],
     "model_code": "12700f",
