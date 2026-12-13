@@ -144,28 +144,6 @@
   },
   {
     "score": 90,
-    "category": "cpu",
-    "brand": "Intel",
-    "listing_a": "1pc:152183",
-    "listing_b": "1pc:199732",
-    "title_a": "מעבד Intel Core i5 14600KF / 1700 Tray",
-    "title_b": "מעבד Intel Core i5 14600KF / 1700 Tray",
-    "match_text_a": "152183 Intel Core i5 14600KF / 1700 Tray",
-    "match_text_b": "CM8071504821014S RN42 Intel Core i5 14600KF / 1700 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "Intel",
-    "listing_a": "1pc:152183",
-    "listing_b": "tms:C14600KFT",
-    "title_a": "מעבד Intel Core i5 14600KF / 1700 Tray",
-    "title_b": "Intel Core i5 14600KF / 1700 Tray",
-    "match_text_a": "152183 Intel Core i5 14600KF / 1700 Tray",
-    "match_text_b": "C14600KFT Intel Core i5 14600KF / 1700 Tray"
-  },
-  {
-    "score": 90,
     "category": "storage",
     "brand": "Kingston",
     "listing_a": "ivory:107886",
@@ -480,6 +458,28 @@
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
         "price": 1155,
         "alias_of": "1pc:199729"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:199732",
+        "vendor_sku": "CM8071504821014S RN42",
+        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
+        "price": 918
+      },
+      {
+        "listing_key": "1pc:152183",
+        "vendor_sku": "152183",
+        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
+        "price": 1041,
+        "alias_of": "1pc:199732"
       }
     ]
   },
@@ -9870,6 +9870,43 @@
   },
   {
     "kind": "split_candidate",
+    "category": "cpu",
+    "product_id": "model:cpu:14600kf",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:152183",
+        "vendor": "1pc",
+        "vendor_sku": "152183",
+        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
+        "price": 1041
+      },
+      {
+        "listing_key": "1pc:199732",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071504821014S RN42",
+        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
+        "price": 918
+      },
+      {
+        "listing_key": "tms:C14600KFT",
+        "vendor": "tms",
+        "vendor_sku": "C14600KFT",
+        "title": "Intel Core i5 14600KF / 1700 Tray",
+        "price": 945
+      },
+      {
+        "listing_key": "yahav:8755",
+        "vendor": "yahav",
+        "vendor_sku": "CM8071504821014",
+        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600KF Turbo 5.3Ghz 24MB Cache Tray",
+        "price": 955
+      }
+    ],
+    "model_code": "14600kf"
+  },
+  {
+    "kind": "split_candidate",
     "category": "case",
     "product_id": "model:case:cx300-black",
     "vendor": "",
@@ -9951,36 +9988,6 @@
       }
     ],
     "model_code": "265k"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "cpu",
-    "product_id": "model:cpu:14600kf",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199732",
-        "vendor": "1pc",
-        "vendor_sku": "CM8071504821014S RN42",
-        "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 918
-      },
-      {
-        "listing_key": "tms:C14600KFT",
-        "vendor": "tms",
-        "vendor_sku": "C14600KFT",
-        "title": "Intel Core i5 14600KF / 1700 Tray",
-        "price": 945
-      },
-      {
-        "listing_key": "yahav:8755",
-        "vendor": "yahav",
-        "vendor_sku": "CM8071504821014",
-        "title": "מעבד חברת Intel דגם Raptor Lake 14th Gen LGA1700 Core i5 14600KF Turbo 5.3Ghz 24MB Cache Tray",
-        "price": 955
-      }
-    ],
-    "model_code": "14600kf"
   },
   {
     "kind": "split_candidate",

@@ -367,7 +367,7 @@
 "1pc:151970":"model:storage:lpx-mp600-pro-8000gb-m2pcie-m22280",
 "1pc:151973":"model:memory:0-2x32gb-3-5600-cl40-vengeance-xmp-64gb-x2-5600mhz-cl40-rgb-black",
 "1pc:152181":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
-"1pc:152183":"model:cpu:14600kf-tray",
+"1pc:152183":"manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
 "1pc:152184":"model:cpu:14700k",
 "1pc:152185":"model:cpu:corei714700k-tray",
 "1pc:152187":"model:cpu:corei714700kf-tray",
@@ -11306,7 +11306,7 @@
 "cpu"
 ],
 "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755":[
-"Intel Core i5 14600KF Tray (CM8071504821014)",
+"Intel Core i5 14600KF Tray",
 "cpu"
 ],
 "manual:cpu:1pc-32632-tms-g4400t":[
@@ -18935,10 +18935,6 @@
 ],
 "model:cpu:14600kf":[
 "Intel Core i5 14600KF Box",
-"cpu"
-],
-"model:cpu:14600kf-tray":[
-"Intel Core i5 14600KF Tray (CM8071504821014)",
 "cpu"
 ],
 "model:cpu:14700-tray":[
