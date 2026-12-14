@@ -1,6 +1,17 @@
 [
   {
     "score": 100,
+    "category": "case_fan",
+    "brand": "Lian Li",
+    "listing_a": "1pc:101387",
+    "listing_b": "tms:12ST3B",
+    "title_a": "LIAN-LI Cooler 120mm ARGB ST120-3 Black - 3 Fan 12ST3B",
+    "title_b": "LIAN-LI Cooler 120mm ARGB ST120-3 Black - 3 Fan",
+    "match_text_a": "101387 LIAN-LI Cooler 120mm ARGB ST120-3 Black - 3 Fan 12ST3B",
+    "match_text_b": "12ST3B LIAN-LI Cooler 120mm ARGB ST120-3 Black - 3 Fan"
+  },
+  {
+    "score": 100,
     "category": "cpu",
     "brand": "Intel",
     "listing_a": "1pc:189658",
@@ -67,6 +78,39 @@
   },
   {
     "score": 93,
+    "category": "case_fan",
+    "brand": "Noctua",
+    "listing_a": "1pc:219585",
+    "listing_b": "tms:NF-A12X25G2PWMSX2-PPCH",
+    "title_a": "מאוורר Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm",
+    "title_b": "Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm Fan",
+    "match_text_a": "219585 Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm",
+    "match_text_b": "NF-A12X25G2PWMSX2-PPCH Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm Fan"
+  },
+  {
+    "score": 93,
+    "category": "case_fan",
+    "brand": "SilverStone",
+    "listing_a": "1pc:212144",
+    "listing_b": "tms:SST-AN120W-ARGB-3PK",
+    "title_a": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
+    "title_b": "SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans White",
+    "match_text_a": "212144 SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
+    "match_text_b": "SST-AN120W-ARGB-3PK SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans White"
+  },
+  {
+    "score": 93,
+    "category": "case_fan",
+    "brand": "SilverStone",
+    "listing_a": "1pc:212145",
+    "listing_b": "tms:SST-AN120W-ARGB-3PK",
+    "title_a": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans בצבע לבן",
+    "title_b": "SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans White",
+    "match_text_a": "212145 SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
+    "match_text_b": "SST-AN120W-ARGB-3PK SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans White"
+  },
+  {
+    "score": 93,
     "category": "storage",
     "brand": "Kingston",
     "listing_a": "ivory:107886",
@@ -75,6 +119,28 @@
     "title_b": "Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
     "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
     "match_text_b": "SNV3S-1000G Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe"
+  },
+  {
+    "score": 92,
+    "category": "case_fan",
+    "brand": "Noctua",
+    "listing_a": "1pc:214846",
+    "listing_b": "1pc:214848",
+    "title_a": "מאוורר Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140 מ\"מ",
+    "title_b": "מאוורר Noctua NF-A14x25 G2 PWM chromax.black בגודל 140 מ\"מ",
+    "match_text_a": "214846 Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140",
+    "match_text_b": "214848 Noctua NF-A14x25 G2 PWM chromax.black 140"
+  },
+  {
+    "score": 92,
+    "category": "case_fan",
+    "brand": "Noctua",
+    "listing_a": "1pc:219583",
+    "listing_b": "tms:NF-A12X25G2PWMCH.BK",
+    "title_a": "מאוורר Noctua NF-A12x25 G2 PWM chromax.black 120MM",
+    "title_b": "Noctua NF-A12x25 G2 PWM chromax.black 120MM Fan",
+    "match_text_a": "219583 Noctua NF-A12x25 G2 PWM chromax.black 120MM",
+    "match_text_b": "NF-A12X25G2PWMCH.BK Noctua NF-A12x25 G2 PWM chromax.black 120MM Fan"
   },
   {
     "score": 92,
@@ -141,6 +207,39 @@
     "title_b": "AMD Ryzen 5 5500F AM4 Tray",
     "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
     "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
+  },
+  {
+    "score": 90,
+    "category": "case_fan",
+    "brand": "Noctua",
+    "listing_a": "1pc:216697",
+    "listing_b": "tms:NF-A12X25G2LS-PWM",
+    "title_a": "מאוורר Noctua NF-A12x25 G2 LS-PWM 120MM",
+    "title_b": "Noctua NF-A12x25 G2 LS-PWM 120MM Fan",
+    "match_text_a": "216697 Noctua NF-A12x25 G2 LS-PWM 120MM",
+    "match_text_b": "NF-A12X25G2LS-PWM Noctua NF-A12x25 G2 LS-PWM 120MM Fan"
+  },
+  {
+    "score": 90,
+    "category": "case_fan",
+    "brand": "Antec",
+    "listing_a": "1pc:214261",
+    "listing_b": "tms:0-761345-40034-3",
+    "title_a": "מאוורר Antec P12R PWM ARGB 120mm Reverse בצבע לבן",
+    "title_b": "Antec P12R PWM ARGB 120mm Reverse Black Fan",
+    "match_text_a": "214261 Antec P12R PWM ARGB 120mm Reverse",
+    "match_text_b": "0-761345-40034-3 Antec P12R PWM ARGB 120mm Reverse Black Fan"
+  },
+  {
+    "score": 90,
+    "category": "case_fan",
+    "brand": "Antec",
+    "listing_a": "1pc:214261",
+    "listing_b": "tms:P12RPWMARGB-W",
+    "title_a": "מאוורר Antec P12R PWM ARGB 120mm Reverse בצבע לבן",
+    "title_b": "Antec P12R PWM ARGB 120mm Reverse White Fan",
+    "match_text_a": "214261 Antec P12R PWM ARGB 120mm Reverse",
+    "match_text_b": "P12RPWMARGB-W Antec P12R PWM ARGB 120mm Reverse White Fan"
   },
   {
     "score": 90,
@@ -231,6 +330,17 @@
     "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
   },
   {
+    "score": 89,
+    "category": "case_fan",
+    "brand": "Noctua",
+    "listing_a": "1pc:214846",
+    "listing_b": "1pc:219585",
+    "title_a": "מאוורר Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140 מ\"מ",
+    "title_b": "מאוורר Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm",
+    "match_text_a": "214846 Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140",
+    "match_text_b": "219585 Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm"
+  },
+  {
     "score": 88,
     "category": "cpu",
     "brand": "AMD",
@@ -317,6 +427,28 @@
     "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
     "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
     "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
+  },
+  {
+    "score": 88,
+    "category": "case_fan",
+    "brand": "Noctua",
+    "listing_a": "1pc:214846",
+    "listing_b": "tms:NF-A14X25G2PWMSX2PPCHB",
+    "title_a": "מאוורר Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140 מ\"מ",
+    "title_b": "Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140mm x2 Fans",
+    "match_text_a": "214846 Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140",
+    "match_text_b": "NF-A14X25G2PWMSX2PPCHB Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140mm x2 Fans"
+  },
+  {
+    "score": 88,
+    "category": "case_fan",
+    "brand": "be quiet!",
+    "listing_a": "1pc:218646",
+    "listing_b": "tms:BL137",
+    "title_a": "מאווררי be quiet! Pure Wings 3 120mm PWM Reverse White 3-Pack",
+    "title_b": "be quiet! Pure Wings 3 120mm PWM Reverse Black 3-Pack",
+    "match_text_a": "218646 be quiet Pure Wings 3 120mm PWM Reverse White 3-Pack",
+    "match_text_b": "BL137 be quiet Pure Wings 3 120mm PWM Reverse Black 3-Pack"
   },
   {
     "score": 88,
@@ -461,7 +593,7 @@
         "listing_key": "1pc:199732",
         "vendor_sku": "CM8071504821014S RN42",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 918
+        "price": 889
       },
       {
         "listing_key": "1pc:152183",
@@ -693,6 +825,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:case:4000d-frame-mid-tower-white",
+    "category": "case",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222415",
+        "vendor_sku": "222415",
+        "title": "מארז מחשב Corsair FRAME 4000D - Mid-Tower לבן",
+        "price": 439
+      },
+      {
+        "listing_key": "1pc:188431",
+        "vendor_sku": "CC-9011291-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D מודולרי בצבע לבן",
+        "price": 520,
+        "alias_of": "1pc:222415"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:case:4000d-frame-modular-rs-black",
     "category": "case",
     "vendor": "1pc",
@@ -732,6 +886,27 @@
         "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
         "price": 562,
         "alias_of": "1pc:222419"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-black",
+    "category": "case_fan",
+    "vendor": "1pc",
+    "collapsed": false,
+    "offers": [
+      {
+        "listing_key": "1pc:212144",
+        "vendor_sku": "212144",
+        "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
+        "price": 155
+      },
+      {
+        "listing_key": "1pc:212145",
+        "vendor_sku": "212145",
+        "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans בצבע לבן",
+        "price": 164
       }
     ]
   },
@@ -1082,7 +1257,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3154,
+        "price": 3182,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1104,7 +1279,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2679,
+        "price": 2702,
         "alias_of": "1pc:216274"
       }
     ]
@@ -3521,7 +3696,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3X-WD",
         "title": "מארז מחשב Lian-Li A3 Wood Black",
-        "price": 449
+        "price": 496
       },
       {
         "listing_key": "tms:A3X-WD",
@@ -4653,6 +4828,43 @@
     ],
     "model_code": "12-fan-sl-uni-wireless",
     "manufacturer_pn": []
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:SST-AN120B-ARGB-3PK",
+        "vendor": "tms",
+        "vendor_sku": "SST-AN120B-ARGB-3PK",
+        "title": "SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans Black",
+        "price": 157
+      },
+      {
+        "listing_key": "1pc:212144",
+        "vendor": "1pc",
+        "vendor_sku": "212144",
+        "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
+        "price": 155
+      },
+      {
+        "listing_key": "1pc:212145",
+        "vendor": "1pc",
+        "vendor_sku": "212145",
+        "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans בצבע לבן",
+        "price": 164
+      }
+    ],
+    "model_code": "120-3xfans-air-nexus-pwm",
+    "reason": "title-axis conflict: color black vs white",
+    "axis_conflicts": {
+      "color": [
+        "black",
+        "white"
+      ]
+    }
   },
   {
     "kind": "identity_merge",
@@ -7189,7 +7401,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001277",
         "title": "מעבד AMD Ryzen™ 9 9950X AM5 - TRAY",
-        "price": 2110
+        "price": 1961
       },
       {
         "listing_key": "yahav:9898",
@@ -7983,6 +8195,13 @@
     "product_id": "model:motherboard:a-b760m-d4-prime-wifi-microatx",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:174958",
+        "vendor": "1pc",
+        "vendor_sku": "90MB1CX0-M1EAY0",
+        "title": "לוח אם Asus PRIME B760M-A WiFi D4 Micro-ATX",
+        "price": 831
+      },
       {
         "listing_key": "tms:90MB1CX0-M1EAY0",
         "vendor": "tms",
@@ -9577,7 +9796,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1020
+        "price": 1018
       },
       {
         "listing_key": "tms:49353",
@@ -9626,7 +9845,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2466
+        "price": 2459
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -9727,7 +9946,7 @@
         "vendor": "1pc",
         "vendor_sku": "CM8071504821014S RN42",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 918
+        "price": 889
       },
       {
         "listing_key": "tms:C14600KFT",
@@ -9900,9 +10119,9 @@
     "model_code": "green-sn3000-wd"
   },
   {
-    "kind": "split_candidate",
+    "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "cpu:amd:ryzen-9-9950x3d-tray",
+    "product_id": "cpu:amd:ryzen-9-9950x3d",
     "vendor": "",
     "offers": [
       {
@@ -9911,15 +10130,17 @@
         "vendor_sku": "100-100000719WOF",
         "title": "מעבד AMD Ryzen 9 9950X3D Box",
         "price": 2910
+      },
+      {
+        "listing_key": "1pc:184604",
+        "vendor": "1pc",
+        "vendor_sku": "184604",
+        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
+        "price": 3761
       }
     ],
     "model_code": "9950x3d",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
-      "rule": "distinct_cpu_packages"
-    }
+    "merged_from": "model:cpu:9950x3d"
   },
   {
     "kind": "split_candidate",
@@ -10544,7 +10765,7 @@
         "vendor": "1pc",
         "vendor_sku": "AT8076806414",
         "title": "מעבד Intel Core Ultra 5 245KF 5.2GHz 24MB Cache S1851 - Tray",
-        "price": 875
+        "price": 817
       },
       {
         "listing_key": "1pc:189655",
@@ -10694,6 +10915,37 @@
     "model_code": "7900x",
     "resolved": false,
     "reason": "price/spec tags disagree"
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "cpu:amd:ryzen-9-9950x3d",
+    "vendor": "1pc",
+    "offers": [
+      {
+        "listing_key": "1pc:184604",
+        "vendor": "1pc",
+        "vendor_sku": "184604",
+        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
+        "price": 3761
+      },
+      {
+        "listing_key": "1pc:187970",
+        "vendor": "1pc",
+        "vendor_sku": "100-000000719",
+        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
+        "price": 3578
+      }
+    ],
+    "model_code": "9950x3d",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -11958,7 +12210,7 @@
         "vendor": "1pc",
         "vendor_sku": "CM8071504821014S RN42",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 918
+        "price": 889
       }
     ],
     "model_code": "14600kf",
@@ -13717,60 +13969,67 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless-120mm-1-rgb-white",
+    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "tms:12RSL1W1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSL1W1W",
-        "title": "Lian-Li UNI SL Wireless 120mm Reverse White Fan",
-        "price": 121
+        "listing_key": "1pc:208029",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
+        "price": 216
       },
       {
-        "listing_key": "yahav:10981",
+        "listing_key": "tms:12SLIN1W1B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
+        "price": 136
+      },
+      {
+        "listing_key": "yahav:10987",
         "vendor": "yahav",
-        "vendor_sku": "12RSL1W1W",
-        "title": "מאוורר חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Single Pack",
-        "price": 120
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
+        "price": 130
       }
     ],
-    "model_code": "120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless",
+    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
     "manufacturer_pn": [
-      "12RSL1W1W"
+      "12SLIN1W1B"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless-120mm-3-rgb-white",
+    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:208032",
+        "listing_key": "1pc:208007",
         "vendor": "1pc",
-        "vendor_sku": "12RSL1W3W",
-        "title": "מאווררי Lian-Li UNI SL Wireless 120mm Reverse White x3",
-        "price": 402
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
+        "price": 419
       },
       {
-        "listing_key": "tms:12RSL1W3W",
+        "listing_key": "tms:12SLIN1W3B",
         "vendor": "tms",
-        "vendor_sku": "12RSL1W3W",
-        "title": "Lian-Li UNI SL Wireless 120mm Reverse White x3 Fans",
-        "price": 392
+        "vendor_sku": "12SLIN1W3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
+        "price": 422
       },
       {
-        "listing_key": "yahav:10983",
+        "listing_key": "yahav:10993",
         "vendor": "yahav",
-        "vendor_sku": "12RSL1W3W",
-        "title": "מאווררים חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Triple Pack",
-        "price": 390
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 410
       }
     ],
-    "model_code": "120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless",
+    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
     "manufacturer_pn": [
-      "12RSL1W3W"
+      "12SLIN1W3B"
     ]
   },
   {
@@ -13842,67 +14101,60 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
+    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless-120mm-1-rgb-white",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:208029",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
-        "price": 216
-      },
-      {
-        "listing_key": "tms:12SLIN1W1B",
+        "listing_key": "tms:12RSL1W1W",
         "vendor": "tms",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
-        "price": 136
+        "vendor_sku": "12RSL1W1W",
+        "title": "Lian-Li UNI SL Wireless 120mm Reverse White Fan",
+        "price": 121
       },
       {
-        "listing_key": "yahav:10987",
+        "listing_key": "yahav:10981",
         "vendor": "yahav",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
-        "price": 130
+        "vendor_sku": "12RSL1W1W",
+        "title": "מאוורר חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Single Pack",
+        "price": 120
       }
     ],
-    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
+    "model_code": "120mm-fan-pack-reverse-rgb-single-sl-uni-white-wireless",
     "manufacturer_pn": [
-      "12SLIN1W1B"
+      "12RSL1W1W"
     ]
   },
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
+    "product_id": "model:case_fan:120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless-120mm-3-rgb-white",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:208007",
+        "listing_key": "1pc:208032",
         "vendor": "1pc",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
-        "price": 419
+        "vendor_sku": "12RSL1W3W",
+        "title": "מאווררי Lian-Li UNI SL Wireless 120mm Reverse White x3",
+        "price": 402
       },
       {
-        "listing_key": "tms:12SLIN1W3B",
+        "listing_key": "tms:12RSL1W3W",
         "vendor": "tms",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
-        "price": 422
+        "vendor_sku": "12RSL1W3W",
+        "title": "Lian-Li UNI SL Wireless 120mm Reverse White x3 Fans",
+        "price": 392
       },
       {
-        "listing_key": "yahav:10993",
+        "listing_key": "yahav:10983",
         "vendor": "yahav",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 410
+        "vendor_sku": "12RSL1W3W",
+        "title": "מאווררים חברת Lian Li דגם White Uni Fan SL Wireless Reverse RGB 120MM Triple Pack",
+        "price": 390
       }
     ],
-    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
+    "model_code": "120mm-fan-pack-reverse-rgb-sl-triple-uni-white-wireless",
     "manufacturer_pn": [
-      "12SLIN1W3B"
+      "12RSL1W3W"
     ]
   },
   {
@@ -14992,13 +15244,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:191775",
-        "vendor": "1pc",
-        "vendor_sku": "N5060EAGLEOCICE8GD",
-        "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC ICE 8G GV-N5060EAGLEOC",
-        "price": 2599
-      },
-      {
         "listing_key": "yahav:10598",
         "vendor": "yahav",
         "vendor_sku": "GV-N5060EAGLEOC-ICE-8GD",
@@ -15035,65 +15280,6 @@
     "model_code": "1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx",
     "manufacturer_pn": [
       "N5060EAGLEOC8GD"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171449",
-        "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSPROICE",
-        "title": "לוח אם Gigabyte X870E AORUS PRO ICE",
-        "price": 1561
-      },
-      {
-        "listing_key": "yahav:9956",
-        "vendor": "yahav",
-        "vendor_sku": "X870E-AORUS-PRO-ICE",
-        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Pro ICE Wi-Fi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
-        "price": 1810
-      }
-    ],
-    "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e",
-    "manufacturer_pn": [
-      "GX870EAORUSPROICE"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-pro-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171448",
-        "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSPRO",
-        "title": "לוח אם Gigabyte X870E AORUS PRO",
-        "price": 1899
-      },
-      {
-        "listing_key": "tms:GX870EAORUSPRO",
-        "vendor": "tms",
-        "vendor_sku": "GX870EAORUSPRO",
-        "title": "Gigabyte X870E AORUS PRO",
-        "price": 1627
-      },
-      {
-        "listing_key": "yahav:9957",
-        "vendor": "yahav",
-        "vendor_sku": "X870E-AORUS-PRO",
-        "title": "לוח אם חברת Gigabyte דגם X870E Aorus Pro Wi-Fi 7 ATX DDR5 1xHDMI 2xUSB 4.0",
-        "price": 1635
-      }
-    ],
-    "model_code": "0-1xhdmi-2xusb-4-7-aorus-fi-pro-wi-x870e",
-    "manufacturer_pn": [
-      "GX870EAORUSPRO"
     ]
   },
   {
@@ -15811,7 +15997,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB760MGPWIFIDDR4",
         "title": "לוח אם Gigabyte B760M GAMING PLUS WiFi DDR4",
-        "price": 579
+        "price": 683
       },
       {
         "listing_key": "tms:GB760MGPWIFIDDR4",

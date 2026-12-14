@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:57:50.729112+00:00",
+  "generated_at": "2026-12-14T23:42:50.634952+00:00",
   "gaps": [
     {
       "category": "case",
@@ -26,9 +26,9 @@
       "label": "סוג האחסון",
       "count": 63,
       "products": [
-        "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:a-b850m-prime-wifi-microatx"
+        "model:motherboard:a-b850m-prime-wifi-microatx",
+        "model:motherboard:a-b860m-prime-wifi-microatx"
       ]
     },
     {
@@ -94,17 +94,17 @@
     {
       "category": "motherboard",
       "label": "רמקולים",
-      "count": 30,
+      "count": 29,
       "products": [
-        "model:motherboard:0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-fi-ice-pro-wi-x870e-atx",
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:a-b860-gaming-rog-strix-wifi-atx"
+        "model:motherboard:a-b860-gaming-rog-strix-wifi-atx",
+        "model:motherboard:a-gaming-rog-strix-wifi-x870-atx"
       ]
     },
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 26,
+      "count": 25,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
@@ -139,16 +139,6 @@
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-5-9100-pro-2000gb-nvme-m22280",
         "model:storage:0-5-9100-pro-4000gb-m22280-m22280"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "כרטיס גרפי",
-      "count": 19,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
-        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -219,6 +209,16 @@
         "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
         "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
         "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "כרטיס גרפי",
+      "count": 18,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -553,16 +553,6 @@
     },
     {
       "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 13,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
-        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "ספק כח מומלץ",
       "count": 13,
       "products": [
@@ -689,6 +679,16 @@
         "model:cpu:14900ks-tray",
         "model:cpu:245k-tray",
         "model:cpu:245kf-tray"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 12,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -898,7 +898,7 @@
       "products": [
         "model:case:01-7-c-compact-def7c-define-fd-black",
         "model:case:01-c-fd-pop-pos1m-silent-black",
-        "model:case:205m-lancool-mesh-oe744ms-snow-white"
+        "model:case:205m-lancool-mesh-snow-white"
       ]
     },
     {
@@ -1363,16 +1363,6 @@
     },
     {
       "category": "memory",
-      "label": "השהיית CAS",
-      "count": 8,
-      "products": [
-        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
-        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
-        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "סוג מודול הזיכרון",
       "count": 8,
       "products": [
@@ -1419,6 +1409,16 @@
         "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
         "model:motherboard:a-b550m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חיבור USB קדמי",
+      "count": 8,
+      "products": [
+        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
+        "model:motherboard:apex-maximus-rog-z890-atx",
+        "model:motherboard:ax-eagle-z790-atx"
       ]
     },
     {
@@ -1493,6 +1493,16 @@
     },
     {
       "category": "memory",
+      "label": "השהיית CAS",
+      "count": 7,
+      "products": [
+        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
+        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
+        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "מהירות זיכרון בסיסית",
       "count": 7,
       "products": [
@@ -1539,16 +1549,6 @@
         "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-h810m-pro-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבור USB קדמי",
-      "count": 7,
-      "products": [
-        "model:motherboard:apex-maximus-rog-z890-atx",
-        "model:motherboard:ax-eagle-z790-atx",
-        "model:motherboard:b760-ds3h-atx-2"
       ]
     },
     {
@@ -1829,16 +1829,6 @@
         "model:storage:5100-optimus-500gb-pcie4-m22280",
         "model:storage:960gb-s270-spatium-960gb-sata",
         "model:storage:lnq100x002t-nq100-rnnng-2000gb-sata-25"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "סוג תאורה",
-      "count": 6,
-      "products": [
-        "mpn:accessories:co9051065ww",
-        "mpn:accessories:co9051066ww",
-        "mpn:accessories:co9051067ww"
       ]
     },
     {
@@ -2136,9 +2126,9 @@
       "label": "יבואן",
       "count": 5,
       "products": [
-        "mpn:accessories:900149332502000",
         "mpn:accessories:co9051065ww",
-        "mpn:accessories:co9051066ww"
+        "mpn:accessories:co9051066ww",
+        "mpn:accessories:co9051067ww"
       ]
     },
     {
@@ -2693,6 +2683,16 @@
     },
     {
       "category": "accessories",
+      "label": "סוג תאורה",
+      "count": 4,
+      "products": [
+        "mpn:accessories:co9051065ww",
+        "mpn:accessories:co9051066ww",
+        "mpn:accessories:co9051067ww"
+      ]
+    },
+    {
+      "category": "accessories",
       "label": "מהירות מאוורר",
       "count": 4,
       "products": [
@@ -3019,46 +3019,6 @@
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "סוג הזיכרון",
-      "count": 3,
-      "products": [
-        "model:memory:16gbit-cl46-ct16g56c46s5-sodimm-16gb-5600mhz-cl46-sodimm",
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
-        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מהירות שנבדקה",
-      "count": 3,
-      "products": [
-        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
-        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white",
-        "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תזמון שנבדק",
-      "count": 3,
-      "products": [
-        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
-        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white",
-        "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "פרופילים",
-      "count": 3,
-      "products": [
-        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
-        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white",
-        "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey"
       ]
     },
     {
@@ -3639,16 +3599,6 @@
         "model:storage:c715-cras-1000gb-nvme",
         "model:storage:mz-v9v1t0bw-1000gb",
         "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "סוג קירור",
-      "count": 3,
-      "products": [
-        "mpn:accessories:cw9061029ww",
-        "mpn:accessories:cw9061030ww",
-        "mpn:accessories:galga1700"
       ]
     },
     {
@@ -4382,6 +4332,15 @@
     },
     {
       "category": "memory",
+      "label": "סוג הזיכרון",
+      "count": 2,
+      "products": [
+        "model:memory:16gbit-cl46-ct16g56c46s5-sodimm-16gb-5600mhz-cl46-sodimm",
+        "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "קצב העברת נתונים שנבדק",
       "count": 2,
       "products": [
@@ -4405,6 +4364,33 @@
       "products": [
         "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm",
         "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מהירות שנבדקה",
+      "count": 2,
+      "products": [
+        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
+        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תזמון שנבדק",
+      "count": 2,
+      "products": [
+        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
+        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "פרופילים",
+      "count": 2,
+      "products": [
+        "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey",
+        "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white"
       ]
     },
     {
@@ -4486,15 +4472,6 @@
       "products": [
         "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מספר חלק של היצרן",
-      "count": 2,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm",
-        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -5759,15 +5736,6 @@
     },
     {
       "category": "accessories",
-      "label": "יציאות קדמיות",
-      "count": 2,
-      "products": [
-        "mpn:accessories:akfc08at",
-        "mpn:accessories:cl9011109ww"
-      ]
-    },
-    {
-      "category": "accessories",
       "label": "אורך",
       "count": 2,
       "products": [
@@ -5809,15 +5777,6 @@
       "products": [
         "mpn:accessories:co9051067ww",
         "mpn:accessories:co9051068ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "משקל",
-      "count": 2,
-      "products": [
-        "mpn:accessories:mgzndsgn15mr2",
-        "mpn:accessories:nth2"
       ]
     },
     {
@@ -7322,30 +7281,6 @@
     },
     {
       "category": "memory",
-      "label": "סוג המוצר",
-      "count": 1,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קיבולת ותכולת האריזה",
-      "count": 1,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קצב העברת נתונים נקוב",
-      "count": 1,
-      "products": [
-        "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "טמפרטורת הפעלה (T-T)",
       "count": 1,
       "products": [
@@ -7534,6 +7469,14 @@
       "count": 1,
       "products": [
         "model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מספר חלק של היצרן",
+      "count": 1,
+      "products": [
+        "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
       ]
     },
     {
@@ -10142,38 +10085,6 @@
       "count": 1,
       "products": [
         "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "ממשק",
-      "count": 1,
-      "products": [
-        "mpn:accessories:cw9061029ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "תושבת מעבד (Socket)",
-      "count": 1,
-      "products": [
-        "mpn:accessories:galga1700"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "תושבת מעבד",
-      "count": 1,
-      "products": [
-        "mpn:accessories:galga1700"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "נפח",
-      "count": 1,
-      "products": [
-        "mpn:accessories:mgzndsgn15mr2"
       ]
     },
     {
