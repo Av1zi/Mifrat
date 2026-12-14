@@ -29,11 +29,15 @@ name: scrape-cloud
 # hard cutoff (owner 2026-11-13: 07:00-09:00 tolerated, never later). To
 # keep every night covered, fallback queues run hourly at :47 from 21:47
 # UTC through 05:47 UTC — ten independent scheduler draws per night (the
-# 05:47 queue is the last-chance draw: in-window in both seasons). Any draw
-# that starts inside the window runs that night's crawl; draws arriving
-# after the cutoff skip harmlessly, and the per-vendor attempt marker still
-# allows only one listing crawl per night.
+# 05:47 queue is the last-chance draw: in-window in both seasons). A TMS or
+# 1PC listing push from the Nano also starts a fallback independently of
+# cron. All automated runs share the window and one listing attempt per vendor.
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/raw/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/tms.jsonl'
+      - 'data/raw/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/onepc.jsonl'
   schedule:
     - cron: '7 19 * * *'   # primary queues before the scrape night opens
     - cron: '47 21 * * *'  # hourly fallbacks through the night (see above)
@@ -47,10 +51,13 @@ on:
     - cron: '47 5 * * *'   # last-chance queue, still inside both-season cutoff
   workflow_dispatch: {}
 
-# Keep primary and manual detail runs serialized through publication.
-# Fallback listings can proceed while detail work runs; detail has its own lock.
+# Keep snapshot pushes independent of the waiting cron fallbacks. The jobs
+# below still share the per-vendor listing and detail locks.
 concurrency:
-  group: ${{ github.event.schedule != '' && github.event.schedule != '7 19 * * *' && 'scrape-cloud-fallback-' || 'scrape-cloud-' }}${{ github.ref }}
+  group: >-
+    ${{ github.event_name == 'push' && 'scrape-cloud-snapshot-' ||
+        (github.event_name == 'schedule' && github.event.schedule != '7 19 * * *') && 'scrape-cloud-fallback-' ||
+        'scrape-cloud-' }}${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -62,12 +69,16 @@ jobs:
     timeout-minutes: 315
     outputs:
       fallback: ${{ steps.mode.outputs.fallback }}
+      night: ${{ steps.spiders.outputs.night }}
       spiders: ${{ steps.spiders.outputs.list }}
       run: ${{ steps.spiders.outputs.run }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          sparse-checkout: scripts/scrape_window.py
+          fetch-depth: ${{ github.event_name == 'push' && 2 || 1 }}
+          sparse-checkout: |
+            scripts/scrape_window.py
+            scraper/night.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - id: spiders
@@ -91,34 +102,52 @@ jobs:
         # Nano next to TMS.
         # 1PC moved to the Nano 2026-10-24 (CAPTCHA page for datacenter IPs;
         # see decisions.md, nano/run_onepc.sh). Its detail scrape stays below.
-        # A scheduled run that GitHub started after the 09:00 Israel hard
+        # An automated run that GitHub started after the 09:00 Israel hard
         # cutoff scrapes nothing (run=false skips every later job); manual
-        # dispatch always runs.
+        # dispatch is the owner override.
         env:
           EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
+          PUSH_BEFORE: ${{ github.event.before }}
         # ivory_eilat is retired (2026-11-25) after the 2026-11-17 block.
         run: |
           python3 scripts/scrape_window.py --self-test
+          echo 'list=["ivory","yahav"]' >> "$GITHUB_OUTPUT"
           if [ "$SCHEDULE" = "7 19 * * *" ]; then
             sleep "$(python3 scripts/scrape_window.py open-delay)"
           fi
-          if [ "$EVENT" = "schedule" ] && ! python3 scripts/scrape_window.py allowed; then
+          if [ "$EVENT" != "workflow_dispatch" ] && ! python3 scripts/scrape_window.py allowed; then
             echo "::warning::outside the cloud scrape window (21:00 UTC to 09:00 Israel); skipping (vendors stale-forward)"
             echo 'run=false' >> "$GITHUB_OUTPUT"
-            echo 'list=["ivory","yahav"]' >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          if [ "$EVENT" = "push" ]; then
+            night="$(python3 scraper/night.py)"
+            # Compare the full push, including Nano pushes with multiple commits.
+            if ! git cat-file -e "$PUSH_BEFORE^{commit}" 2>/dev/null; then
+              git fetch --no-tags --depth=1 --filter=blob:none origin "$PUSH_BEFORE"
+            fi
+            snapshots="$(git diff --name-only --no-renames --diff-filter=AM "$PUSH_BEFORE" "$GITHUB_SHA" -- \
+              "data/raw/$night/tms.jsonl" "data/raw/$night/onepc.jsonl")"
+            if [ -z "$snapshots" ]; then
+              echo "No home listing snapshot added or updated for $night; skipping"
+              echo 'run=false' >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "night=$night" >> "$GITHUB_OUTPUT"
+          fi
           echo 'run=true' >> "$GITHUB_OUTPUT"
-          # Ivory Eilat category pages returned 13x403 on 2026-11-17.
-          # Retired, not moved/proxied/retried. Regular Ivory remains active.
-          echo 'list=["ivory","yahav"]' >> "$GITHUB_OUTPUT"
       - id: mode
         if: steps.spiders.outputs.run == 'true'
         shell: bash
         env:
+          EVENT: ${{ github.event_name }}
           SCHEDULE: ${{ github.event.schedule }}
         run: |
+          if [ "$EVENT" = "push" ]; then
+            echo 'fallback=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           case "$SCHEDULE" in
             "47 21 * * *"|"47 22 * * *"|"47 23 * * *"|"47 0 * * *"|"47 1 * * *"|"47 2 * * *"|"47 3 * * *"|"47 4 * * *"|"47 5 * * *")
               sleep "$(python3 scripts/scrape_window.py fallback-delay)"
@@ -160,7 +189,7 @@ jobs:
         with:
           persist-credentials: false
           # A queued fallback may have been created before the primary pushed.
-          ref: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.sha }}
+          ref: ${{ github.event_name != 'workflow_dispatch' && github.event.repository.default_branch || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
@@ -170,6 +199,7 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           FALLBACK: ${{ needs.schedule-gate.outputs.fallback }}
+          PUSH_NIGHT: ${{ needs.schedule-gate.outputs.night }}
           GH_TOKEN: ${{ github.token }}
         # Folders are scrape nights (scraper/night.py: start UTC + 3 h), so
         # tonight's primary run and the fallback share one folder. The
@@ -180,8 +210,12 @@ jobs:
         # written.
         run: |
           night="$(python scraper/night.py)"
-          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
+          if [ "$EVENT" != "workflow_dispatch" ] && ! python scripts/scrape_window.py allowed; then
             echo "::warning::$SPIDER reached its start step outside the scrape window; skipping"
+            exit 0
+          fi
+          if [ "$EVENT" = "push" ] && [ "$night" != "$PUSH_NIGHT" ]; then
+            echo "$SPIDER snapshot push belongs to a previous scrape night; skipping"
             exit 0
           fi
           echo "MIFRAT_NIGHT=$night" >> "$GITHUB_ENV"
@@ -195,7 +229,7 @@ jobs:
               fi
             done
           fi
-          if [ "$EVENT" = "schedule" ]; then
+          if [ "$EVENT" != "workflow_dispatch" ]; then
             marker="cloud-listing-attempt-$night-$SPIDER"
             attempts="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
               -f name="$marker" --jq '.total_count')"
@@ -207,7 +241,7 @@ jobs:
             echo "marker=$marker" >> "$GITHUB_OUTPUT"
           fi
           echo 'run=true' >> "$GITHUB_OUTPUT"
-      - name: Record scheduled attempt before contacting the vendor
+      - name: Record automated attempt before contacting the vendor
         if: steps.attempt.outputs.marker != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -222,7 +256,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           MIFRAT_CRAWL_RESULT: ${{ runner.temp }}/listing-result.json
         run: |
-          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
+          if [ "$EVENT" != "workflow_dispatch" ] && ! python scripts/scrape_window.py allowed; then
             echo "::warning::$SPIDER reached its start step outside the scrape window; skipping"
             exit 0
           fi
@@ -346,7 +380,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-          ref: ${{ github.event_name == 'schedule' && github.event.repository.default_branch || github.sha }}
+          ref: ${{ github.event_name != 'workflow_dispatch' && github.event.repository.default_branch || github.sha }}
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.12"
@@ -355,6 +389,7 @@ jobs:
         id: attempt
         env:
           FALLBACK: ${{ needs.schedule-gate.outputs.fallback }}
+          PUSH_NIGHT: ${{ needs.schedule-gate.outputs.night }}
           GH_TOKEN: ${{ github.token }}
         run: |
           # 1PC's Nano listing schedule remains independent of cloud fallback.
@@ -364,8 +399,12 @@ jobs:
             echo "$VENDOR needs a published current snapshot and an open window; skipping detail"
             exit 0
           fi
-          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then exit 0; fi
+          if [ "$EVENT" != "workflow_dispatch" ] && ! python scripts/scrape_window.py allowed; then exit 0; fi
           night="$(python scraper/night.py)"
+          if [ "$EVENT" = "push" ] && [ "$night" != "$PUSH_NIGHT" ]; then
+            echo "$VENDOR snapshot push belongs to a previous scrape night; skipping detail"
+            exit 0
+          fi
           for marker in "cloud-vendor-block-$night-$VENDOR" "cloud-detail-attempt-$night-$VENDOR"; do
             attempts="$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" -f name="$marker" --jq '.total_count')"
             if [ "$attempts" -gt 0 ]; then
@@ -405,7 +444,7 @@ jobs:
         if: steps.attempt.outputs.run == 'true'
         continue-on-error: true
         run: |
-          if [ "$EVENT" = "schedule" ]; then
+          if [ "$EVENT" != "workflow_dispatch" ]; then
             if ! python scripts/scrape_window.py allowed; then
               echo "::warning::$VENDOR reached its detail step outside the scrape window; skipping"
               exit 0
@@ -427,7 +466,7 @@ jobs:
         if: steps.crawl.outcome == 'success' && steps.crawl.outputs.completed == 'true'
         continue-on-error: true
         run: |
-          if [ "$EVENT" = "schedule" ] && ! python scripts/scrape_window.py allowed; then
+          if [ "$EVENT" != "workflow_dispatch" ] && ! python scripts/scrape_window.py allowed; then
             echo "::warning::$VENDOR reached its image step outside the scrape window; skipping"
             exit 0
           fi

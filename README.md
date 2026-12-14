@@ -32,6 +32,11 @@ the home Nano because they block datacenter access. Missing snapshots
 stale-forward for up to 14 days. New scrape data and selected catalog code
 changes trigger normalization. Cloudflare builds every `main` push.
 
+Publishing a current-night TMS or 1PC listing snapshot also triggers the
+Ivory and Yahav workflow. This gives both vendors a way to start when
+GitHub's cron runs late, using the same 09:00 Israel cutoff and nightly
+attempt limit.
+
 **KSP remains paused.** The Nov 22 recovery and Nov 26 browser diagnostics
 ended without current prices. The one-shot timer and manual attempts are
 consumed. Further recovery needs a KSP-approved price source; see the

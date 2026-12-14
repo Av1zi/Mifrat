@@ -1,4 +1,4 @@
-"""Replay the scheduled cloud listing workflow's shell steps without network I/O."""
+"""Replay the automated cloud listing workflow's shell steps without network I/O."""
 from __future__ import annotations
 
 import os
@@ -6,6 +6,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from fnmatch import fnmatchcase
 from pathlib import Path
 from textwrap import dedent
 
@@ -28,7 +29,7 @@ def main() -> int:
     crons = re.findall(r"^    - cron: '([^']+)'", workflow, re.M)
     primary, fallback = crons[0], crons[1]
     assert crons == ["7 19 * * *"] + [f"47 {h} * * *" for h in (21, 22, 23, 0, 1, 2, 3, 4, 5)], \
-        "queue hourly fallbacks through the night so one in-window draw always lands"
+        "give GitHub hourly chances to start inside the night window"
     fallbacks = crons[1:]
     jobs = {name: _steps(body) for name, _, body in _jobs(workflow.splitlines())}
     gate = _run_step(jobs["schedule-gate"], "spiders")
@@ -50,15 +51,19 @@ def main() -> int:
 
         def run(script: str, now: str, cron: str = primary, *,
                 prior: str = "0", spider: str = "ivory", expected_exit: int = 0,
-                snapshot: str = "yes", block: str = "0") -> tuple[str, str]:
+                snapshot: str = "yes", block: str = "0", event: str = "schedule",
+                push_path: str = "", push_night: str = "") -> tuple[str, str]:
             output.write_text("", encoding="utf-8")
-            env = dict(os.environ, MIFRAT_NOW=now, SCHEDULE=cron, SPIDER=spider,
-                       EVENT="schedule", FALLBACK="false", VENDOR=spider, GITHUB_REPOSITORY="fixture/fixture",
+            env = dict(os.environ, MIFRAT_NOW=now, SCHEDULE=cron if event == "schedule" else "",
+                       SPIDER=spider, EVENT=event, FALLBACK="false", VENDOR=spider,
+                       PUSH_BEFORE="fixture-before", GITHUB_SHA="fixture-after", PUSH_NIGHT=push_night,
+                       FIXTURE_PUSH_PATH=push_path, GITHUB_REPOSITORY="fixture/fixture",
                        GITHUB_OUTPUT=output.as_posix(), GITHUB_ENV=(folder / "env").as_posix(),
                        RUNNER_TEMP=folder.as_posix(), FIXTURE_PYTHON=Path(sys.executable).as_posix(),
-                       FIXTURE_PRIOR=prior, FIXTURE_SNAPSHOT=snapshot, FIXTURE_BLOCK=block,
-                       MIFRAT_NIGHT="2026-12-02")
-            if cron != primary:
+                       FIXTURE_PRIOR=prior, FIXTURE_SNAPSHOT=snapshot, FIXTURE_BLOCK=block)
+            if script in (crawl, detail_crawl, detail_images):
+                env["MIFRAT_NIGHT"] = "2026-12-02"
+            if cron != primary or event == "push":
                 env["FALLBACK"] = "true"
             stub = """
             sleep() {
@@ -86,6 +91,19 @@ def main() -> int:
               esac
             }
             python3() { python "$@"; }
+            git() {
+              case "$1" in
+                cat-file) test "$*" = "cat-file -e fixture-before^{commit}" ;;
+                diff)
+                  test "$2 $3 $4 $5 $6 $7" = "--name-only --no-renames --diff-filter=AM fixture-before fixture-after --" || return 46
+                  shift 7
+                  for path; do
+                    if [ "$path" = "$FIXTURE_PUSH_PATH" ]; then echo "$path"; return 0; fi
+                  done
+                  ;;
+                *) return 46 ;;
+              esac
+            }
             gh() {
               case "$6" in
                 name=cloud-vendor-block-2026-12-02-$SPIDER) echo "$FIXTURE_BLOCK"; return ;;
@@ -101,6 +119,29 @@ def main() -> int:
                                     encoding="utf-8", check=False)
             assert result.returncode == expected_exit, result.stderr or result.stdout
             return output.read_text(encoding="utf-8"), result.stdout
+
+        # Replay the missed Dec 14 primary next to the actual TMS and 1PC push times.
+        assert "run=false" in run(gate, "2026-12-14T08:34:44Z")[0]
+        for vendor, now in (("tms", "2026-12-13T22:11:43Z"), ("onepc", "2026-12-13T23:39:38Z")):
+            result, _ = run(gate, now, event="push", push_path=f"data/raw/2026-12-14/{vendor}.jsonl")
+            assert set(result.splitlines()) >= {"run=true", "night=2026-12-14"}
+            result, log = run(mode, now, event="push")
+            assert "fallback=true" in result and "fixture waited" not in log
+        for path in ("data/raw/2026-12-13/tms.jsonl", "data/raw/detail/onepc.jsonl",
+                     "data/raw/2026-12-14/ivory.jsonl"):
+            assert "run=false" in run(gate, "2026-12-13T22:11:43Z", event="push", push_path=path)[0]
+        assert "run=false" in run(gate, "2026-12-14T07:00:00Z", event="push",
+                                  push_path="data/raw/2026-12-14/tms.jsonl")[0]
+        trigger = workflow.split("\n  push:\n", 1)[1].split("\n  schedule:\n", 1)[0]
+        paths = re.findall(r"^      - '([^']+)'$", trigger, re.M)
+        assert "branches: [main]" in trigger and len(paths) == 2
+        for vendor in ("tms", "onepc", "ivory", "yahav"):
+            assert any(fnmatchcase(f"data/raw/2026-12-14/{vendor}.jsonl", path) for path in paths) == (
+                vendor in ("tms", "onepc")
+            )
+            assert not any(fnmatchcase(f"data/raw/detail/{vendor}.jsonl", path) for path in paths)
+        assert "scrape-cloud-snapshot-" in workflow, "a snapshot push needs its own workflow queue"
+        assert "run=true" in run(gate, "2026-12-14T08:34:44Z", event="workflow_dispatch")[0]
 
         evening = "2026-12-01T19:55:48Z"
         assert "run=true" in run(gate, evening)[0]
@@ -139,10 +180,21 @@ def main() -> int:
             assert f"marker=cloud-listing-attempt-2026-12-02-{vendor}" in result and "run=true" in result
             result, log = run(attempt, "2026-12-02T02:00:00Z", fallback, spider=vendor, prior="1")
             assert not result and "already attempted" in log
+            result, _ = run(attempt, "2026-12-02T02:00:00Z", event="push", spider=vendor,
+                            push_night="2026-12-02")
+            assert f"marker=cloud-listing-attempt-2026-12-02-{vendor}" in result and "run=true" in result
+            result, log = run(attempt, "2026-12-02T02:00:00Z", event="push", spider=vendor,
+                              push_night="2026-12-02", prior="1")
+            assert not result and "already attempted" in log
         assert not run(attempt, "2026-12-02T02:00:00Z", prior="error", expected_exit=42)[0]
         for step in (attempt, crawl, detail_crawl, detail_images):
-            result, log = run(step, "2026-12-02T07:00:00Z", prior="error")
-            assert not result and "outside the scrape window" in log and "fixture ran" not in log
+            for event in ("schedule", "push"):
+                result, log = run(step, "2026-12-02T07:00:00Z", prior="error", event=event,
+                                  push_night="2026-12-02")
+                assert not result and "outside the scrape window" in log and "fixture ran" not in log
+        for step in (attempt, detail_attempt):
+            result, log = run(step, "2026-12-02T22:00:00Z", event="push", push_night="2026-12-02")
+            assert not result and "previous scrape night" in log
         pre_cutoff = "2026-12-02T06:59:59Z"
         result, log = run(detail_crawl, pre_cutoff, spider="fixture-missing")
         assert not result and "no published listing snapshot" in log
@@ -155,9 +207,13 @@ def main() -> int:
                 assert not run(detail_attempt, pre_cutoff, cron, spider=vendor, prior="1")[0]
                 assert not run(detail_attempt, pre_cutoff, cron, spider=vendor, block="1")[0]
                 assert not run(detail_attempt, pre_cutoff, cron, spider=vendor, snapshot="no")[0]
+            result, _ = run(detail_attempt, pre_cutoff, event="push", spider=vendor, push_night="2026-12-02")
+            assert f"marker=cloud-detail-attempt-2026-12-02-{vendor}" in result
+            assert not run(detail_attempt, pre_cutoff, event="push", spider=vendor,
+                           push_night="2026-12-02", block="1")[0]
         assert not run(detail_attempt, pre_cutoff, prior="error", expected_exit=42)[0]
         assert not run(detail_attempt, pre_cutoff, fallback, spider="onepc")[0]
-    print("[cloud-schedule] pass - early queue, morning cutoff, and per-vendor attempt guard")
+    print("[cloud-schedule] pass - cron and snapshot pushes, cutoff, and shared attempt guard")
     return 0
 
 
