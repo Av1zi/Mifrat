@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T22:35:51.084628+00:00",
+  "generated_at": "2026-12-14T22:57:50.729112+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1488693,7 +1488693,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "3c08c02153949e04c9d6141e2dad1db0456c902e",
+  "source_revision": "05b443f4e5a631a1b51b7cab37dc118b08563f05",
   "qa_open_product_fields": [
     [
       "model:aio:360-nautilus-rs-360mm-black",
@@ -1499583,68 +1499583,8 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-13T23:42:32.862186+00:00",
+      "previous_generated_at": "2026-12-14T22:35:51.084628+00:00",
       "families": [
-        {
-          "category": "aio",
-          "field": "color",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.29
-          }
-        },
-        {
-          "category": "aio",
-          "field": "connectors",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 2
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 8.58
-          }
-        },
-        {
-          "category": "aio",
-          "field": "fan_rpm_max",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.29
-          }
-        },
         {
           "category": "aio",
           "field": "lighting",
@@ -1499652,117 +1499592,17 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.29,
-            "new": 4.29,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.29,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "aio",
-          "field": "model",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.29
-          }
-        },
-        {
-          "category": "aio",
-          "field": "noise_db",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.29
-          }
-        },
-        {
-          "category": "aio",
-          "field": "radiator_length_mm",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 2
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 8.58
-          }
-        },
-        {
-          "category": "aio",
-          "field": "radiator_thickness_mm",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.29
-          }
-        },
-        {
-          "category": "aio",
-          "field": "sockets",
-          "applicable": 233,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.29
           }
         },
         {
@@ -1499772,15 +1499612,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.66,
-            "new": 1.66,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499792,15 +1499632,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.66,
-            "new": 1.66,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499812,15 +1499652,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.66,
-            "new": 1.66,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499832,15 +1499672,15 @@
           "audited": 2,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.66,
-            "new": 1.66,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499872,15 +1499712,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.66,
-            "new": 1.66,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1499912,57 +1499752,17 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": 2,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 2,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 6.48,
-            "new": 4.32,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.32,
             "reopened": 2.16,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cooler_air",
-          "field": "fan_rpm_max",
-          "applicable": 234,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.27
-          }
-        },
-        {
-          "category": "cooler_air",
-          "field": "fan_rpm_min",
-          "applicable": 234,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.27
           }
         },
         {
@@ -1499987,26 +1499787,6 @@
         },
         {
           "category": "cooler_air",
-          "field": "noise_db",
-          "applicable": 234,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.27
-          }
-        },
-        {
-          "category": "cooler_air",
           "field": "tdp_w",
           "applicable": 236,
           "audited": 0,
@@ -1500023,66 +1499803,6 @@
             "recurring": 4.24,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cpu",
-          "field": "thread_count",
-          "applicable": 205,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.88
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "color",
-          "applicable": 250,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "external_power",
-          "applicable": 250,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.0
           }
         },
         {
@@ -1500115,14 +1499835,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.0,
             "new": 0.0,
             "recurring": 4.0,
             "reopened": 0.0,
-            "newly_unknown": 4.0
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1500143,26 +1499863,6 @@
             "recurring": 4.0,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "model",
-          "applicable": 250,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.0
           }
         },
         {
@@ -1500207,46 +1499907,6 @@
         },
         {
           "category": "motherboard",
-          "field": "color",
-          "applicable": 595,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "memory_speeds",
-          "applicable": 595,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "wireless",
           "applicable": 595,
           "audited": 0,
@@ -1500272,15 +1499932,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 2,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 6.43,
-            "new": 6.43,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 6.43,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1500292,15 +1499952,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.22,
-            "new": 3.22,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 3.22,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1500332,15 +1499992,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.22,
-            "new": 3.22,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 3.22,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1500355,34 +1500015,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.03,
             "new": 0.0,
             "recurring": 4.03,
             "reopened": 0.0,
-            "newly_unknown": 4.03
-          }
-        },
-        {
-          "category": "storage",
-          "field": "nvme",
-          "applicable": 248,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.03
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1500395,80 +1500035,20 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 7.3,
             "new": 0.0,
             "recurring": 7.3,
             "reopened": 0.0,
-            "newly_unknown": 7.3
-          }
-        },
-        {
-          "category": "storage",
-          "field": "read_speed_mbs",
-          "applicable": 248,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.03
-          }
-        },
-        {
-          "category": "storage",
-          "field": "series",
-          "applicable": 248,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.03
-          }
-        },
-        {
-          "category": "storage",
-          "field": "write_speed_mbs",
-          "applicable": 248,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.03
+            "newly_unknown": 0.0
           }
         }
       ]
     },
     "decision_changes": {
-      "changed_evidence": 19,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": []
