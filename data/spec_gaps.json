@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T23:42:32.862186+00:00",
+  "generated_at": "2026-12-14T22:35:51.084628+00:00",
   "gaps": [
     {
       "category": "case",
@@ -74,7 +74,7 @@
     {
       "category": "aio",
       "label": "מידות משאבה",
-      "count": 32,
+      "count": 31,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
         "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white",
@@ -102,23 +102,13 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 23,
+      "category": "memory",
+      "label": "תאימות",
+      "count": 26,
       "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 23,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
+        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
+        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
       ]
     },
     {
@@ -132,13 +122,23 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "תאימות",
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
       "count": 22,
       "products": [
-        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
-        "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black"
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280",
+        "model:storage:0-5-9100-pro-4000gb-m22280-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 22,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280",
+        "model:storage:0-5-9100-pro-4000gb-m22280-m22280"
       ]
     },
     {
@@ -159,16 +159,6 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-b650m-pro-microatx"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מהירות זכרון נתמכת",
-      "count": 18,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:225",
-        "model:cpu:225-tray"
       ]
     },
     {
@@ -249,6 +239,16 @@
         "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
         "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "מהירות זכרון נתמכת",
+      "count": 17,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:225",
+        "model:cpu:225-tray"
       ]
     },
     {
@@ -409,16 +409,6 @@
         "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
         "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
         "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 14,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:8400f-tray",
-        "model:cpu:8700g-tray"
       ]
     },
     {
@@ -619,6 +609,16 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 12,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:8400f-tray",
+        "model:cpu:8700g-tray"
       ]
     },
     {
@@ -2067,8 +2067,8 @@
       "count": 5,
       "products": [
         "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280"
+        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2643,16 +2643,6 @@
     },
     {
       "category": "storage",
-      "label": "גובה",
-      "count": 4,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מידע על המוצר",
       "count": 4,
       "products": [
@@ -2679,6 +2669,16 @@
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "גובה",
+      "count": 4,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {
@@ -3413,16 +3413,6 @@
     },
     {
       "category": "psu",
-      "label": "קוטר המאוורר",
-      "count": 3,
-      "products": [
-        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-        "model:psu:1-3-9020329-cp-cx750-eu-750w-white",
-        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "יבואן",
       "count": 3,
       "products": [
@@ -3483,6 +3473,16 @@
     },
     {
       "category": "psu",
+      "label": "קוטר המאוורר",
+      "count": 3,
+      "products": [
+        "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black",
+        "model:psu:cx650-650w-no-white",
+        "model:psu:cx750-750w-no-white"
+      ]
+    },
+    {
+      "category": "psu",
       "label": "מספר חלק מדויק שסופק",
       "count": 3,
       "products": [
@@ -3503,32 +3503,12 @@
     },
     {
       "category": "storage",
-      "label": "רוחב",
+      "label": "יבואן",
       "count": 3,
       "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "עומק",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:sa53p-3840gb-sata-25"
+        "model:storage:0x4-pcie3-256gb-nvme-m22280",
+        "model:storage:2-256gb-5-sata3-ssd-256gb-25",
+        "model:storage:lpx-mp600-pro-4000gb-m2pcie-m22280"
       ]
     },
     {
@@ -3629,6 +3609,36 @@
         "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280",
         "model:storage:lns100-1000gb-sata-25",
         "model:storage:pm883-960gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "רוחב",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "עומק",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מק\"ט יצרן",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb",
+        "model:storage:sa53p-3840gb-sata-25"
       ]
     },
     {
@@ -5425,51 +5435,6 @@
     },
     {
       "category": "psu",
-      "label": "אספקת חשמל ללוח האם",
-      "count": 2,
-      "products": [
-        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תכנון הכבלים",
-      "count": 2,
-      "products": [
-        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מידות (רוחב × עומק × גובה)",
-      "count": 2,
-      "products": [
-        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "אספקת חשמל למעבד",
-      "count": 2,
-      "products": [
-        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "PCIe",
-      "count": 2,
-      "products": [
-        "model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-        "model:psu:1-3-9020329-cp-cx750-eu-750w-white"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "Spec / Interface Connectivity",
       "count": 2,
       "products": [
@@ -5515,6 +5480,51 @@
     },
     {
       "category": "psu",
+      "label": "אספקת חשמל ללוח האם",
+      "count": 2,
+      "products": [
+        "model:psu:cx650-650w-no-white",
+        "model:psu:cx750-750w-no-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תכנון הכבלים",
+      "count": 2,
+      "products": [
+        "model:psu:cx650-650w-no-white",
+        "model:psu:cx750-750w-no-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מידות (רוחב × עומק × גובה)",
+      "count": 2,
+      "products": [
+        "model:psu:cx650-650w-no-white",
+        "model:psu:cx750-750w-no-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "אספקת חשמל למעבד",
+      "count": 2,
+      "products": [
+        "model:psu:cx650-650w-no-white",
+        "model:psu:cx750-750w-no-white"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "PCIe",
+      "count": 2,
+      "products": [
+        "model:psu:cx650-650w-no-white",
+        "model:psu:cx750-750w-no-white"
+      ]
+    },
+    {
+      "category": "psu",
       "label": "מספר החלק המדויק שסופק",
       "count": 2,
       "products": [
@@ -5529,33 +5539,6 @@
       "products": [
         "model:psu:edge-v2-1200w-black",
         "model:psu:edge-v2-1200w-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "קבוצת נפח",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה מקסימלית ב- MB/s",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "יבואן",
-      "count": 2,
-      "products": [
-        "model:storage:0x4-pcie3-256gb-nvme-m22280",
-        "model:storage:2-256gb-5-sata3-ssd-256gb-25"
       ]
     },
     {
@@ -5713,6 +5696,24 @@
     },
     {
       "category": "storage",
+      "label": "קבוצת נפח",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "DWPD",
       "count": 2,
       "products": [
@@ -5772,6 +5773,42 @@
       "products": [
         "mpn:accessories:bxatxsbc",
         "mpn:accessories:bxatxsbc2"
+      ]
+    },
+    {
+      "category": "accessories",
+      "label": "גודל כ-",
+      "count": 2,
+      "products": [
+        "mpn:accessories:co9051067ww",
+        "mpn:accessories:co9051068ww"
+      ]
+    },
+    {
+      "category": "accessories",
+      "label": "מספר מאווררים",
+      "count": 2,
+      "products": [
+        "mpn:accessories:co9051067ww",
+        "mpn:accessories:co9051068ww"
+      ]
+    },
+    {
+      "category": "accessories",
+      "label": "מהירות סיבוב",
+      "count": 2,
+      "products": [
+        "mpn:accessories:co9051067ww",
+        "mpn:accessories:co9051068ww"
+      ]
+    },
+    {
+      "category": "accessories",
+      "label": "סוג חיבור",
+      "count": 2,
+      "products": [
+        "mpn:accessories:co9051067ww",
+        "mpn:accessories:co9051068ww"
       ]
     },
     {
@@ -9149,22 +9186,6 @@
     },
     {
       "category": "psu",
-      "label": "מחברי Molex בעלי 4 פינים",
-      "count": 1,
-      "products": [
-        "model:psu:1-3-cybenetics-rm850e-850w-full"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מחברי PCI-E בעלי 8 פינים",
-      "count": 1,
-      "products": [
-        "model:psu:1-3-cybenetics-rm850e-850w-full"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "Spec / Specifications / Supplier configuration",
       "count": 1,
       "products": [
@@ -9596,11 +9617,19 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "הערה",
+      "category": "psu",
+      "label": "מחברי Molex בעלי 4 פינים",
       "count": 1,
       "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280"
+        "model:psu:rm850e-850w-full-black-platinum"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מחברי PCI-E בעלי 8 פינים",
+      "count": 1,
+      "products": [
+        "model:psu:rm850e-850w-full-black-platinum"
       ]
     },
     {
@@ -9937,6 +9966,14 @@
       "count": 1,
       "products": [
         "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "הערה",
+      "count": 1,
+      "products": [
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {

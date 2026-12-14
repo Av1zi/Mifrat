@@ -400,7 +400,7 @@
 "1pc:153879":"model:aio:420mm-9061004-aio-cooler-cpu-cw-h170i-icue-link-liquid-rgb-ww-420mm-black",
 "1pc:153883":"mpn:accessories:cw9061012ww",
 "1pc:154375":"model:storage:2-2000gm-p31-shgp31-2000gb-m2pcie-m22280",
-"1pc:154848":"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
+"1pc:154848":"model:case:ax20-elite-black",
 "1pc:154854":"model:cpu:ryzen57500f-tray",
 "1pc:155069":"model:motherboard:b650m-s2h-microatx",
 "1pc:155070":"model:motherboard:b760-ds3h-atx-2",
@@ -1094,7 +1094,7 @@
 "1pc:188431":"model:case:4000d-frame-mid-tower-white",
 "1pc:188432":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
 "1pc:188433":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
-"1pc:188434":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
+"1pc:188434":"model:psu:rm850e-850w-full-black",
 "1pc:188435":"model:psu:rm1000e-1000w-full-black",
 "1pc:188440":"model:psu:0-5-elite-ice-modular-p1000w-1000w-full-white",
 "1pc:188441":"model:psu:0-5-elite-modular-p1000w-1000w-full-black",
@@ -1184,7 +1184,7 @@
 "1pc:194055":"mpn:gpu:4711377301541",
 "1pc:195912":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "1pc:195913":"model:motherboard:am5-b850-prime-wifi-atx",
-"1pc:195915":"model:motherboard:b850m-k-prime-microatx",
+"1pc:195915":"model:motherboard:am5-b850m-k-prime-microatx",
 "1pc:195916":"manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
 "1pc:195917":"model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
 "1pc:195918":"model:motherboard:am5-b650e-gaming-tuf-wifi-atx",
@@ -1458,7 +1458,7 @@
 "1pc:206389":"model:psu:rm1000e-1000w-full-white",
 "1pc:206390":"manual:psu:1pc-206390-1pc-222424",
 "1pc:206391":"model:aio:240-nautilus-rs-240mm-black-rgb",
-"1pc:206392":"model:aio:360-nautilus-rs-360mm-black-rgb",
+"1pc:206392":"model:aio:360-nautilus-rs-360mm-black",
 "1pc:206393":"model:aio:240-nautilus-rs-240mm-white",
 "1pc:206394":"model:aio:360-nautilus-rs-360mm-white",
 "1pc:206395":"manual:aio:1pc-206395-1pc-222386",
@@ -2236,8 +2236,8 @@
 "1pc:221405":"model:case:c6-wood-black",
 "1pc:221406":"model:case:c6-wood-white",
 "1pc:221407":"manual:aio:1pc-221407-tms-ultra360argb-w",
-"1pc:221408":"model:psu:1-3-cybenetics-rm850e-850w-full",
-"1pc:221409":"model:psu:1-3-9020337-cp-cybenetics-eu-rm1000e-1000w-full",
+"1pc:221408":"model:psu:rm850e-850w-full-black-platinum",
+"1pc:221409":"model:psu:rm1000e-1000w-full-black-platinum",
 "1pc:221410":"model:motherboard:b760m-gkd5-terminator-wifi-microatx",
 "1pc:221411":"model:motherboard:b760bkb-d5-terminator-wifi-miniitx",
 "1pc:221412":"model:motherboard:b850m-esport-wifi6e-microatx",
@@ -2301,11 +2301,11 @@
 "1pc:221513":"model:storage:0-4-sn5100-wd-4000gb-nvme-m22280",
 "1pc:221514":"model:gpu:ai-gddr6-pro-r9700-radeon-32gb",
 "1pc:221515":"model:storage:pm883-960gb-sata-25",
-"1pc:221518":"model:case_fan:9051058-co-expansion-icue-ii-link-pwm-rgb-rx120-white-ww-120mm-rgb-white",
-"1pc:221519":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-black",
-"1pc:221520":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-white",
-"1pc:221521":"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-rgb-black",
-"1pc:221522":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-white-2",
+"1pc:221518":"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-white",
+"1pc:221519":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-black",
+"1pc:221520":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white",
+"1pc:221521":"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-3-rgb-black",
+"1pc:221522":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2",
 "1pc:221523":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-black",
 "1pc:221524":"model:motherboard:aorus-infinity-x870-eatx",
 "1pc:221525":"mpn:gpu:90ga61zz00uanf",
@@ -2360,7 +2360,7 @@
 "1pc:222389":"model:psu:750w-fully-modular-rm750e-rme-series-750w-full-white",
 "1pc:222390":"model:psu:850w-fully-modular-rm850e-rme-series-850w-full-white",
 "1pc:222391":"model:aio:360-nautilus-rs-360mm-black",
-"1pc:222392":"model:aio:360-nautilus-rs-360mm-black-rgb",
+"1pc:222392":"model:aio:360-nautilus-rs-360mm-black",
 "1pc:222395":"model:case_fan:120mm-icue-link-lx120-r-rgb-120mm-rgb-black",
 "1pc:222396":"model:case:6500x-bamboo-chamber-dual-finish-white",
 "1pc:222397":"model:case:2500x-atx-bamboo-chamber-dual-finish-micro",
@@ -2448,7 +2448,7 @@
 "1pc:222840":"model:memory:2-cmp32gx5m2b6400c32-32gb-cl32-rgb-black",
 "1pc:222843":"model:storage:c715-cras-512gb-nvme",
 "1pc:222848":"model:storage:c715-cras-1000gb-nvme",
-"1pc:222849":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"1pc:222849":"model:storage:mz-v9v1t0bw-1000gb",
 "1pc:222852":"model:case:0-0-10236-761345",
 "1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "1pc:222854":"model:case:801",
@@ -2571,8 +2571,8 @@
 "1pc:223646":"model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
 "1pc:223647":"model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black",
 "1pc:223677":"model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1",
-"1pc:223683":"model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-"1pc:223684":"model:psu:1-3-9020329-cp-cx750-eu-750w-white",
+"1pc:223683":"model:psu:cx650-650w-no-white",
+"1pc:223684":"model:psu:cx750-750w-no-white",
 "1pc:223685":"model:aio:360-360-4-core-lcd-masterliquid-tdp-360mm-black",
 "1pc:223686":"model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black",
 "1pc:223688":"model:storage:lnq100x002t-nq100-rnnng-2000gb-sata-25",
@@ -2804,7 +2804,7 @@
 "1pc:96015":"model:case_fan:0-75287-761345-9-f12-120mm-rgb-black",
 "1pc:96016":"model:case_fan:200-a20-chromax-nf-pwm-swap-200mm-black",
 "1pc:96019":"model:cooler_air:bk-black-chromax-cooler-cpu-d15s-d15sch-nh-nh-160mm-140mm-black",
-"1pc:96020":"model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
+"1pc:96020":"model:cooler_air:bk-black-chromax-cooler-cpu-nh-nh-u9s-u9sch-125mm-92mm-black",
 "1pc:96790":"model:memory:3200-8gbx2-cl16-pro-ram-sl-vengeance-16gb-3200mhz-cl16-rgb",
 "1pc:96942":"model:case:2x200mm-nr200p-black",
 "1pc:96943":"model:case:masterbox-nr200",
@@ -2986,7 +2986,7 @@
 "ivory:126567":"model:case_fan:3-3x-fans-led-pwm-rs120-support-120mm-3-rgb-white",
 "ivory:126576":"model:cooler_air:2x120mm-a115-af-dual-elite-fan-to-up-170mm-140mm-black",
 "ivory:126582":"model:aio:240-nautilus-rs-240mm-black-rgb",
-"ivory:126585":"model:aio:360-nautilus-rs-360mm-black-rgb",
+"ivory:126585":"model:aio:360-nautilus-rs-360mm-black",
 "ivory:126588":"model:aio:240-nautilus-rs-240mm-white",
 "ivory:126591":"model:aio:360-nautilus-rs-360mm-white",
 "ivory:127155":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
@@ -3040,7 +3040,7 @@
 "ivory:130797":"model:motherboard:b860-prime-wifi-atx",
 "ivory:130800":"model:cpu:9900x-tray",
 "ivory:130830":"model:gpu:5070-fan-geforce-overclocked-rtx-triple-12gb",
-"ivory:130938":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
+"ivory:130938":"model:psu:rm850e-850w-full-black",
 "ivory:130941":"mpn:memory:ff3d564g5600hc36bdc01",
 "ivory:130944":"model:case:4000d-frame-mid-tower-black",
 "ivory:130947":"model:case:4000d-frame-mid-tower-white",
@@ -3099,7 +3099,7 @@
 "ivory:135093":"model:motherboard:b850m-gaming-max-wifi-microatx",
 "ivory:135096":"model:motherboard:a-b850m-prime-wifi-microatx",
 "ivory:135099":"model:motherboard:a-b850m-csm-prime-microatx",
-"ivory:135102":"model:motherboard:b850m-k-prime-microatx",
+"ivory:135102":"model:motherboard:am5-b850m-k-prime-microatx",
 "ivory:135489":"model:aio:240-freezer-iii-liquid-pro-240mm-black",
 "ivory:135492":"model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black",
 "ivory:135495":"model:aio:liquid-freezer-iii-pro-360-360mm-black",
@@ -3497,7 +3497,7 @@
 "ivory:170248":"mpn:gpu:sb580g12g",
 "ivory:171049":"model:storage:2-480gb-e100-gen4-m-nvme-pcie-ssd-480gb-pciegen4x4-m22280",
 "ivory:171628":"mpn:case_fan:12rslin1w3b",
-"ivory:171700":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"ivory:171700":"model:storage:mz-v9v1t0bw-1000gb",
 "ivory:172309":"model:storage:exceria-g3-2000gb-pciegen40-m22280",
 "ivory:172312":"model:storage:exceria-g4-1000gb-pciegen50-m22280",
 "ivory:172729":"model:storage:exceria-g3-2000gb-pciegen50-m22280",
@@ -3608,15 +3608,50 @@
 "ivory:180022":"model:aio:240-freezer-iii-liquid-pro-240mm-black-2",
 "ivory:180025":"model:case_fan:140-a14-black-chromax-nf-pwm-swap-140mm-1-black-2",
 "ivory:180046":"model:aio:240-240-aqua-elite-v6-240mm-black",
+"ivory:180079":"model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
+"ivory:180082":"model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white",
+"ivory:180085":"model:memory:rgb-vengeance-32gb-6000mhz-cl40-rgb-grey",
+"ivory:180091":"model:memory:2x16gb-32gb-6000mt-cl32-cmk32gx5m2b6000z32-ddr5-s-vengeance-32gb-x2-6000mhz-cl32-grey",
+"ivory:180094":"model:memory:2x16gb-32gb-6000mt-cl32-cmk32gx5m2b6000z32w-ddr5-s-vengeance-32gb-x2-6000mhz-cl32-white",
 "ivory:180121":"model:motherboard:1-2-aorus-elite-ice-rev-wifi7-x870e-atx",
 "ivory:180169":"model:memory:cl40-elite-ted516g4800c4001-16gb-x1-4800mhz-cl40-black",
 "ivory:180253":"model:gpu:32gb-5090-astral-gddr7-geforce-oc-rog-rtx-32gb",
 "ivory:180256":"model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
 "ivory:180560":"model:storage:hdwt720uzsva-s300-2000gb-sata",
+"ivory:180617":"model:psu:cx550-550w-no-white",
+"ivory:180620":"model:psu:cx650-650w-no-white",
+"ivory:180623":"model:psu:cx750-750w-no-white",
+"ivory:180626":"model:psu:rm1000e-1000w-full-white-platinum",
+"ivory:180629":"model:psu:rm1200e-1200w-full-white",
+"ivory:180632":"model:psu:cx550-550w-no-black",
+"ivory:180635":"model:psu:cx650-650w-no-black",
+"ivory:180638":"model:psu:cx750-750w-no-black",
+"ivory:180641":"model:psu:rm850e-850w-full-white",
+"ivory:180644":"model:psu:rm1000e-1000w-full-black-platinum",
+"ivory:180647":"model:psu:rm1200e-1200w-full-black-platinum",
+"ivory:180650":"model:psu:rm850e-850w-full-black-platinum",
 "ivory:180653":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-black",
 "ivory:180656":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-white",
 "ivory:180665":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-black",
 "ivory:180668":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-white",
+"ivory:180755":"model:case_fan:9051075-co-ww-120mm-1-black",
+"ivory:180761":"model:case_fan:9051076-co-ww-1-black",
+"ivory:180770":"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-white",
+"ivory:180773":"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-black",
+"ivory:180776":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-black",
+"ivory:180779":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white",
+"ivory:180782":"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-3-rgb-black",
+"ivory:180785":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2",
+"ivory:180788":"model:case_fan:9051065-co-ww-120mm-3-rgb-black",
+"ivory:180794":"model:case_fan:9051066-co-ww-120mm-3-rgb-white",
+"ivory:180797":"mpn:accessories:co9051067ww",
+"ivory:180800":"mpn:accessories:co9051068ww",
+"ivory:180803":"model:case_fan:9051069-co-ww-120mm-1-rgb-black",
+"ivory:180806":"model:case_fan:9051070-co-ww-120mm-1-rgb-white",
+"ivory:180809":"model:case_fan:9051071-argb-co-ii-rs360-ww-120mm-3-rgb-black",
+"ivory:180812":"model:case_fan:9051072-argb-co-ii-rs360-ww-120mm-3-rgb-white",
+"ivory:180947":"model:case:cx200m-elite-rgb-black",
+"ivory:180950":"model:case:argb-cx600m-wood-black",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
 "ivory:22070":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
 "ivory:22993":"mpn:storage:wd10purz",
@@ -3634,7 +3669,7 @@
 "ivory:36286":"model:case_fan:3-3x120mm-core-icue-node-pack-ql120-rgb-series-triple-120mm-3-rgb-white",
 "ivory:36318":"model:cpu:5600x-tray",
 "ivory:36992":"model:cooler_air:black-chromax-d15s-nh-160mm-140mm-black",
-"ivory:36993":"model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
+"ivory:36993":"model:cooler_air:bk-black-chromax-cooler-cpu-nh-nh-u9s-u9sch-125mm-92mm-black",
 "ivory:37837":"model:storage:870-evo-250gb-sata-25inch",
 "ivory:37838":"model:storage:870-evo-500gb-sata-25inch",
 "ivory:37839":"model:storage:77e1t0b-870-evo-mz-s-s-1000gb-sata-25inch",
@@ -3719,7 +3754,7 @@
 "ivory:82101":"model:case_fan:3-3x120mm-core-elite-icue-included-node-pack-rgb-series-sp120-triple-white-120mm-3-rgb-white",
 "ivory:82182":"model:memory:16-kf436c17bb2ak2-16gb-x2-3600mhz-cl17-rgb-dimm",
 "ivory:82335":"model:storage:wd11purz-1000gb-sata",
-"ivory:82650":"mpn:case:ax20e",
+"ivory:82650":"model:case:ax20-elite-black",
 "ivory:82905":"model:storage:purple-wd-6000gb-sata-35",
 "ivory:83349":"model:memory:64-kf556c40bwak2-64gb-x2-5600mhz-cl40-rgb-white-dimm",
 "ivory:84393":"model:storage:990-pro-4000gb-m2-m22280",
@@ -3778,6 +3813,7 @@
 "ivory:89649":"model:cooler_air:36-co-freezer-159mm-120mm-blacksilver",
 "ivory:89655":"model:cooler_air:36-a-freezer-159mm-120mm-black",
 "ivory:89658":"model:cooler_air:36-a-freezer-159mm-120mm-white",
+"ivory:94155":"model:case:1-ft-performance-white-white",
 "ivory:94179":"model:case:9011257-cc-ww-black",
 "ivory:94182":"model:case:9011258-cc-ww-white",
 "ivory:94188":"model:case:9011260-cc-ww-white",
@@ -3895,7 +3931,7 @@
 "ksp:270194":"model:psu:a650bn-active-mag-pfc-series-650w-no-black",
 "ksp:270322":"model:memory:rgb-trident-z5-48gb-x2-8000mhz-cl40-rgb-white-dimm",
 "ksp:270380":"model:motherboard:b760-creator-proart-atx",
-"ksp:272054":"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
+"ksp:272054":"model:case:ax20-elite-black",
 "ksp:272144":"accessories:ksp:ksp-272144",
 "ksp:273038":"model:case:gr701-hyperion-rog-black",
 "ksp:273082":"model:case:ap201-glass-prime-tempered-black",
@@ -4331,7 +4367,7 @@
 "ksp:392918":"model:case:a23-plus-black",
 "ksp:393703":"model:gpu:dual-o8g-rx7600-v2-8gb",
 "ksp:393712":"model:motherboard:gaming-max-wifi7-x870-atx",
-"ksp:393732":"model:motherboard:b850m-k-prime-microatx",
+"ksp:393732":"model:motherboard:am5-b850m-k-prime-microatx",
 "ksp:393750":"model:motherboard:gaming-plus-tuf-wifi-x670e-atx",
 "ksp:393815":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "ksp:393818":"model:psu:1000w-gaming-tuf-white-1000w-white",
@@ -5168,7 +5204,7 @@
 "plonter:AURA-GL360-V2-WH":"mpn:aio:auragl360v2wh",
 "plonter:AURA-GP550":"mpn:psu:auragp550",
 "plonter:AX1000-ARGB":"mpn:case:ax1000argb",
-"plonter:AX20-Elite":"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
+"plonter:AX20-Elite":"model:case:ax20-elite-black",
 "plonter:AX4U360016G18I-SBKD35Gx2":"sku:memory:ax4u360016g18isbkd35gx2",
 "plonter:AX4U360016G18I-SWHD35Gx2":"sku:memory:ax4u360016g18iswhd35gx2",
 "plonter:AX4U36008G18I-SBKD35Gx2":"mpn:memory:ax4u36008g18isbkd35gx2",
@@ -5654,7 +5690,7 @@
 "plonter:CP-9020293-EU":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "plonter:CP-9020294-EU":"model:psu:rm1000e-1000w-full-white",
 "plonter:CP-9020295-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
-"plonter:CP-9020296-EU":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
+"plonter:CP-9020296-EU":"model:psu:rm850e-850w-full-black",
 "plonter:CP-9020297-EU":"model:psu:rm1000e-1000w-full-black",
 "plonter:CP-9020299-EU":"model:psu:fully-modular-rm850x-shift-850w-full-black",
 "plonter:CP-9020300-EU":"model:psu:fully-modular-rm1000x-shift-1000w-full-black",
@@ -5728,7 +5764,7 @@
 "plonter:CW-9060077-WW":"mpn:aio:cw9060077ww",
 "plonter:CW-9060078-WW":"mpn:aio:cw9060078ww",
 "plonter:CW-9060092-WW":"model:aio:240-nautilus-rs-240mm-black-rgb",
-"plonter:CW-9060093-WW":"model:aio:360-nautilus-rs-360mm-black-rgb",
+"plonter:CW-9060093-WW":"model:aio:360-nautilus-rs-360mm",
 "plonter:CW-9060094-WW":"model:aio:240-nautilus-rs-240mm-white",
 "plonter:CW-9060095-WW":"model:aio:360-nautilus-rs-360mm-white",
 "plonter:CW-9061001-WW":"mpn:aio:cw9061001ww",
@@ -6487,7 +6523,7 @@
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
 "plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
-"plonter:MZ-V9V1T0BW":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "plonter:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
@@ -7600,7 +7636,7 @@
 "tms:90MB1LQ0-M0EAYC":"model:motherboard:a-b850m-csm-prime-microatx",
 "tms:90MB1LS0-M0EAY0":"model:motherboard:b850m-e-gaming-tuf-wifi-microatx",
 "tms:90MB1LT0-M0EAY0":"model:motherboard:b650-e-gaming-tuf-wifi-atx-2",
-"tms:90MB1LV0-M0EAY0":"model:motherboard:b850m-k-prime-microatx",
+"tms:90MB1LV0-M0EAY0":"model:motherboard:am5-b850m-k-prime-microatx",
 "tms:90MB1LY0-M0EAY0":"model:motherboard:gaming-max-wifi7-x870-atx",
 "tms:90MB1LZ0-M0EAY0":"model:motherboard:am5-gaming-max-wifi7-x870-atx",
 "tms:90MB1M00-M0EAY0":"model:motherboard:am5-b650e-gaming-max-wifi-atx",
@@ -7714,7 +7750,7 @@
 "tms:ATOM-V750":"model:psu:active-atom-pfc-series-v750-750w-no-black",
 "tms:AU-500FL":"model:psu:500fl-au-aurum-pfc-xilenser-500w",
 "tms:AX1000ARGBLILE":"model:case:ax1000-lite-black",
-"tms:AX20ELITE":"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
+"tms:AX20ELITE":"model:case:ax20-elite-black",
 "tms:AX61ELITE":"model:case:ax61-ax61elite-elite-black",
 "tms:AX65ARGB":"model:case:ax65-black",
 "tms:AX83RGBELITE":"model:case:ax83-ax83rgbelite-elite-black",
@@ -8157,19 +8193,19 @@
 "tms:CO-9051049-WW":"model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-black",
 "tms:CO-9051050-WW":"model:case_fan:120-icue-link-lx120-r-120mm-3-rgb-black",
 "tms:CO-9051053-WW":"model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-white",
-"tms:CO-9051057-WW":"model:case_fan:icue-ii-link-pwm-rx120-120mm-rgb-black",
-"tms:CO-9051058-WW":"model:case_fan:9051058-co-expansion-icue-ii-link-pwm-rgb-rx120-white-ww-120mm-rgb-white",
-"tms:CO-9051059-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-black",
-"tms:CO-9051060-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-white",
-"tms:CO-9051061-WW":"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-rgb-black",
-"tms:CO-9051062-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-white-2",
+"tms:CO-9051057-WW":"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-black",
+"tms:CO-9051058-WW":"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-white",
+"tms:CO-9051059-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-black",
+"tms:CO-9051060-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white",
+"tms:CO-9051061-WW":"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-3-rgb-black",
+"tms:CO-9051062-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2",
 "tms:CO-9051063-WW":"model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black",
 "tms:CO-9051064-WW":"model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-white",
 "tms:CO-9051065-WW":"mpn:accessories:co9051065ww",
 "tms:CO-9051066-WW":"mpn:accessories:co9051066ww",
 "tms:CO-9051067-WW":"mpn:accessories:co9051067ww",
 "tms:CO-9051068-WW":"mpn:accessories:co9051068ww",
-"tms:CO-9051071-WW":"model:case_fan:frame-ii-pwm-rs360-unified-120mm-rgb-black",
+"tms:CO-9051071-WW":"model:case_fan:9051071-argb-co-ii-rs360-ww-120mm-3-rgb-black",
 "tms:CP-9020087-EU":"mpn:psu:cp9020087eu",
 "tms:CP-9020257-EU":"model:psu:fully-modular-sf1000-sfx-1000w-full",
 "tms:CP-9020265-EU":"model:psu:fully-hx1000i-modular-shift-1000w-full",
@@ -8181,7 +8217,7 @@
 "tms:CP-9020293-EU":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "tms:CP-9020294-EU":"model:psu:rm1000e-1000w-full-white",
 "tms:CP-9020295-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
-"tms:CP-9020296-EU":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
+"tms:CP-9020296-EU":"model:psu:rm850e-850w-full-black",
 "tms:CP-9020297-EU":"model:psu:rm1000e-1000w-full-black",
 "tms:CP-9020298-EU":"model:psu:fully-modular-rm750x-shift-750w-full",
 "tms:CP-9020299-EU":"model:psu:fully-modular-rm850x-shift-850w-full-black",
@@ -8190,13 +8226,13 @@
 "tms:CP-9020307-EU":"model:psu:hx1200i-1200w-full-black",
 "tms:CP-9020309-EU":"manual:psu:1pc-206390-1pc-222424",
 "tms:CP-9020312-EU":"model:psu:1-3-fully-modular-ws3000-3000w-full",
-"tms:CP-9020316-EU":"model:psu:1-atx3-rm1200e-1200w-full",
-"tms:CP-9020328-EU":"model:psu:1-3-9020328-cp-cx650-eu-650w-white",
-"tms:CP-9020329-EU":"model:psu:1-3-9020329-cp-cx750-eu-750w-white",
-"tms:CP-9020336-EU":"model:psu:1-3-cybenetics-rm850e-850w-full",
-"tms:CP-9020337-EU":"model:psu:1-3-9020337-cp-cybenetics-eu-rm1000e-1000w-full",
-"tms:CP-9020338-EU":"model:psu:1-3-cybenetics-rm850e-850w-full-2",
-"tms:CP-9020339-EU":"model:psu:1-atx3-cybenetics-rm1000e-1000w-full",
+"tms:CP-9020316-EU":"model:psu:rm1200e-1200w-full-black-platinum",
+"tms:CP-9020328-EU":"model:psu:cx650-650w-no-white",
+"tms:CP-9020329-EU":"model:psu:cx750-750w-no-white",
+"tms:CP-9020336-EU":"model:psu:rm850e-850w-full-black-platinum",
+"tms:CP-9020337-EU":"model:psu:rm1000e-1000w-full-black-platinum",
+"tms:CP-9020338-EU":"model:psu:rm850e-850w-full-white",
+"tms:CP-9020339-EU":"model:psu:rm1000e-1000w-full-white-platinum",
 "tms:CP2K16G64C32U5B":"model:memory:overclocking-pro-32gb-x2-6400mhz-cl32-black",
 "tms:CP2K32G60C40U5W":"mpn:memory:cp2k32g60c40u5w",
 "tms:CP2K32G64C40U5B":"model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black",
@@ -8229,6 +8265,7 @@
 "tms:CSSD-F2000GBMP700PNH":"model:storage:mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
 "tms:CSSD-F2000GBMP700PRO":"model:storage:air-cooler-mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
 "tms:CSSD-F2000GBMP700PROS":"model:storage:gen5x4-mp700-pro-se-2000gb-pciegen5-m22280",
+"tms:CSSD-F4000GBMP600PLP":"model:storage:lpx-mp600-pro-4000gb-m2pcie-m22280",
 "tms:CSSD-F4000GBMP600PRO":"model:storage:mp600-pcie4-pro-x4-4000gb-m2pcie-m22280",
 "tms:CSSD-F4000GBMP600PXT":"model:storage:mp600-pro-s-series-xt-4000gb-m2pcie-m2",
 "tms:CSSD-F4000GBMP700EHS":"model:storage:elite-gen5x4-mp700-4000gb-m2pcie-m22280",
@@ -8268,9 +8305,9 @@
 "tms:CW-9060078-WW":"model:aio:cooler-cpu-elite-h100i-icue-liquid-240mm-white",
 "tms:CW-9060079-WW":"model:aio:9060079-cooler-cooler-cpu-cw-elite-h150i-icue-liquid-rgb-white-ww-360mm-white",
 "tms:CW-9060088-WW":"model:aio:240-nautilus-rs-240mm-black",
-"tms:CW-9060089-WW":"model:aio:360-nautilus-rs-360mm-black",
+"tms:CW-9060089-WW":"model:aio:360-nautilus-rs-360mm",
 "tms:CW-9060092-WW":"model:aio:240-nautilus-rs-240mm-black-rgb",
-"tms:CW-9060093-WW":"model:aio:360-nautilus-rs-360mm-black-rgb",
+"tms:CW-9060093-WW":"model:aio:360-nautilus-rs-360mm-black",
 "tms:CW-9060094-WW":"model:aio:240-nautilus-rs-240mm-white",
 "tms:CW-9060095-WW":"model:aio:360-nautilus-rs-360mm-white",
 "tms:CW-9061001-WW":"model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm",
@@ -9220,7 +9257,7 @@
 "tms:NH-U12SCH.BK":"model:cooler_air:black-chromax-cooler-cpu-nh-u12s-160mm-120mm-black",
 "tms:NH-U12SREDUX":"model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm-black",
 "tms:NH-U14S":"model:cooler_air:cooler-cpu-nh-u14s-165mm-140mm",
-"tms:NH-U9SCH-BK":"model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black",
+"tms:NH-U9SCH-BK":"model:cooler_air:bk-black-chromax-cooler-cpu-nh-nh-u9s-u9sch-125mm-92mm-black",
 "tms:NL-LC1-24":"model:aio:24-240-lc1-nl-240mm-blackbrown",
 "tms:NL-LC1-36":"model:aio:22-36-5dba-aio-asetek-emma-lc1-nl-v2-360mm-blackbrown",
 "tms:NL-LC1-42":"model:aio:42-420-lc1-nl-420mm-blackbrown",
@@ -9801,8 +9838,8 @@
 "yahav:10388":"model:cpu:225",
 "yahav:10394":"model:gpu:16gb-1xhdmi-3xdp-5080-argb-epic-fan-gddr7-geforce-oc-rgb-rtx-triple-x-16gb",
 "yahav:10396":"model:aio:240-nautilus-rs-240mm-black",
-"yahav:10397":"model:aio:360-nautilus-rs-360mm-black",
-"yahav:10404":"model:aio:360-nautilus-rs-360mm-black-rgb",
+"yahav:10397":"model:aio:360-nautilus-rs-360mm",
+"yahav:10404":"model:aio:360-nautilus-rs-360mm-black",
 "yahav:10405":"model:aio:360-nautilus-rs-360mm-white",
 "yahav:10407":"model:aio:360mm-aio-argb-lum-vortex-360mm-white",
 "yahav:10409":"model:gpu:16g-5070-geforce-oc-rtx-sff-ti-windforce-16gb",
@@ -9844,7 +9881,7 @@
 "yahav:10511":"model:cooler_air:212-hyper-tdp-120mm-black",
 "yahav:10512":"cpu:amd:ryzen-9-9950x3d-tray",
 "yahav:10513":"model:psu:1-1-3-5-active-modular-pfc-rm850x-850w-black",
-"yahav:10514":"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black",
+"yahav:10514":"model:psu:rm850e-850w-full-black",
 "yahav:10515":"model:psu:1-3-fully-modular-rm750e-750w-full-black",
 "yahav:10516":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
 "yahav:10517":"model:cooler_air:212-hyper-pro-120mm",
@@ -10619,7 +10656,7 @@
 "yahav:9106":"model:case:4x120mm-duoface-mid-pro-tower-white",
 "yahav:9116":"model:aio:2400rpm-360-360mm-72cfm-aorus-argb-cooler-ice-ii-lcd-liquid-waterforce-x-360mm",
 "yahav:9117":"model:aio:2400rpm-360-360mm-72cfm-aorus-argb-cooler-ii-lcd-liquid-waterforce-x-360mm",
-"yahav:9118":"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black",
+"yahav:9118":"model:case:ax20-elite-black",
 "yahav:9128":"model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white",
 "yahav:9129":"model:case_fan:3-3x120mm-ar120-digital-led-pack-pwm-rgb-support-120mm-3-rgb",
 "yahav:9130":"model:case_fan:9050169-co-ww-120mm-3-rgb-white",
@@ -12247,11 +12284,11 @@
 "Antec Omni Matrix 360mm ARGB White",
 "aio"
 ],
-"model:aio:360-nautilus-rs-360mm-black":[
-"Corsair Nautilus RS 360mm Black",
+"model:aio:360-nautilus-rs-360mm":[
+"Corsair Nautilus RS CFM 360mm",
 "aio"
 ],
-"model:aio:360-nautilus-rs-360mm-black-rgb":[
+"model:aio:360-nautilus-rs-360mm-black":[
 "Corsair Nautilus RS 360mm ARGB Black",
 "aio"
 ],
@@ -12777,6 +12814,10 @@
 ],
 "model:case:1-ft-performance-black":[
 "Antec Performance FT ARGB Black",
+"case"
+],
+"model:case:1-ft-performance-white-white":[
+"Antec P1FT W Performance FT White",
 "case"
 ],
 "model:case:1-m-performance-black":[
@@ -13659,10 +13700,6 @@
 "ASUS TUF Ultimate Force GT502 White",
 "case"
 ],
-"model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black":[
-"Antec AX20 Elite 4X120MM Fixed Black",
-"case"
-],
 "model:case:4x120mm-ax85-case-fans-gaming-mid-tower-black":[
 "Antec AX85 ARGB 4X120MM Black",
 "case"
@@ -14327,6 +14364,10 @@
 "ASUS GR801 ROG Cronox ARGB White",
 "case"
 ],
+"model:case:argb-cx600m-wood-black":[
+"Antec CX600M Wood ARGB Black",
+"case"
+],
 "model:case:argb-cx800-white":[
 "Antec CX800 ARGB White",
 "case"
@@ -14449,6 +14490,10 @@
 ],
 "model:case:ax1000-lite-black":[
 "Antec AX1000 ARGB Lite Black",
+"case"
+],
+"model:case:ax20-elite-black":[
+"Antec AX20 Elite 4X120MM Fixed Black",
 "case"
 ],
 "model:case:ax26-elite-rgb-black":[
@@ -14797,6 +14842,10 @@
 ],
 "model:case:cx200m-cx200mrgbelitew-elite-black":[
 "Antec CX200M RGB Elite CX200MRGBELITEW White",
+"case"
+],
+"model:case:cx200m-elite-rgb-black":[
+"Antec CX200M RGB Elite Black",
 "case"
 ],
 "model:case:cx300-black":[
@@ -16959,12 +17008,40 @@
 "Corsair LX120-R 120mm PWM RGB x3 White",
 "case_fan"
 ],
-"model:case_fan:9051058-co-expansion-icue-ii-link-pwm-rgb-rx120-white-ww-120mm-rgb-white":[
-"Corsair RX120 II Expansion 120mm PWM ARGB White",
+"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-3-rgb-black":[
+"Corsair RX360 II Unified 120mm PWM ARGB Black (CO-9051061-WW)",
 "case_fan"
 ],
-"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-rgb-black":[
-"Corsair RX360 II Unified 120mm PWM ARGB Black (CO-9051061-WW)",
+"model:case_fan:9051065-co-ww-120mm-3-rgb-black":[
+"Corsair LX360 120mm RGB Black",
+"case_fan"
+],
+"model:case_fan:9051066-co-ww-120mm-3-rgb-white":[
+"Corsair LX360 120mm RGB White",
+"case_fan"
+],
+"model:case_fan:9051069-co-ww-120mm-1-rgb-black":[
+"Corsair RS120 II 120mm PWM ARGB Black",
+"case_fan"
+],
+"model:case_fan:9051070-co-ww-120mm-1-rgb-white":[
+"Corsair RS120 II 120mm PWM ARGB White",
+"case_fan"
+],
+"model:case_fan:9051071-argb-co-ii-rs360-ww-120mm-3-rgb-black":[
+"Corsair RS360 II 120mm PWM ARGB Black",
+"case_fan"
+],
+"model:case_fan:9051072-argb-co-ii-rs360-ww-120mm-3-rgb-white":[
+"Corsair RS360 II 120mm PWM ARGB White",
+"case_fan"
+],
+"model:case_fan:9051075-co-ww-120mm-1-black":[
+"Corsair RS120 II 120mm PWM Black",
+"case_fan"
+],
+"model:case_fan:9051076-co-ww-1-black":[
+"Corsair RS360 II Unified PWM Black",
 "case_fan"
 ],
 "model:case_fan:90mm-case-fan-oem-panasonic-pwm-vapochill-black":[
@@ -17471,20 +17548,16 @@
 "1stPlayer FH7R 120mm PWM ARGB Black",
 "case_fan"
 ],
-"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-black":[
+"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-black":[
 "Corsair RX360 II Unified 120mm PWM ARGB Black (CO-9051059-WW)",
 "case_fan"
 ],
-"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-white":[
+"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white":[
 "Corsair RX360 II Unified 120mm PWM ARGB White (CO-9051060-WW)",
 "case_fan"
 ],
-"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-rgb-white-2":[
+"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2":[
 "Corsair RX360 II Unified 120mm PWM ARGB White (CO-9051062-WW)",
-"case_fan"
-],
-"model:case_fan:frame-ii-pwm-rs360-unified-120mm-rgb-black":[
-"Corsair RS360 II ARGB Unified Frame PWM",
 "case_fan"
 ],
 "model:case_fan:gaming-reverse-tr120-tuf-120mm-rgb-black":[
@@ -17511,16 +17584,20 @@
 "Corsair QX140 140mm PWM RGB White",
 "case_fan"
 ],
-"model:case_fan:icue-ii-link-pwm-rx120-120mm-rgb-black":[
-"Corsair RX120 II 120mm PWM ARGB Black",
-"case_fan"
-],
 "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black":[
 "Corsair RX140 II 140mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-white":[
 "Corsair RX140 II 140mm PWM ARGB White",
+"case_fan"
+],
+"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-black":[
+"Corsair RX120 II 120mm PWM ARGB Black",
+"case_fan"
+],
+"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-white":[
+"Corsair RX120 II Expansion 120mm PWM ARGB White",
 "case_fan"
 ],
 "model:case_fan:icue-link-lx120-pwm-120mm-rgb-white":[
@@ -18491,6 +18568,10 @@
 "Noctua NH-D15S Chromax.black NH-D15SCH-BK Black",
 "cooler_air"
 ],
+"model:cooler_air:bk-black-chromax-cooler-cpu-nh-nh-u9s-u9sch-125mm-92mm-black":[
+"Noctua NH-U9S Chromax.black NH-U9SCH-BK Black",
+"cooler_air"
+],
 "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black":[
 "Noctua NH-D15 Chromax.black NH-D15CH-BK Black",
 "cooler_air"
@@ -18561,10 +18642,6 @@
 ],
 "model:cooler_air:black-chromax-nh-u12a-160mm-120mm-black":[
 "Noctua NH-U12A Chromax.black (NH-U12ACH.BK)",
-"cooler_air"
-],
-"model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black":[
-"Noctua NH-U9S Chromax.black",
 "cooler_air"
 ],
 "model:cooler_air:blizzard-coolermaster-t2-140mm-92mm":[
@@ -21679,6 +21756,14 @@
 "Lexar 16GB DDR5 (1x16GB) 5600MHz CL46 (LD5S16G56C46ST-BGS)",
 "memory"
 ],
+"model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black":[
+"Corsair Vengeance RGB 5600MT DDR5 16GB (1x16GB) 5600MT/s CL40 (CMK16GX5M1D5600C40)",
+"memory"
+],
+"model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white":[
+"Corsair Vengeance RGB 5600MT DDR5 16GB (1x16GB) 5600MT/s CL40 (CMK16GX5M1D5600C40W)",
+"memory"
+],
 "model:memory:16gb-6000mhz-amd-cl38-ddr5-expo-intel-nox-pack-rgb-single-support-xmp-16gb-6000mhz-cl38-rgb-black":[
 "Apacer RGB 16GB DDR5 6000MHz CL38",
 "memory"
@@ -21955,6 +22040,14 @@
 "Klevv 32GB DDR5 (2x16GB) 6000MHz CL28",
 "memory"
 ],
+"model:memory:2x16gb-32gb-6000mt-cl32-cmk32gx5m2b6000z32-ddr5-s-vengeance-32gb-x2-6000mhz-cl32-grey":[
+"Corsair Vengeance 6000MT DDR5 32GB (2x16GB) 6000MT/s CL32 (CMK32GX5M2B6000Z32)",
+"memory"
+],
+"model:memory:2x16gb-32gb-6000mt-cl32-cmk32gx5m2b6000z32w-ddr5-s-vengeance-32gb-x2-6000mhz-cl32-white":[
+"Corsair Vengeance 6000MT DDR5 32GB (2x16GB) 6000MT/s CL32 (CMK32GX5M2B6000Z32W)",
+"memory"
+],
 "model:memory:2x16gb-32gb-6400-cl30-ddr5-expo-gold-neo-royal-trident-z5-32gb-x2-6400mhz-cl30-rgb-gold":[
 "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL30 (6400J3039G16GX2-TR5NG)",
 "memory"
@@ -22040,7 +22133,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black":[
-"Klevv RGB 32GB DDR5 (2x16GB) 6000MT/s CL28",
+"Klevv RGB 32GB DDR5 (2x16GB) 6000MHz CL28",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white":[
@@ -23323,6 +23416,10 @@
 "G.Skill Trident Z5 RGB DDR5 48GB (2x24GB) 8400MHz CL40",
 "memory"
 ],
+"model:memory:rgb-vengeance-32gb-6000mhz-cl40-rgb-grey":[
+"Corsair Vengeance RGB 6000MT DDR5 32GB 6000MT/s CL40",
+"memory"
+],
 "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-grey-dimm":[
 "Corsair Vengeance 32GB DDR5 (2x16GB) 6000MHz CL30",
 "memory"
@@ -23488,7 +23585,7 @@
 "motherboard"
 ],
 "model:motherboard:1851-1xdisplayport-atx-ax-b860m-ddr5-gaming-lga-max-micro-wifi-microatx":[
-"ASUS B860M MAX Gaming AX (B860M-MAX-GAMING-AX)",
+"ASUS B860M MAX Gaming AX",
 "motherboard"
 ],
 "model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-1xtype-atx-c-ddr5-gaming-lga-plus-tuf-wifi-z890-atx":[
@@ -24233,6 +24330,10 @@
 ],
 "model:motherboard:am5-b850m-icraft-wifi-microatx":[
 "Maxsun Icraft B850M WIFI6E",
+"motherboard"
+],
+"model:motherboard:am5-b850m-k-prime-microatx":[
+"ASUS Prime B850M-K",
 "motherboard"
 ],
 "model:motherboard:am5-crosshair-hero-rog-x870e-atx":[
@@ -25092,7 +25193,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-k-prime-microatx":[
-"ASUS Prime B760M-K (90MB1FI0-M0EAY0)",
+"ASUS Prime B760M-K",
 "motherboard"
 ],
 "model:motherboard:b760m-k-prime-microatx-2":[
@@ -25373,10 +25474,6 @@
 ],
 "model:motherboard:b850m-ii-pro-terminator-wifi7-microatx":[
 "Maxsun Terminator B850M PRO II WIFI7",
-"motherboard"
-],
-"model:motherboard:b850m-k-prime-microatx":[
-"ASUS Prime B850M-K",
 "motherboard"
 ],
 "model:motherboard:b850m-nitro-wifi-microatx":[
@@ -26295,10 +26392,6 @@
 "Gigabyte AORUS ELITE P850W 850W 80+ Platinum Modular",
 "psu"
 ],
-"model:psu:1-1-120mm-3-5-850w-atx-cybenetics-fully-gold-modular-pcie-rm850e-rme-series-850w-full-black":[
-"Corsair RM850e 850W ATX 3.1 Gold Modular",
-"psu"
-],
 "model:psu:1-1-12v-1350w-135mm-2x6-3-5-active-atx-dual-hydro-modular-pcie-pfc-platinum-pro-ptm-1350w-black":[
 "FSP Hydro PTM PRO Pcie 1350W 80 PLUS Platinum Black",
 "psu"
@@ -26471,32 +26564,12 @@
 "SilverStone 850W Triton 850Rx Gold ATX 3.1",
 "psu"
 ],
-"model:psu:1-3-9020328-cp-cx650-eu-650w-white":[
-"Corsair CX650 3.1 650W 80 PLUS Gold White",
-"psu"
-],
-"model:psu:1-3-9020329-cp-cx750-eu-750w-white":[
-"Corsair CX750 ATX 3.1 Low Noise 80+ Gold",
-"psu"
-],
-"model:psu:1-3-9020337-cp-cybenetics-eu-rm1000e-1000w-full":[
-"Corsair RM1000E 3.1 1000W 80 PLUS Platinum",
-"psu"
-],
 "model:psu:1-3-ack-750w":[
 "1StPlayer ACK 750W ATX 3.1 80+ Silver",
 "psu"
 ],
 "model:psu:1-3-ack-850w":[
 "1StPlayer ACK 850W ATX 3.1 80+ Silver",
-"psu"
-],
-"model:psu:1-3-cybenetics-rm850e-850w-full":[
-"Corsair RM850E 3.1 850W 80 PLUS Platinum",
-"psu"
-],
-"model:psu:1-3-cybenetics-rm850e-850w-full-2":[
-"Corsair RM850E 3.1 850W 80 PLUS Platinum White",
 "psu"
 ],
 "model:psu:1-3-fully-modular-rm750e-750w-full-black":[
@@ -26577,10 +26650,6 @@
 ],
 "model:psu:1-atx3-csk-pro-850w-semi-black":[
 "Antec CSK Pro 850W ATX3.1 80+ Bronze",
-"psu"
-],
-"model:psu:1-atx3-cybenetics-rm1000e-1000w-full":[
-"Corsair RM1000e 1000W ATX3.1 Cybenetics Platinum",
 "psu"
 ],
 "model:psu:1-atx3-db-zillion-650w":[
@@ -26669,10 +26738,6 @@
 ],
 "model:psu:1-atx3-modular-pg5-v2-850w":[
 "Gigabyte PG5 V2 ATX3.1 850W 80 PLUS Gold",
-"psu"
-],
-"model:psu:1-atx3-rm1200e-1200w-full":[
-"Corsair RM1200E ATX3.1 1200W 80 PLUS Platinum",
 "psu"
 ],
 "model:psu:1-atx3-sfx-zillion-850w":[
@@ -27407,6 +27472,30 @@
 "GAMDIAS Aura GP550 400W Black",
 "psu"
 ],
+"model:psu:cx550-550w-no-black":[
+"Corsair CP 550W 80 PLUS Silver Black",
+"psu"
+],
+"model:psu:cx550-550w-no-white":[
+"Corsair CP 550W 80 PLUS Silver White",
+"psu"
+],
+"model:psu:cx650-650w-no-black":[
+"Corsair CP 650W 80 PLUS Gold Black",
+"psu"
+],
+"model:psu:cx650-650w-no-white":[
+"Corsair CP 650W 80 PLUS Gold White",
+"psu"
+],
+"model:psu:cx750-750w-no-black":[
+"Corsair CP 750W 80 PLUS Gold Black",
+"psu"
+],
+"model:psu:cx750-750w-no-white":[
+"Corsair CP 750W 80 PLUS Gold White",
+"psu"
+],
 "model:psu:da1650-1650w":[
 "SilverStone DA1650 1650W 80 PLUS Gold",
 "psu"
@@ -27531,8 +27620,16 @@
 "Corsair RM1000e 1000W ATX 3.1 Gold Modular",
 "psu"
 ],
+"model:psu:rm1000e-1000w-full-black-platinum":[
+"Corsair CP 1000W 80 PLUS Platinum Black",
+"psu"
+],
 "model:psu:rm1000e-1000w-full-white":[
 "Corsair RM1000e 1000W ATX 3.1 Gold Fully Modular",
+"psu"
+],
+"model:psu:rm1000e-1000w-full-white-platinum":[
+"Corsair CP 1000W 80 PLUS Platinum White",
 "psu"
 ],
 "model:psu:rm1000x-14cm-fan-fully-modular-1000w-full-black":[
@@ -27541,6 +27638,26 @@
 ],
 "model:psu:rm1200e-1200w-full-black":[
 "Corsair RM1200E 1200W 80 PLUS Gold Black",
+"psu"
+],
+"model:psu:rm1200e-1200w-full-black-platinum":[
+"Corsair CP 1200W 80 PLUS Platinum Black",
+"psu"
+],
+"model:psu:rm1200e-1200w-full-white":[
+"Corsair CP 1200W 80 PLUS Platinum White",
+"psu"
+],
+"model:psu:rm850e-850w-full-black":[
+"Corsair RM850e 850W ATX 3.1 Gold Modular",
+"psu"
+],
+"model:psu:rm850e-850w-full-black-platinum":[
+"Corsair CP 850W 80 PLUS Platinum Black",
+"psu"
+],
+"model:psu:rm850e-850w-full-white":[
+"Corsair CP 850W 80 PLUS Platinum White",
 "psu"
 ],
 "model:psu:rm850x-14cm-fan-fully-modular-850w-full-black":[
@@ -27721,10 +27838,6 @@
 ],
 "model:storage:0-4-990-1000gb-pcie4-m22280":[
 "Samsung 1TB NVMe Gen4 M.2-2280",
-"storage"
-],
-"model:storage:0-4-990-1000gb-pciegen40-m22280":[
-"SSD SAMSUNG MZ",
 "storage"
 ],
 "model:storage:0-4-990-evo-1000gb-pcie4-m22280":[
@@ -29051,6 +29164,10 @@
 "Lexar NS100 III 1TB SATA SSD 2.5\"",
 "storage"
 ],
+"model:storage:lpx-mp600-pro-4000gb-m2pcie-m22280":[
+"Corsair SSD 4TB MP600 Pro LPX NVMe PCIex4 M.2",
+"storage"
+],
 "model:storage:lpx-mp600-pro-8000gb-m2pcie-m22280":[
 "Corsair SSD 8TB MP600 PRO LPX NVMe PCIEx4 M.2",
 "storage"
@@ -29077,6 +29194,10 @@
 ],
 "model:storage:mp700-pro-2000gb-nvme-m22280":[
 "Corsair MP700 PRO 2TB NVMe M.2-2280",
+"storage"
+],
+"model:storage:mz-v9v1t0bw-1000gb":[
+"Samsung MZ-V9V1T0BW 1TB M.2-2280 Ssd",
 "storage"
 ],
 "model:storage:n300-pro-14000gb-sata-35":[
@@ -30257,10 +30378,6 @@
 ],
 "mpn:case:ax1000argb":[
 "AX1000 ARGB",
-"case"
-],
-"mpn:case:ax20e":[
-"Antec AX20 Elite Black",
 "case"
 ],
 "mpn:case:ax63woodargb":[
