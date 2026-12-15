@@ -3665,8 +3665,8 @@
 "ivory:180656":"model:aio:360-aio-icue-ii-link-rx-titan-360mm-white",
 "ivory:180665":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-black",
 "ivory:180668":"model:aio:360-aio-icue-ii-lcd-link-rx-titan-360mm-white",
-"ivory:180737":"model:storage:0-4-ps5-verbatim-vi7000-1000gb-nvme-m22280",
-"ivory:180740":"model:storage:0-4-ps5-verbatim-vi7000-2000gb-nvme-m22280",
+"ivory:180737":"model:storage:1tb-49367-vi7000-1000gb-nvme-m22280",
+"ivory:180740":"model:storage:2tb-49368-vi7000-2000gb-nvme-m22280",
 "ivory:180755":"model:case_fan:9051075-co-ww-120mm-1-black",
 "ivory:180761":"model:case_fan:9051076-co-ww-1-black",
 "ivory:180770":"model:case_fan:icue-ii-link-rgb-rx120-120mm-1-rgb-white",
@@ -3685,13 +3685,13 @@
 "ivory:180812":"model:case_fan:9051072-argb-co-ii-rs360-ww-120mm-3-rgb-white",
 "ivory:180947":"model:case:cx200m-elite-rgb-black",
 "ivory:180950":"model:case:argb-cx600m-wood-black",
-"ivory:180953":"model:case:6-cx700-elite-black",
-"ivory:180956":"model:case:6-cx700-elite-white",
+"ivory:180953":"model:case:cx700-elite-rgb-black",
+"ivory:180956":"model:case:cx700-elite-rgb-white",
 "ivory:180959":"model:case:cx700-black",
-"ivory:180962":"model:case:cx700-white",
+"ivory:180962":"model:case:cx700-white-2",
 "ivory:180965":"model:case:5-flux-black",
 "ivory:180968":"model:case:5-flux-white",
-"ivory:181181":"model:memory:2x16gb-6000j3636f16gx2-f5-flare-w-x5-32gb-x2-6000mhz-cl36-white",
+"ivory:181181":"model:memory:6000j3636f16gx2-f5-w-32gb-x2-6000mhz-cl36-white",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
 "ivory:22070":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
 "ivory:22993":"mpn:storage:wd10purz",
@@ -8381,7 +8381,7 @@
 "tms:CX60MARGB":"model:case:cx60m-black",
 "tms:CX700ARGB":"model:case:cx700-black",
 "tms:CX700ARGB-W":"model:case:cx700-white",
-"tms:CX700RGBELITE":"model:case:6-cx700-elite-black",
+"tms:CX700RGBELITE":"model:case:cx700-elite-rgb-black",
 "tms:CX700RGBELITE-W":"mpn:case:cx700rgbelitew",
 "tms:CX705ARGB":"model:case:5x120mm-argb-argb-cx705-fans-included-mid-nx-series-tower-black",
 "tms:CXM2ARGB":"model:case:case-cx-m2-black",
@@ -10761,8 +10761,8 @@
 "yahav:9466":"model:aio:17-2dba-le520-240mm-white",
 "yahav:9474":"model:case:argb-c5-black",
 "yahav:9475":"model:case:7x120mm-argb-argb-c5-constellation-fans-included-mid-series-tower-white-white",
-"yahav:9494":"model:case:6-cx700-elite-black",
-"yahav:9495":"model:case:6-cx700-elite-white",
+"yahav:9494":"model:case:cx700-elite-rgb-black",
+"yahav:9495":"model:case:cx700-elite-rgb-white",
 "yahav:9499":"model:aio:aio-h150i-icue-lcd-link-360mm",
 "yahav:95":"model:cooler_air:d9l-nh",
 "yahav:9503":"model:case:2500x-chamber-dual-mid-tower-black",
@@ -13986,14 +13986,6 @@
 "Antec VCX300 ARGB 5X120MM Black",
 "case"
 ],
-"model:case:6-cx700-elite-black":[
-"Antec NX CX700 RGB Elite Black",
-"case"
-],
-"model:case:6-cx700-elite-white":[
-"Antec NX CX700 RGB Elite White",
-"case"
-],
 "model:case:600-base-case-pure-window-black":[
 "be quiet! BGW21 Black",
 "case"
@@ -14926,8 +14918,20 @@
 "Antec CX700 ARGB Black",
 "case"
 ],
+"model:case:cx700-elite-rgb-black":[
+"Antec NX CX700 RGB Elite Black",
+"case"
+],
+"model:case:cx700-elite-rgb-white":[
+"Antec NX CX700 RGB Elite White",
+"case"
+],
 "model:case:cx700-white":[
-"Antec CX700 ARGB White",
+"Antec CX700 ARGB White (CX700ARGB-W)",
+"case"
+],
+"model:case:cx700-white-2":[
+"Antec CX700 ARGB White (CX700-ARGB-WHITE)",
 "case"
 ],
 "model:case:cx800-black":[
@@ -22366,10 +22370,6 @@
 "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000MHz CL36",
 "memory"
 ],
-"model:memory:2x16gb-6000j3636f16gx2-f5-flare-w-x5-32gb-x2-6000mhz-cl36-white":[
-"G.Skill Flare X5 DDR5 32GB (2x16GB) 6000MHz CL36",
-"memory"
-],
 "model:memory:2x16gb-6000j3636f16gx2-f5-neo-trident-z5-32gb-x2-6000mhz-cl36-rgb-black":[
 "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000MHz CL36 (F5-6000J3636F16GX2)",
 "memory"
@@ -23091,6 +23091,10 @@
 "memory"
 ],
 "model:memory:6000j3636f16gx2-f5-fx5-32gb-x2-6000mhz-cl36-black":[
+"G.Skill Flare X5 DDR5 32GB (2x16GB) 6000MHz CL36",
+"memory"
+],
+"model:memory:6000j3636f16gx2-f5-w-32gb-x2-6000mhz-cl36-white":[
 "G.Skill Flare X5 DDR5 32GB (2x16GB) 6000MHz CL36",
 "memory"
 ],
@@ -28058,14 +28062,6 @@
 "SSD Patriot P400 V4 1TB NVMe M.2 PCIe 4.0",
 "storage"
 ],
-"model:storage:0-4-ps5-verbatim-vi7000-1000gb-nvme-m22280":[
-"PS5 1TB NVMe Gen4 M.2",
-"storage"
-],
-"model:storage:0-4-ps5-verbatim-vi7000-2000gb-nvme-m22280":[
-"PS5 2TB NVMe Gen4 M.2",
-"storage"
-],
 "model:storage:0-4-sn5100-wd-2000gb-pcie4-m2":[
 "WD SN5100 2TB M.2 NVMe Gen 4.0 Blue SSD",
 "storage"
@@ -28292,6 +28288,10 @@
 ],
 "model:storage:1tb-256mb-5400-hdd-sata3-skyhawk-1000gb-sata-35":[
 "Seagate Skyhawk III 256MB 1TB 3.5\" Hdd",
+"storage"
+],
+"model:storage:1tb-49367-vi7000-1000gb-nvme-m22280":[
+"Verbatim PS5 1TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:1tb-7100-gx-nvme-optimus-1000gb-nvme":[
@@ -28780,6 +28780,10 @@
 ],
 "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme":[
 "ADATA XPG Mars PRO Smar-980P-2TCI 2TB NVMe Gen5 Ssd",
+"storage"
+],
+"model:storage:2tb-49368-vi7000-2000gb-nvme-m22280":[
+"Verbatim PS5 2TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:2tb-5100-nvme-optimus-2000gb-nvme":[

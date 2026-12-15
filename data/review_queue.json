@@ -3992,6 +3992,49 @@
     "model_code": "chp-era-era-gold-itx-itx-tg"
   },
   {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:cx700-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:171583",
+        "vendor": "1pc",
+        "vendor_sku": "CX700ARGB-W",
+        "title": "מארז מחשב Antec CX700 ARGB White",
+        "price": 409
+      },
+      {
+        "listing_key": "tms:CX700ARGB-W",
+        "vendor": "tms",
+        "vendor_sku": "CX700ARGB-W",
+        "title": "מארז מחשב Antec CX700 ARGB White",
+        "price": 315
+      }
+    ],
+    "model_code": "cx700",
+    "manufacturer_pn": [
+      "CX700ARGBW"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:cx700-white-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:180962",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-ARGB-WHITE",
+        "title": "מארז מחשב Antec CX700 ARGB בצבע לבן",
+        "price": 345
+      }
+    ],
+    "model_code": "cx700",
+    "manufacturer_pn": []
+  },
+  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:cx800-black",
@@ -13411,6 +13454,98 @@
   {
     "kind": "variant_conflict",
     "category": "case",
+    "product_id": "model:case:cx700-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:171584",
+        "vendor": "1pc",
+        "vendor_sku": "CX700ARGB",
+        "title": "מארז מחשב Antec CX700 ARGB",
+        "price": 321
+      },
+      {
+        "listing_key": "ivory:180959",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-ARGB-BLACK",
+        "title": "מארז מחשב Antec CX700 ARGB בצבע שחור",
+        "price": 345
+      },
+      {
+        "listing_key": "tms:CX700ARGB",
+        "vendor": "tms",
+        "vendor_sku": "CX700ARGB",
+        "title": "מארז מחשב Antec CX700 ARGB",
+        "price": 311
+      }
+    ],
+    "model_code": "argb-cx700",
+    "manufacturer_pn": [
+      "CX700ARGB"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:cx700-elite-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:180953",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-RGB-ELITE",
+        "title": "מארז מחשב Antec CX700 RGB ELITE עם 6 מאווררי RGB בצבע שחור",
+        "price": 330
+      },
+      {
+        "listing_key": "tms:CX700RGBELITE",
+        "vendor": "tms",
+        "vendor_sku": "CX700RGBELITE",
+        "title": "מארז מחשב Antec CX700 RGB Elite",
+        "price": 306
+      },
+      {
+        "listing_key": "yahav:9494",
+        "vendor": "yahav",
+        "vendor_sku": "CX700-RGB-ELITE",
+        "title": "מארז חברת Antec דגם NX Series CX700 RGB ELITE 6X120MM Fixed Mode RGB Mid Tower צבע שחור",
+        "price": 320
+      }
+    ],
+    "model_code": "6x120mm-cx700-elite-fixed-mid-mode-nx-rgb-rgb-series-tower",
+    "manufacturer_pn": [
+      "CX700RGBELITE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:cx700-elite-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:180956",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-RGB-ELITE-WHITE",
+        "title": "מארז מחשב Antec CX700 RGB ELITE עם 6 מאווררי RGB בצבע לבן",
+        "price": 330
+      },
+      {
+        "listing_key": "yahav:9495",
+        "vendor": "yahav",
+        "vendor_sku": "CX700-RGB-ELITE-WHITE",
+        "title": "מארז חברת Antec דגם NX Series CX700 RGB ELITE White 6X120MM Fixed Mode RGB Mid Tower צבע לבן",
+        "price": 345
+      }
+    ],
+    "model_code": "6x120mm-cx700-elite-fixed-mid-mode-nx-rgb-rgb-series-tower-white",
+    "manufacturer_pn": [
+      "CX700RGBELITEWHITE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
     "product_id": "model:case:dynamic-evo-o11-black",
     "vendor": "",
     "offers": [
@@ -13813,72 +13948,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208029",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
-        "price": 216
-      },
-      {
-        "listing_key": "tms:12SLIN1W1B",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
-        "price": 139
-      },
-      {
-        "listing_key": "yahav:10987",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
-        "price": 130
-      }
-    ],
-    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208007",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
-        "price": 419
-      },
-      {
-        "listing_key": "tms:12SLIN1W3B",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
-        "price": 431
-      },
-      {
-        "listing_key": "yahav:10993",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 410
-      }
-    ],
-    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-white",
     "vendor": "",
     "offers": [
@@ -13940,6 +14009,72 @@
     "model_code": "120mm-fan-inf-pack-sl-triple-uni-white-wireless",
     "manufacturer_pn": [
       "12SLIN1W3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208029",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
+        "price": 216
+      },
+      {
+        "listing_key": "tms:12SLIN1W1B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
+        "price": 139
+      },
+      {
+        "listing_key": "yahav:10987",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
+        "price": 130
+      }
+    ],
+    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208007",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
+        "price": 419
+      },
+      {
+        "listing_key": "tms:12SLIN1W3B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
+        "price": 431
+      },
+      {
+        "listing_key": "yahav:10993",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 410
+      }
+    ],
+    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W3B"
     ]
   },
   {
