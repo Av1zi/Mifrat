@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T23:42:50.634952+00:00",
+  "generated_at": "2026-12-15T00:05:22.905413+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1491652,7 +1491652,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "639f76884b832b1cae2b9977ef09bbecc07ef3fa",
+  "source_revision": "7e379903c17e6723319dbfcd8bbc71d2e8ead9fc",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1502559,28 +1502559,8 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-14T22:57:50.729112+00:00",
+      "previous_generated_at": "2026-12-14T23:42:50.634952+00:00",
       "families": [
-        {
-          "category": "accessories",
-          "field": "part_numbers",
-          "applicable": 30,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 33.33
-          }
-        },
         {
           "category": "aio",
           "field": "lighting",
@@ -1502723,40 +1502703,20 @@
         },
         {
           "category": "case_fan",
-          "field": "airflow_cfm",
-          "applicable": 483,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.07
-          }
-        },
-        {
-          "category": "case_fan",
           "field": "color",
           "applicable": 483,
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": 3,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 3,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.28,
-            "new": 6.21,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 6.21,
             "reopened": 2.07,
             "newly_unknown": 0.0
           }
@@ -1502779,46 +1502739,6 @@
             "recurring": 4.14,
             "reopened": 2.07,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case_fan",
-          "field": "noise_db",
-          "applicable": 483,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.07
-          }
-        },
-        {
-          "category": "case_fan",
-          "field": "rpm_min",
-          "applicable": 483,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.07
           }
         },
         {
@@ -1502868,57 +1502788,17 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.88,
-            "new": 4.88,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.88,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "core_clock_mhz",
-          "applicable": 251,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 3.98
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "external_power",
-          "applicable": 251,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 3.98
           }
         },
         {
@@ -1502951,14 +1502831,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.98,
             "new": 0.0,
             "recurring": 3.98,
             "reopened": 0.0,
-            "newly_unknown": 3.98
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1503019,186 +1502899,6 @@
             "recurring": 2.63,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "bluetooth",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "color",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "expansion_slots",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "m2_slots",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "memory_max_gb",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "model",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "pcie_x16_slots",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "storage_interface",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "usb_ports",
-          "applicable": 596,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.68
           }
         },
         {
@@ -1503344,7 +1503044,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 7,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": []
