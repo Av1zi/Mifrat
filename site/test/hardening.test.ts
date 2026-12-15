@@ -618,6 +618,23 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     await expect(resolveProductAlias("a0")).resolves.toBeNull();
   });
 
+  it.each([true, false])(
+    "redirects a reclassified product link with its old category present=%s",
+    async (hasCategory) => {
+      const env = install({
+        hash: "#/p/other/retired?pick=cooler",
+        files: {
+          "/data/site/meta.json": { pid_aliases: { retired: "successor" } },
+          "/data/site/index.json": [["successor", "cpu_cooler"]],
+          ...(hasCategory ? { "/data/site/other.json": [] } : {}),
+        },
+      });
+      const { renderProduct } = await import("../src/views/product");
+      await renderProduct(fakeEl() as unknown as HTMLElement, "en", "ILS", "other", "retired");
+      expect(env.location.hash).toBe("#/p/cpu_cooler/successor?pick=cooler");
+    }
+  );
+
   it("a price-drop signal does not depend on JSON vendor key order when vendors tie", async () => {
     install();
     const { computeSignals } = await import("../src/signals");

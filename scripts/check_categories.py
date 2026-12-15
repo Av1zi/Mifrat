@@ -63,6 +63,8 @@ LISTINGS = [
     ("case_fan", "בקר LED ARGB קטן Cooler Master MFX-ACBN-NNUNN-R1 בצבע שחור", "accessories"),
     # Audit 2026-11-10 I: the category of what the title says the item IS.
     ("cpu cooler", "קירור מים למעבד CoolerMaster ML360 Illusion", "aio"),
+    ("cpu_cooling", "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349", "cooler_air"),
+    ("harddrive", "כונן SSD Corsair MP700 PRO SE 2TB עם קירור אוויר NVMe Gen5x4 M.2", "storage"),
     ("cpu_cooling", "קירור למעבד COOLER MASTER MLW-D36M-A18PA-R1", "aio"),
     ("cpu_cooling", "קירור למעבד COOLER MASTER ELW-D36M-A21DA-R1", "aio"),
     ("case_fans", "ערכת מאווררים Corsair iCUE LINK RX360 II Unified Frame RGB PWM CO-9051059-WW", "case_fan"),

@@ -560,7 +560,9 @@ _HEBREW_BEARING_RE = re.compile(r"מיסב")
 _HEBREW_CASE_FAN_RE = re.compile(r"מארז")
 _HEBREW_CPU_COOLER_RE = re.compile(
     r"(?:מצנן|מקרר|מאו?ו?רר)\s*(?:ל)?מעבד|מאוורר\s*ופתרון\s*קירור|"
-    r"קירור\s*(?:אוויר\s*|אוריר\s*)?(?:ל)?מעבד|מאוורר\s*(?:ל)?(?:מעבד|cpu)|מאוורר\s*cpu",
+    r"קירור\s*(?:אוויר\s*|אוריר\s*)?(?:ל)?מעבד|מאוורר\s*(?:ל)?(?:מעבד|cpu)|מאוורר\s*cpu|"
+    # An air cooler title can put the brand or qualifiers before the CPU.
+    r"^\s*קירור\s+(?:אוויר|אוריר)\b[^,|]*\bלמעבד(?:י|ים)?\b",
     re.I,
 )
 _HEBREW_THERMAL_RE = re.compile(

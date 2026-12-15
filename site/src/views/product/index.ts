@@ -1,4 +1,4 @@
-import { loadCategory, loadMeta, resolveProductAlias } from "../../api";
+import { loadCategory, loadIndex, loadMeta, resolveProductAlias } from "../../api";
 import { regionPrice } from "../../offers";
 import { slotForCategory } from "../../build";
 import { categoryLabel, productMetaDesc, t } from "../../i18n";
@@ -34,33 +34,25 @@ export async function renderProduct(
 ): Promise<void> {
   mount(container, loadingState(lang));
 
-  let products;
-  let noStore: string[];
-  try {
-    const [loaded, meta] = await Promise.all([loadCategory(category), loadMeta().catch(() => null)]);
-    products = loaded;
-    // Vendors with no Eilat branch, named under the Eilat offers table.
-    noStore = Object.entries(meta?.eilat?.vendors ?? {})
-      .filter(([, v]) => v.state === "no_store")
-      .map(([vendor]) => vendor);
-  } catch (err) {
-    mount(container, errorState(lang, err));
-    return;
-  }
-
+  const [loaded, siteMeta] = await Promise.allSettled([loadCategory(category), loadMeta()]);
+  const products = loaded.status === "fulfilled" ? loaded.value : [];
   const product = products.find((p) => p.id === productId);
   if (!product) {
-    // A retired pid (§3.6): the catalog rework moved this product's listings
-    // under a new id, and a bookmark still points at the old one. Follow the
-    // alias instead of declaring the product gone.
+    // Reclassified products may live in a different category file.
     const successor = await resolveProductAlias(productId);
     if (successor) {
-      const moved = products.find((p) => p.id === successor);
-      if (moved) {
+      const destination = products.some((p) => p.id === successor)
+        ? category
+        : (await loadIndex().catch(() => [])).find(([id]) => id === successor)?.[1];
+      if (destination) {
         const pick = new URLSearchParams(location.hash.split("?")[1]).get("pick");
-        navigate(productHash(category, successor) + (pick ? "?pick=" + encodeURIComponent(pick) : ""));
+        navigate(productHash(destination, successor) + (pick ? "?pick=" + encodeURIComponent(pick) : ""));
         return;
       }
+    }
+    if (loaded.status === "rejected") {
+      mount(container, errorState(lang, loaded.reason));
+      return;
     }
     mount(
       container,
@@ -76,6 +68,11 @@ export async function renderProduct(
     return;
   }
 
+  // Vendors with no Eilat branch, named under the Eilat offers table.
+  const vendors = siteMeta.status === "fulfilled" ? siteMeta.value.eilat?.vendors : undefined;
+  const noStore = Object.entries(vendors ?? {})
+    .filter(([, v]) => v.state === "no_store")
+    .map(([vendor]) => vendor);
   const name = displayName(product);
   const region = getRegion();
   const bestPrice = regionPrice(product, region);
