@@ -31,9 +31,11 @@ from __future__ import annotations
 import json
 import re
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
 
+from ...identity import part_number_key
 from .. import schema
 from ..merge import (TIER_OVERRIDE, TIER_REFERENCE, TIER_REFERENCE_FUZZY, Fact,
                      add_fact)
@@ -44,6 +46,7 @@ SOURCE_OVERRIDE = "override:file"
 
 ROOT = Path(__file__).resolve().parent.parent.parent.parent
 OVERRIDES_PATH = ROOT / "data" / "specs" / "overrides.json"
+RETENTION_PATH = ROOT / "data" / "matching" / "ledger_retention.json"
 
 # Fuzzy threshold per category (matches today's tuned values in matching.py).
 THRESHOLD = {
@@ -444,6 +447,23 @@ class OverrideRoute(NamedTuple):
     entry: dict
 
 
+@lru_cache(maxsize=1)
+def load_ledger_retention(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return {}
+
+
+def _matches_return_anchor(product: dict, review: dict) -> bool:
+    part = part_number_key(review["part_number"])
+    return bool(part and product.get("category") == review["category"] and any(
+        offer.get("listing_key") == review["listing_key"]
+        and part_number_key(offer.get("mpn") or offer.get("vendor_sku")) == part
+        for offer in product.get("offers") or []
+    ))
+
+
 def override_routes(product: dict, *, overrides: dict | None = None,
                     aliases: dict | None = None):
     """Yield ledger entries in build precedence, including entries it shadows."""
@@ -452,18 +472,25 @@ def override_routes(product: dict, *, overrides: dict | None = None,
     overrides = load_overrides() if overrides is None else overrides
     pid = str(product.get("product_id") or "")
     category = product.get("category")
+    retained = load_ledger_retention(RETENTION_PATH).get("overrides", {})
+    returning = {key for key, review in retained.items() if _matches_return_anchor(product, review)}
     yielded = set()
     exact = overrides.get(pid)
-    if isinstance(exact, dict):
+    if isinstance(exact, dict) and (pid not in retained or pid in returning):
         yielded.add(pid)
         yield OverrideRoute(pid, "exact", exact)
     olds = (store._alias_sources().get(pid, ()) if aliases is None else
             sorted(str(old) for old in aliases if store._resolve(str(old), aliases) == pid))
     for old in olds:
         entry = overrides.get(old)
-        if old not in yielded and isinstance(entry, dict):
+        if (old not in yielded and isinstance(entry, dict)
+                and (old not in retained or old in returning)):
             yielded.add(old)
             yield OverrideRoute(old, "alias", entry)
+    for key in sorted(returning - yielded):
+        if isinstance(entry := overrides.get(key), dict):
+            yielded.add(key)
+            yield OverrideRoute(key, "listing_anchor", entry)
     if not category:
         return
     raws: dict[str, None] = {}
@@ -484,7 +511,7 @@ def override_routes(product: dict, *, overrides: dict | None = None,
         for prefix in ("mpn", "sku"):
             candidate = f"{prefix}:{category}:{key}"
             entry = overrides.get(candidate)
-            if candidate not in yielded and isinstance(entry, dict):
+            if candidate not in yielded and candidate not in retained and isinstance(entry, dict):
                 yielded.add(candidate)
                 yield OverrideRoute(candidate, "part_number", entry)
 

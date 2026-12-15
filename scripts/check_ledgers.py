@@ -1,9 +1,9 @@
 """Ledgers point at live data (audit 2026-11-10 L).
 
-Every hand-kept ledger entry should point at something that exists now and
-changes the output. A ledger is human-edited and a listing absent for 14
-days can come back, so nothing here prunes. Verified temporary absences and
-expired snapshots of paused vendors are reported separately from orphaned data:
+Human decisions should affect current data or have evidence explaining why
+they are retained. A listing absent for 14 days can come back, so nothing here
+prunes. Verified absences, reviewed retentions and expired snapshots of
+paused vendors have their own diagnostics:
 
     hard    a spec override that no product reaches (exact pid, a pid alias,
             or the `mpn:`/`sku:` part-number fallback of
@@ -11,8 +11,7 @@ expired snapshots of paused vendors are reported separately from orphaned data:
     warn    an override reached only through an alias or that fallback (it
             applies; rekey it to the live pid when convenient)
     budget  curated manual products none of whose listings is in the
-            catalog, blocked pairs naming a key absent from the catalog and
-            recent snapshots with a confirmed gone lifecycle state,
+            catalog, blocked pairs with unreviewed gone endpoints,
             `qa_dismissed` keys whose case is gone (after following
             pid aliases), image blocklist entries
             that match no listing image, cover files no listing uses
@@ -30,6 +29,7 @@ import subprocess
 import sys
 from collections import Counter
 from datetime import datetime, timedelta
+from functools import lru_cache
 from itertools import chain
 from pathlib import Path
 from typing import NamedTuple
@@ -52,6 +52,8 @@ from scraper.specs.resolvers import reference  # noqa: E402
 MATCHING = ROOT / "data" / "matching"
 IMAGES = ROOT / "data" / "images"
 RAW = ROOT / "data" / "raw"
+RETAINED_PAIRS = "Blocked pairs retained for gone listings"
+RETAINED_OVERRIDE = "retained for a confirmed-gone listing"
 
 # Counts at the 2026-11-11 baseline plus headroom; raise them only with a
 # decisions.md line saying why the entries are kept.
@@ -77,6 +79,22 @@ def _read(path: Path, default):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return default
+
+
+def replay_cases(report: dict, catalog: dict, catalog_path: Path) -> tuple[list[dict] | None, str | None]:
+    """Return uncapped cases bound to the exact catalog bytes used to build them."""
+    if not qa_reporting.artifact_matches(report, catalog):
+        return None, "same-run replay missing or build revision/clock does not match"
+    audit = report.get("override_audit")
+    cases = report["qa"].get("cases")
+    if not isinstance(audit, dict) or not isinstance(cases, list):
+        return None, "uncapped same-run cases or catalog fingerprint unavailable"
+    try:
+        if audit.get("catalog_sha256") != qa_reporting._file_hash(catalog_path):
+            return None, "catalog bytes differ from the replay output"
+    except OSError:
+        return None, "catalog fingerprint could not be checked"
+    return cases, None
 
 
 def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
@@ -106,6 +124,7 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
                 for key in sorted(shadowed.keys() - reached.keys()))
     anchors = _read(reference.OVERRIDES_PATH, {}).get("listing_keys", {})
     unreached = sorted(overrides.keys() - reached.keys() - shadowed.keys())
+    retained = _retained_overrides(catalog, anchors, set(unreached))
     paused_keys = paused.keys if paused else set()
     held = {key for key in unreached if anchors.get(key) and paused_keys.issuperset(anchors[key])}
     missing = _temporarily_missing_entries(catalog,
@@ -116,6 +135,8 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
             warn.append(f"override {key} retained for a paused source ({', '.join(anchors[key])})")
         elif key in missing:
             warn.append(f"override {key} retained for a temporarily missing listing ({', '.join(missing[key])})")
+        elif key in retained:
+            warn.append(f"override {key} {RETAINED_OVERRIDE} ({retained[key]})")
         else:
             hard.append(f"override {key} reaches no product")
     return hard, warn
@@ -212,8 +233,88 @@ def self_test() -> int:
     fails += _self_test_paused()
     fails += _self_test_missing_override()
     fails += _self_test_field_effects()
+    fails += _self_test_replay_cases()
+    fails += _self_test_retention()
     print("[check-ledgers] self-test %s" % ("passed" if not fails else "FAILED"))
     return 1 if fails else 0
+
+
+def _self_test_replay_cases() -> int:
+    import hashlib
+    import tempfile
+
+    catalog = {"generated_at": "2026-12-15T00:00:00+00:00", "source_revision": "fixture"}
+    cases = [{"kind": "variant_conflict", "product_id": "model:fan:fixture"}]
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "catalog.json"
+        original = json.dumps(catalog).encode()
+        path.write_bytes(original)
+        report = {**catalog, "schema": qa_reporting.VERSION, "qa": {"cases": cases},
+                  "override_audit": {"catalog_sha256": hashlib.sha256(original).hexdigest()}}
+        complete = replay_cases(report, catalog, path)
+        public_sample = replay_cases(report["qa"], catalog, path)
+        path.write_bytes(original + b"\n")
+        altered = replay_cases(report, catalog, path)
+    ok = complete == (cases, None) and public_sample[0] is None and altered[0] is None
+    print(f"  [{'ok' if ok else 'FAIL'}] archival uses uncapped cases from the exact catalog")
+    return int(not ok)
+
+
+def _self_test_retention() -> int:
+    import tempfile
+    from dataclasses import replace
+    from unittest.mock import patch
+
+    before = "2026-11-18T02:00:00+00:00"
+    reviewed = "2026-11-20T04:00:00+00:00"
+    after = "2026-11-21T03:00:00+00:00"
+    listing, partner = "ivory:100", "ivory:101"
+    pair = [listing, partner]
+    key = "model:storage:previous"
+    review = {"category": "storage", "listing_key": listing,
+              "part_number": "FIXTURE-123", "reviewed_at": reviewed}
+    pair_review = {"pair": pair, "gone_keys": [listing], "reviewed_at": reviewed}
+    retention = {"overrides": {key: review}, "blocked_pairs": [pair_review]}
+    product = {"category": "storage", "product_id": "model:storage:current",
+               "offers": [{"listing_key": listing, "mpn": "FIXTURE-123"}]}
+    overrides = {key: {"form_factor": "3.5\""}}
+    at = datetime.fromisoformat(reviewed)
+    with (tempfile.TemporaryDirectory() as tmp,
+          patch.dict(VENDORS, ivory=replace(VENDORS["ivory"], min_rows=1)),
+          patch.object(reference, "load_ledger_retention", return_value=retention)):
+        raw = Path(tmp)
+        for day in ("2026-11-16", "2026-11-18", "2026-11-20", "2026-11-21"):
+            folder = raw / day
+            folder.mkdir()
+            keys = range(100 if day in {"2026-11-16", "2026-11-21"} else 101, 110)
+            rows = [{"vendor_id": "ivory", "vendor_sku": "FIXTURE-123" if item == 100 else str(item),
+                     "url": f"https://example.test/catalog.php?id={item}",
+                     "scraped_at": f"{day}T01:00:00+00:00"} for item in keys]
+            (folder / "ivory.jsonl").write_text(
+                "\n".join(json.dumps(row) for row in rows), encoding="utf-8")
+        with patch(f"{__name__}.RAW", raw):
+            retained = _retained_overrides({"generated_at": reviewed, "source_listing_keys": []},
+                                           {key: [listing]}, {key})
+            returned = _retained_overrides({"generated_at": after, "source_listing_keys": []},
+                                           {key: [listing]}, {key})
+        pending, kept = _blocked_pair_findings([pair], [pair_review], {listing}, raw, at)
+        missing_proof, _ = _blocked_pair_findings(
+            [pair], [dict(pair_review, reviewed_at=before)], {listing}, raw, at)
+        changed_endpoints, _ = _blocked_pair_findings(
+            [pair], [pair_review], {listing, partner}, raw, at)
+        routes = list(reference.override_routes(product, overrides=overrides, aliases={}))
+        reused = list(reference.override_routes(
+            dict(product, product_id=key, offers=[{"listing_key": listing, "mpn": "OTHER"}]),
+            overrides=overrides, aliases={}))
+        sibling = list(reference.override_routes(
+            dict(product, offers=[{"listing_key": partner, "mpn": "FIXTURE-123"}]),
+            overrides=overrides, aliases={key: product["product_id"]}))
+    ok = (retained == {key: listing} and not returned and not pending and len(kept) == 1
+          and missing_proof == changed_endpoints == kept
+          and routes == [reference.OverrideRoute(key, "listing_anchor", overrides[key])]
+          and not reused and not sibling)
+    print(f"  [{'ok' if ok else 'FAIL'}] reviewed absence, expired scope and exact returning override anchor")
+    return int(not ok)
 
 
 def _self_test_field_effects() -> int:
@@ -470,11 +571,7 @@ def _temporarily_missing_entries(catalog: dict, anchors: dict[str, list[str]], r
     candidates = {key: keys for key, keys in anchors.items() if seen.isdisjoint(keys)}
     if not candidates:
         return {}
-    crawls = load_crawls(raw, at, WINDOW_DAYS)
-    vendor_ids = {key.split(":", 1)[0] for keys in candidates.values() for key in keys}
-    vendors = {VENDOR_OF_ID.get(vendor, vendor) for vendor in vendor_ids}
-    states = replay({vendor: crawls[vendor] for vendor in vendors if vendor in crawls},
-                    {}, None, set()).listings
+    states, _ = _listing_evidence(raw, at)
     cutoff = scrape_night(at) - timedelta(days=ABSENT_DAYS)
     missing = {}
     for key, keys in candidates.items():
@@ -497,12 +594,70 @@ def _gone_blocked_keys(absent: set[str], raw: Path, at: datetime | None) -> set[
     """Find expired keys the vendor lifecycle also confirms are gone."""
     if not absent or at is None:
         return set()
-    crawls = load_crawls(raw, at, WINDOW_DAYS)
+    states, crawls = _listing_evidence(raw, at)
     candidates = absent - _seen_recently(absent, crawls, at)
-    if not candidates:
-        return set()
-    states = replay(crawls, {}, None, set()).listings
     return {key for key in candidates if key in states and states[key].state == "gone"}
+
+
+@lru_cache(maxsize=4)
+def _listing_evidence(raw: Path, at: datetime):
+    crawls = load_crawls(raw, at, WINDOW_DAYS)
+    return replay(crawls, {}, None, set()).listings, crawls
+
+
+def _review_clock(value: str | None, at: datetime | None) -> datetime | None:
+    reviewed_at = _catalog_clock({"generated_at": value})
+    return reviewed_at if at and reviewed_at and reviewed_at <= at else None
+
+
+def _retained_overrides(catalog: dict, anchors: dict, unreached: set[str]) -> dict[str, str]:
+    reviews = reference.load_ledger_retention(reference.RETENTION_PATH).get("overrides", {})
+    source_keys = catalog.get("source_listing_keys")
+    at = _catalog_clock(catalog)
+    if not at or not (unreached & reviews.keys()) or not isinstance(source_keys, list):
+        return {}
+    seen = set(source_keys) | {row.get("listing_key") for row in catalog.get("listings") or []}
+    current, _ = _listing_evidence(RAW, at)
+    retained = {}
+    for key in unreached & reviews.keys():
+        review = reviews[key]
+        listing_key = review["listing_key"]
+        reviewed_at = _review_clock(review["reviewed_at"], at)
+        if not reviewed_at or listing_key in seen or set(anchors.get(key, [])) != {listing_key}:
+            continue
+        if listing_key in current and current[listing_key].state == "active":
+            continue
+        historical, crawls = _listing_evidence(RAW, reviewed_at)
+        state = historical.get(listing_key)
+        if not state or state.state != "gone":
+            continue
+        last_row = next((crawl.items[listing_key] for crawl in reversed(crawls[state.vendor])
+                         if listing_key in crawl.items), None)
+        expected = reference.part_number_key(review["part_number"])
+        if last_row and expected and reference.part_number_key(last_row.sku) == expected:
+            retained[key] = listing_key
+    return retained
+
+
+def _blocked_pair_findings(pairs: list, reviews: list, dead: set[str], raw: Path,
+                           at: datetime | None) -> tuple[list[str], list[str]]:
+    """Keep the budget for gone endpoints without a verified retention review."""
+    by_pair = {frozenset(review["pair"]): review for review in reviews}
+    unreviewed, retained = [], []
+    for pair in pairs:
+        gone = dead.intersection(pair)
+        if not gone:
+            continue
+        label = " / ".join(pair)
+        review = by_pair.get(frozenset(pair), {})
+        reviewed_at = _review_clock(review.get("reviewed_at"), at)
+        if reviewed_at and gone.issubset(review.get("gone_keys", [])):
+            states, _ = _listing_evidence(raw, reviewed_at)
+            if all(key in states and states[key].state == "gone" for key in gone):
+                retained.append(label)
+                continue
+        unreviewed.append(label)
+    return unreviewed, retained
 
 
 def stale_dismissals(ledger: dict, cases: list[dict], aliases: dict | None) -> list[str]:
@@ -531,13 +686,15 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
 
     out["manual products with no live listing"] = _unmatched_manual_products(
         catalog, manual.get("products") or [], listing_keys | paused.keys)
-    absent = {k for pair in manual.get("blocked_pairs") or [] for k in pair
-              if k not in listing_keys}
-    dead = _gone_blocked_keys(absent, RAW, _catalog_clock(catalog))
-    out["blocked pairs naming a gone key"] = [
-        " / ".join(pair) for pair in manual.get("blocked_pairs") or []
-        if any(k in dead for k in pair)
-    ]
+    observed = listing_keys | paused.keys | set(catalog.get("source_listing_keys") or [])
+    pairs = manual.get("blocked_pairs") or []
+    absent = {k for pair in pairs for k in pair
+              if k not in observed}
+    at = _catalog_clock(catalog)
+    dead = _gone_blocked_keys(absent, RAW, at)
+    reviews = reference.load_ledger_retention(reference.RETENTION_PATH).get("blocked_pairs", [])
+    out["blocked pairs naming a gone key"], out[RETAINED_PAIRS] = _blocked_pair_findings(
+        pairs, reviews, dead, RAW, at)
 
     if qa is None:
         qa = _read(ROOT / "data" / "site" / "qa.json", {})
@@ -656,6 +813,7 @@ def main() -> int:
         reasons["Unreachable overrides"] = len(hard)
         reasons["Overrides deferred for a paused source"] = sum("retained for a paused source" in w for w in warn)
         reasons["Overrides deferred for a temporarily missing listing"] = sum("temporarily missing listing" in w for w in warn)
+        reasons["Overrides retained for confirmed-gone listings"] = sum(RETAINED_OVERRIDE in w for w in warn)
         for evidence in effects.values():
             if evidence["shadowed"]:
                 reasons["Shadowed override routes"] = (reasons.get("Shadowed override routes") or 0) + len(evidence["shadowed"])
@@ -675,11 +833,12 @@ def main() -> int:
             hard.extend(check_override_diff(json.loads(base), _read(reference.OVERRIDES_PATH, {}), effects))
         except (OSError, ValueError, subprocess.CalledProcessError):
             hard.append("override diff unverified: baseline revision or its ledger could not be read")
-    full_cases = (replay["qa"].get("cases") if qa_reporting.artifact_matches(replay, catalog) else None)
-    if not isinstance(full_cases, list):
-        hard.append("QA dismissal reach unverified: uncapped same-run cases unavailable")
+    full_cases, case_error = replay_cases(replay, catalog, path)
+    if case_error:
+        hard.append(f"QA dismissal reach unverified: {case_error}")
     for line in warn:
-        print("  [warn] " + line)
+        level = "info" if RETAINED_OVERRIDE in line else "warn"
+        print(f"  [{level}] {line}")
     if paused.keys:
         print(f"  [info] last expired snapshot of paused sources: {len(paused.keys)} listings; "
               "matching manual groups and covers retained")
@@ -687,11 +846,17 @@ def main() -> int:
     detail_diagnostics = {}
     for label, items in check_budgets(catalog, paused, qa={"cases": full_cases or []},
                                       detail_diagnostics=detail_diagnostics).items():
-        if label == "qa_dismissed keys with no case" and not isinstance(full_cases, list):
+        if label == "qa_dismissed keys with no case" and full_cases is None:
             reasons[label] = None
             print(f"  {label:42} unverified (budget {BUDGETS[label]})")
             continue
         reasons[label] = len(items)
+        if label == RETAINED_PAIRS:
+            print("  %-42s %4d (reviewed retention)" % (label, len(items)))
+            if args.verbose:
+                for item in items:
+                    print("      " + item)
+            continue
         budget = BUDGETS[label]
         print("  %-42s %4d (budget %d)" % (label, len(items), budget))
         if args.verbose or len(items) > budget:

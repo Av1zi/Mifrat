@@ -184,11 +184,23 @@ The workbench records current listing keys when saving an override so the
 checker can verify a temporary absence if the product later disappears.
 New dismissals require a case that still exists in the workbench.
 
+For owner-reviewed decisions that should keep working when a gone listing
+returns, record the exact decision and review time in
+`data/matching/ledger_retention.json`. The checker replays the saved snapshots at
+that time and requires a confirmed gone state. A retained blocked pair stays in
+the matching ledger. Only the reviewed gone endpoints are outside the existing
+budget. A retained override stays in the overrides ledger and follows its
+returning listing across product IDs when the category and part number agree.
+If the listing reappears in the crawl but fails to reach its correction, the
+checker reports it again.
+
 For historical QA dismissals whose cases no longer exist, the ledger is
 human-owned: obtain owner approval before cleanup. Normalize first, then
 preview `python scripts/clean_qa_dismissals.py`. With approval, apply using
-`--apply --archive <new-json-path>`; the archive is written before any
-decision is removed. Current cases (including dismissed ones), pid aliases,
+`--apply --archive <new-json-path>` and use repeatable `--key` for a reviewed
+subset. The tool requires the uncapped replay for the exact catalog and checks
+that its inputs still match before taking an archive. It saves the archive
+before replacing the ledger. Current cases (including dismissed ones), pid aliases,
 fuzzy decisions and inactive entries are preserved. Re-run normalize and
 `scripts/check_ledgers.py` afterwards. Never bulk-dismiss current cases to
 clear an operations warning.

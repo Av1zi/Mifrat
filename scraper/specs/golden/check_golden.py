@@ -25,11 +25,13 @@ is:
 
 1. the fixture's own `product_id`, if it is in the catalog — and then ONLY it,
    because a live product whose values changed is a regression, not churn;
-2. otherwise `anchors.ids`;
-3. otherwise products owning an `anchors.listing_keys` entry;
-4. otherwise products whose `specs.part_numbers` match an anchor / an
+2. otherwise a reviewed successor in `anchors.ids` that the catalog aliases
+   to and all surviving listing anchors agree on, with a part number asserted;
+3. otherwise `anchors.ids`;
+4. otherwise products owning an `anchors.listing_keys` entry;
+5. otherwise products whose `specs.part_numbers` match an anchor / an
    `expect.part_numbers` entry (same category);
-5. otherwise products matching `anchors.manufacturer` + `anchors.models`
+6. otherwise products matching `anchors.manufacturer` + `anchors.models`
    (same category).
 
 `expect.part_numbers` is a CONTAINMENT assertion, never equality: a product may
@@ -38,7 +40,8 @@ alias is not a regression.
 
 Exit codes
 ----------
-0  every case resolved by its own product id and every assertion held.
+0  every case resolved by its own product id or a reviewed successor,
+   and every assertion held.
 2  no wrong value anywhere, but identity churn was visible: a case resolved
    through an anchor, or a case has no product at all (within the missing
    budget). The catalog still publishes; the workflow turns this into a
@@ -129,10 +132,11 @@ class Indexes:
     by_listing: dict[str, list[dict]] = field(default_factory=dict)
     by_part: dict[tuple[str, str], list[dict]] = field(default_factory=dict)
     by_model: dict[tuple[str, str, str], list[dict]] = field(default_factory=dict)
+    aliases: dict[str, str] = field(default_factory=dict)
 
 
 def build_indexes(catalog: dict) -> Indexes:
-    indexes = Indexes()
+    indexes = Indexes(aliases=catalog.get("pid_aliases") or {})
     for product in catalog.get("products") or []:
         product_id = str(product.get("product_id") or "")
         if not product_id:
@@ -172,15 +176,16 @@ def _dedupe(products: list[dict]) -> list[dict]:
 
 
 def resolve_case(case: dict, indexes: Indexes) -> tuple[list[dict], str]:
-    """Return (candidates, mode) where mode is "primary" or "anchors"."""
-    primary = indexes.by_id.get(str(case.get("product_id") or ""))
+    """Resolve a live id, reviewed successor, or fallback anchors in order."""
+    primary_id = str(case.get("product_id") or "")
+    primary = indexes.by_id.get(primary_id)
     if primary is not None:
         return [primary], "primary"
 
     anchors = case.get("anchors") or {}
     category = str(case.get("category") or "")
 
-    # Levels 2-5, most specific first, and the FIRST one that finds anything
+    # Fallback levels, most specific first, and the FIRST one that finds anything
     # wins (the "otherwise" in the module docstring). Pooling them let the
     # loosest level, manufacturer + model name, pull in the sibling colour or
     # size of the same model (Flare X5 black + white, Vi550 2TB + 512GB,
@@ -214,6 +219,13 @@ def resolve_case(case: dict, indexes: Indexes) -> tuple[list[dict], str]:
                 found.extend(indexes.by_model.get(
                     (category, part_key(manufacturer), part_key(model)), []))
         return found
+
+    successor_id = indexes.aliases.get(primary_id)
+    successor = indexes.by_id.get(successor_id or "")
+    if (successor is not None and successor_id in (anchors.get("ids") or [])
+            and part_key_set((case.get("expect") or {}).get("part_numbers"))
+            and _dedupe(by_listings()) == [successor]):
+        return [successor], "reviewed_successor"
 
     for level in (by_ids, by_listings, by_parts, by_models):
         found = _dedupe(level())
@@ -490,7 +502,7 @@ def check(
 
         result.checked += count_assertions(case, have_reference)
 
-        if mode == "primary":
+        if mode in {"primary", "reviewed_successor"}:
             problems = evaluate(case, candidates[0], have_reference)
             if problems:
                 result.failures.extend(problems)
@@ -769,7 +781,12 @@ def update_anchors(
 
     for case in fixtures.get("cases") or []:
         label = _case_label(case)
-        candidates, _mode = resolve_case(case, indexes)
+        candidates, mode = resolve_case(case, indexes)
+        if mode == "reviewed_successor":
+            # Its stable fixture already accepts this exact identity. Rewriting
+            # the primary whenever an offer returns would just flip it back.
+            untouched += 1
+            continue
         if len(candidates) != 1:
             print(
                 f"[golden] {label}: left untouched "

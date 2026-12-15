@@ -590,7 +590,8 @@ _HEBREW_ACCESSORY_LEAD = (
 _HEBREW_COOLER_ACCESSORY_RE = re.compile(
     _HEBREW_ACCESSORY_LEAD
     + r"(?:רפידות|תושבות|תושבת|פדים|מתא(?:ם|מי)|כבל(?:ים|י)?|"
-    r"הרחבה|התקנה|הרכבה|הסטה|שדרוג|כבלים|תעלת\s*אוויר)\b",
+    r"הרחבה|התקנה|הרכבה|הסטה|שדרוג|כבלים|תעלת\s*אוויר|"
+    r"מסגרת(?:\s+תאורה)?\s+למאוורר(?:י|ים)?)\b",
     re.I,
 )
 # A fan CONTROLLER title starts with the controller ("בקר מאווררים ...",
@@ -672,6 +673,11 @@ _CASE_TITLE_RE = re.compile(r"^\s*מארז(?!\s+\d)")
 # Rules whose phrase an item can come with (all but panel/fan-unit/server).
 _ACCOMPANIED = frozenset({2, 3, 4, 6, 7, 8})
 _FAN_PACK_RE = re.compile(r"מאוורר|\bfans?\b|\b\d\s*x\s*1[24]0|\b(?:triple|3)\s*pack\b", re.I)
+_UNIFIED_FRAME_FANS_RE = re.compile(
+    r"^\s*(?:(?:\d+\s+)?מאוורר(?:י|ים)?\b.*\bunified[\s-]+frame\b|"
+    r"unified[\s-]+frame\s+(?:(?:argb|rgb|pwm|\d{2,3}\s*mm)\s+)*fans?\b)",
+    re.I,
+)
 
 
 def _is_a_category(title_raw: str) -> str | None:
@@ -692,6 +698,10 @@ def _is_a_category(title_raw: str) -> str | None:
                 title_raw[:match.start()].replace("fan controller", "")):
             continue
         return category
+    # The fans are the product and the shared frame is their construction.
+    # A replacement frame for fans has a different title head.
+    if _UNIFIED_FRAME_FANS_RE.search(title_raw):
+        return "case_fan"
     # Corsair's Hebrew transliteration of its Lighting Node controller; with a
     # fan word the node is the bundled extra of a fan kit.
     if _HEBREW_LIGHTING_NODE_RE.search(title_raw) and not _FAN_WORD_RE.search(title_raw):

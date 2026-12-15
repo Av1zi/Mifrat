@@ -1,0 +1,113 @@
+{
+  "overrides": {
+    "model:storage:wd60efpx-6000gb-sata": {
+      "listing_key": "ivory:75806",
+      "category": "storage",
+      "part_number": "WD60EFPX",
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    }
+  },
+  "blocked_pairs": [
+    {
+      "pair": [
+        "1pc:144691",
+        "1pc:161897"
+      ],
+      "gone_keys": [
+        "1pc:144691",
+        "1pc:161897"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "1pc:144691",
+        "tms:PERFORMANCE1FTARGB"
+      ],
+      "gone_keys": [
+        "1pc:144691"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "1pc:161897",
+        "tms:0-761345-10088-5"
+      ],
+      "gone_keys": [
+        "1pc:161897"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "1pc:167528",
+        "tms:C8"
+      ],
+      "gone_keys": [
+        "1pc:167528"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "1pc:223479",
+        "tms:100-000001352"
+      ],
+      "gone_keys": [
+        "1pc:223479"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "ivory:111449",
+        "tms:C8"
+      ],
+      "gone_keys": [
+        "ivory:111449"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "ivory:169912",
+        "ksp:397070"
+      ],
+      "gone_keys": [
+        "ivory:169912"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "ivory:169912",
+        "ksp:397083"
+      ],
+      "gone_keys": [
+        "ivory:169912"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "ivory:178252",
+        "tms:100-000000743"
+      ],
+      "gone_keys": [
+        "ivory:178252"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    },
+    {
+      "pair": [
+        "tms:C8",
+        "tms:C8ARGB-W"
+      ],
+      "gone_keys": [
+        "tms:C8ARGB-W"
+      ],
+      "reviewed_at": "2026-12-15T20:41:15.347272+00:00"
+    }
+  ]
+}

@@ -141,10 +141,13 @@ all readers have moved to typed specs.
 
 ## Golden fixtures
 
-Resolution tries the fixture's own product id first, then append-only historical
-ids, listing keys, part numbers and manufacturer/model anchors. A live own-id
-with wrong values is a regression; another sibling must not rescue it.
-Expected part numbers use containment, not equality.
+Resolution tries the fixture's own product id first. A wrong value on that
+product fails the fixture. When the id is retired, a reviewed historical id
+counts as the same fixture identity if the catalog directly aliases to it, all
+surviving listing anchors agree on it, and the fixture asserts a part number.
+Every assertion still runs. Other historical ids, listing keys, part numbers
+and manufacturer/model anchors are churn fallbacks. Expected part numbers use
+containment.
 
 Raw exits are `0` clean, `2` identity churn only, `1` failure. **The central
 runner treats golden exits 1 and 2 as quality warnings**, not publish blockers.

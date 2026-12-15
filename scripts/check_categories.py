@@ -59,6 +59,12 @@ LISTINGS = [
     # ("ערכת מאווררים ... Triple Pack"). Only the accessory ITSELF moves.
     ("case_fan", "מאוורר למארז 14 ס\"מ Noctua NF-A14 chromax.black.swap PWM בצבע שחור עם רפידות נגד ויברציות בצבעים להחלפה", "case_fan"),
     ("case_fan", "ערכת מאווררים Corsair RS120 ARGB 120mm PWM - Triple Pack", "case_fan"),
+    ("case fans", "מאווררי Corsair LX360 RGB Unified Frame שחורים", "case_fan"),
+    ("case fans", "מאווררי Corsair LX360 RGB Unified Frame לבנים", "case_fan"),
+    ("case_fans", "3 מאווררים למארז 12 ס&#39;&#39;מ Corsair iCUE LINK LX360-R RGB Unified Frame בצבע שחור", "case_fan"),
+    ("accessories", "Unified-Frame RGB Fans 360mm", "case_fan"),
+    ("case fans", "RGB replacement frame for unified-frame fans", "accessories"),
+    ("case fans", "מסגרת תאורה למאווררי מארז RGB", "accessories"),
     ("case_fan", "מפצל מאוררים Yahav PC BXAT-XS-BC מחיבור מאוורר 4 PIN PWM FAN ל3 חיבורי 4 PIN PWM FAN", "accessories"),
     ("case_fan", "בקר LED ARGB קטן Cooler Master MFX-ACBN-NNUNN-R1 בצבע שחור", "accessories"),
     # Audit 2026-11-10 I: the category of what the title says the item IS.

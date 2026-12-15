@@ -99,10 +99,12 @@ def run(
     reference: bool = False,
     strict: bool = False,
     baseline: dict | None = None,
+    aliases: dict | None = None,
 ):
     fixtures = {"schema_version": 3, "cases": cases}
     return check(
-        {"products": products}, fixtures, reference, strict=strict, baseline=baseline
+        {"products": products, "pid_aliases": aliases}, fixtures, reference,
+        strict=strict, baseline=baseline
     )
 
 
@@ -174,6 +176,26 @@ def main() -> int:
     expect("alias hit: exit", result.exit_code, EXIT_CHURN)
     expect("alias hit: resolved", result.resolved, 1)
     expect("alias hit: churn recorded", len(result.churned), 1)
+
+    retired = "mpn:motherboard:previous"
+    current = "mpn:motherboard:aaa1"
+    anchors = {"ids": [current], "listing_keys": ["1pc:1"]}
+    expected = {"chipset": "B850", "part_numbers": ["AAA-1"]}
+    reviewed = board_case(retired, anchors=anchors, expect=expected)
+    expect("reviewed successor corroborated by catalog alias and listing", run(
+        [reviewed], [board], aliases={retired: current}).exit_code, EXIT_OK)
+    expect("reviewed id without catalog alias still reports churn", run(
+        [reviewed], [board]).exit_code, EXIT_CHURN)
+    expect("reviewed id without listing continuity still reports churn", run(
+        [dict(reviewed, anchors=dict(anchors, listing_keys=["1pc:gone"]))],
+        [board], aliases={retired: current}).exit_code, EXIT_CHURN)
+    expect("reviewed successor with changed part number fails", run(
+        [reviewed], [dict(board, specs=dict(BOARD_SPECS, part_numbers=["WRONG-2"]))],
+        aliases={retired: current}).exit_code, EXIT_FAIL)
+    split = product("mpn:motherboard:split", "motherboard", BOARD_SPECS, ("1pc:2",))
+    expect("reviewed id with a split listing anchor still reports churn", run(
+        [dict(reviewed, anchors=dict(anchors, listing_keys=["1pc:1", "1pc:2"]))],
+        [board, split], aliases={retired: current}).exit_code, EXIT_CHURN)
 
     result = run(
         [board_case("mpn:motherboard:gone", anchors={"listing_keys": ["yahav:2"]})],
