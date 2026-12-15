@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T00:05:22.905413+00:00",
+  "generated_at": "2026-12-15T20:41:15.347272+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -81375,7 +81375,7 @@
       "stale": false,
       "listing_key": "1pc:205348",
       "price_ils_raw": 29,
-      "category_normalized": "other",
+      "category_normalized": "cooler_air",
       "match_text": "205348 Intel LGA1700 100349",
       "brand": "Intel",
       "mpn": "100349",
@@ -81385,7 +81385,12 @@
         "manufacturer": "Intel",
         "brand": "Intel",
         "maker": "Intel",
-        "vendor_brand": "Intel"
+        "vendor_brand": "Intel",
+        "model": "LGA1700 100349",
+        "model_name": "LGA1700 100349",
+        "sockets": "LGA1700",
+        "socket_compat": "LGA1700",
+        "socket": "LGA1700"
       },
       "vendor_meta": {
         "detail_specs": {
@@ -81394,7 +81399,7 @@
           "תקופת ותנאי האחריות": "שנה"
         }
       },
-      "product_id": "other:1pc:1pc-205348"
+      "product_id": "model:cooler_air:100349-lga1700"
     },
     {
       "vendor_id": "1pc",
@@ -813508,6 +813513,119 @@
       }
     },
     {
+      "product_id": "model:cooler_air:100349-lga1700",
+      "canonical_name": "Intel LGA1700",
+      "description": "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349",
+      "category": "cooler_air",
+      "brand": "Intel",
+      "model": "LGA1700 100349",
+      "attributes": {
+        "manufacturer": "Intel",
+        "brand": "Intel",
+        "maker": "Intel",
+        "vendor_brand": "Intel",
+        "model": "LGA1700 100349",
+        "model_name": "LGA1700 100349",
+        "part_numbers": "100349",
+        "part_number": "100349",
+        "mpn": "100349",
+        "sockets": "LGA1700",
+        "socket_compat": "LGA1700",
+        "socket": "LGA1700"
+      },
+      "matched_by": "identity",
+      "vendor_count": 1,
+      "offers": [
+        {
+          "vendor_id": "1pc",
+          "vendor_sku": "205348",
+          "listing_key": "1pc:205348",
+          "url": "https://1pc.co.il/web/product/205348",
+          "price_ils": 29,
+          "in_stock": true,
+          "last_seen": "2026-12-15",
+          "seen_day": "2026-12-15",
+          "stale": false,
+          "title_raw": "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349",
+          "category_guess": "cpu_cooling",
+          "category_normalized": "cooler_air",
+          "brand": "Intel",
+          "mpn": "100349",
+          "image_url": "https://1pc.co.il/media/catalog/v1/fabd5a27e97f993c0ed2d4b692bebb34cccb80487403bf1b373e353c76e957bd.webp",
+          "bundle_only": false,
+          "attributes": {
+            "manufacturer": "Intel",
+            "brand": "Intel",
+            "maker": "Intel",
+            "vendor_brand": "Intel",
+            "model": "LGA1700 100349",
+            "model_name": "LGA1700 100349",
+            "sockets": "LGA1700",
+            "socket_compat": "LGA1700",
+            "socket": "LGA1700"
+          },
+          "model_code": null
+        }
+      ],
+      "image_url": "https://1pc.co.il/media/catalog/v1/fabd5a27e97f993c0ed2d4b692bebb34cccb80487403bf1b373e353c76e957bd.webp",
+      "best_offer": {
+        "vendor_id": "1pc",
+        "vendor_sku": "205348",
+        "listing_key": "1pc:205348",
+        "url": "https://1pc.co.il/web/product/205348",
+        "price_ils": 29,
+        "in_stock": true,
+        "last_seen": "2026-12-15",
+        "seen_day": "2026-12-15",
+        "stale": false,
+        "title_raw": "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349",
+        "category_guess": "cpu_cooling",
+        "category_normalized": "cooler_air",
+        "brand": "Intel",
+        "mpn": "100349",
+        "image_url": "https://1pc.co.il/media/catalog/v1/fabd5a27e97f993c0ed2d4b692bebb34cccb80487403bf1b373e353c76e957bd.webp",
+        "bundle_only": false,
+        "attributes": {
+          "manufacturer": "Intel",
+          "brand": "Intel",
+          "maker": "Intel",
+          "vendor_brand": "Intel",
+          "model": "LGA1700 100349",
+          "model_name": "LGA1700 100349",
+          "sockets": "LGA1700",
+          "socket_compat": "LGA1700",
+          "socket": "LGA1700"
+        },
+        "model_code": null
+      },
+      "specs": {
+        "manufacturer": "Intel",
+        "model": "LGA1700 100349",
+        "part_numbers": [
+          "100349"
+        ],
+        "fan_size_mm": null,
+        "fan_rpm_min": null,
+        "fan_rpm_max": null,
+        "noise_db": null,
+        "airflow_cfm": null,
+        "height_mm": null,
+        "sockets": [
+          "LGA1700"
+        ],
+        "tdp_w": null,
+        "fanless": null,
+        "lighting": null,
+        "color": null
+      },
+      "spec_sources": {
+        "sockets": "vendor",
+        "model": "vendor",
+        "part_numbers": "vendor",
+        "manufacturer": "vendor"
+      }
+    },
+    {
       "product_id": "model:cooler_air:11-acalp00011a-alpine-passive-70mm-black",
       "canonical_name": "ARCTIC Alpine Passive Black",
       "description": null,
@@ -1462319,91 +1462437,6 @@
       }
     },
     {
-      "product_id": "other:1pc:1pc-205348",
-      "canonical_name": "Intel LGA1700",
-      "description": "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349",
-      "category": "other",
-      "brand": "Intel",
-      "model": "100349",
-      "attributes": {
-        "manufacturer": "Intel",
-        "brand": "Intel",
-        "maker": "Intel",
-        "vendor_brand": "Intel",
-        "part_numbers": "100349",
-        "part_number": "100349",
-        "mpn": "100349"
-      },
-      "matched_by": "singleton",
-      "vendor_count": 1,
-      "offers": [
-        {
-          "vendor_id": "1pc",
-          "vendor_sku": "205348",
-          "listing_key": "1pc:205348",
-          "url": "https://1pc.co.il/web/product/205348",
-          "price_ils": 29,
-          "in_stock": true,
-          "last_seen": "2026-12-15",
-          "seen_day": "2026-12-15",
-          "stale": false,
-          "title_raw": "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349",
-          "category_guess": "cpu_cooling",
-          "category_normalized": "other",
-          "brand": "Intel",
-          "mpn": "100349",
-          "image_url": "https://1pc.co.il/media/catalog/v1/fabd5a27e97f993c0ed2d4b692bebb34cccb80487403bf1b373e353c76e957bd.webp",
-          "bundle_only": false,
-          "attributes": {
-            "manufacturer": "Intel",
-            "brand": "Intel",
-            "maker": "Intel",
-            "vendor_brand": "Intel"
-          },
-          "model_code": null
-        }
-      ],
-      "image_url": "https://1pc.co.il/media/catalog/v1/fabd5a27e97f993c0ed2d4b692bebb34cccb80487403bf1b373e353c76e957bd.webp",
-      "best_offer": {
-        "vendor_id": "1pc",
-        "vendor_sku": "205348",
-        "listing_key": "1pc:205348",
-        "url": "https://1pc.co.il/web/product/205348",
-        "price_ils": 29,
-        "in_stock": true,
-        "last_seen": "2026-12-15",
-        "seen_day": "2026-12-15",
-        "stale": false,
-        "title_raw": "קירור אוויר מקורי Intel למעבדי LGA1700, מק״ט 100349",
-        "category_guess": "cpu_cooling",
-        "category_normalized": "other",
-        "brand": "Intel",
-        "mpn": "100349",
-        "image_url": "https://1pc.co.il/media/catalog/v1/fabd5a27e97f993c0ed2d4b692bebb34cccb80487403bf1b373e353c76e957bd.webp",
-        "bundle_only": false,
-        "attributes": {
-          "manufacturer": "Intel",
-          "brand": "Intel",
-          "maker": "Intel",
-          "vendor_brand": "Intel"
-        },
-        "model_code": null
-      },
-      "specs": {
-        "manufacturer": "Intel",
-        "model": null,
-        "part_numbers": [
-          "100349"
-        ],
-        "accessory_type": null,
-        "color": null
-      },
-      "spec_sources": {
-        "part_numbers": "vendor",
-        "manufacturer": "vendor"
-      }
-    },
-    {
       "product_id": "other:tms:tms-sys-420gp-tnr",
       "canonical_name": "Supermicro SYS 420GP TNR Barebone",
       "description": null,
@@ -1463874,6 +1463907,7 @@
     "model:cpu:12700f": "model:cpu:corei712700f",
     "model:cpu:14700kf-tray": "model:cpu:corei714700kf-tray",
     "model:cpu:14900k-tray": "model:cpu:corei914900k-tray",
+    "other:1pc:1pc-205348": "model:cooler_air:100349-lga1700",
     "mpn:accessories:900149332502000": "sku:accessories:900149332502000",
     "model:psu:atom-atom-v650-v650-650w": "model:psu:atom-v650-650w",
     "model:case_fan:a6x25-fan-nf-pwm-60mm-whitebrown": "model:case_fan:a6x25-a6x25pwm-fan-nf-nf-pwm-60mm-whitebrown",
@@ -1464239,7 +1464273,7 @@
     "model:case_fan:fan-reverse-single-sl120-uni-v2-120mm-1-rgb-white": "model:case_fan:120mm-12rslv21w-1w-cooler-fan-reverse-sl120v2-uni-white-120mm-1-rgb-white",
     "model:case_fan:120-3-3in1-controller-sickleflow-120mm-3-rgb-black": "model:case_fan:120-3-3in1-controller-sickleflow-120mm-3-rgb",
     "model:cooler_air:b60-b60-cl-dig-dig-v2-160mm-120mm": "model:cooler_air:b60-dig-v2-160mm-120mm-black",
-    "model:cooler_air:1700-cooler-lga-socket-stock": "other:1pc:1pc-205348",
+    "model:cooler_air:1700-cooler-lga-socket-stock": "model:cooler_air:100349-lga1700",
     "model:psu:1-5-p650g-pg5-650w-no-black": "model:psu:1-1-3-5-p650g-650w-no-black",
     "model:case:500-base-light-black": "model:case:3-4-500-base-bgw83-light-pure-wings-black",
     "model:memory:1-1v-2gx8-3-32gb-44800-5600mhz-cl46-ddr5-dimm-ecc-k4rah086vr-pc5-ram-samsung-u32gb56-32gb-5600mhz-cl46-dimm": "model:memory:32gb-5600mt-cl46-ddr5-k4rah086vr-s-u32gb56-32gb-5600mhz-cl46",
@@ -1491652,7 +1491686,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "7e379903c17e6723319dbfcd8bbc71d2e8ead9fc",
+  "source_revision": "829f79b72fde542a04aebf28862e27bcab1aa4fd",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1502447,15 +1502481,15 @@
         "category": "cooler_air",
         "field": "height_mm",
         "decisions": 1,
-        "applicable": 237,
-        "per_1000": 4.22
+        "applicable": 238,
+        "per_1000": 4.2
       },
       {
         "category": "cooler_air",
         "field": "tdp_w",
         "decisions": 1,
-        "applicable": 237,
-        "per_1000": 4.22
+        "applicable": 238,
+        "per_1000": 4.2
       },
       {
         "category": "cpu",
@@ -1502559,7 +1502593,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-14T23:42:50.634952+00:00",
+      "previous_generated_at": "2026-12-15T00:05:22.905413+00:00",
       "families": [
         {
           "category": "aio",
@@ -1502744,7 +1502778,7 @@
         {
           "category": "cooler_air",
           "field": "height_mm",
-          "applicable": 237,
+          "applicable": 238,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1502754,9 +1502788,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.22,
+            "open": 4.2,
             "new": 0.0,
-            "recurring": 4.22,
+            "recurring": 4.2,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1502764,7 +1502798,7 @@
         {
           "category": "cooler_air",
           "field": "tdp_w",
-          "applicable": 237,
+          "applicable": 238,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1502774,9 +1502808,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.22,
+            "open": 4.2,
             "new": 0.0,
-            "recurring": 4.22,
+            "recurring": 4.2,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }

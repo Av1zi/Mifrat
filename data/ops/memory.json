@@ -1416,7 +1416,7 @@
 "1pc:205332":"model:motherboard:a-b850m-csm-prime-microatx",
 "1pc:205343":"mpn:psu:90ye00v3b0na00",
 "1pc:205344":"model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb",
-"1pc:205348":"other:1pc:1pc-205348",
+"1pc:205348":"model:cooler_air:100349-lga1700",
 "1pc:205439":"model:memory:cwm-m425r1gb4pb0-sodimm-8gb-5600mhz-sodimm",
 "1pc:205652":"model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb",
 "1pc:205715":"mpn:memory:6400j3648f16gx2rs5w",
@@ -17953,6 +17953,10 @@
 ],
 "model:cooler_air:1000v3-color-cr-pro-159mm-120mm-black":[
 "Jonsbo CR-1000V3 PRO RGB Black",
+"cooler_air"
+],
+"model:cooler_air:100349-lga1700":[
+"Intel LGA1700",
 "cooler_air"
 ],
 "model:cooler_air:11-acalp00011a-alpine-passive-70mm-black":[
@@ -37373,10 +37377,6 @@
 ],
 "other:1pc:1pc-192555":[
 "MinisForum 795S7 32G1T",
-"other"
-],
-"other:1pc:1pc-205348":[
-"Intel LGA1700",
 "other"
 ],
 "other:1pc:1pc-206084":[
