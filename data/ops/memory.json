@@ -3673,10 +3673,10 @@
 "ivory:180779":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white",
 "ivory:180782":"model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-3-rgb-black",
 "ivory:180785":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2",
-"ivory:180788":"model:case_fan:9051065-co-ww-120mm-3-rgb-black",
-"ivory:180794":"model:case_fan:9051066-co-ww-120mm-3-rgb-white",
-"ivory:180797":"mpn:accessories:co9051067ww",
-"ivory:180800":"mpn:accessories:co9051068ww",
+"ivory:180788":"model:case_fan:frame-lx360-unified-120mm-3-rgb-black",
+"ivory:180794":"model:case_fan:frame-lx360-unified-120mm-3-rgb-white",
+"ivory:180797":"model:case_fan:frame-lx360-r-unified-120mm-3-rgb-black",
+"ivory:180800":"model:case_fan:frame-lx360-r-unified-120mm-3-rgb-white",
 "ivory:180803":"model:case_fan:9051069-co-ww-120mm-1-rgb-black",
 "ivory:180806":"model:case_fan:9051070-co-ww-120mm-1-rgb-white",
 "ivory:180809":"model:case_fan:9051071-argb-co-ii-rs360-ww-120mm-3-rgb-black",
@@ -8232,10 +8232,10 @@
 "tms:CO-9051062-WW":"model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2",
 "tms:CO-9051063-WW":"model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black",
 "tms:CO-9051064-WW":"model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-white",
-"tms:CO-9051065-WW":"mpn:accessories:co9051065ww",
-"tms:CO-9051066-WW":"mpn:accessories:co9051066ww",
-"tms:CO-9051067-WW":"mpn:accessories:co9051067ww",
-"tms:CO-9051068-WW":"mpn:accessories:co9051068ww",
+"tms:CO-9051065-WW":"model:case_fan:frame-lx360-unified-120mm-3-rgb-black",
+"tms:CO-9051066-WW":"model:case_fan:frame-lx360-unified-120mm-3-rgb-white",
+"tms:CO-9051067-WW":"model:case_fan:frame-lx360-r-unified-120mm-3-rgb-black",
+"tms:CO-9051068-WW":"model:case_fan:frame-lx360-r-unified-120mm-3-rgb-white",
 "tms:CO-9051071-WW":"model:case_fan:9051071-argb-co-ii-rs360-ww-120mm-3-rgb-black",
 "tms:CP-9020087-EU":"mpn:psu:cp9020087eu",
 "tms:CP-9020257-EU":"model:psu:fully-modular-sf1000-sfx-1000w-full",
@@ -17087,14 +17087,6 @@
 "Corsair RX360 II Unified 120mm PWM ARGB Black (CO-9051061-WW)",
 "case_fan"
 ],
-"model:case_fan:9051065-co-ww-120mm-3-rgb-black":[
-"Corsair LX360 120mm RGB Black",
-"case_fan"
-],
-"model:case_fan:9051066-co-ww-120mm-3-rgb-white":[
-"Corsair LX360 120mm RGB White",
-"case_fan"
-],
 "model:case_fan:9051069-co-ww-120mm-1-rgb-black":[
 "Corsair RS120 II 120mm PWM ARGB Black",
 "case_fan"
@@ -17657,6 +17649,22 @@
 ],
 "model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2":[
 "Corsair RX360 II Unified 120mm PWM ARGB White (CO-9051062-WW)",
+"case_fan"
+],
+"model:case_fan:frame-lx360-r-unified-120mm-3-rgb-black":[
+"Corsair LX360-R Unified Frame 120mm PWM ARGB x3 Black",
+"case_fan"
+],
+"model:case_fan:frame-lx360-r-unified-120mm-3-rgb-white":[
+"Corsair LX360-R Unified Frame 120mm PWM ARGB x3 White",
+"case_fan"
+],
+"model:case_fan:frame-lx360-unified-120mm-3-rgb-black":[
+"Corsair LX360 120mm ARGB Black",
+"case_fan"
+],
+"model:case_fan:frame-lx360-unified-120mm-3-rgb-white":[
+"Corsair LX360 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:gaming-reverse-tr120-tuf-120mm-rgb-black":[
@@ -29701,22 +29709,6 @@
 ],
 "mpn:accessories:clssdv3b":[
 "SSD Coolleo CL V3SSD BK",
-"accessories"
-],
-"mpn:accessories:co9051065ww":[
-"Corsair LX360 RGB Unified Frame (CO-9051065-WW)",
-"accessories"
-],
-"mpn:accessories:co9051066ww":[
-"Corsair LX360 RGB Unified Frame (CO-9051066-WW)",
-"accessories"
-],
-"mpn:accessories:co9051067ww":[
-"Corsair LX360 R RGB Unified Frame (CO-9051067-WW)",
-"accessories"
-],
-"mpn:accessories:co9051068ww":[
-"Corsair LX360 R RGB Unified Frame (CO-9051068-WW)",
 "accessories"
 ],
 "mpn:accessories:ct9010001ww":[

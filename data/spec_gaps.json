@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:41:15.347272+00:00",
+  "generated_at": "2026-12-15T21:06:38.889263+00:00",
   "gaps": [
     {
       "category": "case",
@@ -902,6 +902,16 @@
       ]
     },
     {
+      "category": "case_fan",
+      "label": "יבואן",
+      "count": 11,
+      "products": [
+        "model:case_fan:12-3-dynamic-120mm-rgb-black",
+        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
+        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
+      ]
+    },
+    {
       "category": "cooler_air",
       "label": "תאימות למעבדי INTEL",
       "count": 11,
@@ -1469,16 +1479,6 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:801"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "יבואן",
-      "count": 7,
-      "products": [
-        "model:case_fan:12-3-dynamic-120mm-rgb-black",
-        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
-        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
       ]
     },
     {
@@ -2122,16 +2122,6 @@
       ]
     },
     {
-      "category": "accessories",
-      "label": "יבואן",
-      "count": 5,
-      "products": [
-        "mpn:accessories:co9051065ww",
-        "mpn:accessories:co9051066ww",
-        "mpn:accessories:co9051067ww"
-      ]
-    },
-    {
       "category": "aio",
       "label": "גובה (ממ)",
       "count": 4,
@@ -2669,36 +2659,6 @@
         "model:storage:c715-cras-1000gb-nvme",
         "model:storage:m461-spatium-1000gb-pciexpress40",
         "model:storage:mz-v9v1t0bw-1000gb"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "גודל מאוורר",
-      "count": 4,
-      "products": [
-        "mpn:accessories:co9051065ww",
-        "mpn:accessories:co9051066ww",
-        "mpn:accessories:co9051067ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "סוג תאורה",
-      "count": 4,
-      "products": [
-        "mpn:accessories:co9051065ww",
-        "mpn:accessories:co9051066ww",
-        "mpn:accessories:co9051067ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "מהירות מאוורר",
-      "count": 4,
-      "products": [
-        "mpn:accessories:co9051065ww",
-        "mpn:accessories:co9051066ww",
-        "mpn:accessories:co9051067ww"
       ]
     },
     {
@@ -5741,42 +5701,6 @@
       "products": [
         "mpn:accessories:bxatxsbc",
         "mpn:accessories:bxatxsbc2"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "גודל כ-",
-      "count": 2,
-      "products": [
-        "mpn:accessories:co9051067ww",
-        "mpn:accessories:co9051068ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "מספר מאווררים",
-      "count": 2,
-      "products": [
-        "mpn:accessories:co9051067ww",
-        "mpn:accessories:co9051068ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "מהירות סיבוב",
-      "count": 2,
-      "products": [
-        "mpn:accessories:co9051067ww",
-        "mpn:accessories:co9051068ww"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "סוג חיבור",
-      "count": 2,
-      "products": [
-        "mpn:accessories:co9051067ww",
-        "mpn:accessories:co9051068ww"
       ]
     },
     {
@@ -10125,6 +10049,14 @@
       "count": 1,
       "products": [
         "other:tms:tms-sys-740gp-tnrt"
+      ]
+    },
+    {
+      "category": "accessories",
+      "label": "יבואן",
+      "count": 1,
+      "products": [
+        "sku:accessories:900149332502000"
       ]
     },
     {
