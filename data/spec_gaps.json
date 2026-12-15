@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T21:06:38.889263+00:00",
+  "generated_at": "2026-12-15T22:18:43.342959+00:00",
   "gaps": [
     {
       "category": "case",
@@ -54,7 +54,7 @@
     {
       "category": "case",
       "label": "Bays 5.25",
-      "count": 44,
+      "count": 43,
       "products": [
         "model:case:0-htpc-milo-ml03-slim-usb3-black",
         "model:case:01-c-fd-pop-pos1m-silent-black",
@@ -112,16 +112,6 @@
       ]
     },
     {
-      "category": "aio",
-      "label": "הספק תרמי מירבי",
-      "count": 23,
-      "products": [
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
-        "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
-      ]
-    },
-    {
       "category": "storage",
       "label": "מהירות קריאה אקראית",
       "count": 22,
@@ -139,6 +129,16 @@
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-5-9100-pro-2000gb-nvme-m22280",
         "model:storage:0-5-9100-pro-4000gb-m22280-m22280"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "הספק תרמי מירבי",
+      "count": 22,
+      "products": [
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
+        "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
       ]
     },
     {
@@ -433,6 +433,16 @@
     },
     {
       "category": "memory",
+      "label": "יבואן",
+      "count": 14,
+      "products": [
+        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "תאימות INTEL/AMD",
       "count": 14,
       "products": [
@@ -582,16 +592,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "יבואן",
-      "count": 13,
-      "products": [
-        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
-        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
-        "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "SATA III",
       "count": 13,
@@ -599,16 +599,6 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 12,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:8400f-tray",
-        "model:cpu:8700g-tray"
       ]
     },
     {
@@ -872,6 +862,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 11,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:8400f-tray",
+        "model:cpu:8700g-tray"
+      ]
+    },
+    {
       "category": "aio",
       "label": "אורח חיים",
       "count": 11,
@@ -889,16 +889,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "יבואן",
-      "count": 11,
-      "products": [
-        "model:case:01-7-c-compact-def7c-define-fd-black",
-        "model:case:01-c-fd-pop-pos1m-silent-black",
-        "model:case:205m-lancool-mesh-snow-white"
       ]
     },
     {
@@ -999,6 +989,16 @@
         "model:aio:240-chione-e4-240mm",
         "model:aio:360-chione-e4-360mm",
         "model:aio:360-chione-e4-wh-360mm-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "יבואן",
+      "count": 10,
+      "products": [
+        "model:case:01-7-c-compact-def7c-define-fd-black",
+        "model:case:01-c-fd-pop-pos1m-silent-black",
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
       ]
     },
     {
@@ -1189,6 +1189,16 @@
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
         "model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "זמן השהיה (CL)",
+      "count": 9,
+      "products": [
+        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black"
       ]
     },
     {
@@ -1384,16 +1394,6 @@
     {
       "category": "memory",
       "label": "תמיכה ב-ECC",
-      "count": 8,
-      "products": [
-        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
-        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
-        "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "זמן השהיה (CL)",
       "count": 8,
       "products": [
         "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
@@ -1602,6 +1602,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "יבואן",
+      "count": 6,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+        "model:cpu:10700kf"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "מפרט",
       "count": 6,
@@ -1743,6 +1753,16 @@
     },
     {
       "category": "motherboard",
+      "label": "יבואן",
+      "count": 6,
+      "products": [
+        "model:motherboard:a520m-ds3h-wifi6e-microatx",
+        "model:motherboard:b450m-d3hp-microatx",
+        "model:motherboard:b450m-d3hp-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "אודיו",
       "count": 6,
       "products": [
@@ -1839,16 +1859,6 @@
         "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
         "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black",
         "model:case:case-elite-nx500m-black"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "יבואן",
-      "count": 5,
-      "products": [
-        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
-        "model:cpu:10700kf",
-        "model:cpu:3200g-tray"
       ]
     },
     {
@@ -3193,16 +3203,6 @@
     },
     {
       "category": "motherboard",
-      "label": "יבואן",
-      "count": 3,
-      "products": [
-        "model:motherboard:a520m-ds3h-wifi6e-microatx",
-        "model:motherboard:b450m-d3hp-microatx",
-        "model:motherboard:b550-eagle-x-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "גרסת HDMI",
       "count": 3,
       "products": [
@@ -3419,16 +3419,6 @@
         "model:psu:edge-v2-1200w-black",
         "model:psu:edge-v2-1350w-black",
         "model:psu:edge-v2-1350w-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "יבואן",
-      "count": 3,
-      "products": [
-        "model:storage:0x4-pcie3-256gb-nvme-m22280",
-        "model:storage:2-256gb-5-sata3-ssd-256gb-25",
-        "model:storage:lpx-mp600-pro-4000gb-m2pcie-m22280"
       ]
     },
     {
@@ -5480,6 +5470,15 @@
     },
     {
       "category": "storage",
+      "label": "יבואן",
+      "count": 2,
+      "products": [
+        "model:storage:0x4-pcie3-256gb-nvme-m22280",
+        "model:storage:2-256gb-5-sata3-ssd-256gb-25"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "קירור",
       "count": 2,
       "products": [
@@ -5929,6 +5928,62 @@
       "count": 1,
       "products": [
         "model:case:130r-mag-midi-pano-pz-tower-white"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מחיר",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "יצרן מעבד (CPU)",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "סדרת מעבד (CPU)",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "סוג זכרון",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל זיכרון (RAM)",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מעבד גרפי",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "נפח דיסק",
+      "count": 1,
+      "products": [
+        "model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black"
       ]
     },
     {
@@ -10049,14 +10104,6 @@
       "count": 1,
       "products": [
         "other:tms:tms-sys-740gp-tnrt"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "יבואן",
-      "count": 1,
-      "products": [
-        "sku:accessories:900149332502000"
       ]
     },
     {

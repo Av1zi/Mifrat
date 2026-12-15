@@ -77,6 +77,17 @@
     "match_text_b": "222408 Corsair FRAME 4000D LCD RS ARGB"
   },
   {
+    "score": 95,
+    "category": "case",
+    "brand": "Antec",
+    "listing_a": "ivory:180965",
+    "listing_b": "ivory:180968",
+    "title_a": "מארז מחשב Antec FLUX עם חזית עץ ו-5 מאווררים בצבע שחור",
+    "title_b": "מארז מחשב Antec FLUX עם חזית עץ ו-5 מאווררים בצבע לבן",
+    "match_text_a": "FLUX-B Antec FLUX -5",
+    "match_text_b": "FLUX-W Antec FLUX -5"
+  },
+  {
     "score": 93,
     "category": "case_fan",
     "brand": "Noctua",
@@ -155,25 +166,36 @@
   },
   {
     "score": 91,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:112622",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 5500 AM4 Tray צבע שחור",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+    "category": "case",
+    "brand": "Antec",
+    "listing_a": "1pc:171577",
+    "listing_b": "ivory:180968",
+    "title_a": "מארז מחשב Antec FLUX White",
+    "title_b": "מארז מחשב Antec FLUX עם חזית עץ ו-5 מאווררים בצבע לבן",
+    "match_text_a": "FLUX-W Antec FLUX White",
+    "match_text_b": "FLUX-W Antec FLUX -5"
   },
   {
     "score": 91,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000457",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 5 5500 AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000457 AMD Ryzen 5 5500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
+    "category": "case",
+    "brand": "Antec",
+    "listing_a": "ivory:180968",
+    "listing_b": "tms:FLUX-W",
+    "title_a": "מארז מחשב Antec FLUX עם חזית עץ ו-5 מאווררים בצבע לבן",
+    "title_b": "מארז מחשב Antec FLUX White",
+    "match_text_a": "FLUX-W Antec FLUX -5",
+    "match_text_b": "FLUX-W Antec FLUX White"
+  },
+  {
+    "score": 91,
+    "category": "case",
+    "brand": "Antec",
+    "listing_a": "ivory:180968",
+    "listing_b": "yahav:10909",
+    "title_a": "מארז מחשב Antec FLUX עם חזית עץ ו-5 מאווררים בצבע לבן",
+    "title_b": "מארז חברת Antec דגם FLUX White Mid Tower 3X120MM + 120MM Reverse + 140MM Fans Included צבע לבן",
+    "match_text_a": "FLUX-W Antec FLUX -5",
+    "match_text_b": "FLUX-W Antec FLUX White Mid Tower 3X120MM + 120MM Reverse + 140MM Fans Included"
   },
   {
     "score": 91,
@@ -185,28 +207,6 @@
     "title_b": "Coolleo ICE Emperor VISION WH 360mm מערכת קירור מים",
     "match_text_a": "ICE-EMPEROR-VISION-BK Coolleo ICE Emperor VISION BK 360mm",
     "match_text_b": "ICE-EMPEROR-VISION-WH Coolleo ICE Emperor VISION WH 360mm"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:223610",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000001905 AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 90,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000001504",
-    "listing_b": "tms:100-000001905",
-    "title_a": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500F AM4 Tray",
-    "match_text_a": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_b": "100-000001905 AMD Ryzen 5 5500F AM4 Tray"
   },
   {
     "score": 90,
@@ -339,72 +339,6 @@
     "title_b": "מאוורר Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm",
     "match_text_a": "214846 Noctua NF-A14x25 G2 PWM Sx2-PP chromax.black 140",
     "match_text_b": "219585 Noctua NF-A12x25 G2 PWM Sx2-PP chromax.black 120mm"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:155797",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:175540",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "1pc:92773",
-    "listing_b": "tms:100-000001504",
-    "title_a": "מעבד AMD Ryzen 5 3500 AM4 Tray צבע שקוף",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000050",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 5 3500 AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000050 AMD Ryzen 5 3500 AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000000651",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 7 5800X3D AM4 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000000651 AMD Ryzen 7 5800X3D AM4 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "cpu",
-    "brand": "AMD",
-    "listing_a": "tms:100-000001084",
-    "listing_b": "tms:100-000001504",
-    "title_a": "AMD Ryzen 7 9800X3D AM5 Tray",
-    "title_b": "AMD Ryzen 5 5500X3D AM4 Tray",
-    "match_text_a": "100-000001084 AMD Ryzen 7 9800X3D AM5 Tray",
-    "match_text_b": "100-000001504 AMD Ryzen 5 5500X3D AM4 Tray"
   },
   {
     "score": 88,
@@ -760,7 +694,7 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:aio:360-nautilus-rs-360mm-black",
+    "product_id": "model:aio:360-nautilus-rs-360mm-black-rgb",
     "category": "aio",
     "vendor": "1pc",
     "collapsed": true,
@@ -1336,7 +1270,7 @@
         "vendor": "tms",
         "vendor_sku": "BW013",
         "title": "be quiet! Pure Loop 2 FX 240mm",
-        "price": 546
+        "price": 557
       }
     ],
     "model_code": "2-fx-loop-pure"
@@ -1352,7 +1286,7 @@
         "vendor": "tms",
         "vendor_sku": "BW015",
         "title": "be quiet! Pure Loop 2 FX 360mm",
-        "price": 667
+        "price": 681
       },
       {
         "listing_key": "yahav:8834",
@@ -1382,7 +1316,7 @@
         "vendor": "tms",
         "vendor_sku": "BW010",
         "title": "מערכת קירור מים למעבד be quiet! Silent Loop 240mm",
-        "price": 565
+        "price": 576
       }
     ],
     "model_code": "2-loop-silent"
@@ -1405,7 +1339,7 @@
         "vendor": "tms",
         "vendor_sku": "BW011",
         "title": "be quiet! Water CPU Cooling Silent Loop 2 280mm",
-        "price": 593
+        "price": 605
       }
     ],
     "model_code": "2-loop-silent"
@@ -1428,7 +1362,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-74043-2",
         "title": "Antec Symphony 240 ARGB CPU Liquid Cooler",
-        "price": 286
+        "price": 292
       }
     ],
     "model_code": "240-cooler-cpu-liquid-symphony"
@@ -1444,7 +1378,7 @@
         "vendor": "tms",
         "vendor_sku": "OMNI240ARGB-W",
         "title": "קירור נוזלי Antec Omni 240 ARGB לבן",
-        "price": 193
+        "price": 197
       }
     ],
     "model_code": "240-omni",
@@ -1461,7 +1395,7 @@
         "vendor": "tms",
         "vendor_sku": "OMNI240ARGB",
         "title": "קירור נוזלי Antec Omni 240 ARGB",
-        "price": 193
+        "price": 197
       }
     ],
     "model_code": "240-omni",
@@ -1485,7 +1419,7 @@
         "vendor": "tms",
         "vendor_sku": "BW020",
         "title": "be quiet! LIGHT LOOP 240mm",
-        "price": 479
+        "price": 489
       },
       {
         "listing_key": "yahav:9945",
@@ -1515,7 +1449,7 @@
         "vendor": "tms",
         "vendor_sku": "BW021",
         "title": "be quiet! LIGHT LOOP 240mm White",
-        "price": 502
+        "price": 512
       },
       {
         "listing_key": "yahav:9946",
@@ -1538,7 +1472,7 @@
         "vendor": "tms",
         "vendor_sku": "BW025",
         "title": "be quiet! Silent Loop 3 360mm",
-        "price": 661
+        "price": 675
       },
       {
         "listing_key": "yahav:10761",
@@ -1670,7 +1604,7 @@
         "vendor": "tms",
         "vendor_sku": "RL-KR360-B1",
         "title": "NZXT Kraken 360 RGB Black Water Cooler",
-        "price": 910
+        "price": 928
       },
       {
         "listing_key": "yahav:8469",
@@ -1703,7 +1637,7 @@
         "vendor": "tms",
         "vendor_sku": "RL-KR360-B2",
         "title": "קירור נוזלי למעבד NZXT Kraken Plus 360 RGB 360mm Black",
-        "price": 1011
+        "price": 1032
       }
     ],
     "model_code": "360-kraken",
@@ -1736,7 +1670,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-40066-4",
         "title": "קירור נוזלי למעבד Antec Skeleton 360 ARGB Black",
-        "price": 313
+        "price": 320
       }
     ],
     "model_code": "360-skeleton"
@@ -1766,53 +1700,10 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-40067-1",
         "title": "קירור נוזלי למעבד Antec Skeleton 360 ARGB White",
-        "price": 336
+        "price": 343
       }
     ],
     "model_code": "360-skeleton"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-ts4-360mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:TS4-360-WH",
-        "vendor": "tms",
-        "vendor_sku": "TS4-360-WH",
-        "title": "קירור נוזלי למעבד 1StPlayer TS4 360 White",
-        "price": 274
-      }
-    ],
-    "model_code": "360-ts4",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-ts4-360mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:205922",
-        "vendor": "1pc",
-        "vendor_sku": "TS4-360-BK",
-        "title": "קירור נוזלי למעבד 1StPlayer TS4 360 TS4-360-BK",
-        "price": 335
-      },
-      {
-        "listing_key": "tms:TS4-360-BK",
-        "vendor": "tms",
-        "vendor_sku": "TS4-360-BK",
-        "title": "קירור נוזלי למעבד 1StPlayer TS4 360",
-        "price": 264
-      }
-    ],
-    "model_code": "360-ts4",
-    "manufacturer_pn": [
-      "TS4360BK"
-    ]
   },
   {
     "kind": "identity_merge",
@@ -1832,7 +1723,7 @@
         "vendor": "tms",
         "vendor_sku": "BW033",
         "title": "be quiet! LIGHT LOOP IO LCD 360mm לבן",
-        "price": 851
+        "price": 868
       }
     ],
     "model_code": "360mm-io-lcd-light-loop"
@@ -1855,7 +1746,7 @@
         "vendor": "tms",
         "vendor_sku": "BW032",
         "title": "be quiet! LIGHT LOOP IO LCD 360mm",
-        "price": 833
+        "price": 850
       }
     ],
     "model_code": "360mm-io-lcd-light-loop"
@@ -1878,7 +1769,7 @@
         "vendor": "tms",
         "vendor_sku": "BW033",
         "title": "be quiet! LIGHT LOOP IO LCD 360mm לבן",
-        "price": 851
+        "price": 868
       }
     ],
     "model_code": "360mm-io-lcd-light-loop",
@@ -1902,7 +1793,7 @@
         "vendor": "tms",
         "vendor_sku": "BW032",
         "title": "be quiet! LIGHT LOOP IO LCD 360mm",
-        "price": 833
+        "price": 850
       }
     ],
     "model_code": "360mm-io-lcd-light-loop",
@@ -1933,7 +1824,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9061005-WW",
         "title": "Corsair iCUE LINK H100i RGB AIO 240mm White Liquid CPU Cooler",
-        "price": 578
+        "price": 590
       }
     ],
     "model_code": "aio-cooler-cpu-h100i-icue-link-liquid",
@@ -1959,7 +1850,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9061001-WW",
         "title": "Corsair iCUE LINK H100i RGB AIO Liquid CPU Cooler",
-        "price": 672
+        "price": 685
       }
     ],
     "model_code": "aio-cooler-cpu-h100i-icue-link-liquid",
@@ -2019,7 +1910,7 @@
         "vendor": "tms",
         "vendor_sku": "TULONGW360-B",
         "title": "Coolleo Tulong Warrior W360 Black Water Cooler",
-        "price": 335
+        "price": 342
       }
     ],
     "model_code": "cooler-tulong-w360-warrior-water",
@@ -2045,7 +1936,7 @@
         "vendor": "tms",
         "vendor_sku": "TULONGW360-W",
         "title": "Coolleo Tulong Warrior W360 White Water Cooler",
-        "price": 335
+        "price": 342
       }
     ],
     "model_code": "cooler-tulong-w360-warrior-water",
@@ -2158,7 +2049,7 @@
         "vendor": "tms",
         "vendor_sku": "MLY-D36M-A23PZ-R1",
         "title": "מערכת קירור נוזלי Cooler Master PL360 Flux למעבד",
-        "price": 822
+        "price": 839
       }
     ],
     "model_code": "flux-pl360",
@@ -2184,7 +2075,7 @@
         "vendor": "tms",
         "vendor_sku": "MLY-D36M-A23PZ-RW",
         "title": "CoolerMaster PL360 Flux White Liquid Cooler",
-        "price": 835
+        "price": 852
       }
     ],
     "model_code": "flux-pl360",
@@ -2210,7 +2101,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-80034-1",
         "title": "מארז מחשב Antec Dark Cube",
-        "price": 869
+        "price": 886
       }
     ],
     "model_code": "0-1-761345-80034-cube-dark"
@@ -2256,7 +2147,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-81046-3",
         "title": "מארז מחשב Antec NX420",
-        "price": 240
+        "price": 244
       }
     ],
     "model_code": "0-3-761345-81046-description-nx420-product-short"
@@ -2279,7 +2170,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10168-4",
         "title": "מארז מחשב Antec Performance 1 M Black",
-        "price": 879
+        "price": 897
       }
     ],
     "model_code": "1-m-performance"
@@ -2302,7 +2193,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10169-1",
         "title": "מארז מחשב Antec Performance 1 M Aventurine",
-        "price": 879
+        "price": 897
       }
     ],
     "model_code": "1-m-performance"
@@ -2325,7 +2216,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10168-4",
         "title": "מארז מחשב Antec Performance 1 M Black",
-        "price": 879
+        "price": 897
       }
     ],
     "model_code": "1-m-performance",
@@ -2349,7 +2240,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10169-1",
         "title": "מארז מחשב Antec Performance 1 M Aventurine",
-        "price": 879
+        "price": 897
       }
     ],
     "model_code": "1-m-performance",
@@ -2414,7 +2305,7 @@
         "vendor": "tms",
         "vendor_sku": "FLUX-PRO",
         "title": "מארז מחשב Antec FLUX PRO",
-        "price": 725
+        "price": 740
       }
     ],
     "model_code": "1x140mm-2x120mm-3x140mm-fans-flux-full-pro-reverse-tower-tranquil"
@@ -2437,7 +2328,7 @@
         "vendor": "tms",
         "vendor_sku": "FD-C-POA2A-03",
         "title": "מארז מחשב Fractal Design Pop 2 Air - Black TG RGB",
-        "price": 538
+        "price": 549
       }
     ],
     "model_code": "2-air-pop-tg",
@@ -2456,7 +2347,7 @@
         "vendor": "tms",
         "vendor_sku": "FD-C-POA2A-02",
         "title": "מארז מחשב Fractal Design Pop 2 Air - Black TG",
-        "price": 463
+        "price": 473
       }
     ],
     "model_code": "2-air-pop-tg",
@@ -2480,7 +2371,7 @@
         "vendor": "tms",
         "vendor_sku": "FD-C-POV2A-02",
         "title": "מארז מחשב Fractal Design Pop 2 Vision Black RGB",
-        "price": 538
+        "price": 549
       }
     ],
     "model_code": "2-pop-vision",
@@ -2506,7 +2397,7 @@
         "vendor": "tms",
         "vendor_sku": "FD-C-POV2A-03",
         "title": "Fractal Design Pop 2 Vision White RGB",
-        "price": 538
+        "price": 549
       }
     ],
     "model_code": "2-pop-vision",
@@ -2539,7 +2430,7 @@
         "vendor": "tms",
         "vendor_sku": "B4W",
         "title": "Lian-Li B4 Mesh White Case",
-        "price": 355
+        "price": 362
       }
     ],
     "model_code": "21-3l-b4-case-compact-mesh"
@@ -2569,7 +2460,7 @@
         "vendor": "tms",
         "vendor_sku": "B4X",
         "title": "Lian-Li B4 Mesh Black Case",
-        "price": 330
+        "price": 336
       }
     ],
     "model_code": "21-3l-b4-case-compact-mesh"
@@ -2660,7 +2551,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW83",
         "title": "be quiet! LIGHT BASE 500 Black",
-        "price": 470
+        "price": 480
       }
     ],
     "model_code": "3-4-500-base-bgw83-light-pure-wings"
@@ -2683,7 +2574,7 @@
         "vendor": "tms",
         "vendor_sku": "BIFROST",
         "title": "מארז מחשב IPPON BIFROST Glass RGB",
-        "price": 257
+        "price": 262
       }
     ],
     "model_code": "3-bifrost-rainbow"
@@ -2699,7 +2590,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW64",
         "title": "מארז מחשב be quiet! SHADOW BASE 800FX White",
-        "price": 873
+        "price": 891
       },
       {
         "listing_key": "yahav:9430",
@@ -2736,7 +2627,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011296-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS ARGB Modular Black",
-        "price": 474
+        "price": 484
       },
       {
         "listing_key": "yahav:10543",
@@ -2776,7 +2667,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011312-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS Modular צבע שחור",
-        "price": 436
+        "price": 444
       }
     ],
     "model_code": "4000d-frame-modular-rs",
@@ -2809,7 +2700,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011297-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS ARGB Modular White",
-        "price": 488
+        "price": 498
       },
       {
         "listing_key": "yahav:10545",
@@ -2849,7 +2740,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011313-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS Modular White צבע לבן",
-        "price": 436
+        "price": 444
       }
     ],
     "model_code": "4000d-frame-modular-rs",
@@ -2868,7 +2759,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW71",
         "title": "מארז מחשב be quiet! LIGHT BASE 900 FX",
-        "price": 896
+        "price": 914
       },
       {
         "listing_key": "yahav:9954",
@@ -2891,7 +2782,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW72",
         "title": "מארז מחשב be quiet! LIGHT BASE 900 FX White",
-        "price": 905
+        "price": 923
       },
       {
         "listing_key": "yahav:9955",
@@ -2928,7 +2819,7 @@
         "vendor": "tms",
         "vendor_sku": "P7S",
         "title": "מארז מחשב Antec P7S",
-        "price": 262
+        "price": 267
       }
     ],
     "model_code": "4x120mm-fans-mid-p7-pwm-s-tower-tower"
@@ -2951,7 +2842,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW35",
         "title": "מארז מחשב be quiet! PURE BASE 500",
-        "price": 389
+        "price": 397
       },
       {
         "listing_key": "yahav:5950",
@@ -2981,7 +2872,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW85",
         "title": "be quiet! LIGHT BASE 500 LX Black",
-        "price": 649
+        "price": 662
       }
     ],
     "model_code": "500-base-light-lx"
@@ -3004,7 +2895,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW86",
         "title": "be quiet! LIGHT BASE 500 LX White",
-        "price": 649
+        "price": 662
       }
     ],
     "model_code": "500-base-light-lx"
@@ -3034,7 +2925,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011307-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS Black",
-        "price": 611
+        "price": 623
       },
       {
         "listing_key": "yahav:11655",
@@ -3067,7 +2958,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011309-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS ARGB Black",
-        "price": 672
+        "price": 685
       }
     ],
     "model_code": "5000d-frame-rs",
@@ -3100,7 +2991,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011308-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS White",
-        "price": 611
+        "price": 623
       },
       {
         "listing_key": "yahav:11677",
@@ -3133,7 +3024,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011310-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS ARGB White",
-        "price": 672
+        "price": 685
       }
     ],
     "model_code": "5000d-frame-rs",
@@ -3166,7 +3057,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW43",
         "title": "מארז מחשב be quiet! PURE BASE 500FX",
-        "price": 591
+        "price": 603
       },
       {
         "listing_key": "yahav:8237",
@@ -3203,7 +3094,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW77",
         "title": "מארז מחשב be quiet! PURE BASE 501 DX White",
-        "price": 511
+        "price": 521
       },
       {
         "listing_key": "yahav:11098",
@@ -3233,7 +3124,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW78",
         "title": "מארז מחשב be quiet! PURE BASE 501 LX Black",
-        "price": 560
+        "price": 571
       },
       {
         "listing_key": "yahav:11064",
@@ -3270,7 +3161,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW79",
         "title": "מארז מחשב be quiet! PURE BASE 501 LX White",
-        "price": 560
+        "price": 571
       },
       {
         "listing_key": "yahav:11063",
@@ -3300,7 +3191,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW21",
         "title": "be quiet! Case PURE BASE 600 Window Black",
-        "price": 497
+        "price": 507
       }
     ],
     "model_code": "600-base-case-pure-window"
@@ -3330,7 +3221,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW65",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 DX",
-        "price": 560
+        "price": 571
       },
       {
         "listing_key": "yahav:9942",
@@ -3367,7 +3258,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW66",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 DX White",
-        "price": 596
+        "price": 608
       },
       {
         "listing_key": "yahav:9943",
@@ -3404,7 +3295,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW67",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 LX",
-        "price": 694
+        "price": 708
       },
       {
         "listing_key": "yahav:9951",
@@ -3441,7 +3332,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW68",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 LX White",
-        "price": 761
+        "price": 777
       },
       {
         "listing_key": "yahav:9953",
@@ -3478,7 +3369,7 @@
         "vendor": "tms",
         "vendor_sku": "CXMIRROR",
         "title": "מארז מחשב Antec CX Mirror Black",
-        "price": 321
+        "price": 327
       }
     ],
     "model_code": "7x120mm-cx-fans-mid-mirror-tower"
@@ -3494,7 +3385,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW60",
         "title": "מארז מחשב be quiet! SHADOW BASE 800",
-        "price": 622
+        "price": 635
       },
       {
         "listing_key": "yahav:9412",
@@ -3517,7 +3408,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW61",
         "title": "מארז מחשב be quiet! SHADOW BASE 800DX",
-        "price": 676
+        "price": 690
       },
       {
         "listing_key": "yahav:9424",
@@ -3554,7 +3445,7 @@
         "vendor": "tms",
         "vendor_sku": "BGW69",
         "title": "מארז מחשב be quiet! LIGHT BASE 900 DX",
-        "price": 681
+        "price": 694
       },
       {
         "listing_key": "yahav:9952",
@@ -3591,7 +3482,7 @@
         "vendor": "tms",
         "vendor_sku": "A3W",
         "title": "מארז מחשב Lian-Li A3 White",
-        "price": 304
+        "price": 311
       }
     ],
     "model_code": "a3-case"
@@ -3621,7 +3512,7 @@
         "vendor": "tms",
         "vendor_sku": "A3X",
         "title": "מארז מחשב Lian-Li A3 Black",
-        "price": 325
+        "price": 331
       }
     ],
     "model_code": "a3-case"
@@ -3644,7 +3535,7 @@
         "vendor": "tms",
         "vendor_sku": "A3W-WD",
         "title": "מארז מחשב Lian-Li A3 Wood White",
-        "price": 381
+        "price": 388
       },
       {
         "listing_key": "yahav:10414",
@@ -3677,7 +3568,7 @@
         "vendor": "tms",
         "vendor_sku": "A3W-WDG",
         "title": "מארז מחשב Lian-Li A3 Wood and Glass Edition White",
-        "price": 397
+        "price": 405
       }
     ],
     "model_code": "a3-wood",
@@ -3703,7 +3594,7 @@
         "vendor": "tms",
         "vendor_sku": "A3X-WD",
         "title": "מארז מחשב Lian-Li A3 Wood Black",
-        "price": 396
+        "price": 404
       },
       {
         "listing_key": "yahav:10157",
@@ -3736,7 +3627,7 @@
         "vendor": "tms",
         "vendor_sku": "A3X-WDG",
         "title": "מארז מחשב Lian-Li A3 Wood and Glass Edition Black",
-        "price": 406
+        "price": 414
       },
       {
         "listing_key": "yahav:10645",
@@ -3803,7 +3694,7 @@
         "vendor": "tms",
         "vendor_sku": "CHIMERA",
         "title": "מארז מחשב IPPON CHIMERA",
-        "price": 255
+        "price": 260
       }
     ],
     "model_code": "argb-chimera-tg"
@@ -3833,7 +3724,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10240-7",
         "title": "מארז מחשב Antec AX1000 ARGB",
-        "price": 287
+        "price": 292
       }
     ],
     "model_code": "ax1000"
@@ -3856,7 +3747,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10207-0",
         "title": "מארז מחשב Antec AX67 ARGB",
-        "price": 166
+        "price": 169
       }
     ],
     "model_code": "ax67"
@@ -3879,7 +3770,7 @@
         "vendor": "tms",
         "vendor_sku": "AX90",
         "title": "מארז מחשב Antec AX90",
-        "price": 282
+        "price": 288
       }
     ],
     "model_code": "ax90"
@@ -3902,7 +3793,7 @@
         "vendor": "tms",
         "vendor_sku": "ERA-ITX-BU",
         "title": "מארז מחשב Fractal Design Era ITX Cobalt",
-        "price": 682
+        "price": 696
       }
     ],
     "model_code": "bu-cobalt-era-era-itx-itx-tg"
@@ -3925,7 +3816,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10225-4",
         "title": "מארז מחשב Antec C5 CURVE ARGB Black",
-        "price": 404
+        "price": 412
       }
     ],
     "model_code": "c5-curve"
@@ -3948,7 +3839,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10226-1",
         "title": "מארז מחשב Antec C5 CURVE ARGB White",
-        "price": 413
+        "price": 421
       }
     ],
     "model_code": "c5-curve"
@@ -3971,7 +3862,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10225-4",
         "title": "מארז מחשב Antec C5 CURVE ARGB Black",
-        "price": 404
+        "price": 412
       }
     ],
     "model_code": "c5-curve",
@@ -3995,7 +3886,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10226-1",
         "title": "מארז מחשב Antec C5 CURVE ARGB White",
-        "price": 413
+        "price": 421
       }
     ],
     "model_code": "c5-curve",
@@ -4012,7 +3903,7 @@
         "vendor": "tms",
         "vendor_sku": "C6WOOD",
         "title": "מארז Antec C6 WOOD שחור",
-        "price": 352
+        "price": 359
       },
       {
         "listing_key": "1pc:221405",
@@ -4035,7 +3926,7 @@
         "vendor": "tms",
         "vendor_sku": "C6WOOD-W",
         "title": "מארז Antec C6 WOOD לבן",
-        "price": 378
+        "price": 386
       },
       {
         "listing_key": "1pc:221406",
@@ -4072,7 +3963,7 @@
         "vendor": "tms",
         "vendor_sku": "C8W",
         "title": "מארז מחשב Antec C8 White",
-        "price": 374
+        "price": 381
       }
     ],
     "model_code": "c8-c8w-case"
@@ -4095,7 +3986,7 @@
         "vendor": "tms",
         "vendor_sku": "ERA-ITX-CHP",
         "title": "מארז מחשב Fractal Design Era ITX Gold TG",
-        "price": 682
+        "price": 696
       }
     ],
     "model_code": "chp-era-era-gold-itx-itx-tg"
@@ -4118,7 +4009,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10170-7",
         "title": "מארז מחשב Antec CX800 ARGB Black",
-        "price": 255
+        "price": 260
       }
     ],
     "model_code": "cx800"
@@ -4141,7 +4032,7 @@
         "vendor": "tms",
         "vendor_sku": "DP501",
         "title": "מארז מחשב Antec DP501 ARGB Dark Phantom",
-        "price": 248
+        "price": 254
       }
     ],
     "model_code": "dark-dp501-phantom"
@@ -4164,7 +4055,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-80051-8",
         "title": "מארז מחשב Antec DP502 Flux White",
-        "price": 365
+        "price": 372
       }
     ],
     "model_code": "dp502-flux"
@@ -4187,7 +4078,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-H51FW-01",
         "title": "מארז מחשב NZXT H5 Flow White",
-        "price": 392
+        "price": 400
       }
     ],
     "model_code": "flow-h5",
@@ -4230,7 +4121,7 @@
         "vendor": "tms",
         "vendor_sku": "FLUXM",
         "title": "מארז מחשב Antec FLUX M",
-        "price": 226
+        "price": 231
       }
     ],
     "model_code": "flux-m"
@@ -4253,7 +4144,7 @@
         "vendor": "tms",
         "vendor_sku": "FLUX-PRO-W",
         "title": "מארז מחשב Antec FLUX PRO White",
-        "price": 699
+        "price": 713
       }
     ],
     "model_code": "flux-pro-white"
@@ -4283,7 +4174,7 @@
         "vendor": "tms",
         "vendor_sku": "FLUXREAR",
         "title": "מארז מחשב Antec FLUX REAR",
-        "price": 345
+        "price": 352
       }
     ],
     "model_code": "flux-rear"
@@ -4313,7 +4204,7 @@
         "vendor": "tms",
         "vendor_sku": "FLUX-W",
         "title": "מארז מחשב Antec FLUX White",
-        "price": 418
+        "price": 426
       }
     ],
     "model_code": "flux-white"
@@ -4336,7 +4227,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10104-2",
         "title": "מארז מחשב Antec ISK110 Vesa-U3",
-        "price": 372
+        "price": 379
       }
     ],
     "model_code": "isk110-u3-vesa"
@@ -4434,7 +4325,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-81027-2",
         "title": "מארז מחשב Antec NX200M",
-        "price": 148
+        "price": 151
       }
     ],
     "model_code": "nx200m"
@@ -4457,7 +4348,7 @@
         "vendor": "tms",
         "vendor_sku": "NX240",
         "title": "מארז מחשב Antec NX240",
-        "price": 246
+        "price": 251
       },
       {
         "listing_key": "yahav:5602",
@@ -4487,7 +4378,7 @@
         "vendor": "tms",
         "vendor_sku": "NX280",
         "title": "מארז מחשב Antec NX280",
-        "price": 246
+        "price": 251
       },
       {
         "listing_key": "yahav:6545",
@@ -4517,7 +4408,7 @@
         "vendor": "tms",
         "vendor_sku": "NX290",
         "title": "מארז מחשב Antec NX290",
-        "price": 166
+        "price": 169
       }
     ],
     "model_code": "nx290"
@@ -4540,7 +4431,7 @@
         "vendor": "tms",
         "vendor_sku": "NX291",
         "title": "מארז מחשב Antec NX291",
-        "price": 175
+        "price": 178
       }
     ],
     "model_code": "nx291"
@@ -4563,7 +4454,7 @@
         "vendor": "tms",
         "vendor_sku": "NX300",
         "title": "מארז מחשב Antec NX300",
-        "price": 193
+        "price": 196
       }
     ],
     "model_code": "nx300"
@@ -4586,7 +4477,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-81041-8",
         "title": "מארז מחשב Antec NX410",
-        "price": 242
+        "price": 247
       }
     ],
     "model_code": "nx410"
@@ -4609,7 +4500,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-81042-5",
         "title": "מארז מחשב Antec NX410 White",
-        "price": 273
+        "price": 279
       }
     ],
     "model_code": "nx410"
@@ -4632,7 +4523,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-81082-1",
         "title": "מארז מחשב Antec NX800 White",
-        "price": 444
+        "price": 453
       }
     ],
     "model_code": "nx800"
@@ -4655,7 +4546,7 @@
         "vendor": "tms",
         "vendor_sku": "NX800",
         "title": "מארז מחשב Antec NX800",
-        "price": 430
+        "price": 439
       }
     ],
     "model_code": "nx800"
@@ -4671,7 +4562,7 @@
         "vendor": "tms",
         "vendor_sku": "P20C",
         "title": "מארז מחשב Antec P20C",
-        "price": 347
+        "price": 354
       }
     ],
     "model_code": "p20c",
@@ -4688,7 +4579,7 @@
         "vendor": "tms",
         "vendor_sku": "P20CARGB",
         "title": "מארז מחשב Antec P20C ARGB",
-        "price": 365
+        "price": 372
       },
       {
         "listing_key": "yahav:8199",
@@ -4721,7 +4612,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10234-6",
         "title": "מארז מחשב Antec VX320 ARGB",
-        "price": 169
+        "price": 172
       }
     ],
     "model_code": "vx320"
@@ -4774,7 +4665,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-77511-3",
         "title": "Antec Prizm 120 ARGB 3+2+C 3 in 1 Pack With Fan Controller",
-        "price": 217
+        "price": 221
       }
     ],
     "model_code": "1-120-2-3-3-argb-c-controller-fan-in-pack-prizm"
@@ -4804,7 +4695,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSLLCD1W1B",
         "title": "Lian-Li UNI SL Wireless LCD 120mm Reverse Black Fan",
-        "price": 201
+        "price": 205
       }
     ],
     "model_code": "12-fan-sl-uni-wireless",
@@ -4840,7 +4731,7 @@
         "vendor": "tms",
         "vendor_sku": "SST-AN120B-ARGB-3PK",
         "title": "SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans Black",
-        "price": 157
+        "price": 160
       },
       {
         "listing_key": "1pc:212144",
@@ -4884,7 +4775,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-77512-0",
         "title": "Antec Prizm 120 ARGB 5+C  5in1 With Controller",
-        "price": 212
+        "price": 217
       }
     ],
     "model_code": "120-5-5in1-c-controller-prizm"
@@ -4914,7 +4805,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-57009-1",
         "title": "מאוורר למארז Antec Fusion 120 ARGB 120mm",
-        "price": 67
+        "price": 69
       }
     ],
     "model_code": "120-fan-fusion"
@@ -4944,7 +4835,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-74045-6",
         "title": "מאוורר למארז Antec Fusion 120 ARGB 120mm White",
-        "price": 72
+        "price": 73
       }
     ],
     "model_code": "120-fan-fusion"
@@ -4967,7 +4858,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-77772-8",
         "title": "Antec Neo Prizm T3 120 ARGB Fan",
-        "price": 54
+        "price": 55
       }
     ],
     "model_code": "120-fan-neo-prizm-t3"
@@ -4990,7 +4881,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-40059-6",
         "title": "Antec Orbit 120 ARGB x3 Fans",
-        "price": 197
+        "price": 201
       }
     ],
     "model_code": "120-fans-orbit-x3"
@@ -5013,7 +4904,7 @@
         "vendor": "tms",
         "vendor_sku": "CL-C25",
         "title": "Coolleo 120mm FDB 1600RPM ARGB",
-        "price": 30
+        "price": 31
       }
     ],
     "model_code": "120mm-1600rpm-argb-fdb"
@@ -5036,7 +4927,7 @@
         "vendor": "tms",
         "vendor_sku": "CL-S120",
         "title": "Coolleo 120mm DB Bearing 3000RPM",
-        "price": 135
+        "price": 138
       }
     ],
     "model_code": "120mm-3000rpm-bearing-db"
@@ -5052,7 +4943,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSL1F1B",
         "title": "מאוורר Lian-Li 120mm UNI FAN SL FLEX Reverse Blade שחור",
-        "price": 104
+        "price": 106
       }
     ],
     "model_code": "120mm-blade-fan-flex-reverse-sl-uni",
@@ -5069,34 +4960,11 @@
         "vendor": "tms",
         "vendor_sku": "12RSL1F1W",
         "title": "מאוורר Lian-Li 120mm UNI FAN SL FLEX Reverse Blade לבן",
-        "price": 104
+        "price": 106
       }
     ],
     "model_code": "120mm-blade-fan-flex-reverse-sl-uni",
     "manufacturer_pn": []
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case_fan",
-    "product_id": "model:case_fan:14-al-prisma-pwm-140mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:FD-FAN-PRI-AL14-PWM",
-        "vendor": "tms",
-        "vendor_sku": "FD-FAN-PRI-AL14-PWM",
-        "title": "Fractal Design Prisma AL-14 ARGB PWM",
-        "price": 103
-      },
-      {
-        "listing_key": "1pc:155603",
-        "vendor": "1pc",
-        "vendor_sku": "FD-FAN-PRI-AL14-PWM-WT",
-        "title": "מאוורר למארז Fractal Design Prisma AL-14 ARGB PWM בצבע לבן",
-        "price": 114
-      }
-    ],
-    "model_code": "14-al-prisma-pwm"
   },
   {
     "kind": "variant_conflict",
@@ -5150,7 +5018,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-77774-2",
         "title": "Antec Neo Prizm T3 140 ARGB Fan",
-        "price": 63
+        "price": 64
       }
     ],
     "model_code": "140-fan-neo-prizm-t3"
@@ -5180,7 +5048,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-40036-7",
         "title": "Antec TQ Tranquil 140mm ARGB PWM Fan",
-        "price": 58
+        "price": 59
       }
     ],
     "model_code": "140mm-argb-argb-pwm-tranquil"
@@ -5203,7 +5071,7 @@
         "vendor": "tms",
         "vendor_sku": "DS140",
         "title": "Nanoxia Deep Silence 140mm Ultra quiet Case Fan",
-        "price": 64
+        "price": 65
       }
     ],
     "model_code": "140mm-case-deep-fan-quiet-silence-ultra"
@@ -5226,7 +5094,7 @@
         "vendor": "tms",
         "vendor_sku": "NF-A14IPPC2000",
         "title": "Noctua NF-A14IPPC-2000 140mm Industrial 2000 RPM Fan",
-        "price": 143
+        "price": 146
       }
     ],
     "model_code": "2000-a14ippc-nf",
@@ -5252,7 +5120,7 @@
         "vendor": "tms",
         "vendor_sku": "NF-A14IPPC2000PWM",
         "title": "Noctua NF-A14IPPC-2000 140mm Industrial 2000 RPM PWM Fan",
-        "price": 133
+        "price": 136
       }
     ],
     "model_code": "2000-a14ippc-nf",
@@ -5278,7 +5146,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050086-WW",
         "title": "Corsair AF140 LED Red (2018) 140mm Fan",
-        "price": 90
+        "price": 91
       }
     ],
     "model_code": "2018-af140-fan-led",
@@ -5304,7 +5172,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050087-WW",
         "title": "Corsair AF140 LED (2018) Blue 140mm Fan",
-        "price": 68
+        "price": 69
       }
     ],
     "model_code": "2018-af140-fan-led",
@@ -5364,7 +5232,7 @@
         "vendor": "tms",
         "vendor_sku": "BL079",
         "title": "be quiet! Light Wings 140mm PWM High-Speed 3 Pack",
-        "price": 321
+        "price": 327
       },
       {
         "listing_key": "yahav:9602",
@@ -5390,7 +5258,7 @@
         "vendor": "tms",
         "vendor_sku": "BL078",
         "title": "be quiet! Light Wings 140mm PWM ערכת 3 מאווררים",
-        "price": 325
+        "price": 332
       }
     ],
     "model_code": "3-light-pwm-wings",
@@ -5416,7 +5284,7 @@
         "vendor": "tms",
         "vendor_sku": "BL100",
         "title": "סט 3 מאווררים be quiet! Light Wings White 120mm PWM",
-        "price": 303
+        "price": 310
       },
       {
         "listing_key": "yahav:8516",
@@ -5449,7 +5317,7 @@
         "vendor": "tms",
         "vendor_sku": "BL101",
         "title": "סט 3 מאווררים be quiet! Light Wings White 120mm PWM High-Speed",
-        "price": 303
+        "price": 310
       }
     ],
     "model_code": "3-light-pwm-wings",
@@ -5475,7 +5343,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050118-WW",
         "title": "Corsair iCUE ML140 RGB ELITE Premium 140mm PWM White",
-        "price": 118
+        "price": 120
       }
     ],
     "model_code": "elite-icue-ml140-premium-pwm",
@@ -5501,7 +5369,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050119-WW",
         "title": "Corsair iCUE ML140 RGB ELITE Premium 140mm PWM לבן - שני מאווררים",
-        "price": 293
+        "price": 299
       }
     ],
     "model_code": "elite-icue-ml140-premium-pwm",
@@ -5527,7 +5395,7 @@
         "vendor": "tms",
         "vendor_sku": "NF-R8DUX1200",
         "title": "Noctua NF-R8 Redux-1200 RPM 80mm Fan",
-        "price": 60
+        "price": 61
       }
     ],
     "model_code": "fan-nf-r8-redux",
@@ -5553,7 +5421,7 @@
         "vendor": "tms",
         "vendor_sku": "NF-R8DUX1800",
         "title": "Noctua NF-R8 Redux-1800 RPM 80mm Fan",
-        "price": 60
+        "price": 61
       }
     ],
     "model_code": "fan-nf-r8-redux",
@@ -5579,7 +5447,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-40034-3",
         "title": "Antec P12R PWM ARGB 120mm Reverse Black Fan",
-        "price": 36
+        "price": 37
       }
     ],
     "model_code": "fan-p12r-pwm-reverse"
@@ -5602,7 +5470,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-40038-1",
         "title": "Antec P14 ARGB 140mm PWM Fan",
-        "price": 40
+        "price": 41
       }
     ],
     "model_code": "fan-p14-pwm"
@@ -5632,7 +5500,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9051060-WW",
         "title": "ערכת מאווררים Corsair iCUE LINK RX360 II Unified Frame RGB PWM White",
-        "price": 396
+        "price": 404
       }
     ],
     "model_code": "frame-icue-ii-link-pwm-rx360-unified",
@@ -5665,7 +5533,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9051062-WW",
         "title": "יחידת מאווררים Corsair iCUE LINK RX360 II Unified Frame RGB PWM White",
-        "price": 356
+        "price": 363
       }
     ],
     "model_code": "frame-icue-ii-link-pwm-rx360-unified",
@@ -5691,7 +5559,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050077-WW",
         "title": "מאוורר Corsair ML140 PRO RGB LED 140mm PWM עם מיסב Magnetic Levitation",
-        "price": 101
+        "price": 103
       }
     ],
     "model_code": "led-ml140-pro-pwm",
@@ -5717,7 +5585,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050078-WW",
         "title": "ערכת שני מאווררי Corsair ML140 PRO RGB 140mm PWM עם Lighting Node PRO",
-        "price": 346
+        "price": 353
       }
     ],
     "model_code": "led-ml140-pro-pwm",
@@ -5743,7 +5611,7 @@
         "vendor": "tms",
         "vendor_sku": "A30-1700",
         "title": "קירור למעבד Antec A30",
-        "price": 45
+        "price": 46
       }
     ],
     "model_code": "1700-1700-a30-a30"
@@ -5766,7 +5634,7 @@
         "vendor": "tms",
         "vendor_sku": "RR-212A-18PC-A1",
         "title": "מאוורר למעבד CoolerMaster Hyper 212 RGB",
-        "price": 85
+        "price": 87
       }
     ],
     "model_code": "212-hyper",
@@ -5809,7 +5677,7 @@
         "vendor": "tms",
         "vendor_sku": "BK005",
         "title": "קירור אוויר למעבד be quiet! Shadow Rock 3 White",
-        "price": 255
+        "price": 260
       },
       {
         "listing_key": "yahav:6746",
@@ -5842,7 +5710,7 @@
         "vendor": "tms",
         "vendor_sku": "BK004",
         "title": "קירור אוויר למעבד be quiet! Shadow Rock 3",
-        "price": 233
+        "price": 238
       },
       {
         "listing_key": "yahav:5032",
@@ -5882,7 +5750,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-74007-4",
         "title": "מאוורר למעבד Antec FRIGUSAIR 400 ARGB",
-        "price": 152
+        "price": 155
       }
     ],
     "model_code": "400-frigusair"
@@ -5928,7 +5796,7 @@
         "vendor": "tms",
         "vendor_sku": "CL-B60-DIG-BK",
         "title": "Coolleo B60 DIG BK (V2) CPU Cooler",
-        "price": 178
+        "price": 181
       },
       {
         "listing_key": "yahav:9994",
@@ -5961,7 +5829,7 @@
         "vendor": "tms",
         "vendor_sku": "CL-B60-DIG-BKV2-ARGB",
         "title": "Coolleo B60 DIG BK (V2) ARGB 245W CPU Cooler",
-        "price": 184
+        "price": 187
       }
     ],
     "model_code": "b60-bk-cooler-cpu-dig-v2",
@@ -5987,7 +5855,7 @@
         "vendor": "tms",
         "vendor_sku": "C400",
         "title": "מאוורר למעבד Antec C400",
-        "price": 133
+        "price": 136
       }
     ],
     "model_code": "c400"
@@ -6010,7 +5878,7 @@
         "vendor": "tms",
         "vendor_sku": "NH-D15",
         "title": "Noctua NH-D15 CPU Cooler",
-        "price": 422
+        "price": 430
       },
       {
         "listing_key": "yahav:105",
@@ -6033,7 +5901,7 @@
         "vendor": "tms",
         "vendor_sku": "F620DIGITALPRO-W",
         "title": "Antec F620 Digital Pro מצנן מעבד לבן",
-        "price": 176
+        "price": 179
       }
     ],
     "model_code": "digital-f620-pro",
@@ -6050,7 +5918,7 @@
         "vendor": "tms",
         "vendor_sku": "F620DIGITALPRO",
         "title": "קירור למעבד Antec F620 Digital Pro",
-        "price": 171
+        "price": 175
       }
     ],
     "model_code": "digital-f620-pro",
@@ -6067,7 +5935,7 @@
         "vendor": "tms",
         "vendor_sku": "F400ARGB-W",
         "title": "Antec F400 ARGB מצנן מעבד לבן",
-        "price": 94
+        "price": 96
       }
     ],
     "model_code": "f400",
@@ -6086,7 +5954,7 @@
         "vendor": "tms",
         "vendor_sku": "F400ARGB",
         "title": "Antec F400 ARGB מצנן מעבד",
-        "price": 85
+        "price": 87
       }
     ],
     "model_code": "f400",
@@ -6112,7 +5980,7 @@
         "vendor": "tms",
         "vendor_sku": "NH-P1",
         "title": "קירור פסיבי למעבד Noctua NH-P1",
-        "price": 466
+        "price": 475
       }
     ],
     "model_code": "nh-p1"
@@ -6135,7 +6003,7 @@
         "vendor": "tms",
         "vendor_sku": "C10105FB",
         "title": "Intel Core i3 10105F / 1200 Box",
-        "price": 202
+        "price": 206
       }
     ],
     "model_code": "10105f"
@@ -6158,7 +6026,7 @@
         "vendor": "tms",
         "vendor_sku": "C10105FT",
         "title": "Intel Core i3 10105F / 1200 Tray",
-        "price": 202
+        "price": 206
       }
     ],
     "model_code": "10105f"
@@ -6181,7 +6049,7 @@
         "vendor": "tms",
         "vendor_sku": "C10400T",
         "title": "Intel Core i5 10400 / 1200 Tray",
-        "price": 567
+        "price": 579
       }
     ],
     "model_code": "10400"
@@ -6204,7 +6072,7 @@
         "vendor": "tms",
         "vendor_sku": "C10400FT",
         "title": "Intel Core i5 10400F / 1200 Tray",
-        "price": 404
+        "price": 413
       }
     ],
     "model_code": "10400f"
@@ -6227,7 +6095,7 @@
         "vendor": "tms",
         "vendor_sku": "C10600KT",
         "title": "Intel Core i5 10600K / 1200 Tray",
-        "price": 669
+        "price": 682
       }
     ],
     "model_code": "10600k"
@@ -6250,7 +6118,7 @@
         "vendor": "tms",
         "vendor_sku": "C10700KB-A",
         "title": "Intel Core i7 10700K / 1200 Box Avengers Edition",
-        "price": 919
+        "price": 938
       }
     ],
     "model_code": "10700k"
@@ -6273,7 +6141,7 @@
         "vendor": "tms",
         "vendor_sku": "C10700KFB",
         "title": "Intel Core i7 10700KF / 1200 Box",
-        "price": 791
+        "price": 807
       }
     ],
     "model_code": "10700kf"
@@ -6296,7 +6164,7 @@
         "vendor": "tms",
         "vendor_sku": "C10700KFT",
         "title": "Intel Core i7 10700KF / 1200 Tray",
-        "price": 769
+        "price": 785
       }
     ],
     "model_code": "10700kf"
@@ -6319,7 +6187,7 @@
         "vendor": "tms",
         "vendor_sku": "C11400FT",
         "title": "Intel Core i5 11400F / 1200 Tray",
-        "price": 470
+        "price": 480
       }
     ],
     "model_code": "11400f"
@@ -6342,7 +6210,7 @@
         "vendor": "tms",
         "vendor_sku": "C12100T",
         "title": "Intel Core i3 12100 / 1700 Tray",
-        "price": 506
+        "price": 516
       }
     ],
     "model_code": "12100"
@@ -6365,7 +6233,7 @@
         "vendor": "tms",
         "vendor_sku": "C12600KFT",
         "title": "Intel Core i5 12600KF / 1700 Tray",
-        "price": 645
+        "price": 658
       }
     ],
     "model_code": "12600kf"
@@ -6388,7 +6256,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700T",
         "title": "Intel Core i7 12700 / 1700 Tray",
-        "price": 1240
+        "price": 1265
       },
       {
         "listing_key": "ivory:43097",
@@ -6434,7 +6302,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700FT",
         "title": "Intel Core i7 12700F / 1700 Tray",
-        "price": 1187
+        "price": 1211
       },
       {
         "listing_key": "ivory:43412",
@@ -6464,7 +6332,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700KFT",
         "title": "Intel Core i7 12700KF / 1700 Tray",
-        "price": 989
+        "price": 1009
       }
     ],
     "model_code": "12700kf"
@@ -6487,7 +6355,7 @@
         "vendor": "tms",
         "vendor_sku": "C13900FB",
         "title": "Intel Core i9 13900F / 1700 Box",
-        "price": 1830
+        "price": 1867
       }
     ],
     "model_code": "13900f"
@@ -6510,7 +6378,7 @@
         "vendor": "tms",
         "vendor_sku": "C13900KT",
         "title": "Intel Core i9 13900K / 1700 Tray",
-        "price": 2009
+        "price": 2050
       }
     ],
     "model_code": "13900k"
@@ -6533,7 +6401,7 @@
         "vendor": "tms",
         "vendor_sku": "C14700KB",
         "title": "Intel Core i7 14700K / 1700 Box no Fan",
-        "price": 1473
+        "price": 1503
       }
     ],
     "model_code": "14700k"
@@ -6556,7 +6424,7 @@
         "vendor": "tms",
         "vendor_sku": "C14900KST",
         "title": "Intel Core i9 14900KS / 1700 Tray",
-        "price": 3282
+        "price": 3349
       }
     ],
     "model_code": "14900ks"
@@ -6579,7 +6447,7 @@
         "vendor": "tms",
         "vendor_sku": "C245T",
         "title": "Intel Core Ultra 5 245 / 1851 Tray",
-        "price": 1263
+        "price": 1289
       }
     ],
     "model_code": "245"
@@ -6602,7 +6470,7 @@
         "vendor": "tms",
         "vendor_sku": "C265FT",
         "title": "Intel Core Ultra 7 265F / 1851 Tray",
-        "price": 1294
+        "price": 1320
       }
     ],
     "model_code": "265f"
@@ -6625,7 +6493,7 @@
         "vendor": "tms",
         "vendor_sku": "C285T",
         "title": "Intel Core Ultra 9 285 / 1851 Tray",
-        "price": 2570
+        "price": 2622
       }
     ],
     "model_code": "285"
@@ -6648,7 +6516,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000159",
         "title": "AMD Ryzen 3 3300X AM4 Tray",
-        "price": 189
+        "price": 193
       }
     ],
     "model_code": "3300x"
@@ -6671,7 +6539,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000050",
         "title": "AMD Ryzen 5 3500 AM4 Tray",
-        "price": 207
+        "price": 211
       }
     ],
     "model_code": "3500"
@@ -6701,7 +6569,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000457",
         "title": "AMD Ryzen 5 5500 AM4 Tray",
-        "price": 396
+        "price": 404
       }
     ],
     "model_code": "5500"
@@ -6724,7 +6592,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001905",
         "title": "AMD Ryzen 5 5500F AM4 Tray",
-        "price": 418
+        "price": 426
       }
     ],
     "model_code": "5500f"
@@ -6777,7 +6645,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001488",
         "title": "AMD Ryzen 5 5600GT AM4 Tray",
-        "price": 675
+        "price": 689
       }
     ],
     "model_code": "5600gt"
@@ -6807,7 +6675,7 @@
         "vendor": "tms",
         "vendor_sku": "100-100000065",
         "title": "AMD Ryzen 5 5600X AM4 Tray",
-        "price": 528
+        "price": 538
       }
     ],
     "model_code": "5600x"
@@ -6830,7 +6698,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000926",
         "title": "AMD Ryzen 7 5700X AM4 Tray",
-        "price": 695
+        "price": 709
       }
     ],
     "model_code": "5700x"
@@ -6853,7 +6721,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001748",
         "title": "AMD Ryzen 7 PRO 5755G AM4 Tray",
-        "price": 790
+        "price": 806
       }
     ],
     "model_code": "5755g"
@@ -6893,7 +6761,7 @@
         "vendor": "tms",
         "vendor_sku": "100-100000651WOF",
         "title": "AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1603
+        "price": 1635
       }
     ],
     "model_code": "5800x3d",
@@ -6949,7 +6817,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000593",
         "title": "AMD Ryzen 5 7600X AM5 Tray",
-        "price": 769
+        "price": 785
       }
     ],
     "model_code": "7600x"
@@ -6979,7 +6847,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000592",
         "title": "AMD Ryzen 7 7700 AM5 Tray",
-        "price": 809
+        "price": 825
       }
     ],
     "model_code": "7700"
@@ -7016,7 +6884,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000591",
         "title": "מעבד AMD Ryzen 7 7700X AM5 Tray",
-        "price": 989
+        "price": 1009
       }
     ],
     "model_code": "7700x"
@@ -7039,7 +6907,7 @@
         "vendor": "tms",
         "vendor_sku": "C7740XB",
         "title": "Intel Core i7 7740X / 2066 Box",
-        "price": 647
+        "price": 660
       }
     ],
     "model_code": "7740x"
@@ -7069,7 +6937,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001591",
         "title": "AMD Ryzen 5 8400F AM5 Tray",
-        "price": 475
+        "price": 484
       },
       {
         "listing_key": "ivory:154048",
@@ -7099,7 +6967,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001183",
         "title": "AMD Ryzen 5 PRO 8500G AM5 Tray",
-        "price": 616
+        "price": 628
       }
     ],
     "model_code": "8500g"
@@ -7175,7 +7043,7 @@
         "vendor": "tms",
         "vendor_sku": "C9300TT",
         "title": "Intel Core i3 9300T / 1151 Tray",
-        "price": 396
+        "price": 404
       }
     ],
     "model_code": "9300t"
@@ -7251,7 +7119,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001404",
         "title": "AMD Ryzen 7 9700X AM5 Tray",
-        "price": 1121
+        "price": 1144
       }
     ],
     "model_code": "9700x"
@@ -7311,7 +7179,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001973",
         "title": "AMD Ryzen 7 9850X3D AM5 Tray",
-        "price": 2110
+        "price": 2131
       }
     ],
     "model_code": "9850x3d"
@@ -7341,14 +7209,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000662",
         "title": "AMD Ryzen 9 9900X AM5 Tray",
-        "price": 1759
-      },
-      {
-        "listing_key": "ivory:130800",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000662",
-        "title": "מעבד AMD Ryzen 9 9900X Tray",
-        "price": 1575
+        "price": 1794
       }
     ],
     "model_code": "9900x"
@@ -7378,7 +7239,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001368",
         "title": "AMD Ryzen 9 9900X3D AM5 Tray",
-        "price": 2309
+        "price": 2356
       },
       {
         "listing_key": "ivory:147253",
@@ -7415,7 +7276,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001277",
         "title": "AMD Ryzen 9 9950X AM5 Tray",
-        "price": 2113
+        "price": 2156
       }
     ],
     "model_code": "9950x"
@@ -7445,7 +7306,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001978",
         "title": "AMD Ryzen 9 9950X3D2 Dual Edition AM5 Tray",
-        "price": 3986
+        "price": 4067
       },
       {
         "listing_key": "ivory:161527",
@@ -7475,7 +7336,7 @@
         "vendor": "tms",
         "vendor_sku": "90YV0MP2-M0NA00",
         "title": "כרטיס מסך ASUS Dual RTX 5060 Ti OC 8GB GDDR7",
-        "price": 2770
+        "price": 2826
       }
     ],
     "model_code": "5060-dual-gddr7-oc-rtx-ti",
@@ -7494,7 +7355,7 @@
         "vendor": "tms",
         "vendor_sku": "90YV0MP3-M0NA00",
         "title": "Asus Dual RTX 5060 Ti 8GB GDDR7 OC Edition",
-        "price": 2770
+        "price": 2826
       }
     ],
     "model_code": "5060-dual-gddr7-oc-rtx-ti",
@@ -7513,7 +7374,7 @@
         "vendor": "tms",
         "vendor_sku": "RX76008G-F-V2",
         "title": "PowerColor RX 7600 8G-F/V2",
-        "price": 2132
+        "price": 2175
       },
       {
         "listing_key": "1pc:221471",
@@ -7543,7 +7404,7 @@
         "vendor": "tms",
         "vendor_sku": "KF560C30BWEAK2-32",
         "title": "Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
-        "price": 2594
+        "price": 2647
       },
       {
         "listing_key": "yahav:10209",
@@ -7569,7 +7430,7 @@
         "vendor": "tms",
         "vendor_sku": "KF560C30BWEK2-32",
         "title": "Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
-        "price": 2858
+        "price": 2916
       }
     ],
     "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
@@ -7595,7 +7456,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3036F16GX2-RS5K",
         "title": "G.Skill Ripjaws S5 DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0",
-        "price": 2924
+        "price": 2983
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-ripjaws-s5-xmp",
@@ -7621,7 +7482,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3040F16GX2-RS5K",
         "title": "G.Skill Ripjaws S5 DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0",
-        "price": 2928
+        "price": 2988
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-ripjaws-s5-xmp",
@@ -7647,7 +7508,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3036F16GX2-TZ5RK",
         "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0",
-        "price": 3025
+        "price": 3086
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
@@ -7673,7 +7534,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3040F16GX2-TZ5K",
         "title": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0",
-        "price": 3025
+        "price": 3086
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
@@ -7699,7 +7560,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3040F16GX2-TZ5RK",
         "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0",
-        "price": 2924
+        "price": 2983
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
@@ -7725,7 +7586,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
-        "price": 2924
+        "price": 2983
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
@@ -7751,7 +7612,7 @@
         "vendor": "tms",
         "vendor_sku": "6000J3040F16GX2-TZ5S",
         "title": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000 CL30 Silver XMP 3.0",
-        "price": 3025
+        "price": 3086
       }
     ],
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
@@ -7777,7 +7638,7 @@
         "vendor": "tms",
         "vendor_sku": "CMT32GX5M2E6200C36",
         "title": "Corsair Dominator Platinum RGB DDR5 32GB (2x16GB) 6200 CL36 XMP 3.0",
-        "price": 2481
+        "price": 2532
       }
     ],
     "model_code": "0-2x16gb-3-6200-cl36-dominator-xmp",
@@ -7803,7 +7664,7 @@
         "vendor": "tms",
         "vendor_sku": "CMT32GX5M2X6200C36",
         "title": "Corsair Dominator Platinum RGB DDR5 32GB (2x16GB) 6200 CL36 XMP 3.0",
-        "price": 2638
+        "price": 2692
       }
     ],
     "model_code": "0-2x16gb-3-6200-cl36-dominator-xmp",
@@ -7829,7 +7690,7 @@
         "vendor": "tms",
         "vendor_sku": "CMH48GX5M2B7000C40",
         "title": "Corsair DDR5 48GB (2x24GB) 7000 CL40 Vengeance RGB XMP 3.0 זיכרון למחשב",
-        "price": 3319
+        "price": 3387
       }
     ],
     "model_code": "0-2x24gb-3-7000-cl40-vengeance-xmp",
@@ -7855,7 +7716,7 @@
         "vendor": "tms",
         "vendor_sku": "CMK48GX5M2B7000C40",
         "title": "Corsair Vengeance DDR5 48GB (2x24GB) 7000 CL40 XMP 3.0",
-        "price": 3319
+        "price": 3387
       }
     ],
     "model_code": "0-2x24gb-3-7000-cl40-vengeance-xmp",
@@ -7881,7 +7742,7 @@
         "vendor": "tms",
         "vendor_sku": "CMH64GX5M4B5600Z36",
         "title": "Corsair Vengeance RGB DDR5 64GB (4x16GB) 5600 CL36 EXPO/XMP 3.0",
-        "price": 4397
+        "price": 4486
       }
     ],
     "model_code": "0-3-4x16gb-5600-cl36-expo-vengeance-xmp",
@@ -7900,7 +7761,7 @@
         "vendor": "tms",
         "vendor_sku": "CMK64GX5M4B5600Z36",
         "title": "Corsair Vengeance DDR5 64GB (4x16GB) 5600 CL36 EXPO/XMP 3.0",
-        "price": 4924
+        "price": 5024
       }
     ],
     "model_code": "0-3-4x16gb-5600-cl36-expo-vengeance-xmp",
@@ -7919,7 +7780,7 @@
         "vendor": "tms",
         "vendor_sku": "CMH64GX5M4B6400C32",
         "title": "Corsair Vengeance RGB DDR5 64GB (4x16GB) 6400 CL32 XMP 3.0",
-        "price": 5364
+        "price": 5473
       }
     ],
     "model_code": "0-3-4x16gb-6400-cl32-vengeance-xmp",
@@ -7938,7 +7799,7 @@
         "vendor": "tms",
         "vendor_sku": "CMK64GX5M4B6400C32",
         "title": "Corsair Vengeance DDR5 64GB (4x16GB) 6400 CL32 XMP 3.0",
-        "price": 5364
+        "price": 5473
       }
     ],
     "model_code": "0-3-4x16gb-6400-cl32-vengeance-xmp",
@@ -7964,7 +7825,7 @@
         "vendor": "tms",
         "vendor_sku": "GAOG432GB3200C16BDC",
         "title": "GeIL DDR4 32GB (2x16GB) 3200 CL16 ORION Edition Gray",
-        "price": 1024
+        "price": 1045
       }
     ],
     "model_code": "2x16gb-3200-cl16-orion",
@@ -7983,7 +7844,7 @@
         "vendor": "tms",
         "vendor_sku": "GAOSG432GB3200C16BDC",
         "title": "GEIL DDR4 32GB (2x16GB) 3200 CL16 ORION RGB מהדורת בצבע אפור",
-        "price": 1055
+        "price": 1077
       }
     ],
     "model_code": "2x16gb-3200-cl16-orion",
@@ -8002,7 +7863,7 @@
         "vendor": "tms",
         "vendor_sku": "GAVSG532GB6000C36CDC",
         "title": "GEIL DDR5 32GB (2x16GB) 6000 CL36 ORION V RGB AMD מהדורה אפורה",
-        "price": 2220
+        "price": 2297
       }
     ],
     "model_code": "2x16gb-6000-amd-cl36-orion-v",
@@ -8021,7 +7882,7 @@
         "vendor": "tms",
         "vendor_sku": "GAVG532GB6000C36CDC",
         "title": "זיכרון GEIL DDR5 32GB (2x16GB) 6000 CL36 ORION V מהדורת AMD בצבע אפור",
-        "price": 2216
+        "price": 2274
       }
     ],
     "model_code": "2x16gb-6000-amd-cl36-orion-v",
@@ -8040,7 +7901,7 @@
         "vendor": "tms",
         "vendor_sku": "KD5AGUA80-60A300H",
         "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2537
+        "price": 2588
       },
       {
         "listing_key": "1pc:221534",
@@ -8063,7 +7924,7 @@
         "vendor": "tms",
         "vendor_sku": "KD5AGUA80-60A300J",
         "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
-        "price": 2638
+        "price": 2692
       },
       {
         "listing_key": "1pc:221535",
@@ -8086,7 +7947,7 @@
         "vendor": "tms",
         "vendor_sku": "KD5BGUA80-60A300G",
         "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5408
+        "price": 5518
       },
       {
         "listing_key": "1pc:221536",
@@ -8109,7 +7970,7 @@
         "vendor": "tms",
         "vendor_sku": "KD5BGUA80-64A320G",
         "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6400 CL32 CRAS V RGB Black",
-        "price": 5496
+        "price": 5607
       },
       {
         "listing_key": "1pc:221538",
@@ -8132,7 +7993,7 @@
         "vendor": "tms",
         "vendor_sku": "GAOG416GB3200C16BDC",
         "title": "GEIL DDR4 16GB (2x8GB) 3200 CL16 ORION מהדורת בצבע אפור",
-        "price": 532
+        "price": 579
       },
       {
         "listing_key": "1pc:222244",
@@ -8158,7 +8019,7 @@
         "vendor": "tms",
         "vendor_sku": "GAOSG416GB3200C16BDC",
         "title": "GEIL DDR4 16GB (2x8GB) 3200 CL16 ORION RGB מהדורת בצבע אפור",
-        "price": 567
+        "price": 592
       }
     ],
     "model_code": "2x8gb-3200-cl16-orion",
@@ -8177,7 +8038,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-MODT-230HD4WIFI",
         "title": "MAXSUN MoDT 230H D4 WiFi",
-        "price": 1043
+        "price": 1064
       },
       {
         "listing_key": "1pc:221449",
@@ -8207,7 +8068,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1CX0-M1EAY0",
         "title": "Asus PRIME B760M-A WiFi D4",
-        "price": 725
+        "price": 740
       }
     ],
     "model_code": "a-b760m-d4-prime-wifi",
@@ -8233,7 +8094,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1CX0-M0EAY0",
         "title": "Asus Prime B760M-A WiFi D4",
-        "price": 723
+        "price": 737
       }
     ],
     "model_code": "a-b760m-d4-prime-wifi",
@@ -8282,7 +8143,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870MAORUSELITEWIFI7",
         "title": "Gigabyte X870M AORUS ELITE WiFi7",
-        "price": 1231
+        "price": 1256
       }
     ],
     "model_code": "aorus-elite-wifi7-x870m",
@@ -8308,7 +8169,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870MAORUSELITEWIFI7I",
         "title": "Gigabyte X870M AORUS ELITE WiFi7 ICE",
-        "price": 1231
+        "price": 1256
       }
     ],
     "model_code": "aorus-elite-wifi7-x870m",
@@ -8334,7 +8195,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890AORUSELITEWIFI7P",
         "title": "Gigabyte Z890 AORUS ELITE WiFi7 PLUS",
-        "price": 1328
+        "price": 1355
       }
     ],
     "model_code": "aorus-elite-wifi7-z890",
@@ -8367,7 +8228,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1GC0-M0EAY0",
         "title": "Asus Prime B550M-K ARGB",
-        "price": 523
+        "price": 533
       }
     ],
     "model_code": "b550m-k-prime",
@@ -8393,7 +8254,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB14V0-M0EAY0",
         "title": "לוח אם Asus PRIME B550M-K",
-        "price": 413
+        "price": 421
       }
     ],
     "model_code": "b550m-k-prime",
@@ -8442,7 +8303,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1GT0-M0EAY0",
         "title": "Asus TUF GAMING B650-E WiFi",
-        "price": 980
+        "price": 1000
       }
     ],
     "model_code": "b650-e-gaming-tuf-wifi",
@@ -8468,7 +8329,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1LT0-M0EAY0",
         "title": "Asus TUF GAMING B650E-E WiFi",
-        "price": 1014
+        "price": 1035
       }
     ],
     "model_code": "b650-e-gaming-tuf-wifi",
@@ -8494,7 +8355,7 @@
         "vendor": "tms",
         "vendor_sku": "GB760DS3HGEN5",
         "title": "Gigabyte B760 DS3H GEN5",
-        "price": 629
+        "price": 641
       }
     ],
     "model_code": "b760-ds3h",
@@ -8520,7 +8381,7 @@
         "vendor": "tms",
         "vendor_sku": "GB760DS3H",
         "title": "Gigabyte B760 DS3H",
-        "price": 576
+        "price": 588
       }
     ],
     "model_code": "b760-ds3h",
@@ -8539,7 +8400,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-TER-B760M-GKD5-WIFI",
         "title": "MAXSUN Terminator B760M GKD5 WiFi",
-        "price": 550
+        "price": 561
       },
       {
         "listing_key": "1pc:221410",
@@ -8614,7 +8475,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-ESP-B850M-WIFI6E",
         "title": "MAXSUN eSport B850M WiFi6E",
-        "price": 553
+        "price": 564
       },
       {
         "listing_key": "1pc:221412",
@@ -8667,7 +8528,7 @@
         "vendor": "tms",
         "vendor_sku": "GB860ME",
         "title": "Gigabyte B860M E",
-        "price": 435
+        "price": 444
       }
     ],
     "model_code": "b860m-e",
@@ -8693,7 +8554,7 @@
         "vendor": "tms",
         "vendor_sku": "GB860MEGEN5",
         "title": "Gigabyte B860M E GEN5",
-        "price": 541
+        "price": 552
       }
     ],
     "model_code": "b860m-e",
@@ -8719,7 +8580,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1JV0-M0EAY0",
         "title": "Asus TUF GAMING B860M-PLUS WIFI",
-        "price": 971
+        "price": 991
       }
     ],
     "model_code": "b860m-gaming-tuf-wifi",
@@ -8752,7 +8613,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1JW0-M0EAY0",
         "title": "Asus TUF GAMING B860M-PLUS",
-        "price": 928
+        "price": 947
       }
     ],
     "model_code": "b860m-gaming-tuf-wifi",
@@ -8778,7 +8639,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890EAGLEWIFI7PLUS",
         "title": "Gigabyte Z890 EAGLE WIFI7 PLUS",
-        "price": 1187
+        "price": 1211
       }
     ],
     "model_code": "eagle-wifi7-z890",
@@ -8804,7 +8665,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890EAGLEWIFI7",
         "title": "לוח אם Gigabyte Z890 EAGLE WiFi7",
-        "price": 1046
+        "price": 1068
       }
     ],
     "model_code": "eagle-wifi7-z890",
@@ -8830,7 +8691,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890EAGLEPLUS",
         "title": "Gigabyte Z890 EAGLE PLUS",
-        "price": 1060
+        "price": 1081
       }
     ],
     "model_code": "eagle-z890",
@@ -8856,7 +8717,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890EAGLE",
         "title": "לוח אם Gigabyte Z890 EAGLE",
-        "price": 1011
+        "price": 1032
       }
     ],
     "model_code": "eagle-z890",
@@ -8882,7 +8743,7 @@
         "vendor": "tms",
         "vendor_sku": "GH810MGAMINGWIFI6",
         "title": "Gigabyte H810M GAMING WiFi6",
-        "price": 585
+        "price": 597
       }
     ],
     "model_code": "gaming-h810m-wifi6",
@@ -8908,7 +8769,7 @@
         "vendor": "tms",
         "vendor_sku": "GH810MGAMINGWIFI6GEN5",
         "title": "Gigabyte H810M GAMING WiFi6 GEN5",
-        "price": 602
+        "price": 615
       }
     ],
     "model_code": "gaming-h810m-wifi6",
@@ -8934,7 +8795,7 @@
         "vendor": "tms",
         "vendor_sku": "GSK850",
         "title": "ספק כח Antec GSK 850W ATX3.1 80+ Gold Full Modular",
-        "price": 409
+        "price": 417
       },
       {
         "listing_key": "yahav:10207",
@@ -8964,7 +8825,7 @@
         "vendor": "tms",
         "vendor_sku": "SST-TR1000R-GM-WWW",
         "title": "SilverStone 1000W Triton 1000Rz Gold ATX 3.1 Fully Modular Power Supply White",
-        "price": 644
+        "price": 657
       }
     ],
     "model_code": "1-1000rz-3-triton",
@@ -8990,7 +8851,7 @@
         "vendor": "tms",
         "vendor_sku": "SST-TR1000R-GM",
         "title": "SilverStone 1000W Triton 1000Rz Gold ATX 3.1 Fully Modular Power Supply",
-        "price": 627
+        "price": 639
       }
     ],
     "model_code": "1-1000rz-3-triton",
@@ -9009,7 +8870,7 @@
         "vendor": "tms",
         "vendor_sku": "12122GXAFS-W",
         "title": "ספק כוח Seasonic Vertex GX-1200 1200W ATX 3.1 80+ Gold White",
-        "price": 1138
+        "price": 1161
       }
     ],
     "model_code": "1-1200-3-gx-vertex",
@@ -9026,7 +8887,7 @@
         "vendor": "tms",
         "vendor_sku": "12122GXAFS",
         "title": "ספק כוח Seasonic Vertex GX-1200 1200W ATX 3.1 80+ Gold",
-        "price": 1091
+        "price": 1113
       }
     ],
     "model_code": "1-1200-3-gx-vertex",
@@ -9043,7 +8904,7 @@
         "vendor": "tms",
         "vendor_sku": "GSK750V2",
         "title": "Antec PSU GSK 750W V2 ATX3.1 80+ Gold Full Modular",
-        "price": 369
+        "price": 377
       },
       {
         "listing_key": "1pc:221404",
@@ -9073,7 +8934,7 @@
         "vendor": "tms",
         "vendor_sku": "BN330",
         "title": "be quiet! SYSTEM POWER 10 850W",
-        "price": 435
+        "price": 444
       }
     ],
     "model_code": "10-power-system"
@@ -9096,7 +8957,7 @@
         "vendor": "tms",
         "vendor_sku": "BN306",
         "title": "be quiet! PSU 650W Straight Power 11 Platinum",
-        "price": 493
+        "price": 503
       }
     ],
     "model_code": "11-bn306-power-straight"
@@ -9119,7 +8980,7 @@
         "vendor": "tms",
         "vendor_sku": "BN253",
         "title": "ספק כוח be quiet! DARK POWER PRO 11 850W",
-        "price": 891
+        "price": 909
       }
     ],
     "model_code": "11-dark-power-pro"
@@ -9142,7 +9003,7 @@
         "vendor": "tms",
         "vendor_sku": "BN314",
         "title": "be quiet! PSU 750W DARK POWER 12",
-        "price": 799
+        "price": 815
       }
     ],
     "model_code": "12-bn314-dark-power"
@@ -9165,7 +9026,7 @@
         "vendor": "tms",
         "vendor_sku": "CSK650",
         "title": "Antec PSU CSK 650W 80+ Bronze",
-        "price": 242
+        "price": 247
       }
     ],
     "model_code": "650w-80-bronze-csk-psu"
@@ -9188,7 +9049,7 @@
         "vendor": "tms",
         "vendor_sku": "CSK750DC-W",
         "title": "ספק כוח Antec CSK 750 DC 750W 80+ Bronze White",
-        "price": 287
+        "price": 292
       }
     ],
     "model_code": "750-csk-dc",
@@ -9214,7 +9075,7 @@
         "vendor": "tms",
         "vendor_sku": "CSK750DC",
         "title": "ספק כוח Antec PSU 750W CSK 750 DC 80+ Bronze",
-        "price": 269
+        "price": 274
       }
     ],
     "model_code": "750-csk-dc",
@@ -9263,7 +9124,7 @@
         "vendor": "tms",
         "vendor_sku": "CP-9020273-EU",
         "title": "ספק כוח Corsair PSU 750W RM750x SHIFT 80+ Gold Fully Modular White",
-        "price": 611
+        "price": 623
       },
       {
         "listing_key": "yahav:9807",
@@ -9296,7 +9157,7 @@
         "vendor": "tms",
         "vendor_sku": "CP-9020298-EU",
         "title": "ספק כוח Corsair RM750x SHIFT 750W 80+ Gold Fully Modular",
-        "price": 651
+        "price": 665
       }
     ],
     "model_code": "fully-modular-rm750x-shift",
@@ -9322,7 +9183,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-11724-1",
         "title": "ANTEC PSU 750W NE750 Platinum",
-        "price": 502
+        "price": 512
       }
     ],
     "model_code": "ne750"
@@ -9345,7 +9206,7 @@
         "vendor": "tms",
         "vendor_sku": "SP1300",
         "title": "Antec PSU 1300W SP1300 Signature Platinum",
-        "price": 1030
+        "price": 1051
       }
     ],
     "model_code": "signature-sp1300"
@@ -9368,7 +9229,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP1T0BW",
         "title": "Samsung SSD 1TB 9100 PRO PCIe 5.0 NVMe M.2",
-        "price": 1112
+        "price": 1135
       },
       {
         "listing_key": "yahav:10503",
@@ -9401,7 +9262,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP1T0CW",
         "title": "Samsung 9100 PRO SSD 1TB PCIe 5.0 NVMe M.2 with Heatsink",
-        "price": 1178
+        "price": 1202
       }
     ],
     "model_code": "0-5-9100-pro",
@@ -9434,7 +9295,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP2T0BW",
         "title": "Samsung SSD 2TB 9100 PRO PCIe 5.0 NVMe M.2",
-        "price": 2110
+        "price": 2153
       },
       {
         "listing_key": "yahav:10505",
@@ -9467,7 +9328,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP2T0CW",
         "title": "Samsung 9100 PRO SSD 2TB PCIe 5.0 NVMe M.2 with Heatsink",
-        "price": 2154
+        "price": 2198
       }
     ],
     "model_code": "0-5-9100-pro",
@@ -9486,7 +9347,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP8T0BW",
         "title": "Samsung SSD 8TB 9100 PRO PCIe 5.0 NVMe M.2",
-        "price": 9673
+        "price": 9869
       },
       {
         "listing_key": "yahav:11276",
@@ -9519,7 +9380,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP8T0CW",
         "title": "Samsung 9100 PRO 8TB SSD PCIe 5.0 NVMe M.2 with Heatsink",
-        "price": 10684
+        "price": 10901
       }
     ],
     "model_code": "0-5-9100-pro",
@@ -9545,7 +9406,7 @@
         "vendor": "tms",
         "vendor_sku": "MS256GBX8",
         "title": "MAXSUN 256GB 2.5\" SATA3 SSD",
-        "price": 180
+        "price": 184
       }
     ],
     "model_code": "2-256gb-5-sata3-ssd",
@@ -9564,7 +9425,7 @@
         "vendor": "tms",
         "vendor_sku": "MS256GBX5",
         "title": "MAXSUN 256GB 2.5\" SATA3 SSD",
-        "price": 180
+        "price": 184
       }
     ],
     "model_code": "2-256gb-5-sata3-ssd",
@@ -9595,7 +9456,7 @@
         "vendor": "tms",
         "vendor_sku": "CT2000T710SSD8",
         "title": "Crucial T710 2TB PCIe Gen5 NVMe M.2 SSD",
-        "price": 1803
+        "price": 1839
       }
     ],
     "model_code": "2280-5-t710",
@@ -9640,7 +9501,7 @@
         "vendor": "tms",
         "vendor_sku": "ST12000NT001",
         "title": "Seagate HDD 12TB 7200 256MB SATA3 NAS IronWolf Pro",
-        "price": 2483
+        "price": 2533
       }
     ],
     "model_code": "24-7-ironwolf-nas",
@@ -9673,7 +9534,7 @@
         "vendor": "tms",
         "vendor_sku": "ST12000VN0008",
         "title": "Seagate HDD 12TB 7200 256MB SATA3 NAS IronWolf",
-        "price": 2117
+        "price": 2160
       }
     ],
     "model_code": "24-7-ironwolf-nas",
@@ -9699,7 +9560,7 @@
         "vendor": "tms",
         "vendor_sku": "ST20000VE002",
         "title": "Seagate 20TB 256MB 7200 SATA3 3.5\" HDD Skyhawk AI HDD",
-        "price": 3438
+        "price": 3508
       }
     ],
     "model_code": "ai-skyhawk",
@@ -9725,7 +9586,7 @@
         "vendor": "tms",
         "vendor_sku": "ST20000VE003",
         "title": "Seagate 20TB 512MB 7200 3.5\" SATA3 Skyhawk AI HDD",
-        "price": 3803
+        "price": 3880
       }
     ],
     "model_code": "ai-skyhawk",
@@ -9751,7 +9612,7 @@
         "vendor": "tms",
         "vendor_sku": "WD40EZAX",
         "title": "WD 4TB 256MB 5400 3.5\" SATA3 Blue HDD",
-        "price": 923
+        "price": 942
       }
     ],
     "model_code": "blue-wd",
@@ -9777,7 +9638,7 @@
         "vendor": "tms",
         "vendor_sku": "WD40EZZX",
         "title": "WD 4TB 128MB 5400 3.5\" SATA3 Blue HDD",
-        "price": 923
+        "price": 942
       }
     ],
     "model_code": "blue-wd",
@@ -9803,7 +9664,7 @@
         "vendor": "tms",
         "vendor_sku": "49353",
         "title": "Verbatim Vi550 S3 1TB 2.5\" SSD",
-        "price": 619
+        "price": 631
       }
     ],
     "model_code": "s3-vi550"
@@ -9826,7 +9687,7 @@
         "vendor": "tms",
         "vendor_sku": "CT4000T705SSD3",
         "title": "Crucial T705 4TB PCIe Gen5 NVMe M.2 SSD",
-        "price": 2918
+        "price": 2978
       }
     ],
     "model_code": "t705",
@@ -9852,7 +9713,7 @@
         "vendor": "tms",
         "vendor_sku": "CT4000T705SSD5",
         "title": "Crucial T705 4TB PCIe Gen5 NVMe M.2 SSD with Heatsink",
-        "price": 2918
+        "price": 2978
       }
     ],
     "model_code": "t705",
@@ -9878,7 +9739,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000910",
         "title": "AMD Ryzen 7 7800X3D AM5 Tray",
-        "price": 1350
+        "price": 1377
       },
       {
         "listing_key": "yahav:8631",
@@ -9916,7 +9777,7 @@
         "vendor": "tms",
         "vendor_sku": "C14600KT",
         "title": "Intel Core i5 14600K / 1700 Tray",
-        "price": 963
+        "price": 982
       },
       {
         "listing_key": "yahav:8753",
@@ -9953,7 +9814,7 @@
         "vendor": "tms",
         "vendor_sku": "C14600KFT",
         "title": "Intel Core i5 14600KF / 1700 Tray",
-        "price": 923
+        "price": 942
       },
       {
         "listing_key": "yahav:8755",
@@ -9983,7 +9844,7 @@
         "vendor": "tms",
         "vendor_sku": "CX300ARGB-W",
         "title": "מארז מחשב Antec CX300 ARGB White",
-        "price": 242
+        "price": 247
       },
       {
         "listing_key": "yahav:9573",
@@ -10013,7 +9874,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000719",
         "title": "AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3021
+        "price": 3082
       },
       {
         "listing_key": "yahav:10512",
@@ -10044,7 +9905,7 @@
         "vendor": "tms",
         "vendor_sku": "C265KT",
         "title": "Intel Core Ultra 7 265K / 1851 Tray",
-        "price": 1294
+        "price": 1320
       }
     ],
     "model_code": "265k"
@@ -10067,7 +9928,7 @@
         "vendor": "tms",
         "vendor_sku": "A4H2OA5",
         "title": "Lian-Li A4-H2O Silver Case",
-        "price": 829
+        "price": 845
       }
     ],
     "model_code": "a4-case-h2o"
@@ -10090,7 +9951,7 @@
         "vendor": "tms",
         "vendor_sku": "ULTRA360ARGB-W",
         "title": "קירור נוזלי למעבד Antec Ultra 360 ARGB לבן",
-        "price": 229
+        "price": 233
       }
     ],
     "model_code": "360-ultra"
@@ -10113,34 +9974,10 @@
         "vendor": "tms",
         "vendor_sku": "WDS200T4G0E-00CPS0",
         "title": "כונן WD Green SN3000 M.2 NVMe SSD בנפח 2TB",
-        "price": 1143
+        "price": 1166
       }
     ],
     "model_code": "green-sn3000-wd"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "cpu:amd:ryzen-9-9950x3d",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:128577",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000719WOF",
-        "title": "מעבד AMD Ryzen 9 9950X3D Box",
-        "price": 2910
-      },
-      {
-        "listing_key": "1pc:184604",
-        "vendor": "1pc",
-        "vendor_sku": "184604",
-        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
-        "price": 3761
-      }
-    ],
-    "model_code": "9950x3d",
-    "merged_from": "model:cpu:9950x3d"
   },
   {
     "kind": "split_candidate",
@@ -10160,7 +9997,7 @@
         "vendor": "tms",
         "vendor_sku": "O11DMIV2W",
         "title": "מארז מחשב Lian-Li O11 Dynamic Mini V2 White",
-        "price": 402
+        "price": 411
       },
       {
         "listing_key": "1pc:207996",
@@ -10257,7 +10094,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000589",
         "title": "AMD Ryzen 9 7900X AM5 Tray",
-        "price": 1553
+        "price": 1585
       },
       {
         "listing_key": "1pc:127416",
@@ -10281,7 +10118,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000597",
         "title": "AMD Ryzen 5 7500F AM5 Tray",
-        "price": 588
+        "price": 600
       },
       {
         "listing_key": "1pc:154854",
@@ -10312,7 +10149,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000651",
         "title": "AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1582
+        "price": 1614
       },
       {
         "listing_key": "1pc:155797",
@@ -10358,7 +10195,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000000927",
         "title": "AMD Ryzen 5 5600 AM4 Tray",
-        "price": 514
+        "price": 525
       },
       {
         "listing_key": "1pc:163368",
@@ -10396,7 +10233,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001084",
         "title": "AMD Ryzen 7 9800X3D AM5 Tray",
-        "price": 1925
+        "price": 1964
       },
       {
         "listing_key": "1pc:175540",
@@ -10427,7 +10264,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001350",
         "title": "AMD Ryzen Threadripper 7980X 64-core Tray",
-        "price": 14643
+        "price": 14940
       }
     ],
     "model_code": "7980x",
@@ -10449,7 +10286,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001352",
         "title": "AMD Ryzen Threadripper 7960X 24-core Tray",
-        "price": 7389
+        "price": 7539
       }
     ],
     "model_code": "7960x",
@@ -10471,7 +10308,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001405",
         "title": "AMD Ryzen 5 9600X AM5 Tray",
-        "price": 849
+        "price": 867
       },
       {
         "listing_key": "1pc:169701",
@@ -10502,7 +10339,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001406",
         "title": "AMD Ryzen 5 9500F AM5 Tray",
-        "price": 692
+        "price": 707
       },
       {
         "listing_key": "yahav:11047",
@@ -10533,7 +10370,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001590",
         "title": "AMD Ryzen 7 8700F AM5 Tray",
-        "price": 725
+        "price": 740
       },
       {
         "listing_key": "1pc:207742",
@@ -10571,7 +10408,7 @@
         "vendor": "tms",
         "vendor_sku": "C12700FB",
         "title": "Intel Core i7 12700F / 1700 Box",
-        "price": 1218
+        "price": 1243
       },
       {
         "listing_key": "1pc:109579",
@@ -10609,7 +10446,7 @@
         "vendor": "tms",
         "vendor_sku": "SNV3S-2000G",
         "title": "Kingston 2TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
-        "price": 1345
+        "price": 1373
       },
       {
         "listing_key": "1pc:174979",
@@ -10646,7 +10483,7 @@
         "vendor": "tms",
         "vendor_sku": "VCG5060T8DFXPB1-O",
         "title": "PNY RTX 5060 Ti 8GB OC Dual Fan",
-        "price": 2638
+        "price": 2692
       }
     ],
     "model_code": "1xhdmi-3xdp-5060ti-8gb-dual-fan-gddr7-geforce-oc-rtx"
@@ -10662,7 +10499,7 @@
         "vendor": "tms",
         "vendor_sku": "0-761345-10088-5",
         "title": "מארז מחשב Antec Performance 1 FT",
-        "price": 572
+        "price": 583
       }
     ],
     "model_code": "1-ft-performance"
@@ -11167,37 +11004,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:9900x",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:105814",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000662WOF",
-        "title": "מעבד AMD Ryzen 9 9900X Box",
-        "price": 1699
-      },
-      {
-        "listing_key": "ivory:130800",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000662",
-        "title": "מעבד AMD Ryzen 9 9900X Tray",
-        "price": 1575
-      }
-    ],
-    "model_code": "9900x",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:10105f",
     "vendor": "tms",
     "offers": [
@@ -11206,14 +11012,14 @@
         "vendor": "tms",
         "vendor_sku": "C10105FB",
         "title": "Intel Core i3 10105F / 1200 Box",
-        "price": 202
+        "price": 206
       },
       {
         "listing_key": "tms:C10105FT",
         "vendor": "tms",
         "vendor_sku": "C10105FT",
         "title": "Intel Core i3 10105F / 1200 Tray",
-        "price": 202
+        "price": 206
       }
     ],
     "model_code": "10105f",
@@ -11237,14 +11043,14 @@
         "vendor": "tms",
         "vendor_sku": "C10700KFB",
         "title": "Intel Core i7 10700KF / 1200 Box",
-        "price": 791
+        "price": 807
       },
       {
         "listing_key": "tms:C10700KFT",
         "vendor": "tms",
         "vendor_sku": "C10700KFT",
         "title": "Intel Core i7 10700KF / 1200 Tray",
-        "price": 769
+        "price": 785
       }
     ],
     "model_code": "10700kf",
@@ -11268,14 +11074,14 @@
         "vendor": "tms",
         "vendor_sku": "C12700FB",
         "title": "Intel Core i7 12700F / 1700 Box",
-        "price": 1218
+        "price": 1243
       },
       {
         "listing_key": "tms:C12700FT",
         "vendor": "tms",
         "vendor_sku": "C12700FT",
         "title": "Intel Core i7 12700F / 1700 Tray",
-        "price": 1187
+        "price": 1211
       }
     ],
     "model_code": "12700f",
@@ -11299,14 +11105,14 @@
         "vendor": "tms",
         "vendor_sku": "C270KPLUSB",
         "title": "Intel Core Ultra 7 270K Plus / 1851 Box",
-        "price": 1510
+        "price": 1541
       },
       {
         "listing_key": "tms:C270KPLUST",
         "vendor": "tms",
         "vendor_sku": "C270KPLUST",
         "title": "Intel Core Ultra 7 270K Plus / 1851 Tray",
-        "price": 1489
+        "price": 1519
       }
     ],
     "model_code": "270kplus",
@@ -11330,14 +11136,14 @@
         "vendor": "tms",
         "vendor_sku": "C285B",
         "title": "Intel Core Ultra 9 285 / 1851 Box",
-        "price": 2570
+        "price": 2622
       },
       {
         "listing_key": "tms:C285T",
         "vendor": "tms",
         "vendor_sku": "C285T",
         "title": "Intel Core Ultra 9 285 / 1851 Tray",
-        "price": 2570
+        "price": 2622
       }
     ],
     "model_code": "285",
@@ -11361,14 +11167,14 @@
         "vendor": "tms",
         "vendor_sku": "100-000000651",
         "title": "AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1582
+        "price": 1614
       },
       {
         "listing_key": "tms:100-100000651WOF",
         "vendor": "tms",
         "vendor_sku": "100-100000651WOF",
         "title": "AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1603
+        "price": 1635
       }
     ],
     "model_code": "5800x3d",
@@ -11392,17 +11198,48 @@
         "vendor": "tms",
         "vendor_sku": "100-000000589",
         "title": "AMD Ryzen 9 7900X AM5 Tray",
-        "price": 1553
+        "price": 1585
       },
       {
         "listing_key": "tms:100-100000589WOF",
         "vendor": "tms",
         "vendor_sku": "100-100000589WOF",
         "title": "AMD Ryzen 9 7900X AM5 Box",
-        "price": 1590
+        "price": 1622
       }
     ],
     "model_code": "7900x",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "cpu:amd:ryzen-9-9950x3d-tray",
+    "vendor": "tms",
+    "offers": [
+      {
+        "listing_key": "tms:100-000000719",
+        "vendor": "tms",
+        "vendor_sku": "100-000000719",
+        "title": "AMD Ryzen 9 9950X3D AM5 Tray",
+        "price": 3082
+      },
+      {
+        "listing_key": "tms:100-100000719WOF",
+        "vendor": "tms",
+        "vendor_sku": "100-100000719WOF",
+        "title": "AMD Ryzen 9 9950X3D AM5 Box",
+        "price": 3097
+      }
+    ],
+    "model_code": "9950x3d",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -12336,7 +12173,7 @@
         "vendor": "tms",
         "vendor_sku": "C2100T-P",
         "title": "מעבד Intel Core i3 2100 1155",
-        "price": 88
+        "price": 90
       }
     ],
     "model_code": "2100",
@@ -12483,7 +12320,7 @@
         "vendor": "tms",
         "vendor_sku": "XES4210",
         "title": "Intel XEON Silver 4210",
-        "price": 2300
+        "price": 2347
       }
     ],
     "model_code": "4210",
@@ -12504,7 +12341,7 @@
         "vendor": "tms",
         "vendor_sku": "XES4214",
         "title": "Intel XEON Silver 4214",
-        "price": 3114
+        "price": 3178
       }
     ],
     "model_code": "4214",
@@ -12567,7 +12404,7 @@
         "vendor": "tms",
         "vendor_sku": "XEG5215",
         "title": "XEON Gold 5215",
-        "price": 30410
+        "price": 31027
       }
     ],
     "model_code": "5215",
@@ -12588,7 +12425,7 @@
         "vendor": "tms",
         "vendor_sku": "XEG6230",
         "title": "XEON Gold 6230",
-        "price": 9078
+        "price": 9263
       }
     ],
     "model_code": "6230",
@@ -12609,7 +12446,7 @@
         "vendor": "tms",
         "vendor_sku": "XEG6240M",
         "title": "Intel XEON Gold 6240M",
-        "price": 30410
+        "price": 31027
       }
     ],
     "model_code": "6240m",
@@ -12630,7 +12467,7 @@
         "vendor": "tms",
         "vendor_sku": "EP7302",
         "title": "AMD EPYC 7302 16-Core (32-Threads)",
-        "price": 2614
+        "price": 2667
       }
     ],
     "model_code": "7302",
@@ -12672,7 +12509,7 @@
         "vendor": "tms",
         "vendor_sku": "EP7402P",
         "title": "AMD EPYC 7402P 24-Core (48-Threads)",
-        "price": 3485
+        "price": 3555
       }
     ],
     "model_code": "7402p",
@@ -12827,7 +12664,7 @@
         "vendor": "tms",
         "vendor_sku": "EP9654",
         "title": "AMD EPYC 9654 96-Core (192-Threads)",
-        "price": 17330
+        "price": 17682
       }
     ],
     "model_code": "9654",
@@ -12869,7 +12706,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890AORUSELITEWIFI7",
         "title": "Gigabyte Z890 AORUS ELITE WiFi7",
-        "price": 1187
+        "price": 1211
       },
       {
         "listing_key": "yahav:10144",
@@ -12909,7 +12746,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9060088-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS 240mm",
-        "price": 341
+        "price": 348
       },
       {
         "listing_key": "yahav:10396",
@@ -12956,7 +12793,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9060092-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB",
-        "price": 502
+        "price": 512
       },
       {
         "listing_key": "yahav:11419",
@@ -13003,7 +12840,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9060094-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB White",
-        "price": 502
+        "price": 512
       },
       {
         "listing_key": "yahav:10966",
@@ -13036,7 +12873,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AORUSWII360",
         "title": "Gigabyte GP-AORUS WATERFORCE II 360 Liquid Cooler",
-        "price": 541
+        "price": 552
       }
     ],
     "model_code": "360-aorus-aoruswii360-cooler-gp-gp-ii-liquid-waterforce",
@@ -13062,7 +12899,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AORUSWII360I",
         "title": "Gigabyte GP-AORUS WATERFORCE II 360 ICE Liquid Cooler",
-        "price": 519
+        "price": 529
       }
     ],
     "model_code": "360-aorus-aoruswii360i-cooler-gp-gp-ice-ii-liquid-waterforce",
@@ -13081,7 +12918,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AORUSELITE360",
         "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
-        "price": 835
+        "price": 852
       }
     ],
     "model_code": "360-aorus-elite",
@@ -13100,7 +12937,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AORUSELITE360I",
         "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360 ICE",
-        "price": 835
+        "price": 852
       }
     ],
     "model_code": "360-aorus-elite-ice",
@@ -13126,7 +12963,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-GIGABYTEEAGLE360",
         "title": "קירור נוזלי למעבד Gigabyte EAGLE 360",
-        "price": 347
+        "price": 354
       }
     ],
     "model_code": "360-eagle",
@@ -13152,7 +12989,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-GIGABYTEEAGLE360I",
         "title": "קירור נוזלי למעבד Gigabyte EAGLE 360 ICE",
-        "price": 347
+        "price": 354
       }
     ],
     "model_code": "360-eagle-ice",
@@ -13178,7 +13015,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-GIGABYTEGME360",
         "title": "קירור נוזלי למעבד Gigabyte GAMING 360",
-        "price": 426
+        "price": 435
       }
     ],
     "model_code": "360-gaming",
@@ -13204,7 +13041,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-GIGABYTEGME360I",
         "title": "קירור נוזלי למעבד Gigabyte GAMING 360 ICE",
-        "price": 426
+        "price": 435
       }
     ],
     "model_code": "360-gaming-ice",
@@ -13215,15 +13052,22 @@
   {
     "kind": "variant_conflict",
     "category": "aio",
-    "product_id": "model:aio:360-nautilus-rs-360mm",
+    "product_id": "model:aio:360-nautilus-rs-360mm-black",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "ivory:149485",
+        "vendor": "ivory",
+        "vendor_sku": "CW-9060089-WW",
+        "title": "קירור נוזלי למעבד CORSAIR NAUTILUS 360 RS – גודל 360 מ''מ – צבע שחור",
+        "price": 369
+      },
       {
         "listing_key": "tms:CW-9060089-WW",
         "vendor": "tms",
         "vendor_sku": "CW-9060089-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS 360",
-        "price": 391
+        "price": 399
       },
       {
         "listing_key": "yahav:10397",
@@ -13241,7 +13085,7 @@
   {
     "kind": "variant_conflict",
     "category": "aio",
-    "product_id": "model:aio:360-nautilus-rs-360mm-black",
+    "product_id": "model:aio:360-nautilus-rs-360mm-black-rgb",
     "vendor": "",
     "offers": [
       {
@@ -13270,7 +13114,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9060093-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB",
-        "price": 591
+        "price": 603
       },
       {
         "listing_key": "yahav:10404",
@@ -13317,7 +13161,7 @@
         "vendor": "tms",
         "vendor_sku": "CW-9060095-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB White",
-        "price": 596
+        "price": 608
       },
       {
         "listing_key": "yahav:10405",
@@ -13435,7 +13279,7 @@
         "vendor": "tms",
         "vendor_sku": "GB-C201PI",
         "title": "מארז מחשב Gigabyte C201 Panoramic ICE",
-        "price": 349
+        "price": 356
       }
     ],
     "model_code": "c201-ice-panoramic",
@@ -13461,7 +13305,7 @@
         "vendor": "tms",
         "vendor_sku": "GB-C201P",
         "title": "מארז מחשב Gigabyte C201 Panoramic",
-        "price": 336
+        "price": 343
       }
     ],
     "model_code": "c201-panoramic",
@@ -13487,7 +13331,7 @@
         "vendor": "tms",
         "vendor_sku": "GB-C500PI-ST",
         "title": "מארז מחשב Gigabyte C500 Panoramic Stealth ICE",
-        "price": 484
+        "price": 493
       }
     ],
     "model_code": "c500-ice-panoramic-stealth",
@@ -13513,7 +13357,7 @@
         "vendor": "tms",
         "vendor_sku": "GB-C500P-ST",
         "title": "מארז מחשב Gigabyte C500 Panoramic Stealth",
-        "price": 470
+        "price": 480
       }
     ],
     "model_code": "c500-panoramic-stealth",
@@ -13539,7 +13383,7 @@
         "vendor": "tms",
         "vendor_sku": "CX200MRGBELITEW",
         "title": "מארז Antec CX200M RGB Elite לבן",
-        "price": 209
+        "price": 213
       }
     ],
     "model_code": "cx200m-cx200mrgbelitew-elite",
@@ -13601,138 +13445,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221421",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 500
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 441
-      },
-      {
-        "listing_key": "yahav:11691",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221417",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 163
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
-        "price": 142
-      },
-      {
-        "listing_key": "yahav:11685",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 145
-      }
-    ],
-    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221418",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 168
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 147
-      },
-      {
-        "listing_key": "yahav:11687",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 150
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221422",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 485
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
-        "price": 457
-      },
-      {
-        "listing_key": "yahav:11693",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13748,7 +13460,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSLIND1F3B",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 583
+        "price": 595
       },
       {
         "listing_key": "yahav:11695",
@@ -13781,7 +13493,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSLIND1F1B",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
-        "price": 233
+        "price": 238
       },
       {
         "listing_key": "yahav:11688",
@@ -13814,7 +13526,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSLIND1F1W",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 244
+        "price": 248
       },
       {
         "listing_key": "yahav:11689",
@@ -13847,7 +13559,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSLIND1F3W",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 599
+        "price": 611
       },
       {
         "listing_key": "yahav:11697",
@@ -13860,6 +13572,138 @@
     "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221421",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 500
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 450
+      },
+      {
+        "listing_key": "yahav:11691",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221417",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
+        "price": 163
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
+        "price": 145
+      },
+      {
+        "listing_key": "yahav:11685",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 145
+      }
+    ],
+    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221418",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 168
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 150
+      },
+      {
+        "listing_key": "yahav:11687",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 150
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221422",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
+        "price": 485
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
+        "price": 466
+      },
+      {
+        "listing_key": "yahav:11693",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3W"
     ]
   },
   {
@@ -13880,7 +13724,7 @@
         "vendor": "tms",
         "vendor_sku": "12RTLLCD1F3B",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 538
+        "price": 549
       }
     ],
     "model_code": "120mm-12rtllcd1f3b-3-blade-fan-flex-lcd-pack-reverse-tl-uni",
@@ -13906,7 +13750,7 @@
         "vendor": "tms",
         "vendor_sku": "12RTLLCD1F1B",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade שחור",
-        "price": 213
+        "price": 217
       }
     ],
     "model_code": "120mm-blade-fan-flex-lcd-reverse-tl-uni",
@@ -13932,7 +13776,7 @@
         "vendor": "tms",
         "vendor_sku": "12RTLLCD1F1W",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade לבן",
-        "price": 218
+        "price": 223
       }
     ],
     "model_code": "120mm-blade-fan-flex-lcd-reverse-tl-uni",
@@ -13958,7 +13802,7 @@
         "vendor": "tms",
         "vendor_sku": "12RTLLCD1F3W",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 548
+        "price": 559
       }
     ],
     "model_code": "120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni",
@@ -13984,7 +13828,7 @@
         "vendor": "tms",
         "vendor_sku": "12SLIN1W1B",
         "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
-        "price": 136
+        "price": 139
       },
       {
         "listing_key": "yahav:10987",
@@ -14017,7 +13861,7 @@
         "vendor": "tms",
         "vendor_sku": "12SLIN1W3B",
         "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
-        "price": 422
+        "price": 431
       },
       {
         "listing_key": "yahav:10993",
@@ -14050,7 +13894,7 @@
         "vendor": "tms",
         "vendor_sku": "12SLIN1W1W",
         "title": "Lian-Li 120mm UNI FAN SL-INF Wireless White",
-        "price": 136
+        "price": 139
       },
       {
         "listing_key": "yahav:10985",
@@ -14083,7 +13927,7 @@
         "vendor": "tms",
         "vendor_sku": "12SLIN1W3W",
         "title": "Lian-Li 120mm UNI FAN SL-INF Wireless White x3 Fans",
-        "price": 422
+        "price": 431
       },
       {
         "listing_key": "yahav:10992",
@@ -14109,7 +13953,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSL1W1W",
         "title": "Lian-Li UNI SL Wireless 120mm Reverse White Fan",
-        "price": 121
+        "price": 123
       },
       {
         "listing_key": "yahav:10981",
@@ -14142,7 +13986,7 @@
         "vendor": "tms",
         "vendor_sku": "12RSL1W3W",
         "title": "Lian-Li UNI SL Wireless 120mm Reverse White x3 Fans",
-        "price": 392
+        "price": 400
       },
       {
         "listing_key": "yahav:10983",
@@ -14175,7 +14019,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050100-WW",
         "title": "Corsair iCUE QL140 RGB 140mm PWM Single Fan 2 Pack",
-        "price": 236
+        "price": 241
       },
       {
         "listing_key": "yahav:5530",
@@ -14215,7 +14059,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050099-WW",
         "title": "Corsair iCUE QL140 RGB 140mm PWM Single Fan",
-        "price": 130
+        "price": 133
       },
       {
         "listing_key": "yahav:5532",
@@ -14248,7 +14092,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050183-WW",
         "title": "Corsair RS140 ARGB 140mm PWM Fans - Dual Pack",
-        "price": 130
+        "price": 133
       },
       {
         "listing_key": "yahav:10107",
@@ -14281,7 +14125,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050182-WW",
         "title": "Corsair RS140 ARGB 140mm PWM Fan",
-        "price": 81
+        "price": 82
       },
       {
         "listing_key": "yahav:10106",
@@ -14314,7 +14158,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050186-WW",
         "title": "Corsair RS140 ARGB 140mm PWM Fan White",
-        "price": 81
+        "price": 83
       },
       {
         "listing_key": "yahav:10104",
@@ -14347,7 +14191,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050187-WW",
         "title": "Corsair RS140 ARGB 140mm PWM Fans White - Dual Pack",
-        "price": 142
+        "price": 145
       },
       {
         "listing_key": "yahav:10108",
@@ -14380,7 +14224,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050181-WW",
         "title": "Corsair RS120 ARGB 120mm PWM 3x Fans - Triple Pack",
-        "price": 152
+        "price": 155
       },
       {
         "listing_key": "yahav:10110",
@@ -14413,7 +14257,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050180-WW",
         "title": "Corsair RS120 ARGB PWM 120mm Fan",
-        "price": 69
+        "price": 71
       },
       {
         "listing_key": "yahav:10105",
@@ -14453,7 +14297,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050185-WW",
         "title": "Corsair RS120 ARGB 120mm PWM Fans - Triple Pack - White",
-        "price": 164
+        "price": 168
       },
       {
         "listing_key": "yahav:11611",
@@ -14479,7 +14323,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050098-WW",
         "title": "Corsair iCUE QL120 RGB 120mm PWM Single Fan 3 Pack",
-        "price": 322
+        "price": 328
       },
       {
         "listing_key": "yahav:5509",
@@ -14512,7 +14356,7 @@
         "vendor": "tms",
         "vendor_sku": "CO-9050097-WW",
         "title": "Corsair iCUE QL120 RGB 120mm PWM Single Fan",
-        "price": 106
+        "price": 108
       },
       {
         "listing_key": "yahav:6018",
@@ -14545,7 +14389,7 @@
         "vendor": "tms",
         "vendor_sku": "BL066",
         "title": "מאוורר למארז be quiet! Silent Wings 3 120mm PWM",
-        "price": 100
+        "price": 102
       },
       {
         "listing_key": "yahav:8507",
@@ -14578,7 +14422,7 @@
         "vendor": "tms",
         "vendor_sku": "BL093",
         "title": "be quiet! Silent Wings 4 120mm PWM",
-        "price": 99
+        "price": 101
       }
     ],
     "model_code": "4-pwm-silent-wings",
@@ -14604,7 +14448,7 @@
         "vendor": "tms",
         "vendor_sku": "BL114",
         "title": "be quiet! SILENT Wings 4 White 120mm PWM",
-        "price": 99
+        "price": 101
       },
       {
         "listing_key": "yahav:9377",
@@ -14637,7 +14481,7 @@
         "vendor": "tms",
         "vendor_sku": "BL096",
         "title": "be quiet! Silent Wings 4 140mm PWM",
-        "price": 103
+        "price": 105
       }
     ],
     "model_code": "4-pwm-silent-wings",
@@ -14663,7 +14507,7 @@
         "vendor": "tms",
         "vendor_sku": "BL070",
         "title": "מאוורר be quiet! Silent Wings 3 120mm PWM High-Speed",
-        "price": 100
+        "price": 102
       }
     ],
     "model_code": "3-bl070-high-pwm-silent-speed-wings",
@@ -14689,7 +14533,7 @@
         "vendor": "tms",
         "vendor_sku": "BL117",
         "title": "be quiet! SILENT Wings 4 White 140mm PWM high-speed",
-        "price": 110
+        "price": 112
       },
       {
         "listing_key": "yahav:9378",
@@ -14722,7 +14566,7 @@
         "vendor": "tms",
         "vendor_sku": "RF-D12TF-W1",
         "title": "NZXT F120 RGB DUO Triple Pack White 3-Fans",
-        "price": 413
+        "price": 421
       }
     ],
     "model_code": "3-d12tf-duo-f120-fans-rf-triple-w1",
@@ -14748,7 +14592,7 @@
         "vendor": "tms",
         "vendor_sku": "RF-D12SF-W1",
         "title": "NZXT F120 RGB Duo Fans 120mm White",
-        "price": 129
+        "price": 131
       }
     ],
     "model_code": "d12sf-duo-f120-fans-rf-w1",
@@ -14774,7 +14618,7 @@
         "vendor": "tms",
         "vendor_sku": "12CL1W3B",
         "title": "Lian-Li 120mm UNI FAN CL Wireless Black x3 Fans",
-        "price": 215
+        "price": 219
       },
       {
         "listing_key": "yahav:10977",
@@ -14807,7 +14651,7 @@
         "vendor": "tms",
         "vendor_sku": "12CL1W3W",
         "title": "Lian-Li 120mm UNI FAN CL Wireless White x3 Fans",
-        "price": 241
+        "price": 246
       },
       {
         "listing_key": "yahav:10980",
@@ -15116,7 +14960,7 @@
         "vendor": "tms",
         "vendor_sku": "N5070EAGLEOCICE12GD",
         "title": "Gigabyte RTX 5070 EAGLE OC ICE SFF 12G GV-N5070EAGLEOC ICE-12GD",
-        "price": 4265
+        "price": 4351
       },
       {
         "listing_key": "yahav:10437",
@@ -15149,7 +14993,7 @@
         "vendor": "tms",
         "vendor_sku": "N5070EAGLEOC12GD",
         "title": "Gigabyte RTX 5070 EAGLE OC SFF 12G GV-N5070EAGLE OC-12GD",
-        "price": 4177
+        "price": 4262
       },
       {
         "listing_key": "yahav:10435",
@@ -15189,7 +15033,7 @@
         "vendor": "tms",
         "vendor_sku": "R9070XTGAMINGOC16",
         "title": "Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING OC-16GD",
-        "price": 5144
+        "price": 5248
       },
       {
         "listing_key": "yahav:10446",
@@ -15222,7 +15066,7 @@
         "vendor": "tms",
         "vendor_sku": "R907XGAMINGOCICE16GD",
         "title": "Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G",
-        "price": 5144
+        "price": 5248
       },
       {
         "listing_key": "yahav:11421",
@@ -15267,7 +15111,7 @@
         "vendor": "tms",
         "vendor_sku": "N5060EAGLEOC8GD",
         "title": "Gigabyte GeForce RTX 5060 EAGLE OC 8G GV-N5060EAGLE OC-8GD",
-        "price": 2418
+        "price": 2467
       },
       {
         "listing_key": "yahav:10619",
@@ -15300,7 +15144,7 @@
         "vendor": "tms",
         "vendor_sku": "GZ890AORUSELITEWF7ICE",
         "title": "Gigabyte Z890 AORUS ELITE WiFi7 ICE",
-        "price": 1275
+        "price": 1301
       },
       {
         "listing_key": "yahav:10326",
@@ -15333,7 +15177,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1M00-M0EAY0",
         "title": "Asus B650E MAX GAMING WiFi W",
-        "price": 983
+        "price": 1003
       }
     ],
     "model_code": "am5-b650e-gaming-max-wifi",
@@ -15359,7 +15203,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1LD0-M0EAY0",
         "title": "Asus B650E MAX GAMING WIFI",
-        "price": 898
+        "price": 772
       }
     ],
     "model_code": "b650e-gaming-max-wifi",
@@ -15385,7 +15229,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1LZ0-M0EAY0",
         "title": "Asus X870 MAX GAMING WiFi7 W",
-        "price": 1693
+        "price": 1727
       }
     ],
     "model_code": "am5-gaming-max-wifi7-x870",
@@ -15418,7 +15262,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1LY0-M0EAY0",
         "title": "Asus X870 MAX GAMING WiFi7",
-        "price": 1406
+        "price": 1435
       }
     ],
     "model_code": "gaming-max-wifi7-x870",
@@ -15444,7 +15288,7 @@
         "vendor": "tms",
         "vendor_sku": "GB850AORUSELITEWF7ICE",
         "title": "Gigabyte B850 AORUS ELITE WIFI7 ICE",
-        "price": 901
+        "price": 920
       },
       {
         "listing_key": "yahav:10278",
@@ -15477,7 +15321,7 @@
         "vendor": "tms",
         "vendor_sku": "GB850AORUSELITEWIFI7",
         "title": "Gigabyte B850 AORUS ELITE WIFI7",
-        "price": 1055
+        "price": 1077
       },
       {
         "listing_key": "yahav:10280",
@@ -15510,7 +15354,7 @@
         "vendor": "tms",
         "vendor_sku": "GB850AORUSSTEALTHICE",
         "title": "Gigabyte B850 AORUS STEALTH ICE",
-        "price": 1517
+        "price": 1548
       }
     ],
     "model_code": "aorus-b850-ice-stealth",
@@ -15536,7 +15380,7 @@
         "vendor": "tms",
         "vendor_sku": "GB850AORUSSTEALTH",
         "title": "Gigabyte B850 AORUS STEALTH",
-        "price": 1429
+        "price": 1458
       }
     ],
     "model_code": "aorus-b850-stealth",
@@ -15562,7 +15406,7 @@
         "vendor": "tms",
         "vendor_sku": "GB850MAORUSELTWF6EICE",
         "title": "Gigabyte B850M AORUS ELITE WIFI6E ICE",
-        "price": 923
+        "price": 942
       },
       {
         "listing_key": "yahav:10288",
@@ -15595,7 +15439,7 @@
         "vendor": "tms",
         "vendor_sku": "GB850MAORUSELTWF6E",
         "title": "Gigabyte B850M AORUS ELITE WiFi6E",
-        "price": 923
+        "price": 942
       }
     ],
     "model_code": "aorus-b850m-elite-wifi6e",
@@ -15621,7 +15465,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870AORUSELITEWIFI7",
         "title": "Gigabyte X870 AORUS ELITE WIFI7 ICE",
-        "price": 1253
+        "price": 1278
       }
     ],
     "model_code": "aorus-elite-ice-wifi7-x870",
@@ -15647,7 +15491,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870AORUSELITEWIFI",
         "title": "Gigabyte X870 AORUS ELITE WIFI7",
-        "price": 1297
+        "price": 1323
       }
     ],
     "model_code": "aorus-elite-wifi7-x870",
@@ -15673,7 +15517,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSELITEWIFI7I",
         "title": "Gigabyte X870E AORUS ELITE WiFi7 ICE",
-        "price": 1319
+        "price": 1346
       }
     ],
     "model_code": "aorus-elite-ice-wifi7-x870e",
@@ -15699,7 +15543,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSELITEWIFI7",
         "title": "Gigabyte X870E AORUS ELITE WiFi7",
-        "price": 1319
+        "price": 1346
       },
       {
         "listing_key": "yahav:10175",
@@ -15732,7 +15576,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSMASTERX3DI",
         "title": "Gigabyte X870E AORUS MASTER X3D ICE",
-        "price": 2440
+        "price": 2490
       },
       {
         "listing_key": "yahav:10919",
@@ -15765,7 +15609,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSMASTERX3D",
         "title": "Gigabyte X870E AORUS MASTER X3D",
-        "price": 2484
+        "price": 2535
       }
     ],
     "model_code": "aorus-master-x3d-x870e",
@@ -15791,7 +15635,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSPROX3DICE",
         "title": "Gigabyte X870E AORUS PRO X3D ICE",
-        "price": 1877
+        "price": 1915
       },
       {
         "listing_key": "yahav:10918",
@@ -15824,7 +15668,7 @@
         "vendor": "tms",
         "vendor_sku": "GX870EAORUSPROX3D",
         "title": "Gigabyte X870E AORUS PRO X3D",
-        "price": 1803
+        "price": 1839
       },
       {
         "listing_key": "yahav:11665",
@@ -15857,7 +15701,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-B550MGAMINGWIFIICE",
         "title": "MAXSUN B550M GAMING WiFi ICE",
-        "price": 383
+        "price": 390
       }
     ],
     "model_code": "b550m-gaming-ice-wifi",
@@ -15883,7 +15727,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-B550MGAMINGWIFI",
         "title": "MAXSUN B550M GAMING WIFI",
-        "price": 383
+        "price": 390
       }
     ],
     "model_code": "b550m-gaming-wifi",
@@ -15909,7 +15753,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-CHA-B650MWIFIICEV2",
         "title": "MAXSUN Challenger B650M WiFi ICE V2",
-        "price": 497
+        "price": 507
       }
     ],
     "model_code": "b650m-challenger-ice-v2-wifi",
@@ -15935,7 +15779,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-CHA-B650MWIFIV2",
         "title": "MAXSUN Challenger B650M WIFI V2",
-        "price": 418
+        "price": 426
       }
     ],
     "model_code": "b650m-challenger-v2-wifi",
@@ -15961,7 +15805,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-B760MGAMINGWIFIICE",
         "title": "MAXSUN B760M GAMING WiFi ICE",
-        "price": 396
+        "price": 404
       }
     ],
     "model_code": "b760m-gaming-ice-wifi",
@@ -16004,12 +15848,64 @@
         "vendor": "tms",
         "vendor_sku": "GB760MGPWIFIDDR4",
         "title": "Gigabyte B760M GAMING PLUS WiFi DDR4",
-        "price": 576
+        "price": 588
       }
     ],
     "model_code": "b760m-gaming-wifi",
     "manufacturer_pn": [
       "GB760MGPWIFIDDR4"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:b850m-eagle-ice-wifi6e-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:203709",
+        "vendor": "1pc",
+        "vendor_sku": "GB850MEAGLEWIFI6EICE",
+        "title": "לוח אם Gigabyte B850M EAGLE WiFi6E ICE",
+        "price": 778
+      },
+      {
+        "listing_key": "tms:GB850MEAGLEWIFI6EICE",
+        "vendor": "tms",
+        "vendor_sku": "GB850MEAGLEWIFI6EICE",
+        "title": "Gigabyte B850M EAGLE WiFi6E ICE",
+        "price": 763
+      },
+      {
+        "listing_key": "yahav:10764",
+        "vendor": "yahav",
+        "vendor_sku": "B850M-EAGLE-WIFI6E-ICE",
+        "title": "לוח אם חברת Gigabyte דגם B850M Eagle Wifi 6E ICE AM5 DDR5 1xHDMI 2xDP Micro ATX",
+        "price": 855
+      }
+    ],
+    "model_code": "1xhdmi-2xdp-6e-am5-b850m-eagle-ice-wifi",
+    "manufacturer_pn": [
+      "GB850MEAGLEWIFI6EICE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:b850m-eagle-wifi6e-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:GB850MEAGLEWIFI6",
+        "vendor": "tms",
+        "vendor_sku": "GB850MEAGLEWIFI6",
+        "title": "Gigabyte B850M EAGLE WiFi6E",
+        "price": 794
+      }
+    ],
+    "model_code": "b850m-eagle-wifi6e",
+    "manufacturer_pn": [
+      "GB850MEAGLEWIFI6"
     ]
   },
   {
@@ -16037,7 +15933,7 @@
         "vendor": "tms",
         "vendor_sku": "90MB1MD0-M0EAY0",
         "title": "Asus TUF GAMING B850M-PLUS WIFI7 W",
-        "price": 1363
+        "price": 1391
       }
     ],
     "model_code": "b850m-gaming-plus-tuf-w-wifi7",
@@ -16059,21 +15955,14 @@
         "price": 1316
       },
       {
-        "listing_key": "ivory:153946",
-        "vendor": "ivory",
-        "vendor_sku": "90MB1MU0-M0EAY0",
-        "title": "לוח אם ASUS TUF GAMING B850M-PLUS WIFI7 mATX AM5 AMD",
-        "price": 1099
-      },
-      {
         "listing_key": "tms:90MB1MU0-M0EAY0",
         "vendor": "tms",
         "vendor_sku": "90MB1MU0-M0EAY0",
         "title": "Asus TUF GAMING B850M-PLUS WIFI7",
-        "price": 1275
+        "price": 1301
       }
     ],
-    "model_code": "b850m-gaming-plus-tuf-wifi7",
+    "model_code": "b850m-gaming-tuf-wifi7",
     "manufacturer_pn": [
       "90MB1MU0M0EAY0"
     ]
@@ -16096,7 +15985,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-CHA-Z890M-WIFI-ICE",
         "title": "MAXSUN Challenger Z890M WIFI ICE",
-        "price": 642
+        "price": 655
       }
     ],
     "model_code": "challenger-ice-wifi-z890m",
@@ -16122,7 +16011,7 @@
         "vendor": "tms",
         "vendor_sku": "MS-CHA-Z890M-WIFI",
         "title": "MAXSUN Challenger Z890M WIFI",
-        "price": 642
+        "price": 655
       }
     ],
     "model_code": "challenger-wifi-z890m",
@@ -16148,7 +16037,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AE1000PM-PG5-ICE",
         "title": "ספק כוח Gigabyte ELITE P1000W ICE 1000W PCIe 5.0 80+ Platinum Modular",
-        "price": 778
+        "price": 794
       },
       {
         "listing_key": "yahav:11240",
@@ -16181,7 +16070,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AE1000PM-PG5",
         "title": "ספק כוח Gigabyte ELITE P1000W 1000W PCIe 5.0 80+ Platinum Modular",
-        "price": 743
+        "price": 758
       },
       {
         "listing_key": "yahav:11358",
@@ -16214,7 +16103,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AE850PM-PG5-ICE",
         "title": "ספק כוח Gigabyte AORUS ELITE P850W ICE 850W 80+ Platinum Modular",
-        "price": 624
+        "price": 637
       },
       {
         "listing_key": "yahav:11754",
@@ -16247,7 +16136,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-AE850PM-PG5",
         "title": "ספק כוח Gigabyte AORUS ELITE P850W 850W 80+ Platinum Modular",
-        "price": 598
+        "price": 610
       },
       {
         "listing_key": "yahav:11475",
@@ -16280,7 +16169,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD1000GM-PG5-V2-ICE",
         "title": "ספק כוח Gigabyte UD1000GM PG5 V2 ICE 1000W Gold 80+ PCIe 5.1",
-        "price": 664
+        "price": 677
       }
     ],
     "model_code": "1-5-ice-pg5-ud1000gm-v2",
@@ -16306,7 +16195,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD1000GM-PG5-V2",
         "title": "ספק כוח Gigabyte UD1000GM PG5 V2 1000W Gold 80+ PCIe 5.1",
-        "price": 664
+        "price": 677
       }
     ],
     "model_code": "1-5-pg5-ud1000gm-v2",
@@ -16332,7 +16221,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD750GM-PG5-V2-ICE",
         "title": "ספק כוח Gigabyte UD750GM PG5 V2 ICE 750W Gold 80+ PCIe 5.1",
-        "price": 403
+        "price": 411
       }
     ],
     "model_code": "1-5-ice-pg5-ud750gm-v2",
@@ -16358,7 +16247,7 @@
         "vendor": "tms",
         "vendor_sku": "GP-UD750GM-PG5-V2",
         "title": "ספק כוח Gigabyte UD750GM PG5 V2 750W Gold 80+ PCIe 5.1",
-        "price": 425
+        "price": 434
       }
     ],
     "model_code": "1-5-pg5-ud750gm-v2",
@@ -16384,7 +16273,7 @@
         "vendor": "tms",
         "vendor_sku": "RS1000G-B",
         "title": "ספק כוח Lian-Li RS 1000W Gold with HUB Black",
-        "price": 688
+        "price": 702
       }
     ],
     "model_code": "1000w-black-gold-hub-rs",
@@ -16410,7 +16299,7 @@
         "vendor": "tms",
         "vendor_sku": "RS1000G-W",
         "title": "ספק כוח Lian-Li RS 1000W Gold with HUB White",
-        "price": 702
+        "price": 716
       }
     ],
     "model_code": "1000w-gold-hub-rs-white",
@@ -16488,7 +16377,7 @@
         "vendor": "tms",
         "vendor_sku": "CC-9011327-WW",
         "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
-        "price": 1323
+        "price": 1350
       },
       {
         "listing_key": "yahav:11483",
