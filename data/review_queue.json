@@ -606,6 +606,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:aio:240-aqua-argb-black-elite-v6-240mm-black",
+    "category": "aio",
+    "vendor": "ivory",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "ivory:180046",
+        "vendor_sku": "81425602091-6P",
+        "title": "מציאון - קירור נוזלי למעבד THERMALRIGHT Aqua Elite 240 ARGB BLACK V6 – גודל 240 מ''מ – צבע שחור - מוחדש",
+        "price": 199
+      },
+      {
+        "listing_key": "ivory:141806",
+        "vendor_sku": "81425602091-6",
+        "title": "קירור נוזלי למעבד THERMALRIGHT Aqua Elite 240 ARGB BLACK V6 – גודל 240 מ''מ – צבע שחור",
+        "price": 249,
+        "alias_of": "ivory:180046"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:aio:240-nautilus-rs-240mm-black-rgb",
     "category": "aio",
     "vendor": "1pc",
@@ -4255,6 +4277,23 @@
     "vendor": "",
     "offers": [
       {
+        "listing_key": "ivory:181223",
+        "vendor": "ivory",
+        "vendor_sku": "TL-M10-VIS-B-FAN4-CP",
+        "title": "מציאון - מארז מחשב THERMALRIGHT TL-M10 VISION – עם מסך מורכב – עם מאווררי ARGB – פס תאורה ARGB – חלון צד – צבע שחור - מוחדש",
+        "price": 340
+      }
+    ],
+    "model_code": "m10-tl-vision",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:m10-tl-vision-black-3",
+    "vendor": "",
+    "offers": [
+      {
         "listing_key": "ivory:155128",
         "vendor": "ivory",
         "vendor_sku": "TL-M10-VIS-B-FAN4-M",
@@ -6755,6 +6794,13 @@
     "vendor": "",
     "offers": [
       {
+        "listing_key": "ivory:168817",
+        "vendor": "ivory",
+        "vendor_sku": "100-100000651POF",
+        "title": "מעבד AMD Ryzen 7 5800X3D | טכנולוגיית 3D V-Cache | תושבת AM4 | אריזת Box",
+        "price": 1549
+      },
+      {
         "listing_key": "yahav:11538",
         "vendor": "yahav",
         "vendor_sku": "100-100000651POF",
@@ -6763,7 +6809,9 @@
       }
     ],
     "model_code": "5800x3d",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "100100000651POF"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -6810,6 +6858,13 @@
         "vendor_sku": "100-000000597",
         "title": "מעבד חברת AMD דגם Ryzen 5 7500F Boost 5Ghz 32MB Cache AM5 Tray",
         "price": 600
+      },
+      {
+        "listing_key": "ivory:126060",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000597",
+        "title": "מעבד AMD Ryzen 5 7500F Tray",
+        "price": 540
       }
     ],
     "model_code": "7500f"
@@ -6933,6 +6988,29 @@
       }
     ],
     "model_code": "7740x"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:ryzen77800x3d-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "yahav:8631",
+        "vendor": "yahav",
+        "vendor_sku": "100-100000910TRAY",
+        "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
+        "price": 1280
+      },
+      {
+        "listing_key": "ivory:108908",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000910",
+        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
+        "price": 1290
+      }
+    ],
+    "model_code": "7800x3d"
   },
   {
     "kind": "identity_merge",
@@ -7112,6 +7190,13 @@
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
         "price": 830
+      },
+      {
+        "listing_key": "ivory:109058",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001405",
+        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
+        "price": 829
       }
     ],
     "model_code": "9600x"
@@ -7142,6 +7227,13 @@
         "vendor_sku": "100-000001404",
         "title": "AMD Ryzen 7 9700X AM5 Tray",
         "price": 1144
+      },
+      {
+        "listing_key": "ivory:109064",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001404",
+        "title": "מעבד AMD Ryzen 7 9700X | ארכיטקטורת Zen 5 | בעל 8 ליבות | אריזת Tray",
+        "price": 1099
       }
     ],
     "model_code": "9700x"
@@ -7915,29 +8007,6 @@
   {
     "kind": "identity_merge",
     "category": "memory",
-    "product_id": "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:KD5AGUA80-60A300H",
-        "vendor": "tms",
-        "vendor_sku": "KD5AGUA80-60A300H",
-        "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2588
-      },
-      {
-        "listing_key": "1pc:221534",
-        "vendor": "1pc",
-        "vendor_sku": "221534",
-        "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2652
-      }
-    ],
-    "model_code": "2x16gb-6000-bolt-cl30-v"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "memory",
     "product_id": "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
     "vendor": "",
     "offers": [
@@ -7957,29 +8026,6 @@
       }
     ],
     "model_code": "2x16gb-6000-cl30-cras-v"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "memory",
-    "product_id": "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:KD5BGUA80-60A300G",
-        "vendor": "tms",
-        "vendor_sku": "KD5BGUA80-60A300G",
-        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5518
-      },
-      {
-        "listing_key": "1pc:221536",
-        "vendor": "1pc",
-        "vendor_sku": "221536",
-        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5636
-      }
-    ],
-    "model_code": "2x32gb-6000-cl30-cras-v"
   },
   {
     "kind": "identity_merge",
@@ -8358,6 +8404,29 @@
     "manufacturer_pn": [
       "90MB1LT0M0EAY0"
     ]
+  },
+  {
+    "kind": "identity_merge",
+    "category": "motherboard",
+    "product_id": "model:motherboard:b760-dp-gaming-hdmi-lga1700-wifi-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "yahav:9095",
+        "vendor": "yahav",
+        "vendor_sku": "9095",
+        "title": "לוח אם חברת MSI דגם B760 GAMING PLUS WIFI DDR5 ATX LGA1700 HDMI DP",
+        "price": 870
+      },
+      {
+        "listing_key": "ivory:83262",
+        "vendor": "ivory",
+        "vendor_sku": "4711377086561",
+        "title": "לוח אם MSI B760 GAMING PLUS WIFI 6E DDR5",
+        "price": 729
+      }
+    ],
+    "model_code": "b760-dp-gaming-hdmi-lga1700-wifi"
   },
   {
     "kind": "variant_conflict",
@@ -9247,6 +9316,13 @@
         "price": 1053
       },
       {
+        "listing_key": "ivory:131358",
+        "vendor": "ivory",
+        "vendor_sku": "MZ-VAP1T0BW",
+        "title": "כונן Samsung 9100 PRO NVMe M.2 SSD 1TB",
+        "price": 1065
+      },
+      {
         "listing_key": "tms:MZ-VAP1T0BW",
         "vendor": "tms",
         "vendor_sku": "MZ-VAP1T0BW",
@@ -9769,6 +9845,13 @@
         "vendor_sku": "100-100000910TRAY",
         "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
         "price": 1280
+      },
+      {
+        "listing_key": "ivory:108908",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000910",
+        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
+        "price": 1290
       }
     ],
     "model_code": "7800x3d",
@@ -10002,6 +10085,44 @@
     "model_code": "green-sn3000-wd"
   },
   {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:ryzen79800x3d-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:119039",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
+        "price": 1840
+      },
+      {
+        "listing_key": "tms:100-000001084",
+        "vendor": "tms",
+        "vendor_sku": "100-000001084",
+        "title": "AMD Ryzen 7 9800X3D AM5 Tray",
+        "price": 1964
+      },
+      {
+        "listing_key": "1pc:175540",
+        "vendor": "1pc",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
+        "price": 1794
+      },
+      {
+        "listing_key": "yahav:10143",
+        "vendor": "yahav",
+        "vendor_sku": "100-1000001084",
+        "title": "מעבד חברת AMD דגם Ryzen 7 9800X3D Boost 5.2Ghz 96MB Cache AM5 TRAY Thermal solution not included",
+        "price": 1850
+      }
+    ],
+    "model_code": "9800x3d",
+    "merged_from": "model:cpu:9800x3d-tray"
+  },
+  {
     "kind": "split_candidate",
     "category": "case",
     "product_id": "model:case:dynamic-o11-v2-black",
@@ -10060,6 +10181,35 @@
       }
     ],
     "model_code": "9850x3d"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "cpu",
+    "product_id": "model:cpu:9950x3d2-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:161530",
+        "vendor": "ivory",
+        "vendor_sku": "100-100001978WOF",
+        "title": "מעבד AMD Ryzen 9 9950X3D2 Dual Edition | טכנולוגיית 3D V-Cache | תושבת AM5 | אריזת Box",
+        "price": 3877
+      },
+      {
+        "listing_key": "yahav:11441",
+        "vendor": "yahav",
+        "vendor_sku": "100-100001978WOF",
+        "title": "מעבד חברת AMD דגם Ryzen 9 9950X3D2 Dual Edition Boost 5.6Ghz 192MB L3 Cache 16 Cores 32 Threads AM5 BOX",
+        "price": 3950
+      }
+    ],
+    "model_code": "9950x3d2",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "titles_and_ordering_codes_confirm_box_tray_split",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "split_candidate",
@@ -10155,6 +10305,13 @@
         "vendor_sku": "100-000000597",
         "title": "מעבד חברת AMD דגם Ryzen 5 7500F Boost 5Ghz 32MB Cache AM5 Tray",
         "price": 600
+      },
+      {
+        "listing_key": "ivory:126060",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000597",
+        "title": "מעבד AMD Ryzen 5 7500F Tray",
+        "price": 540
       }
     ],
     "model_code": "7500f",
@@ -10245,37 +10402,6 @@
     "merged_from": "model:cpu:5600-tray"
   },
   {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:ryzen79800x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:100-000001084",
-        "vendor": "tms",
-        "vendor_sku": "100-000001084",
-        "title": "AMD Ryzen 7 9800X3D AM5 Tray",
-        "price": 1964
-      },
-      {
-        "listing_key": "1pc:175540",
-        "vendor": "1pc",
-        "vendor_sku": "100-000001084",
-        "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-        "price": 1794
-      },
-      {
-        "listing_key": "yahav:10143",
-        "vendor": "yahav",
-        "vendor_sku": "100-1000001084",
-        "title": "מעבד חברת AMD דגם Ryzen 7 9800X3D Boost 5.2Ghz 96MB Cache AM5 TRAY Thermal solution not included",
-        "price": 1850
-      }
-    ],
-    "model_code": "9800x3d",
-    "merged_from": "model:cpu:9800x3d-tray"
-  },
-  {
     "kind": "split_candidate",
     "category": "cpu",
     "product_id": "model:cpu:7980x",
@@ -10345,6 +10471,13 @@
         "vendor_sku": "100-000001405",
         "title": "מעבד חברת AMD דגם Ryzen 5 9600X Boost 5.4Ghz 32MB Cache AM5 TRAY - Without Cooler",
         "price": 830
+      },
+      {
+        "listing_key": "ivory:109058",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001405",
+        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
+        "price": 829
       }
     ],
     "model_code": "9600x",
@@ -10840,6 +10973,68 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:14100-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:85503",
+        "vendor": "ivory",
+        "vendor_sku": "I3-14100",
+        "title": "מעבד Intel Core i3-14100 up to 4.70GHz 12MB Cache Raptor Lake Tray",
+        "price": 550
+      },
+      {
+        "listing_key": "ivory:85506",
+        "vendor": "ivory",
+        "vendor_sku": "I3-14100B",
+        "title": "מעבד Intel Core i3-14100 up to 4.70GHz 12MB Cache Raptor Lake Box",
+        "price": 585
+      }
+    ],
+    "model_code": "14100",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:14700f-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:85530",
+        "vendor": "ivory",
+        "vendor_sku": "I7-14700F",
+        "title": "מעבד אינטל Intel Core i7-14700F | תדר עד 5.40GHz | ללא ליבה גרפית | אריזת Tray",
+        "price": 1225
+      },
+      {
+        "listing_key": "ivory:85533",
+        "vendor": "ivory",
+        "vendor_sku": "I7-14700FB",
+        "title": "מעבד אינטל Intel Core i7-14700F | תדר עד 5.40GHz | ללא ליבה גרפית | אריזת Box",
+        "price": 1249
+      }
+    ],
+    "model_code": "14700f",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:225-tray",
     "vendor": "ivory",
     "offers": [
@@ -11014,6 +11209,130 @@
       }
     ],
     "model_code": "7700x",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:ryzen77800x3d-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:108908",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000910",
+        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
+        "price": 1290
+      },
+      {
+        "listing_key": "ivory:69566",
+        "vendor": "ivory",
+        "vendor_sku": "100-100000910WOF",
+        "title": "מעבד AMD Ryzen 7 7800X3D 8 Core Box",
+        "price": 1480
+      }
+    ],
+    "model_code": "7800x3d",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:9600x",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:105818",
+        "vendor": "ivory",
+        "vendor_sku": "100-100001405WOF",
+        "title": "מעבד AMD Ryzen 5 9600X Box",
+        "price": 899
+      },
+      {
+        "listing_key": "ivory:109058",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001405",
+        "title": "מעבד AMD Ryzen 5 9600X | ארכיטקטורת Zen 5 | בעל 6 ליבות | אריזת Tray",
+        "price": 829
+      }
+    ],
+    "model_code": "9600x",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:9800x3d",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:115177",
+        "vendor": "ivory",
+        "vendor_sku": "100-1000001084WOF",
+        "title": "מעבד AMD Ryzen 7 9800X3D | טכנולוגיית 3D V-Cache | תושבת AM5 | גרסת Box",
+        "price": 1990
+      },
+      {
+        "listing_key": "ivory:119039",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
+        "price": 1840
+      }
+    ],
+    "model_code": "9800x3d",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:9950x3d2-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:161527",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001978",
+        "title": "מעבד למחשב AMD Ryzen 9 9950X3D2 Dual Edition | גרסת Tray | טכנולוגיית 3D V-Cache כפולה לגיימינג",
+        "price": 3890
+      },
+      {
+        "listing_key": "ivory:161530",
+        "vendor": "ivory",
+        "vendor_sku": "100-100001978WOF",
+        "title": "מעבד AMD Ryzen 9 9950X3D2 Dual Edition | טכנולוגיית 3D V-Cache | תושבת AM5 | אריזת Box",
+        "price": 3877
+      }
+    ],
+    "model_code": "9950x3d2",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -13496,37 +13815,135 @@
   },
   {
     "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:dynamic-evo-o11-black",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "ivory:127374",
-        "vendor": "ivory",
-        "vendor_sku": "O11DEX-BLACK",
-        "title": "מארז מחשב ליאן לי Lian Li O11 DYNAMIC EVO - צבע שחור",
-        "price": 580
+        "listing_key": "1pc:221421",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 509
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 450
+      },
+      {
+        "listing_key": "yahav:11691",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 440
       }
     ],
-    "model_code": "dynamic-evo-o11",
-    "manufacturer_pn": []
+    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3B"
+    ]
   },
   {
     "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:dynamic-evo-o11-rgb-white",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "ivory:127365",
-        "vendor": "ivory",
-        "vendor_sku": "O11DERGBW",
-        "title": "מארז מחשב ליאן לי Lian Li O11 DYNAMIC EVO RGB - צבע לבן",
-        "price": 960
+        "listing_key": "1pc:221417",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
+        "price": 167
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
+        "price": 145
+      },
+      {
+        "listing_key": "yahav:11685",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 145
       }
     ],
-    "model_code": "dynamic-evo-o11-rgb",
-    "manufacturer_pn": []
+    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221418",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 170
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 150
+      },
+      {
+        "listing_key": "yahav:11687",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 150
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221422",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
+        "price": 494
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
+        "price": 466
+      },
+      {
+        "listing_key": "yahav:11693",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3W"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -13663,138 +14080,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221421",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 509
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 450
-      },
-      {
-        "listing_key": "yahav:11691",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221417",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 167
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
-        "price": 145
-      },
-      {
-        "listing_key": "yahav:11685",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 145
-      }
-    ],
-    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221418",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 170
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 150
-      },
-      {
-        "listing_key": "yahav:11687",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 150
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221422",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 494
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
-        "price": 466
-      },
-      {
-        "listing_key": "yahav:11693",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13899,6 +14184,65 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
+    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:208029",
+        "vendor": "1pc",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
+        "price": 221
+      },
+      {
+        "listing_key": "tms:12SLIN1W1B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
+        "price": 139
+      },
+      {
+        "listing_key": "yahav:10987",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
+        "price": 130
+      }
+    ],
+    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:12SLIN1W3B",
+        "vendor": "tms",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
+        "price": 431
+      },
+      {
+        "listing_key": "yahav:10993",
+        "vendor": "yahav",
+        "vendor_sku": "12SLIN1W3B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 410
+      }
+    ],
+    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
+    "manufacturer_pn": [
+      "12SLIN1W3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
     "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-white",
     "vendor": "",
     "offers": [
@@ -13960,65 +14304,6 @@
     "model_code": "120mm-fan-inf-pack-sl-triple-uni-white-wireless",
     "manufacturer_pn": [
       "12SLIN1W3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-fan-inf-sl-uni-wireless-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:208029",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
-        "price": 221
-      },
-      {
-        "listing_key": "tms:12SLIN1W1B",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black",
-        "price": 139
-      },
-      {
-        "listing_key": "yahav:10987",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Single Pack צבע שחור",
-        "price": 130
-      }
-    ],
-    "model_code": "120mm-black-fan-inf-pack-single-sl-uni-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:12SLIN1W3B",
-        "vendor": "tms",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF Wireless Black x3 Fans",
-        "price": 431
-      },
-      {
-        "listing_key": "yahav:10993",
-        "vendor": "yahav",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 410
-      }
-    ],
-    "model_code": "120mm-black-fan-inf-pack-sl-triple-uni-wireless",
-    "manufacturer_pn": [
-      "12SLIN1W3B"
     ]
   },
   {
@@ -15363,6 +15648,13 @@
         "price": 1080
       },
       {
+        "listing_key": "ivory:125169",
+        "vendor": "ivory",
+        "vendor_sku": "B850AELITEWF7-ICE",
+        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 ICE DDR5 ATX AMD בצבע לבן",
+        "price": 1060
+      },
+      {
         "listing_key": "tms:GB850AORUSELITEWF7ICE",
         "vendor": "tms",
         "vendor_sku": "GB850AORUSELITEWF7ICE",
@@ -15394,6 +15686,13 @@
         "vendor_sku": "GB850AORUSELITEWIFI7",
         "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7",
         "price": 1003
+      },
+      {
+        "listing_key": "ivory:125172",
+        "vendor": "ivory",
+        "vendor_sku": "B850AELITEWF7",
+        "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 DDR5 ATX AMD בצבע שחור",
+        "price": 1050
       },
       {
         "listing_key": "tms:GB850AORUSELITEWIFI7",
