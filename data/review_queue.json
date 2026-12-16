@@ -417,7 +417,7 @@
         "listing_key": "1pc:172761",
         "vendor_sku": "CW-9061020-WW",
         "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN 240 RX RGB AIO בצבע לבן",
-        "price": 805
+        "price": 822
       },
       {
         "listing_key": "1pc:222385",
@@ -439,7 +439,7 @@
         "listing_key": "1pc:172762",
         "vendor_sku": "CW-9061016-WW",
         "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN 240 RX RGB AIO",
-        "price": 825
+        "price": 842
       },
       {
         "listing_key": "1pc:222383",
@@ -511,7 +511,7 @@
         "listing_key": "1pc:152181",
         "vendor_sku": "C14600KT",
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1069,
+        "price": 1089,
         "alias_of": "1pc:199729"
       }
     ]
@@ -533,7 +533,7 @@
         "listing_key": "1pc:152183",
         "vendor_sku": "152183",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 1008,
+        "price": 1028,
         "alias_of": "1pc:199732"
       }
     ]
@@ -615,7 +615,7 @@
         "listing_key": "1pc:206391",
         "vendor_sku": "CW-9060092-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB בצבע שחור",
-        "price": 517
+        "price": 527
       },
       {
         "listing_key": "1pc:221790",
@@ -637,7 +637,7 @@
         "listing_key": "1pc:206393",
         "vendor_sku": "CW-9060094-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB בצבע לבן",
-        "price": 517
+        "price": 527
       },
       {
         "listing_key": "1pc:221793",
@@ -694,28 +694,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:aio:360-nautilus-rs-360mm-black-rgb",
-    "category": "aio",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:206392",
-        "vendor_sku": "CW-9060093-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB בצבע שחור",
-        "price": 539
-      },
-      {
-        "listing_key": "1pc:222392",
-        "vendor_sku": "222392",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB שחור",
-        "price": 693,
-        "alias_of": "1pc:206392"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:aio:360-nautilus-rs-360mm-white",
     "category": "aio",
     "vendor": "1pc",
@@ -725,7 +703,7 @@
         "listing_key": "1pc:206394",
         "vendor_sku": "CW-9060095-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB בצבע לבן",
-        "price": 612
+        "price": 624
       },
       {
         "listing_key": "1pc:221795",
@@ -753,7 +731,7 @@
         "listing_key": "1pc:214252",
         "vendor_sku": "CC-9011327-WW",
         "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
-        "price": 1561
+        "price": 1592
       }
     ]
   },
@@ -774,7 +752,7 @@
         "listing_key": "1pc:188431",
         "vendor_sku": "CC-9011291-WW",
         "title": "מארז מחשב Corsair FRAME 4000D מודולרי בצבע לבן",
-        "price": 520,
+        "price": 529,
         "alias_of": "1pc:222415"
       }
     ]
@@ -796,7 +774,7 @@
         "listing_key": "1pc:188656",
         "vendor_sku": "CC-9011296-WW",
         "title": "מארז גיימינג מודולרי CORSAIR FRAME 4000D RS ARGB בגודל Mid-Tower",
-        "price": 648,
+        "price": 659,
         "alias_of": "1pc:222418"
       }
     ]
@@ -818,7 +796,7 @@
         "listing_key": "1pc:188426",
         "vendor_sku": "CC-9011297-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
-        "price": 562,
+        "price": 573,
         "alias_of": "1pc:222419"
       }
     ]
@@ -834,13 +812,13 @@
         "listing_key": "1pc:212144",
         "vendor_sku": "212144",
         "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
-        "price": 155
+        "price": 157
       },
       {
         "listing_key": "1pc:212145",
         "vendor_sku": "212145",
         "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans בצבע לבן",
-        "price": 164
+        "price": 166
       }
     ]
   },
@@ -885,28 +863,6 @@
         "vendor_sku": "BK043",
         "title": "קירור אוויר למעבד חברת Be Quiet דגם Pure Rock 3 Pro Black LX ARGB BK043 2X120MM 250W TDP 2000RPM 61.8CFM",
         "price": 320
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
-    "product_id": "model:cpu:14900kf-tray",
-    "category": "cpu",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:199721",
-        "vendor_sku": "CM8071505094018S RN49",
-        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
-        "price": 1832
-      },
-      {
-        "listing_key": "1pc:152191",
-        "vendor_sku": "C14900KFT",
-        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
-        "price": 2332,
-        "alias_of": "1pc:199721"
       }
     ]
   },
@@ -965,13 +921,13 @@
         "listing_key": "1pc:116096",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1269
+        "price": 1293
       },
       {
         "listing_key": "1pc:109579",
         "vendor_sku": "C12700FB",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1291,
+        "price": 1316,
         "alias_of": "1pc:116096"
       }
     ]
@@ -993,7 +949,7 @@
         "listing_key": "1pc:183308",
         "vendor_sku": "R9070XTGAMINGOC16",
         "title": "כרטיס מסך Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING-OC-16GD",
-        "price": 5304,
+        "price": 5410,
         "alias_of": "1pc:183298"
       }
     ]
@@ -1185,7 +1141,7 @@
         "listing_key": "1pc:216257",
         "vendor_sku": "WD122PURP",
         "title": "כונן קשיח פנימי Western Digital WD Purple Pro 12TB SATA III 512MB Cache",
-        "price": 2943
+        "price": 3002
       },
       {
         "listing_key": "1pc:198620",
@@ -1207,7 +1163,7 @@
         "listing_key": "1pc:216274",
         "vendor_sku": "WD102PURP",
         "title": "כונן קשיח פנימי Western Digital WD Purple Pro 10TB SATA III 512MB Cache",
-        "price": 2159
+        "price": 2202
       },
       {
         "listing_key": "1pc:200417",
@@ -1263,7 +1219,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW013",
         "title": "קירור נוזלי be quiet! Pure Loop 2 FX 240mm צבע שחור",
-        "price": 617
+        "price": 629
       },
       {
         "listing_key": "tms:BW013",
@@ -1309,7 +1265,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW010",
         "title": "קירור מים למעבד be quiet! Silent Loop 2 240mm צבע שחור",
-        "price": 626
+        "price": 639
       },
       {
         "listing_key": "tms:BW010",
@@ -1332,7 +1288,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW011",
         "title": "קירור מים למעבד be quiet! Silent Loop 2 280mm צבע שחור",
-        "price": 651
+        "price": 665
       },
       {
         "listing_key": "tms:BW011",
@@ -1355,7 +1311,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-74043-2",
         "title": "מאוורר קירור נוזלי Antec Symphony 240 ARGB צבע שחור",
-        "price": 386
+        "price": 395
       },
       {
         "listing_key": "tms:0-761345-74043-2",
@@ -1412,7 +1368,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW020",
         "title": "קירור נוזלי be quiet! LIGHT LOOP 240mm בצבע שחור",
-        "price": 495
+        "price": 505
       },
       {
         "listing_key": "tms:BW020",
@@ -1442,7 +1398,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW021",
         "title": "קירור נוזלי be quiet! LIGHT LOOP 240mm בצבע לבן",
-        "price": 517
+        "price": 527
       },
       {
         "listing_key": "tms:BW021",
@@ -1597,7 +1553,7 @@
         "vendor": "1pc",
         "vendor_sku": "RL-KR360-B1",
         "title": "קירור מים NZXT Kraken 360 RGB צבע שחור",
-        "price": 976
+        "price": 995
       },
       {
         "listing_key": "tms:RL-KR360-B1",
@@ -1630,7 +1586,7 @@
         "vendor": "1pc",
         "vendor_sku": "RL-KR360-B2",
         "title": "קירור נוזלי למעבד NZXT Kraken Plus 360 RGB 360mm בצבע שחור",
-        "price": 1046
+        "price": 1067
       },
       {
         "listing_key": "tms:RL-KR360-B2",
@@ -1716,7 +1672,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW033",
         "title": "קירור נוזלי be quiet! LIGHT LOOP IO LCD 360mm",
-        "price": 868
+        "price": 884
       },
       {
         "listing_key": "tms:BW033",
@@ -1739,7 +1695,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW032",
         "title": "קירור נוזלי be quiet! LIGHT LOOP IO LCD 360mm",
-        "price": 849
+        "price": 866
       },
       {
         "listing_key": "tms:BW032",
@@ -1762,7 +1718,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW033",
         "title": "קירור נוזלי be quiet! LIGHT LOOP IO LCD 360mm",
-        "price": 868
+        "price": 884
       },
       {
         "listing_key": "tms:BW033",
@@ -1786,7 +1742,7 @@
         "vendor": "1pc",
         "vendor_sku": "BW032",
         "title": "קירור נוזלי be quiet! LIGHT LOOP IO LCD 360mm",
-        "price": 849
+        "price": 866
       },
       {
         "listing_key": "tms:BW032",
@@ -1810,7 +1766,7 @@
         "vendor": "1pc",
         "vendor_sku": "CW-9061005-WW",
         "title": "קירור נוזלי למעבד Corsair iCUE LINK H100i RGB AIO 240mm בצבע לבן",
-        "price": 683
+        "price": 696
       },
       {
         "listing_key": "ivory:173245",
@@ -1843,7 +1799,7 @@
         "vendor": "1pc",
         "vendor_sku": "CW-9061001-WW",
         "title": "מערכת קירור נוזלית למעבד Corsair iCUE LINK H100i RGB AIO Liquid CPU Cooler CW-9061001-WW",
-        "price": 755
+        "price": 770
       },
       {
         "listing_key": "tms:CW-9061001-WW",
@@ -1903,7 +1859,7 @@
         "vendor": "1pc",
         "vendor_sku": "TULONGW360-B",
         "title": "קירור למעבד Coolleo Tulong Warrior W360 Black Water Cooler",
-        "price": 433
+        "price": 441
       },
       {
         "listing_key": "tms:TULONGW360-B",
@@ -1929,7 +1885,7 @@
         "vendor": "1pc",
         "vendor_sku": "TULONGW360-W",
         "title": "קירור למעבד Coolleo Tulong Warrior W360 White Water Cooler",
-        "price": 343
+        "price": 350
       },
       {
         "listing_key": "tms:TULONGW360-W",
@@ -2042,7 +1998,7 @@
         "vendor": "1pc",
         "vendor_sku": "MLY-D36M-A23PZ-R1",
         "title": "קולרים נוזליים Cooler Master PL360 Flux צבע שחור",
-        "price": 899
+        "price": 917
       },
       {
         "listing_key": "tms:MLY-D36M-A23PZ-R1",
@@ -2068,7 +2024,7 @@
         "vendor": "1pc",
         "vendor_sku": "MLY-D36M-A23PZ-RW",
         "title": "מאוורר נוזלי Cooler Master PL360 Flux בצבע לבן",
-        "price": 914
+        "price": 932
       },
       {
         "listing_key": "tms:MLY-D36M-A23PZ-RW",
@@ -2094,7 +2050,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-80034-1",
         "title": "מארז מחשב Antec Dark Cube מק\"ט: 0-761345-80034-1",
-        "price": 1074
+        "price": 1096
       },
       {
         "listing_key": "tms:0-761345-80034-1",
@@ -2140,7 +2096,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-81046-3",
         "title": "מארז מחשב Antec NX420 צבע שחור\", \"product_short_description\": \"יצרן: Antec, סוג מוצר: מארז מחשב, מק\"ט: 0-761345-81046-3",
-        "price": 306
+        "price": 312
       },
       {
         "listing_key": "tms:0-761345-81046-3",
@@ -2163,7 +2119,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10168-4",
         "title": "מארז מחשב Antec Performance 1 M שחור",
-        "price": 912
+        "price": 930
       },
       {
         "listing_key": "tms:0-761345-10168-4",
@@ -2186,7 +2142,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10169-1",
         "title": "מארז מחשב Antec Performance 1 M אוונטורין",
-        "price": 912
+        "price": 930
       },
       {
         "listing_key": "tms:0-761345-10169-1",
@@ -2209,7 +2165,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10168-4",
         "title": "מארז מחשב Antec Performance 1 M שחור",
-        "price": 912
+        "price": 930
       },
       {
         "listing_key": "tms:0-761345-10168-4",
@@ -2233,7 +2189,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10169-1",
         "title": "מארז מחשב Antec Performance 1 M אוונטורין",
-        "price": 912
+        "price": 930
       },
       {
         "listing_key": "tms:0-761345-10169-1",
@@ -2291,7 +2247,7 @@
         "vendor": "1pc",
         "vendor_sku": "FLUX-PRO",
         "title": "מארז מחשב Antec FLUX PRO",
-        "price": 909
+        "price": 928
       },
       {
         "listing_key": "yahav:10034",
@@ -2321,7 +2277,7 @@
         "vendor": "1pc",
         "vendor_sku": "FD-C-POA2A-03",
         "title": "מארז מחשב Fractal Design Pop 2 Air TG RGB בצבע שחור",
-        "price": 531
+        "price": 541
       },
       {
         "listing_key": "tms:FD-C-POA2A-03",
@@ -2364,7 +2320,7 @@
         "vendor": "1pc",
         "vendor_sku": "FD-C-POV2A-02",
         "title": "מארז מחשב Fractal Design Pop 2 Vision FD-C-POV2A-02",
-        "price": 531
+        "price": 541
       },
       {
         "listing_key": "tms:FD-C-POV2A-02",
@@ -2390,7 +2346,7 @@
         "vendor": "1pc",
         "vendor_sku": "FD-C-POV2A-03",
         "title": "מארז מחשב Fractal Design Pop 2 Vision FD-C-POV2A-03",
-        "price": 531
+        "price": 541
       },
       {
         "listing_key": "tms:FD-C-POV2A-03",
@@ -2416,7 +2372,7 @@
         "vendor": "1pc",
         "vendor_sku": "B4W",
         "title": "מארז Lian-Li B4 Mesh בצבע לבן",
-        "price": 352
+        "price": 359
       },
       {
         "listing_key": "yahav:11681",
@@ -2446,7 +2402,7 @@
         "vendor": "1pc",
         "vendor_sku": "B4X",
         "title": "LIAN-LI מארז מחשב Lian Li B4 Mesh Black",
-        "price": 330
+        "price": 336
       },
       {
         "listing_key": "yahav:11680",
@@ -2544,7 +2500,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW83",
         "title": "מארז מחשב be quiet! Light Base 500 BGW83, שחור, 4 מאווררי Pure Wings 3",
-        "price": 550
+        "price": 562
       },
       {
         "listing_key": "tms:BGW83",
@@ -2567,7 +2523,7 @@
         "vendor": "1pc",
         "vendor_sku": "BIFROST",
         "title": "מארז מחשב IPPON BIFROST עם זכוכית מחוסמת ו-3 מאווררי Rainbow",
-        "price": 329
+        "price": 335
       },
       {
         "listing_key": "tms:BIFROST",
@@ -2613,7 +2569,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011296-WW",
         "title": "מארז גיימינג מודולרי CORSAIR FRAME 4000D RS ARGB בגודל Mid-Tower",
-        "price": 648
+        "price": 659
       },
       {
         "listing_key": "ivory:160657",
@@ -2660,7 +2616,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011312-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS Modular בצבע שחור",
-        "price": 501
+        "price": 509
       },
       {
         "listing_key": "tms:CC-9011312-WW",
@@ -2686,7 +2642,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011297-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
-        "price": 562
+        "price": 573
       },
       {
         "listing_key": "ivory:160660",
@@ -2733,7 +2689,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011313-WW",
         "title": "מארז מחשב Corsair FRAME 4000D RS Modular White בצבע לבן",
-        "price": 501
+        "price": 509
       },
       {
         "listing_key": "tms:CC-9011313-WW",
@@ -2835,7 +2791,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW35",
         "title": "מארז מחשב BE QUIET! Case PURE BASE 500 Window White BGW35",
-        "price": 454
+        "price": 463
       },
       {
         "listing_key": "tms:BGW35",
@@ -2865,7 +2821,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW85",
         "title": "מארז PC be quiet! LIGHT BASE 500 LX",
-        "price": 664
+        "price": 678
       },
       {
         "listing_key": "tms:BGW85",
@@ -2888,7 +2844,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW86",
         "title": "מארז PC be quiet! LIGHT BASE 500 LX לבן",
-        "price": 664
+        "price": 678
       },
       {
         "listing_key": "tms:BGW86",
@@ -2911,7 +2867,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011307-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS בצבע שחור",
-        "price": 689
+        "price": 702
       },
       {
         "listing_key": "ivory:157396",
@@ -2951,7 +2907,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011309-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS ARGB בצבע שחור",
-        "price": 772
+        "price": 789
       },
       {
         "listing_key": "tms:CC-9011309-WW",
@@ -2977,7 +2933,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011308-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS White",
-        "price": 689
+        "price": 702
       },
       {
         "listing_key": "ivory:157399",
@@ -3017,7 +2973,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011310-WW",
         "title": "מארז מחשב Corsair FRAME 5000D RS ARGB בצבע לבן",
-        "price": 769
+        "price": 783
       },
       {
         "listing_key": "tms:CC-9011310-WW",
@@ -3043,7 +2999,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW43",
         "title": "מארז מחשב be quiet! Pure Base 500FX צבע שחור",
-        "price": 655
+        "price": 669
       },
       {
         "listing_key": "ivory:64482",
@@ -3080,7 +3036,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW77",
         "title": "מארז מחשב be quiet! PURE BASE 501 DX White",
-        "price": 526
+        "price": 537
       },
       {
         "listing_key": "ivory:143693",
@@ -3117,7 +3073,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW78",
         "title": "מארז מחשב be quiet! PURE BASE 501 LX Black",
-        "price": 575
+        "price": 587
       },
       {
         "listing_key": "tms:BGW78",
@@ -3147,7 +3103,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW79",
         "title": "מארז מחשב be quiet! PURE BASE 501 LX White",
-        "price": 575
+        "price": 587
       },
       {
         "listing_key": "ivory:143777",
@@ -3184,7 +3140,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW21",
         "title": "מארז מחשב Be Quiet! - PURE BASE 600 WINDOW, Black",
-        "price": 563
+        "price": 573
       },
       {
         "listing_key": "tms:BGW21",
@@ -3207,7 +3163,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW65",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 DX BGW65",
-        "price": 575
+        "price": 587
       },
       {
         "listing_key": "ivory:125556",
@@ -3244,7 +3200,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW66",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 DX White BGW66",
-        "price": 693
+        "price": 707
       },
       {
         "listing_key": "ivory:125559",
@@ -3281,7 +3237,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW67",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 LX BGW67",
-        "price": 711
+        "price": 725
       },
       {
         "listing_key": "ivory:125562",
@@ -3318,7 +3274,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW68",
         "title": "מארז מחשב be quiet! LIGHT BASE 600 LX White BGW68",
-        "price": 778
+        "price": 792
       },
       {
         "listing_key": "ivory:125565",
@@ -3431,7 +3387,7 @@
         "vendor": "1pc",
         "vendor_sku": "BGW69",
         "title": "מארז מחשב be quiet! LIGHT BASE 900 DX BGW69 בצבע שחור",
-        "price": 696
+        "price": 711
       },
       {
         "listing_key": "ivory:125568",
@@ -3468,7 +3424,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3W",
         "title": "מארז מחשב Lian-Li A3 White A3W",
-        "price": 386
+        "price": 395
       },
       {
         "listing_key": "yahav:10415",
@@ -3498,7 +3454,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3X",
         "title": "מארז מחשב Lian-Li A3 Black A3X",
-        "price": 409
+        "price": 417
       },
       {
         "listing_key": "yahav:10416",
@@ -3528,7 +3484,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3W-WD",
         "title": "מארז מחשב Lian-Li A3 Wood White A3W-WD",
-        "price": 433
+        "price": 443
       },
       {
         "listing_key": "tms:A3W-WD",
@@ -3561,7 +3517,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3W-WDG",
         "title": "מארז מחשב Lian-Li A3 Wood and Glass Edition בצבע לבן",
-        "price": 413
+        "price": 421
       },
       {
         "listing_key": "tms:A3W-WDG",
@@ -3587,7 +3543,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3X-WD",
         "title": "מארז מחשב Lian-Li A3 Wood Black",
-        "price": 496
+        "price": 505
       },
       {
         "listing_key": "tms:A3X-WD",
@@ -3620,7 +3576,7 @@
         "vendor": "1pc",
         "vendor_sku": "A3X-WDG",
         "title": "מארז מחשב Lian-Li A3 Wood and Glass Edition בצבע שחור",
-        "price": 511
+        "price": 522
       },
       {
         "listing_key": "tms:A3X-WDG",
@@ -3687,7 +3643,7 @@
         "vendor": "1pc",
         "vendor_sku": "CHIMERA",
         "title": "תיבת מחשב IPPON CHIMERA TG ARGB בצבע שחור",
-        "price": 263
+        "price": 267
       },
       {
         "listing_key": "tms:CHIMERA",
@@ -3710,7 +3666,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10240-7",
         "title": "מארז מחשב Antec AX1000 ARGB בצבע שחור",
-        "price": 303
+        "price": 308
       },
       {
         "listing_key": "yahav:10912",
@@ -3740,7 +3696,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10207-0",
         "title": "מארז מחשב Antec AX67 ARGB בצבע שחור",
-        "price": 183
+        "price": 185
       },
       {
         "listing_key": "tms:0-761345-10207-0",
@@ -3763,7 +3719,7 @@
         "vendor": "1pc",
         "vendor_sku": "AX90",
         "title": "מארז Antec AX90 צבע שחור",
-        "price": 347
+        "price": 353
       },
       {
         "listing_key": "tms:AX90",
@@ -3786,7 +3742,7 @@
         "vendor": "1pc",
         "vendor_sku": "ERA-ITX-BU",
         "title": "מארז מחשב Fractal Design Era ITX Cobalt TG ERA-ITX-BU בצבע קובלט",
-        "price": 696
+        "price": 710
       },
       {
         "listing_key": "tms:ERA-ITX-BU",
@@ -3979,7 +3935,7 @@
         "vendor": "1pc",
         "vendor_sku": "ERA-ITX-CHP",
         "title": "מארז מחשב Fractal Design Era ITX Gold TG ERA-ITX-CHP בצבע שחור",
-        "price": 696
+        "price": 710
       },
       {
         "listing_key": "tms:ERA-ITX-CHP",
@@ -4002,7 +3958,7 @@
         "vendor": "1pc",
         "vendor_sku": "CX700ARGB-W",
         "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 409
+        "price": 417
       },
       {
         "listing_key": "tms:CX700ARGB-W",
@@ -4045,7 +4001,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10170-7",
         "title": "מארז מחשב Antec CX800 ARGB בצבע שחור",
-        "price": 272
+        "price": 277
       },
       {
         "listing_key": "tms:0-761345-10170-7",
@@ -4068,7 +4024,7 @@
         "vendor": "1pc",
         "vendor_sku": "DP501",
         "title": "מארז מחשב Antec DP501 ARGB Dark Phantom בצבע שחור",
-        "price": 494
+        "price": 505
       },
       {
         "listing_key": "tms:DP501",
@@ -4091,7 +4047,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-80051-8",
         "title": "מארז מחשב Antec DP502 FLUX בצבע לבן",
-        "price": 426
+        "price": 435
       },
       {
         "listing_key": "tms:0-761345-80051-8",
@@ -4114,7 +4070,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-H51FW-01",
         "title": "מארז NZXT H5 Flow צבע לבן CC-H51FW-01",
-        "price": 467
+        "price": 477
       },
       {
         "listing_key": "tms:CC-H51FW-01",
@@ -4180,7 +4136,7 @@
         "vendor": "1pc",
         "vendor_sku": "FLUX-PRO-W",
         "title": "מארז מחשב Antec FLUX PRO White",
-        "price": 825
+        "price": 842
       },
       {
         "listing_key": "tms:FLUX-PRO-W",
@@ -4233,7 +4189,7 @@
         "vendor": "1pc",
         "vendor_sku": "FLUX-W",
         "title": "מארז מחשב Antec FLUX White",
-        "price": 516
+        "price": 525
       },
       {
         "listing_key": "yahav:10909",
@@ -4263,7 +4219,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10104-2",
         "title": "מארז מחשב Antec ISK110 Vesa-U3 צבע שחור",
-        "price": 445
+        "price": 454
       },
       {
         "listing_key": "tms:0-761345-10104-2",
@@ -4354,7 +4310,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-81027-2",
         "title": "מארז מחשב ANTEC NX200M צבע שחור",
-        "price": 207
+        "price": 210
       },
       {
         "listing_key": "yahav:9012",
@@ -4384,7 +4340,7 @@
         "vendor": "1pc",
         "vendor_sku": "NX240",
         "title": "מארז מחשב ANTEC NX240 צבע שחור",
-        "price": 310
+        "price": 315
       },
       {
         "listing_key": "tms:NX240",
@@ -4414,7 +4370,7 @@
         "vendor": "1pc",
         "vendor_sku": "NX280",
         "title": "מארז מחשב Antec NX280 צבע שחור",
-        "price": 481
+        "price": 490
       },
       {
         "listing_key": "tms:NX280",
@@ -4444,7 +4400,7 @@
         "vendor": "1pc",
         "vendor_sku": "NX290",
         "title": "מארז מחשב ANTEC NX290 בצבע שחור",
-        "price": 227
+        "price": 230
       },
       {
         "listing_key": "tms:NX290",
@@ -4467,7 +4423,7 @@
         "vendor": "1pc",
         "vendor_sku": "NX291",
         "title": "מארז מחשב Antec NX291 בצבע שחור",
-        "price": 236
+        "price": 239
       },
       {
         "listing_key": "tms:NX291",
@@ -4490,7 +4446,7 @@
         "vendor": "1pc",
         "vendor_sku": "NX300",
         "title": "מארז מחשב גיימינג Antec Gaming Case NX300 Black",
-        "price": 253
+        "price": 259
       },
       {
         "listing_key": "tms:NX300",
@@ -4513,7 +4469,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-81041-8",
         "title": "מארז מחשב ANTEC NX410 בצבע שחור/לבן",
-        "price": 306
+        "price": 312
       },
       {
         "listing_key": "tms:0-761345-81041-8",
@@ -4536,7 +4492,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-81042-5",
         "title": "מארז מחשב ANTEC NX410 בצבע לבן",
-        "price": 308
+        "price": 315
       },
       {
         "listing_key": "tms:0-761345-81042-5",
@@ -4559,7 +4515,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-81082-1",
         "title": "מארז גיימינג Antec NX800 בצבע לבן",
-        "price": 534
+        "price": 544
       },
       {
         "listing_key": "tms:0-761345-81082-1",
@@ -4582,7 +4538,7 @@
         "vendor": "1pc",
         "vendor_sku": "NX800",
         "title": "מארז מחשב Antec Gaming Case NX800",
-        "price": 534
+        "price": 543
       },
       {
         "listing_key": "tms:NX800",
@@ -4648,7 +4604,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-10234-6",
         "title": "מארז מחשב Antec VX320 ARGB בצבע שחור",
-        "price": 186
+        "price": 190
       },
       {
         "listing_key": "tms:0-761345-10234-6",
@@ -4694,7 +4650,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-77511-3",
         "title": "בקרים Antec Prizm 120 ARGB 3+2+C",
-        "price": 337
+        "price": 343
       },
       {
         "listing_key": "yahav:3480",
@@ -4724,7 +4680,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLLCD1W1B",
         "title": "מאוורר Lian-Li UNI SL Wireless LCD 120mm Reverse Black Fan 12RSLLCD1W1B",
-        "price": 256
+        "price": 260
       },
       {
         "listing_key": "ivory:160306",
@@ -4781,14 +4737,14 @@
         "vendor": "1pc",
         "vendor_sku": "212144",
         "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans",
-        "price": 155
+        "price": 157
       },
       {
         "listing_key": "1pc:212145",
         "vendor": "1pc",
         "vendor_sku": "212145",
         "title": "מאוורר SilverStone Air Nexus 120 ARGB 120mm PWM 3xFans בצבע לבן",
-        "price": 164
+        "price": 166
       }
     ],
     "model_code": "120-3xfans-air-nexus-pwm",
@@ -4811,7 +4767,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-77512-0",
         "title": "מאוורר RGB Antec Prizm 120 ARGB 5+C 5in1 עם שלט צבע שחור",
-        "price": 271
+        "price": 275
       },
       {
         "listing_key": "tms:0-761345-77512-0",
@@ -4834,7 +4790,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-57009-1",
         "title": "מאוורר Antec Fusion 120 ARGB 120mm Fan",
-        "price": 371
+        "price": 376
       },
       {
         "listing_key": "yahav:8107",
@@ -4864,7 +4820,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-74045-6",
         "title": "מאוורר Antec Fusion 120 ARGB 120mm White Fan",
-        "price": 367
+        "price": 378
       },
       {
         "listing_key": "yahav:8833",
@@ -4894,7 +4850,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-77772-8",
         "title": "מאוורר קירור למארז Antec Neo Prizm T3 120 ARGB",
-        "price": 69
+        "price": 70
       },
       {
         "listing_key": "tms:0-761345-77772-8",
@@ -4917,7 +4873,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-40059-6",
         "title": "מאווררי Antec Orbit 120 ARGB שלישייה בצבע שחור",
-        "price": 213
+        "price": 217
       },
       {
         "listing_key": "tms:0-761345-40059-6",
@@ -4963,7 +4919,7 @@
         "vendor": "1pc",
         "vendor_sku": "CL-S120",
         "title": "מאוורר Coolleo 120mm FDB Bearing 3000RPM בצבע אפור",
-        "price": 128
+        "price": 130
       },
       {
         "listing_key": "tms:CL-S120",
@@ -5054,7 +5010,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-77774-2",
         "title": "מאוורר קירור למארז Antec Neo Prizm T3 140 ARGB",
-        "price": 115
+        "price": 117
       },
       {
         "listing_key": "tms:0-761345-77774-2",
@@ -5077,7 +5033,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-40036-7",
         "title": "מאוורר קירור למארז Antec TQ Tranquil 140mm ARGB PWM",
-        "price": 75
+        "price": 76
       },
       {
         "listing_key": "yahav:9937",
@@ -5130,7 +5086,7 @@
         "vendor": "1pc",
         "vendor_sku": "NF-A14iPPC2000",
         "title": "מאוורר תעשייתי Noctua NF-A14IPPC-2000 140MM צבע חום",
-        "price": 200
+        "price": 203
       },
       {
         "listing_key": "tms:NF-A14IPPC2000",
@@ -5156,7 +5112,7 @@
         "vendor": "1pc",
         "vendor_sku": "NF-A14IPPC2000PWM",
         "title": "מאוורר תעשייתי Noctua NF-A14IPPC-2000 140MM בצבע שחור",
-        "price": 189
+        "price": 193
       },
       {
         "listing_key": "tms:NF-A14IPPC2000PWM",
@@ -5182,7 +5138,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050086-WW",
         "title": "מאוורר Corsair AF140 LED Red (2018) 140mm בצבע אדום",
-        "price": 161
+        "price": 162
       },
       {
         "listing_key": "tms:CO-9050086-WW",
@@ -5208,7 +5164,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050087-WW",
         "title": "מאוורר Corsair AF140 LED 2018 צבע כחול 140 מ\"מ",
-        "price": 125
+        "price": 126
       },
       {
         "listing_key": "tms:CO-9050087-WW",
@@ -5268,7 +5224,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL079",
         "title": "מאוורר be quiet! Light Wings 140mm PWM High-Speed 3 Pack צבע שחור",
-        "price": 387
+        "price": 393
       },
       {
         "listing_key": "tms:BL079",
@@ -5320,7 +5276,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL100",
         "title": "מאוורר מחשב be quiet! Light Wings White 120mm PWM Triple-Pack",
-        "price": 375
+        "price": 383
       },
       {
         "listing_key": "tms:BL100",
@@ -5353,7 +5309,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL101",
         "title": "מאוורר be quiet! Light Wings White 120mm PWM מהירות גבוהה Triple-Pack",
-        "price": 375
+        "price": 383
       },
       {
         "listing_key": "tms:BL101",
@@ -5379,7 +5335,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050118-WW",
         "title": "מאוורר Corsair iCUE ML140 RGB ELITE 140mm PWM בצבע לבן",
-        "price": 221
+        "price": 225
       },
       {
         "listing_key": "tms:CO-9050118-WW",
@@ -5405,7 +5361,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050119-WW",
         "title": "מאוורר Corsair iCUE ML140 RGB ELITE Premium 140mm PWM בצבע לבן",
-        "price": 433
+        "price": 443
       },
       {
         "listing_key": "tms:CO-9050119-WW",
@@ -5431,7 +5387,7 @@
         "vendor": "1pc",
         "vendor_sku": "NF-R8DUX1200",
         "title": "מאוורר Noctua NF-R8 Redux-1200 RPM 80MM בצבע אפור",
-        "price": 169
+        "price": 172
       },
       {
         "listing_key": "tms:NF-R8DUX1200",
@@ -5457,7 +5413,7 @@
         "vendor": "1pc",
         "vendor_sku": "NF-R8DUX1800",
         "title": "מאוורר Noctua NF-R8 Redux-1800 RPM 80MM צבע חום",
-        "price": 169
+        "price": 172
       },
       {
         "listing_key": "tms:NF-R8DUX1800",
@@ -5506,7 +5462,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-40038-1",
         "title": "מאוורר קירור למארז Antec P14 ARGB בגודל 140mm בצבע שחור.",
-        "price": 56
+        "price": 57
       },
       {
         "listing_key": "tms:0-761345-40038-1",
@@ -5529,7 +5485,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9051060-WW",
         "title": "ערכת מאווררים Corsair iCUE LINK RX360 II Unified Frame RGB PWM White CO-9051060-WW",
-        "price": 456
+        "price": 465
       },
       {
         "listing_key": "ivory:180779",
@@ -5562,7 +5518,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9051062-WW",
         "title": "יחידת מאווררים Corsair iCUE LINK RX360 II Unified Frame RGB PWM White CO-9051062-WW",
-        "price": 477
+        "price": 487
       },
       {
         "listing_key": "ivory:180785",
@@ -5595,7 +5551,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050077-WW",
         "title": "מאוורר Corsair ML140 PRO RGB LED 140MM PWM בצבע שחור",
-        "price": 152
+        "price": 154
       },
       {
         "listing_key": "tms:CO-9050077-WW",
@@ -5621,7 +5577,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050078-WW",
         "title": "מאוורר Corsair ML140 PRO RGB LED 140MM PWM צבע שחור",
-        "price": 537
+        "price": 548
       },
       {
         "listing_key": "tms:CO-9050078-WW",
@@ -5670,7 +5626,7 @@
         "vendor": "1pc",
         "vendor_sku": "RR-212A-18PC-A1",
         "title": "מאוורר קירור Cooler Master Hyper 212 RGB צבע שחור",
-        "price": 132
+        "price": 135
       },
       {
         "listing_key": "tms:RR-212A-18PC-A1",
@@ -5713,7 +5669,7 @@
         "vendor": "1pc",
         "vendor_sku": "BK005",
         "title": "מאוורר קירור מעבד be quiet! Shadow Rock 3 White מק\"ט: BK005",
-        "price": 337
+        "price": 344
       },
       {
         "listing_key": "tms:BK005",
@@ -5746,7 +5702,7 @@
         "vendor": "1pc",
         "vendor_sku": "BK004",
         "title": "מאוורר קירור מעבד be quiet! Shadow Rock 3 BK004 בצבע אלומיניום מוברש",
-        "price": 295
+        "price": 301
       },
       {
         "listing_key": "tms:BK004",
@@ -5779,7 +5735,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-74007-4",
         "title": "מאוורר קירור למעבד ANTEC FRIGUSAIR 400 ARGB צבע שחור",
-        "price": 168
+        "price": 172
       },
       {
         "listing_key": "yahav:7309",
@@ -5832,7 +5788,7 @@
         "vendor": "1pc",
         "vendor_sku": "CL-B60-DIG-BK",
         "title": "קירור למעבד Coolleo B60 DIG BK (V2) בצבע שחור",
-        "price": 183
+        "price": 185
       },
       {
         "listing_key": "tms:CL-B60-DIG-BK",
@@ -5865,7 +5821,7 @@
         "vendor": "1pc",
         "vendor_sku": "CL-B60-DIG-BKV2-ARGB",
         "title": "מאוורר מעבד Coolleo B60 DIG BK (V2) ARGB CL-B60-DIG-BKV2-ARGB",
-        "price": 191
+        "price": 194
       },
       {
         "listing_key": "tms:CL-B60-DIG-BKV2-ARGB",
@@ -5891,7 +5847,7 @@
         "vendor": "1pc",
         "vendor_sku": "C400",
         "title": "מאורר מעבד Antec C400 צבע שחור",
-        "price": 187
+        "price": 191
       },
       {
         "listing_key": "tms:C400",
@@ -5914,7 +5870,7 @@
         "vendor": "1pc",
         "vendor_sku": "NH-D15",
         "title": "מקרר מעבד NOCTUA NH-D15 בצבע חום",
-        "price": 500
+        "price": 502
       },
       {
         "listing_key": "tms:NH-D15",
@@ -6016,7 +5972,7 @@
         "vendor": "1pc",
         "vendor_sku": "NH-P1",
         "title": "מאוורר מעבד Noctua NH-P1 צבע שחור",
-        "price": 533
+        "price": 543
       },
       {
         "listing_key": "tms:NH-P1",
@@ -6039,7 +5995,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10105FB",
         "title": "מעבד Intel Core i3 10105F צבע אריזת קופסה",
-        "price": 260
+        "price": 265
       },
       {
         "listing_key": "tms:C10105FB",
@@ -6062,7 +6018,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10105FT",
         "title": "מעבד Intel Core i3 10105F צבע טרי",
-        "price": 269
+        "price": 275
       },
       {
         "listing_key": "tms:C10105FT",
@@ -6085,7 +6041,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10400T",
         "title": "מעבד Intel Core i5 10400 צבע טריי",
-        "price": 647
+        "price": 659
       },
       {
         "listing_key": "tms:C10400T",
@@ -6108,7 +6064,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10400FT",
         "title": "מעבד Intel Core i5 10400F / 1200 Tray",
-        "price": 533
+        "price": 544
       },
       {
         "listing_key": "tms:C10400FT",
@@ -6131,7 +6087,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10600KT",
         "title": "מעבד Intel Core i5 10600K צבע טריי",
-        "price": 711
+        "price": 725
       },
       {
         "listing_key": "tms:C10600KT",
@@ -6154,7 +6110,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10700KB-A",
         "title": "מעבד Intel Core i7 10700K צבע Avengers Edition",
-        "price": 1032
+        "price": 1053
       },
       {
         "listing_key": "tms:C10700KB-A",
@@ -6177,7 +6133,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10700KFB",
         "title": "מעבד Intel Core i7 10700KF צבע אריזת קופסה",
-        "price": 889
+        "price": 908
       },
       {
         "listing_key": "tms:C10700KFB",
@@ -6200,7 +6156,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10700KFT",
         "title": "מעבד Intel Core i7 10700KF צבע טריי",
-        "price": 932
+        "price": 952
       },
       {
         "listing_key": "tms:C10700KFT",
@@ -6223,7 +6179,7 @@
         "vendor": "1pc",
         "vendor_sku": "C11400FT",
         "title": "מעבד Intel Core i5 11400F צבע טריי",
-        "price": 567
+        "price": 577
       },
       {
         "listing_key": "tms:C11400FT",
@@ -6246,7 +6202,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12100T",
         "title": "מעבד Intel Core i3 12100 Tray",
-        "price": 569
+        "price": 579
       },
       {
         "listing_key": "tms:C12100T",
@@ -6269,7 +6225,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12600KFT",
         "title": "מעבד Intel Core i5 12600KF צבע שחור",
-        "price": 769
+        "price": 784
       },
       {
         "listing_key": "tms:C12600KFT",
@@ -6292,7 +6248,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12700T",
         "title": "מעבד Intel Core i7 12700 צבע טרי",
-        "price": 1452
+        "price": 1480
       },
       {
         "listing_key": "tms:C12700T",
@@ -6322,7 +6278,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1269
+        "price": 1293
       },
       {
         "listing_key": "ivory:43099",
@@ -6391,7 +6347,7 @@
         "vendor": "1pc",
         "vendor_sku": "C13900FB",
         "title": "מעבד אינטל Intel Core i9 13900F 2.0GHz 36MB Cache s1700 - Box",
-        "price": 2153
+        "price": 2197
       },
       {
         "listing_key": "tms:C13900FB",
@@ -6414,7 +6370,7 @@
         "vendor": "1pc",
         "vendor_sku": "C13900KT",
         "title": "Intel Core i9 13900K / 1700 Tray",
-        "price": 2217
+        "price": 2260
       },
       {
         "listing_key": "tms:C13900KT",
@@ -6452,6 +6408,29 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
+    "product_id": "model:cpu:14900kf-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:152191",
+        "vendor": "1pc",
+        "vendor_sku": "C14900KFT",
+        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
+        "price": 2379
+      },
+      {
+        "listing_key": "tms:C14900KFT",
+        "vendor": "tms",
+        "vendor_sku": "C14900KFT",
+        "title": "Intel Core i9 14900KF / 1700 Tray",
+        "price": 2022
+      }
+    ],
+    "model_code": "14900kf"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
     "product_id": "model:cpu:14900ks-tray",
     "vendor": "",
     "offers": [
@@ -6460,7 +6439,7 @@
         "vendor": "1pc",
         "vendor_sku": "C14900KST",
         "title": "מעבד Intel Core i9 14900KS / 1700 Tray",
-        "price": 3747
+        "price": 3822
       },
       {
         "listing_key": "tms:C14900KST",
@@ -6483,7 +6462,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245T",
         "title": "מעבד Intel Core Ultra 5 245 / 1851 Tray",
-        "price": 1493
+        "price": 1522
       },
       {
         "listing_key": "tms:C245T",
@@ -6506,7 +6485,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265FT",
         "title": "מעבד Intel Core Ultra 7 265F 1851 Tray",
-        "price": 1528
+        "price": 1558
       },
       {
         "listing_key": "tms:C265FT",
@@ -6529,7 +6508,7 @@
         "vendor": "1pc",
         "vendor_sku": "C285T",
         "title": "מעבד Intel Core Ultra 9 285 1851 Tray",
-        "price": 2659
+        "price": 2712
       },
       {
         "listing_key": "tms:C285T",
@@ -6552,7 +6531,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000159",
         "title": "מעבד AMD Ryzen 3 3300X AM4 צבע טרי",
-        "price": 208
+        "price": 212
       },
       {
         "listing_key": "tms:100-000000159",
@@ -6575,7 +6554,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000050",
         "title": "מעבד AMD Ryzen 5 3500 AM4 Tray צבע שקוף",
-        "price": 227
+        "price": 230
       },
       {
         "listing_key": "tms:100-000000050",
@@ -6628,7 +6607,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001905",
         "title": "מעבד AMD Ryzen 5 5500F AM4 Tray 100-000001905",
-        "price": 481
+        "price": 489
       },
       {
         "listing_key": "tms:100-000001905",
@@ -6681,7 +6660,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001488",
         "title": "מעבד AMD Ryzen™ 5 5600GT AM4 Tray",
-        "price": 862
+        "price": 880
       },
       {
         "listing_key": "tms:100-000001488",
@@ -6757,7 +6736,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001748",
         "title": "מעבד AMD Ryzen 7 PRO 5755G AM4 Tray",
-        "price": 835
+        "price": 851
       },
       {
         "listing_key": "tms:100-000001748",
@@ -6797,7 +6776,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-100000651WOF",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1787
+        "price": 1823
       },
       {
         "listing_key": "tms:100-100000651WOF",
@@ -6823,7 +6802,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000597",
         "title": "מעבד AMD Ryzen 5 7500F AM5 Tray",
-        "price": 670
+        "price": 683
       },
       {
         "listing_key": "yahav:10325",
@@ -6906,7 +6885,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000591",
         "title": "מעבד AMD Ryzen 7 7700X AM5 צבע לא ידוע",
-        "price": 1069
+        "price": 1091
       },
       {
         "listing_key": "yahav:8630",
@@ -6943,7 +6922,7 @@
         "vendor": "1pc",
         "vendor_sku": "C7740XB",
         "title": "מעבד Intel Core i7 7740X צבע אריזת קופסה",
-        "price": 744
+        "price": 758
       },
       {
         "listing_key": "tms:C7740XB",
@@ -7003,7 +6982,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001183",
         "title": "מעבד AMD Ryzen™ 5 PRO 8500G AM5 עם גרפיקה מובנית Tray",
-        "price": 642
+        "price": 656
       },
       {
         "listing_key": "tms:100-000001183",
@@ -7079,7 +7058,7 @@
         "vendor": "1pc",
         "vendor_sku": "C9300TT",
         "title": "מעבד Intel Core i3 9300T צבע Tray",
-        "price": 489
+        "price": 499
       },
       {
         "listing_key": "tms:C9300TT",
@@ -7109,7 +7088,7 @@
         "vendor": "1pc",
         "vendor_sku": "221475",
         "title": "AMD Ryzen 5 9500F AM5 Tray",
-        "price": 774
+        "price": 789
       }
     ],
     "model_code": "9500f"
@@ -7268,7 +7247,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001368",
         "title": "מעבד AMD Ryzen 9 9900X3D AM5 Tray",
-        "price": 2412
+        "price": 2460
       },
       {
         "listing_key": "yahav:10457",
@@ -7305,7 +7284,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001277",
         "title": "מעבד AMD Ryzen™ 9 9950X AM5 - TRAY",
-        "price": 1961
+        "price": 2534
       },
       {
         "listing_key": "yahav:9898",
@@ -7424,7 +7403,7 @@
         "vendor": "1pc",
         "vendor_sku": "221471",
         "title": "PowerColor RX 7600 8G-F/V2",
-        "price": 2228
+        "price": 2274
       }
     ],
     "model_code": "7600-8g-f-rx-v2"
@@ -7492,7 +7471,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3036F16GX2-RS5K",
         "title": "זיכרון G.Skill Ripjaws S5 DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0 בצבע שחור",
-        "price": 2993
+        "price": 3055
       },
       {
         "listing_key": "tms:6000J3036F16GX2-RS5K",
@@ -7518,7 +7497,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3040F16GX2-RS5K",
         "title": "זיכרון G.Skill Ripjaws S5 DDR5 32GB (2x16GB) 6000 CL30 בצבע שחור",
-        "price": 2999
+        "price": 3058
       },
       {
         "listing_key": "tms:6000J3040F16GX2-RS5K",
@@ -7544,7 +7523,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3036F16GX2-TZ5RK",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 XMP 3.0 בצבע שחור",
-        "price": 3098
+        "price": 3159
       },
       {
         "listing_key": "tms:6000J3036F16GX2-TZ5RK",
@@ -7570,7 +7549,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3040F16GX2-TZ5K",
         "title": "זיכרון G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000 CL30 בצבע שחור",
-        "price": 3098
+        "price": 3159
       },
       {
         "listing_key": "tms:6000J3040F16GX2-TZ5K",
@@ -7596,7 +7575,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3040F16GX2-TZ5RK",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע שחור",
-        "price": 2993
+        "price": 3055
       },
       {
         "listing_key": "tms:6000J3040F16GX2-TZ5RK",
@@ -7622,7 +7601,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3040F16GX2-TZ5RS",
         "title": "זיכרון G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע כסוף",
-        "price": 2993
+        "price": 3055
       },
       {
         "listing_key": "tms:6000J3040F16GX2-TZ5RS",
@@ -7648,7 +7627,7 @@
         "vendor": "1pc",
         "vendor_sku": "6000J3040F16GX2-TZ5S",
         "title": "זיכרון G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000 CL30 בצבע כסוף",
-        "price": 3098
+        "price": 3159
       },
       {
         "listing_key": "tms:6000J3040F16GX2-TZ5S",
@@ -7674,7 +7653,7 @@
         "vendor": "1pc",
         "vendor_sku": "CMT32GX5M2E6200C36",
         "title": "זיכרון Corsair Dominator Platinum RGB DDR5 32GB (2x16GB) 6200 CL36 XMP 3.0",
-        "price": 2592
+        "price": 2643
       },
       {
         "listing_key": "tms:CMT32GX5M2E6200C36",
@@ -7700,7 +7679,7 @@
         "vendor": "1pc",
         "vendor_sku": "CMT32GX5M2X6200C36",
         "title": "זיכרון RAM Corsair DDR5 32GB (16x2) 6200 Dominator Platinum RGB צבע כסף",
-        "price": 2947
+        "price": 3007
       },
       {
         "listing_key": "tms:CMT32GX5M2X6200C36",
@@ -7726,7 +7705,7 @@
         "vendor": "1pc",
         "vendor_sku": "CMH48GX5M2B7000C40",
         "title": "זיכרון RAM Corsair Vengeance RGB DDR5 48G (24Gx2) 7000 CL40",
-        "price": 3766
+        "price": 3843
       },
       {
         "listing_key": "tms:CMH48GX5M2B7000C40",
@@ -7752,7 +7731,7 @@
         "vendor": "1pc",
         "vendor_sku": "CMK48GX5M2B7000C40",
         "title": "זיכרון RAM Corsair Vengeance DDR5 48GB (24GBx2) 7000 CL40",
-        "price": 3766
+        "price": 3843
       },
       {
         "listing_key": "tms:CMK48GX5M2B7000C40",
@@ -7778,7 +7757,7 @@
         "vendor": "1pc",
         "vendor_sku": "CMH64GX5M4B5600Z36",
         "title": "זיכרון למחשב נייח CORSAIR Vengeance RGB DDR5 64G (16Gx4) 5600 CL36 בצבע שחור",
-        "price": 4982
+        "price": 5083
       },
       {
         "listing_key": "tms:CMH64GX5M4B5600Z36",
@@ -7861,7 +7840,7 @@
         "vendor": "1pc",
         "vendor_sku": "GAOG432GB3200C16BDC",
         "title": "זיכרון למחשב GeIL ORION AMD Edition DDR4 32GB (2x16GB) 3200 CL16 אפור",
-        "price": 1059
+        "price": 1080
       },
       {
         "listing_key": "tms:GAOG432GB3200C16BDC",
@@ -7951,7 +7930,7 @@
         "vendor": "1pc",
         "vendor_sku": "221534",
         "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
-        "price": 2600
+        "price": 2652
       }
     ],
     "model_code": "2x16gb-6000-bolt-cl30-v"
@@ -7974,7 +7953,7 @@
         "vendor": "1pc",
         "vendor_sku": "221535",
         "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
-        "price": 2703
+        "price": 2758
       }
     ],
     "model_code": "2x16gb-6000-cl30-cras-v"
@@ -7997,7 +7976,7 @@
         "vendor": "1pc",
         "vendor_sku": "221536",
         "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5524
+        "price": 5636
       }
     ],
     "model_code": "2x32gb-6000-cl30-cras-v"
@@ -8020,7 +7999,7 @@
         "vendor": "1pc",
         "vendor_sku": "221538",
         "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6400 CL32 CRAS V RGB Black",
-        "price": 5614
+        "price": 5727
       }
     ],
     "model_code": "2x32gb-6400-cl32-cras-v"
@@ -8043,7 +8022,7 @@
         "vendor": "1pc",
         "vendor_sku": "222244",
         "title": "זיכרון למחשב נייח GeIL ORION RGB DDR4 16GB (2x8GB) 3200 CL16 אפור",
-        "price": 620
+        "price": 647
       }
     ],
     "model_code": "2x8gb-3200-cl16-orion",
@@ -8088,7 +8067,7 @@
         "vendor": "1pc",
         "vendor_sku": "221449",
         "title": "MAXSUN MoDT 230H D4 WIFI",
-        "price": 1068
+        "price": 1089
       }
     ],
     "model_code": "230h-d4-modt-wifi"
@@ -8104,7 +8083,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1CX0-M1EAY0",
         "title": "לוח אם Asus PRIME B760M-A WiFi D4 Micro-ATX",
-        "price": 831
+        "price": 846
       },
       {
         "listing_key": "tms:90MB1CX0-M1EAY0",
@@ -8130,7 +8109,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1CX0-M0EAY0",
         "title": "לוח אם Asus PRIME B760M-A WIFI D4 צבע שחור",
-        "price": 910
+        "price": 929
       },
       {
         "listing_key": "tms:90MB1CX0-M0EAY0",
@@ -8179,7 +8158,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870MAORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870M AORUS ELITE WiFi7",
-        "price": 1269
+        "price": 1296
       },
       {
         "listing_key": "tms:GX870MAORUSELITEWIFI7",
@@ -8205,7 +8184,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870MAORUSELITEWIFI7I",
         "title": "לוח אם Gigabyte X870M AORUS ELITE WiFi7",
-        "price": 1269
+        "price": 1296
       },
       {
         "listing_key": "tms:GX870MAORUSELITEWIFI7I",
@@ -8231,7 +8210,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890AORUSELITEWIFI7P",
         "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 PLUS",
-        "price": 1368
+        "price": 1396
       },
       {
         "listing_key": "tms:GZ890AORUSELITEWIFI7P",
@@ -8257,7 +8236,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1GC0-M0EAY0",
         "title": "לוח אם ASUS Prime B550M-K ARGB צבע שחור",
-        "price": 632
+        "price": 643
       },
       {
         "listing_key": "ivory:110727",
@@ -8290,7 +8269,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB14V0-M0EAY0",
         "title": "ASUS PRIME B550M-K 90MB14V0-M0EAY0",
-        "price": 482
+        "price": 490
       },
       {
         "listing_key": "tms:90MB14V0-M0EAY0",
@@ -8339,7 +8318,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1GT0-M0EAY0",
         "title": "לוח אם ASUS TUF GAMING B650-E WIFI",
-        "price": 1115
+        "price": 1137
       },
       {
         "listing_key": "tms:90MB1GT0-M0EAY0",
@@ -8365,7 +8344,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1LT0-M0EAY0",
         "title": "לוח אם ASUS TUF GAMING B650-E WIFI",
-        "price": 1116
+        "price": 1138
       },
       {
         "listing_key": "tms:90MB1LT0-M0EAY0",
@@ -8417,7 +8396,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB760DS3H",
         "title": "לוח אם Gigabyte B760 DS3H",
-        "price": 651
+        "price": 663
       },
       {
         "listing_key": "tms:GB760DS3H",
@@ -8450,7 +8429,7 @@
         "vendor": "1pc",
         "vendor_sku": "221410",
         "title": "MAXSUN Terminator B760M GKD5 WIFI",
-        "price": 601
+        "price": 613
       }
     ],
     "model_code": "b760m-gkd5-terminator-wifi"
@@ -8525,7 +8504,7 @@
         "vendor": "1pc",
         "vendor_sku": "221412",
         "title": "MAXSUN eSport B850M WIFI6E",
-        "price": 610
+        "price": 623
       }
     ],
     "model_code": "b850m-esport-wifi6e"
@@ -8564,7 +8543,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB860ME",
         "title": "לוח אם Gigabyte B860M E",
-        "price": 460
+        "price": 468
       },
       {
         "listing_key": "tms:GB860ME",
@@ -8616,7 +8595,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1JV0-M0EAY0",
         "title": "לוח אם ASUS TUF GAMING B860M-PLUS WIFI",
-        "price": 1160
+        "price": 1184
       },
       {
         "listing_key": "tms:90MB1JV0-M0EAY0",
@@ -8642,7 +8621,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1JW0-M0EAY0",
         "title": "לוח אם ASUS TUF GAMING B860M-PLUS WIFI",
-        "price": 1023
+        "price": 1044
       },
       {
         "listing_key": "ivory:130788",
@@ -8675,7 +8654,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLEWIFI7PLUS",
         "title": "לוח אם Gigabyte Z890 EAGLE WIFI7 PLUS",
-        "price": 1225
+        "price": 1249
       },
       {
         "listing_key": "tms:GZ890EAGLEWIFI7PLUS",
@@ -8701,7 +8680,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLEWIFI7",
         "title": "לוח אם Gigabyte Z890 EAGLE WiFi7",
-        "price": 1227
+        "price": 1252
       },
       {
         "listing_key": "tms:GZ890EAGLEWIFI7",
@@ -8727,7 +8706,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLEPLUS",
         "title": "לוח אם Gigabyte Z890 EAGLE PLUS",
-        "price": 1095
+        "price": 1117
       },
       {
         "listing_key": "tms:GZ890EAGLEPLUS",
@@ -8779,7 +8758,7 @@
         "vendor": "1pc",
         "vendor_sku": "GH810MGAMINGWIFI6",
         "title": "לוח אם Gigabyte H810M GAMING WiFi6",
-        "price": 612
+        "price": 624
       },
       {
         "listing_key": "tms:GH810MGAMINGWIFI6",
@@ -8805,7 +8784,7 @@
         "vendor": "1pc",
         "vendor_sku": "GH810MGAMINGWIFI6GEN5",
         "title": "לוח אם Gigabyte H810M GAMING WiFi6 GEN5",
-        "price": 714
+        "price": 727
       },
       {
         "listing_key": "tms:GH810MGAMINGWIFI6GEN5",
@@ -8861,7 +8840,7 @@
         "vendor": "1pc",
         "vendor_sku": "SST-TR1000R-GM-WWW",
         "title": "ספק כוח SilverStone Triton 1000Rz 1000W ATX 3.1 מודולרי בצבע לבן",
-        "price": 642
+        "price": 656
       },
       {
         "listing_key": "tms:SST-TR1000R-GM-WWW",
@@ -8887,7 +8866,7 @@
         "vendor": "1pc",
         "vendor_sku": "SST-TR1000R-GM",
         "title": "ספק כוח SilverStone Triton 1000Rz Gold ATX 3.1 מודולרי מלא 1000W",
-        "price": 620
+        "price": 633
       },
       {
         "listing_key": "tms:SST-TR1000R-GM",
@@ -8954,7 +8933,7 @@
         "vendor": "1pc",
         "vendor_sku": "221404",
         "title": "Antec PSU GSK 750W V2 ATX3.1 80+ Gold Full Modular",
-        "price": 427
+        "price": 435
       }
     ],
     "model_code": "1-atx3-full-gsk-modular-v2"
@@ -8970,7 +8949,7 @@
         "vendor": "1pc",
         "vendor_sku": "BN330",
         "title": "ספק כוח be quiet! SYSTEM POWER 10 850W צבע שחור",
-        "price": 658
+        "price": 672
       },
       {
         "listing_key": "tms:BN330",
@@ -8993,7 +8972,7 @@
         "vendor": "1pc",
         "vendor_sku": "BN306",
         "title": "ספק כוח be quiet! STRAIGHT POWER 11 PLATINUM 650W מק\"ט: BN306",
-        "price": 572
+        "price": 582
       },
       {
         "listing_key": "tms:BN306",
@@ -9016,7 +8995,7 @@
         "vendor": "1pc",
         "vendor_sku": "BN253",
         "title": "ספק כוח be quiet! DARK POWER PRO 11 850W מק\"ט BN253",
-        "price": 1232
+        "price": 1254
       },
       {
         "listing_key": "tms:BN253",
@@ -9039,7 +9018,7 @@
         "vendor": "1pc",
         "vendor_sku": "BN314",
         "title": "ספק כוח be quiet! DARK POWER 12 750W מק\"ט BN314",
-        "price": 880
+        "price": 899
       },
       {
         "listing_key": "tms:BN314",
@@ -9062,7 +9041,7 @@
         "vendor": "1pc",
         "vendor_sku": "CSK650",
         "title": "ספק כוח Antec CSK 650W 80+ ברונזה",
-        "price": 310
+        "price": 315
       },
       {
         "listing_key": "tms:CSK650",
@@ -9160,7 +9139,7 @@
         "vendor": "1pc",
         "vendor_sku": "CP-9020273-EU",
         "title": "ספק כוח Corsair PSU 750W RM750x SHIFT 80+ Gold Fully Modular White CP-9020273-EU",
-        "price": 738
+        "price": 752
       },
       {
         "listing_key": "tms:CP-9020273-EU",
@@ -9193,7 +9172,7 @@
         "vendor": "1pc",
         "vendor_sku": "CP-9020298-EU",
         "title": "ספק כוח Corsair RM750x SHIFT 750W 80+ Gold מודולרי מלא",
-        "price": 738
+        "price": 752
       },
       {
         "listing_key": "tms:CP-9020298-EU",
@@ -9219,7 +9198,7 @@
         "vendor": "1pc",
         "vendor_sku": "0-761345-11724-1",
         "title": "ספק כוח ANTEC 750W NE750 Platinum צבע שחור",
-        "price": 738
+        "price": 751
       },
       {
         "listing_key": "tms:0-761345-11724-1",
@@ -9242,7 +9221,7 @@
         "vendor": "1pc",
         "vendor_sku": "SP1300",
         "title": "ספק כוח Antec 1300W Signature Platinum SP1300 בצבע שחור",
-        "price": 1102
+        "price": 1124
       },
       {
         "listing_key": "tms:SP1300",
@@ -9298,7 +9277,7 @@
         "vendor": "1pc",
         "vendor_sku": "MZ-VAP1T0CW",
         "title": "כונן SSD Samsung 9100 PRO 1TB PCIe 5.0 NVMe M.2 עם קירור",
-        "price": 1380
+        "price": 1407
       },
       {
         "listing_key": "tms:MZ-VAP1T0CW",
@@ -9416,7 +9395,7 @@
         "vendor": "1pc",
         "vendor_sku": "MZ-VAP8T0CW",
         "title": "כונן SSD Samsung 9100 PRO 8TB PCIe 5.0 M.2 עם heatsink דגם MZ-VAP8T0CW",
-        "price": 11295
+        "price": 11523
       },
       {
         "listing_key": "tms:MZ-VAP8T0CW",
@@ -9442,7 +9421,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS256GBX8",
         "title": "כונן SSD MAXSUN 256GB SATA3 2.5\"",
-        "price": 199
+        "price": 202
       },
       {
         "listing_key": "tms:MS256GBX8",
@@ -9485,7 +9464,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT2000T710SSD8",
         "title": "כונן SSD Crucial T710 2TB NVMe M.2 PCIe Gen5 בצבע שחור CT2000T710SSD8",
-        "price": 2003
+        "price": 2042
       },
       {
         "listing_key": "ivory:173788",
@@ -9537,7 +9516,7 @@
         "vendor": "1pc",
         "vendor_sku": "ST12000NT001",
         "title": "כונן קשיח פנימי Seagate 12TB SATA III 7200RPM",
-        "price": 2570
+        "price": 2620
       },
       {
         "listing_key": "tms:ST12000NT001",
@@ -9563,7 +9542,7 @@
         "vendor": "1pc",
         "vendor_sku": "ST12000VN0008",
         "title": "כונן קשיח פנימי Seagate 12TB SATA III 7200RPM",
-        "price": 2478
+        "price": 2526
       },
       {
         "listing_key": "ivory:159754",
@@ -9596,7 +9575,7 @@
         "vendor": "1pc",
         "vendor_sku": "ST20000VE002",
         "title": "כונן קשיח פנימי Seagate Skyhawk 20TB 7200RPM 256MB Cache",
-        "price": 4342
+        "price": 4429
       },
       {
         "listing_key": "tms:ST20000VE002",
@@ -9622,7 +9601,7 @@
         "vendor": "1pc",
         "vendor_sku": "ST20000VE003",
         "title": "כונן קשיח פנימי Seagate Skyhawk 20TB 3.5\" 7200RPM 512MB Cache",
-        "price": 3890
+        "price": 3969
       },
       {
         "listing_key": "tms:ST20000VE003",
@@ -9648,7 +9627,7 @@
         "vendor": "1pc",
         "vendor_sku": "WD40EZAX",
         "title": "כונן קשיח פנימי Western Digital WD Blue 4TB 3.5\" SATA III 256MB Cache",
-        "price": 1085
+        "price": 1107
       },
       {
         "listing_key": "tms:WD40EZAX",
@@ -9674,7 +9653,7 @@
         "vendor": "1pc",
         "vendor_sku": "WD40EZZX",
         "title": "כונן קשיח פנימי Western Digital WD Blue 4TB SATA III",
-        "price": 957
+        "price": 976
       },
       {
         "listing_key": "tms:WD40EZZX",
@@ -9700,7 +9679,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1018
+        "price": 1030
       },
       {
         "listing_key": "tms:49353",
@@ -9723,7 +9702,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD3",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2",
-        "price": 3072
+        "price": 3132
       },
       {
         "listing_key": "tms:CT4000T705SSD3",
@@ -9749,7 +9728,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2459
+        "price": 2489
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -9806,7 +9785,7 @@
         "vendor": "1pc",
         "vendor_sku": "C14600KT",
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1069
+        "price": 1089
       },
       {
         "listing_key": "1pc:199729",
@@ -9843,7 +9822,7 @@
         "vendor": "1pc",
         "vendor_sku": "152183",
         "title": "מעבד Intel Core i5 14600KF / 1700 Tray",
-        "price": 1008
+        "price": 1028
       },
       {
         "listing_key": "1pc:199732",
@@ -9910,7 +9889,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000719",
         "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3578
+        "price": 3650
       },
       {
         "listing_key": "tms:100-000000719",
@@ -9941,7 +9920,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KT",
         "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2036
+        "price": 2076
       },
       {
         "listing_key": "tms:C265KT",
@@ -9964,7 +9943,7 @@
         "vendor": "1pc",
         "vendor_sku": "A4H2OA5",
         "title": "מארז Lian-Li A4-H2O Silver Mini-ITX",
-        "price": 809
+        "price": 935
       },
       {
         "listing_key": "tms:A4H2OA5",
@@ -10010,7 +9989,7 @@
         "vendor": "1pc",
         "vendor_sku": "222482",
         "title": "כונן WD Green SN3000 M.2 NVMe SSD בנפח 2TB",
-        "price": 1339
+        "price": 1365
       },
       {
         "listing_key": "tms:WDS200T4G0E-00CPS0",
@@ -10047,7 +10026,7 @@
         "vendor": "1pc",
         "vendor_sku": "O11DMIV2W",
         "title": "מארז מחשב Lian-Li O11 Dynamic Mini V2 בצבע לבן",
-        "price": 405
+        "price": 414
       },
       {
         "listing_key": "yahav:10969",
@@ -10144,7 +10123,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000589",
         "title": "מעבד AMD Ryzen 9 7900X AM5 צבע טרי",
-        "price": 1643
+        "price": 1676
       }
     ],
     "model_code": "7900x",
@@ -10168,7 +10147,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000597",
         "title": "מעבד AMD Ryzen 5 7500F AM5 Tray",
-        "price": 670
+        "price": 683
       },
       {
         "listing_key": "yahav:10325",
@@ -10199,7 +10178,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000651",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1703
+        "price": 1737
       }
     ],
     "model_code": "5800x3d",
@@ -10396,7 +10375,7 @@
         "vendor": "1pc",
         "vendor_sku": "221475",
         "title": "AMD Ryzen 5 9500F AM5 Tray",
-        "price": 774
+        "price": 789
       }
     ],
     "model_code": "9500f",
@@ -10458,14 +10437,14 @@
         "vendor": "1pc",
         "vendor_sku": "C12700FB",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1291
+        "price": 1316
       },
       {
         "listing_key": "1pc:116096",
         "vendor": "1pc",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1269
+        "price": 1293
       },
       {
         "listing_key": "ivory:43099",
@@ -10496,7 +10475,7 @@
         "vendor": "1pc",
         "vendor_sku": "SNV3S-2000G",
         "title": "כונן SSD Kingston NV3 M.2 2280 PCIe 4.0 NVMe 2TB SNV3S-2000G",
-        "price": 1574
+        "price": 1604
       },
       {
         "listing_key": "yahav:9747",
@@ -10558,14 +10537,14 @@
         "vendor": "1pc",
         "vendor_sku": "C10105FT",
         "title": "מעבד Intel Core i3 10105F צבע טרי",
-        "price": 269
+        "price": 275
       },
       {
         "listing_key": "1pc:104846",
         "vendor": "1pc",
         "vendor_sku": "C10105FB",
         "title": "מעבד Intel Core i3 10105F צבע אריזת קופסה",
-        "price": 260
+        "price": 265
       }
     ],
     "model_code": "10105f",
@@ -10589,14 +10568,14 @@
         "vendor": "1pc",
         "vendor_sku": "C10700KFT",
         "title": "מעבד Intel Core i7 10700KF צבע טריי",
-        "price": 932
+        "price": 952
       },
       {
         "listing_key": "1pc:75712",
         "vendor": "1pc",
         "vendor_sku": "C10700KFB",
         "title": "מעבד Intel Core i7 10700KF צבע אריזת קופסה",
-        "price": 889
+        "price": 908
       }
     ],
     "model_code": "10700kf",
@@ -10627,7 +10606,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245KT",
         "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 1003
+        "price": 1023
       }
     ],
     "model_code": "245k",
@@ -10652,7 +10631,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245KFT",
         "title": "מעבד Intel Core Ultra 5 245KF תושבת 1851",
-        "price": 932
+        "price": 952
       }
     ],
     "model_code": "245kf",
@@ -10677,7 +10656,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KT",
         "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2036
+        "price": 2076
       }
     ],
     "model_code": "265k",
@@ -10702,7 +10681,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KFT",
         "title": "מעבד Intel Core Ultra 7 265KF תושבת 1851",
-        "price": 1493
+        "price": 1522
       }
     ],
     "model_code": "265kf",
@@ -10727,7 +10706,7 @@
         "vendor": "1pc",
         "vendor_sku": "C270KPLUSB",
         "title": "מעבד Intel® Core™ Ultra 7 270K Plus תושבת FCLGA1851 - BOX",
-        "price": 1584
+        "price": 1615
       }
     ],
     "model_code": "270kplus",
@@ -10751,14 +10730,14 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000651",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Tray",
-        "price": 1703
+        "price": 1737
       },
       {
         "listing_key": "1pc:164657",
         "vendor": "1pc",
         "vendor_sku": "100-100000651WOF",
         "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1787
+        "price": 1823
       }
     ],
     "model_code": "5800x3d",
@@ -10782,14 +10761,14 @@
         "vendor": "1pc",
         "vendor_sku": "100-100000589WOF",
         "title": "מעבד AMD Ryzen 9 7900X AM5 צבע שחור",
-        "price": 1680
+        "price": 1715
       },
       {
         "listing_key": "1pc:127416",
         "vendor": "1pc",
         "vendor_sku": "100-000000589",
         "title": "מעבד AMD Ryzen 9 7900X AM5 צבע טרי",
-        "price": 1643
+        "price": 1676
       }
     ],
     "model_code": "7900x",
@@ -10807,14 +10786,14 @@
         "vendor": "1pc",
         "vendor_sku": "184604",
         "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
-        "price": 3761
+        "price": 3407
       },
       {
         "listing_key": "1pc:187970",
         "vendor": "1pc",
         "vendor_sku": "100-000000719",
         "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3578
+        "price": 3650
       }
     ],
     "model_code": "9950x3d",
@@ -11830,7 +11809,7 @@
         "vendor": "1pc",
         "vendor_sku": "C6700T",
         "title": "מעבד Intel Core i7 6700 צבע ללא",
-        "price": 1316
+        "price": 1341
       }
     ],
     "model_code": "6700",
@@ -11851,7 +11830,7 @@
         "vendor": "1pc",
         "vendor_sku": "A10-9700T",
         "title": "מעבד AMD A10-9700T AM4 צבע שטוח",
-        "price": 106
+        "price": 107
       }
     ],
     "model_code": "9700t",
@@ -11872,7 +11851,7 @@
         "vendor": "1pc",
         "vendor_sku": "C9100TT",
         "title": "מעבד Intel Core i3 9100T צבע שחור",
-        "price": 325
+        "price": 331
       }
     ],
     "model_code": "9100t",
@@ -11893,7 +11872,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12900KT",
         "title": "מעבד Intel Core i9 12900K צבע שחור",
-        "price": 1779
+        "price": 1815
       }
     ],
     "model_code": "12900k",
@@ -11914,7 +11893,7 @@
         "vendor": "1pc",
         "vendor_sku": "C12900KFT",
         "title": "מעבד Intel Core i9 12900KF צבע שחור",
-        "price": 1685
+        "price": 1718
       }
     ],
     "model_code": "12900kf",
@@ -11935,7 +11914,7 @@
         "vendor": "1pc",
         "vendor_sku": "C3240T-P",
         "title": "מעבד Intel Core i3-3240 C3240T-P — משומש (PULL)",
-        "price": 220
+        "price": 224
       }
     ],
     "model_code": "3240",
@@ -11956,7 +11935,7 @@
         "vendor": "1pc",
         "vendor_sku": "C4170T-P",
         "title": "מעבד Intel Core i3-4170 C4170T-P — משומש (PULL)",
-        "price": 259
+        "price": 264
       }
     ],
     "model_code": "4170",
@@ -11977,7 +11956,7 @@
         "vendor": "1pc",
         "vendor_sku": "C7400T-P",
         "title": "מעבד Intel Core i5-7400 C7400T-P — משומש (PULL)",
-        "price": 457
+        "price": 466
       }
     ],
     "model_code": "7400",
@@ -11998,7 +11977,7 @@
         "vendor": "1pc",
         "vendor_sku": "C6700TT",
         "title": "מעבד Intel Core i7 6700T 35W צבע כסף",
-        "price": 620
+        "price": 633
       }
     ],
     "model_code": "6700t",
@@ -12019,7 +11998,7 @@
         "vendor": "1pc",
         "vendor_sku": "C13700KT",
         "title": "מעבד אינטל Core i7 13700K צבע כסף",
-        "price": 1567
+        "price": 1598
       }
     ],
     "model_code": "13700k",
@@ -12040,7 +12019,7 @@
         "vendor": "1pc",
         "vendor_sku": "C14600KT",
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
-        "price": 1069
+        "price": 1089
       },
       {
         "listing_key": "1pc:199729",
@@ -12069,7 +12048,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KT",
         "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2036
+        "price": 2076
       }
     ],
     "model_code": "265k",
@@ -12111,7 +12090,7 @@
         "vendor": "1pc",
         "vendor_sku": "G4400T",
         "title": "מעבד Intel Pentium Dual Core G4400 צבע שחור",
-        "price": 225
+        "price": 228
       }
     ],
     "model_code": "g4400",
@@ -12132,7 +12111,7 @@
         "vendor": "1pc",
         "vendor_sku": "C7100T",
         "title": "מעבד Intel Core i3 7100 צבע כסף",
-        "price": 322
+        "price": 329
       }
     ],
     "model_code": "7100",
@@ -12153,7 +12132,7 @@
         "vendor": "1pc",
         "vendor_sku": "C9700FT",
         "title": "מעבד Intel Core i7 9700F צבע כסף",
-        "price": 728
+        "price": 743
       }
     ],
     "model_code": "9700f",
@@ -12174,7 +12153,7 @@
         "vendor": "1pc",
         "vendor_sku": "C10700KB-A",
         "title": "מעבד Intel Core i7 10700K צבע Avengers Edition",
-        "price": 1032
+        "price": 1053
       }
     ],
     "model_code": "10700k",
@@ -12182,27 +12161,6 @@
     "reason": "1pc:88496: no packaging stated: Box by default (retailer code C10700KB-A not read as packaging)",
     "packaging_basis": {
       "1pc:88496": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14900kf-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:199721",
-        "vendor": "1pc",
-        "vendor_sku": "CM8071505094018S RN49",
-        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
-        "price": 1832
-      }
-    ],
-    "model_code": "14900kf",
-    "resolved": false,
-    "reason": "1pc:199721: the title beats its own vendor attribute",
-    "packaging_basis": {
-      "1pc:199721": "title_over_attribute"
     }
   },
   {
@@ -12237,7 +12195,7 @@
         "vendor": "1pc",
         "vendor_sku": "C2130T-P",
         "title": "מעבד Intel Core i3-2130 C2130T-P — משומש (PULL)",
-        "price": 106
+        "price": 107
       }
     ],
     "model_code": "2130",
@@ -12258,7 +12216,7 @@
         "vendor": "1pc",
         "vendor_sku": "C2400ST-P",
         "title": "מעבד Intel Core i5-2400S C2400ST-P — משומש (PULL)",
-        "price": 145
+        "price": 149
       }
     ],
     "model_code": "2400s",
@@ -12279,7 +12237,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245KT",
         "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 1003
+        "price": 1023
       }
     ],
     "model_code": "245k",
@@ -12300,7 +12258,7 @@
         "vendor": "1pc",
         "vendor_sku": "C245KFT",
         "title": "מעבד Intel Core Ultra 5 245KF תושבת 1851",
-        "price": 932
+        "price": 952
       }
     ],
     "model_code": "245kf",
@@ -12321,7 +12279,7 @@
         "vendor": "1pc",
         "vendor_sku": "C265KFT",
         "title": "מעבד Intel Core Ultra 7 265KF תושבת 1851",
-        "price": 1493
+        "price": 1522
       }
     ],
     "model_code": "265kf",
@@ -12342,7 +12300,7 @@
         "vendor": "1pc",
         "vendor_sku": "C3470T-P",
         "title": "מעבד Intel Core i5-3470 C3470T-P — משומש (PULL)",
-        "price": 263
+        "price": 267
       }
     ],
     "model_code": "3470",
@@ -12573,7 +12531,7 @@
         "vendor": "1pc",
         "vendor_sku": "C7500T-P",
         "title": "מעבד Intel Core i5-7500 C7500T-P — משומש (PULL)",
-        "price": 419
+        "price": 428
       }
     ],
     "model_code": "7500",
@@ -12657,14 +12615,14 @@
         "vendor": "1pc",
         "vendor_sku": "C12700FB",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1291
+        "price": 1316
       },
       {
         "listing_key": "1pc:116096",
         "vendor": "1pc",
         "vendor_sku": "C12700FT",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1269
+        "price": 1293
       }
     ],
     "model_code": "12700f",
@@ -12728,7 +12686,7 @@
         "vendor": "1pc",
         "vendor_sku": "G2030T-P",
         "title": "מעבד Intel Pentium G2030 G2030T-P — משומש (PULL)",
-        "price": 106
+        "price": 107
       }
     ],
     "model_code": "g2030",
@@ -12775,7 +12733,7 @@
         "vendor": "1pc",
         "vendor_sku": "CW-9060088-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS 240mm",
-        "price": 535
+        "price": 545
       },
       {
         "listing_key": "ivory:146321",
@@ -12815,7 +12773,7 @@
         "vendor": "1pc",
         "vendor_sku": "CW-9060092-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB בצבע שחור",
-        "price": 517
+        "price": 527
       },
       {
         "listing_key": "1pc:221790",
@@ -12862,7 +12820,7 @@
         "vendor": "1pc",
         "vendor_sku": "CW-9060094-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 240 RS ARGB בצבע לבן",
-        "price": 517
+        "price": 527
       },
       {
         "listing_key": "1pc:221793",
@@ -12909,7 +12867,7 @@
         "vendor": "1pc",
         "vendor_sku": "GP-AORUSWII360",
         "title": "מערכת קירור נוזלית Gigabyte GP-AORUS WATERFORCE II 360 Liquid Cooler GP-AORUSWII360",
-        "price": 567
+        "price": 578
       },
       {
         "listing_key": "tms:GP-AORUSWII360",
@@ -12935,7 +12893,7 @@
         "vendor": "1pc",
         "vendor_sku": "GP-AORUSWII360I",
         "title": "מערכת קירור נוזלית Gigabyte GP-AORUS WATERFORCE II 360 ICE Liquid Cooler GP-AORUSWII360I",
-        "price": 617
+        "price": 628
       },
       {
         "listing_key": "tms:GP-AORUSWII360I",
@@ -12999,7 +12957,7 @@
         "vendor": "1pc",
         "vendor_sku": "GP-GIGABYTEEAGLE360",
         "title": "קירור נוזלי למעבד Gigabyte EAGLE 360",
-        "price": 371
+        "price": 377
       },
       {
         "listing_key": "tms:GP-GIGABYTEEAGLE360",
@@ -13025,7 +12983,7 @@
         "vendor": "1pc",
         "vendor_sku": "GP-GIGABYTEEAGLE360I",
         "title": "קירור נוזלי למעבד Gigabyte EAGLE 360 ICE",
-        "price": 371
+        "price": 377
       },
       {
         "listing_key": "tms:GP-GIGABYTEEAGLE360I",
@@ -13132,13 +13090,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:206392",
-        "vendor": "1pc",
-        "vendor_sku": "CW-9060093-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB בצבע שחור",
-        "price": 539
-      },
-      {
         "listing_key": "1pc:222392",
         "vendor": "1pc",
         "vendor_sku": "222392",
@@ -13183,7 +13134,7 @@
         "vendor": "1pc",
         "vendor_sku": "CW-9060095-WW",
         "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB בצבע לבן",
-        "price": 612
+        "price": 624
       },
       {
         "listing_key": "1pc:221795",
@@ -13341,7 +13292,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB-C201P",
         "title": "מארז מחשב Gigabyte C201 Panoramic בצבע שחור",
-        "price": 352
+        "price": 359
       },
       {
         "listing_key": "tms:GB-C201P",
@@ -13419,7 +13370,7 @@
         "vendor": "1pc",
         "vendor_sku": "CX200MRGBELITEW",
         "title": "מארז מחשב Antec CX200M RGB Elite White CX200MRGBELITEW",
-        "price": 284
+        "price": 288
       },
       {
         "listing_key": "tms:CX200MRGBELITEW",
@@ -13462,7 +13413,7 @@
         "vendor": "1pc",
         "vendor_sku": "CX700ARGB",
         "title": "מארז מחשב Antec CX700 ARGB",
-        "price": 321
+        "price": 327
       },
       {
         "listing_key": "ivory:180959",
@@ -13588,7 +13539,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIND1F3B",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 652
+        "price": 665
       },
       {
         "listing_key": "tms:12RSLIND1F3B",
@@ -13621,7 +13572,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIND1F1B",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
-        "price": 261
+        "price": 265
       },
       {
         "listing_key": "tms:12RSLIND1F1B",
@@ -13654,7 +13605,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIND1F1W",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 270
+        "price": 275
       },
       {
         "listing_key": "tms:12RSLIND1F1W",
@@ -13687,7 +13638,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIND1F3W",
         "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 610
+        "price": 623
       },
       {
         "listing_key": "tms:12RSLIND1F3W",
@@ -13720,7 +13671,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIN1F3B",
         "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 500
+        "price": 509
       },
       {
         "listing_key": "tms:12RSLIN1F3B",
@@ -13753,7 +13704,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIN1F1B",
         "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 163
+        "price": 167
       },
       {
         "listing_key": "tms:12RSLIN1F1B",
@@ -13786,7 +13737,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIN1F1W",
         "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 168
+        "price": 170
       },
       {
         "listing_key": "tms:12RSLIN1F1W",
@@ -13819,7 +13770,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSLIN1F3W",
         "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 485
+        "price": 494
       },
       {
         "listing_key": "tms:12RSLIN1F3W",
@@ -13852,7 +13803,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RTLLCD1F3B",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade 3-Pack שחור 12RTLLCD1F3B",
-        "price": 602
+        "price": 613
       },
       {
         "listing_key": "tms:12RTLLCD1F3B",
@@ -13878,7 +13829,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RTLLCD1F1B",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade שחור",
-        "price": 235
+        "price": 240
       },
       {
         "listing_key": "tms:12RTLLCD1F1B",
@@ -13904,7 +13855,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RTLLCD1F1W",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade לבן",
-        "price": 241
+        "price": 246
       },
       {
         "listing_key": "tms:12RTLLCD1F1W",
@@ -13930,7 +13881,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RTLLCD1F3W",
         "title": "Lian-Li 120mm UNI FAN TL LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 564
+        "price": 576
       },
       {
         "listing_key": "tms:12RTLLCD1F3W",
@@ -13956,7 +13907,7 @@
         "vendor": "1pc",
         "vendor_sku": "12SLIN1W1W",
         "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע לבן",
-        "price": 216
+        "price": 221
       },
       {
         "listing_key": "tms:12SLIN1W1W",
@@ -13989,7 +13940,7 @@
         "vendor": "1pc",
         "vendor_sku": "12SLIN1W3W",
         "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless White x3",
-        "price": 529
+        "price": 540
       },
       {
         "listing_key": "tms:12SLIN1W3W",
@@ -14022,7 +13973,7 @@
         "vendor": "1pc",
         "vendor_sku": "12SLIN1W1B",
         "title": "מאוורר Lian-Li 120mm UNI FAN SL-INF Wireless בצבע שחור",
-        "price": 216
+        "price": 221
       },
       {
         "listing_key": "tms:12SLIN1W1B",
@@ -14050,13 +14001,6 @@
     "product_id": "model:case_fan:fan-fans-inf-sl-uni-wireless-x3-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:208007",
-        "vendor": "1pc",
-        "vendor_sku": "12SLIN1W3B",
-        "title": "מאווררי Lian-Li 120mm UNI FAN SL-INF Wireless שחורים x3",
-        "price": 419
-      },
       {
         "listing_key": "tms:12SLIN1W3B",
         "vendor": "tms",
@@ -14114,7 +14058,7 @@
         "vendor": "1pc",
         "vendor_sku": "12RSL1W3W",
         "title": "מאווררי Lian-Li UNI SL Wireless 120mm Reverse White x3",
-        "price": 402
+        "price": 409
       },
       {
         "listing_key": "tms:12RSL1W3W",
@@ -14147,7 +14091,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050100-WW",
         "title": "מאוורר Corsair iCUE QL140 RGB 140mm PWM 2 יחידות בצבע RGB",
-        "price": 458
+        "price": 465
       },
       {
         "listing_key": "tms:CO-9050100-WW",
@@ -14180,7 +14124,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050099-WW",
         "title": "מאוורר RGB Corsair iCUE QL140 140mm CO-9050099-WW",
-        "price": 271
+        "price": 278
       },
       {
         "listing_key": "ivory:173194",
@@ -14220,7 +14164,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050183-WW",
         "title": "מאווררי קירור למארז Corsair RS140 ARGB 140mm - חבילה כפולה",
-        "price": 232
+        "price": 238
       },
       {
         "listing_key": "tms:CO-9050183-WW",
@@ -14253,7 +14197,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050182-WW",
         "title": "מאוורר Corsair RS140 ARGB 140mm PWM",
-        "price": 182
+        "price": 185
       },
       {
         "listing_key": "tms:CO-9050182-WW",
@@ -14286,7 +14230,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050186-WW",
         "title": "מאוורר Corsair RS140 ARGB 140mm PWM בצבע לבן",
-        "price": 182
+        "price": 185
       },
       {
         "listing_key": "tms:CO-9050186-WW",
@@ -14319,7 +14263,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050187-WW",
         "title": "מאווררי קירור למארז Corsair RS140 ARGB 140mm בצבע לבן - חבילה כפולה",
-        "price": 244
+        "price": 249
       },
       {
         "listing_key": "tms:CO-9050187-WW",
@@ -14352,7 +14296,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050181-WW",
         "title": "ערכת מאווררים Corsair RS120 ARGB 120mm PWM - Triple Pack",
-        "price": 247
+        "price": 251
       },
       {
         "listing_key": "tms:CO-9050181-WW",
@@ -14385,7 +14329,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050180-WW",
         "title": "מאוורר Corsair RS120 ARGB PWM 120mm בצבע שחור",
-        "price": 141
+        "price": 143
       },
       {
         "listing_key": "tms:CO-9050180-WW",
@@ -14418,7 +14362,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050185-WW",
         "title": "ערכת מאווררים Corsair RS120 ARGB 120mm PWM - Triple Pack בצבע לבן",
-        "price": 241
+        "price": 245
       },
       {
         "listing_key": "ivory:126567",
@@ -14484,7 +14428,7 @@
         "vendor": "1pc",
         "vendor_sku": "CO-9050097-WW",
         "title": "מאוורר RGB Corsair iCUE QL120 120mm CO-9050097-WW",
-        "price": 219
+        "price": 222
       },
       {
         "listing_key": "tms:CO-9050097-WW",
@@ -14517,7 +14461,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL066",
         "title": "מאוורר be quiet! Silent Wings 3 120mm PWM BL066 בצבע שחור",
-        "price": 154
+        "price": 156
       },
       {
         "listing_key": "tms:BL066",
@@ -14550,7 +14494,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL093",
         "title": "מאוורר be quiet! Silent Wings 4 120mm PWM צבע שחור",
-        "price": 168
+        "price": 170
       },
       {
         "listing_key": "tms:BL093",
@@ -14576,7 +14520,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL114",
         "title": "מאוורר be quiet! SILENT Wings 4 White 120mm PWM BL114",
-        "price": 157
+        "price": 158
       },
       {
         "listing_key": "tms:BL114",
@@ -14609,7 +14553,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL096",
         "title": "מאוורר be quiet! Silent Wings 4 140mm PWM צבע שחור",
-        "price": 158
+        "price": 161
       },
       {
         "listing_key": "tms:BL096",
@@ -14635,7 +14579,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL070",
         "title": "מאוורר be quiet! Silent Wings 3 120mm PWM High-Speed BL070",
-        "price": 154
+        "price": 156
       },
       {
         "listing_key": "tms:BL070",
@@ -14661,7 +14605,7 @@
         "vendor": "1pc",
         "vendor_sku": "BL117",
         "title": "מאוורר be quiet! SILENT Wings 4 White 140mm PWM high-speed BL117",
-        "price": 167
+        "price": 170
       },
       {
         "listing_key": "tms:BL117",
@@ -14694,7 +14638,7 @@
         "vendor": "1pc",
         "vendor_sku": "RF-D12TF-W1",
         "title": "מאוורר למארז NZXT F120 RGB DUO Triple Pack White 3-Fans RF-D12TF-W1",
-        "price": 482
+        "price": 490
       },
       {
         "listing_key": "tms:RF-D12TF-W1",
@@ -14720,7 +14664,7 @@
         "vendor": "1pc",
         "vendor_sku": "RF-D12SF-W1",
         "title": "מאוורר למארז NZXT F120 RGB Duo Fans 120mm White RF-D12SF-W1",
-        "price": 188
+        "price": 192
       },
       {
         "listing_key": "tms:RF-D12SF-W1",
@@ -14746,7 +14690,7 @@
         "vendor": "1pc",
         "vendor_sku": "12CL1W3B",
         "title": "מאווררי Lian-Li UNI FAN CL Wireless 120mm x3 בצבע שחור",
-        "price": 222
+        "price": 227
       },
       {
         "listing_key": "tms:12CL1W3B",
@@ -14779,7 +14723,7 @@
         "vendor": "1pc",
         "vendor_sku": "12CL1W3W",
         "title": "מאווררי Lian-Li 120mm UNI FAN CL Wireless x3 בצבע לבן",
-        "price": 244
+        "price": 250
       },
       {
         "listing_key": "tms:12CL1W3W",
@@ -15161,7 +15105,7 @@
         "vendor": "1pc",
         "vendor_sku": "R9070XTGAMINGOC16",
         "title": "כרטיס מסך Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING-OC-16GD",
-        "price": 5304
+        "price": 5410
       },
       {
         "listing_key": "tms:R9070XTGAMINGOC16",
@@ -15194,7 +15138,7 @@
         "vendor": "1pc",
         "vendor_sku": "R907XGAMINGOCICE16GD",
         "title": "כרטיס מסך Gigabyte Radeon RX 9070 XT GAMING OC ICE 16G",
-        "price": 5256
+        "price": 5361
       },
       {
         "listing_key": "tms:R907XGAMINGOCICE16GD",
@@ -15305,7 +15249,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1M00-M0EAY0",
         "title": "לוח אם ASUS B650E MAX GAMING WIFI AM5",
-        "price": 1046
+        "price": 1067
       },
       {
         "listing_key": "tms:90MB1M00-M0EAY0",
@@ -15331,7 +15275,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1LD0-M0EAY0",
         "title": "לוח אם Asus B650E MAX GAMING WIFI",
-        "price": 957
+        "price": 825
       },
       {
         "listing_key": "tms:90MB1LD0-M0EAY0",
@@ -15357,7 +15301,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1LZ0-M0EAY0",
         "title": "לוח אם גיימינג ASUS X870 MAX GAMING WIFI7 לתושבת AM5",
-        "price": 1708
+        "price": 1744
       },
       {
         "listing_key": "tms:90MB1LZ0-M0EAY0",
@@ -15383,7 +15327,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1LY0-M0EAY0",
         "title": "לוח אם ASUS X870 MAX GAMING WIFI7",
-        "price": 1613
+        "price": 1645
       },
       {
         "listing_key": "ivory:134865",
@@ -15416,7 +15360,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSELITEWF7ICE",
         "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7 ICE",
-        "price": 1059
+        "price": 1080
       },
       {
         "listing_key": "tms:GB850AORUSELITEWF7ICE",
@@ -15482,7 +15426,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSSTEALTHICE",
         "title": "לוח אם Gigabyte B850 AORUS STEALTH ICE",
-        "price": 1561
+        "price": 1592
       },
       {
         "listing_key": "tms:GB850AORUSSTEALTHICE",
@@ -15508,7 +15452,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSSTEALTH",
         "title": "לוח אם Gigabyte B850 AORUS STEALTH",
-        "price": 1471
+        "price": 1500
       },
       {
         "listing_key": "tms:GB850AORUSSTEALTH",
@@ -15567,7 +15511,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850MAORUSELTWF6E",
         "title": "לוח אם Gigabyte B850M AORUS ELITE WiFi6E",
-        "price": 1085
+        "price": 1107
       },
       {
         "listing_key": "tms:GB850MAORUSELTWF6E",
@@ -15593,7 +15537,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870AORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870 AORUS ELITE WIFI7 ICE",
-        "price": 1291
+        "price": 1318
       },
       {
         "listing_key": "tms:GX870AORUSELITEWIFI7",
@@ -15619,7 +15563,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870AORUSELITEWIFI",
         "title": "לוח אם Gigabyte X870 AORUS ELITE WIFI7",
-        "price": 1338
+        "price": 1363
       },
       {
         "listing_key": "tms:GX870AORUSELITEWIFI",
@@ -15645,7 +15589,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSELITEWIFI7I",
         "title": "לוח אם Gigabyte X870E AORUS ELITE WiFi7 ICE",
-        "price": 1360
+        "price": 1387
       },
       {
         "listing_key": "tms:GX870EAORUSELITEWIFI7I",
@@ -15671,7 +15615,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSELITEWIFI7",
         "title": "לוח אם Gigabyte X870E AORUS ELITE WIFI7",
-        "price": 1360
+        "price": 1387
       },
       {
         "listing_key": "tms:GX870EAORUSELITEWIFI7",
@@ -15704,7 +15648,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSMASTERX3DI",
         "title": "לוח אם Gigabyte X870E AORUS MASTER X3D ICE",
-        "price": 2501
+        "price": 2552
       },
       {
         "listing_key": "tms:GX870EAORUSMASTERX3DI",
@@ -15737,7 +15681,7 @@
         "vendor": "1pc",
         "vendor_sku": "GX870EAORUSMASTERX3D",
         "title": "לוח אם Gigabyte X870E AORUS MASTER X3D",
-        "price": 2545
+        "price": 2598
       },
       {
         "listing_key": "tms:GX870EAORUSMASTERX3D",
@@ -15829,7 +15773,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-B550MGAMINGWIFIICE",
         "title": "לוח אם MAXSUN B550M GAMING WIFI ICE",
-        "price": 405
+        "price": 414
       },
       {
         "listing_key": "tms:MS-B550MGAMINGWIFIICE",
@@ -15855,7 +15799,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-B550MGAMINGWIFI",
         "title": "לוח אם MAXSUN B550M GAMING WIFI",
-        "price": 405
+        "price": 414
       },
       {
         "listing_key": "tms:MS-B550MGAMINGWIFI",
@@ -15881,7 +15825,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-CHA-B650MWIFIICEV2",
         "title": "לוח אם MAXSUN Challenger B650M WiFi ICE V2",
-        "price": 523
+        "price": 532
       },
       {
         "listing_key": "tms:MS-CHA-B650MWIFIICEV2",
@@ -15907,7 +15851,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-CHA-B650MWIFIV2",
         "title": "לוח אם MAXSUN Challenger B650M WIFI V2",
-        "price": 442
+        "price": 450
       },
       {
         "listing_key": "tms:MS-CHA-B650MWIFIV2",
@@ -15933,7 +15877,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-B760MGAMINGWIFIICE",
         "title": "לוח אם MAXSUN B760M GAMING WiFi ICE",
-        "price": 419
+        "price": 428
       },
       {
         "listing_key": "tms:MS-B760MGAMINGWIFIICE",
@@ -15976,7 +15920,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB760MGPWIFIDDR4",
         "title": "לוח אם Gigabyte B760M GAMING PLUS WiFi DDR4",
-        "price": 683
+        "price": 695
       },
       {
         "listing_key": "tms:GB760MGPWIFIDDR4",
@@ -16002,7 +15946,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850MEAGLEWIFI6EICE",
         "title": "לוח אם Gigabyte B850M EAGLE WiFi6E ICE",
-        "price": 778
+        "price": 792
       },
       {
         "listing_key": "tms:GB850MEAGLEWIFI6EICE",
@@ -16054,7 +15998,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1MD0-M0EAY0",
         "title": "לוח אם ASUS TUF GAMING B850M-PLUS WIFI7 צבע לבן",
-        "price": 1405
+        "price": 1432
       },
       {
         "listing_key": "ivory:153952",
@@ -16087,7 +16031,7 @@
         "vendor": "1pc",
         "vendor_sku": "90MB1MU0-M0EAY0",
         "title": "לוח אם ASUS TUF GAMING B850M-PLUS WIFI7 צבע שחור",
-        "price": 1316
+        "price": 1341
       },
       {
         "listing_key": "tms:90MB1MU0-M0EAY0",
@@ -16113,7 +16057,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-CHA-Z890M-WIFI-ICE",
         "title": "לוח אם MAXSUN Challenger Z890M WIFI ICE",
-        "price": 670
+        "price": 683
       },
       {
         "listing_key": "tms:MS-CHA-Z890M-WIFI-ICE",
@@ -16139,7 +16083,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS-CHA-Z890M-WIFI",
         "title": "לוח אם MAXSUN Challenger Z890M WIFI",
-        "price": 670
+        "price": 683
       },
       {
         "listing_key": "tms:MS-CHA-Z890M-WIFI",
@@ -16297,7 +16241,7 @@
         "vendor": "1pc",
         "vendor_sku": "GP-UD1000GM-PG5-V2-ICE",
         "title": "ספק כוח Gigabyte UD1000GM PG5 V2 ICE 1000W Gold 80+",
-        "price": 735
+        "price": 750
       },
       {
         "listing_key": "tms:GP-UD1000GM-PG5-V2-ICE",
@@ -16349,7 +16293,7 @@
         "vendor": "1pc",
         "vendor_sku": "GP-UD750GM-PG5-V2-ICE",
         "title": "ספק כוח Gigabyte UD750GM PG5 V2 ICE 750W Gold 80+ PCIe 5.1",
-        "price": 419
+        "price": 426
       },
       {
         "listing_key": "tms:GP-UD750GM-PG5-V2-ICE",
@@ -16401,7 +16345,7 @@
         "vendor": "1pc",
         "vendor_sku": "RS1000G-B",
         "title": "ספק כוח Lian-Li RS1000G 1000W Gold עם HUB בצבע שחור",
-        "price": 674
+        "price": 688
       },
       {
         "listing_key": "tms:RS1000G-B",
@@ -16427,7 +16371,7 @@
         "vendor": "1pc",
         "vendor_sku": "RS1000G-W",
         "title": "ספק כוח Lian-Li RS1000G-W 1000W Gold עם HUB לבן",
-        "price": 689
+        "price": 702
       },
       {
         "listing_key": "tms:RS1000G-W",
@@ -16498,7 +16442,7 @@
         "vendor": "1pc",
         "vendor_sku": "CC-9011327-WW",
         "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
-        "price": 1561
+        "price": 1592
       },
       {
         "listing_key": "ivory:157423",
