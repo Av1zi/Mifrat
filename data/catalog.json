@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T00:14:28.277604+00:00",
+  "generated_at": "2026-12-17T00:32:04.121260+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1499703,7 +1499703,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "5a32019a34559026e736a5a5cb9a7fe9393919bb",
+  "source_revision": "067f487100447da534432bd1de7a1ea90bb16c45",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1511077,7 +1511077,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-16T21:57:26.105301+00:00",
+      "previous_generated_at": "2026-12-17T00:14:28.277604+00:00",
       "families": [
         {
           "category": "aio",
@@ -1511846,15 +1511846,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 1,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.33,
-            "new": 1.67,
-            "recurring": 1.67,
+            "new": 0.0,
+            "recurring": 3.33,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1512042,7 +1512042,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 5,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
