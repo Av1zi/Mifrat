@@ -199,6 +199,17 @@
   },
   {
     "score": 91,
+    "category": "cooler_air",
+    "brand": "Cooler Master",
+    "listing_a": "1pc:223612",
+    "listing_b": "1pc:223847",
+    "title_a": "קירור למעבד Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RW לבן",
+    "title_b": "קירור למעבד Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RB שחור",
+    "match_text_a": "MAM-T6HA-225PK-RW Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RW",
+    "match_text_b": "223847 Cooler Master V8 ACE 3DHP AMD MAM-T6HA-225PK-RB"
+  },
+  {
+    "score": 91,
     "category": "aio",
     "brand": "Coolleo",
     "listing_a": "tms:ICE-EMPEROR-VISION-BK",
@@ -890,6 +901,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:cpu:14900kf-tray",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:199721",
+        "vendor_sku": "CM8071505094018S RN49",
+        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
+        "price": 1832
+      },
+      {
+        "listing_key": "1pc:152191",
+        "vendor_sku": "C14900KFT",
+        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
+        "price": 2379,
+        "alias_of": "1pc:199721"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:cpu:285k-tray",
     "category": "cpu",
     "vendor": "1pc",
@@ -1169,7 +1202,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3182,
+        "price": 3174,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1191,7 +1224,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2702,
+        "price": 2697,
         "alias_of": "1pc:216274"
       }
     ]
@@ -6026,29 +6059,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:10105f",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:104846",
-        "vendor": "1pc",
-        "vendor_sku": "C10105FB",
-        "title": "מעבד Intel Core i3 10105F צבע אריזת קופסה",
-        "price": 265
-      },
-      {
-        "listing_key": "tms:C10105FB",
-        "vendor": "tms",
-        "vendor_sku": "C10105FB",
-        "title": "Intel Core i3 10105F / 1200 Box",
-        "price": 206
-      }
-    ],
-    "model_code": "10105f"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:10105f-tray",
     "vendor": "",
     "offers": [
@@ -6443,29 +6453,6 @@
       }
     ],
     "model_code": "14700k"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:14900kf-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:152191",
-        "vendor": "1pc",
-        "vendor_sku": "C14900KFT",
-        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
-        "price": 2379
-      },
-      {
-        "listing_key": "tms:C14900KFT",
-        "vendor": "tms",
-        "vendor_sku": "C14900KFT",
-        "title": "Intel Core i9 14900KF / 1700 Tray",
-        "price": 2022
-      }
-    ],
-    "model_code": "14900kf"
   },
   {
     "kind": "identity_merge",
@@ -7376,7 +7363,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001277",
         "title": "מעבד AMD Ryzen™ 9 9950X AM5 - TRAY",
-        "price": 2534
+        "price": 1961
       },
       {
         "listing_key": "yahav:9898",
@@ -8801,7 +8788,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLE",
         "title": "לוח אם Gigabyte Z890 EAGLE",
-        "price": 1007
+        "price": 1067
       },
       {
         "listing_key": "tms:GZ890EAGLE",
@@ -9755,7 +9742,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1030
+        "price": 1038
       },
       {
         "listing_key": "tms:49353",
@@ -9804,7 +9791,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2489
+        "price": 2503
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -10658,37 +10645,6 @@
       }
     ],
     "model_code": "1-ft-performance"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:10105f-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:102820",
-        "vendor": "1pc",
-        "vendor_sku": "C10105FT",
-        "title": "מעבד Intel Core i3 10105F צבע טרי",
-        "price": 275
-      },
-      {
-        "listing_key": "1pc:104846",
-        "vendor": "1pc",
-        "vendor_sku": "C10105FB",
-        "title": "מעבד Intel Core i3 10105F צבע אריזת קופסה",
-        "price": 265
-      }
-    ],
-    "model_code": "10105f",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
   },
   {
     "kind": "packaging_conflict",
@@ -12485,6 +12441,27 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:14900kf-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:199721",
+        "vendor": "1pc",
+        "vendor_sku": "CM8071505094018S RN49",
+        "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
+        "price": 1832
+      }
+    ],
+    "model_code": "14900kf",
+    "resolved": false,
+    "reason": "1pc:199721: the title beats its own vendor attribute",
+    "packaging_basis": {
+      "1pc:199721": "title_over_attribute"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:2100",
     "vendor": "",
     "offers": [
@@ -13375,6 +13352,13 @@
     "product_id": "model:aio:360-nautilus-rs-360mm-black",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:179082",
+        "vendor": "1pc",
+        "vendor_sku": "CW-9060089-WW",
+        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS 360mm",
+        "price": 518
+      },
       {
         "listing_key": "ivory:149485",
         "vendor": "ivory",

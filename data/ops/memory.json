@@ -1154,7 +1154,7 @@
 "1pc:190004":"mpn:gpu:n5070212d7195064n",
 "1pc:190006":"mpn:gpu:ne75080019t2gb2031a",
 "1pc:190022":"mpn:gpu:n5080316d7x17605211",
-"1pc:190071":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
+"1pc:190071":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb",
 "1pc:190072":"model:cpu:265f-tray",
 "1pc:191687":"model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
 "1pc:191771":"mpn:gpu:dpz4cwwp01",
@@ -1739,7 +1739,7 @@
 "1pc:209977":"model:motherboard:ai-aorus-top-x3d-x870e-xtreme-atx",
 "1pc:209978":"model:gpu:16g-9070-gaming-ice-oc-radeon-rx-xt-16gb",
 "1pc:209979":"model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb",
-"1pc:209980":"model:storage:0-4-sn5100-wd-2000gb-m2pcie-m22280",
+"1pc:209980":"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2",
 "1pc:210580":"model:case:argb-t5-white",
 "1pc:210581":"model:cooler_air:a450-cooler-cpu-frgb-150mm-120mm",
 "1pc:210583":"model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
@@ -2624,6 +2624,9 @@
 "1pc:223784":"model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb",
 "1pc:223798":"model:memory:5600-ad5u560064g-cl46-dimm-s-u-64gb-5600mhz-cl46-dimm",
 "1pc:223800":"model:motherboard:am5-b850m-e-evo-pro-microatx",
+"1pc:223847":"model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black",
+"1pc:223848":"model:motherboard:a520m-ds3h-wifi6e-microatx",
+"1pc:223849":"model:motherboard:b450m-d3hp-microatx",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -3173,7 +3176,7 @@
 "ivory:138150":"model:case_fan:120mm-fan-lcd-pack-rgb-single-sl-uni-white-wireless-120mm-1-rgb-white",
 "ivory:138156":"mpn:case_fan:slinf1203w",
 "ivory:138231":"model:gpu:5060-8g-geforce-rtx-ti-windforce-8gb",
-"ivory:138237":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
+"ivory:138237":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb",
 "ivory:138951":"model:gpu:16gb-5070-gaming-gddr7-geforce-oc-rtx-ti-tuf-white-16gb",
 "ivory:138984":"model:memory:cl46-elite-ted532g5600c4601-32gb-5600mhz-cl46-black",
 "ivory:139062":"model:memory:2x32gb-5600mhz-cl38-ddr5-delta-force-rgb-t-64gb-x2-5600mhz-cl38-rgb-white",
@@ -4384,7 +4387,7 @@
 "ksp:387228":"model:gpu:5060-dual-fan-oc-rtx-ti-16gb",
 "ksp:387614":"model:case:4000d-frame-modular-rs-black",
 "ksp:387881":"model:case_fan:3-rs120-120mm-3-black",
-"ksp:387926":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
+"ksp:387926":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb",
 "ksp:389384":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
 "ksp:389643":"model:gpu:o16g-prime-rx9060xt-16gb",
 "ksp:390235":"model:gpu:5060-8g-geforce-rtx-ti-windforce-8gb",
@@ -5995,7 +5998,7 @@
 "plonter:GV-N5060WF2MAX-OCV2-8GD":"model:gpu:5060-8gd-gv-n5060wf2max-ocv2-rtx-8gb",
 "plonter:GV-N5060WF2OC-8GD":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
 "plonter:GV-N506TEAGLEMAX-OC-8GD":"model:gpu:5060-8gd-gv-n506teaglemax-oc-rtx-ti-8gb",
-"plonter:GV-N506TEAGLEOC-8GD":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
+"plonter:GV-N506TEAGLEOC-8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb",
 "plonter:GV-N506TEAGLEOC-ICE-8GD":"model:gpu:5060-8g-eagle-geforce-ice-oc-rtx-ti-8gb",
 "plonter:GV-N506TGAMING-OC-8GD":"model:gpu:1xhdmi-3xdp-5060ti-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "plonter:GV-N506TWF2OC-8GD":"model:gpu:5060-5060-geforce-nvidia-rtx-rtx-ti-ti-8gb",
@@ -9182,7 +9185,7 @@
 "tms:N506TEAGLEMAXOC16GD":"model:gpu:16g-5060-eagle-geforce-gv-max-n506teaglemax-oc-rtx-ti-16gb",
 "tms:N506TEAGLEMAXOC8GD":"model:gpu:5060-8gd-gv-n506teaglemax-oc-rtx-ti-8gb",
 "tms:N506TEAGLEOC16GD":"model:gpu:16g-16gd-5060-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-16gb",
-"tms:N506TEAGLEOC8GD":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
+"tms:N506TEAGLEOC8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb",
 "tms:N506TEAGLEOCICE16GD":"model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
 "tms:N506TEAGLEOCICE8G":"model:gpu:5060-8gd-eagle-geforce-gv-ice-n506teagleoc-oc-rtx-ti-8gb",
 "tms:N506TGAMINGOC16GD":"mpn:gpu:n506tgamingoc16gd",
@@ -9740,7 +9743,7 @@
 "tms:WD85PURZ":"model:storage:purple-wd-8000gb-sata-35-5640",
 "tms:WDS200T4B0E-00CNZ0":"model:storage:0-sn5000-wd-2000gb-pcie4-m22280",
 "tms:WDS200T4G0E-00CPS0":"manual:storage:1pc-222482-tms-wds200t4g0e-00cps0",
-"tms:WDS200T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-2000gb-m2pcie-m22280",
+"tms:WDS200T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2",
 "tms:WDS400T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-4000gb-nvme-m22280",
 "tms:WUH721816ALE6L4":"model:storage:dc-hc550-ultrastar-16000gb-sata-35",
 "tms:WUH722424ALE604":"model:storage:dc-hc580-ultrastar-24000gb-sata-35",
@@ -10118,7 +10121,7 @@
 "yahav:11037":"model:motherboard:b650-dp-edge-hdmi-lga1700-mpg-wifi-atx",
 "yahav:11042":"model:gpu:5060-8gd-gv-n5060wf2max-oc-rtx-8gb",
 "yahav:11047":"model:cpu:ryzen59500f-tray",
-"yahav:11048":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
+"yahav:11048":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb",
 "yahav:11050":"model:storage:1024gb-1tb-2-7200mb-basic-exceria-gen4-m-nvme-series-ssd-1000gb-pciem2-m2",
 "yahav:11053":"manual:gpu:1pc-221469-yahav-11053",
 "yahav:11063":"model:case:501-base-lx-pure-white",
@@ -18320,6 +18323,10 @@
 "Cooler Master Masterair MA410P 120mm RGB",
 "cooler_air"
 ],
+"model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black":[
+"Cooler Master V8 ACE 3DHP AMD MAM T6HA 225PK RB",
+"cooler_air"
+],
 "model:cooler_air:225pk-3dhp-ace-amd-mam-rw-t6ha-v8-white":[
 "Cooler Master V8 ACE 3DHP AMD MAM T6HA 225PK RW",
 "cooler_air"
@@ -20820,6 +20827,10 @@
 "Gigabyte Eagle GeForce RTX 5060 8GB (N5060EAGLEMAXOC8GD)",
 "gpu"
 ],
+"model:gpu:5060-8g-8gd-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-8gb":[
+"Gigabyte Eagle GeForce RTX 5060 Ti 8GB (N506TEAGLEOC8GD)",
+"gpu"
+],
 "model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb":[
 "Gigabyte Windforce GeForce RTX 5060 8GB (GV-N5060WF2OC-8GD)",
 "gpu"
@@ -20834,10 +20845,6 @@
 ],
 "model:gpu:5060-8g-eagle-geforce-max-oc-rtx-ti-8gb":[
 "Gigabyte Eagle GeForce RTX 5060 Ti 8GB (GV-N506TEAGLEMAXOC-8G)",
-"gpu"
-],
-"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb":[
-"Gigabyte Eagle GeForce RTX 5060 Ti 8GB (GV-N506TEAGLEOC-8GD)",
 "gpu"
 ],
 "model:gpu:5060-8g-gaming-geforce-oc-rtx-8gb":[
@@ -27601,7 +27608,7 @@
 "psu"
 ],
 "model:psu:a850gl-active-mag-pcie5-pfc-series-850w-black":[
-"MSI MAG A850GL PCIE5 850W 80 PLUS Gold Black (MAG-A850GL-PCIE5)",
+"MSI MAG A850GL PCIE5 850W 80 PLUS Gold Black",
 "psu"
 ],
 "model:psu:a850gl-mag-pcie5-850w":[
@@ -28100,7 +28107,7 @@
 "SSD Patriot P400 V4 1TB NVMe M.2 PCIe 4.0",
 "storage"
 ],
-"model:storage:0-4-sn5100-wd-2000gb-m2pcie-m22280":[
+"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2":[
 "WD SN5100 2TB M.2 NVMe Gen 4.0 Blue SSD",
 "storage"
 ],
