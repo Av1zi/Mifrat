@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T01:25:35.063916+00:00",
+  "generated_at": "2026-12-17T22:36:38.745095+00:00",
   "gaps": [
     {
       "category": "case",
@@ -84,11 +84,31 @@
     {
       "category": "aio",
       "label": "מידות משאבה",
-      "count": 31,
+      "count": 34,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
         "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white",
         "model:aio:240-a24-alpha2-se-240mm-white"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 29,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 29,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-990-1000gb-pciegen40-m22280",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
       ]
     },
     {
@@ -104,31 +124,11 @@
     {
       "category": "memory",
       "label": "תאימות",
-      "count": 27,
+      "count": 25,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
         "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 25,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 25,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
       ]
     },
     {
@@ -282,6 +282,16 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "יבואן",
+      "count": 17,
+      "products": [
+        "model:memory:0-2x16gb-3-6000-cl36-vengeance-xmp-32gb-x2-6000mhz-cl36-white",
+        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
+        "model:memory:2x16g-32g-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-black"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "ממשק זיכרון",
       "count": 16,
@@ -382,6 +392,16 @@
       ]
     },
     {
+      "category": "case_fan",
+      "label": "יבואן",
+      "count": 14,
+      "products": [
+        "model:case_fan:12-3-dynamic-120mm-rgb-black",
+        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
+        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "רזולוציה דיגיטלית מקסימלית",
       "count": 14,
@@ -399,16 +419,6 @@
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "יבואן",
-      "count": 14,
-      "products": [
-        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
-        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
-        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black"
       ]
     },
     {
@@ -693,6 +703,16 @@
     },
     {
       "category": "memory",
+      "label": "זמן השהיה (CL)",
+      "count": 12,
+      "products": [
+        "model:memory:0-2x16gb-3-6000-cl36-vengeance-xmp-32gb-x2-6000mhz-cl36-white",
+        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
+        "model:memory:2x16g-32g-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-black"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "מק\"ט בינ\"ל",
       "count": 12,
       "products": [
@@ -789,16 +809,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "יבואן",
-      "count": 11,
-      "products": [
-        "model:case_fan:12-3-dynamic-120mm-rgb-black",
-        "model:case_fan:12-3-dynamic-reverse-120mm-rgb-black",
-        "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white"
       ]
     },
     {
@@ -1023,6 +1033,16 @@
     },
     {
       "category": "gpu",
+      "label": "יבואן",
+      "count": 10,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
+        "model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "D-SUB",
       "count": 10,
       "products": [
@@ -1172,26 +1192,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "יבואן",
-      "count": 9,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
-        "model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "זמן השהיה (CL)",
-      "count": 9,
-      "products": [
-        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
-        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
-        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black"
-      ]
-    },
-    {
       "category": "memory",
       "label": "עומק",
       "count": 9,
@@ -1239,6 +1239,16 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "יבואן",
+      "count": 9,
+      "products": [
+        "model:motherboard:a520m-ds3h-wifi6e-microatx",
+        "model:motherboard:ace-b760m-d4-gaming-ii-wifi-microatx",
+        "model:motherboard:b450m-d3hp-microatx"
       ]
     },
     {
@@ -1443,6 +1453,16 @@
     },
     {
       "category": "cpu",
+      "label": "יבואן",
+      "count": 7,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+        "model:cpu:10700kf"
+      ]
+    },
+    {
+      "category": "cpu",
       "label": "נפח זיכרון",
       "count": 7,
       "products": [
@@ -1602,16 +1622,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "יבואן",
-      "count": 6,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
-        "model:cpu:10700kf"
-      ]
-    },
-    {
       "category": "aio",
       "label": "יבואן",
       "count": 6,
@@ -1739,16 +1749,6 @@
         "model:cpu:245kf-tray",
         "model:cpu:250kplus-tray",
         "model:cpu:265k-tray"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "יבואן",
-      "count": 6,
-      "products": [
-        "model:motherboard:a520m-ds3h-wifi6e-microatx",
-        "model:motherboard:b450m-d3hp-microatx",
-        "model:motherboard:b450m-d3hp-wifi6e-microatx"
       ]
     },
     {
@@ -2059,6 +2059,16 @@
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:b850-gaming-pro-wifi6e",
         "model:motherboard:b850m-gaming-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "יבואן",
+      "count": 5,
+      "products": [
+        "model:psu:1-3-ngdp-850w",
+        "model:psu:650w-80-ar-gold-650w",
+        "model:psu:750w-80-gold-modular-pfc-psu-750w"
       ]
     },
     {
@@ -3293,16 +3303,6 @@
     },
     {
       "category": "psu",
-      "label": "יבואן",
-      "count": 3,
-      "products": [
-        "model:psu:1-3-ngdp-850w",
-        "model:psu:650w-80-ar-gold-650w",
-        "model:psu:750w-80-gold-modular-pfc-psu-750w"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "מחבר לוח אם",
       "count": 3,
       "products": [
@@ -3459,6 +3459,16 @@
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
         "model:storage:c715-cras-1000gb-nvme",
         "model:storage:sa53p-3840gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "יבואן",
+      "count": 3,
+      "products": [
+        "model:storage:0x4-pcie3-256gb-nvme-m22280",
+        "model:storage:2-256gb-5-sata3-ssd-256gb-25",
+        "model:storage:elite-gen4x4-mp600-1000gb-nvme-m22280"
       ]
     },
     {
@@ -5576,15 +5586,6 @@
       "products": [
         "model:storage:0-4-990-1000gb-pciegen40-m22280",
         "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "יבואן",
-      "count": 2,
-      "products": [
-        "model:storage:0x4-pcie3-256gb-nvme-m22280",
-        "model:storage:2-256gb-5-sata3-ssd-256gb-25"
       ]
     },
     {
