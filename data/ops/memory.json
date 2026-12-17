@@ -138,7 +138,7 @@
 "1pc:116096":"model:cpu:corei712700f",
 "1pc:121569":"manual:cpu:1pc-121569-tms-c12900kft",
 "1pc:121876":"model:case:dp502-flux-white",
-"1pc:121935":"model:case_fan:140-shagon-140mm",
+"1pc:121935":"model:case_fan:140-140mm-black",
 "1pc:121957":"model:cpu:5600x-tray",
 "1pc:121958":"manual:cpu:1pc-121958-tms-c3240t-p",
 "1pc:121961":"manual:cpu:1pc-121961-tms-c4170t-p",
@@ -280,9 +280,9 @@
 "1pc:140904":"model:case:elite-h9-white",
 "1pc:141832":"mpn:accessories:lan2161w",
 "1pc:141833":"mpn:accessories:lan2161x",
-"1pc:141835":"model:case_fan:al140v2-uni",
-"1pc:141837":"model:case_fan:al120v2-uni",
-"1pc:141841":"model:case_fan:sl140v2-uni",
+"1pc:141835":"model:case_fan:al140v2-cooler-fan-uni-140mm-rgb-white",
+"1pc:141837":"model:case_fan:3-al120v2-cooler-fan-uni-120mm-3-rgb-white",
+"1pc:141841":"model:case_fan:cooler-fan-sl140v2-uni-140mm-rgb-white",
 "1pc:141853":"model:aio:2-celsius-fd-prisma-s36-s3602-w-360mm",
 "1pc:141854":"mpn:cooling_other:fdwl1s3612",
 "1pc:141856":"model:case:clear-rgb-tg-tint-torrent-white",
@@ -518,7 +518,7 @@
 "1pc:161860":"model:memory:rgb-vengeance-64gb-x2-6600mhz-cl32-rgb-black",
 "1pc:161862":"model:memory:0-2x24gb-3-48gb-8000-cl38-ddr5-dominator-rgb-titanium-xmp-48gb-x2-8000mhz-cl38-rgb-black",
 "1pc:161864":"model:memory:2x24gb-8200-cl40-vengeance-48gb-x2-8200mhz-cl40-rgb-black",
-"1pc:161888":"model:psu:9020279-cp-cx750-eu-750w-no-black",
+"1pc:161888":"model:psu:9020279-cp-eu-750w-no-black",
 "1pc:161889":"manual:psu:1pc-222372-ivory-86640",
 "1pc:161897":"model:case:1-ft-performance-black",
 "1pc:161907":"model:motherboard:ax-b650-gaming-v2-x-atx",
@@ -661,7 +661,7 @@
 "1pc:170318":"model:case_fan:120mm-argb-pwm-120mm-rgb-white",
 "1pc:170320":"model:case_fan:120mm-3000rpm-bearing-coolserver-fdb-120mm-black",
 "1pc:170321":"model:case_fan:120mm-3000rpm-bearing-db-120mm-grey",
-"1pc:170322":"model:case_fan:3400rpm-80mm-ball-bearing-coolserver-double-80mm",
+"1pc:170322":"model:case_fan:3400rpm-80mm-ball-bearing-coolserver-double-80mm-black",
 "1pc:170323":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-white",
 "1pc:170324":"model:case_fan:120mm-1600rpm-argb-fdb-120mm-rgb-black",
 "1pc:170326":"model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white",
@@ -1046,7 +1046,7 @@
 "1pc:181024":"model:motherboard:h-h810m-microatx",
 "1pc:181025":"model:motherboard:h810m-s2h-microatx",
 "1pc:182687":"model:storage:2t00-g26-sdssde30-2000gb-usb",
-"1pc:182909":"model:psu:12cm-cx750-fan-750w",
+"1pc:182909":"model:psu:9020279-cp-eu-750w-no-black",
 "1pc:183242":"mpn:case:ax63woodargb",
 "1pc:183243":"model:case:1-m-performance-black",
 "1pc:183244":"model:case:flux-se-black",
@@ -1083,8 +1083,8 @@
 "1pc:187970":"cpu:amd:ryzen-9-9950x3d-tray",
 "1pc:187991":"model:storage:790-gen4x4-lnm-lnm790x008t-rnnng-8000gb-pcie4-m22280",
 "1pc:188068":"other:1pc:1pc-188068",
-"1pc:188110":"model:gpu:acer-dp-nitro-oc-p01-rx9070xt-z4dww-16gb",
-"1pc:188111":"model:gpu:16g-acer-dp-nitro-oc-p01-rx9070-z4eww-16gb",
+"1pc:188110":"model:gpu:dp-nitro-oc-p01-rx9070xt-z4dww-16gb",
+"1pc:188111":"model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
 "1pc:188112":"model:gpu:16gb-1xhdmi-3xdp-9070xt-bifrost-gddr6-oc-oc-predator-rx-16gb",
 "1pc:188113":"model:gpu:16g-9070-oc-predator-rx-16gb",
 "1pc:188179":"model:storage:elite-gen5x4-mp700-1000gb-m2pcie-m222110",
@@ -1327,9 +1327,9 @@
 "1pc:203359":"model:psu:1-atx3-iii-leadex-1300w",
 "1pc:203361":"model:psu:1-atx3-leadex-titanium-2800w",
 "1pc:203362":"model:cooler_air:cooldex-cpu-st4-155mm-120mm-white",
-"1pc:203363":"model:case_fan:3x-flower-neon-super-120mm-rgb",
-"1pc:203364":"model:case_fan:5x-flower-neon-super-120mm-rgb",
-"1pc:203365":"model:case_fan:3x-flower-neon-super-140mm-rgb",
+"1pc:203363":"model:case_fan:3x-neon-120mm-3-rgb-black",
+"1pc:203364":"model:case_fan:5x-neon-120mm-5-rgb-black",
+"1pc:203365":"model:case_fan:3x-neon-140mm-3-rgb-black",
 "1pc:203368":"model:gpu:9070-a-gddr6-reaper-rx-rx9070xt16g-xt-16gb",
 "1pc:203370":"model:gpu:9070-a-gddr6-reaper-rx-rx907016g-16gb",
 "1pc:203371":"model:gpu:9060-gddr6-reaper-rx-xt-16gb",
@@ -1768,8 +1768,8 @@
 "1pc:212142":"model:case:ps13-black",
 "1pc:212143":"model:case:513-c-fara-usb-black",
 "1pc:212144":"model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-black",
-"1pc:212145":"model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-black",
-"1pc:212146":"model:case_fan:120-fhl120-pwm-120mm",
+"1pc:212145":"model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-white",
+"1pc:212146":"model:case_fan:120-fhl120-pwm-120mm-black",
 "1pc:212147":"model:psu:1-850rz-atx3-triton-850w",
 "1pc:212148":"mpn:psu:sstfx350g",
 "1pc:212149":"model:psu:1200r-extreme-l-sfx-1200w",
@@ -1878,7 +1878,7 @@
 "1pc:214257":"model:case:p30-black",
 "1pc:214258":"model:case:7x120mm-cx-fans-mid-mirror-tower-black",
 "1pc:214259":"model:case:2x140mm-3x120mm-air-fans-glass-mid-p30-pwm-tempered-tower-window-black",
-"1pc:214261":"model:case_fan:p12r-pwm-reverse-120mm-rgb",
+"1pc:214261":"model:case_fan:fan-p12r-pwm-reverse-120mm-rgb-white",
 "1pc:214262":"model:aio:360-luna-360mm-black",
 "1pc:214263":"model:aio:360-luna-360mm-white",
 "1pc:214264":"model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
@@ -1936,10 +1936,10 @@
 "1pc:214842":"model:motherboard:b550-eagle-wifi6-atx",
 "1pc:214843":"model:aio:360-elite-kraken-360mm-black",
 "1pc:214844":"model:aio:360-elite-kraken-360mm-white",
-"1pc:214846":"model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-black",
+"1pc:214846":"model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-2-black",
 "1pc:214847":"model:case_fan:140-a14x25r-black-chromax-g2-nf-pwm-140mm-black",
 "1pc:214848":"model:case_fan:140-a14x25-black-chromax-g2-nf-pwm-140mm-black",
-"1pc:214849":"model:case_fan:120-3-vision-120mm-rgb",
+"1pc:214849":"model:case_fan:120-3-vision-120mm-3-rgb-black",
 "1pc:214851":"model:cpu:8500g-tray",
 "1pc:214869":"mpn:motherboard:90mb1mz0m0eay0",
 "1pc:214875":"model:motherboard:b850m-gaming-tuf-wifi7-microatx",
@@ -2100,7 +2100,7 @@
 "1pc:216648":"model:memory:5600-cl40-vengeance-16gb-x1-5600mhz-cl40-rgb-black",
 "1pc:216695":"model:case_fan:a12x25-fan-g2-nf-pwm-120mm",
 "1pc:216696":"model:cooler_air:77-l12sx77-nh-77mm-120mm",
-"1pc:216697":"model:case_fan:a12x25-g2-ls-nf-pwm-120mm",
+"1pc:216697":"model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm",
 "1pc:216698":"model:case:antec-flux-pro-black",
 "1pc:216769":"model:psu:1-1600-atx3-prime-titanium-tx-1600w",
 "1pc:216770":"model:motherboard:a520m-gaming-tuf-wifi-microatx",
@@ -2253,10 +2253,10 @@
 "1pc:219576":"model:motherboard:b760m-gaming-wifi-microatx",
 "1pc:219577":"model:motherboard:a520m-pro-s-microatx",
 "1pc:219578":"model:motherboard:b-b650m-pro-microatx",
-"1pc:219582":"model:case_fan:a12x25-g2-nf-pp-pwm-sx2-120mm",
-"1pc:219583":"model:case_fan:a12x25-black-chromax-g2-nf-pwm-120mm-black",
+"1pc:219582":"model:case_fan:a12x25-fan-g2-nf-pp-pwm-sx2-120mm",
+"1pc:219583":"model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black",
 "1pc:219584":"model:case_fan:a14x25-fan-g2-nf-pwm-140mm",
-"1pc:219585":"model:case_fan:a12x25-black-chromax-g2-nf-pp-pwm-sx2-120mm-black",
+"1pc:219585":"model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black",
 "1pc:219768":"model:psu:1-atx3-gsk750-750w-full",
 "1pc:219847":"model:storage:2280-ct2000e100ssd8-e100-sak-2000gb-nvme-m22280",
 "1pc:219848":"model:storage:2280-ct1000e100ssd8-e100-sak-1000gb-nvme-m22280",
@@ -2622,8 +2622,8 @@
 "1pc:223715":"model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm",
 "1pc:223783":"model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb",
 "1pc:223784":"model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb",
-"1pc:223798":"model:memory:5600-ad5u560064g-cl46-dimm-s-u-64gb-5600mhz-cl46-dimm",
-"1pc:223800":"model:motherboard:am5-b850m-e-evo-pro-microatx",
+"1pc:223798":"model:memory:5600-ad5u560064g-cl46-dimm-s-u-64gb-x1-5600mhz-cl46-dimm",
+"1pc:223800":"model:motherboard:b850m-e-evo-pro-microatx",
 "1pc:223847":"model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black",
 "1pc:223848":"model:motherboard:a520m-ds3h-wifi6e-microatx",
 "1pc:223849":"model:motherboard:b450m-d3hp-microatx",
@@ -3835,7 +3835,7 @@
 "ivory:85536":"model:cpu:14700-tray",
 "ivory:86256":"model:motherboard:a-csm-d4-h610m-prime-microatx",
 "ivory:86640":"manual:psu:1pc-222372-ivory-86640",
-"ivory:86643":"model:psu:9020279-cp-cx750-eu-750w-no-black",
+"ivory:86643":"model:psu:9020279-cp-eu-750w-no-black",
 "ivory:86892":"model:cpu:8500g",
 "ivory:86895":"model:cpu:5600gt",
 "ivory:87645":"mpn:cooler_air:clp117ca14bla",
@@ -4108,7 +4108,7 @@
 "ksp:299721":"manual:accessories:ksp-299721-ksp-396383",
 "ksp:299807":"manual:psu:1pc-222371-ivory-113511",
 "ksp:299817":"manual:psu:1pc-222372-ivory-86640",
-"ksp:299818":"model:psu:9020279-cp-cx750-eu-750w-no-black",
+"ksp:299818":"model:psu:9020279-cp-eu-750w-no-black",
 "ksp:300783":"model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm",
 "ksp:300786":"model:memory:ax5u6400c3232g-clarwh-dimm-lancer-u-32gb-6400mhz-rgb-white-dimm",
 "ksp:301768":"model:storage:256mb-3-5-8tb-iii-sata-skyhawk-8000gb-sata-35",
@@ -5742,7 +5742,7 @@
 "plonter:CP-9020273-EU":"model:psu:fully-modular-rm750x-shift-750w-full-black",
 "plonter:CP-9020277-EU":"manual:psu:1pc-222371-ivory-113511",
 "plonter:CP-9020278-EU":"manual:psu:1pc-222372-ivory-86640",
-"plonter:CP-9020279-EU":"model:psu:9020279-cp-cx750-eu-750w-no-black",
+"plonter:CP-9020279-EU":"model:psu:9020279-cp-eu-750w-no-black",
 "plonter:CP-9020292-EU":"model:psu:1-3-fully-modular-rm750e-750w-full-white",
 "plonter:CP-9020293-EU":"model:psu:1-3-fully-modular-rm850e-850w-full-white",
 "plonter:CP-9020294-EU":"model:psu:rm1000e-1000w-full-white",
@@ -5857,7 +5857,7 @@
 "plonter:DK-15":"mpn:cooling_other:dk15",
 "plonter:DP-FLED3-RF120-FS":"mpn:case_fan:dpfled3rf120fs",
 "plonter:DP-Z4CWW-P01":"mpn:gpu:dpz4cwwp01",
-"plonter:DP-Z4EWW-P01":"model:gpu:16g-acer-dp-nitro-oc-p01-rx9070-z4eww-16gb",
+"plonter:DP-Z4EWW-P01":"model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
 "plonter:DP-Z4FWW-P01":"model:gpu:16gb-1xhdmi-3xdp-9070xt-bifrost-gddr6-oc-oc-predator-rx-16gb",
 "plonter:DP-Z4GWW-P01":"model:gpu:16g-9070-oc-predator-rx-16gb",
 "plonter:DP-Z4UWW-P01":"mpn:gpu:dpz4uwwp01",
@@ -7305,7 +7305,7 @@
 "tms:0B36404":"model:storage:cache-dc-hc320-ultrastar-8000gb-sata-35",
 "tms:0F30146":"model:storage:dc-hc520-se-ultrastar-wd-12000gb-sata-35",
 "tms:0F63126":"model:storage:dc-hc695-ultrastar-26000gb-sata-35",
-"tms:0N604775":"model:case_fan:140mm-1600rpm-ball-bearing-case-double-fan-140mm-black",
+"tms:0N604775":"model:case_fan:140-140mm-black",
 "tms:100-000000050":"model:cpu:3500-tray",
 "tms:100-000000109":"sku:cpu:100000000109-tray",
 "tms:100-000000158":"model:cpu:3500x-tray",
@@ -7452,7 +7452,7 @@
 "tms:12SLLCD1W3B":"model:case_fan:3xfans-lcd-sl-uni-wireless-120mm-3-rgb-black",
 "tms:12SLLCD1W3W":"model:case_fan:3xfans-lcd-sl-uni-wireless-120mm-3-rgb-white",
 "tms:12SLV21B":"model:case_fan:1b-cooler-fan-sl120v2-uni-120mm-rgb-black",
-"tms:12ST3B":"model:case_fan:3-3-cooler-fan-st120-120mm-3-rgb-black",
+"tms:12ST3B":"model:case_fan:12st3b-3-3-cooler-fan-st120-120mm-3-rgb-black",
 "tms:12TL1F1B":"model:case_fan:120mm-fan-flex-tl-uni-120mm-rgb-black",
 "tms:12TL1F1W":"model:case_fan:12tl1f1w-fan-flex-tl-uni-120mm-rgb-white",
 "tms:12TL1F3B":"model:case_fan:3-fan-flex-tl-uni-120mm-3-rgb-black",
@@ -8428,7 +8428,7 @@
 "tms:DD-FAN80151S3":"model:case_fan:0000-80x80x15mm-c99-ee80151s3-80mm-black",
 "tms:DEF-S2V-RGB-BKO-TGD":"model:case:bko-blackout-def-define-rgb-rgb-s2-s2v-tgd-vision-black",
 "tms:DF800FLUX":"model:case:df800-flux-black",
-"tms:DP.Z4EWW.P01":"model:gpu:16g-acer-dp-nitro-oc-p01-rx9070-z4eww-16gb",
+"tms:DP.Z4EWW.P01":"model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
 "tms:DP.Z4GWW.P01":"model:gpu:16g-9070-oc-predator-rx-16gb",
 "tms:DP.Z4GWW.P02":"model:gpu:9070-bifrost-oc-predator-rx-16gb",
 "tms:DP501":"model:case:dark-dp501-phantom-black",
@@ -9269,8 +9269,8 @@
 "tms:NF-A14IPPC2000PWM":"model:case_fan:2000-a14ippc-nf-140mm-blackbrown-2",
 "tms:NF-A14PWMCH-BK-S":"model:case_fan:a14pwm-chromax-fan-nf-swap-140mm-blackredbluewhitegreenyellow",
 "tms:NF-A14X25G2PWM":"model:case_fan:a14x25-fan-g2-nf-pwm-140mm",
-"tms:NF-A14X25G2PWMCH.BK":"model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black",
-"tms:NF-A14X25G2PWMSX2PPCHB":"model:case_fan:140mm-a14x25-black-chromax-fans-g2-nf-pp-pwm-sx2-x2-140mm-2-black",
+"tms:NF-A14X25G2PWMCH.BK":"model:case_fan:140-a14x25-black-chromax-g2-nf-pwm-140mm-black",
+"tms:NF-A14X25G2PWMSX2PPCHB":"model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-2-black",
 "tms:NF-A14X25RG2PWM":"model:case_fan:a14x25r-fan-g2-nf-pwm-140mm",
 "tms:NF-A14X25RG2PWMSX2-PP":"model:case_fan:2xfans-a14x25r-g2-nf-pp-pwm-sx2-140mm-2",
 "tms:NF-A15PWMCH-BK-S":"model:case_fan:140mm-1500-a15-bk-black-ch-chromax-fan-nf-pwm-rpm-s-swap-140mm-blackredbluewhitegreenyellow",
@@ -9517,9 +9517,9 @@
 "tms:SF-850F14GE":"model:psu:1-atx3-iii-leadex-850w",
 "tms:SF-850F14XP":"model:psu:1-atx3-leadex-pro-vii-850w",
 "tms:SF-850Z92SFG":"model:psu:1-atx3-sfx-zillion-850w",
-"tms:SF-ARGB121-BK_3P":"model:case_fan:3xfans-neon-120mm-3-rgb-black",
-"tms:SF-ARGB121-BK_5P":"model:case_fan:5xfans-neon-120mm-5-rgb-black",
-"tms:SF-ARGB141-BK_3P":"model:case_fan:3xfans-neon-140mm-3-rgb-black",
+"tms:SF-ARGB121-BK_3P":"model:case_fan:3x-neon-120mm-3-rgb-black",
+"tms:SF-ARGB121-BK_5P":"model:case_fan:5x-neon-120mm-5-rgb-black",
+"tms:SF-ARGB141-BK_3P":"model:case_fan:3x-neon-140mm-3-rgb-black",
 "tms:SF-PF121-BK":"model:case_fan:120mm-megacool-pack-single-120mm-1-black",
 "tms:SF-PF121-BK_3P":"model:case_fan:3-3p-bk-megacool-pf121-sf-120mm-3-black",
 "tms:SF-ST12P4-WH":"model:cooler_air:cooldex-cpu-st4-155mm-120mm-white",
@@ -9580,7 +9580,7 @@
 "tms:SST-FA511Z-BG":"model:case:511z-fara-black",
 "tms:SST-FA513-B-C":"model:case:513-c-fara-usb-black",
 "tms:SST-FAH1MB":"mpn:case:sstfah1mb",
-"tms:SST-FHL120":"model:case_fan:fan-fhl120-pwm-120mm-black",
+"tms:SST-FHL120":"model:case_fan:120-fhl120-pwm-120mm-black",
 "tms:SST-FHS60X":"model:case_fan:60x-fan-fhs-industrial-60mm-black",
 "tms:SST-FHS80X":"model:case_fan:10k-2k-80x38mm-fan-fhs-industrial-pwm-rpm-80mm-black",
 "tms:SST-FM620B-ARGB":"model:cooler_air:620-cooler-cpu-frost-mage-pwm-155mm-120mm",
@@ -9714,7 +9714,7 @@
 "tms:VCNRTXA4500-SB":"model:gpu:20g-a4500-gddr6-rtx-20gb",
 "tms:VCQPQUADROSYNC2-PB":"mpn:accessories:vcqpquadrosync2pb",
 "tms:VCX300ARGB":"model:case:vcx300-black",
-"tms:VISION120ARGB_3PK":"model:case_fan:120-3x-fans-vision-120mm-3-rgb-black",
+"tms:VISION120ARGB_3PK":"model:case_fan:120-3-vision-120mm-3-rgb-black",
 "tms:VISION120RARGB_3PK":"model:case_fan:120r-fans-pwm-reverse-vision-x3-120mm-3-rgb-black",
 "tms:VORTEXVIEW360":"model:aio:360-aio-view-vortex-360mm",
 "tms:VSK4000BU3":"model:case:25-2x120mm-5-case-drive-fans-mid-optional-tower-u3-vsk4000b-black",
@@ -10727,7 +10727,7 @@
 "yahav:9144":"model:storage:990-pro-4000gb-m2-m22280",
 "yahav:9148":"mpn:accessories:antecp20temperedglass",
 "yahav:9151":"manual:psu:1pc-222372-ivory-86640",
-"yahav:9152":"model:psu:9020279-cp-cx750-eu-750w-no-black",
+"yahav:9152":"model:psu:9020279-cp-eu-750w-no-black",
 "yahav:9154":"model:case:2x-3x-700-berserker-haf-mastercase-black",
 "yahav:9163":"model:cooler_air:120-120mm-1550rpm-17cfm-66-assassin-king-se-120mm",
 "yahav:9172":"model:case:1x120mm-3x140mm-fans-mid-mx600-tower-black",
@@ -15711,16 +15711,12 @@
 "Antec Neon 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
-"model:case_fan:120-3-vision-120mm-rgb":[
-"Antec Vision 120mm ARGB x3",
+"model:case_fan:120-3-vision-120mm-3-rgb-black":[
+"Antec Vision 120 ARGB 3x",
 "case_fan"
 ],
 "model:case_fan:120-3x-fans-nova-pwm-120mm-3-black":[
 "Antec Nova 120mm PWM x3 Black",
-"case_fan"
-],
-"model:case_fan:120-3x-fans-vision-120mm-3-rgb-black":[
-"Antec Vision 120 ARGB 3x",
 "case_fan"
 ],
 "model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-black":[
@@ -15775,8 +15771,8 @@
 "Antec Orbit 120 ARGB x3",
 "case_fan"
 ],
-"model:case_fan:120-fhl120-pwm-120mm":[
-"SilverStone FHL120 120mm PWM",
+"model:case_fan:120-fhl120-pwm-120mm-black":[
+"SilverStone FHL120 120mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:120-icue-link-lx120-r-120mm-3-rgb-black":[
@@ -16299,6 +16295,10 @@
 "Fractal Design Prisma AL-14 140mm PWM ARGB White",
 "case_fan"
 ],
+"model:case_fan:140-140mm-black":[
+"Double Ball Bearing 1600rpm 140mm",
+"case_fan"
+],
 "model:case_fan:140-9050096-co-core-corsairi-cue-lighting-node-pro-rgb-sp140-ww-140mm-rgb-black":[
 "Corsair Corsairi CUE SP140 140mm ARGB Black",
 "case_fan"
@@ -16311,7 +16311,7 @@
 "Noctua NF-A14 Chromax.black.swap 140mm PWM Black (FNT1-FN1-0073-02P)",
 "case_fan"
 ],
-"model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-black":[
+"model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-2-black":[
 "Noctua NF-A14X25 G2 SX2-PP 140mm PWM Black",
 "case_fan"
 ],
@@ -16367,20 +16367,8 @@
 "Corsair LL140 RGB 140mm PWM Lighting Node PRO",
 "case_fan"
 ],
-"model:case_fan:140-shagon-140mm":[
-"Shagon 140mm",
-"case_fan"
-],
 "model:case_fan:140mm-1500-a15-bk-black-ch-chromax-fan-nf-pwm-rpm-s-swap-140mm-blackredbluewhitegreenyellow":[
 "Noctua NF-A15 Ch.bk.s Chromax.black.swap 140mm PWM Black",
-"case_fan"
-],
-"model:case_fan:140mm-1600rpm-ball-bearing-case-double-fan-140mm-black":[
-"Shagon Double 140mm Black",
-"case_fan"
-],
-"model:case_fan:140mm-a14x25-black-chromax-fans-g2-nf-pp-pwm-sx2-x2-140mm-2-black":[
-"Noctua NF-A14X25 G2 SX2-PP 140mm PWM x2 Black",
 "case_fan"
 ],
 "model:case_fan:140mm-apeed-high-light-pack-pwm-triple-white-wings-140mm-3-rgb-white":[
@@ -16589,10 +16577,6 @@
 ],
 "model:case_fan:2xfans-a14x25r-g2-nf-pp-pwm-sx2-140mm-2":[
 "Noctua NF-A14X25R G2 SX2-PP 140mm PWM Brown (NF-A14X25RG2PWMSX2-PP)",
-"case_fan"
-],
-"model:case_fan:3-3-cooler-fan-st120-120mm-3-rgb-black":[
-"Lian Li Cooler ST120-3 120mm ARGB Black (12ST3B)",
 "case_fan"
 ],
 "model:case_fan:3-3-hs-pure-pwm-wings-120mm-3-black":[
@@ -16943,8 +16927,8 @@
 "Noctua NF-F12IPPC-3000 120mm PWM Black",
 "case_fan"
 ],
-"model:case_fan:3400rpm-80mm-ball-bearing-coolserver-double-80mm":[
-"Coolserver Double 80mm Black",
+"model:case_fan:3400rpm-80mm-ball-bearing-coolserver-double-80mm-black":[
+"Coolleo Coolserver Double 80mm Black",
 "case_fan"
 ],
 "model:case_fan:3b-sl120v2-uf-120mm-3-rgb-black":[
@@ -16967,12 +16951,12 @@
 "Corsair LX120 Starter 120mm PWM ARGB x3 White",
 "case_fan"
 ],
-"model:case_fan:3x-flower-neon-super-120mm-rgb":[
-"Super Flower NEON ARGB 120mm 3x",
+"model:case_fan:3x-neon-120mm-3-rgb-black":[
+"Super Flower Neon 120mm ARGB x3 Black",
 "case_fan"
 ],
-"model:case_fan:3x-flower-neon-super-140mm-rgb":[
-"Super Flower NEON ARGB 140mm 3x",
+"model:case_fan:3x-neon-140mm-3-rgb-black":[
+"Super Flower Neon 140mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3x140mm-argb-black-chain-daisy-fan-pwm-storm-support-t3-140mm-3-rgb-black":[
@@ -16989,14 +16973,6 @@
 ],
 "model:case_fan:3xfans-lcd-tl120-uni-wireless-120mm-3-rgb-white":[
 "Lian Li TL120 UNI Wireless 120mm PWM LCD x3 White",
-"case_fan"
-],
-"model:case_fan:3xfans-neon-120mm-3-rgb-black":[
-"Super Flower Neon 3XFANS 120mm ARGB x3 Black",
-"case_fan"
-],
-"model:case_fan:3xfans-neon-140mm-3-rgb-black":[
-"Super Flower Neon 3XFANS 140mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:4-4pin-halo-pwm-retail-120mm-rgb":[
@@ -17039,12 +17015,8 @@
 "Noctua NF-A6X15 5V 60mm Brown",
 "case_fan"
 ],
-"model:case_fan:5x-flower-neon-super-120mm-rgb":[
-"Super Flower NEON ARGB 120mm 5x",
-"case_fan"
-],
-"model:case_fan:5xfans-neon-120mm-5-rgb-black":[
-"Super Flower Neon 5XFANS 120mm ARGB x5 Black",
+"model:case_fan:5x-neon-120mm-5-rgb-black":[
+"Super Flower Neon 120mm ARGB x5 Black",
 "case_fan"
 ],
 "model:case_fan:60x-fan-fhs-industrial-60mm-black":[
@@ -17243,24 +17215,16 @@
 "Noctua NF-A12X25 G2 Chromax.black 120mm PWM Black (NF-A12X25G2PWMCH.BK)",
 "case_fan"
 ],
-"model:case_fan:a12x25-black-chromax-g2-nf-pp-pwm-sx2-120mm-black":[
-"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Black",
-"case_fan"
-],
-"model:case_fan:a12x25-black-chromax-g2-nf-pwm-120mm-black":[
-"Noctua NF-A12X25 G2 Chromax.black 120mm PWM Black",
-"case_fan"
-],
 "model:case_fan:a12x25-chromax-fan-nf-pwm-swap-120mm-black":[
 "Noctua NF-A12X25 Chromax Swap 120mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm":[
-"Noctua NF-A12X25 G2 120mm PWM (NF-A12X25G2LS-PWM)",
+"Noctua NF-A12X25 G2 120mm PWM",
 "case_fan"
 ],
 "model:case_fan:a12x25-fan-g2-nf-pp-pwm-sx2-120mm":[
-"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Brown (NF-A12X25G2PWMSX2-PP)",
+"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Brown",
 "case_fan"
 ],
 "model:case_fan:a12x25-fan-g2-nf-pwm-120mm":[
@@ -17271,20 +17235,8 @@
 "Noctua NF-A12X25 120mm PWM",
 "case_fan"
 ],
-"model:case_fan:a12x25-g2-ls-nf-pwm-120mm":[
-"Noctua NF-A12X25 G2 120mm PWM",
-"case_fan"
-],
-"model:case_fan:a12x25-g2-nf-pp-pwm-sx2-120mm":[
-"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Brown",
-"case_fan"
-],
 "model:case_fan:a14pwm-chromax-fan-nf-swap-140mm-blackredbluewhitegreenyellow":[
 "Noctua NF-A14PWM Chromax Swap 140mm Black",
-"case_fan"
-],
-"model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black":[
-"Noctua NF-A14X25 G2 Chromax.black 140mm PWM Black (NF-A14X25G2PWMCH.BK)",
 "case_fan"
 ],
 "model:case_fan:a14x25-fan-g2-nf-pwm-140mm":[
@@ -17343,16 +17295,8 @@
 "Corsair AF120 Elite Single 120mm PWM RGB Black",
 "case_fan"
 ],
-"model:case_fan:al120v2-uni":[
-"Lian Li AL120V2-3W UNI White",
-"case_fan"
-],
 "model:case_fan:al140v2-cooler-fan-uni-140mm-rgb-white":[
 "Lian Li Cooler AL140V2-1W UNI 140mm ARGB White",
-"case_fan"
-],
-"model:case_fan:al140v2-uni":[
-"Lian Li AL140V2-1W UNI White",
 "case_fan"
 ],
 "model:case_fan:b15-fan-n28-pwm-120mm-black":[
@@ -17555,10 +17499,6 @@
 "1stPlayer FC7 120mm ARGB Black",
 "case_fan"
 ],
-"model:case_fan:fan-fhl120-pwm-120mm-black":[
-"SilverStone FHL120 120mm PWM Black",
-"case_fan"
-],
 "model:case_fan:fan-fp120p-pressure-retail-single-static-120mm-1-black":[
 "NZXT FP120P Static Pressure 120mm Black",
 "case_fan"
@@ -17620,7 +17560,7 @@
 "case_fan"
 ],
 "model:case_fan:fan-p12r-pwm-reverse-120mm-rgb-white":[
-"Antec P12R Reverse 120mm PWM ARGB White (P12RPWMARGB-W)",
+"Antec P12R Reverse 120mm PWM ARGB White",
 "case_fan"
 ],
 "model:case_fan:fan-p14-pwm-140mm-rgb-black":[
@@ -17891,10 +17831,6 @@
 "ARCTIC P12 Silent 120mm Black",
 "case_fan"
 ],
-"model:case_fan:p12r-pwm-reverse-120mm-rgb":[
-"Antec P12R Reverse 120mm PWM ARGB White",
-"case_fan"
-],
 "model:case_fan:p14-140mm-black":[
 "ARCTIC P14 140mm Black",
 "case_fan"
@@ -17945,10 +17881,6 @@
 ],
 "model:case_fan:rs120-120mm-white":[
 "Corsair RS120 120mm PWM White",
-"case_fan"
-],
-"model:case_fan:sl140v2-uni":[
-"Lian Li SL140V2-1W UNI White",
 "case_fan"
 ],
 "model:cooler_air:0-0-10913-761345-a400i":[
@@ -20044,7 +19976,7 @@
 "gpu"
 ],
 "model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb":[
-"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE",
+"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE (ZT-B50610Q-10M)",
 "gpu"
 ],
 "model:gpu:10p-b50710j3-zt-16gb":[
@@ -20303,7 +20235,7 @@
 "Acer Radeon RX 9070 16GB OC (DP.Z4GWW.P01)",
 "gpu"
 ],
-"model:gpu:16g-acer-dp-nitro-oc-p01-rx9070-z4eww-16gb":[
+"model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb":[
 "Acer Radeon RX 9070 16GB OC (DP.Z4EWW.P01)",
 "gpu"
 ],
@@ -21279,10 +21211,6 @@
 "Leadtek GeForce RTX A6000 48GB",
 "gpu"
 ],
-"model:gpu:acer-dp-nitro-oc-p01-rx9070xt-z4dww-16gb":[
-"Acer Nitro RX9070XT 16GB OC DP.Z4DWW.P01",
-"gpu"
-],
 "model:gpu:ai-gddr6-pro-r9700-radeon-32gb":[
 "PowerColor Radeon R9 700 32GB",
 "gpu"
@@ -21297,6 +21225,10 @@
 ],
 "model:gpu:arc-b580-12gb":[
 "MAXSUN Arc B580 12GB",
+"gpu"
+],
+"model:gpu:dp-nitro-oc-p01-rx9070xt-z4dww-16gb":[
+"Acer Radeon RX 9070 XT 16GB OC",
 "gpu"
 ],
 "model:gpu:dual-o8g-rx7600-v2-8gb":[
@@ -23003,8 +22935,8 @@
 "Patriot Viper RGB DDR5 32GB 6600MHz",
 "memory"
 ],
-"model:memory:5600-ad5u560064g-cl46-dimm-s-u-64gb-5600mhz-cl46-dimm":[
-"ADATA DDR5-5600 DDR5 64GB 5600MHz CL46",
+"model:memory:5600-ad5u560064g-cl46-dimm-s-u-64gb-x1-5600mhz-cl46-dimm":[
+"ADATA DDR5-5600 DDR5 64GB (1x64GB) 5600MHz CL46",
 "memory"
 ],
 "model:memory:5600-amd-cl38-orion-v-16gb-x1-5600mhz-cl38-black":[
@@ -24527,10 +24459,6 @@
 "ASUS Prime B850-Plus WIFI6E",
 "motherboard"
 ],
-"model:motherboard:am5-b850m-e-evo-pro-microatx":[
-"MSI PRO B850M-E EVO",
-"motherboard"
-],
 "model:motherboard:am5-b850m-icraft-wifi-microatx":[
 "Maxsun Icraft B850M WIFI6E",
 "motherboard"
@@ -25609,6 +25537,10 @@
 ],
 "model:motherboard:b850m-ds3h-microatx":[
 "Gigabyte B850M DS3H",
+"motherboard"
+],
+"model:motherboard:b850m-e-evo-pro-microatx":[
+"MSI PRO B850M-E EVO",
 "motherboard"
 ],
 "model:motherboard:b850m-e-gaming-tuf-wifi-microatx":[
@@ -27147,10 +27079,6 @@
 "Antec Atom G850 850W",
 "psu"
 ],
-"model:psu:12cm-cx750-fan-750w":[
-"Corsair CX750 750W 80 PLUS Bronze",
-"psu"
-],
 "model:psu:1300r-hela-1300w":[
 "SilverStone PSU 1300W HELA 1300R Platinum",
 "psu"
@@ -27523,7 +27451,7 @@
 "Corsair SF450 450W 80 PLUS Platinum",
 "psu"
 ],
-"model:psu:9020279-cp-cx750-eu-750w-no-black":[
+"model:psu:9020279-cp-eu-750w-no-black":[
 "Corsair CX750 80+ Bronze 750W CP",
 "psu"
 ],
