@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:36:38.745095+00:00",
+  "generated_at": "2026-12-17T22:58:29.975427+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1511893,7 +1511893,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "397c7e4df676cc8b6504e24f6bafe62f2bbce08d",
+  "source_revision": "0e58b03860cd3ac2c43371ab8085e9c8f91b6e9d",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1523407,7 +1523407,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-17T01:25:35.063916+00:00",
+      "previous_generated_at": "2026-12-17T22:36:38.745095+00:00",
       "families": [
         {
           "category": "aio",
@@ -1523416,15 +1523416,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.27,
-            "new": 4.27,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.27,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523479,14 +1523479,14 @@
             "new": 0,
             "recurring": 3,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.94,
             "new": 0.0,
             "recurring": 4.94,
             "reopened": 0.0,
-            "newly_unknown": 1.65
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1523496,17 +1523496,17 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": 1,
-            "recurring": 3,
+            "new": 0,
+            "recurring": 4,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 6.59,
-            "new": 1.65,
-            "recurring": 4.94,
+            "new": 0.0,
+            "recurring": 6.59,
             "reopened": 0.0,
-            "newly_unknown": 1.65
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1523659,14 +1523659,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.65,
             "new": 0.0,
             "recurring": 1.65,
             "reopened": 0.0,
-            "newly_unknown": 1.65
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1523716,15 +1523716,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 2,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.19,
-            "new": 4.19,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.19,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523736,37 +1523736,17 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": 3,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 3,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.39,
-            "new": 6.29,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 6.29,
             "reopened": 2.1,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cooler_air",
-          "field": "fan_rpm_max",
-          "applicable": 245,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.08
           }
         },
         {
@@ -1523776,15 +1523756,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.08,
-            "new": 4.08,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.08,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523816,15 +1523796,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.05,
-            "new": 4.05,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523916,15 +1523896,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": 1,
-            "recurring": 2,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 14.29,
-            "new": 4.76,
-            "recurring": 9.52,
+            "new": 0.0,
+            "recurring": 14.29,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1524219,14 +1524199,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 2
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.64,
             "new": 0.0,
             "recurring": 1.64,
             "reopened": 0.0,
-            "newly_unknown": 3.29
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1524556,15 +1524536,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": 2,
-            "recurring": 1,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 11.95,
-            "new": 7.97,
-            "recurring": 3.98,
+            "new": 0.0,
+            "recurring": 11.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1524572,7 +1524552,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 8,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
