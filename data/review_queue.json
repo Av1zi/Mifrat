@@ -15153,19 +15153,21 @@
   {
     "kind": "variant_conflict",
     "category": "cooler_air",
-    "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black",
+    "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
     "vendor": "",
     "offers": [
       {
         "listing_key": "1pc:223858",
         "vendor": "1pc",
-        "vendor_sku": "223858",
+        "vendor_sku": "GP-AORUS ELITE 360",
         "title": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
         "price": 810
       }
     ],
     "model_code": "360-360-aorus-aorus-elite-elite-gp",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "GPAORUSELITE360"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -15176,13 +15178,15 @@
       {
         "listing_key": "1pc:223859",
         "vendor": "1pc",
-        "vendor_sku": "223859",
+        "vendor_sku": "GP-AORUS ELITE 360 ICE",
         "title": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
         "price": 817
       }
     ],
     "model_code": "360-aorus-elite-gp-ice",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "GPAORUSELITE360ICE"
+    ]
   },
   {
     "kind": "variant_conflict",
