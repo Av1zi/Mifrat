@@ -112,7 +112,7 @@ from scraper.items import ListingItem
 from scraper.settings import PLAIN_HTTP_SETTINGS
 
 VENDOR_ID = "yahav"
-SITE_BASE = "https://www.yahavpc.co.il"
+SITE_BASE = "https://yahavpc.co.il"
 BUILD_INIT_URL = f"{SITE_BASE}/api/BuildInit"
 BUILD_SEARCH_URL = f"{SITE_BASE}/api/BuildSearch"
 PRODUCT_URL = f"{SITE_BASE}/product/{{pid}}"
@@ -200,6 +200,8 @@ class YahavSpider(scrapy.Spider):
             "Accept-Language": "he-IL,he;q=0.9",
             "X-Requested-With": "XMLHttpRequest",
             "Content-Type": "application/json",
+            "Origin": "https://yahavpc.co.il",
+            "Referer": "https://yahavpc.co.il/build",
         }
 
     def _post(self, url, payload, callback, meta=None):
