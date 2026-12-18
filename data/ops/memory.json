@@ -254,7 +254,7 @@
 "1pc:138341":"model:case:3x120mm-fans-included-mid-no-p20ce-tower-window-black",
 "1pc:138342":"model:case:p20c-black",
 "1pc:138346":"model:case:ax61-ax61elite-elite-black",
-"1pc:138359":"model:case_fan:9050108-co-ww-120mm-1-rgb-black",
+"1pc:138359":"model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black",
 "1pc:139894":"mpn:accessories:fdabrkt001",
 "1pc:139915":"model:memory:0-1-3-5600-bulk-cl36-stick-vengeance-xmp-32gb-x1-5600mhz-cl36-black",
 "1pc:139919":"model:cpu:ryzen77800x3d-tray",
@@ -2483,7 +2483,7 @@
 "1pc:222840":"model:memory:2-cmp32gx5m2b6400c32-32gb-cl32-rgb-black",
 "1pc:222843":"model:storage:c715-cras-512gb-nvme",
 "1pc:222848":"model:storage:c715-cras-1000gb-nvme",
-"1pc:222849":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"1pc:222849":"model:storage:mz-v9v1t0bw-1000gb",
 "1pc:222852":"model:case:0-0-10236-761345",
 "1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "1pc:222854":"model:case:801",
@@ -3235,7 +3235,7 @@
 "ivory:142121":"model:gpu:16g-5060-eagle-geforce-max-oc-rtx-ti-16gb",
 "ivory:142127":"model:gpu:geforce-rtx-5080-windforce-sff-16g-16gb",
 "ivory:142292":"model:case_fan:9050136-co-ww-120mm-1-rgb-white",
-"ivory:142295":"model:case_fan:9050108-co-ww-120mm-1-rgb-black",
+"ivory:142295":"model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black",
 "ivory:142517":"model:gpu:12gb-5070-dual-gddr7-geforce-oc-rtx-12gb",
 "ivory:143666":"model:case:501-base-bg073-pure-black",
 "ivory:143693":"model:case:501-base-dx-pure-white",
@@ -3550,7 +3550,7 @@
 "ivory:170248":"mpn:gpu:sb580g12g",
 "ivory:171049":"model:storage:2-480gb-e100-gen4-m-nvme-pcie-ssd-480gb-pciegen4x4-m22280",
 "ivory:171628":"mpn:case_fan:12rslin1w3b",
-"ivory:171700":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"ivory:171700":"model:storage:mz-v9v1t0bw-1000gb",
 "ivory:172309":"model:storage:exceria-g3-2000gb-pciegen40-m22280",
 "ivory:172312":"model:storage:exceria-g4-1000gb-pciegen50-m22280",
 "ivory:172729":"model:storage:exceria-g3-2000gb-pciegen50-m22280",
@@ -5723,7 +5723,7 @@
 "plonter:CO-9050024-WW":"mpn:case_fan:co9050024ww",
 "plonter:CO-9050072-WW":"mpn:case_fan:co9050072ww",
 "plonter:CO-9050104-WW":"mpn:case_fan:co9050104ww",
-"plonter:CO-9050108-WW":"model:case_fan:9050108-co-ww-120mm-1-rgb-black",
+"plonter:CO-9050108-WW":"model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black",
 "plonter:CO-9050109-WW":"mpn:case_fan:co9050109ww",
 "plonter:CO-9050136-WW":"model:case_fan:9050136-co-ww-120mm-1-rgb-white",
 "plonter:CO-9050137-WW":"mpn:case_fan:co9050137ww",
@@ -6606,7 +6606,7 @@
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
 "plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
-"plonter:MZ-V9V1T0BW":"model:storage:0-4-990-1000gb-pciegen40-m22280",
+"plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "plonter:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
@@ -8240,7 +8240,7 @@
 "tms:CO-9050100-WW":"model:case_fan:2-2x140mm-core-dual-icue-node-pack-ql140-rgb-series-140mm-2-rgb-black",
 "tms:CO-9050103-WW":"model:case_fan:9050103-co-ww-120mm-1-rgb-white",
 "tms:CO-9050105-WW":"model:case_fan:icue-ql140-series-single-140mm-1-rgb-white",
-"tms:CO-9050108-WW":"model:case_fan:9050108-co-ww-120mm-1-rgb-black",
+"tms:CO-9050108-WW":"model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black",
 "tms:CO-9050110-WW":"model:case_fan:elite-icue-performance-pwm-sp140-140mm-rgb-black",
 "tms:CO-9050118-WW":"model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white",
 "tms:CO-9050119-WW":"model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2",
@@ -13188,7 +13188,7 @@
 "case"
 ],
 "model:case:216-case-mesh-mid-tower-black":[
-"Lian Li LAN216X Lancool Black",
+"Lancool LAN216X Black",
 "case"
 ],
 "model:case:216r-case-mesh-mid-tower-black":[
@@ -16044,7 +16044,7 @@
 "case_fan"
 ],
 "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black":[
-"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Black (NF-A12X25G2PWMSX2-PPCH)",
+"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:120mm-air-blue-high-led-pressure-series-sp120-static-120mm-rgb-blue":[
@@ -17115,10 +17115,6 @@
 "Corsair QL120 120mm PWM ARGB White",
 "case_fan"
 ],
-"model:case_fan:9050108-co-ww-120mm-1-rgb-black":[
-"Corsair SP120 Elite 120mm PWM ARGB Black",
-"case_fan"
-],
 "model:case_fan:9050136-co-ww-120mm-1-rgb-white":[
 "Corsair SP120 Elite High 120mm PWM ARGB White",
 "case_fan"
@@ -17501,6 +17497,10 @@
 ],
 "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2":[
 "Corsair ML140 Elite Premium 140mm PWM ARGB White",
+"case_fan"
+],
+"model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black":[
+"Corsair SP120 Elite 120mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:elite-icue-performance-pwm-sp140-140mm-rgb-black":[
@@ -28195,10 +28195,6 @@
 "Samsung 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
-"model:storage:0-4-990-1000gb-pciegen40-m22280":[
-"SSD SAMSUNG MZ",
-"storage"
-],
 "model:storage:0-4-990-evo-1000gb-pcie4-m22280":[
 "Samsung EVO Plus 1TB NVMe Gen4 M.2-2280",
 "storage"
@@ -29581,6 +29577,10 @@
 ],
 "model:storage:mp700-pro-2000gb-nvme-m22280":[
 "Corsair MP700 PRO 2TB NVMe M.2-2280",
+"storage"
+],
+"model:storage:mz-v9v1t0bw-1000gb":[
+"Samsung MZ-V9V1T0BW 1TB M.2-2280 Ssd",
 "storage"
 ],
 "model:storage:n300-pro-14000gb-sata-35":[

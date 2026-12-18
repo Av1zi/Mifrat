@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T01:15:05.482251+00:00",
+  "generated_at": "2026-12-18T22:16:06.693071+00:00",
   "gaps": [
     {
       "category": "case",
@@ -84,31 +84,11 @@
     {
       "category": "aio",
       "label": "מידות משאבה",
-      "count": 34,
+      "count": 33,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
         "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white",
         "model:aio:240-a24-alpha2-se-240mm-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 29,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 29,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
       ]
     },
     {
@@ -122,13 +102,23 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "מהירות זכרון נתמכת",
-      "count": 24,
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 28,
       "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:225",
-        "model:cpu:225-tray"
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 28,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
       ]
     },
     {
@@ -139,6 +129,16 @@
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
         "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "מהירות זכרון נתמכת",
+      "count": 23,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:225",
+        "model:cpu:225-tray"
       ]
     },
     {
@@ -162,16 +162,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 20,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "model:cpu:5800x",
-        "model:cpu:5800x3d"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "חריצים פנויים",
       "count": 20,
@@ -179,6 +169,16 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-b650m-pro-microatx"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 19,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "model:cpu:5800x",
+        "model:cpu:5800x3d"
       ]
     },
     {
@@ -2127,8 +2127,8 @@
       "count": 5,
       "products": [
         "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280"
+        "model:storage:990-heatsink-pro-1000gb-m2-m22280",
+        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -2563,16 +2563,6 @@
     },
     {
       "category": "storage",
-      "label": "גובה",
-      "count": 4,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "טמפרטורת פעולה",
       "count": 4,
       "products": [
@@ -2599,6 +2589,16 @@
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "גובה",
+      "count": 4,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {
@@ -3513,36 +3513,6 @@
     },
     {
       "category": "storage",
-      "label": "רוחב",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "עומק",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 3,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "יבואן",
       "count": 3,
       "products": [
@@ -3659,6 +3629,36 @@
         "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280",
         "model:storage:lns100-1000gb-sata-25",
         "model:storage:pm883-960gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "רוחב",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "עומק",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:m461-spatium-1000gb-pciexpress40",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מק\"ט יצרן",
+      "count": 3,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb",
+        "model:storage:sa53p-3840gb-sata-25"
       ]
     },
     {
@@ -5733,24 +5733,6 @@
     },
     {
       "category": "storage",
-      "label": "קבוצת נפח",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה מקסימלית ב- MB/s",
-      "count": 2,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "קירור",
       "count": 2,
       "products": [
@@ -5900,6 +5882,24 @@
       "products": [
         "model:storage:512rb-lns100-lns100-512gb-sata-25",
         "model:storage:lnm620-lnm620x256g-pcie3-rnnng-256gb-pcie3-m2"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "קבוצת נפח",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "count": 2,
+      "products": [
+        "model:storage:c715-cras-1000gb-nvme",
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {
@@ -10425,14 +10425,6 @@
     },
     {
       "category": "storage",
-      "label": "הערה",
-      "count": 1,
-      "products": [
-        "model:storage:0-4-990-1000gb-pciegen40-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "מידות עם גוף הקירור",
       "count": 1,
       "products": [
@@ -10741,6 +10733,14 @@
       "count": 1,
       "products": [
         "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "הערה",
+      "count": 1,
+      "products": [
+        "model:storage:mz-v9v1t0bw-1000gb"
       ]
     },
     {

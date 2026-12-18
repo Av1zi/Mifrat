@@ -6904,29 +6904,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:ryzen77800x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:8631",
-        "vendor": "yahav",
-        "vendor_sku": "100-100000910TRAY",
-        "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
-        "price": 1280
-      },
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
-      }
-    ],
-    "model_code": "7800x3d"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:8400f-tray",
     "vendor": "",
     "offers": [
@@ -9757,13 +9734,6 @@
         "vendor_sku": "100-100000910TRAY",
         "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
         "price": 1280
-      },
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
       }
     ],
     "model_code": "7800x3d",
@@ -9995,44 +9965,6 @@
       }
     ],
     "model_code": "green-sn3000-wd"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:ryzen79800x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:119039",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001084",
-        "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
-        "price": 1840
-      },
-      {
-        "listing_key": "tms:100-000001084",
-        "vendor": "tms",
-        "vendor_sku": "100-000001084",
-        "title": "AMD Ryzen 7 9800X3D AM5 Tray",
-        "price": 1964
-      },
-      {
-        "listing_key": "1pc:175540",
-        "vendor": "1pc",
-        "vendor_sku": "100-000001084",
-        "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-        "price": 1794
-      },
-      {
-        "listing_key": "yahav:10143",
-        "vendor": "yahav",
-        "vendor_sku": "100-1000001084",
-        "title": "מעבד חברת AMD דגם Ryzen 7 9800X3D Boost 5.2Ghz 96MB Cache AM5 TRAY Thermal solution not included",
-        "price": 1850
-      }
-    ],
-    "model_code": "9800x3d",
-    "merged_from": "model:cpu:9800x3d-tray"
   },
   {
     "kind": "split_candidate",
@@ -10341,6 +10273,37 @@
     ],
     "model_code": "5600",
     "merged_from": "model:cpu:5600-tray"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:ryzen79800x3d-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:100-000001084",
+        "vendor": "tms",
+        "vendor_sku": "100-000001084",
+        "title": "AMD Ryzen 7 9800X3D AM5 Tray",
+        "price": 1964
+      },
+      {
+        "listing_key": "1pc:175540",
+        "vendor": "1pc",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
+        "price": 1794
+      },
+      {
+        "listing_key": "yahav:10143",
+        "vendor": "yahav",
+        "vendor_sku": "100-1000001084",
+        "title": "מעבד חברת AMD דגם Ryzen 7 9800X3D Boost 5.2Ghz 96MB Cache AM5 TRAY Thermal solution not included",
+        "price": 1850
+      }
+    ],
+    "model_code": "9800x3d",
+    "merged_from": "model:cpu:9800x3d-tray"
   },
   {
     "kind": "split_candidate",
@@ -11100,37 +11063,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:ryzen77800x3d-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
-      },
-      {
-        "listing_key": "ivory:69566",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000910WOF",
-        "title": "מעבד AMD Ryzen 7 7800X3D 8 Core Box",
-        "price": 1480
-      }
-    ],
-    "model_code": "7800x3d",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:9600x",
     "vendor": "ivory",
     "offers": [
@@ -11150,37 +11082,6 @@
       }
     ],
     "model_code": "9600x",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:9800x3d",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:115177",
-        "vendor": "ivory",
-        "vendor_sku": "100-1000001084WOF",
-        "title": "מעבד AMD Ryzen 7 9800X3D | טכנולוגיית 3D V-Cache | תושבת AM5 | גרסת Box",
-        "price": 1990
-      },
-      {
-        "listing_key": "ivory:119039",
-        "vendor": "ivory",
-        "vendor_sku": "100-000001084",
-        "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
-        "price": 1840
-      }
-    ],
-    "model_code": "9800x3d",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
