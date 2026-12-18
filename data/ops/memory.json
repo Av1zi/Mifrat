@@ -1232,7 +1232,7 @@
 "1pc:199721":"model:cpu:14900kf-tray",
 "1pc:199729":"manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
 "1pc:199732":"manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
-"1pc:199754":"model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb",
+"1pc:199754":"model:gpu:1xhdmi-3xdp-5060-8gb-gddr7-geforce-low-oc-profile-rtx-8gb",
 "1pc:199755":"model:gpu:5060-8g-8gd-aero-geforce-gv-n5060aero-oc-oc-rtx-8gb",
 "1pc:199757":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
 "1pc:199758":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
@@ -2627,6 +2627,15 @@
 "1pc:223847":"model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black",
 "1pc:223848":"model:motherboard:a520m-ds3h-wifi6e-microatx",
 "1pc:223849":"model:motherboard:b450m-d3hp-microatx",
+"1pc:223857":"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
+"1pc:223858":"model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black",
+"1pc:223859":"model:cooler_air:360-aorus-elite-gp-ice-white",
+"1pc:223860":"model:memory:08k-1-3200-8gb-8gb-cl16-ddr4-iii-netac-ntshd4p32sp-shadow-8gb-3200mhz-cl16-black",
+"1pc:223861":"model:memory:1-16gb-16gb-16k-3200-cl16-ddr4-iii-netac-ntshd4p32sp-shadow-16gb-3200mhz-cl16-black",
+"1pc:223862":"model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-netac-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
+"1pc:223863":"model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-netac-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black",
+"1pc:223864":"model:case:ac700g-aorus-c700-gb-black",
+"1pc:223866":"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -6010,7 +6019,7 @@
 "plonter:GV-N5060EAGLEMAX-OC-8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb",
 "plonter:GV-N5060EAGLEOC-ICE-8GD":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
 "plonter:GV-N5060GAMING-OC-8GD":"model:gpu:1xhdmi-3xdp-5060-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
-"plonter:GV-N5060OC-8GL":"model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb",
+"plonter:GV-N5060OC-8GL":"model:gpu:1xhdmi-3xdp-5060-8gb-gddr7-geforce-low-oc-profile-rtx-8gb",
 "plonter:GV-N5060WF2MAX-OC-8GD":"model:gpu:5060-8gd-gv-n5060wf2max-oc-rtx-8gb",
 "plonter:GV-N5060WF2MAX-OCV2-8GD":"model:gpu:5060-8gd-gv-n5060wf2max-ocv2-rtx-8gb",
 "plonter:GV-N5060WF2OC-8GD":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
@@ -9201,13 +9210,13 @@
 "tms:N307TGAMINGOC8GD":"model:gpu:3070-8gd-geforce-gv-n307tgaming-oc-rtx-ti-8gb",
 "tms:N3090TURBO24GD":"model:gpu:24gd-3090-gv-n3090turbo-rtx-24gb",
 "tms:N5060AEROOC8GD":"model:gpu:5060-8g-8gd-aero-geforce-gv-n5060aero-oc-oc-rtx-8gb",
-"tms:N5060AORUSARI8GD":"model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb",
+"tms:N5060AORUSARI8GD":"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
 "tms:N5060AORUSE8GD":"model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb",
 "tms:N5060EAGLEMAXOC8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb",
 "tms:N5060EAGLEOC8GD":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
 "tms:N5060EAGLEOCICE8GD":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
 "tms:N5060GAMINGOC8GD":"model:gpu:1xhdmi-3xdp-5060-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
-"tms:N5060OC8GL":"model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb",
+"tms:N5060OC8GL":"model:gpu:1xhdmi-3xdp-5060-8gb-gddr7-geforce-low-oc-profile-rtx-8gb",
 "tms:N5060WF2MAXOC8GD":"model:gpu:5060-8gd-gv-n5060wf2max-oc-rtx-8gb",
 "tms:N5060WF2MAXOCV28GD":"model:gpu:5060-8gd-gv-n5060wf2max-ocv2-rtx-8gb",
 "tms:N5060WF2OC8GD":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
@@ -10015,7 +10024,7 @@
 "yahav:10617":"model:memory:3-32gbx2-6000mhz-64gb-beast-certified-cl30-ddr5-expo-fury-rgb-xmp-64gb-6000mhz-cl30-rgb",
 "yahav:10619":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb",
 "yahav:10620":"model:gpu:5060-8g-8gd-aero-geforce-gv-n5060aero-oc-oc-rtx-8gb",
-"yahav:10621":"model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb",
+"yahav:10621":"model:gpu:1xhdmi-3xdp-5060-8gb-gddr7-geforce-low-oc-profile-rtx-8gb",
 "yahav:10622":"model:case_fan:120-nova-pwm-to-to-up-up-120mm-white",
 "yahav:10623":"model:case_fan:120-nova-pwm-to-to-up-up-120mm-black",
 "yahav:10627":"model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb",
@@ -13123,7 +13132,7 @@
 "case"
 ],
 "model:case:2-pop-vision-black":[
-"Fractal Design POP Vision FD-C-POV2A-02 Black",
+"Fractal Design C POV2A 02 POP Black",
 "case"
 ],
 "model:case:2-pop-vision-black-2":[
@@ -14304,6 +14313,10 @@
 ],
 "model:case:a7879bb-infinity-black":[
 "Infinity A7879BB Mini ITX",
+"case"
+],
+"model:case:ac700g-aorus-c700-gb-black":[
+"Gigabyte Aorus C700 GB-AC700G Black",
 "case"
 ],
 "model:case:air-black-clear-pop-rgb-tg-tint-xl-black":[
@@ -18466,6 +18479,14 @@
 "ARCTIC Freezer 36-S Black",
 "cooler_air"
 ],
+"model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black":[
+"Gigabyte Aorus Elite 360 GP-Aorus Black",
+"cooler_air"
+],
+"model:cooler_air:360-aorus-elite-gp-ice-white":[
+"Gigabyte GP-Aorus Elite 360 ICE White",
+"cooler_air"
+],
 "model:cooler_air:360-argb-matrix-omni-black":[
 "Antec Omni Matrix 360 ARGB Black",
 "cooler_air"
@@ -20510,6 +20531,10 @@
 "Gigabyte GeForce RTX 5060 8GB (N5060GAMINGOC8GD)",
 "gpu"
 ],
+"model:gpu:1xhdmi-3xdp-5060-8gb-gddr7-geforce-low-oc-profile-rtx-8gb":[
+"Gigabyte GeForce RTX 5060 8GB Low Profile",
+"gpu"
+],
 "model:gpu:1xhdmi-3xdp-5060-gaming-gddr7-oc-rtx-tuf-8gb":[
 "ASUS TUF Gaming GeForce RTX 5060 8GB",
 "gpu"
@@ -20858,8 +20883,12 @@
 "Gigabyte Aero GeForce RTX 5060 8GB",
 "gpu"
 ],
+"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb":[
+"Gigabyte Aorus GeForce RTX 5060 8GB (GV-N5060AORUS ARI-8GD)",
+"gpu"
+],
 "model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb":[
-"Gigabyte Aorus GeForce RTX 5060 8GB",
+"Gigabyte Aorus GeForce RTX 5060 8GB (N5060AORUSE8GD)",
 "gpu"
 ],
 "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb":[
@@ -20872,10 +20901,6 @@
 ],
 "model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb":[
 "Gigabyte Windforce GeForce RTX 5060 8GB (GV-N5060WF2OC-8GD)",
-"gpu"
-],
-"model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb":[
-"Gigabyte GeForce RTX 5060 8GB Low Profile",
 "gpu"
 ],
 "model:gpu:5060-8g-eagle-geforce-ice-oc-rtx-ti-8gb":[
@@ -20924,10 +20949,6 @@
 ],
 "model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb":[
 "Gigabyte Aero GeForce RTX 5060 Ti 8GB",
-"gpu"
-],
-"model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb":[
-"Gigabyte GeForce RTX 5060 8GB (N5060AORUSARI8GD)",
 "gpu"
 ],
 "model:gpu:5060-8gd-eagle-geforce-gv-ice-n506teagleoc-oc-rtx-ti-8gb":[
@@ -21826,6 +21847,14 @@
 "Kingston Fury Beast DDR5 16GB (1x16GB) 6000MHz CL30",
 "memory"
 ],
+"model:memory:08k-1-3200-8gb-8gb-cl16-ddr4-iii-netac-ntshd4p32sp-shadow-8gb-3200mhz-cl16-black":[
+"Netac Shadow III DDR4 8GB 3200 CL16 NTSHD4P32SP 08K",
+"memory"
+],
+"model:memory:1-16gb-16gb-16k-3200-cl16-ddr4-iii-netac-ntshd4p32sp-shadow-16gb-3200mhz-cl16-black":[
+"Netac Shadow III DDR4 16GB 3200 CL16 NTSHD4P32SP 16K",
+"memory"
+],
 "model:memory:1-1v-262pin-blister-cl46-dimm-8gb-5600mhz-cl46-dimm":[
 "Lexar 8GB DDR5 (1x8GB) 5600MHz CL46",
 "memory"
@@ -21958,8 +21987,16 @@
 "Apacer ES.16G21.PSH DDR4 16GB (1x16GB) 3200MHz CL22",
 "memory"
 ],
+"model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-netac-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black":[
+"Netac Shadow III DDR4 16GB 3200 CL16 NTSHD4P32DP 16K",
+"memory"
+],
 "model:memory:16gb-1x16gb-5600mhz-amd-cl46-ddr5-expo-intel-pack-pro-single-support-xmp-16gb-x1-5600mhz-cl46-black":[
 "Crucial 16GB DDR5 (1x16GB) 5600MHz CL46 (CP16G56C46U5T)",
+"memory"
+],
+"model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-netac-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black":[
+"Netac Shadow III DDR4 32GB 3200 CL16 NTSHD4P32DP 32K",
 "memory"
 ],
 "model:memory:16gb-3200mhz-black-cl22-ddr4-dram-module-retail-standard-16gb-3200mhz-cl22-black":[
@@ -27734,6 +27771,10 @@
 "CoolerMaster 1300W V1300 Platinum",
 "psu"
 ],
+"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top":[
+"Gigabyte AORUS P1600W Titanium GP AP1600TM AI TOP",
+"psu"
+],
 "model:psu:ai1600t-meg-pcie5-1600w-full":[
 "MSI MEG AI1600T PCIE5 1600W 80 PLUS Titanium",
 "psu"
@@ -28111,7 +28152,7 @@
 "storage"
 ],
 "model:storage:0-2280-4-e100-2000gb-pcie4-m22280":[
-"Crucial E100 2TB NVMe Gen4 M.2-2280",
+"Crucial E100 2TB NVMe Gen4 M.2-2280 (CT2000E100SSD8)",
 "storage"
 ],
 "model:storage:0-2280-4-nv3-1000gb-pcie4-m22280":[

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T22:58:29.975427+00:00",
+  "generated_at": "2026-12-18T00:06:48.179686+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,11 +14,11 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 99,
+      "count": 98,
       "products": [
-        "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
-        "manual:cpu:1pc-105172-tms-c6700t"
+        "manual:cpu:1pc-105172-tms-c6700t",
+        "manual:cpu:1pc-107271-tms-c9100tt"
       ]
     },
     {
@@ -32,6 +32,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 50,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "נפח זיכרון",
       "count": 49,
@@ -39,16 +49,6 @@
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b850m-prime-wifi-microatx",
         "model:motherboard:a-csm-h810m-prime-microatx"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 47,
-      "products": [
-        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
       ]
     },
     {
@@ -64,7 +64,7 @@
     {
       "category": "case_fan",
       "label": "ממשק",
-      "count": 39,
+      "count": 38,
       "products": [
         "manual:case-fan:1pc-172710-ksp-360488",
         "manual:case-fan:ksp-453184-tms-co-9051027-ww",
@@ -122,16 +122,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "תאימות",
-      "count": 25,
-      "products": [
-        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
-        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
       "count": 24,
@@ -139,6 +129,16 @@
         "cpu:amd:ryzen-9-9950x3d",
         "model:cpu:225",
         "model:cpu:225-tray"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תאימות",
+      "count": 24,
+      "products": [
+        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
+        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
+        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
       ]
     },
     {
@@ -179,6 +179,16 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-b650m-pro-microatx"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "R/W Speed",
+      "count": 19,
+      "products": [
+        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
+        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
+        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -232,6 +242,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "סוג האחסון",
+      "count": 18,
+      "products": [
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "ממשק",
       "count": 18,
@@ -239,16 +259,6 @@
         "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
         "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
         "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-rgb-black-dimm"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "R/W Speed",
-      "count": 18,
-      "products": [
-        "model:storage:0-3-nm610-pro-500gb-nvme-m22280",
-        "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280",
-        "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2"
       ]
     },
     {
@@ -269,16 +279,6 @@
         "model:cooler_air:17xx-cooler-cpu-l9i-nh-40mm-92mm",
         "model:cooler_air:1u-775-cl-low-p0172-passive-profile-black",
         "model:cooler_air:77-l12sx77-nh-77mm-120mm"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "סוג האחסון",
-      "count": 17,
-      "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
       ]
     },
     {
@@ -363,16 +363,6 @@
     },
     {
       "category": "cpu",
-      "label": "ערכת שבבים",
-      "count": 14,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "manual:cpu:1pc-189657-tms-c265kt"
-      ]
-    },
-    {
-      "category": "cpu",
       "label": "דור מעבד",
       "count": 14,
       "products": [
@@ -419,26 +409,6 @@
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מק\"ט יצרן",
-      "count": 14,
-      "products": [
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
-        "model:memory:2-60a300g-kd5agua80-32gb-cl30"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "תדר שעון",
-      "count": 14,
-      "products": [
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
-        "model:memory:2-60a300g-kd5agua80-32gb-cl30"
       ]
     },
     {
@@ -499,6 +469,16 @@
         "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280",
         "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280",
         "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "ערכת שבבים",
+      "count": 13,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:245k"
       ]
     },
     {
@@ -643,6 +623,26 @@
     },
     {
       "category": "memory",
+      "label": "מק\"ט יצרן",
+      "count": 13,
+      "products": [
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
+        "model:memory:2-60a300g-kd5agua80-32gb-cl30"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תדר שעון",
+      "count": 13,
+      "products": [
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
+        "model:memory:2-60a300g-kd5agua80-32gb-cl30"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "תאימות INTEL/AMD",
       "count": 13,
       "products": [
@@ -659,16 +659,6 @@
         "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
         "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
         "model:memory:2-60a300g-kd5agua80-32gb-cl30"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "פרופילי ביצועים",
-      "count": 13,
-      "products": [
-        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
-        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
-        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
       ]
     },
     {
@@ -709,6 +699,16 @@
         "model:memory:0-2x16gb-3-6000-cl36-vengeance-xmp-32gb-x2-6000mhz-cl36-white",
         "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
         "model:memory:2x16g-32g-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "פרופילי ביצועים",
+      "count": 12,
+      "products": [
+        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
+        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
+        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
       ]
     },
     {
@@ -932,26 +932,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "נפח זיכרון מודול",
-      "count": 11,
-      "products": [
-        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
-        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
-        "model:memory:2-60a300g-kd5agua80-32gb-cl30"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "קצב העברת נתונים",
-      "count": 11,
-      "products": [
-        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
-        "model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1",
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "TPM-HEADER",
       "count": 11,
@@ -1073,6 +1053,16 @@
     },
     {
       "category": "memory",
+      "label": "נפח זיכרון מודול",
+      "count": 10,
+      "products": [
+        "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black",
+        "model:memory:2-32-kf568c34bbek2-32gb-cl34-black",
+        "model:memory:2-60a300g-kd5agua80-32gb-cl30"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "גובה",
       "count": 10,
       "products": [
@@ -1089,6 +1079,16 @@
         "model:memory:2-60a300g-kd5agua80-32gb-cl30",
         "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
         "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "קצב העברת נתונים",
+      "count": 10,
+      "products": [
+        "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm",
+        "model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1",
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm"
       ]
     },
     {
@@ -1192,6 +1192,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "תושבת מעבד (Socket)",
+      "count": 9,
+      "products": [
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "עומק",
       "count": 9,
@@ -1199,16 +1209,6 @@
         "model:memory:2-60a300g-kd5agua80-32gb-cl30",
         "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
         "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מידות",
-      "count": 9,
-      "products": [
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -1382,16 +1382,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "תושבת מעבד (Socket)",
-      "count": 8,
-      "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "מפרט",
       "count": 8,
@@ -1419,6 +1409,16 @@
         "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
         "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
         "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מידות",
+      "count": 8,
+      "products": [
+        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm",
+        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
+        "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -1722,16 +1722,6 @@
       ]
     },
     {
-      "category": "case_fan",
-      "label": "זרימת אוויר",
-      "count": 6,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
       "category": "cooler_air",
       "label": "הערה",
       "count": 6,
@@ -1882,6 +1872,16 @@
       ]
     },
     {
+      "category": "case_fan",
+      "label": "זרימת אוויר",
+      "count": 5,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-aeolus-p2-120mm"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "אפיק זיכרון",
       "count": 5,
@@ -1939,16 +1939,6 @@
         "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
         "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
         "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "השהיה",
-      "count": 5,
-      "products": [
-        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm"
       ]
     },
     {
@@ -2193,112 +2183,12 @@
     },
     {
       "category": "case_fan",
-      "label": "תכולת החבילה",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מספר מאוורים",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מידות מאוורר",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מספר נורות LED",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "לחץ אוויר",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "מתח נומינלי",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "חיווי LED",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
       "label": "חיבורי RGB",
       "count": 4,
       "products": [
         "model:case_fan:1201-aeolus-p2-wh-120mm-black",
         "model:case_fan:1201-aeolus-p2-wh-120mm-white",
         "model:case_fan:1203-aeolus-p2-120mm"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "חיבור",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "סוג מיסב",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
-      ]
-    },
-    {
-      "category": "case_fan",
-      "label": "אפקט תאורה",
-      "count": 4,
-      "products": [
-        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
-        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
-        "model:case_fan:1201-argb-notus-120mm-rgb-black"
       ]
     },
     {
@@ -2443,22 +2333,22 @@
     },
     {
       "category": "memory",
+      "label": "השהיה",
+      "count": 4,
+      "products": [
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm",
+        "model:memory:armax-ax5u6000c3016g-samrbk-xpg-16gb-rgb-black-dimm",
+        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "DRAM spec",
       "count": 4,
       "products": [
         "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm",
         "model:memory:ad5u480032g-dimm-s-u-32gb-4800mhz-dimm",
         "model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מתח הפעלה",
-      "count": 4,
-      "products": [
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:ax4u320016g16a-d35g-spectrix-swhd35g-xpg-16gb-rgb-white-dimm"
       ]
     },
     {
@@ -2763,6 +2653,106 @@
     },
     {
       "category": "case_fan",
+      "label": "תכולת החבילה",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מספר מאוורים",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מידות מאוורר",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מספר נורות LED",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "לחץ אוויר",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "מתח נומינלי",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "חיווי LED",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "חיבור",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "סוג מיסב",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
+      "label": "אפקט תאורה",
+      "count": 3,
+      "products": [
+        "model:case_fan:1201-aeolus-p2-wh-120mm-black",
+        "model:case_fan:1201-aeolus-p2-wh-120mm-white",
+        "model:case_fan:1203-argb-notus-120mm-rgb-white"
+      ]
+    },
+    {
+      "category": "case_fan",
       "label": "סוג האחסון",
       "count": 3,
       "products": [
@@ -2989,6 +2979,16 @@
         "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
         "model:memory:k4a8g085wr-u16gb32-16gb-black-dimm",
         "model:memory:line-psd532g56002-signature-32gb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מתח הפעלה",
+      "count": 3,
+      "products": [
+        "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
+        "model:memory:ax4u320016g16a-d35g-spectrix-swhd35g-xpg-16gb-rgb-white-dimm",
+        "model:memory:ax5u6000c3616g-blade-lancer-slabrwh-xpg-16gb-rgb-white-dimm"
       ]
     },
     {
@@ -4536,15 +4536,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "תצורת המודול",
-      "count": 2,
-      "products": [
-        "model:memory:armax-ax5u5600c4616g-samrbk-xpg-16gb-rgb-black-dimm",
-        "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "PCI-E x8",
       "count": 2,
@@ -5775,15 +5766,6 @@
       "products": [
         "model:storage:m461-spatium-1000gb-pciexpress40",
         "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "accessories",
-      "label": "מידות",
-      "count": 2,
-      "products": [
-        "mpn:accessories:011de4w",
-        "mpn:accessories:011de4x"
       ]
     },
     {
@@ -7533,6 +7515,14 @@
       "count": 1,
       "products": [
         "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תצורת המודול",
+      "count": 1,
+      "products": [
+        "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm"
       ]
     },
     {

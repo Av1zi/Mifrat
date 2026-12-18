@@ -1170,7 +1170,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3174,
+        "price": 3219,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1192,7 +1192,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2697,
+        "price": 2735,
         "alias_of": "1pc:216274"
       }
     ]
@@ -2339,13 +2339,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:215641",
-        "vendor": "1pc",
-        "vendor_sku": "FD-C-POV2A-02",
-        "title": "מארז מחשב Fractal Design Pop 2 Vision FD-C-POV2A-02",
-        "price": 541
-      },
-      {
         "listing_key": "tms:FD-C-POV2A-02",
         "vendor": "tms",
         "vendor_sku": "FD-C-POV2A-02",
@@ -2354,9 +2347,7 @@
       }
     ],
     "model_code": "2-pop-vision",
-    "manufacturer_pn": [
-      "FDCPOV2A02"
-    ]
+    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -9676,7 +9667,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1038
+        "price": 1032
       },
       {
         "listing_key": "tms:49353",
@@ -9725,7 +9716,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2503
+        "price": 2495
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -9893,7 +9884,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000719",
         "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3650
+        "price": 3100
       },
       {
         "listing_key": "tms:100-000000719",
@@ -10055,13 +10046,6 @@
         "vendor_sku": "100-100000719WOF",
         "title": "מעבד AMD Ryzen 9 9950X3D Box",
         "price": 2910
-      },
-      {
-        "listing_key": "1pc:184604",
-        "vendor": "1pc",
-        "vendor_sku": "100-100000719WOF",
-        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
-        "price": 3407
       },
       {
         "listing_key": "tms:100-100000719WOF",
@@ -10833,37 +10817,6 @@
     "model_code": "7900x",
     "resolved": false,
     "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "cpu:amd:ryzen-9-9950x3d",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:184604",
-        "vendor": "1pc",
-        "vendor_sku": "100-100000719WOF",
-        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
-        "price": 3407
-      },
-      {
-        "listing_key": "1pc:187970",
-        "vendor": "1pc",
-        "vendor_sku": "100-000000719",
-        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3650
-      }
-    ],
-    "model_code": "9950x3d",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
   },
   {
     "kind": "packaging_conflict",
@@ -15200,6 +15153,40 @@
   {
     "kind": "variant_conflict",
     "category": "cooler_air",
+    "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:223858",
+        "vendor": "1pc",
+        "vendor_sku": "223858",
+        "title": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
+        "price": 810
+      }
+    ],
+    "model_code": "360-360-aorus-aorus-elite-elite-gp",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cooler_air",
+    "product_id": "model:cooler_air:360-aorus-elite-gp-ice-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:223859",
+        "vendor": "1pc",
+        "vendor_sku": "223859",
+        "title": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
+        "price": 817
+      }
+    ],
+    "model_code": "360-aorus-elite-gp-ice",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cooler_air",
     "product_id": "model:cooler_air:360-argb-matrix-omni-black",
     "vendor": "",
     "offers": [
@@ -15610,7 +15597,7 @@
         "vendor": "1pc",
         "vendor_sku": "GB850AORUSELITEWIFI7",
         "title": "לוח אם Gigabyte B850 AORUS ELITE WIFI7",
-        "price": 1003
+        "price": 999
       },
       {
         "listing_key": "ivory:125172",
