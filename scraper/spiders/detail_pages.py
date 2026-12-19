@@ -43,7 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from scrapy.exceptions import CloseSpider
-from scraper.eilat import ivory_catalog_id, plausible
+from scraper.eilat import IVORY_PAGE_ID_SOURCE, ivory_catalog_id, ivory_product_slug, plausible
 from scraper.items import DetailItem  # add this to items.py — shape shown at bottom of file
 from scraper.image_urls import candidate_urls, is_probably_not_a_photo, photo_key
 from scraper.settings import PLAIN_HTTP_SETTINGS as NON_PLAYWRIGHT_DOWNLOAD_HANDLERS
@@ -201,10 +201,40 @@ def _gallery_images(response) -> list[str]:
     return out
 
 
-def ivory_price_check(response, catalog_id: str | None) -> tuple[dict[str, int] | None, str]:
+def _ivory_page_id(response) -> str | None:
+    """Named product pages need agreeing Open Graph and purchase IDs.
+
+    A redirect chain, barcode, or link to a recommended product is not
+    identity evidence. A direct catalog URL still works on older templates.
+    """
+    direct = ivory_catalog_id(response.url)
+    if not direct and not ivory_product_slug(response.url):
+        return None
+    graph = response.css('meta[property="og:url"]')
+    purchase = response.css("#iditem")
+    if not direct and (len(graph) != 1 or len(purchase) != 1):
+        return None
+    page_id = direct
+    if graph:
+        if len(graph) != 1:
+            return None
+        page_id = ivory_catalog_id(graph[0].attrib.get("content", ""))
+        if not page_id or (direct and direct != page_id):
+            return None
+    if purchase:
+        if (len(purchase) != 1 or purchase[0].root.tag != "input"
+                or purchase[0].attrib.get("name") != "id"
+                or purchase[0].attrib.get("value") != page_id):
+            return None
+    for href in response.css('link[rel="canonical"]::attr(href)').getall():
+        canonical = ivory_catalog_id(response.urljoin(href))
+        if canonical and canonical != page_id:
+            return None
+    return page_id
+
+
+def _ivory_prices(response) -> tuple[dict[str, int] | None, str]:
     """Read the two actual checkout prices from the product's own price box."""
-    if catalog_id is None or ivory_catalog_id(response.url) != catalog_id:
-        return None, "redirect_unverified"
     box = response.css("#pricetotalitemjs")
     if len(box) != 1:
         return None, "missing_price_box" if not box else "ambiguous_price_box"
@@ -227,16 +257,17 @@ def ivory_price_check(response, catalog_id: str | None) -> tuple[dict[str, int] 
 
 
 def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int] | None:
-    return ivory_price_check(response, catalog_id)[0]
+    if not catalog_id or _ivory_page_id(response) != catalog_id:
+        return None
+    return _ivory_prices(response)[0]
 
 
 def _ivory_check(meta, outcome, response_id=None):
     check = {"outcome": outcome, "requested_catalog_id": meta.get("ivory_catalog_id")}
     if response_id:
         check["page_catalog_id"] = response_id
-    for key in ("ivory_refresh_reason", "listing_regular_price_ils", "previous_eilat_price_ils"):
-        if meta.get(key) is not None:
-            check[key] = meta[key]
+    if meta.get("listing_regular_price_ils") is not None:
+        check["listing_regular_price_ils"] = meta["listing_regular_price_ils"]
     return check
 
 
@@ -265,30 +296,29 @@ class IvoryDetailSpider(scrapy.Spider):
                 errback=self.price_failed,
                 priority=-1 if refresh else 0,
                 meta={"vendor_sku": entry["vendor_sku"], "ivory_catalog_id": ivory_catalog_id(entry["url"]),
-                      "ivory_catalog_url": entry["url"], "price_refresh": refresh,
-                      "ivory_refresh_reason": entry.get("ivory_refresh_reason"),
-                      "listing_regular_price_ils": entry.get("listing_regular_price_ils"),
-                      "previous_eilat_price_ils": entry.get("previous_eilat_price_ils")},
+                      "price_refresh": refresh,
+                      "listing_regular_price_ils": entry.get("listing_regular_price_ils")},
             )
 
     def parse_detail(self, response):
         catalog_id = response.meta.get("ivory_catalog_id")
-        response_id = ivory_catalog_id(response.url)
+        response_id = _ivory_page_id(response)
         sku = str(response.meta["vendor_sku"])
-        observed, outcome = ivory_price_check(response, catalog_id)
+        verified = catalog_id is not None and response_id == catalog_id
+        observed, outcome = _ivory_prices(response) if verified else (None, "redirect_unverified")
         if observed and response.meta.get("listing_regular_price_ils") not in (None, observed["regular_price_ils"]):
             outcome = "regular_price_mismatch"
         check = _ivory_check(response.meta, outcome, response_id)
+        seo_product_url = ivory_product_slug(response.url)
+        if verified and seo_product_url:
+            check["page_id_source"] = IVORY_PAGE_ID_SOURCE
         extra = {"ivory_eilat_check": check}
         if observed:
             extra["eilat_listing_price"] = observed
-        target = urlparse(response.url)
-        seo_product_url = (response_id is None and target.hostname in {"ivory.co.il", "www.ivory.co.il"}
-                           and target.path.endswith(".html"))
-        if response.meta.get("price_refresh") or (response_id != catalog_id and not seo_product_url):
-            # A rejected page is still a price attempt, never a successful spec
-            # visit. Keep its destination for diagnosis and requested ID for
-            # cooldowns; the join continues to require the exact page URL.
+        # Older named pages can still supply specs without price evidence.
+        specs_allowed = verified or (seo_product_url and response_id is None)
+        if response.meta.get("price_refresh") or not specs_allowed:
+            # Keep the destination and requested ID even for rejected visits.
             yield DetailItem(
                 vendor_id="ivory", vendor_sku=sku, url=response.url,
                 scraped_at=datetime.now(timezone.utc).isoformat(), price_refresh=True,

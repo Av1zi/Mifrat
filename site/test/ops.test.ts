@@ -376,6 +376,30 @@ describe("findings", () => {
     expect(pending.map((f) => f.key)).not.toContain("eilat:ksp");
   });
 
+  it("separates a full Ivory pass from the number of verified prices", () => {
+    const ivory = {
+      state: "partial",
+      last_seen: "2026-11-12",
+      measurements: {
+        listing_count: 683,
+        attempted_count: 683,
+        priced_count: 676,
+        fresh_price_count: 676,
+        detail_matches: 676,
+      },
+    };
+    const result = evaluate(status({}, { catalog: catalog({ eilat: { ivory } }) }), TEN_AM);
+    const warning = result.find((f) => f.key === "eilat:ivory");
+    expect(warning?.detail).toContain("683/683");
+    expect(warning?.detail).toContain("676/683");
+    ivory.state = "stale";
+    ivory.measurements.attempted_count = 676;
+    ivory.measurements.priced_count = 683;
+    ivory.measurements.detail_matches = 683;
+    const cached = evaluate(status({}, { catalog: catalog({ eilat: { ivory } }) }), TEN_AM);
+    expect(cached.map((f) => f.key)).toContain("eilat:ivory");
+  });
+
   it("accepts a full Ivory rotation only with a current batch and complete detail matches", () => {
     const ivory = {
       state: "stale",

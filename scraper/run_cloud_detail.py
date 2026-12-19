@@ -18,35 +18,27 @@ from scrapy import signals
 from scrapy.crawler import CrawlerProcess
 from scrapy.utils.project import get_project_settings
 from scraper.crawl_outcome import outcome, write_result
-from scraper.eilat import ivory_price_refresh_queue
+from scraper.eilat import ivory_catalog_id, ivory_detail_queue, ivory_requested_id
 from scraper.spiders.detail_pages import IvoryDetailSpider, OnePcDetailSpider, YahavDetailSpider
 from scraper.make_detail_pending import _listing, _load_jsonl, _pending, _usable_specs
 
 SPIDERS = {"ivory": IvoryDetailSpider, "onepc": OnePcDetailSpider, "yahav": YahavDetailSpider}
-# Ivory shares one budget between specs and observed regional prices.
-# Two nightly passes can cover the current catalog before the 72h expiry.
-IVORY_DETAIL_LIMIT = 330
 
 
 def run(vendor: str) -> int:
     pending = _pending(vendor)
     entries = json.loads(pending.read_text(encoding="utf-8")) if pending.exists() else []
     output = Path(f"data/raw/detail/{vendor}.jsonl")
-    refresh = []
+    spec_count = len(entries)
+    expected_ids = set()
     if vendor == "ivory":
-        pending_count = len(entries)
-        entries = entries[:IVORY_DETAIL_LIMIT]
         listings = _load_jsonl(_listing(vendor))
-        prices = {row.get("url"): row.get("price_ils") for row in listings}
-        entries = [{**entry, "listing_regular_price_ils": prices.get(entry["url"])} for entry in entries]
-        metrics = {"pending_specs": pending_count, "spec_overflow": max(0, pending_count - len(entries))}
-        refresh = ivory_price_refresh_queue(
-            listings, _load_jsonl(output), entries,
-            datetime.now(timezone.utc), IVORY_DETAIL_LIMIT - len(entries),
-            metrics=metrics,
-        )
-        print(f"ivory Eilat refresh queue: {json.dumps(metrics, sort_keys=True)}", flush=True)
-    if not (entries or refresh):
+        entries = ivory_detail_queue(listings, _load_jsonl(output), entries, datetime.now(timezone.utc))
+        spec_count = sum(not entry.get("price_refresh") for entry in entries)
+        expected_ids = {ivory_catalog_id(entry["url"]) for entry in entries}
+        print(f"ivory Eilat: {len(listings)} listings, {len(entries)} visits planned "
+              f"({spec_count} with specs)", flush=True)
+    if not entries:
         write_result(f"{vendor}_detail", "ok", 0)
         return 0
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -57,35 +49,31 @@ def run(vendor: str) -> int:
     process = CrawlerProcess(settings)
     crawler = process.create_crawler(SPIDERS[vendor])
     usable = 0
-    samples: Counter[str] = Counter()
+    checks: Counter[str] = Counter()
+    checked_ids = set()
 
     def accepted(item, response, spider):
         nonlocal usable
         if _usable_specs(item.get("specs")):
             usable += 1
-        extra = item.get("extra") or {}
-        check = extra.get("ivory_eilat_check") or {}
-        if check.get("ivory_refresh_reason") == "unchanged_sample":
-            observed = extra.get("eilat_listing_price") or {}
-            if observed.get("regular_price_ils") != check.get("listing_regular_price_ils"):
-                samples[str(check.get("outcome") or "unknown") if not observed else "regular_changed_during_visit"] += 1
-            elif observed.get("price_ils") == check.get("previous_eilat_price_ils"):
-                samples["same_eilat_price"] += 1
-            else:
-                samples["changed_eilat_price"] += 1
+        if vendor == "ivory":
+            check = (item.get("extra") or {}).get("ivory_eilat_check") or {}
+            checks[check.get("outcome", "unknown")] += 1
+            checked_ids.add(ivory_requested_id(item))
 
     crawler.signals.connect(accepted, signal=signals.item_scraped, weak=False)
     if vendor == "ivory":
-        process.crawl(crawler, entries=[*entries, *refresh])
+        process.crawl(crawler, entries=entries)
     else:
         process.crawl(crawler)
     process.start()
     if vendor == "ivory":
-        print(f"ivory unchanged-price sample: {dict(samples)}", flush=True)
+        print(f"ivory Eilat: {len(checked_ids & expected_ids)}/{len(expected_ids)} checks recorded, "
+              f"outcomes={dict(checks)}", flush=True)
     stats = crawler.stats.get_stats() if crawler.stats else {}
     count = int(stats.get("item_scraped_count", 0))
     result = outcome(stats, count)
-    if result == "ok" and entries and not usable:
+    if result == "ok" and ((spec_count and not usable) or checked_ids != expected_ids):
         result = "partial"
     write_result(f"{vendor}_detail", result, count)
     return 0 if result == "ok" else 3 if result == "blocked" else 1

@@ -321,20 +321,26 @@ export function evaluate(status: OpsStatus, now: Date, live: LiveFacts = {}): Fi
     // A retired channel keeps its dated reason in status.json but is no
     // longer a nightly expectation, so it never raises a daily warning.
     if (!regular || channel.state === "no_store" || channel.dropped) continue;
-    // Ivory refreshes in batches. Older offers keep their individual stale
-    // flags. A full set of unexpired exact matches still needs a current batch.
+    // Older Ivory reports described a rotating batch. For a full nightly
+    // pass, cached prices must not hide unattempted listings.
     const coverage = channel.measurements;
     if (vendor === "ivory" && !channel.paused && channel.state === "stale" &&
         coverage?.listing_count && coverage.listing_count === coverage.priced_count &&
+        (coverage.attempted_count == null || coverage.attempted_count === coverage.listing_count) &&
         coverage.detail_matches === coverage.listing_count && (coverage.fresh_price_count ?? 0) > 0 &&
         Date.parse(status.catalog.generated_at ?? "") >= nightStart(now).getTime()) continue;
     if (channel.paused || (regular.state === "fresh" &&
         now.getTime() >= dueAt(regular.vendor, nightStart(now)).getTime() &&
         ["missing", "partial", "stale"].includes(channel.state))) {
+      const counts = vendor === "ivory" && coverage?.listing_count && coverage.attempted_count != null
+        ? ` Attempted ${coverage.attempted_count}/${coverage.listing_count} listings this scrape night.` +
+          ` Verified ${coverage.fresh_price_count ?? 0}/${coverage.listing_count} Eilat prices this night` +
+          ` and ${coverage.priced_count ?? 0}/${coverage.listing_count} within 72 hours.`
+        : "";
       findings.push({ key: `eilat:${vendor}`, severity: "warn", vendor,
         title: `${regular.vendor.label} Eilat ${channel.paused ? "fetch paused" : `prices ${channel.state}`}`,
-        detail: channel.paused ?? `Regular prices are fresh; Eilat prices are ${channel.state}` +
-          `${channel.last_seen ? ` (last ${channel.last_seen})` : " (no snapshot)"}.`,
+        detail: channel.paused ?? `Regular prices are fresh. Eilat prices are ${channel.state}` +
+          `${channel.last_seen ? ` (last ${channel.last_seen})` : ""}.${counts}`,
       });
     }
   }

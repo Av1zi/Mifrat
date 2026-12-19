@@ -64,10 +64,12 @@ Nano scrape unit ──OnFailure / ExecStartPost──► nano/ops_notify.sh ─
   optional phase's block. Crawler results, not Scrapy's process exit status,
   identify blocks/crashes. The report tracks regional prices separately from
   regular prices. Ivory retired its Eilat category crawl on 2026-11-25.
-  Product pages now supply a rolling set of verified prices. Older offers keep
-  their stale flags. A mixed-age set clears the regional warning only when
-  every listing has an unexpired detail match and this night's catalog includes
-  fresh observations. Partial coverage still warns.
+  The cloud job checks every current builder listing on its product page.
+  The console separates attempts this night, fresh prices and verified
+  prices within 72 hours. Older offers keep their stale flags. A mixed-age
+  set requires a full pass, an unexpired match for every listing and fresh
+  observations this night to clear the warning. Legacy reports without
+  attempt counts retain the previous rotation check. Partial coverage still warns.
 - Immediate block-event ingestion updates that alert only. Unrelated open
   alerts are resolved only by the cron's full health evaluation.
   Neither ingestion nor evaluation sends individual phone notifications.

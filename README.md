@@ -42,21 +42,20 @@ ended without current prices. The one-shot timer and manual attempts are
 consumed. Further recovery needs a KSP-approved price source; see the
 [KSP status and affiliate API lead](docs/ksp-stream-transport.md).
 
-**Ivory** collects both prices from ordinary product pages as part of the
-nightly cloud job. The builder feed supplies regular prices. In the detail
-phase, pending specs go first, then changed and deadline-due prices, first
-price checks, cooled-down misses and a bounded unchanged-price sample fill
-Ivory's 330-page nightly limit. The queue reports due work and overflow;
-its deadline is the next night's 09:00 Israel cutoff. Primary and fallback
-share a vendor/night detail attempt marker and vendor lock, requiring a
-published current listing snapshot, an open window and no recorded block.
-Every spec visit also records a price attempt, including the requested ID
-and a bounded rejection reason; usable specs and price checks have separate
-bookkeeping. Descriptive redirects can supply specs but cannot verify prices.
-Eilat observations expire after three
-days, require the same catalog ID and regular price, and leave branch stock
-unknown. The legacy Eilat category route stays disabled after the 2026-11-17
-block.
+**Ivory** checks every distinct catalog ID in the published nightly PC
+builder snapshot. The cloud detail job visits ordinary product pages one at
+a time, collecting pending specs first. Each visit also checks both prices.
+Previously missing and unchanged prices are checked again the next night.
+Primary and fallback share a vendor lock and one detail attempt per night.
+Both require an open window, a current listing snapshot and no recorded block.
+
+The builder supplies the regular price. A product page must match that
+price and catalog ID. On a redirect to a named Ivory page, both the Open
+Graph product URL and the purchase form ID must confirm the requested ID.
+The runner reports visits and price outcomes separately. A missing amount
+stays unknown and an incomplete set of prices still reports partial coverage.
+Prices expire after 72 hours. Branch stock stays unknown. The legacy Eilat
+category route stays disabled after the 2026-11-17 block.
 
 **TMS** keeps its regional category view in the normal Nano job to discover
 actual regional prices and Eilat-only listings. The two passes publish a

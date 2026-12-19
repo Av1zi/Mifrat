@@ -50,7 +50,7 @@ def main():
     for vendor in ("ivory", "onepc", "yahav"):
         cases = ["success", "blocked", "crashed", "empty", "no_specs"]
         if vendor == "ivory":
-            cases.extend(["price_refresh", "spec_prices", "request_failed"])
+            cases.extend(["price_refresh", "spec_prices", "request_failed", "unreported", "full_catalog"])
         for case in cases:
             result = subprocess.run([sys.executable, str(Path(__file__)), "--engine", vendor, case],
                                     cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
@@ -58,7 +58,7 @@ def main():
             if result.returncode:
                 print(f"[cloud-detail] FAIL {vendor}/{case}: {result.stdout[-2000:]} {result.stderr[-2000:]}")
                 return 1
-    print("[cloud-detail] pass - workflow checks and 18 real-engine cases, including Ivory spec prices and failures")
+    print("[cloud-detail] pass - workflow checks and 20 real-engine cases, including Ivory spec prices and failures")
     return 0
 
 
@@ -84,16 +84,23 @@ if __name__ == "__main__":
 
         def download_request(self, request, spider=None):
             requests.append(request.url)
-            status = 403 if case == "blocked" and request.url.endswith("/2") else 200
+            catalog_id = ivory_catalog_id(request.url)
+            status = 403 if case == "blocked" and (request.url.endswith("/2") or catalog_id == "2") else 200
             body = b"<html>fixture</html>"
-            if case in {"price_refresh", "spec_prices", "request_failed"}:
+            if case in {"price_refresh", "spec_prices", "request_failed", "full_catalog"}:
+                if case == "full_catalog" and catalog_id == "2":
+                    return succeed(HtmlResponse(request.url, request=request, status=301, headers={
+                        "Location": "https://www.ivory.co.il/named-product.html"}))
                 if case == "request_failed":
                     return succeed(HtmlResponse(request.url, request=request, status=404, body=b"missing"))
                 regional = (b'<div class="eilatprice_product"><span id="priceforeilat">850</span></div>'
-                            if ivory_catalog_id(request.url) == "2" else b"")
+                            if catalog_id == "2" or case == "full_catalog" else b"")
                 body = (b'<div id="pricetotalitemjs"><span class="print-actual-price">1000</span>'
                          + regional + b"</div>")
-                if case == "spec_prices":
+                if case == "full_catalog" and not catalog_id:
+                    body += (b'<meta property="og:url" content="https://www.ivory.co.il/catalog.php?id=2">'
+                             b'<input id="iditem" name="id" value="2">')
+                if case == "spec_prices" or (case == "full_catalog" and catalog_id == "1"):
                     body += b'<div id="panel2"><li><div>Model</div><div>Fixture</div></li></div>'
             return succeed(HtmlResponse(request.url, request=request, status=status,
                                         body=body, encoding="utf-8"))
@@ -106,8 +113,10 @@ if __name__ == "__main__":
             "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False, "LOG_LEVEL": "ERROR"}
 
         def parse_detail(self, response):
-            if case in {"price_refresh", "spec_prices", "request_failed"}:
+            if case in {"price_refresh", "spec_prices", "request_failed", "full_catalog"}:
                 yield from super().parse_detail(response)
+                return
+            if case == "unreported" and ivory_catalog_id(response.url) == "2":
                 return
             if case == "crashed":
                 raise ValueError("fixture callback failed")
@@ -125,21 +134,39 @@ if __name__ == "__main__":
         try:
             pending = Path(f"data/detail_pending/{vendor}.json")
             pending.parent.mkdir(parents=True)
-            pending.write_text(json.dumps([] if case in {"empty", "price_refresh"} else [
-                {"vendor_sku": str(i), "url": f"https://{base.allowed_domains[0]}/{i}"}
-                for i in (1, 2, 3)]))
+            entries = [{"vendor_sku": str(i), "url": f"https://{base.allowed_domains[0]}/{i}"}
+                       for i in (1, 2, 3)]
+            if vendor == "ivory":
+                entries = [{"vendor_sku": str(i), "url": f"https://www.ivory.co.il/catalog.php?id={i}",
+                            "vendor_id": vendor, "price_ils": 1000}
+                           for i in range(1, 684 if case == "full_catalog" else 4)]
+                if case == "empty":
+                    entries = []
+                listing = Path(f"data/raw/{datetime.now(timezone.utc).date()}/ivory.jsonl")
+                listing.parent.mkdir(parents=True)
+                listing.write_text("\n".join(map(json.dumps, entries)), encoding="utf-8")
+            pending.write_text(json.dumps([] if case in {"empty", "price_refresh"} else
+                                          entries[:1] if case == "full_catalog" else entries))
             output = Path(f"data/raw/detail/{vendor}.jsonl")
             output.parent.mkdir(parents=True)
             existing = '{"vendor_sku":"old","specs":{"model":"existing"}}\n'
             output.write_text(existing)
+            if case == "full_catalog":
+                with patch.object(runner, "CrawlerProcess", Process):
+                    assert runner.run(vendor) == 0
+                saved = [json.loads(line) for line in output.read_text()[len(existing):].splitlines()]
+                assert len(saved) == len(entries) == 683
+                assert sum(not item.get("price_refresh") for item in saved) == 1
+                assert len(requests) == 684, "only the single 301 should cause an extra request"
+                priced = ivory_detail_rows(output, [dict(row, listing_key=row["vendor_sku"]) for row in entries],
+                                           datetime.now(timezone.utc))
+                assert len(priced) == len(entries) and priced["2"]["price_ils"] == 850
+                raise SystemExit(0)
             if case in {"spec_prices", "request_failed"}:
-                entries = [{"vendor_sku": str(i), "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
-                           for i in (1, 2, 3)]
-                pending.write_text(json.dumps(entries))
-                with patch.object(runner, "CrawlerProcess", Process), patch.object(runner, "IVORY_DETAIL_LIMIT", 2):
+                with patch.object(runner, "CrawlerProcess", Process):
                     assert runner.run(vendor) == (0 if case == "spec_prices" else 1)
                 saved = [json.loads(line) for line in output.read_text()[len(existing):].splitlines()]
-                assert len(requests) == len(saved) == 2, "pending specs escaped the shared detail cap"
+                assert len(requests) == len(saved) == 3, "missing a pending spec visit"
                 assert all(row["extra"]["ivory_eilat_check"]["requested_catalog_id"] for row in saved)
                 if case == "spec_prices":
                     assert all(row["specs"] and not row.get("price_refresh") for row in saved)
@@ -156,28 +183,27 @@ if __name__ == "__main__":
                     for i in range(1, 5)
                 ]
                 listing = Path(f"data/raw/{now.date()}/ivory.jsonl")
-                listing.parent.mkdir()
                 listing.write_text("\n".join(map(json.dumps, listings)), encoding="utf-8")
                 history = [dict(listings[i - 1], specs={"model": "previous specs"},
                                 scraped_at=(now - age).isoformat())
                            for i, age in [(1, timedelta(days=4)), (3, timedelta()), (4, timedelta(days=1))]]
                 existing += "".join(json.dumps(row) + "\n" for row in history)
                 output.write_text(existing, encoding="utf-8")
-                with patch.object(runner, "CrawlerProcess", Process), \
-                     patch.object(runner, "IVORY_DETAIL_LIMIT", 2, create=True):
+                with patch.object(runner, "CrawlerProcess", Process):
                     assert runner.run("ivory") == 0
-                assert requests == [listings[i - 1]["url"] for i in (2, 1)], requests
+                assert sorted(requests) == [listings[i - 1]["url"] for i in (1, 2, 4)], requests
                 text = output.read_text(encoding="utf-8")
                 assert text.startswith(existing), "recorded specs were overwritten"
                 refreshed = [json.loads(line) for line in text[len(existing):].splitlines()]
-                assert len(refreshed) == 2
+                assert len(refreshed) == 3
                 assert all(row.get("price_refresh") and "specs" not in row for row in refreshed)
-                assert refreshed[0]["extra"]["eilat_listing_price"] == {
+                by_sku = {item["vendor_sku"]: item["extra"] for item in refreshed}
+                assert by_sku["2"]["eilat_listing_price"] == {
                     "price_ils": 850, "regular_price_ils": 1000,
                 }
-                assert "eilat_listing_price" not in refreshed[1]["extra"], "a page with no price fabricated an observation"
-                assert refreshed[1]["extra"]["ivory_eilat_check"] == {
-                    "outcome": "missing_price_field", "ivory_refresh_reason": "first_price_check",
+                assert "eilat_listing_price" not in by_sku["1"], "a page with no price fabricated an observation"
+                assert by_sku["1"]["ivory_eilat_check"] == {
+                    "outcome": "missing_price_field",
                     "requested_catalog_id": "1", "page_catalog_id": "1",
                     "listing_regular_price_ils": 1000,
                 }
@@ -187,12 +213,12 @@ if __name__ == "__main__":
                 raise SystemExit(0)
             with patch.object(runner, "CrawlerProcess", Process):
                 code = runner.run(vendor)
-            assert code == {"success": 0, "blocked": 3, "crashed": 1, "empty": 0, "no_specs": 1}[case], "empty specs reported success"
+            assert code == {"success": 0, "blocked": 3, "crashed": 1, "empty": 0, "no_specs": 1, "unreported": 1}[case], "empty specs reported success"
             text = output.read_text()
             assert text.startswith(existing), "existing detail history overwritten"
-            expected = {"success": 4, "blocked": 2, "crashed": 1, "empty": 1, "no_specs": 4}[case]
+            expected = {"success": 4, "blocked": 2, "crashed": 1, "empty": 1, "no_specs": 4, "unreported": 3}[case]
             assert len(text.splitlines()) == expected, "completed rows lost or failed response stored"
-            expected_requests = {"success": 3, "blocked": 2, "crashed": 3, "empty": 0, "no_specs": 3}[case]
+            expected_requests = {"success": 3, "blocked": 2, "crashed": 3, "empty": 0, "no_specs": 3, "unreported": 3}[case]
             assert len(requests) == expected_requests, "downloads continued after block"
         finally:
             os.chdir(old)

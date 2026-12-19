@@ -47,8 +47,7 @@ except ImportError:
 
 EILAT_CHANNEL = "eilat"
 DETAIL_MAX_AGE = timedelta(days=3)
-IVORY_NO_PRICE_RETRY = timedelta(days=7)
-IVORY_SAMPLE_LIMIT = 20
+IVORY_PAGE_ID_SOURCE = "og_url+iditem"
 
 
 @dataclass(frozen=True)
@@ -147,126 +146,67 @@ def ivory_requested_id(row: dict) -> str | None:
     return ivory_catalog_id(str(row.get("url") or ""))
 
 
-def ivory_price_refresh_queue(
-    listings: list[dict], detail_rows: list[dict], pending: list[dict],
-    now: datetime, limit: int, *, metrics: dict | None = None,
+def ivory_product_slug(url: str) -> bool:
+    """Only ordinary, same-site product destinations can supply HTML identity."""
+    try:
+        target = urlparse(url)
+    except ValueError:
+        return False
+    return (target.scheme == "https" and target.netloc in {"ivory.co.il", "www.ivory.co.il"}
+            and not (target.params or target.query or target.fragment)
+            and bool(re.fullmatch(r"/[^/]+\.html", target.path)))
+
+
+def ivory_detail_page_id(row: dict) -> str | None:
+    """Price identity, independent of the requested ID used to track attempts."""
+    url = str(row.get("url") or "")
+    direct = ivory_catalog_id(url)
+    extra = row.get("extra")
+    check = extra.get("ivory_eilat_check") if isinstance(extra, dict) else None
+    if not isinstance(check, dict):
+        return direct  # legacy direct observations only
+    if check.get("outcome") in {"redirect_unverified", "request_failed"}:
+        return None
+    requested = ivory_requested_id(row)
+    page = check.get("page_catalog_id")
+    if direct:
+        return direct if requested == direct and page in (None, direct) else None
+    if (requested and requested == page and check.get("page_id_source") == IVORY_PAGE_ID_SOURCE
+            and ivory_product_slug(url)):
+        return requested
+    return None
+
+
+def ivory_detail_queue(
+    listings: list[dict], detail_rows: list[dict], pending: list[dict], now: datetime,
 ) -> list[dict]:
-    """Protect prices due before the next nightly slot, then fund first checks.
+    """One visit per current catalog ID per night, with specs collected on the same visit.
 
-    Use the next night's hard cutoff as the refresh deadline, so an early
-    queue does not spend slots sampling prices that expire before a late run.
-    Metrics count all eligible work, including overflow when no slots remain.
+    A missing field or unverifiable redirect counts as an attempt for this
+    night only. Never let old pending work widen the published listing set.
     """
-    oldest = datetime.min.replace(tzinfo=timezone.utc)
-    latest_visit: dict[str, dict] = {}
-    latest_check: dict[str, dict] = {}
-    latest_verified: dict[str, dict] = {}
-
-    def record(row):
-        extra = row.get("extra")
-        return extra if isinstance(extra, dict) else {}
-
-    def check_of(row):
-        check = record(row).get("ivory_eilat_check")
-        return check if isinstance(check, dict) else {}
-
-    for row in detail_rows:
-        catalog_id = ivory_requested_id(row)
-        stamp = _stamp(row)
-        if row.get("vendor_id") != "ivory" or not catalog_id or not (oldest < stamp <= now):
-            continue
-        for table in (latest_visit, latest_check, latest_verified):
-            check = check_of(row)
-            if table is latest_check and not (check or record(row).get("eilat_listing_price")
-                                              or row.get("price_refresh")):
-                continue
-            if table is latest_verified and (
-                    ivory_catalog_id(str(row.get("url") or "")) != catalog_id
-                    or check.get("outcome") in {"redirect_unverified", "request_failed"}):
-                continue
-            if stamp >= _stamp(table.get(catalog_id, {})):
-                table[catalog_id] = row
-
     night = scrape_night(now)
-    from zoneinfo import ZoneInfo
-    next_cutoff = datetime.combine(night + timedelta(days=1), time(9), ZoneInfo("Asia/Jerusalem"))
-    seen = {ivory_catalog_id(entry["url"]) for entry in pending}
-    candidates = []
-    for row in listings:
-        url = str(row.get("url") or "")
-        catalog_id = ivory_catalog_id(url)
-        sku = row.get("vendor_sku")
-        regular = _price(row.get("price_ils"))
-        if not catalog_id or catalog_id in seen or not sku or regular is None:
-            continue
-        seen.add(catalog_id)
-        visit = latest_visit.get(catalog_id, {})
-        if visit and scrape_night(_stamp(visit)) == night:
-            continue
-        attempt = latest_check.get(catalog_id, {})
-        checked = _stamp(attempt)
+    visited = {ivory_requested_id(row) for row in detail_rows
+               if row.get("vendor_id") == "ivory" and (at := _stamp(row)) <= now
+               and scrape_night(at) == night}
+    current = {}
+    for listing in listings:
+        catalog_id = ivory_catalog_id(str(listing.get("url") or ""))
+        if not catalog_id or not listing.get("vendor_sku"):
+            raise ValueError("Ivory listing has no usable catalog ID or SKU")
+        if catalog_id not in visited:
+            current[catalog_id] = {
+                "vendor_sku": listing["vendor_sku"], "url": listing["url"],
+                "listing_regular_price_ils": _price(listing.get("price_ils")),
+            }
 
-        verified = latest_verified.get(catalog_id, {})
-        obs = record(verified).get("eilat_listing_price")
-        obs = obs if isinstance(obs, dict) else {}
-        old_regular = _price(obs.get("regular_price_ils"))
-        old_eilat = _price(obs.get("price_ils"))
-        check = check_of(attempt)
-        attempted_regular = _price(check.get("listing_regular_price_ils"))
-        valid_price = old_eilat is not None and old_regular is not None and plausible(old_eilat, old_regular)
-
-        if check.get("outcome") in {"redirect_unverified", "request_failed"}:
-            # Leave time before repeating an unverifiable response.
-            if now - checked < IVORY_NO_PRICE_RETRY:
-                continue
-            rank, reason = 3, "retry_unverified_redirect" if check["outcome"] == "redirect_unverified" else "retry_no_price"
-        elif (attempted_regular or old_regular) not in (None, regular):
-            rank, reason = 0, "regular_price_changed"
-        elif valid_price and now - _stamp(verified) >= DETAIL_MAX_AGE:
-            rank, reason = 0, "expired_price"
-        elif valid_price and _stamp(verified) + DETAIL_MAX_AGE <= next_cutoff:
-            rank, reason = 1, "expiring_price"
-        elif not attempt:
-            rank, reason = 2, "first_price_check"
-        elif not valid_price:
-            # Legacy attempts had no explicit verdict. Let old ones get one
-            # bounded backfill attempt, then use the longer recorded cooldown.
-            cooldown = IVORY_NO_PRICE_RETRY if check else DETAIL_MAX_AGE
-            if now - checked < cooldown:
-                continue
-            rank, reason = 3, "retry_no_price"
-        else:
-            if old_regular != regular:
-                continue
-            rank, reason = 4, "unchanged_sample"
-
-        entry = {"vendor_sku": sku, "url": url, "price_refresh": True,
-                 "ivory_refresh_reason": reason, "listing_regular_price_ils": regular}
-        if reason == "unchanged_sample":
-            entry["previous_eilat_price_ils"] = old_eilat
-        deadline = _stamp(verified) + DETAIL_MAX_AGE if valid_price else _stamp(visit)
-        candidates.append((rank, deadline, catalog_id, entry))
-
-    result = []
-    sampled = 0
-    for rank, _, _, entry in sorted(candidates, key=lambda x: x[:3]):
-        if len(result) >= max(0, limit):
-            break
-        if rank == 4:
-            if sampled >= IVORY_SAMPLE_LIMIT:
-                break
-            sampled += 1
-        result.append(entry)
-    if metrics is not None:
-        from collections import Counter
-        due = Counter(entry["ivory_refresh_reason"] for rank, _, _, entry in candidates if rank <= 1)
-        selected = Counter(entry["ivory_refresh_reason"] for entry in result)
-        metrics.update(eligible=len(candidates), selected=dict(selected), due=dict(due),
-                       due_overflow=sum(due.values()) - sum(selected[reason] for reason in due),
-                       first_check_count=sum(entry["ivory_refresh_reason"] == "first_price_check"
-                                             for _, _, _, entry in candidates),
-                       refresh_deadline=next_cutoff.isoformat())
-    return result
+    entries = []
+    for spec in pending:
+        catalog_id = ivory_catalog_id(str(spec.get("url") or ""))
+        if catalog_id and catalog_id in current:
+            entries.append(current.pop(catalog_id))
+    entries.extend({**entry, "price_refresh": True} for entry in current.values())
+    return entries
 
 
 def tms_run_id(rows: list[dict]) -> str | None:
@@ -333,7 +273,7 @@ def inline_rows(vendor: str, listings: list[dict]) -> dict[str, dict]:
 
 
 def ivory_detail_rows(
-    path: Path, listings: list[dict], now: datetime,
+    path: Path, listings: list[dict], now: datetime, *, attempted_ids: set[str] | None = None,
 ) -> dict[str, dict]:
     """Join recent Eilat prices from ordinary Ivory product pages.
 
@@ -354,16 +294,19 @@ def ivory_detail_rows(
                 continue
             if not isinstance(row, dict) or row.get("vendor_id") != "ivory":
                 continue
-            catalog_id = ivory_catalog_id(str(row.get("url") or ""))
-            if catalog_id not in by_id:
-                continue
-            extra = row.get("extra")
-            check = extra.get("ivory_eilat_check") if isinstance(extra, dict) else None
-            if isinstance(check, dict) and (check.get("outcome") in {"redirect_unverified", "request_failed"}
-                                           or ivory_requested_id(row) != catalog_id):
-                continue
             stamp = _stamp(row)
             if not (now - DETAIL_MAX_AGE <= stamp <= now):
+                continue
+            # Count the requested ID before verifying the destination. Even
+            # a failed request is an attempt, never a price or an absence.
+            if attempted_ids is not None and scrape_night(stamp) == scrape_night(now):
+                extra = row.get("extra")
+                if isinstance(extra, dict) and isinstance(extra.get("ivory_eilat_check"), dict):
+                    requested = ivory_requested_id(row)
+                    if requested and requested in by_id:
+                        attempted_ids.add(requested)
+            catalog_id = ivory_detail_page_id(row)
+            if not catalog_id or catalog_id not in by_id:
                 continue
             if catalog_id not in newest or stamp >= _stamp(newest[catalog_id]):
                 newest[catalog_id] = row

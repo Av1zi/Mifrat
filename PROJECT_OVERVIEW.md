@@ -51,7 +51,7 @@ specs mark a listing complete. `scraper.run_cloud_detail` isolates vendors:
 on a first block, stop that vendor, skip images and retain captured specs before
 reporting failure. Home detail follows the same source rules; KSP detail exists
 but is paused. [Source status](README.md#pipeline-and-current-source-status)
-explains Ivory's bounded product-page price refresh and TMS's regional pass.
+explains Ivory's nightly price check for every builder listing and TMS's regional pass.
 
 ## 6. Normalize and match
 
