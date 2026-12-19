@@ -1983,7 +1983,7 @@
 "1pc:216076":"model:motherboard:eagle-wifi7-z890-atx",
 "1pc:216077":"model:motherboard:gaming-h810m-wifi6-microatx-2",
 "1pc:216081":"model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-grey",
-"1pc:216125":"model:case:2-pop-vision-black-2",
+"1pc:216125":"model:case:03-2-c-fd-pop-pov2a-vision-black",
 "1pc:216131":"model:cpu:250kfplus-tray",
 "1pc:216173":"model:memory:6000-beast-cl36-fury-16gb-x1-6000mhz-cl36-white",
 "1pc:216208":"model:storage:db35-400gb-ide-35",
@@ -2035,7 +2035,7 @@
 "1pc:216267":"mpn:storage:hdwr51gxzsta",
 "1pc:216268":"model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35",
 "1pc:216270":"model:storage:x300-8000gb-sata-35",
-"1pc:216272":"model:storage:purple-wd-8000gb-sata-35-5640",
+"1pc:216272":"model:storage:purple-wd-8000gb-sata-35",
 "1pc:216273":"model:storage:purple-wd-18000gb-sata-35",
 "1pc:216274":"model:storage:purple-wd-10000gb-sata-35",
 "1pc:216275":"model:storage:24-7-ironwolf-nas-28000gb-sata-35",
@@ -3507,7 +3507,7 @@
 "ivory:166222":"model:case:u660-black",
 "ivory:166225":"model:case:s342-black",
 "ivory:166261":"model:storage:wd20earz-2000gb-sata",
-"ivory:166264":"model:storage:purple-wd-8000gb-sata-35-5640",
+"ivory:166264":"model:storage:purple-wd-8000gb-sata-35",
 "ivory:166270":"model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
 "ivory:166447":"mpn:storage:aleg8001000gcs",
 "ivory:166486":"model:gpu:2gd5-brk-gt730-sl-2gb",
@@ -8186,7 +8186,7 @@
 "tms:CMK32GX5M2B6400C32":"model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
 "tms:CMK32GX5M2B6400Z30":"mpn:memory:cmk32gx5m2b6400z30",
 "tms:CMK32GX5M2E6000C36-B":"mpn:memory:cmk32gx5m2e6000c36b",
-"tms:CMK32GX5M2E6000C36W":"model:memory:0-2x16gb-3-6000-cl36-vengeance-xmp-32gb-x2-6000mhz-cl36-white",
+"tms:CMK32GX5M2E6000C36W":"model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
 "tms:CMK48GX5M2B5600C40":"model:memory:24x2-5600-cl40-ram-vengeance-48gb-x2-5600mhz-cl40-black",
 "tms:CMK48GX5M2B6000C30W":"model:memory:0-2x24gb-3-6000-cl30-vengeance-xmp-48gb-x2-6000mhz-cl30-white",
 "tms:CMK48GX5M2B6400C36":"model:memory:0-2x24gb-3-6400-cl36-vengeance-xmp-48gb-x2-6400mhz-cl36-black",
@@ -8558,7 +8558,7 @@
 "tms:FD-C-POS1X-01":"model:case:01-c-fd-pop-pos1x-silent-xl-black",
 "tms:FD-C-POV2A-01":"mpn:case:fdcpov2a01",
 "tms:FD-C-POV2A-02":"model:case:2-pop-vision-black",
-"tms:FD-C-POV2A-03":"model:case:2-pop-vision-black-2",
+"tms:FD-C-POV2A-03":"model:case:03-2-c-fd-pop-pov2a-vision-black",
 "tms:FD-C-RID1N-01":"model:case:black-ridge-black",
 "tms:FD-C-RID1N-11":"model:case:black-ridge-black-sff",
 "tms:FD-C-RID1N-12":"model:case:0-4-mitx-ridge-white",
@@ -9781,7 +9781,7 @@
 "tms:WD8005FFBX":"model:storage:24-7-nas-red-wd-8000gb-sata-35",
 "tms:WD8005FRYZ":"model:storage:256mb-3-5-7200-8tb-enterprise-gold-hdd-sata3-wd-8000gb-sata-35",
 "tms:WD80EAAZ":"model:storage:blue-wd-8000gb-sata-35",
-"tms:WD85PURZ":"model:storage:purple-wd-8000gb-sata-35-5640",
+"tms:WD85PURZ":"model:storage:purple-wd-8000gb-sata-35",
 "tms:WDS200T4B0E-00CNZ0":"model:storage:0-sn5000-wd-2000gb-pcie4-m22280",
 "tms:WDS200T4G0E-00CPS0":"manual:storage:1pc-222482-tms-wds200t4g0e-00cps0",
 "tms:WDS200T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2",
@@ -12876,6 +12876,10 @@
 "Fractal Design North Light",
 "case"
 ],
+"model:case:03-2-c-fd-pop-pov2a-vision-black":[
+"Fractal Design POP Vision FD-C-POV2A-03 White",
+"case"
+],
 "model:case:03-c-fd-nor1c-north-white":[
 "Fractal Design North Chalk White",
 "case"
@@ -13134,10 +13138,6 @@
 ],
 "model:case:2-pop-vision-black":[
 "Fractal Design C POV2A 02 POP Black",
-"case"
-],
-"model:case:2-pop-vision-black-2":[
-"Fractal Design POP Vision FD-C-POV2A-03 White",
 "case"
 ],
 "model:case:205-lancool-white":[
@@ -20277,7 +20277,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb":[
-"Gigabyte Radeon RX 9070 16GB (R9070GAMINGOC16GD)",
+"Gigabyte Radeon RX 9070 16GB",
 "gpu"
 ],
 "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb":[
@@ -21424,6 +21424,10 @@
 "Gigabyte GeForce RTX 5080 16GB",
 "gpu"
 ],
+"model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white":[
+"Corsair 32GB DDR5 (2x16GB) 6000MHz CL36",
+"memory"
+],
 "model:memory:0-1-3-5600-bulk-cl36-stick-vengeance-xmp-32gb-x1-5600mhz-cl36-black":[
 "Corsair Vengeance 32GB DDR5 (1x32GB) 5600MHz CL36",
 "memory"
@@ -21570,10 +21574,6 @@
 ],
 "model:memory:0-2x16gb-3-6000-cl36-vengeance-xmp-32gb-x2-6000mhz-cl36-rgb-black":[
 "Corsair Vengeance ARGB 32GB DDR5 (2x16GB) 6000MHz CL36 (CMH32GX5M2E6000C36)",
-"memory"
-],
-"model:memory:0-2x16gb-3-6000-cl36-vengeance-xmp-32gb-x2-6000mhz-cl36-white":[
-"Corsair Vengeance 32GB DDR5 (2x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black":[
@@ -23945,7 +23945,7 @@
 "motherboard"
 ],
 "model:motherboard:1851-7-aorus-atx-ddr5-dp-elite-lga-thunderbolt-wifi-z890-atx":[
-"Gigabyte Z890 Aorus Elite WIFI7",
+"Gigabyte Z890 Aorus Elite LGA DP WIFI7",
 "motherboard"
 ],
 "model:motherboard:1851-7-aorus-b860-elite-ice-lga-wifi-atx":[
@@ -29657,10 +29657,6 @@
 "storage"
 ],
 "model:storage:purple-wd-8000gb-sata-35":[
-"WD 256MB Purple PRO 8TB 3.5\" Hdd",
-"storage"
-],
-"model:storage:purple-wd-8000gb-sata-35-5640":[
 "WD 8TB 256MB 5640 3.5 SATA3 Purple HDD",
 "storage"
 ],

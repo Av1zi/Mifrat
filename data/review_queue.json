@@ -2333,49 +2333,6 @@
     "manufacturer_pn": []
   },
   {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:2-pop-vision-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:FD-C-POV2A-02",
-        "vendor": "tms",
-        "vendor_sku": "FD-C-POV2A-02",
-        "title": "מארז מחשב Fractal Design Pop 2 Vision Black RGB",
-        "price": 549
-      }
-    ],
-    "model_code": "2-pop-vision",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:2-pop-vision-black-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:216125",
-        "vendor": "1pc",
-        "vendor_sku": "FD-C-POV2A-03",
-        "title": "מארז מחשב Fractal Design Pop 2 Vision FD-C-POV2A-03",
-        "price": 541
-      },
-      {
-        "listing_key": "tms:FD-C-POV2A-03",
-        "vendor": "tms",
-        "vendor_sku": "FD-C-POV2A-03",
-        "title": "Fractal Design Pop 2 Vision White RGB",
-        "price": 549
-      }
-    ],
-    "model_code": "2-pop-vision",
-    "manufacturer_pn": [
-      "FDCPOV2A03"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "case",
     "product_id": "model:case:21-3l-b4-case-compact-mesh-white",
@@ -2792,7 +2749,7 @@
         "vendor": "tms",
         "vendor_sku": "P7S",
         "title": "מארז מחשב Antec P7S",
-        "price": 267
+        "price": 281
       }
     ],
     "model_code": "4x120mm-fans-mid-p7-pwm-s-tower-tower"
@@ -8137,32 +8094,6 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-elite-wifi7-z890-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:216074",
-        "vendor": "1pc",
-        "vendor_sku": "GZ890AORUSELITEWIFI7P",
-        "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 PLUS",
-        "price": 1396
-      },
-      {
-        "listing_key": "tms:GZ890AORUSELITEWIFI7P",
-        "vendor": "tms",
-        "vendor_sku": "GZ890AORUSELITEWIFI7P",
-        "title": "Gigabyte Z890 AORUS ELITE WiFi7 PLUS",
-        "price": 1355
-      }
-    ],
-    "model_code": "aorus-elite-wifi7-z890",
-    "manufacturer_pn": [
-      "GZ890AORUSELITEWIFI7P"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
     "product_id": "model:motherboard:b550m-k-prime-microatx",
     "vendor": "",
     "offers": [
@@ -9367,7 +9298,7 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP8T0CW",
         "title": "Samsung 9100 PRO 8TB SSD PCIe 5.0 NVMe M.2 with Heatsink",
-        "price": 10901
+        "price": 10318
       }
     ],
     "model_code": "0-5-9100-pro",
@@ -9831,7 +9762,7 @@
         "vendor": "tms",
         "vendor_sku": "CX300ARGB-W",
         "title": "מארז מחשב Antec CX300 ARGB White",
-        "price": 247
+        "price": 251
       },
       {
         "listing_key": "yahav:9573",
@@ -11113,37 +11044,6 @@
       }
     ],
     "model_code": "9950x3d2",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:10105f",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C10105FB",
-        "vendor": "tms",
-        "vendor_sku": "C10105FB",
-        "title": "Intel Core i3 10105F / 1200 Box",
-        "price": 206
-      },
-      {
-        "listing_key": "tms:C10105FT",
-        "vendor": "tms",
-        "vendor_sku": "C10105FT",
-        "title": "Intel Core i3 10105F / 1200 Tray",
-        "price": 206
-      }
-    ],
-    "model_code": "10105f",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -12854,32 +12754,6 @@
     "packaging_basis": {
       "1pc:121973": "default"
     }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:1851-7-aorus-atx-ddr5-dp-elite-lga-thunderbolt-wifi-z890-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:GZ890AORUSELITEWIFI7",
-        "vendor": "tms",
-        "vendor_sku": "GZ890AORUSELITEWIFI7",
-        "title": "Gigabyte Z890 AORUS ELITE WiFi7",
-        "price": 1211
-      },
-      {
-        "listing_key": "yahav:10144",
-        "vendor": "yahav",
-        "vendor_sku": "Z890-AORUS-ELITE-WIFI7",
-        "title": "לוח אם חברת Gigabyte דגם Z890 AORUS ELITE WIFI 7 LGA 1851 DDR5 DP Thunderbolt ATX",
-        "price": 1110
-      }
-    ],
-    "model_code": "1851-7-aorus-atx-ddr5-dp-elite-lga-thunderbolt-wifi-z890",
-    "manufacturer_pn": [
-      "GZ890AORUSELITEWIFI7"
-    ]
   },
   {
     "kind": "variant_conflict",
@@ -15310,39 +15184,6 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:aorus-elite-ice-wifi7-z890",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:172013",
-        "vendor": "1pc",
-        "vendor_sku": "GZ890AORUSELITEWF7ICE",
-        "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 ICE",
-        "price": 1210
-      },
-      {
-        "listing_key": "tms:GZ890AORUSELITEWF7ICE",
-        "vendor": "tms",
-        "vendor_sku": "GZ890AORUSELITEWF7ICE",
-        "title": "Gigabyte Z890 AORUS ELITE WiFi7 ICE",
-        "price": 1301
-      },
-      {
-        "listing_key": "yahav:10326",
-        "vendor": "yahav",
-        "vendor_sku": "Z890-AORUS-ELITE-WIFI7-ICE",
-        "title": "לוח אם חברת Gigabyte דגם Z890 AORUS ELITE Wi-Fi 7 ICE LGA 1851 DDR5 2xThunderbolt ATX",
-        "price": 1105
-      }
-    ],
-    "model_code": "1851-2xthunderbolt-7-aorus-atx-ddr5-elite-fi-ice-lga-wi-z890",
-    "manufacturer_pn": [
-      "GZ890AORUSELITEWF7ICE"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
     "product_id": "model:motherboard:am5-b650e-gaming-max-wifi-atx",
     "vendor": "",
     "offers": [
@@ -15751,6 +15592,65 @@
     "model_code": "0-1xhdmi-2xusb-4-7-aorus-atx-ddr5-elite-wifi-x870e",
     "manufacturer_pn": [
       "GX870EAORUSELITEWIFI7"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-elite-ice-wifi7-z890",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:172013",
+        "vendor": "1pc",
+        "vendor_sku": "GZ890AORUSELITEWF7ICE",
+        "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 ICE",
+        "price": 1210
+      },
+      {
+        "listing_key": "tms:GZ890AORUSELITEWF7ICE",
+        "vendor": "tms",
+        "vendor_sku": "GZ890AORUSELITEWF7ICE",
+        "title": "Gigabyte Z890 AORUS ELITE WiFi7 ICE",
+        "price": 1301
+      },
+      {
+        "listing_key": "yahav:10326",
+        "vendor": "yahav",
+        "vendor_sku": "Z890-AORUS-ELITE-WIFI7-ICE",
+        "title": "לוח אם חברת Gigabyte דגם Z890 AORUS ELITE Wi-Fi 7 ICE LGA 1851 DDR5 2xThunderbolt ATX",
+        "price": 1105
+      }
+    ],
+    "model_code": "1851-2xthunderbolt-7-aorus-atx-ddr5-elite-fi-ice-lga-wi-z890",
+    "manufacturer_pn": [
+      "GZ890AORUSELITEWF7ICE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:aorus-elite-wifi7-z890-atx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:216074",
+        "vendor": "1pc",
+        "vendor_sku": "GZ890AORUSELITEWIFI7P",
+        "title": "לוח אם Gigabyte Z890 AORUS ELITE WiFi7 PLUS",
+        "price": 1396
+      },
+      {
+        "listing_key": "tms:GZ890AORUSELITEWIFI7P",
+        "vendor": "tms",
+        "vendor_sku": "GZ890AORUSELITEWIFI7P",
+        "title": "Gigabyte Z890 AORUS ELITE WiFi7 PLUS",
+        "price": 1355
+      }
+    ],
+    "model_code": "aorus-elite-wifi7-z890",
+    "manufacturer_pn": [
+      "GZ890AORUSELITEWIFI7P"
     ]
   },
   {
