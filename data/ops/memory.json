@@ -979,7 +979,7 @@
 "1pc:179731":"model:motherboard:b860-g-gaming-rog-strix-wifi-microatx",
 "1pc:179732":"model:motherboard:b860-f-gaming-rog-strix-wifi-atx",
 "1pc:179733":"model:motherboard:b850m-gaming-tuf-wifi-microatx",
-"1pc:179735":"mpn:motherboard:90mb1k30m0eay0",
+"1pc:179735":"model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx",
 "1pc:179736":"model:motherboard:a-b850-gaming-rog-strix-wifi-atx",
 "1pc:179737":"model:motherboard:b850-f-gaming-rog-strix-wifi-atx",
 "1pc:179738":"model:motherboard:b850-e-gaming-rog-strix-wifi-atx",
@@ -1614,7 +1614,7 @@
 "1pc:207728":"model:psu:1-5-ice-pg5-ud1000gm-v2-1000w",
 "1pc:207729":"model:psu:1-1-120mm-3-5-80-850w-aorus-atx-elite-full-ice-modular-p850w-pcie-platinum-plus-support-white-850w-full-white",
 "1pc:207734":"model:case:c102-c102g-gb-black",
-"1pc:207738":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
+"1pc:207738":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
 "1pc:207742":"model:cpu:ryzen78700f-tray",
 "1pc:207773":"model:motherboard:gaming-h-rog-strix-wifi-z890-atx",
 "1pc:207774":"model:motherboard:b850-btf-gaming-tuf-w-wifi-atx",
@@ -1901,6 +1901,7 @@
 "1pc:214404":"model:psu:a750bn-iii-mag-pcie5-750w",
 "1pc:214406":"mpn:case:4711377365758",
 "1pc:214643":"model:case:aura-elite-gc107-black",
+"1pc:214712":"model:case:ax1000-lite-black",
 "1pc:214713":"model:case:cx-mirror-white-white",
 "1pc:214747":"model:case:v100r-vector-black",
 "1pc:214748":"model:case:v100-vector-black",
@@ -6614,7 +6615,7 @@
 "plonter:MZ-VAP2T0CW":"model:storage:0-5-9100-pro-2000gb-m2pcie-m22280",
 "plonter:MZ-VAP4T0BW":"model:storage:0-5-9100-pro-4000gb-m22280-m22280",
 "plonter:MZ-VAP4T0CW":"model:storage:0-5-9100-pro-4000gb-usb-m22280",
-"plonter:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
+"plonter:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
 "plonter:MZ01-CE1":"mpn:motherboard:mz01ce1",
 "plonter:MZ31-AR0":"mpn:motherboard:mz31ar0",
 "plonter:MZ73-LM0":"mpn:motherboard:mz73lm0",
@@ -9198,7 +9199,7 @@
 "tms:MZ-VAP2T0CW":"model:storage:0-5-9100-pro-2000gb-m2pcie-m22280",
 "tms:MZ-VAP4T0BW":"model:storage:0-5-9100-pro-4000gb-m22280-m22280",
 "tms:MZ-VAP4T0CW":"model:storage:0-5-9100-pro-4000gb-usb-m22280",
-"tms:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
+"tms:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
 "tms:MZ-VAP8T0CW":"model:storage:0-5-9100-pro-8000gb-pciecard-m22280",
 "tms:MZ1LB1T9HALS-00007":"mpn:storage:mz1lb1t9hals00007",
 "tms:MZ7L37T6HBLA-00A07":"model:storage:enterprise-pm893-sed-8000gb-sata-25",
@@ -10209,7 +10210,7 @@
 "yahav:11266":"model:gpu:16gb-1xhdmi-3x-3xdp-5070ti-fan-gddr7-oc-rtx-triple-ventus-16gb",
 "yahav:11268":"mpn:gpu:4711377301541",
 "yahav:11270":"storage:msi:spatium-s270-480gb",
-"yahav:11276":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
+"yahav:11276":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
 "yahav:11279":"model:case_fan:1500rpm-23-2dba-47-4pin-6cfm-argb-halo-pwm-s-s12w-tl-120mm-rgb",
 "yahav:11289":"model:motherboard:b650m-s2h-microatx",
 "yahav:11291":"model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb",
@@ -28272,7 +28273,7 @@
 "Samsung PRO 4TB NVMe Gen5 M.2",
 "storage"
 ],
-"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280":[
+"model:storage:0-5-9100-pro-8000gb-nvme-m22280":[
 "Samsung SSD 8TB 9100 PRO PCIe 5.0 NVMe M.2",
 "storage"
 ],
@@ -35122,10 +35123,6 @@
 ],
 "mpn:motherboard:90mb1ic0m0eay1":[
 "ASUS ROG Strix Z890-I Gaming WiFi",
-"motherboard"
-],
-"mpn:motherboard:90mb1k30m0eay0":[
-"ASUS ROG Strix B850-I Gaming WIFI7",
 "motherboard"
 ],
 "mpn:motherboard:90mb1lc0m0eayc":[

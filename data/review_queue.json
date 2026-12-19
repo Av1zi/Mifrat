@@ -3662,6 +3662,29 @@
   {
     "kind": "identity_merge",
     "category": "case",
+    "product_id": "model:case:ax1000-lite-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:AX1000ARGBLILE",
+        "vendor": "tms",
+        "vendor_sku": "AX1000ARGBLILE",
+        "title": "מארז מחשב Antec AX1000 ARGB Lite",
+        "price": 247
+      },
+      {
+        "listing_key": "1pc:214712",
+        "vendor": "1pc",
+        "vendor_sku": "214712",
+        "title": "מארז מחשב Antec AX1000 ARGB Lite בצבע שחור",
+        "price": 267
+      }
+    ],
+    "model_code": "ax1000-lite"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case",
     "product_id": "model:case:ax67-black",
     "vendor": "",
     "offers": [
@@ -9257,9 +9280,16 @@
   {
     "kind": "variant_conflict",
     "category": "storage",
-    "product_id": "model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
+    "product_id": "model:storage:0-5-9100-pro-8000gb-nvme-m22280",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:207738",
+        "vendor": "1pc",
+        "vendor_sku": "MZ-VAP8T0BW",
+        "title": "כונן SSD Samsung 8TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP8T0BW",
+        "price": 9885
+      },
       {
         "listing_key": "tms:MZ-VAP8T0BW",
         "vendor": "tms",
@@ -9291,7 +9321,7 @@
         "vendor": "1pc",
         "vendor_sku": "MZ-VAP8T0CW",
         "title": "כונן SSD Samsung 9100 PRO 8TB PCIe 5.0 M.2 עם heatsink דגם MZ-VAP8T0CW",
-        "price": 11523
+        "price": 10907
       },
       {
         "listing_key": "tms:MZ-VAP8T0CW",
@@ -9434,13 +9464,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:216234",
-        "vendor": "1pc",
-        "vendor_sku": "ST12000VN0008",
-        "title": "כונן קשיח פנימי Seagate 12TB SATA III 7200RPM",
-        "price": 2526
-      },
-      {
         "listing_key": "ivory:159754",
         "vendor": "ivory",
         "vendor_sku": "ST12000VN0008",
@@ -9575,7 +9598,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1032
+        "price": 1020
       },
       {
         "listing_key": "tms:49353",
@@ -9624,7 +9647,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2495
+        "price": 2466
       },
       {
         "listing_key": "tms:CT4000T705SSD5",

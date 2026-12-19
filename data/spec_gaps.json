@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:34:13.102022+00:00",
+  "generated_at": "2026-12-19T23:45:54.523309+00:00",
   "gaps": [
     {
       "category": "case",
@@ -24,7 +24,7 @@
     {
       "category": "motherboard",
       "label": "סוג האחסון",
-      "count": 64,
+      "count": 63,
       "products": [
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b850m-prime-wifi-microatx",
@@ -1243,16 +1243,6 @@
     },
     {
       "category": "motherboard",
-      "label": "חיבור USB קדמי",
-      "count": 9,
-      "products": [
-        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
-        "model:motherboard:apex-maximus-rog-z890-atx",
-        "model:motherboard:ax-eagle-z790-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "קירור",
       "count": 9,
       "products": [
@@ -1449,6 +1439,16 @@
         "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
         "model:motherboard:a-b550m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חיבור USB קדמי",
+      "count": 8,
+      "products": [
+        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
+        "model:motherboard:apex-maximus-rog-z890-atx",
+        "model:motherboard:ax-eagle-z790-atx"
       ]
     },
     {
