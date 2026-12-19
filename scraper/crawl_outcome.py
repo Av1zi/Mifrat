@@ -51,6 +51,10 @@ class StopOnBlockMiddleware:
             spider = self.crawler.spider
             # Persist before wrapper cleanup, including on a later timeout.
             mark_blocked(spider)
+            # Distinguish an explicit challenge from an unexplained denial
+            # without logging response headers, cookies or body contents.
+            spider.crawler.stats.set_value("crawl/block_status", response.status)
+            spider.crawler.stats.set_value("crawl/block_challenge", is_challenge(response))
             spider.logger.error("[crawl] blocked HTTP %s; stopping all requests", response.status)
             # close_spider returns a Deferred; do not await shutdown from inside
             # the request it must drain (that would deadlock). The flag above

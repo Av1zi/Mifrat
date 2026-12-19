@@ -175,7 +175,8 @@ def main() -> int:
             os.chdir(old_cwd)
     # Real Scrapy engine with an in-memory downloader. Exercises shutdown,
     # robots middleware and feed preservation; never opens a vendor socket.
-    engine_cases = ("robots", "catalog", "rate_limit", "challenge", "detail", "success")
+    engine_cases = ("robots", "catalog", "rate_limit", "challenge", "detail", "success",
+                    "yahav_denied")
     for case in engine_cases:
         result = subprocess.run([sys.executable, str(Path(__file__)), "--engine", case],
                                 cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
@@ -197,6 +198,7 @@ if __name__ == "__main__":
         from scrapy.utils.project import get_project_settings
         from twisted.internet.defer import succeed
         from scraper import run_spider, run_ksp_detail
+        from scraper.spiders.yahav import BUILD_INIT_URL, YahavSpider
         import scraper.spiders.ksp_detail as detail_module
         case = sys.argv[2]
         requests = []
@@ -235,7 +237,7 @@ if __name__ == "__main__":
                                             encoding="utf-8", request=request,
                                             headers={"cf-mitigated": "challenge"} if case == "challenge" and not is_robots else {}))
 
-        cls = KspDetailSpider if case == "detail" else KspSpider
+        cls = {"detail": KspDetailSpider, "yahav_denied": YahavSpider}.get(case, KspSpider)
         settings = {**(cls.custom_settings or {}), "DOWNLOAD_HANDLERS": {
             "http": "__main__.FakeHandler", "https": "__main__.FakeHandler"},
             "DOWNLOAD_DELAY": 0, "AUTOTHROTTLE_ENABLED": False,
@@ -246,7 +248,11 @@ if __name__ == "__main__":
         class FixtureListing(KspSpider):
             custom_settings = settings
 
-        fixture_spider = FixtureDetail if case == "detail" else FixtureListing
+        class FixtureYahav(YahavSpider):
+            custom_settings = {**settings, "ROBOTSTXT_OBEY": False, "RETRY_ENABLED": True}
+
+        fixture_spider = {"detail": FixtureDetail, "yahav_denied": FixtureYahav}.get(
+            case, FixtureListing)
 
         class FixtureProcess(CrawlerProcess):
             def create_crawler(self, spider):
@@ -271,10 +277,11 @@ if __name__ == "__main__":
                 run_spider.CrawlerProcess = FixtureProcess
                 run_spider.DATA_DIR = temp
                 os.environ["MIFRAT_NIGHT"] = "2026-11-18"
-                final = temp / "raw/2026-11-18/ksp.jsonl"
+                vendor = "yahav" if case == "yahav_denied" else "ksp"
+                final = temp / f"raw/2026-11-18/{vendor}.jsonl"
                 final.parent.mkdir(parents=True)
                 final.write_text('{"existing": true}\n')
-                sys.argv = ["run_spider.py", "ksp"]
+                sys.argv = ["run_spider.py", vendor]
                 try:
                     with patch("scraper.ksp_schedule.ready", return_value=True):
                         run_spider.main()
@@ -288,9 +295,14 @@ if __name__ == "__main__":
             expected_outcome = "ok" if case == "success" else "blocked"
             expected_code = 0 if case == "success" else 3
             assert code == expected_code, f"exit was {code}, expected {expected_code}"
-            assert json.loads((temp / "result.json").read_text())["outcome"] == expected_outcome
-            assert (temp / "paused").exists() == (case != "success")
-            expected = 14 if case == "success" else (3 if case == "detail" else (1 if case == "robots" else 2))
+            result = json.loads((temp / "result.json").read_text())
+            assert result["outcome"] == expected_outcome
+            assert (temp / "paused").exists() == (case not in {"success", "yahav_denied"})
+            if case == "yahav_denied":
+                assert requests == [BUILD_INIT_URL]
+                assert result["block_status"] == 403 and result["block_challenge"] == 0
+                assert result["http_posts"] == 1 and result["completed_sections"] == 0
+            expected = {"success": 14, "detail": 3, "robots": 1, "yahav_denied": 1}.get(case, 2)
             assert len(requests) == expected, f"made {len(requests)} downloads, expected {expected}"
             print(f"engine {case} passed: {len(requests)} in-memory responses, no vendor traffic")
             os.chdir(ROOT)

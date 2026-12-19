@@ -134,6 +134,11 @@ def main():
         })
         if spider_name == "onepc":
             metrics["run_id"] = os.environ.get("MIFRAT_ONEPC_RUN_ID", "")
+        if spider_name == "yahav" and result == "blocked":
+            status = stats.get("crawl/block_status")
+            if status is not None:
+                metrics["block_status"] = status
+                metrics["block_challenge"] = int(stats["crawl/block_challenge"])
     if result in ("blocked", "failed", "partial"):
         if (spider_name in {"tms", "tms_eilat"} and metrics.get("run_id") and items
                 and part_path.is_file() and part_path.stat().st_size):

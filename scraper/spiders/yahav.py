@@ -10,8 +10,8 @@ rendered from the store's own build-a-PC backend. Probing the real
 browser (Postman-style replay of the XHRs on /build and /category/15)
 surfaced two endpoints:
 
-  POST https://www.yahavpc.co.il/api/BuildInit      body {}
-  POST https://www.yahavpc.co.il/api/BuildSearch    body {"Categories":[15]}
+  POST https://yahavpc.co.il/api/BuildInit      body {}
+  POST https://yahavpc.co.il/api/BuildSearch    body {"Categories":[15]}
 
 BuildInit answers with the builder's slot list — each slot is a
 human name plus the store's category ids:
@@ -200,8 +200,8 @@ class YahavSpider(scrapy.Spider):
             "Accept-Language": "he-IL,he;q=0.9",
             "X-Requested-With": "XMLHttpRequest",
             "Content-Type": "application/json",
-            "Origin": "https://yahavpc.co.il",
-            "Referer": "https://yahavpc.co.il/build",
+            "Origin": SITE_BASE,
+            "Referer": f"{SITE_BASE}/build",
         }
 
     def _post(self, url, payload, callback, meta=None):
@@ -212,7 +212,9 @@ class YahavSpider(scrapy.Spider):
             headers=self._base_headers(),
             callback=callback,
             errback=self.handle_error,
-            meta=meta or {},
+            # A 301 can turn a builder POST into a GET. Report the redirect
+            # as a failed section instead of following it with a lost body.
+            meta={**(meta or {}), "dont_redirect": True},
             dont_filter=True,
         )
 

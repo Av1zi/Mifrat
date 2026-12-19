@@ -69,6 +69,14 @@ class FixtureDownloader:
                     selected["products"] = []
             body = {"Build": {"categories": categories}}
         elif request.url == yahav.BUILD_INIT_URL:
+            if case == "challenge":
+                return TextResponse(request.url, status=403, request=request,
+                                    headers={"cf-mitigated": "challenge"})
+            if case == "redirect":
+                return TextResponse(request.url, status=301, request=request,
+                                    headers={"Location": "/changed-builder"})
+            if case == "blocked":
+                status = 403
             slots = list(YAHAV_SLOTS.items())
             if case == "missing-slot":
                 slots.pop()
@@ -108,6 +116,17 @@ class FixtureDownloader:
 
 
 class ListingCrawlTests(unittest.TestCase):
+    def test_yahav_builder_posts(self):
+        spider = yahav.YahavSpider()
+        spider._slot_order = list(yahav.SCOPED_SLOTS)
+        for request, endpoint in ((next(spider.start_requests()), "BuildInit"),
+                                  (spider._slot_request(0), "BuildSearch")):
+            self.assertEqual(request.method, "POST")
+            self.assertEqual(request.url, "https://yahavpc.co.il/api/" + endpoint)
+            self.assertEqual(request.headers["Origin"], b"https://yahavpc.co.il")
+            self.assertEqual(request.headers["Referer"], b"https://yahavpc.co.il/build")
+            self.assertTrue(request.meta.get("dont_redirect"))
+
     def test_missing_price_diagnostics(self):
         fixture = Path(__file__).resolve().parents[1] / "scraper/fixtures/eilat/tms_missing_prices.html"
         response = HtmlResponse("https://tms.co.il/fixture", body=fixture.read_bytes(), encoding="utf8")
@@ -160,6 +179,9 @@ class ListingCrawlTests(unittest.TestCase):
             (ivory.IvorySpider, "list-target", 1, 2, "partial"),
             (ivory.IvorySpider, "empty-target", 1, 2, "ok"),
             (yahav.YahavSpider, "complete", 1, 3, "ok"),
+            (yahav.YahavSpider, "blocked", 0, 1, "blocked"),
+            (yahav.YahavSpider, "challenge", 0, 1, "blocked"),
+            (yahav.YahavSpider, "redirect", 0, 1, "partial"),
             (yahav.YahavSpider, "missing-slot", 1, 2, "partial"),
             (yahav.YahavSpider, "bad-slot", 1, 3, "partial"),
             (onepc.OnePcSpider, "complete", 3, 3, "ok"),
@@ -204,6 +226,11 @@ class ListingCrawlTests(unittest.TestCase):
                 if case != "blocked":
                     self.assertEqual(stats.get("downloader/request_count"), requests)
                 self.assertEqual(outcome(stats, len(listings)), result)
+                if result == "blocked" and crawler.spider.name == "yahav":
+                    self.assertEqual(stats.get("downloader/request_count"), 1)
+                    self.assertEqual(stats.get("crawl/completed_sections"), 0)
+                    self.assertEqual(stats.get("crawl/block_status"), 403)
+                    self.assertEqual(stats.get("crawl/block_challenge"), case == "challenge")
                 if case == "complete" and crawler.spider.name == "onepc":
                     fan = next(i for i in listings if i["category_guess"] == "case_fans")
                     self.assertEqual(fan["price_ils"], 500)
