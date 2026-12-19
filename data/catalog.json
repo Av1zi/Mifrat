@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:44:28.708281+00:00",
+  "generated_at": "2026-12-19T01:32:06.259021+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -151511,13 +151511,13 @@
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "223865",
+      "vendor_sku": "GP-UD1000GM PG5 ICE",
       "url": "https://1pc.co.il/web/product/223865",
       "title_raw": "ספק כוח Gigabyte UD1000GM PG5 V2 ICE (GP-UD1000GM PG5 ICE), לבן",
       "price_ils": 539,
       "in_stock": true,
       "category_guess": "psu",
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031502-d72bed.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/ea9c1112a1291e0c3fb160ac90a3357caf6c758d16ef1fefa12ac959aa4358ec.webp",
       "scraped_at": "2026-12-19T00:21:30.763046+00:00",
       "last_seen": "2026-12-19",
       "seen_day": "2026-12-19",
@@ -151525,9 +151525,9 @@
       "listing_key": "1pc:223865",
       "price_ils_raw": 539,
       "category_normalized": "psu",
-      "match_text": "223865 Gigabyte UD1000GM PG5 V2 ICE (GP-UD1000GM PG5 ICE)",
+      "match_text": "GP-UD1000GM PG5 ICE Gigabyte UD1000GM PG5 V2 ICE (GP-UD1000GM PG5 ICE)",
       "brand": "Gigabyte",
-      "mpn": null,
+      "mpn": "GP-UD1000GM PG5 ICE",
       "bundle_only": false,
       "new_pc_deal": false,
       "attributes": {
@@ -151536,9 +151536,52 @@
         "maker": "Gigabyte",
         "vendor_brand": "Gigabyte",
         "model": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
-        "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE"
+        "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
+        "part_numbers": "GP-UD1000GM PG5 ICE",
+        "part_number": "GP-UD1000GM PG5 ICE",
+        "mpn": "GP-UD1000GM PG5 ICE",
+        "wattage_w": 1000,
+        "wattage": "1000W",
+        "power_consumption": 1000,
+        "atx_version": "ATX 3.1",
+        "atx_standard": "ATX 3.1",
+        "pcie16_connectors": 1,
+        "pcie16pin": 1,
+        "12v_2x6": 1,
+        "pcie12_connectors": 1,
+        "12vhpwr": 1,
+        "sata_connectors": 8,
+        "sata_power_connectors": 8,
+        "color": "White",
+        "colour": "White"
       },
-      "product_id": "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2"
+      "vendor_meta": {
+        "detail_specs": {
+          "צבע": "לבן",
+          "הספק": "1000 W",
+          "כבלים": "מודולרי מלא",
+          "מידות": "150 x 140 x 86 mm",
+          "אישור יעילות": "80 PLUS Gold",
+          "מאוורר": "120 mm HYB",
+          "הגנה": "OVP / UVP / OPP / OCP / OTP / SCP",
+          "כניסת AC": "100-240 V / 50-60 Hz",
+          "מחברי כבלים": "1 x ATX 20+4-pin, 2 x EPS 4+4-pin, 4 x PCIe 6+2-pin, 1 x PCIe 12+4-pin, 3 x Peripheral 4-pin, 1 x Floppy 4-pin",
+          "חיבורי SATA": "8",
+          "תקנים": "ATX 3.1 / PCIe 5.1",
+          "12VHPWR": "1",
+          "WATT": "1000W",
+          "חיבורי MOLEX": "3",
+          "תקן PCIE": "PCIE 5.1",
+          "מק\"ט יצרן": "GP-UD1000GM PG5 ICE",
+          "גודל מאוורר בס\"מ": "12",
+          "חיבור לכרטיס מסך": "4X8 PIN",
+          "CPU 12V EPS": "2X4+4 PIN",
+          "תקן ATX": "ATX 3.1",
+          "נותן האחריות": "Morlevi",
+          "תקופת ותנאי האחריות": "חמש שנים"
+        }
+      },
+      "product_id": "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white"
     },
     {
       "vendor_id": "1pc",
@@ -1414781,9 +1414824,9 @@
       }
     },
     {
-      "product_id": "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2",
-      "canonical_name": "Gigabyte UD1000GM PG5 V2 ICE",
-      "description": "ספק כוח Gigabyte UD1000GM PG5 V2 ICE (GP-UD1000GM PG5 ICE), לבן",
+      "product_id": "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white",
+      "canonical_name": "Gigabyte UD1000GM PG5 V2 ICE 1000W White",
+      "description": null,
       "category": "psu",
       "brand": "Gigabyte",
       "model": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
@@ -1414794,14 +1414837,35 @@
         "vendor_brand": "Gigabyte",
         "model": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
         "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
-        "fanless": "No"
+        "part_numbers": "GP-UD1000GM PG5 ICE",
+        "part_number": "GP-UD1000GM PG5 ICE",
+        "mpn": "GP-UD1000GM PG5 ICE",
+        "type": "ATX",
+        "form_factor": "ATX",
+        "wattage_w": 1000,
+        "wattage": "1000W",
+        "power_consumption": 1000,
+        "fanless": "No",
+        "atx_version": "ATX 3.1",
+        "atx_standard": "ATX 3.1",
+        "atx4_connectors": 1,
+        "atx_24pin": 1,
+        "pcie16_connectors": 1,
+        "pcie16pin": 1,
+        "12v_2x6": 1,
+        "pcie12_connectors": 1,
+        "12vhpwr": 1,
+        "sata_connectors": 8,
+        "sata_power_connectors": 8,
+        "color": "White",
+        "colour": "White"
       },
       "matched_by": "identity",
       "vendor_count": 1,
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "223865",
+          "vendor_sku": "GP-UD1000GM PG5 ICE",
           "listing_key": "1pc:223865",
           "url": "https://1pc.co.il/web/product/223865",
           "price_ils": 539,
@@ -1414813,8 +1414877,8 @@
           "category_guess": "psu",
           "category_normalized": "psu",
           "brand": "Gigabyte",
-          "mpn": null,
-          "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031502-d72bed.webp",
+          "mpn": "GP-UD1000GM PG5 ICE",
+          "image_url": "https://1pc.co.il/media/catalog/v1/ea9c1112a1291e0c3fb160ac90a3357caf6c758d16ef1fefa12ac959aa4358ec.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "Gigabyte",
@@ -1414822,15 +1414886,32 @@
             "maker": "Gigabyte",
             "vendor_brand": "Gigabyte",
             "model": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
-            "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE"
+            "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
+            "part_numbers": "GP-UD1000GM PG5 ICE",
+            "part_number": "GP-UD1000GM PG5 ICE",
+            "mpn": "GP-UD1000GM PG5 ICE",
+            "wattage_w": 1000,
+            "wattage": "1000W",
+            "power_consumption": 1000,
+            "atx_version": "ATX 3.1",
+            "atx_standard": "ATX 3.1",
+            "pcie16_connectors": 1,
+            "pcie16pin": 1,
+            "12v_2x6": 1,
+            "pcie12_connectors": 1,
+            "12vhpwr": 1,
+            "sata_connectors": 8,
+            "sata_power_connectors": 8,
+            "color": "White",
+            "colour": "White"
           },
           "model_code": null
         }
       ],
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031502-d72bed.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/ea9c1112a1291e0c3fb160ac90a3357caf6c758d16ef1fefa12ac959aa4358ec.webp",
       "best_offer": {
         "vendor_id": "1pc",
-        "vendor_sku": "223865",
+        "vendor_sku": "GP-UD1000GM PG5 ICE",
         "listing_key": "1pc:223865",
         "url": "https://1pc.co.il/web/product/223865",
         "price_ils": 539,
@@ -1414842,8 +1414923,8 @@
         "category_guess": "psu",
         "category_normalized": "psu",
         "brand": "Gigabyte",
-        "mpn": null,
-        "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031502-d72bed.webp",
+        "mpn": "GP-UD1000GM PG5 ICE",
+        "image_url": "https://1pc.co.il/media/catalog/v1/ea9c1112a1291e0c3fb160ac90a3357caf6c758d16ef1fefa12ac959aa4358ec.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "Gigabyte",
@@ -1414851,36 +1414932,63 @@
           "maker": "Gigabyte",
           "vendor_brand": "Gigabyte",
           "model": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
-          "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE"
+          "model_name": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
+          "part_numbers": "GP-UD1000GM PG5 ICE",
+          "part_number": "GP-UD1000GM PG5 ICE",
+          "mpn": "GP-UD1000GM PG5 ICE",
+          "wattage_w": 1000,
+          "wattage": "1000W",
+          "power_consumption": 1000,
+          "atx_version": "ATX 3.1",
+          "atx_standard": "ATX 3.1",
+          "pcie16_connectors": 1,
+          "pcie16pin": 1,
+          "12v_2x6": 1,
+          "pcie12_connectors": 1,
+          "12vhpwr": 1,
+          "sata_connectors": 8,
+          "sata_power_connectors": 8,
+          "color": "White",
+          "colour": "White"
         },
         "model_code": null
       },
       "specs": {
         "manufacturer": "Gigabyte",
         "model": "UD1000GM PG5 V2 ICE GP-UD1000GM PG5 ICE",
-        "part_numbers": null,
-        "type": null,
-        "wattage_w": null,
+        "part_numbers": [
+          "GP-UD1000GM PG5 ICE"
+        ],
+        "type": "ATX",
+        "wattage_w": 1000,
         "series_wattage_range": null,
         "efficiency": null,
         "modular": null,
         "length_mm": null,
         "fan_size_mm": null,
         "fanless": false,
-        "atx_version": null,
-        "atx4_connectors": null,
+        "atx_version": "ATX 3.1",
+        "atx4_connectors": 1,
         "eps8_connectors": null,
-        "pcie16_connectors": null,
+        "pcie16_connectors": 1,
         "pcie8_connectors": null,
         "pcie62_connectors": null,
         "pcie6_connectors": null,
-        "sata_connectors": null,
+        "sata_connectors": 8,
         "molex4_connectors": null,
-        "color": null
+        "color": "White"
       },
       "spec_sources": {
+        "color": "vendor",
+        "wattage_w": "vendor",
+        "sata_connectors": "vendor",
+        "pcie16_connectors": "vendor",
+        "atx_version": "vendor",
         "model": "vendor",
+        "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "type": "derived:psu.no_small_form_marker",
+        "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
     },
@@ -1482832,6 +1482940,7 @@
     "model:cpu:12700f": "model:cpu:corei712700f",
     "model:cpu:14700kf-tray": "model:cpu:corei714700kf-tray",
     "model:cpu:14900k-tray": "model:cpu:corei914900k-tray",
+    "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2": "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white",
     "model:case_fan:9050108-co-ww-120mm-1-rgb-black": "model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black",
     "model:storage:0-4-990-1000gb-pciegen40-m22280": "model:storage:mz-v9v1t0bw-1000gb",
     "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
@@ -1510830,7 +1510939,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "84942faa82e05e6e6d2fbf299e84a2024b51ee6a",
+  "source_revision": "00dbeecbc04fae721ce8db01662218067b435ae9",
   "qa_open_product_fields": [
     [
       "model:aio:360-freezer-iii-liquid-pro-360mm-black",
@@ -1519134,9 +1519243,9 @@
       "wrong_brand_filter": 23
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 129,
+    "open_total": 128,
     "open_by_kind": {
-      "core_gap": 4,
+      "core_gap": 3,
       "duplicate_vendor": 5,
       "identity_merge": 1,
       "packaging_conflict": 14,
@@ -1519166,7 +1519275,7 @@
         "category": "psu",
         "field": "",
         "disposition": "open",
-        "count": 2
+        "count": 1
       },
       {
         "kind": "duplicate_vendor",
@@ -1522345,7 +1522454,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-19T00:26:35.043349+00:00",
+      "previous_generated_at": "2026-12-19T00:44:28.708281+00:00",
       "families": [
         {
           "category": "aio",
@@ -1523516,7 +1523625,7 @@
     "critical": [
       {
         "key": "core-compatibility",
-        "title": "4 products have a core compatibility gap",
+        "title": "3 products have a core compatibility gap",
         "detail": "Required compatibility facts are unknown. See the private QA workbench."
       }
     ]
