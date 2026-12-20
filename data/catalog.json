@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T23:45:54.523309+00:00",
+  "generated_at": "2026-12-20T00:00:47.564394+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1511485,7 +1511485,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "f63baadd91e2268d131c6c4024c2e558d5bce92c",
+  "source_revision": "becc79f9c2c274ff1dbf5f2f51255d7d6ab0ebe3",
   "qa_open_product_fields": [
     [
       "model:aio:360-freezer-iii-liquid-pro-360mm-black",
@@ -1523004,7 +1523004,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-19T23:34:13.102022+00:00",
+      "previous_generated_at": "2026-12-19T23:45:54.523309+00:00",
       "families": [
         {
           "category": "aio",
@@ -1523133,15 +1523133,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.65,
-            "new": 1.65,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.65,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523153,15 +1523153,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": 1,
-            "recurring": 2,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.94,
-            "new": 1.65,
-            "recurring": 3.29,
+            "new": 0.0,
+            "recurring": 4.94,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523796,34 +1523796,14 @@
             "new": 0,
             "recurring": 2,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.3,
             "new": 0.0,
             "recurring": 3.3,
             "reopened": 0.0,
-            "newly_unknown": 1.65
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "lighting",
-          "applicable": 606,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.65
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1524016,14 +1523996,14 @@
             "new": 0,
             "recurring": 2,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.3,
             "new": 0.0,
             "recurring": 3.3,
             "reopened": 0.0,
-            "newly_unknown": 1.65
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1524209,7 +1524189,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 2,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
