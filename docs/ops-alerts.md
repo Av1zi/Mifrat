@@ -191,7 +191,10 @@ returns, record the exact decision and review time in
 `data/matching/ledger_retention.json`. The checker replays the saved snapshots at
 that time and requires a confirmed gone state. A retained blocked pair stays in
 the matching ledger. Only the reviewed gone endpoints are outside the existing
-budget. A retained override stays in the overrides ledger and follows its
+budget. The budget counts pairs, so a single listing with several vetoes can
+produce several findings when it ages out of the freshness window. Add a review
+for the newly confirmed endpoint if the other endpoint already has a review.
+The checker combines evidence from the separate review dates. A retained override stays in the overrides ledger and follows its
 returning listing across product IDs when the category and part number agree.
 If the listing reappears in the crawl but fails to reach its correction, the
 checker reports it again.

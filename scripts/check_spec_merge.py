@@ -290,6 +290,12 @@ def check_title_witness(c: Checks) -> None:
 
     # includes_cooler reads a cooler IN THE BOX, not advice (review 2).
     from scraper.specs.resolvers.title_parse import parse_title
+    for category, title, field, expected in (
+            ("motherboard", "MAXSUN Terminator B760M D5 WiFi V2", "memory_type", "DDR5"),
+            ("motherboard", "B760M WiFi V2", "memory_type", None),
+            ("psu", "Gigabyte AORUS P1600W Titanium GP-AP1600TM AI TOP", "wattage_w", 1600)):
+        parsed = parse_title(category, title).get(field) or []
+        c.eq(parsed[0].value if parsed else None, expected, title)
     for title, want in (
             ("מעבד AMD Ryzen 7 9800X3D מומלץ לשלב עם קירור נוזלי", None),
             ("Intel Core i9-14900K - recommended with liquid cooling", None),

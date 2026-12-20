@@ -12,6 +12,12 @@
     "or current lifecycle evidence of a missing listing before deferring."
   ],
   "listing_keys": {
+    "model:motherboard:gaming-tuf-wifi-z890-atx": [
+      "tms:90MB1IQ0-M0EAY0"
+    ],
+    "model:memory:cl46-elite-tpbd532g5600hc4601-32gb-5600mhz-cl46-black": [
+      "ivory:134835"
+    ],
     "model:case_fan:12-af120-120mm-1-white": [
       "ivory:124293"
     ],
@@ -835,9 +841,6 @@
     "model:storage:blue-wd-8000gb-sata-35": {
       "model": "WD Blue",
       "series": "Blue"
-    },
-    "model:case:3500x-black": {
-      "drive_bays_25": 2
     },
     "model:case:4000d-frame-mid-tower-white": {
       "model": "FRAME 4000D"

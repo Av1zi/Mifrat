@@ -413,7 +413,7 @@ AIO_TITLE_RE = re.compile(
     r"(aio|all[\s\-]*in[\s\-]*one|liquid|water[\s\-]*cool|"
     r"hydroshift|pure loop|kraken|eisbaer|eiswolf|nucleus|masterliquid|"
     r"coreliquid|navis|levante|silent loop|ryujin|ryuo|liquid freezer|"
-    r"galahad|ek-aio|coolit|alphacool|"
+    r"galahad|ek-aio|coolit|alphacool|\baorus\s+elite\s+360\b|"
     # Cooler Master liquid part codes (MLW/MLX/MLY/MLZ/ELW-D<rad>M-...):
     # 1PC titles carry only "קירור למעבד" + the code (audit 2026-11-10 I).
     r"\b(?:ml[a-z]|elw)-d(?:12|24|28|36|42)m\b)",

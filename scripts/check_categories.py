@@ -32,6 +32,8 @@ from scraper.spiders.ksp import KspSpider  # noqa: E402
 
 # (vendor category_guess, raw title, expected canonical category)
 LISTINGS = [
+    ("cpu_cooling", "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור", "aio"),
+    ("cpu_cooling", "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן", "aio"),
     ("storage", "מחשב נייד לגיימרים ASUS ROG Strix G16 G615LM-TS275 בצבע Eclipse Gray", "other"),
     ("storage", "מחשב מיני MinisForum M1 Pro Ultra-9-285H 32GB 1TB SSD", "other"),
     ("storage", "Minis Forum מיני מחשב MinisForum NAB9 Plus i9-12900HK 32GB 1TB SSD", "other"),

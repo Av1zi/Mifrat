@@ -1,0 +1,9 @@
+{
+  "archived_at": "2026-12-19",
+  "reason": "The vendor supplies the same value. Removing the override changes only provenance, with no change in published values or QA cases.",
+  "products": {
+    "model:case:3500x-black": {
+      "drive_bays_25": 2
+    }
+  }
+}

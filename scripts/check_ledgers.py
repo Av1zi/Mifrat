@@ -286,7 +286,7 @@ def _self_test_retention() -> int:
         for day in ("2026-11-16", "2026-11-18", "2026-11-20", "2026-11-21"):
             folder = raw / day
             folder.mkdir()
-            keys = range(100 if day in {"2026-11-16", "2026-11-21"} else 101, 110)
+            keys = [*range(102, 120), *({"2026-11-16": [100, 101], "2026-11-21": [100]}.get(day, []))]
             rows = [{"vendor_id": "ivory", "vendor_sku": "FIXTURE-123" if item == 100 else str(item),
                      "url": f"https://example.test/catalog.php?id={item}",
                      "scraped_at": f"{day}T01:00:00+00:00"} for item in keys]
@@ -302,6 +302,10 @@ def _self_test_retention() -> int:
             [pair], [dict(pair_review, reviewed_at=before)], {listing}, raw, at)
         changed_endpoints, _ = _blocked_pair_findings(
             [pair], [pair_review], {listing, partner}, raw, at)
+        later_review = dict(pair_review, gone_keys=[partner], reviewed_at=after)
+        combined = _blocked_pair_findings(
+            [pair], [pair_review, later_review], {listing, partner}, raw, datetime.fromisoformat(after))
+        future_proof = _blocked_pair_findings([pair], [pair_review, later_review], {listing, partner}, raw, at)
         routes = list(reference.override_routes(product, overrides=overrides, aliases={}))
         reused = list(reference.override_routes(
             dict(product, product_id=key, offers=[{"listing_key": listing, "mpn": "OTHER"}]),
@@ -311,6 +315,7 @@ def _self_test_retention() -> int:
             overrides=overrides, aliases={key: product["product_id"]}))
     ok = (retained == {key: listing} and not returned and not pending and len(kept) == 1
           and missing_proof == changed_endpoints == kept
+          and combined == ([], kept) and future_proof == (kept, [])
           and routes == [reference.OverrideRoute(key, "listing_anchor", overrides[key])]
           and not reused and not sibling)
     print(f"  [{'ok' if ok else 'FAIL'}] reviewed absence, expired scope and exact returning override anchor")
@@ -642,21 +647,25 @@ def _retained_overrides(catalog: dict, anchors: dict, unreached: set[str]) -> di
 def _blocked_pair_findings(pairs: list, reviews: list, dead: set[str], raw: Path,
                            at: datetime | None) -> tuple[list[str], list[str]]:
     """Keep the budget for gone endpoints without a verified retention review."""
-    by_pair = {frozenset(review["pair"]): review for review in reviews}
+    verified = {}
+    for review in reviews:
+        pair = frozenset(review["pair"])
+        endpoints = dead.intersection(pair, review.get("gone_keys", []))
+        reviewed_at = _review_clock(review.get("reviewed_at"), at)
+        if not endpoints or not reviewed_at:
+            continue
+        states, _ = _listing_evidence(raw, reviewed_at)
+        verified.setdefault(pair, set()).update(
+            key for key in endpoints if key in states and states[key].state == "gone"
+        )
+
     unreviewed, retained = [], []
     for pair in pairs:
         gone = dead.intersection(pair)
         if not gone:
             continue
-        label = " / ".join(pair)
-        review = by_pair.get(frozenset(pair), {})
-        reviewed_at = _review_clock(review.get("reviewed_at"), at)
-        if reviewed_at and gone.issubset(review.get("gone_keys", [])):
-            states, _ = _listing_evidence(raw, reviewed_at)
-            if all(key in states and states[key].state == "gone" for key in gone):
-                retained.append(label)
-                continue
-        unreviewed.append(label)
+        findings = retained if gone <= verified.get(frozenset(pair), set()) else unreviewed
+        findings.append(" / ".join(pair))
     return unreviewed, retained
 
 

@@ -405,6 +405,17 @@ class ManufacturerTests(unittest.TestCase):
         b = {**a, 'keys': list(reversed(a['keys']))}
         self.assertEqual(store._entry_key(a), store._entry_key(b))
 
+    def test_asus_board_code_order_matters_even_with_only_one_sheet(self):
+        sheet = {'url': 'https://example.invalid/b850', 'category': 'motherboard',
+                 'keys': ['90MB1J50M0EAY0'], 'specs': {'memory_type': 'DDR5'}}
+        index = {('asus', 'a:' + store.alt_key(sheet['keys'][0])): sheet,
+                 ('asus', 'k:90MB1J50M0EAY0'): sheet}
+        def resolve(code):
+            return store.facts_from(index, 'motherboard', 'ASUS', [code], None,
+                                    tier=0.75, source='catalog:icecat')
+        self.assertEqual(resolve('90MB15J0-M0EAY0'), {})
+        self.assertEqual(resolve('90MB1J50-M0EAY0')['memory_type'][0].value, 'DDR5')
+
     def test_refused_alt_key_cannot_borrow_another_part_sheet(self):
         # 90MB1I40-M0EAY0 (ROG STRIX Z890-F) and 90MB14I0-M0EAY0 (PRIME
         # B550M-A) reduce to the same alt key; the fallback must not hand one

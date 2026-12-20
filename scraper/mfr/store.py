@@ -188,6 +188,11 @@ def facts_from(index: dict, category: str | None, brand: str | None, part_number
                 collect("k:" + key, "barcode" if key.isdigit() else method)
     if not matches:
         for value in part_numbers or []:
+            # ASUS board codes encode the model in the digit/letter order.
+            # 90MB15J0 (B550-A) and 90MB1J50 (B850) collide even when only
+            # one sheet exists, so a shared-index collision check cannot help.
+            if category == "motherboard" and brand_key == "asus" and norm_mpn(value).startswith("90MB"):
+                continue
             alt = alt_key(value)
             if alt and alt not in refuse_alt:
                 collect("a:" + alt, "alt_key")

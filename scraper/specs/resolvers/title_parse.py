@@ -74,6 +74,8 @@ def parse_motherboard(text_input: str) -> list[tuple]:
     if socket:
         pairs.append(("socket", socket))
     memory = text.ddr(text_value) or info[1]
+    if not memory and re.search(r"\bTerminator\s+B760M\s+D5\b", text_value, re.I):
+        memory = "DDR5"
     if memory:
         pairs.append(("memory_type", memory))
 
@@ -393,6 +395,8 @@ def parse_psu(text_input: str) -> list[tuple]:
     pairs: list[tuple] = []
 
     watts = text.WATT_RE.search(text_value)
+    if not watts:
+        watts = re.search(r"\bAORUS\s+P(\d{3,4})W\b", text_value, re.I)
     if watts and 100 <= int(watts.group(1)) <= 3000:
         pairs.append(("wattage_w", int(watts.group(1)), 0.9))
     elif re.search(r"\b(PSU|POWER\s*SUPPLY)\b", text_value, re.I):

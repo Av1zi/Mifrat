@@ -1,0 +1,17 @@
+{
+  "catalog_generated_at": "2026-12-19T15:02:02.944220+00:00",
+  "reason": "Owner-approved removal: no current case after following pid aliases",
+  "entries": {
+    "duplicate_vendor|model:case:4000d-frame-modular-rs-white|1pc": true,
+    "identity_merge|model:cpu:10105f|": true,
+    "identity_merge|model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey|": true,
+    "identity_merge|model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black|": true,
+    "packaging_conflict|model:cpu:10105f-tray|1pc": true,
+    "packaging_conflict|model:cpu:9900x|ivory": true,
+    "spec_conflict|manual:storage:ksp-338323-tms-snv3s-4000g|model": true,
+    "spec_conflict|model:case_fan:120-icue-link-lx120-r-120mm-3-rgb-black|connector": true,
+    "spec_conflict|model:memory:0-2-2x16gb-3600-cl16-trident-xmp-z-32gb-x2-3600mhz-cl16-rgb-black|model": true,
+    "variant_conflict|model:aio:360-ts4-360mm|": true,
+    "variant_conflict|model:case:dynamic-evo-o11-rgb-white|": true
+  }
+}
