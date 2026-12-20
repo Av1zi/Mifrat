@@ -2961,7 +2961,6 @@
 "ivory:116139":"mpn:storage:tm8fpd001t0c101",
 "ivory:116147":"mpn:storage:tm8fpk002t0c101",
 "ivory:116461":"model:motherboard:ax-b650-gaming-v2-x-atx",
-"ivory:116463":"mpn:motherboard:b650maeliteaxice",
 "ivory:116465":"model:motherboard:gaming-wifi6-x870-atx",
 "ivory:116527":"model:aio:240-tg-240mm-black",
 "ivory:116529":"model:aio:360-tg-360mm-black",
@@ -3297,7 +3296,6 @@
 "ivory:148939":"mpn:memory:kf556c36bbea32",
 "ivory:149485":"model:aio:360-nautilus-rs-360mm-black",
 "ivory:149518":"model:memory:5-5200mt-cl36-elite-s-viper-32gb-5200mhz-cl36-rgb-white",
-"ivory:149521":"mpn:memory:ff4d516g6000hc38adc01",
 "ivory:149617":"model:motherboard:p-pro-wifi-x870e-atx",
 "ivory:149623":"model:motherboard:mag-tomahawk-wifi-x870e-atx",
 "ivory:149641":"model:motherboard:edge-mpg-ti-wifi-x870e-atx",
@@ -8181,7 +8179,6 @@
 "tms:CMK16GX5M1E6000Z36":"model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-grey",
 "tms:CMK32GX4M2E3200C16":"model:memory:16gbx2-3200-cl16-lpx-ram-vengeance-32gb-x2-3200mhz-cl16-black",
 "tms:CMK32GX5M2B5200C40":"mpn:memory:cmk32gx5m2b5200c40",
-"tms:CMK32GX5M2B5200C40W":"mpn:memory:cmk32gx5m2b5200c40w",
 "tms:CMK32GX5M2B5600C40":"model:memory:2x16g-32g-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-black",
 "tms:CMK32GX5M2B5600Z40-B":"model:memory:5600-bulk-cl40-cmk5x16g1b56z40a2-16gb-x1-5600mhz-cl40-grey-dimm",
 "tms:CMK32GX5M2B6400C32":"model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
@@ -33817,10 +33814,6 @@
 "TeamGroup T-Force Delta RGB DDR5 16GB 6000MHz CL38",
 "memory"
 ],
-"mpn:memory:ff4d516g6000hc38adc01":[
-"TeamGroup T-Force Delta RGB DDR5 16GB (2x8GB) 6000MHz CL38",
-"memory"
-],
 "mpn:memory:ff4d532g5600hc36bdc01":[
 "TeamGroup T-Force Delta RGB DDR5 32GB (2x16GB) 5600MHz",
 "memory"
@@ -35251,10 +35244,6 @@
 ],
 "mpn:motherboard:b650gamingxax":[
 "AMD B650 Gaming X AX",
-"motherboard"
-],
-"mpn:motherboard:b650maeliteaxice":[
-"Gigabyte B650M Aorus Elite AX",
 "motherboard"
 ],
 "mpn:motherboard:b650maoruseliteaxice":[
