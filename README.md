@@ -7,6 +7,7 @@ database. Worker + D1 provide short build links and private operations.
 
 ## Docs
 
+- [Contributing](CONTRIBUTING.md) and [public agent guide](docs/AI_GUIDE.md) — scope changes, verify them and report problems.
 - [Documentation map](docs/README.md) — choose the guide for your task.
 - [Project overview](PROJECT_OVERVIEW.md) — data flow and system boundaries.
 - [Glossary](GLOSSARY.md) — listing, product, offer and other domain terms.

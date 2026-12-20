@@ -7,6 +7,8 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 
 | Task | Read |
 |---|---|
+| Report an issue or submit a pull request | [Contributing](../CONTRIBUTING.md) |
+| Scope work for a coding assistant | [Public agent guide](AI_GUIDE.md) |
 | Start here; run locally; check scraping permission | [Root README](../README.md) |
 | Understand the system and its boundaries | [Project overview](../PROJECT_OVERVIEW.md) |
 | Use the project's terms | [Glossary](../GLOSSARY.md) |
