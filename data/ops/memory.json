@@ -283,7 +283,7 @@
 "1pc:141835":"model:case_fan:al140v2-cooler-fan-uni-140mm-rgb-white",
 "1pc:141837":"model:case_fan:3-al120v2-cooler-fan-uni-120mm-3-rgb-white",
 "1pc:141841":"model:case_fan:cooler-fan-sl140v2-uni-140mm-rgb-white",
-"1pc:141853":"model:aio:2-celsius-fd-prisma-s36-s3602-w-360mm",
+"1pc:141853":"model:aio:celsius-cooling-cpu-prisma-s36-water-360mm",
 "1pc:141854":"mpn:cooling_other:fdwl1s3612",
 "1pc:141856":"model:case:clear-rgb-tg-tint-torrent-white",
 "1pc:141859":"model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black",
@@ -604,7 +604,7 @@
 "1pc:165979":"model:psu:1-atx3-hcg1200-hcg1200prop-pro-1200w",
 "1pc:165980":"model:psu:1-atx3-hcg850-hcg850prop-pro-850w",
 "1pc:165981":"model:psu:1-1-3-5-active-pfc-series-sf850x-sfx-850w-black",
-"1pc:166030":"model:storage:t705-1000gb-nvme-m22280",
+"1pc:166030":"model:storage:t705-1000gb-m2pcie-m22280",
 "1pc:166033":"model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
 "1pc:166034":"mpn:storage:ct1000t500ssd8",
 "1pc:166036":"model:memory:ddr5-pro-16gb-6000mhz-cl36-dimm",
@@ -814,6 +814,7 @@
 "1pc:173286":"model:motherboard:e-gaming-rog-strix-wifi-x870e-atx",
 "1pc:173287":"model:motherboard:f-gaming-rog-strix-wifi-x870-atx",
 "1pc:173288":"model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx",
+"1pc:173289":"model:motherboard:prime-z790m-microatx",
 "1pc:173290":"model:motherboard:a-gaming-rog-strix-wifi-z890-atx",
 "1pc:173291":"model:motherboard:f-gaming-rog-strix-wifi-z890-atx",
 "1pc:173292":"model:motherboard:gaming-tuf-wifi-z890-atx",
@@ -825,7 +826,7 @@
 "1pc:173304":"model:case:420-base-hs-black",
 "1pc:173305":"model:case:420-hs-mid-tower-vgpu-window-white",
 "1pc:173306":"model:case:420-hs-mid-tower-vgpu-window-black",
-"1pc:173309":"model:case:205m-lancool-mesh-snow-white",
+"1pc:173309":"model:case:205m-lancool-mesh-oe744ms-snow-white",
 "1pc:173477":"model:memory:1-1v-262pin-blister-cl46-sodimm-8gb-5600mhz-cl46-sodimm",
 "1pc:173478":"model:memory:1-1v-262pin-blister-cl46-dimm-8gb-5600mhz-cl46-dimm",
 "1pc:173489":"model:motherboard:eagle-z890",
@@ -865,7 +866,7 @@
 "1pc:175101":"model:case_fan:120-icue-link-max-rx120-120mm-1-rgb-black",
 "1pc:175103":"model:case_fan:140-icue-link-max-rx140-140mm-rgb-white",
 "1pc:175104":"model:case_fan:140-icue-link-max-rx140-140mm-rgb-black",
-"1pc:175105":"model:case_fan:140-icue-link-max-rx140-thick-140mm-black",
+"1pc:175105":"model:case_fan:fan-icue-link-max-rx140-thick-140mm-black",
 "1pc:175127":"model:aio:240-aio-icue-lcd-link-rx-titan-240mm-black",
 "1pc:175128":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-white",
 "1pc:175129":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
@@ -894,7 +895,7 @@
 "1pc:175540":"model:cpu:ryzen79800x3d-tray",
 "1pc:176052":"model:storage:990-evo-1000gb-pcie4-m22280",
 "1pc:176053":"model:storage:990-evo-2000gb-pcie4-m22280",
-"1pc:176054":"model:storage:990-evo-4000gb-pcie4-m22280",
+"1pc:176054":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
 "1pc:176071":"model:psu:atom-g850-850w-semi",
 "1pc:176415":"model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black",
 "1pc:176905":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1739,7 +1740,7 @@
 "1pc:209977":"model:motherboard:ai-aorus-top-x3d-x870e-xtreme-atx",
 "1pc:209978":"model:gpu:16g-9070-gaming-ice-oc-radeon-rx-xt-16gb",
 "1pc:209979":"model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb",
-"1pc:209980":"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2",
+"1pc:209980":"model:storage:0-4-sn5100-wd-2000gb-m2pcie-m22280",
 "1pc:210580":"model:case:argb-t5-white",
 "1pc:210581":"model:cooler_air:a450-cooler-cpu-frgb-150mm-120mm",
 "1pc:210583":"model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
@@ -2638,6 +2639,11 @@
 "1pc:223864":"model:case:ac700g-aorus-c700-gb-black",
 "1pc:223865":"model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white",
 "1pc:223866":"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black",
+"1pc:223874":"model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey",
+"1pc:223875":"model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey",
+"1pc:223876":"model:storage:512gqn-sd250-sd250-500gb-sata-25",
+"1pc:223877":"model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280",
+"1pc:223878":"model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -2991,7 +2997,7 @@
 "ivory:124416":"model:gpu:9070-amd-pulse-radeon-rx-16gb",
 "ivory:124659":"model:storage:990-evo-1000gb-pcie4-m22280",
 "ivory:124662":"model:storage:990-evo-2000gb-pcie4-m22280",
-"ivory:124665":"model:storage:990-evo-4000gb-pcie4-m22280",
+"ivory:124665":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
 "ivory:125028":"model:case:bw-cs-y60-black",
 "ivory:125031":"model:case:cs-ww-y60-white",
 "ivory:125040":"model:case:cs-ww-y40-white",
@@ -6605,7 +6611,7 @@
 "plonter:MZ-V9P4T0CW":"model:storage:990-heatsink-pro-4000gb-m2pcie-m22280",
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
-"plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
+"plonter:MZ-V9S4T0BW":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
 "plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
@@ -8280,7 +8286,7 @@
 "tms:CO-9051037-WW":"model:case_fan:120-icue-link-max-rx120-120mm-rgb-white",
 "tms:CO-9051039-WW":"model:case_fan:140-icue-link-max-rx140-140mm-rgb-white",
 "tms:CO-9051041-WW":"model:case_fan:120mm-9051041-co-fan-icue-link-max-rx120-thick-ww-120mm-black",
-"tms:CO-9051043-WW":"model:case_fan:140-icue-link-max-rx140-thick-140mm-black",
+"tms:CO-9051043-WW":"model:case_fan:fan-icue-link-max-rx140-thick-140mm-black",
 "tms:CO-9051049-WW":"model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-black",
 "tms:CO-9051050-WW":"model:case_fan:120-icue-link-lx120-r-120mm-3-rgb-black",
 "tms:CO-9051053-WW":"model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-white",
@@ -8380,7 +8386,7 @@
 "tms:CT1000E100SSD8-T":"model:storage:0-1tb-2-2280-4-bulk-ct1000e100ssd8-e100-gen4-m-nvme-pcie-ssd-t-1000gb-m2pcie-m22280",
 "tms:CT1000P510SSD5":"model:storage:2280-ct1000p510ssd5-p510-1000gb-m2pcie-m22280",
 "tms:CT1000P510SSD8":"model:storage:2280-ct1000p510ssd8-p510-1000gb-pcie5-m22280",
-"tms:CT1000T705SSD3":"model:storage:t705-1000gb-nvme-m22280",
+"tms:CT1000T705SSD3":"model:storage:t705-1000gb-m2pcie-m22280",
 "tms:CT2000E100SSD8":"model:storage:0-2280-4-e100-2000gb-pcie4-m22280",
 "tms:CT2000P310SSD8":"mpn:storage:ct2000p310ssd8",
 "tms:CT2000P510SSD8":"model:storage:2280-ct2000p510ssd8-p510-2000gb-m22280-m22280",
@@ -8574,7 +8580,7 @@
 "tms:FD-F-DR3-1401":"model:case_fan:14-3-dynamic-140mm-rgb-black",
 "tms:FD-FAN-PRI-AL14-PWM":"model:case_fan:14-al-prisma-pwm-140mm-rgb-black",
 "tms:FD-FAN-PRI-AL14-PWM-WT":"model:case_fan:14-al-prisma-pwm-140mm-rgb-white",
-"tms:FD-W-2-S3602":"model:aio:2-celsius-fd-prisma-s36-s3602-w-360mm",
+"tms:FD-W-2-S3602":"model:aio:celsius-cooling-cpu-prisma-s36-water-360mm",
 "tms:FD-W-L1-S2412":"mpn:aio:fdwl1s2412",
 "tms:FD-W-L1-S3612":"model:aio:lumen-s36-360mm",
 "tms:FF3D516G5600HC40BBK":"model:memory:5600-bulk-cl40-force-t-team-16gb-x1-5600mhz-cl40-rgb",
@@ -9189,7 +9195,7 @@
 "tms:MZ-V9P4T0BW":"model:storage:990-pro-4000gb-m2-m22280",
 "tms:MZ-V9P4T0CW":"model:storage:990-heatsink-pro-4000gb-m2pcie-m22280",
 "tms:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
-"tms:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
+"tms:MZ-V9S4T0BW":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
 "tms:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "tms:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "tms:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
@@ -9782,7 +9788,7 @@
 "tms:WD85PURZ":"model:storage:purple-wd-8000gb-sata-35",
 "tms:WDS200T4B0E-00CNZ0":"model:storage:0-sn5000-wd-2000gb-pcie4-m22280",
 "tms:WDS200T4G0E-00CPS0":"manual:storage:1pc-222482-tms-wds200t4g0e-00cps0",
-"tms:WDS200T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2",
+"tms:WDS200T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-2000gb-m2pcie-m22280",
 "tms:WDS400T5B0E-00CPE0":"model:storage:0-4-sn5100-wd-4000gb-nvme-m22280",
 "tms:WUH721816ALE6L4":"model:storage:dc-hc550-ultrastar-16000gb-sata-35",
 "tms:WUH722424ALE604":"model:storage:dc-hc580-ultrastar-24000gb-sata-35",
@@ -9920,7 +9926,7 @@
 "yahav:10328":"model:cooler_air:a30-fan-pro-92mm",
 "yahav:10335":"model:storage:990-evo-1000gb-pcie4-m22280",
 "yahav:10336":"model:storage:990-evo-2000gb-pcie4-m22280",
-"yahav:10337":"model:storage:990-evo-4000gb-pcie4-m22280",
+"yahav:10337":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
 "yahav:10340":"model:aio:240-aio-icue-lcd-link-rx-titan-240mm-black",
 "yahav:10341":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
 "yahav:10342":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-white",
@@ -11694,10 +11700,6 @@
 "1St Player 1STPALYER FT-360-WH 3.95 360mm LCD White",
 "aio"
 ],
-"model:aio:2-celsius-fd-prisma-s36-s3602-w-360mm":[
-"Fractal Design Celsius+ S36 Prisma FD-W-2-S3602 360mm ARGB",
-"aio"
-],
 "model:aio:2-fx-loop-pure-240mm-black":[
 "be quiet! Pure Loop 2 FX 240mm ARGB Black",
 "aio"
@@ -12642,6 +12644,10 @@
 "Corsair H100I Elite Capellix XT White 240mm ARGB Black",
 "aio"
 ],
+"model:aio:celsius-cooling-cpu-prisma-s36-water-360mm":[
+"Fractal Design Celsius+ S36 Prisma 360mm ARGB Black",
+"aio"
+],
 "model:aio:cooler-cpu-display-elite-h100i-icue-lcd-liquid-240mm-black":[
 "Corsair H100I Elite 240mm LCD Black",
 "aio"
@@ -13144,6 +13150,10 @@
 ],
 "model:case:205-lancool-white":[
 "Lancool 205W White",
+"case"
+],
+"model:case:205m-lancool-mesh-oe744ms-snow-white":[
+"Lancool 205M MESH Snow OE744MS",
 "case"
 ],
 "model:case:205m-lancool-mesh-snow-white":[
@@ -16410,10 +16420,6 @@
 "Corsair RX140 MAX 140mm PWM ARGB White",
 "case_fan"
 ],
-"model:case_fan:140-icue-link-max-rx140-thick-140mm-black":[
-"Corsair RX140 MAX Thick 140mm PWM Black",
-"case_fan"
-],
 "model:case_fan:140-icue-pro-sp140-140mm-rgb-black":[
 "Corsair SP140 PRO High 140mm ARGB Black",
 "case_fan"
@@ -17602,6 +17608,10 @@
 "Corsair LX120-R Reverse 120mm PWM RGB White",
 "case_fan"
 ],
+"model:case_fan:fan-icue-link-max-rx140-thick-140mm-black":[
+"Corsair RX140 MAX Thick 140mm PWM Black",
+"case_fan"
+],
 "model:case_fan:fan-inf-sl-uni-120mm-1-rgb-black":[
 "Lian Li UNI SL-INF 120mm PWM ARGB Black",
 "case_fan"
@@ -18395,7 +18405,7 @@
 "cooler_air"
 ],
 "model:cooler_air:3-pro-pure-rock-155mm-120mm-black":[
-"be quiet! Pure Rock PRO 3 BK042",
+"be quiet! Pure Rock PRO 3 Black",
 "cooler_air"
 ],
 "model:cooler_air:3-pro-pure-rock-155mm-120mm-silver":[
@@ -20183,7 +20193,7 @@
 "gpu"
 ],
 "model:gpu:12gd-5070-gv-if-infinity-n5070aorus-rtx-12gb":[
-"Gigabyte GeForce RTX 5070 12GB (GV-N5070AORUS IF-12GD)",
+"Gigabyte GeForce RTX 5070 12GB (N5070AORUSIF12GD)",
 "gpu"
 ],
 "model:gpu:16-300-e-nvs-pci-quadro-x":[
@@ -21846,6 +21856,14 @@
 "Netac Shadow III DDR4 16GB 3200 CL16 NTSHD4P32SP 16K",
 "memory"
 ],
+"model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey":[
+"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40 (CMK16GX5M1D5600Z40)",
+"memory"
+],
+"model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey":[
+"Corsair Vengeance 16GB DDR5 6000MHz CL38",
+"memory"
+],
 "model:memory:1-1v-262pin-blister-cl46-dimm-8gb-5600mhz-cl46-dimm":[
 "Lexar 8GB DDR5 (1x8GB) 5600MHz CL46",
 "memory"
@@ -22907,7 +22925,7 @@
 "memory"
 ],
 "model:memory:3200-cl22-pristine-8gb-x1-3200mhz-cl22-black":[
-"GeIL 8GB DDR4 (1x8GB) 3200MHz CL22 (GAP48GB3200C22SC)",
+"GeIL 8GB DDR4 (1x8GB) 3200MHz CL22",
 "memory"
 ],
 "model:memory:3200-cl22-sodimm-16gb-x1-3200mhz-cl22-sodimm":[
@@ -23531,7 +23549,7 @@
 "memory"
 ],
 "model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-x1-white":[
-"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40",
+"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40 (CMK16GX5M1D5600Z40W)",
 "memory"
 ],
 "model:memory:crucial-cp32g4dfra32a-32gb-black":[
@@ -27495,7 +27513,7 @@
 "psu"
 ],
 "model:psu:750w-80-gold-modular-pfc-psu-750w":[
-"Gigabyte PSU 750W PFC Gold 80+ Modular",
+"Gigabyte GPP750GM 750W 80 PLUS Gold",
 "psu"
 ],
 "model:psu:750w-80-platinum-sfx-750w-white":[
@@ -28147,7 +28165,7 @@
 "storage"
 ],
 "model:storage:0-2280-4-e100-2000gb-pcie4-m22280":[
-"Crucial E100 2TB NVMe Gen4 M.2-2280 (CT2000E100SSD8)",
+"Crucial E100 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:0-2280-4-nv3-1000gb-pcie4-m22280":[
@@ -28226,7 +28244,7 @@
 "SSD Patriot P400 V4 1TB NVMe M.2 PCIe 4.0",
 "storage"
 ],
-"model:storage:0-4-sn5100-wd-2000gb-pcie4-m2":[
+"model:storage:0-4-sn5100-wd-2000gb-m2pcie-m22280":[
 "WD SN5100 2TB M.2 NVMe Gen 4.0 Blue SSD",
 "storage"
 ],
@@ -28372,6 +28390,10 @@
 ],
 "model:storage:1000gn-sd250-sd250-1000gb-sata-25":[
 "Afox SD250-1000GN III 1TB SATA SSD 2.5\"",
+"storage"
+],
+"model:storage:1000gqn-sd250-sd250-1000gb-sata-25":[
+"AFOX SD250 III 1TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:1024gb-1tb-2-7200mb-basic-exceria-gen4-m-nvme-series-ssd-1000gb-pciem2-m2":[
@@ -28690,6 +28712,10 @@
 "Transcend 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
+"model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280":[
+"AFOX ME300 ME-300-512GQN 512GB NVMe M.2-2280",
+"storage"
+],
 "model:storage:2280-5-cs2341-playstation-1000gb-nvme-m22280":[
 "PNY 1TB NVMe M.2-2280",
 "storage"
@@ -28851,7 +28877,7 @@
 "storage"
 ],
 "model:storage:24-7-nas-purple-wd-22000gb-sata-35":[
-"Western Digital Purple PRO 22TB 3.5\" Hdd",
+"WD 512MB Purple PRO 22TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-nas-red-wd-8000gb-sata-35":[
@@ -28978,6 +29004,10 @@
 "Crucial P310 GEN 7100MB 4TB NVMe Gen4 M.2",
 "storage"
 ],
+"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2":[
+"Samsung MZ-V9S4T0BW EVO Plus 7250MB 4TB NVMe M.2",
+"storage"
+],
 "model:storage:480g-a400-sa400s37-480gb-sata-25inch":[
 "SSD Kingston A400 480GB SATA3 7",
 "storage"
@@ -29052,6 +29082,10 @@
 ],
 "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280":[
 "SSD ADATA LEGEND 710 ALEG 710 512GCS",
+"storage"
+],
+"model:storage:512gqn-sd250-sd250-500gb-sata-25":[
+"AFOX SD250 III SD250-512GQN 500GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:512gr-ault-su680-su680-512gb-sata":[
@@ -29156,10 +29190,6 @@
 ],
 "model:storage:990-evo-2000gb-pcie4-m22280":[
 "Samsung SSD 990 EVO Plus 2TB NVMe M.2",
-"storage"
-],
-"model:storage:990-evo-4000gb-pcie4-m22280":[
-"Samsung SSD 990 EVO Plus 4TB NVMe M.2",
 "storage"
 ],
 "model:storage:990-heatsink-pro-1000gb-m2-m22280":[
@@ -29722,7 +29752,7 @@
 "Team Group T-Force Vulcan Z III 512GB SATA SSD 2.5-inch",
 "storage"
 ],
-"model:storage:t705-1000gb-nvme-m22280":[
+"model:storage:t705-1000gb-m2pcie-m22280":[
 "Crucial T705 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
