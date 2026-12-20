@@ -12915,6 +12915,70 @@
   {
     "kind": "variant_conflict",
     "category": "aio",
+    "product_id": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:223858",
+        "vendor": "1pc",
+        "vendor_sku": "GP-AORUS ELITE 360",
+        "title": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
+        "price": 810
+      },
+      {
+        "listing_key": "tms:GP-AORUSELITE360",
+        "vendor": "tms",
+        "vendor_sku": "GP-AORUSELITE360",
+        "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
+        "price": 852
+      }
+    ],
+    "model_code": "360-360-aorus-aorus-elite-elite-gp",
+    "manufacturer_pn": [
+      "GPAORUSELITE360"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
+    "product_id": "model:aio:360-aorus-elite-ice-360mm",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:GP-AORUSELITE360I",
+        "vendor": "tms",
+        "vendor_sku": "GP-AORUSELITE360I",
+        "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360 ICE",
+        "price": 852
+      }
+    ],
+    "model_code": "360-aorus-elite-ice",
+    "manufacturer_pn": [
+      "GPAORUSELITE360I"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
+    "product_id": "model:aio:360-aorus-elite-gp-ice-360mm-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:223859",
+        "vendor": "1pc",
+        "vendor_sku": "GP-AORUS ELITE 360 ICE",
+        "title": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
+        "price": 817
+      }
+    ],
+    "model_code": "360-aorus-elite-gp-ice",
+    "manufacturer_pn": [
+      "GPAORUSELITE360ICE"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
     "product_id": "model:aio:360-aorus-aoruswii360-cooler-gp-gp-ii-liquid-waterforce-360mm",
     "vendor": "",
     "offers": [
@@ -12962,44 +13026,6 @@
     "model_code": "360-aorus-aoruswii360i-cooler-gp-gp-ice-ii-liquid-waterforce",
     "manufacturer_pn": [
       "GPAORUSWII360I"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-aorus-elite-360mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:GP-AORUSELITE360",
-        "vendor": "tms",
-        "vendor_sku": "GP-AORUSELITE360",
-        "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
-        "price": 852
-      }
-    ],
-    "model_code": "360-aorus-elite",
-    "manufacturer_pn": [
-      "GPAORUSELITE360"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-aorus-elite-ice-360mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:GP-AORUSELITE360I",
-        "vendor": "tms",
-        "vendor_sku": "GP-AORUSELITE360I",
-        "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360 ICE",
-        "price": 852
-      }
-    ],
-    "model_code": "360-aorus-elite-ice",
-    "manufacturer_pn": [
-      "GPAORUSELITE360I"
     ]
   },
   {
@@ -13560,138 +13586,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221429",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 665
-      },
-      {
-        "listing_key": "tms:12RSLIND1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-        "price": 595
-      },
-      {
-        "listing_key": "yahav:11695",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 580
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221425",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
-        "price": 265
-      },
-      {
-        "listing_key": "tms:12RSLIND1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
-        "price": 238
-      },
-      {
-        "listing_key": "yahav:11688",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 235
-      }
-    ],
-    "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221426",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 275
-      },
-      {
-        "listing_key": "tms:12RSLIND1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-        "price": 248
-      },
-      {
-        "listing_key": "yahav:11689",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 245
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221430",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 623
-      },
-      {
-        "listing_key": "tms:12RSLIND1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-        "price": 611
-      },
-      {
-        "listing_key": "yahav:11697",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIND1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 590
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIND1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13819,6 +13713,138 @@
     "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIN1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221429",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+        "price": 665
+      },
+      {
+        "listing_key": "tms:12RSLIND1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+        "price": 595
+      },
+      {
+        "listing_key": "yahav:11695",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 580
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221425",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
+        "price": 265
+      },
+      {
+        "listing_key": "tms:12RSLIND1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
+        "price": 238
+      },
+      {
+        "listing_key": "yahav:11688",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 235
+      }
+    ],
+    "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221426",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+        "price": 275
+      },
+      {
+        "listing_key": "tms:12RSLIND1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+        "price": 248
+      },
+      {
+        "listing_key": "yahav:11689",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 245
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221430",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+        "price": 623
+      },
+      {
+        "listing_key": "tms:12RSLIND1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+        "price": 611
+      },
+      {
+        "listing_key": "yahav:11697",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIND1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 590
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIND1F3W"
     ]
   },
   {
@@ -14947,44 +14973,6 @@
     ],
     "model_code": "120-assassin-peerless-se",
     "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:223858",
-        "vendor": "1pc",
-        "vendor_sku": "GP-AORUS ELITE 360",
-        "title": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
-        "price": 810
-      }
-    ],
-    "model_code": "360-360-aorus-aorus-elite-elite-gp",
-    "manufacturer_pn": [
-      "GPAORUSELITE360"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:360-aorus-elite-gp-ice-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:223859",
-        "vendor": "1pc",
-        "vendor_sku": "GP-AORUS ELITE 360 ICE",
-        "title": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
-        "price": 817
-      }
-    ],
-    "model_code": "360-aorus-elite-gp-ice",
-    "manufacturer_pn": [
-      "GPAORUSELITE360ICE"
-    ]
   },
   {
     "kind": "variant_conflict",

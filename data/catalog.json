@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:22:47.816349+00:00",
+  "generated_at": "2026-12-20T17:35:22.081750+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -151053,7 +151053,7 @@
       "stale": false,
       "listing_key": "1pc:223858",
       "price_ils_raw": 810,
-      "category_normalized": "cooler_air",
+      "category_normalized": "aio",
       "match_text": "GP-AORUS ELITE 360 Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360",
       "brand": "Gigabyte",
       "mpn": "GP-AORUS ELITE 360",
@@ -151069,6 +151069,12 @@
         "part_numbers": "GP-AORUS ELITE 360",
         "part_number": "GP-AORUS ELITE 360",
         "mpn": "GP-AORUS ELITE 360",
+        "radiator_size_mm": 360,
+        "supported_radiator_mm": 360,
+        "radiator_mm": 360,
+        "size": 360,
+        "fan_count": 3,
+        "fans": 3,
         "fan_rpm_min": 500,
         "rpm_min": 500,
         "fan_speed_min": 500,
@@ -151129,7 +151135,7 @@
           "תקופת ותנאי האחריות": "שלוש שנים"
         }
       },
-      "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
+      "product_id": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
     },
     {
       "vendor_id": "1pc",
@@ -151146,7 +151152,7 @@
       "stale": false,
       "listing_key": "1pc:223859",
       "price_ils_raw": 817,
-      "category_normalized": "cooler_air",
+      "category_normalized": "aio",
       "match_text": "GP-AORUS ELITE 360 ICE Gigabyte GP-AORUS ELITE 360 ICE",
       "brand": "Gigabyte",
       "mpn": "GP-AORUS ELITE 360 ICE",
@@ -151162,6 +151168,10 @@
         "part_numbers": "GP-AORUS ELITE 360 ICE",
         "part_number": "GP-AORUS ELITE 360 ICE",
         "mpn": "GP-AORUS ELITE 360 ICE",
+        "radiator_size_mm": 360,
+        "supported_radiator_mm": 360,
+        "radiator_mm": 360,
+        "size": 360,
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "White",
@@ -151182,7 +151192,7 @@
           "תקופת ותנאי האחריות": "שלוש שנים"
         }
       },
-      "product_id": "model:cooler_air:360-aorus-elite-gp-ice-white"
+      "product_id": "model:aio:360-aorus-elite-gp-ice-360mm-white"
     },
     {
       "vendor_id": "1pc",
@@ -151667,6 +151677,9 @@
         "part_numbers": "GP-AP1600TM AI TOP",
         "part_number": "GP-AP1600TM AI TOP",
         "mpn": "GP-AP1600TM AI TOP",
+        "wattage_w": 1600,
+        "wattage": "1600W",
+        "power_consumption": 1600,
         "efficiency": "80 PLUS Titanium",
         "efficiency_rating": "80+ Titanium",
         "80plus": "80+ Titanium",
@@ -151700,7 +151713,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-black"
+      "product_id": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black"
     },
     {
       "vendor_id": "1pc",
@@ -358344,7 +358357,7 @@
       "eilat_bundle_only": false,
       "eilat_in_stock": false,
       "eilat_price_ils": 722,
-      "product_id": "model:aio:360-aorus-elite-360mm"
+      "product_id": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
     },
     {
       "vendor_id": "tms",
@@ -392097,6 +392110,9 @@
         "motherboard_size": "Micro-ATX",
         "board_size": "Micro-ATX",
         "format": "Micro-ATX",
+        "memory_type": "DDR5",
+        "memory_support": "DDR5",
+        "ram_type": "DDR5",
         "wireless": "Yes",
         "wifi": "Yes",
         "wifi_standard": "Yes",
@@ -536829,6 +536845,280 @@
       }
     },
     {
+      "product_id": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+      "canonical_name": "Gigabyte GP Aorus Elite 360mm Multi",
+      "description": null,
+      "category": "aio",
+      "brand": "Gigabyte",
+      "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
+      "attributes": {
+        "manufacturer": "Gigabyte",
+        "brand": "Gigabyte",
+        "maker": "Gigabyte",
+        "vendor_brand": "Gigabyte",
+        "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
+        "model_name": "AORUS ELITE 360 GP-AORUS ELITE 360",
+        "part_numbers": "GP-AORUS ELITE 360",
+        "part_number": "GP-AORUS ELITE 360",
+        "mpn": "GP-AORUS ELITE 360",
+        "radiator_size_mm": 360,
+        "supported_radiator_mm": 360,
+        "radiator_mm": 360,
+        "size": 360,
+        "fan_size_mm": 120,
+        "fan_size": 120,
+        "fan_count": 3,
+        "fans": 3,
+        "fan_rpm_min": 500,
+        "rpm_min": 500,
+        "fan_speed_min": 500,
+        "airflow_cfm": 73.39,
+        "airflow": "73.39 CFM",
+        "air_flow": 73.39,
+        "sockets": "LGA1851, AM5, AM4, LGA1700",
+        "socket_compat": "LGA1851, AM5, AM4, LGA1700",
+        "socket": "LGA1851, AM5, AM4, LGA1700",
+        "lighting": "ARGB | LCD",
+        "led": "ARGB | LCD",
+        "color": "Multi",
+        "colour": "Multi"
+      },
+      "matched_by": "identity",
+      "vendor_count": 2,
+      "offers": [
+        {
+          "vendor_id": "1pc",
+          "vendor_sku": "GP-AORUS ELITE 360",
+          "listing_key": "1pc:223858",
+          "url": "https://1pc.co.il/web/product/223858",
+          "price_ils": 810,
+          "in_stock": true,
+          "last_seen": "2026-12-20",
+          "seen_day": "2026-12-20",
+          "stale": false,
+          "title_raw": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
+          "category_guess": "cpu_cooling",
+          "category_normalized": "aio",
+          "brand": "Gigabyte",
+          "mpn": "GP-AORUS ELITE 360",
+          "image_url": "https://1pc.co.il/media/catalog/v1/bcbb5f2c5ccb0fc3cf153942a6503edf3a1f4381bac8092998acbadf4473df8f.webp",
+          "bundle_only": false,
+          "attributes": {
+            "manufacturer": "Gigabyte",
+            "brand": "Gigabyte",
+            "maker": "Gigabyte",
+            "vendor_brand": "Gigabyte",
+            "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
+            "model_name": "AORUS ELITE 360 GP-AORUS ELITE 360",
+            "part_numbers": "GP-AORUS ELITE 360",
+            "part_number": "GP-AORUS ELITE 360",
+            "mpn": "GP-AORUS ELITE 360",
+            "radiator_size_mm": 360,
+            "supported_radiator_mm": 360,
+            "radiator_mm": 360,
+            "size": 360,
+            "fan_count": 3,
+            "fans": 3,
+            "fan_rpm_min": 500,
+            "rpm_min": 500,
+            "fan_speed_min": 500,
+            "airflow_cfm": 73.39,
+            "airflow": "73.39 CFM",
+            "air_flow": 73.39,
+            "sockets": "LGA1851, AM5, AM4, LGA1700",
+            "socket_compat": "LGA1851, AM5, AM4, LGA1700",
+            "socket": "LGA1851, AM5, AM4, LGA1700",
+            "lighting": "Yes",
+            "led": "Yes",
+            "color": "Multi",
+            "colour": "Multi"
+          },
+          "model_code": null
+        },
+        {
+          "vendor_id": "tms",
+          "vendor_sku": "GP-AORUSELITE360",
+          "listing_key": "tms:GP-AORUSELITE360",
+          "url": "https://tms.co.il/cpu-cooling/corsair-gp-aoruselite360",
+          "price_ils": 852,
+          "in_stock": true,
+          "last_seen": "2026-12-20",
+          "seen_day": "2026-12-20",
+          "stale": false,
+          "title_raw": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
+          "category_guess": "cpu cooler",
+          "category_normalized": "aio",
+          "brand": "Gigabyte",
+          "mpn": "GP-AORUSELITE360",
+          "image_url": "https://tms.co.il/image/catalog/products/GP-AORUSELITE360/kyRDuYaK6k.jpg",
+          "bundle_only": false,
+          "attributes": {
+            "manufacturer": "Gigabyte",
+            "brand": "Gigabyte",
+            "maker": "Gigabyte",
+            "vendor_brand": "Gigabyte",
+            "model": "AORUS ELITE 360",
+            "model_name": "AORUS ELITE 360",
+            "part_numbers": "GP-AORUSELITE360",
+            "part_number": "GP-AORUSELITE360",
+            "mpn": "GP-AORUSELITE360",
+            "radiator_size_mm": 360,
+            "supported_radiator_mm": 360,
+            "radiator_mm": 360,
+            "size": 360,
+            "fan_size_mm": 120,
+            "fan_size": 120,
+            "fan_count": 3,
+            "fans": 3,
+            "sockets": "AM4, LGA1700, AM5, LGA1851",
+            "socket_compat": "AM4, LGA1700, AM5, LGA1851",
+            "socket": "AM4, LGA1700, AM5, LGA1851",
+            "lighting": "ARGB | LCD",
+            "led": "ARGB | LCD"
+          },
+          "model_code": null,
+          "eilat_price_ils": 722,
+          "eilat_presence": true,
+          "eilat_in_stock": false,
+          "eilat_stale": false,
+          "eilat_fresh_until": 1797800400,
+          "eilat_last_seen": "2026-12-20",
+          "eilat_url": "https://tms.co.il/cpu-cooling/corsair-gp-aoruselite360",
+          "eilat_bundle_only": false
+        }
+      ],
+      "image_url": "https://tms.co.il/image/catalog/products/GP-AORUSELITE360/kyRDuYaK6k.jpg",
+      "attribute_conflicts": {
+        "model": [
+          "AORUS ELITE 360 GP-AORUS ELITE 360",
+          "AORUS ELITE 360"
+        ],
+        "model_name": [
+          "AORUS ELITE 360 GP-AORUS ELITE 360",
+          "AORUS ELITE 360"
+        ],
+        "part_numbers": [
+          "GP-AORUS ELITE 360",
+          "GP-AORUSELITE360"
+        ],
+        "part_number": [
+          "GP-AORUS ELITE 360",
+          "GP-AORUSELITE360"
+        ],
+        "mpn": [
+          "GP-AORUS ELITE 360",
+          "GP-AORUSELITE360"
+        ],
+        "sockets": [
+          "LGA1851, AM5, AM4, LGA1700",
+          "AM4, LGA1700, AM5, LGA1851"
+        ],
+        "socket_compat": [
+          "LGA1851, AM5, AM4, LGA1700",
+          "AM4, LGA1700, AM5, LGA1851"
+        ],
+        "socket": [
+          "LGA1851, AM5, AM4, LGA1700",
+          "AM4, LGA1700, AM5, LGA1851"
+        ],
+        "lighting": [
+          "Yes",
+          "ARGB | LCD"
+        ],
+        "led": [
+          "Yes",
+          "ARGB | LCD"
+        ]
+      },
+      "best_offer": {
+        "vendor_id": "1pc",
+        "vendor_sku": "GP-AORUS ELITE 360",
+        "listing_key": "1pc:223858",
+        "url": "https://1pc.co.il/web/product/223858",
+        "price_ils": 810,
+        "in_stock": true,
+        "last_seen": "2026-12-20",
+        "seen_day": "2026-12-20",
+        "stale": false,
+        "title_raw": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
+        "category_guess": "cpu_cooling",
+        "category_normalized": "aio",
+        "brand": "Gigabyte",
+        "mpn": "GP-AORUS ELITE 360",
+        "image_url": "https://1pc.co.il/media/catalog/v1/bcbb5f2c5ccb0fc3cf153942a6503edf3a1f4381bac8092998acbadf4473df8f.webp",
+        "bundle_only": false,
+        "attributes": {
+          "manufacturer": "Gigabyte",
+          "brand": "Gigabyte",
+          "maker": "Gigabyte",
+          "vendor_brand": "Gigabyte",
+          "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
+          "model_name": "AORUS ELITE 360 GP-AORUS ELITE 360",
+          "part_numbers": "GP-AORUS ELITE 360",
+          "part_number": "GP-AORUS ELITE 360",
+          "mpn": "GP-AORUS ELITE 360",
+          "radiator_size_mm": 360,
+          "supported_radiator_mm": 360,
+          "radiator_mm": 360,
+          "size": 360,
+          "fan_count": 3,
+          "fans": 3,
+          "fan_rpm_min": 500,
+          "rpm_min": 500,
+          "fan_speed_min": 500,
+          "airflow_cfm": 73.39,
+          "airflow": "73.39 CFM",
+          "air_flow": 73.39,
+          "sockets": "LGA1851, AM5, AM4, LGA1700",
+          "socket_compat": "LGA1851, AM5, AM4, LGA1700",
+          "socket": "LGA1851, AM5, AM4, LGA1700",
+          "lighting": "Yes",
+          "led": "Yes",
+          "color": "Multi",
+          "colour": "Multi"
+        },
+        "model_code": null
+      },
+      "specs": {
+        "manufacturer": "Gigabyte",
+        "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
+        "part_numbers": [
+          "GP-AORUS ELITE 360"
+        ],
+        "radiator_size_mm": 360,
+        "radiator_length_mm": null,
+        "radiator_thickness_mm": null,
+        "fan_size_mm": 120,
+        "fan_count": 3,
+        "fan_rpm_min": 500,
+        "fan_rpm_max": null,
+        "noise_db": null,
+        "airflow_cfm": 73.39,
+        "sockets": [
+          "LGA1851",
+          "AM5",
+          "AM4",
+          "LGA1700"
+        ],
+        "connectors": null,
+        "lighting": "ARGB | LCD",
+        "color": "Multi"
+      },
+      "spec_sources": {
+        "fan_count": "vendor",
+        "fan_rpm_min": "vendor",
+        "sockets": "vendor",
+        "lighting": "vendor",
+        "airflow_cfm": "vendor",
+        "color": "vendor",
+        "radiator_size_mm": "vendor",
+        "model": "vendor",
+        "part_numbers": "vendor",
+        "manufacturer": "vendor",
+        "fan_size_mm": "vendor"
+      }
+    },
+    {
       "product_id": "model:aio:360-360-bk-ts4-ts4-360mm",
       "canonical_name": "1stPlayer TS4-360-BK 360mm ARGB Black",
       "description": null,
@@ -542134,22 +542424,22 @@
       }
     },
     {
-      "product_id": "model:aio:360-aorus-elite-360mm",
-      "canonical_name": "Gigabyte AORUS ELITE 360",
+      "product_id": "model:aio:360-aorus-elite-gp-ice-360mm-white",
+      "canonical_name": "Gigabyte GP AORUS ELITE 360 ICE",
       "description": null,
       "category": "aio",
       "brand": "Gigabyte",
-      "model": "AORUS ELITE 360",
+      "model": "GP-AORUS ELITE 360 ICE",
       "attributes": {
         "manufacturer": "Gigabyte",
         "brand": "Gigabyte",
         "maker": "Gigabyte",
         "vendor_brand": "Gigabyte",
-        "model": "AORUS ELITE 360",
-        "model_name": "AORUS ELITE 360",
-        "part_numbers": "GP-AORUSELITE360",
-        "part_number": "GP-AORUSELITE360",
-        "mpn": "GP-AORUSELITE360",
+        "model": "GP-AORUS ELITE 360 ICE",
+        "model_name": "GP-AORUS ELITE 360 ICE",
+        "part_numbers": "GP-AORUS ELITE 360 ICE",
+        "part_number": "GP-AORUS ELITE 360 ICE",
+        "mpn": "GP-AORUS ELITE 360 ICE",
         "radiator_size_mm": 360,
         "supported_radiator_mm": 360,
         "radiator_mm": 360,
@@ -542158,124 +542448,97 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "AM4, LGA1700, AM5, LGA1851",
-        "socket_compat": "AM4, LGA1700, AM5, LGA1851",
-        "socket": "AM4, LGA1700, AM5, LGA1851",
-        "lighting": "ARGB | LCD",
-        "led": "ARGB | LCD"
+        "lighting": "ARGB",
+        "led": "ARGB",
+        "color": "White",
+        "colour": "White"
       },
       "matched_by": "identity",
       "vendor_count": 1,
       "offers": [
         {
-          "vendor_id": "tms",
-          "vendor_sku": "GP-AORUSELITE360",
-          "listing_key": "tms:GP-AORUSELITE360",
-          "url": "https://tms.co.il/cpu-cooling/corsair-gp-aoruselite360",
-          "price_ils": 852,
+          "vendor_id": "1pc",
+          "vendor_sku": "GP-AORUS ELITE 360 ICE",
+          "listing_key": "1pc:223859",
+          "url": "https://1pc.co.il/web/product/223859",
+          "price_ils": 817,
           "in_stock": true,
           "last_seen": "2026-12-20",
           "seen_day": "2026-12-20",
           "stale": false,
-          "title_raw": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
-          "category_guess": "cpu cooler",
+          "title_raw": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
+          "category_guess": "cpu_cooling",
           "category_normalized": "aio",
           "brand": "Gigabyte",
-          "mpn": "GP-AORUSELITE360",
-          "image_url": "https://tms.co.il/image/catalog/products/GP-AORUSELITE360/kyRDuYaK6k.jpg",
+          "mpn": "GP-AORUS ELITE 360 ICE",
+          "image_url": "https://1pc.co.il/media/catalog/v1/e2a4e03e8d374e28be70154db3816060c7b293ce9c05cf68f8f159b94849cb68.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "Gigabyte",
             "brand": "Gigabyte",
             "maker": "Gigabyte",
             "vendor_brand": "Gigabyte",
-            "model": "AORUS ELITE 360",
-            "model_name": "AORUS ELITE 360",
-            "part_numbers": "GP-AORUSELITE360",
-            "part_number": "GP-AORUSELITE360",
-            "mpn": "GP-AORUSELITE360",
+            "model": "GP-AORUS ELITE 360 ICE",
+            "model_name": "GP-AORUS ELITE 360 ICE",
+            "part_numbers": "GP-AORUS ELITE 360 ICE",
+            "part_number": "GP-AORUS ELITE 360 ICE",
+            "mpn": "GP-AORUS ELITE 360 ICE",
             "radiator_size_mm": 360,
             "supported_radiator_mm": 360,
             "radiator_mm": 360,
             "size": 360,
-            "fan_size_mm": 120,
-            "fan_size": 120,
-            "fan_count": 3,
-            "fans": 3,
-            "sockets": "AM4, LGA1700, AM5, LGA1851",
-            "socket_compat": "AM4, LGA1700, AM5, LGA1851",
-            "socket": "AM4, LGA1700, AM5, LGA1851",
-            "lighting": "ARGB | LCD",
-            "led": "ARGB | LCD"
+            "lighting": "ARGB",
+            "led": "ARGB",
+            "color": "White",
+            "colour": "White"
           },
-          "model_code": null,
-          "eilat_price_ils": 722,
-          "eilat_presence": true,
-          "eilat_in_stock": false,
-          "eilat_stale": false,
-          "eilat_fresh_until": 1797800400,
-          "eilat_last_seen": "2026-12-20",
-          "eilat_url": "https://tms.co.il/cpu-cooling/corsair-gp-aoruselite360",
-          "eilat_bundle_only": false
+          "model_code": null
         }
       ],
-      "image_url": "https://tms.co.il/image/catalog/products/GP-AORUSELITE360/kyRDuYaK6k.jpg",
+      "image_url": "https://1pc.co.il/media/catalog/v1/e2a4e03e8d374e28be70154db3816060c7b293ce9c05cf68f8f159b94849cb68.webp",
       "best_offer": {
-        "vendor_id": "tms",
-        "vendor_sku": "GP-AORUSELITE360",
-        "listing_key": "tms:GP-AORUSELITE360",
-        "url": "https://tms.co.il/cpu-cooling/corsair-gp-aoruselite360",
-        "price_ils": 852,
+        "vendor_id": "1pc",
+        "vendor_sku": "GP-AORUS ELITE 360 ICE",
+        "listing_key": "1pc:223859",
+        "url": "https://1pc.co.il/web/product/223859",
+        "price_ils": 817,
         "in_stock": true,
         "last_seen": "2026-12-20",
         "seen_day": "2026-12-20",
         "stale": false,
-        "title_raw": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
-        "category_guess": "cpu cooler",
+        "title_raw": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
+        "category_guess": "cpu_cooling",
         "category_normalized": "aio",
         "brand": "Gigabyte",
-        "mpn": "GP-AORUSELITE360",
-        "image_url": "https://tms.co.il/image/catalog/products/GP-AORUSELITE360/kyRDuYaK6k.jpg",
+        "mpn": "GP-AORUS ELITE 360 ICE",
+        "image_url": "https://1pc.co.il/media/catalog/v1/e2a4e03e8d374e28be70154db3816060c7b293ce9c05cf68f8f159b94849cb68.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "Gigabyte",
           "brand": "Gigabyte",
           "maker": "Gigabyte",
           "vendor_brand": "Gigabyte",
-          "model": "AORUS ELITE 360",
-          "model_name": "AORUS ELITE 360",
-          "part_numbers": "GP-AORUSELITE360",
-          "part_number": "GP-AORUSELITE360",
-          "mpn": "GP-AORUSELITE360",
+          "model": "GP-AORUS ELITE 360 ICE",
+          "model_name": "GP-AORUS ELITE 360 ICE",
+          "part_numbers": "GP-AORUS ELITE 360 ICE",
+          "part_number": "GP-AORUS ELITE 360 ICE",
+          "mpn": "GP-AORUS ELITE 360 ICE",
           "radiator_size_mm": 360,
           "supported_radiator_mm": 360,
           "radiator_mm": 360,
           "size": 360,
-          "fan_size_mm": 120,
-          "fan_size": 120,
-          "fan_count": 3,
-          "fans": 3,
-          "sockets": "AM4, LGA1700, AM5, LGA1851",
-          "socket_compat": "AM4, LGA1700, AM5, LGA1851",
-          "socket": "AM4, LGA1700, AM5, LGA1851",
-          "lighting": "ARGB | LCD",
-          "led": "ARGB | LCD"
+          "lighting": "ARGB",
+          "led": "ARGB",
+          "color": "White",
+          "colour": "White"
         },
-        "model_code": null,
-        "eilat_price_ils": 722,
-        "eilat_presence": true,
-        "eilat_in_stock": false,
-        "eilat_stale": false,
-        "eilat_fresh_until": 1797800400,
-        "eilat_last_seen": "2026-12-20",
-        "eilat_url": "https://tms.co.il/cpu-cooling/corsair-gp-aoruselite360",
-        "eilat_bundle_only": false
+        "model_code": null
       },
       "specs": {
         "manufacturer": "Gigabyte",
-        "model": "AORUS ELITE 360",
+        "model": "GP-AORUS ELITE 360 ICE",
         "part_numbers": [
-          "GP-AORUSELITE360"
+          "GP-AORUS ELITE 360 ICE"
         ],
         "radiator_size_mm": 360,
         "radiator_length_mm": null,
@@ -542286,25 +542549,20 @@
         "fan_rpm_max": null,
         "noise_db": null,
         "airflow_cfm": null,
-        "sockets": [
-          "AM4",
-          "LGA1700",
-          "AM5",
-          "LGA1851"
-        ],
+        "sockets": null,
         "connectors": null,
-        "lighting": "ARGB | LCD",
-        "color": null
+        "lighting": "ARGB",
+        "color": "White"
       },
       "spec_sources": {
+        "color": "vendor",
         "lighting": "vendor",
-        "fan_count": "vendor",
-        "fan_size_mm": "vendor",
-        "sockets": "vendor",
         "radiator_size_mm": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
-        "manufacturer": "vendor"
+        "manufacturer": "vendor",
+        "fan_size_mm": "derived:aio.radiator_fan_size",
+        "fan_count": "derived:aio.radiator_fan_count"
       }
     },
     {
@@ -607562,7 +607820,7 @@
         "fan_bottom": "manufacturer",
         "fan_side": "manufacturer",
         "drive_bays_35": "vendor",
-        "drive_bays_25": "override",
+        "drive_bays_25": "vendor",
         "front_usb": "manufacturer",
         "dimensions_mm": "manufacturer",
         "side_panel": "manufacturer",
@@ -841789,283 +842047,6 @@
         "part_numbers": "vendor",
         "lighting": "catalog",
         "fanless": "vendor"
-      }
-    },
-    {
-      "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
-      "canonical_name": "Gigabyte Aorus Elite 360 GP-Aorus Multi",
-      "description": null,
-      "category": "cooler_air",
-      "brand": "Gigabyte",
-      "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
-      "attributes": {
-        "manufacturer": "Gigabyte",
-        "brand": "Gigabyte",
-        "maker": "Gigabyte",
-        "vendor_brand": "Gigabyte",
-        "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
-        "model_name": "AORUS ELITE 360 GP-AORUS ELITE 360",
-        "part_numbers": "GP-AORUS ELITE 360",
-        "part_number": "GP-AORUS ELITE 360",
-        "mpn": "GP-AORUS ELITE 360",
-        "fan_rpm_min": 500,
-        "rpm_min": 500,
-        "fan_speed_min": 500,
-        "airflow_cfm": 73.39,
-        "airflow": "73.39 CFM",
-        "air_flow": 73.39,
-        "sockets": "LGA1851, AM5, AM4, LGA1700",
-        "socket_compat": "LGA1851, AM5, AM4, LGA1700",
-        "socket": "LGA1851, AM5, AM4, LGA1700",
-        "lighting": "Yes",
-        "led": "Yes",
-        "color": "Multi",
-        "colour": "Multi"
-      },
-      "matched_by": "identity",
-      "vendor_count": 1,
-      "offers": [
-        {
-          "vendor_id": "1pc",
-          "vendor_sku": "GP-AORUS ELITE 360",
-          "listing_key": "1pc:223858",
-          "url": "https://1pc.co.il/web/product/223858",
-          "price_ils": 810,
-          "in_stock": true,
-          "last_seen": "2026-12-20",
-          "seen_day": "2026-12-20",
-          "stale": false,
-          "title_raw": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
-          "category_guess": "cpu_cooling",
-          "category_normalized": "cooler_air",
-          "brand": "Gigabyte",
-          "mpn": "GP-AORUS ELITE 360",
-          "image_url": "https://1pc.co.il/media/catalog/v1/bcbb5f2c5ccb0fc3cf153942a6503edf3a1f4381bac8092998acbadf4473df8f.webp",
-          "bundle_only": false,
-          "attributes": {
-            "manufacturer": "Gigabyte",
-            "brand": "Gigabyte",
-            "maker": "Gigabyte",
-            "vendor_brand": "Gigabyte",
-            "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
-            "model_name": "AORUS ELITE 360 GP-AORUS ELITE 360",
-            "part_numbers": "GP-AORUS ELITE 360",
-            "part_number": "GP-AORUS ELITE 360",
-            "mpn": "GP-AORUS ELITE 360",
-            "fan_rpm_min": 500,
-            "rpm_min": 500,
-            "fan_speed_min": 500,
-            "airflow_cfm": 73.39,
-            "airflow": "73.39 CFM",
-            "air_flow": 73.39,
-            "sockets": "LGA1851, AM5, AM4, LGA1700",
-            "socket_compat": "LGA1851, AM5, AM4, LGA1700",
-            "socket": "LGA1851, AM5, AM4, LGA1700",
-            "lighting": "Yes",
-            "led": "Yes",
-            "color": "Multi",
-            "colour": "Multi"
-          },
-          "model_code": null
-        }
-      ],
-      "image_url": "https://1pc.co.il/media/catalog/v1/bcbb5f2c5ccb0fc3cf153942a6503edf3a1f4381bac8092998acbadf4473df8f.webp",
-      "best_offer": {
-        "vendor_id": "1pc",
-        "vendor_sku": "GP-AORUS ELITE 360",
-        "listing_key": "1pc:223858",
-        "url": "https://1pc.co.il/web/product/223858",
-        "price_ils": 810,
-        "in_stock": true,
-        "last_seen": "2026-12-20",
-        "seen_day": "2026-12-20",
-        "stale": false,
-        "title_raw": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
-        "category_guess": "cpu_cooling",
-        "category_normalized": "cooler_air",
-        "brand": "Gigabyte",
-        "mpn": "GP-AORUS ELITE 360",
-        "image_url": "https://1pc.co.il/media/catalog/v1/bcbb5f2c5ccb0fc3cf153942a6503edf3a1f4381bac8092998acbadf4473df8f.webp",
-        "bundle_only": false,
-        "attributes": {
-          "manufacturer": "Gigabyte",
-          "brand": "Gigabyte",
-          "maker": "Gigabyte",
-          "vendor_brand": "Gigabyte",
-          "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
-          "model_name": "AORUS ELITE 360 GP-AORUS ELITE 360",
-          "part_numbers": "GP-AORUS ELITE 360",
-          "part_number": "GP-AORUS ELITE 360",
-          "mpn": "GP-AORUS ELITE 360",
-          "fan_rpm_min": 500,
-          "rpm_min": 500,
-          "fan_speed_min": 500,
-          "airflow_cfm": 73.39,
-          "airflow": "73.39 CFM",
-          "air_flow": 73.39,
-          "sockets": "LGA1851, AM5, AM4, LGA1700",
-          "socket_compat": "LGA1851, AM5, AM4, LGA1700",
-          "socket": "LGA1851, AM5, AM4, LGA1700",
-          "lighting": "Yes",
-          "led": "Yes",
-          "color": "Multi",
-          "colour": "Multi"
-        },
-        "model_code": null
-      },
-      "specs": {
-        "manufacturer": "Gigabyte",
-        "model": "AORUS ELITE 360 GP-AORUS ELITE 360",
-        "part_numbers": [
-          "GP-AORUS ELITE 360"
-        ],
-        "fan_size_mm": null,
-        "fan_rpm_min": 500,
-        "fan_rpm_max": null,
-        "noise_db": null,
-        "airflow_cfm": 73.39,
-        "height_mm": null,
-        "sockets": [
-          "LGA1851",
-          "AM5",
-          "AM4",
-          "LGA1700"
-        ],
-        "tdp_w": null,
-        "fanless": null,
-        "lighting": "Yes",
-        "color": "Multi"
-      },
-      "spec_sources": {
-        "fan_rpm_min": "vendor",
-        "sockets": "vendor",
-        "lighting": "vendor",
-        "airflow_cfm": "vendor",
-        "color": "vendor",
-        "model": "vendor",
-        "part_numbers": "vendor",
-        "manufacturer": "vendor"
-      }
-    },
-    {
-      "product_id": "model:cooler_air:360-aorus-elite-gp-ice-white",
-      "canonical_name": "Gigabyte GP-Aorus Elite 360 ICE ARGB White",
-      "description": null,
-      "category": "cooler_air",
-      "brand": "Gigabyte",
-      "model": "GP-AORUS ELITE 360 ICE",
-      "attributes": {
-        "manufacturer": "Gigabyte",
-        "brand": "Gigabyte",
-        "maker": "Gigabyte",
-        "vendor_brand": "Gigabyte",
-        "model": "GP-AORUS ELITE 360 ICE",
-        "model_name": "GP-AORUS ELITE 360 ICE",
-        "part_numbers": "GP-AORUS ELITE 360 ICE",
-        "part_number": "GP-AORUS ELITE 360 ICE",
-        "mpn": "GP-AORUS ELITE 360 ICE",
-        "lighting": "ARGB",
-        "led": "ARGB",
-        "color": "White",
-        "colour": "White"
-      },
-      "matched_by": "identity",
-      "vendor_count": 1,
-      "offers": [
-        {
-          "vendor_id": "1pc",
-          "vendor_sku": "GP-AORUS ELITE 360 ICE",
-          "listing_key": "1pc:223859",
-          "url": "https://1pc.co.il/web/product/223859",
-          "price_ils": 817,
-          "in_stock": true,
-          "last_seen": "2026-12-20",
-          "seen_day": "2026-12-20",
-          "stale": false,
-          "title_raw": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
-          "category_guess": "cpu_cooling",
-          "category_normalized": "cooler_air",
-          "brand": "Gigabyte",
-          "mpn": "GP-AORUS ELITE 360 ICE",
-          "image_url": "https://1pc.co.il/media/catalog/v1/e2a4e03e8d374e28be70154db3816060c7b293ce9c05cf68f8f159b94849cb68.webp",
-          "bundle_only": false,
-          "attributes": {
-            "manufacturer": "Gigabyte",
-            "brand": "Gigabyte",
-            "maker": "Gigabyte",
-            "vendor_brand": "Gigabyte",
-            "model": "GP-AORUS ELITE 360 ICE",
-            "model_name": "GP-AORUS ELITE 360 ICE",
-            "part_numbers": "GP-AORUS ELITE 360 ICE",
-            "part_number": "GP-AORUS ELITE 360 ICE",
-            "mpn": "GP-AORUS ELITE 360 ICE",
-            "lighting": "ARGB",
-            "led": "ARGB",
-            "color": "White",
-            "colour": "White"
-          },
-          "model_code": null
-        }
-      ],
-      "image_url": "https://1pc.co.il/media/catalog/v1/e2a4e03e8d374e28be70154db3816060c7b293ce9c05cf68f8f159b94849cb68.webp",
-      "best_offer": {
-        "vendor_id": "1pc",
-        "vendor_sku": "GP-AORUS ELITE 360 ICE",
-        "listing_key": "1pc:223859",
-        "url": "https://1pc.co.il/web/product/223859",
-        "price_ils": 817,
-        "in_stock": true,
-        "last_seen": "2026-12-20",
-        "seen_day": "2026-12-20",
-        "stale": false,
-        "title_raw": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
-        "category_guess": "cpu_cooling",
-        "category_normalized": "cooler_air",
-        "brand": "Gigabyte",
-        "mpn": "GP-AORUS ELITE 360 ICE",
-        "image_url": "https://1pc.co.il/media/catalog/v1/e2a4e03e8d374e28be70154db3816060c7b293ce9c05cf68f8f159b94849cb68.webp",
-        "bundle_only": false,
-        "attributes": {
-          "manufacturer": "Gigabyte",
-          "brand": "Gigabyte",
-          "maker": "Gigabyte",
-          "vendor_brand": "Gigabyte",
-          "model": "GP-AORUS ELITE 360 ICE",
-          "model_name": "GP-AORUS ELITE 360 ICE",
-          "part_numbers": "GP-AORUS ELITE 360 ICE",
-          "part_number": "GP-AORUS ELITE 360 ICE",
-          "mpn": "GP-AORUS ELITE 360 ICE",
-          "lighting": "ARGB",
-          "led": "ARGB",
-          "color": "White",
-          "colour": "White"
-        },
-        "model_code": null
-      },
-      "specs": {
-        "manufacturer": "Gigabyte",
-        "model": "GP-AORUS ELITE 360 ICE",
-        "part_numbers": [
-          "GP-AORUS ELITE 360 ICE"
-        ],
-        "fan_size_mm": null,
-        "fan_rpm_min": null,
-        "fan_rpm_max": null,
-        "noise_db": null,
-        "airflow_cfm": null,
-        "height_mm": null,
-        "sockets": null,
-        "tdp_w": null,
-        "fanless": null,
-        "lighting": "ARGB",
-        "color": "White"
-      },
-      "spec_sources": {
-        "color": "vendor",
-        "lighting": "vendor",
-        "model": "vendor",
-        "part_numbers": "vendor",
-        "manufacturer": "vendor"
       }
     },
     {
@@ -1125379,7 +1125360,7 @@
     },
     {
       "product_id": "model:motherboard:a-b550-gaming-rog-strix-atx",
-      "canonical_name": "ASUS ROG Strix B550-A Gaming WIFI7",
+      "canonical_name": "ASUS ROG Strix B550-A Gaming",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1125414,6 +1125395,9 @@
         "motherboard_size": "ATX",
         "board_size": "ATX",
         "format": "ATX",
+        "memory_type": "DDR4",
+        "memory_support": "DDR4",
+        "ram_type": "DDR4",
         "memory_slots": 4,
         "slots": 4,
         "dimm_slots": 4,
@@ -1125426,8 +1125410,8 @@
         "m_2_slots": "3",
         "m2_slot_details": "3",
         "m_2_slot_details": "3",
-        "sata_ports": 2,
-        "sata_connections": 2,
+        "sata_ports": 6,
+        "sata_connections": 6,
         "storage_interface": "M.2 PCIe, SATA3",
         "storage_interfaces": "M.2 PCIe, SATA3",
         "drive_interfaces": "M.2 PCIe, SATA3",
@@ -1125439,11 +1125423,13 @@
         "video_outputs": "HDMI | DisplayPort",
         "display_outputs": "HDMI | DisplayPort",
         "graphics_output": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 7",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI7",
-        "wireless_std": "Wi-Fi 7",
-        "spec_wireless": "Wi-Fi 7",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 1,
         "thunderbolt": 1,
         "raid_support": "Yes",
@@ -1125452,10 +1125438,9 @@
         "usb_ports": "USB Type-C | USB 3.2 | USB 2.0",
         "usb_a_ports": "USB Type-C | USB 3.2 | USB 2.0",
         "usb_c_ports": "USB Type-C | USB 3.2 | USB 2.0",
-        "audio": "Realtek ALC4080",
-        "audio_chip": "Realtek ALC4080",
+        "audio": "3 port",
+        "audio_chip": "3 port",
         "expansion_slots": "PCIe 3.0 x16, mode x4 | PCIe 3.0 x1 | PCIe 4.0 x16",
-        "bios": "UEFI AMI",
         "color": "Black / White",
         "colour": "Black / White",
         "m2_slots": 3
@@ -1125700,7 +1125685,7 @@
         "chipset": "B550",
         "cpu_support": "AMD Ryzen 5000 / 4000 / 3000",
         "form_factor": "ATX",
-        "memory_type": null,
+        "memory_type": "DDR4",
         "memory_slots": 4,
         "memory_max_gb": 128,
         "memory_speeds": null,
@@ -1125710,50 +1125695,51 @@
         "m2_slots": [
           "3"
         ],
-        "sata_ports": 2,
+        "sata_ports": 6,
         "storage_interface": [
           "M.2 PCIe",
           "SATA3"
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 7",
-        "bluetooth": null,
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 1,
         "ecc_support": null,
         "raid_support": true,
         "usb_ports": "USB Type-C | USB 3.2 | USB 2.0",
-        "audio": "Realtek ALC4080",
+        "audio": "3 port",
         "expansion_slots": "PCIe 3.0 x16, mode x4 | PCIe 3.0 x1 | PCIe 4.0 x16",
-        "bios": "UEFI AMI",
+        "bios": null,
         "lighting": null,
         "color": "Black / White"
       },
       "spec_sources": {
-        "chipset": "witness",
+        "chipset": "vendor",
         "socket": "reference",
+        "memory_type": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "form_factor": "reference",
-        "ethernet": "catalog",
+        "ethernet": "vendor",
         "onboard_video": "vendor",
         "usb_ports": "vendor",
-        "audio": "catalog",
-        "raid_support": "catalog",
+        "audio": "vendor",
+        "raid_support": "vendor",
         "memory_slots": "reference",
         "thunderbolt_ports": "vendor",
         "storage_interface": "vendor",
         "expansion_slots": "vendor",
         "m2_slots": "vendor",
-        "sata_ports": "catalog",
+        "sata_ports": "vendor",
         "pcie_x16_slots": "vendor",
         "pcie_x1_slots": "vendor",
         "memory_max_gb": "reference",
         "color": "reference",
-        "wireless": "catalog",
-        "bios": "catalog",
-        "cpu_support": "derived:motherboard.chipset_cpu_table"
+        "cpu_support": "derived:motherboard.chipset_cpu_table",
+        "wireless": "derived:motherboard.no_wifi_in_rich_table",
+        "bluetooth": "derived:motherboard.no_wifi_no_bluetooth"
       }
     },
     {
@@ -1239908,6 +1239894,9 @@
         "motherboard_size": "Micro-ATX",
         "board_size": "Micro-ATX",
         "format": "Micro-ATX",
+        "memory_type": "DDR5",
+        "memory_support": "DDR5",
+        "ram_type": "DDR5",
         "wireless": "Yes",
         "wifi": "Yes",
         "wifi_standard": "Yes",
@@ -1239963,6 +1239952,9 @@
             "motherboard_size": "Micro-ATX",
             "board_size": "Micro-ATX",
             "format": "Micro-ATX",
+            "memory_type": "DDR5",
+            "memory_support": "DDR5",
+            "ram_type": "DDR5",
             "wireless": "Yes",
             "wifi": "Yes",
             "wifi_standard": "Yes",
@@ -1239992,7 +1239984,7 @@
         "chipset": "B760",
         "cpu_support": "Intel Core 14th Gen / 13th Gen / 12th Gen",
         "form_factor": "Micro-ATX",
-        "memory_type": null,
+        "memory_type": "DDR5",
         "memory_slots": null,
         "memory_max_gb": null,
         "memory_speeds": null,
@@ -1240019,6 +1240011,7 @@
       "spec_sources": {
         "chipset": "vendor",
         "socket": "vendor",
+        "memory_type": "vendor",
         "form_factor": "vendor",
         "wireless": "vendor",
         "model": "vendor",
@@ -1406924,7 +1406917,7 @@
       }
     },
     {
-      "product_id": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-black",
+      "product_id": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black",
       "canonical_name": "Gigabyte AORUS P1600W Titanium GP AP1600TM AI TOP",
       "description": null,
       "category": "psu",
@@ -1406940,12 +1406933,19 @@
         "part_numbers": "GP-AP1600TM AI TOP",
         "part_number": "GP-AP1600TM AI TOP",
         "mpn": "GP-AP1600TM AI TOP",
+        "type": "ATX",
+        "form_factor": "ATX",
+        "wattage_w": 1600,
+        "wattage": "1600W",
+        "power_consumption": 1600,
         "efficiency": "80 PLUS Titanium",
         "efficiency_rating": "80+ Titanium",
         "80plus": "80+ Titanium",
         "fanless": "No",
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
+        "atx4_connectors": 1,
+        "atx_24pin": 1,
         "pcie16_connectors": 2,
         "pcie16pin": 2,
         "12v_2x6": 2,
@@ -1406986,6 +1406986,9 @@
             "part_numbers": "GP-AP1600TM AI TOP",
             "part_number": "GP-AP1600TM AI TOP",
             "mpn": "GP-AP1600TM AI TOP",
+            "wattage_w": 1600,
+            "wattage": "1600W",
+            "power_consumption": 1600,
             "efficiency": "80 PLUS Titanium",
             "efficiency_rating": "80+ Titanium",
             "80plus": "80+ Titanium",
@@ -1407032,6 +1407035,9 @@
           "part_numbers": "GP-AP1600TM AI TOP",
           "part_number": "GP-AP1600TM AI TOP",
           "mpn": "GP-AP1600TM AI TOP",
+          "wattage_w": 1600,
+          "wattage": "1600W",
+          "power_consumption": 1600,
           "efficiency": "80 PLUS Titanium",
           "efficiency_rating": "80+ Titanium",
           "80plus": "80+ Titanium",
@@ -1407055,8 +1407061,8 @@
         "part_numbers": [
           "GP-AP1600TM AI TOP"
         ],
-        "type": null,
-        "wattage_w": null,
+        "type": "ATX",
+        "wattage_w": 1600,
         "series_wattage_range": null,
         "efficiency": "80+ Titanium",
         "modular": null,
@@ -1407064,7 +1407070,7 @@
         "fan_size_mm": null,
         "fanless": false,
         "atx_version": "ATX 3.1",
-        "atx4_connectors": null,
+        "atx4_connectors": 1,
         "eps8_connectors": null,
         "pcie16_connectors": 2,
         "pcie8_connectors": null,
@@ -1407079,10 +1407085,13 @@
         "sata_connectors": "vendor",
         "pcie16_connectors": "vendor",
         "atx_version": "vendor",
+        "wattage_w": "vendor",
         "efficiency": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "type": "derived:psu.no_small_form_marker",
+        "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
     },
@@ -1483590,6 +1483599,10 @@
     "model:cpu:12700f": "model:cpu:corei712700f",
     "model:cpu:14700kf-tray": "model:cpu:corei714700kf-tray",
     "model:cpu:14900k-tray": "model:cpu:corei914900k-tray",
+    "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+    "model:cooler_air:360-aorus-elite-gp-ice-white": "model:aio:360-aorus-elite-gp-ice-360mm-white",
+    "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-black": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black",
+    "model:aio:360-aorus-elite-360mm": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
     "model:storage:0-5-9100-pro-8000gb-m2pcie-m22280": "model:storage:0-5-9100-pro-8000gb-nvme-m22280",
     "model:case:2-pop-vision-black-2": "model:case:03-2-c-fd-pop-pov2a-vision-black",
     "model:storage:purple-wd-8000gb-sata-35-5640": "model:storage:purple-wd-8000gb-sata-35",
@@ -1483597,12 +1483610,12 @@
     "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2": "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white",
     "model:case_fan:9050108-co-ww-120mm-1-rgb-black": "model:case_fan:elite-icue-performance-pwm-sp120-120mm-rgb-black",
     "model:storage:0-4-990-1000gb-pciegen40-m22280": "model:storage:mz-v9v1t0bw-1000gb",
-    "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
+    "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-black": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
     "model:memory:08k-1-3200-8gb-8gb-cl16-ddr4-iii-netac-ntshd4p32sp-shadow-8gb-3200mhz-cl16-black": "model:memory:08k-1-3200-8gb-8gb-cl16-ddr4-iii-ntshd4p32sp-shadow-8gb-3200mhz-cl16-black",
     "model:memory:1-16gb-16gb-16k-3200-cl16-ddr4-iii-netac-ntshd4p32sp-shadow-16gb-3200mhz-cl16-black": "model:memory:1-16gb-16gb-16k-3200-cl16-ddr4-iii-ntshd4p32sp-shadow-16gb-3200mhz-cl16-black",
     "model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-netac-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black": "model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
     "model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-netac-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black": "model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black",
-    "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-black",
+    "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top": "model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black",
     "model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb": "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
     "model:gpu:5060-8g-8gl-gv-low-n5060oc-oc-profile-rtx-8gb": "model:gpu:1xhdmi-3xdp-5060-8gb-gddr7-geforce-low-oc-profile-rtx-8gb",
     "model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black": "model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
@@ -1486674,7 +1486687,7 @@
     "model:memory:2x16gb-6000-cl36-orion-v-amd-32gb-x2-6000mhz-cl36-rgb-grey": "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey",
     "model:motherboard:b760m-aorus-elite-ax-microatx": "model:motherboard:aorus-atx-ax-b760m-ddr5-displayport-elite-hdmi-lga1700-micro-microatx",
     "model:motherboard:b850-ai-top-atx": "model:motherboard:7-ai-am5-b850-hdmi-top-wifi-atx",
-    "model:aio:aorus-elite-360-360mm": "model:aio:360-aorus-elite-360mm",
+    "model:aio:aorus-elite-360-360mm": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
     "model:aio:aorus-elite-360-ice-360mm": "model:aio:360-aorus-elite-ice-360mm",
     "model:psu:ud1600pm-pg5-ai-top-5-0-modular-1600w": "model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w",
     "model:psu:gsk-v2-atx3-1-full-modular-750w-full": "model:psu:1-atx3-full-gsk-modular-v2-750w-full",
@@ -1489616,7 +1489629,7 @@
     "mpn:motherboard:gb850aoruselitepice": "model:motherboard:aorus-b850-elite-ice-p-atx",
     "mpn:motherboard:gb850maorusstealth": "model:motherboard:aorus-b850m-stealth-microatx",
     "mpn:aio:ghs2lcds36tb": "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
-    "mpn:aio:gpaoruselite360": "model:aio:360-aorus-elite-360mm",
+    "mpn:aio:gpaoruselite360": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
     "mpn:aio:gpaoruselite360i": "model:aio:360-aorus-elite-ice-360mm",
     "mpn:psu:gpud1600pmpg5": "model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w",
     "mpn:psu:gsk750v2": "model:psu:1-atx3-full-gsk-modular-v2-750w-full",
@@ -1501679,6 +1501692,70 @@
     {
       "kind": "variant_conflict",
       "category": "aio",
+      "product_id": "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "1pc:223858",
+          "vendor": "1pc",
+          "vendor_sku": "GP-AORUS ELITE 360",
+          "title": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
+          "price": 810
+        },
+        {
+          "listing_key": "tms:GP-AORUSELITE360",
+          "vendor": "tms",
+          "vendor_sku": "GP-AORUSELITE360",
+          "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
+          "price": 852
+        }
+      ],
+      "model_code": "360-360-aorus-aorus-elite-elite-gp",
+      "manufacturer_pn": [
+        "GPAORUSELITE360"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "aio",
+      "product_id": "model:aio:360-aorus-elite-ice-360mm",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "tms:GP-AORUSELITE360I",
+          "vendor": "tms",
+          "vendor_sku": "GP-AORUSELITE360I",
+          "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360 ICE",
+          "price": 852
+        }
+      ],
+      "model_code": "360-aorus-elite-ice",
+      "manufacturer_pn": [
+        "GPAORUSELITE360I"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "aio",
+      "product_id": "model:aio:360-aorus-elite-gp-ice-360mm-white",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "1pc:223859",
+          "vendor": "1pc",
+          "vendor_sku": "GP-AORUS ELITE 360 ICE",
+          "title": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
+          "price": 817
+        }
+      ],
+      "model_code": "360-aorus-elite-gp-ice",
+      "manufacturer_pn": [
+        "GPAORUSELITE360ICE"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "aio",
       "product_id": "model:aio:360-aorus-aoruswii360-cooler-gp-gp-ii-liquid-waterforce-360mm",
       "vendor": "",
       "offers": [
@@ -1501726,44 +1501803,6 @@
       "model_code": "360-aorus-aoruswii360i-cooler-gp-gp-ice-ii-liquid-waterforce",
       "manufacturer_pn": [
         "GPAORUSWII360I"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "aio",
-      "product_id": "model:aio:360-aorus-elite-360mm",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "tms:GP-AORUSELITE360",
-          "vendor": "tms",
-          "vendor_sku": "GP-AORUSELITE360",
-          "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360",
-          "price": 852
-        }
-      ],
-      "model_code": "360-aorus-elite",
-      "manufacturer_pn": [
-        "GPAORUSELITE360"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "aio",
-      "product_id": "model:aio:360-aorus-elite-ice-360mm",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "tms:GP-AORUSELITE360I",
-          "vendor": "tms",
-          "vendor_sku": "GP-AORUSELITE360I",
-          "title": "מערכת קירור נוזלי למעבד Gigabyte AORUS ELITE 360 ICE",
-          "price": 852
-        }
-      ],
-      "model_code": "360-aorus-elite-ice",
-      "manufacturer_pn": [
-        "GPAORUSELITE360I"
       ]
     },
     {
@@ -1502324,138 +1502363,6 @@
     {
       "kind": "variant_conflict",
       "category": "case_fan",
-      "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "1pc:221429",
-          "vendor": "1pc",
-          "vendor_sku": "12RSLIND1F3B",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-          "price": 665
-        },
-        {
-          "listing_key": "tms:12RSLIND1F3B",
-          "vendor": "tms",
-          "vendor_sku": "12RSLIND1F3B",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
-          "price": 595
-        },
-        {
-          "listing_key": "yahav:11695",
-          "vendor": "yahav",
-          "vendor_sku": "12RSLIND1F3B",
-          "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-          "price": 580
-        }
-      ],
-      "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-      "manufacturer_pn": [
-        "12RSLIND1F3B"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "case_fan",
-      "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "1pc:221425",
-          "vendor": "1pc",
-          "vendor_sku": "12RSLIND1F1B",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
-          "price": 265
-        },
-        {
-          "listing_key": "tms:12RSLIND1F1B",
-          "vendor": "tms",
-          "vendor_sku": "12RSLIND1F1B",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
-          "price": 238
-        },
-        {
-          "listing_key": "yahav:11688",
-          "vendor": "yahav",
-          "vendor_sku": "12RSLIND1F1B",
-          "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-          "price": 235
-        }
-      ],
-      "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
-      "manufacturer_pn": [
-        "12RSLIND1F1B"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "case_fan",
-      "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "1pc:221426",
-          "vendor": "1pc",
-          "vendor_sku": "12RSLIND1F1W",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-          "price": 275
-        },
-        {
-          "listing_key": "tms:12RSLIND1F1W",
-          "vendor": "tms",
-          "vendor_sku": "12RSLIND1F1W",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
-          "price": 248
-        },
-        {
-          "listing_key": "yahav:11689",
-          "vendor": "yahav",
-          "vendor_sku": "12RSLIND1F1W",
-          "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-          "price": 245
-        }
-      ],
-      "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
-      "manufacturer_pn": [
-        "12RSLIND1F1W"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "case_fan",
-      "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "1pc:221430",
-          "vendor": "1pc",
-          "vendor_sku": "12RSLIND1F3W",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-          "price": 623
-        },
-        {
-          "listing_key": "tms:12RSLIND1F3W",
-          "vendor": "tms",
-          "vendor_sku": "12RSLIND1F3W",
-          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
-          "price": 611
-        },
-        {
-          "listing_key": "yahav:11697",
-          "vendor": "yahav",
-          "vendor_sku": "12RSLIND1F3W",
-          "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-          "price": 590
-        }
-      ],
-      "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
-      "manufacturer_pn": [
-        "12RSLIND1F3W"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "case_fan",
       "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
       "vendor": "",
       "offers": [
@@ -1502583,6 +1502490,138 @@
       "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
       "manufacturer_pn": [
         "12RSLIN1F3W"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "case_fan",
+      "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "1pc:221429",
+          "vendor": "1pc",
+          "vendor_sku": "12RSLIND1F3B",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+          "price": 665
+        },
+        {
+          "listing_key": "tms:12RSLIND1F3B",
+          "vendor": "tms",
+          "vendor_sku": "12RSLIND1F3B",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack שחור",
+          "price": 595
+        },
+        {
+          "listing_key": "yahav:11695",
+          "vendor": "yahav",
+          "vendor_sku": "12RSLIND1F3B",
+          "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+          "price": 580
+        }
+      ],
+      "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+      "manufacturer_pn": [
+        "12RSLIND1F3B"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "case_fan",
+      "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-black",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "1pc:221425",
+          "vendor": "1pc",
+          "vendor_sku": "12RSLIND1F1B",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור 12RSLIND1F1B",
+          "price": 265
+        },
+        {
+          "listing_key": "tms:12RSLIND1F1B",
+          "vendor": "tms",
+          "vendor_sku": "12RSLIND1F1B",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade שחור",
+          "price": 238
+        },
+        {
+          "listing_key": "yahav:11688",
+          "vendor": "yahav",
+          "vendor_sku": "12RSLIND1F1B",
+          "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+          "price": 235
+        }
+      ],
+      "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
+      "manufacturer_pn": [
+        "12RSLIND1F1B"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "case_fan",
+      "product_id": "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-1-rgb-white",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "1pc:221426",
+          "vendor": "1pc",
+          "vendor_sku": "12RSLIND1F1W",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+          "price": 275
+        },
+        {
+          "listing_key": "tms:12RSLIND1F1W",
+          "vendor": "tms",
+          "vendor_sku": "12RSLIND1F1W",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade לבן",
+          "price": 248
+        },
+        {
+          "listing_key": "yahav:11689",
+          "vendor": "yahav",
+          "vendor_sku": "12RSLIND1F1W",
+          "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+          "price": 245
+        }
+      ],
+      "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
+      "manufacturer_pn": [
+        "12RSLIND1F1W"
+      ]
+    },
+    {
+      "kind": "variant_conflict",
+      "category": "case_fan",
+      "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white",
+      "vendor": "",
+      "offers": [
+        {
+          "listing_key": "1pc:221430",
+          "vendor": "1pc",
+          "vendor_sku": "12RSLIND1F3W",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+          "price": 623
+        },
+        {
+          "listing_key": "tms:12RSLIND1F3W",
+          "vendor": "tms",
+          "vendor_sku": "12RSLIND1F3W",
+          "title": "Lian-Li 120mm UNI FAN SL-INF LCD FLEX Reverse Blade 3-Pack לבן",
+          "price": 611
+        },
+        {
+          "listing_key": "yahav:11697",
+          "vendor": "yahav",
+          "vendor_sku": "12RSLIND1F3W",
+          "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF LCD Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+          "price": 590
+        }
+      ],
+      "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
+      "manufacturer_pn": [
+        "12RSLIND1F3W"
       ]
     },
     {
@@ -1503711,44 +1503750,6 @@
       ],
       "model_code": "120-assassin-peerless-se",
       "manufacturer_pn": []
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "cooler_air",
-      "product_id": "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "1pc:223858",
-          "vendor": "1pc",
-          "vendor_sku": "GP-AORUS ELITE 360",
-          "title": "קירור למעבד Gigabyte AORUS ELITE 360 GP-AORUS ELITE 360, שחור",
-          "price": 810
-        }
-      ],
-      "model_code": "360-360-aorus-aorus-elite-elite-gp",
-      "manufacturer_pn": [
-        "GPAORUSELITE360"
-      ]
-    },
-    {
-      "kind": "variant_conflict",
-      "category": "cooler_air",
-      "product_id": "model:cooler_air:360-aorus-elite-gp-ice-white",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "1pc:223859",
-          "vendor": "1pc",
-          "vendor_sku": "GP-AORUS ELITE 360 ICE",
-          "title": "קירור למעבד Gigabyte GP-AORUS ELITE 360 ICE, לבן",
-          "price": 817
-        }
-      ],
-      "model_code": "360-aorus-elite-gp-ice",
-      "manufacturer_pn": [
-        "GPAORUSELITE360ICE"
-      ]
     },
     {
       "kind": "variant_conflict",
@@ -1505367,7 +1505368,7 @@
       "blocked_pairs": []
     }
   ],
-  "review_queue_count": 661,
+  "review_queue_count": 660,
   "skipped_vendors": [
     "ksp"
   ],
@@ -1511485,7 +1511486,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "e3e025db707d4fdc2e007a1d1124f049afaa2231",
+  "source_revision": "8e9c692a2f79d69ec17c4ed00040dc6449f3d307",
   "qa_open_product_fields": [
     [
       "model:aio:360-freezer-iii-liquid-pro-360mm-black",
@@ -1511644,10 +1511645,6 @@
       "fan_rpm_min"
     ],
     [
-      "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
-      "color"
-    ],
-    [
       "model:cooler_air:77-l12sx77-nh-77mm-120mm",
       "height_mm"
     ],
@@ -1511706,22 +1511703,6 @@
     [
       "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
       "lighting"
-    ],
-    [
-      "model:motherboard:a-b550-gaming-rog-strix-atx",
-      "chipset"
-    ],
-    [
-      "model:motherboard:a-b550-gaming-rog-strix-atx",
-      "memory_type"
-    ],
-    [
-      "model:motherboard:a-b550-gaming-rog-strix-atx",
-      "sata_ports"
-    ],
-    [
-      "model:motherboard:a-b550-gaming-rog-strix-atx",
-      "socket"
     ],
     [
       "model:motherboard:a520m-ds3h-wifi6e-microatx",
@@ -1513220,11 +1513201,6 @@
       "model:case:304-node-black",
       "max_cooler_height_mm",
       "2a790b6c339258b8e4d76567cb7744452028bcbcf71e80869dc6255999d7176b"
-    ],
-    [
-      "model:case:3500x-black",
-      "drive_bays_25",
-      "24361afb0f25f4e9409457c8358c8b47688e7cdca7db53ff3599893a1fa25bba"
     ],
     [
       "model:case:3500x-black",
@@ -1518474,11 +1518450,6 @@
       "4be6fd975ab931d8e27b3b219d5cab0595059defe50a6a454b244b3ad2486c17"
     ],
     [
-      "model:case:3500x-black",
-      "drive_bays_25",
-      "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
-    ],
-    [
       "model:case:3x-fans-masterbox-mesh-td500-white",
       "side_panel",
       "4be6fd975ab931d8e27b3b219d5cab0595059defe50a6a454b244b3ad2486c17"
@@ -1519726,14 +1519697,14 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16665,
-      "issues": 96,
+      "conflicts": 16650,
+      "issues": 94,
       "invalid": 1380
     },
-    "distinct_disagreements": 6328,
-    "distinct_product_fields": 5185,
-    "open_product_fields": 88,
-    "audit_only_spec_comparisons": 4692,
+    "distinct_disagreements": 6323,
+    "distinct_product_fields": 5182,
+    "open_product_fields": 83,
+    "audit_only_spec_comparisons": 4694,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 74,
@@ -1519761,28 +1519732,26 @@
       "compatible_video_scope": 107,
       "estimated_filter": 39,
       "exact_primary_source": 128,
-      "inferred_model": 1129,
+      "inferred_model": 1130,
       "listing_identifiers": 23,
       "matching_projection": 732,
       "model_repeats_kit_specs": 148,
       "model_repeats_specs": 33,
       "part_number_label": 96,
       "part_number_spelling": 123,
-      "ranked_source": 311,
+      "ranked_source": 312,
       "wrong_brand_filter": 23
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 131,
+    "open_total": 120,
     "open_by_kind": {
-      "core_gap": 3,
       "duplicate_vendor": 5,
       "identity_merge": 2,
       "packaging_conflict": 14,
-      "spec_conflict": 93,
-      "variant_conflict": 14
+      "spec_conflict": 86,
+      "variant_conflict": 13
     },
     "sampled_open_by_kind": {
-      "core_gap": 3,
       "duplicate_vendor": 3,
       "identity_merge": 2,
       "packaging_conflict": 3,
@@ -1519792,20 +1519761,6 @@
     "reopened_reviews": 8,
     "legacy_unverified": 841,
     "by_scope": [
-      {
-        "kind": "core_gap",
-        "category": "motherboard",
-        "field": "",
-        "disposition": "open",
-        "count": 2
-      },
-      {
-        "kind": "core_gap",
-        "category": "psu",
-        "field": "",
-        "disposition": "open",
-        "count": 1
-      },
       {
         "kind": "duplicate_vendor",
         "category": "aio",
@@ -1520021,7 +1519976,7 @@
         "category": "aio",
         "field": "color",
         "disposition": "audit_only",
-        "count": 6
+        "count": 7
       },
       {
         "kind": "spec_conflict",
@@ -1520105,7 +1520060,7 @@
         "category": "aio",
         "field": "model",
         "disposition": "audit_only",
-        "count": 66
+        "count": 67
       },
       {
         "kind": "spec_conflict",
@@ -1520805,13 +1520760,6 @@
         "category": "cooler_air",
         "field": "color",
         "disposition": "fixed",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "cooler_air",
-        "field": "color",
-        "disposition": "open",
         "count": 1
       },
       {
@@ -1521610,7 +1521558,7 @@
         "category": "motherboard",
         "field": "chipset",
         "disposition": "open",
-        "count": 3
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1521818,13 +1521766,6 @@
       {
         "kind": "spec_conflict",
         "category": "motherboard",
-        "field": "memory_type",
-        "disposition": "open",
-        "count": 2
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
         "field": "model",
         "disposition": "audit_only",
         "count": 180
@@ -1521965,13 +1521906,6 @@
       {
         "kind": "spec_conflict",
         "category": "motherboard",
-        "field": "sata_ports",
-        "disposition": "open",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
         "field": "socket",
         "disposition": "audit_only",
         "count": 6
@@ -1521982,13 +1521916,6 @@
         "field": "socket",
         "disposition": "dismissed",
         "count": 10
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "socket",
-        "disposition": "open",
-        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1522496,6 +1522423,13 @@
       },
       {
         "kind": "variant_conflict",
+        "category": "aio",
+        "field": "",
+        "disposition": "open",
+        "count": 1
+      },
+      {
+        "kind": "variant_conflict",
         "category": "case",
         "field": "",
         "disposition": "dismissed",
@@ -1522521,13 +1522455,6 @@
         "field": "",
         "disposition": "dismissed",
         "count": 14
-      },
-      {
-        "kind": "variant_conflict",
-        "category": "cooler_air",
-        "field": "",
-        "disposition": "open",
-        "count": 2
       },
       {
         "kind": "variant_conflict",
@@ -1522584,15 +1522511,15 @@
         "category": "aio",
         "field": "fan_rpm_max",
         "decisions": 1,
-        "applicable": 233,
-        "per_1000": 4.29
+        "applicable": 234,
+        "per_1000": 4.27
       },
       {
         "category": "aio",
         "field": "lighting",
         "decisions": 1,
-        "applicable": 233,
-        "per_1000": 4.29
+        "applicable": 234,
+        "per_1000": 4.27
       },
       {
         "category": "case",
@@ -1522708,38 +1522635,31 @@
       },
       {
         "category": "cooler_air",
-        "field": "color",
+        "field": "fan_rpm_min",
         "decisions": 1,
-        "applicable": 249,
-        "per_1000": 4.02
+        "applicable": 245,
+        "per_1000": 4.08
       },
       {
         "category": "cooler_air",
-        "field": "fan_rpm_min",
+        "field": "height_mm",
         "decisions": 1,
         "applicable": 247,
         "per_1000": 4.05
       },
       {
         "category": "cooler_air",
-        "field": "height_mm",
-        "decisions": 1,
-        "applicable": 249,
-        "per_1000": 4.02
-      },
-      {
-        "category": "cooler_air",
         "field": "model",
         "decisions": 1,
-        "applicable": 249,
-        "per_1000": 4.02
+        "applicable": 247,
+        "per_1000": 4.05
       },
       {
         "category": "cooler_air",
         "field": "tdp_w",
         "decisions": 1,
-        "applicable": 249,
-        "per_1000": 4.02
+        "applicable": 247,
+        "per_1000": 4.05
       },
       {
         "category": "cpu",
@@ -1522842,9 +1522762,9 @@
       {
         "category": "motherboard",
         "field": "chipset",
-        "decisions": 2,
+        "decisions": 1,
         "applicable": 606,
-        "per_1000": 3.3
+        "per_1000": 1.65
       },
       {
         "category": "motherboard",
@@ -1522876,13 +1522796,6 @@
       },
       {
         "category": "motherboard",
-        "field": "memory_type",
-        "decisions": 1,
-        "applicable": 606,
-        "per_1000": 1.65
-      },
-      {
-        "category": "motherboard",
         "field": "model",
         "decisions": 1,
         "applicable": 606,
@@ -1522905,20 +1522818,6 @@
       {
         "category": "motherboard",
         "field": "pcie_x16_slots",
-        "decisions": 1,
-        "applicable": 606,
-        "per_1000": 1.65
-      },
-      {
-        "category": "motherboard",
-        "field": "sata_ports",
-        "decisions": 1,
-        "applicable": 606,
-        "per_1000": 1.65
-      },
-      {
-        "category": "motherboard",
-        "field": "socket",
         "decisions": 1,
         "applicable": 606,
         "per_1000": 1.65
@@ -1523004,12 +1522903,12 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-20T17:05:33.072834+00:00",
+      "previous_generated_at": "2026-12-20T17:22:47.816349+00:00",
       "families": [
         {
           "category": "aio",
           "field": "fan_rpm_max",
-          "applicable": 233,
+          "applicable": 234,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1523019,9 +1522918,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.29,
+            "open": 4.27,
             "new": 0.0,
-            "recurring": 4.29,
+            "recurring": 4.27,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523029,7 +1522928,7 @@
         {
           "category": "aio",
           "field": "lighting",
-          "applicable": 233,
+          "applicable": 234,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1523039,9 +1522938,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.29,
+            "open": 4.27,
             "new": 0.0,
-            "recurring": 4.29,
+            "recurring": 4.27,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523368,8 +1523267,8 @@
         },
         {
           "category": "cooler_air",
-          "field": "color",
-          "applicable": 249,
+          "field": "fan_rpm_min",
+          "applicable": 245,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1523379,16 +1523278,16 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.02,
+            "open": 4.08,
             "new": 0.0,
-            "recurring": 4.02,
+            "recurring": 4.08,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
         },
         {
           "category": "cooler_air",
-          "field": "fan_rpm_min",
+          "field": "height_mm",
           "applicable": 247,
           "audited": 0,
           "counts": {
@@ -1523408,28 +1523307,8 @@
         },
         {
           "category": "cooler_air",
-          "field": "height_mm",
-          "applicable": 249,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 4.02,
-            "new": 0.0,
-            "recurring": 4.02,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "cooler_air",
           "field": "model",
-          "applicable": 249,
+          "applicable": 247,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1523439,9 +1523318,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.02,
+            "open": 4.05,
             "new": 0.0,
-            "recurring": 4.02,
+            "recurring": 4.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523449,7 +1523328,7 @@
         {
           "category": "cooler_air",
           "field": "tdp_w",
-          "applicable": 249,
+          "applicable": 247,
           "audited": 0,
           "counts": {
             "open": 1,
@@ -1523459,9 +1523338,9 @@
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.02,
+            "open": 4.05,
             "new": 0.0,
-            "recurring": 4.02,
+            "recurring": 4.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523748,20 +1523627,40 @@
         },
         {
           "category": "motherboard",
+          "field": "bios",
+          "applicable": 606,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 1
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 1.65
+          }
+        },
+        {
+          "category": "motherboard",
           "field": "chipset",
           "applicable": 606,
           "audited": 0,
           "counts": {
-            "open": 2,
+            "open": 1,
             "new": 0,
-            "recurring": 2,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 3.3,
+            "open": 1.65,
             "new": 0.0,
-            "recurring": 3.3,
+            "recurring": 1.65,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1523848,26 +1523747,6 @@
         },
         {
           "category": "motherboard",
-          "field": "memory_type",
-          "applicable": 606,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 1.65,
-            "new": 0.0,
-            "recurring": 1.65,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "model",
           "applicable": 606,
           "audited": 0,
@@ -1523929,46 +1523808,6 @@
         {
           "category": "motherboard",
           "field": "pcie_x16_slots",
-          "applicable": 606,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 1.65,
-            "new": 0.0,
-            "recurring": 1.65,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "sata_ports",
-          "applicable": 606,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 1.65,
-            "new": 0.0,
-            "recurring": 1.65,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "socket",
           "applicable": 606,
           "audited": 0,
           "counts": {
@@ -1524192,12 +1524031,6 @@
       "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
-    "critical": [
-      {
-        "key": "core-compatibility",
-        "title": "3 products have a core compatibility gap",
-        "detail": "Required compatibility facts are unknown. See the private QA workbench."
-      }
-    ]
+    "critical": []
   }
 }

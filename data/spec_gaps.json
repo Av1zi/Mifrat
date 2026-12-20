@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T17:22:47.816349+00:00",
+  "generated_at": "2026-12-20T17:35:22.081750+00:00",
   "gaps": [
     {
       "category": "case",
@@ -442,26 +442,6 @@
       ]
     },
     {
-      "category": "cooler_air",
-      "label": "מק\"ט יצרן",
-      "count": 14,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מספר מאוררים",
-      "count": 14,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "רזולוציה דיגיטלית מקסימלית",
       "count": 14,
@@ -594,6 +574,26 @@
     {
       "category": "cooler_air",
       "label": "גודל מאורר",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מק\"ט יצרן",
+      "count": 13,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מספר מאוררים",
       "count": 13,
       "products": [
         "model:cooler_air:0761345400817-f400-black",
@@ -1483,6 +1483,66 @@
     },
     {
       "category": "aio",
+      "label": "תאימות מעבדי AMD",
+      "count": 7,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תאימות מעבדים INTEL",
+      "count": 7,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מק\"ט יצרן",
+      "count": 7,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "גודל מאוורר במ\"מ",
+      "count": 7,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מספר מאוררים",
+      "count": 7,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "גודל רדיאטור במ\"מ",
+      "count": 7,
+      "products": [
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
+        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
       "label": "קצב רענון",
       "count": 7,
       "products": [
@@ -1499,16 +1559,6 @@
         "model:case:0-0-10236-761345",
         "model:case:0-10232-2-761345-black",
         "model:case:801"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "הערה",
-      "count": 7,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
       ]
     },
     {
@@ -1663,66 +1713,6 @@
     },
     {
       "category": "aio",
-      "label": "תאימות מעבדי AMD",
-      "count": 6,
-      "products": [
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "תאימות מעבדים INTEL",
-      "count": 6,
-      "products": [
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מק\"ט יצרן",
-      "count": 6,
-      "products": [
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "גודל מאוורר במ\"מ",
-      "count": 6,
-      "products": [
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מספר מאוררים",
-      "count": 6,
-      "products": [
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "גודל רדיאטור במ\"מ",
-      "count": 6,
-      "products": [
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-l1-lcd-masterliquid-mlw-360mm-black",
-        "model:aio:360-6-a24pa-argb-core-d36m-inch-lcd-lw-masterliquid-mlw-360mm-white",
-        "model:aio:360-core-digital-masterliquid-nex-tdp-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
       "label": "TDP בW",
       "count": 6,
       "products": [
@@ -1749,6 +1739,16 @@
         "model:case:0-10232-2-761345-black",
         "model:case:3200d-argb-rs-white",
         "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "הערה",
+      "count": 6,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
       ]
     },
     {
@@ -2212,6 +2212,16 @@
       ]
     },
     {
+      "category": "aio",
+      "label": "סוג מיסב",
+      "count": 4,
+      "products": [
+        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+        "model:aio:aura-gl240-lite-240mm"
+      ]
+    },
+    {
       "category": "case",
       "label": "חיבורי 2.0 USB",
       "count": 4,
@@ -2613,22 +2623,22 @@
     },
     {
       "category": "aio",
-      "label": "סוג מיסב",
-      "count": 3,
-      "products": [
-        "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
-        "model:aio:aura-gl240-lite-240mm",
-        "model:aio:aura-gl360-lite-360mm"
-      ]
-    },
-    {
-      "category": "aio",
       "label": "אורך כבל",
       "count": 3,
       "products": [
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:360-a13-coreliquid-mag-360mm",
         "model:aio:360-a13-coreliquid-mag-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "חומר רדיאטור",
+      "count": 3,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+        "model:aio:aura-gl240-lite-240mm",
+        "model:aio:aura-gl360-lite-360mm"
       ]
     },
     {
@@ -3763,15 +3773,6 @@
     {
       "category": "aio",
       "label": "חומר צלחת בסיס",
-      "count": 2,
-      "products": [
-        "model:aio:aura-gl240-lite-240mm",
-        "model:aio:aura-gl360-lite-360mm"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "חומר רדיאטור",
       "count": 2,
       "products": [
         "model:aio:aura-gl240-lite-240mm",
@@ -6089,10 +6090,234 @@
     },
     {
       "category": "aio",
+      "label": "Suitable location",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "שקעי מעבד נתמכים",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "זרימת אוויר מרבית",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "לחץ אוויר מרבי",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "סוג צג",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Display type",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "סוג",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "אורך צינור:",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Weight",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Pump motor speed",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Number of fan blades",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Maximum air pressure",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Fan noise level (max)",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Rotational speed (min)",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Radiator depth",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Number of heat pipes",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Pump height",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Fan static pressure",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Fan speed (max)",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Radiator width",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Pump width",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Noise level (high speed)",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Rotational speed (max)",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Radiator height",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Water block material",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Pump depth",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "Fan diameter",
+      "count": 1,
+      "products": [
+        "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi"
+      ]
+    },
+    {
+      "category": "aio",
       "label": "סוג האחסון",
       "count": 1,
       "products": [
         "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "הערה",
+      "count": 1,
+      "products": [
+        "model:aio:360-aorus-elite-gp-ice-360mm-white"
       ]
     },
     {
@@ -6733,278 +6958,6 @@
       "count": 1,
       "products": [
         "model:cooler_air:2000rpm-250w-2x120mm-3-61-8cfm-argb-bk043-black-lx-pro-pure-rock-tdp-155mm-120mm-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Suitable location",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "שקעי מעבד נתמכים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "זרימת אוויר מרבית",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "לחץ אוויר מרבי",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "סוג צג",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מספר מאווררים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Display type",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "סוג מיסב",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "סוג",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "חומר רדיאטור",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "אורך צינור:",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Weight",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Pump motor speed",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Number of fan blades",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Maximum air pressure",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Fan noise level (max)",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Rotational speed (min)",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Radiator depth",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Number of heat pipes",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Pump height",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Fan static pressure",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Fan speed (max)",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Radiator width",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Pump width",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Noise level (high speed)",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Rotational speed (max)",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Radiator height",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Water block material",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Pump depth",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "Fan diameter",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תאימות מעבדי AMD",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-aorus-elite-gp-ice-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תאימות מעבדים INTEL",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-aorus-elite-gp-ice-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גודל מאוורר במ\"מ",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-aorus-elite-gp-ice-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גודל רדיאטור במ\"מ",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-aorus-elite-gp-ice-white"
       ]
     },
     {

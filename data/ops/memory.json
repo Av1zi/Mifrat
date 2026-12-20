@@ -2629,15 +2629,15 @@
 "1pc:223848":"model:motherboard:a520m-ds3h-wifi6e-microatx",
 "1pc:223849":"model:motherboard:b450m-d3hp-microatx",
 "1pc:223857":"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
-"1pc:223858":"model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi",
-"1pc:223859":"model:cooler_air:360-aorus-elite-gp-ice-white",
+"1pc:223858":"model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
+"1pc:223859":"model:aio:360-aorus-elite-gp-ice-360mm-white",
 "1pc:223860":"model:memory:08k-1-3200-8gb-8gb-cl16-ddr4-iii-ntshd4p32sp-shadow-8gb-3200mhz-cl16-black",
 "1pc:223861":"model:memory:1-16gb-16gb-16k-3200-cl16-ddr4-iii-ntshd4p32sp-shadow-16gb-3200mhz-cl16-black",
 "1pc:223862":"model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
 "1pc:223863":"model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black",
 "1pc:223864":"model:case:ac700g-aorus-c700-gb-black",
 "1pc:223865":"model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white",
-"1pc:223866":"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-black",
+"1pc:223866":"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -8780,7 +8780,7 @@
 "tms:GP-AE1000PM-PG5-ICE":"model:psu:0-5-elite-ice-modular-p1000w-1000w-full-white",
 "tms:GP-AE850PM-PG5":"model:psu:1-1-120mm-3-5-80-850w-aorus-atx-elite-full-modular-p850w-pcie-platinum-plus-support-850w-full-black",
 "tms:GP-AE850PM-PG5-ICE":"model:psu:1-1-120mm-3-5-80-850w-aorus-atx-elite-full-ice-modular-p850w-pcie-platinum-plus-support-white-850w-full-white",
-"tms:GP-AORUSELITE360":"model:aio:360-aorus-elite-360mm",
+"tms:GP-AORUSELITE360":"model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
 "tms:GP-AORUSELITE360I":"model:aio:360-aorus-elite-ice-360mm",
 "tms:GP-AORUSW240":"model:aio:240-aorus-cooler-gp-liquid-waterforce-240mm-black",
 "tms:GP-AORUSWII240":"model:aio:240-aorus-aoruswii240-cooler-gp-gp-ii-liquid-waterforce-240mm",
@@ -11998,6 +11998,10 @@
 "Cooler Master Masterliquid Core 4 Black 360mm ARGB LCD",
 "aio"
 ],
+"model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi":[
+"Gigabyte GP Aorus Elite 360mm Multi",
+"aio"
+],
 "model:aio:360-360-bk-ts4-ts4-360mm":[
 "1stPlayer TS4-360-BK 360mm ARGB Black",
 "aio"
@@ -12130,8 +12134,8 @@
 "Gigabyte Aorus Waterforce II 360mm ARGB Black",
 "aio"
 ],
-"model:aio:360-aorus-elite-360mm":[
-"Gigabyte AORUS ELITE 360",
+"model:aio:360-aorus-elite-gp-ice-360mm-white":[
+"Gigabyte GP AORUS ELITE 360 ICE",
 "aio"
 ],
 "model:aio:360-aorus-elite-ice-360mm":[
@@ -18478,14 +18482,6 @@
 "ARCTIC Freezer 36-S Black",
 "cooler_air"
 ],
-"model:cooler_air:360-360-aorus-aorus-elite-elite-gp-multi":[
-"Gigabyte Aorus Elite 360 GP-Aorus Multi",
-"cooler_air"
-],
-"model:cooler_air:360-aorus-elite-gp-ice-white":[
-"Gigabyte GP-Aorus Elite 360 ICE ARGB White",
-"cooler_air"
-],
 "model:cooler_air:360-argb-matrix-omni-black":[
 "Antec Omni Matrix 360 ARGB Black",
 "cooler_air"
@@ -24215,7 +24211,7 @@
 "motherboard"
 ],
 "model:motherboard:a-b550-gaming-rog-strix-atx":[
-"ASUS ROG Strix B550-A Gaming WIFI7",
+"ASUS ROG Strix B550-A Gaming",
 "motherboard"
 ],
 "model:motherboard:a-b550-pro-atx":[
@@ -27770,7 +27766,7 @@
 "CoolerMaster 1300W V1300 Platinum",
 "psu"
 ],
-"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-black":[
+"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black":[
 "Gigabyte AORUS P1600W Titanium GP AP1600TM AI TOP",
 "psu"
 ],
