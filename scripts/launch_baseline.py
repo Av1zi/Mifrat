@@ -34,6 +34,9 @@ def _clock(doc):
 
 def build_snapshot(meta: dict, status: dict, report: dict) -> dict:
     catalog = _object(status["catalog"], "catalog")
+    revision = meta.get("source_revision")
+    if revision is not None and (not isinstance(revision, str) or not revision.strip()):
+        raise ValueError("expected a source revision string or null")
     if _clock(meta) != _clock(catalog):
         raise ValueError("site metadata and status refer to different catalogs")
     if report["suite"] != "publish" or _clock(report) < _clock(catalog):
@@ -74,7 +77,7 @@ def build_snapshot(meta: dict, status: dict, report: dict) -> dict:
 
     return {
         "catalog_generated_at": catalog["generated_at"],
-        "source_revision": meta.get("source_revision"),
+        "source_revision": revision,
         "products": _count(catalog, "products"),
         "listings": catalog["listings"],
         "stale_by_vendor": stale,

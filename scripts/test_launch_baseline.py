@@ -37,6 +37,7 @@ class LaunchBaselineTests(unittest.TestCase):
     def test_inconsistent_reports(self):
         for target, updates in (
             (self.meta, {"generated_at": "2026-12-20T20:59:00Z"}),
+            (self.meta, {"source_revision": {"invalid": "not a revision"}}),
             (self.report, {"generated_at": "2026-12-20T20:59:00Z"}),
             (self.report, {"suite": "code"}),
             (self.report, {"blocked": True}),
@@ -45,6 +46,7 @@ class LaunchBaselineTests(unittest.TestCase):
             (self.catalog, {"listings": 2}),
             (self.qa, {"open_total": 2}),
             (self.qa, {"sampled_open_by_kind": {"spec": 9}}),
+            (self.qa, {"sampled_open_by_kind": {"unknown": 1}}),
             (self.qa, {"sampled_open_by_kind": {"spec": False}}),
         ):
             with self.subTest(updates=updates), patch.dict(target, updates), self.assertRaises((TypeError, ValueError)):
