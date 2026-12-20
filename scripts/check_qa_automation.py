@@ -474,6 +474,24 @@ class ManufacturerTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_yahav_snapshot_expires_at_the_scrape_night_boundary(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(normalize, 'RAW_DIR', Path(tmp)):
+            def snapshot(day):
+                path = Path(tmp) / day / 'yahav.jsonl'
+                path.parent.mkdir()
+                path.write_text('{}\n', encoding='utf-8')
+                return path, day
+
+            snapshot('2026-12-12')
+            last = snapshot('2026-12-13')
+            before = datetime(2026, 12, 27, 20, 59, 59, tzinfo=timezone.utc)
+            after = datetime(2026, 12, 27, 21, 0, tzinfo=timezone.utc)
+            self.assertEqual(normalize.find_latest_snapshot('yahav', before), last)
+            self.assertIsNone(normalize.find_latest_snapshot('yahav', after))
+            fresh = snapshot('2026-12-28')
+            self.assertEqual(normalize.find_latest_snapshot('yahav', before), last)
+            self.assertEqual(normalize.find_latest_snapshot('yahav', after), fresh)
+
     def replay(self, *, rpm=1600, method='exact', override=None, uncertain=False,
                boxed=False, all_metrics=False, suspect_package=False):
         fixture = json.loads((ROOT / 'scripts/fixtures/qa_automation_2026_11_23.json').read_text(encoding='utf-8'))
