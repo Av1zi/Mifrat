@@ -440,7 +440,7 @@
 "1pc:156765":"model:motherboard:b650m-d3hp-microatx",
 "1pc:156993":"model:storage:mp600-pro-s-series-xt-4000gb-m2pcie-m2",
 "1pc:156995":"model:case_fan:3-bl105-pure-pwm-wings-120mm-black",
-"1pc:156996":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
+"1pc:156996":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "1pc:157138":"model:motherboard:b760m-bomber-wifi-microatx",
 "1pc:157266":"model:psu:120-sama-500w",
 "1pc:157270":"model:cpu:14700f-tray",
@@ -1161,7 +1161,7 @@
 "1pc:191774":"model:gpu:1xhdmi-3xdp-5060-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "1pc:191775":"model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
 "1pc:191776":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
-"1pc:191954":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
+"1pc:191954":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
 "1pc:192334":"mpn:gpu:9005g1332240000",
 "1pc:192554":"other:1pc:1pc-192554",
 "1pc:192555":"other:1pc:1pc-192555",
@@ -1931,7 +1931,7 @@
 "1pc:214817":"mpn:psu:90ye00w2b0na00",
 "1pc:214818":"mpn:psu:90ye00w1b0na00",
 "1pc:214819":"mpn:psu:90ye00w0b0na00",
-"1pc:214822":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+"1pc:214822":"model:gpu:5060-dual-gddr7-oc-rtx-8gb",
 "1pc:214823":"mpn:psu:90ye00v5b0na00",
 "1pc:214825":"model:motherboard:a520m-prime-r-microatx",
 "1pc:214842":"model:motherboard:b550-eagle-wifi6-atx",
@@ -3041,7 +3041,7 @@
 "ivory:126585":"model:aio:360-nautilus-rs-360mm-black-rgb",
 "ivory:126588":"model:aio:240-nautilus-rs-240mm-white",
 "ivory:126591":"model:aio:360-nautilus-rs-360mm-white",
-"ivory:127155":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
+"ivory:127155":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "ivory:127161":"model:case_fan:3-pure-wings-120mm-1-white",
 "ivory:127209":"mpn:memory:ff3d532g6000hc38adc01",
 "ivory:127212":"mpn:memory:ff4d532g6000hc38adc01",
@@ -3123,7 +3123,7 @@
 "ivory:133413":"model:motherboard:am5-b850-prime-wifi-atx",
 "ivory:133494":"model:motherboard:a-b550m-csm-prime-microatx",
 "ivory:133662":"mpn:motherboard:b860maeltwf6eice",
-"ivory:133680":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
+"ivory:133680":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
 "ivory:133686":"model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
 "ivory:133689":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
 "ivory:133692":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
@@ -3359,7 +3359,7 @@
 "ivory:155116":"model:case:m10-tl-white",
 "ivory:155122":"model:case:m10-tl-vision-black",
 "ivory:155125":"model:case:m10-tl-vision-white",
-"ivory:155128":"model:case:m10-tl-vision-black-3",
+"ivory:155128":"model:case:m10-tl-vision-black-2",
 "ivory:155131":"model:case:m10-tl-vision-white-2",
 "ivory:155248":"model:storage:0-2-2tb-4-m-nv5000-pcie-ssd-2000gb-pciegen4x4-m22280",
 "ivory:155824":"model:cpu:ryzen79850x3d",
@@ -3481,7 +3481,7 @@
 "ivory:162142":"model:case:m-o11-vision-white-midtower",
 "ivory:162145":"model:case:inf-v150-vector-black",
 "ivory:162571":"model:memory:3200mt-amd-cl16-d35-expo-gammix-s-xpg-32gb-3200mhz-cl16-black",
-"ivory:162718":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+"ivory:162718":"model:gpu:5060-dual-gddr7-oc-rtx-8gb",
 "ivory:163390":"model:motherboard:ac-b550m-ds3h-r2-microatx",
 "ivory:163498":"model:aio:420-a-freezer-iii-liquid-pro-rgb-420mm-black",
 "ivory:163501":"model:aio:420-a-freezer-iii-liquid-pro-rgb-420mm-white",
@@ -4443,7 +4443,7 @@
 "ksp:391055":"model:gpu:5060-dual-fan-gddr7-rtx-ti-8gb",
 "ksp:391180":"model:gpu:5060-epic-fan-geforce-overclocked-rgb-rtx-ti-triple-x-8gb",
 "ksp:391188":"model:psu:1-1-120mm-3-5-650w-active-atx-fully-gold-modular-pcie-pfc-rm650e-rme-series-650w-full-black",
-"ksp:391686":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+"ksp:391686":"model:gpu:5060-dual-gddr7-oc-rtx-8gb",
 "ksp:392879":"model:case:a21-plus-white",
 "ksp:392898":"model:case:a21-plus-black",
 "ksp:392904":"model:case:a23-plus-white",
@@ -5457,7 +5457,7 @@
 "plonter:BK024":"mpn:cooler_air:bk024",
 "plonter:BK030":"mpn:cooler_air:bk030",
 "plonter:BK036":"mpn:cooler_air:bk036",
-"plonter:BK037":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
+"plonter:BK037":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "plonter:BK039":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "plonter:BK040":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
 "plonter:BK041":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
@@ -7778,8 +7778,8 @@
 "tms:90YV0MQ0-M0NA00":"model:gpu:9070-evo-gddr6-oc-prime-rx-16gb",
 "tms:90YV0N00-M0NA00":"mpn:gpu:90yv0n00m0na00",
 "tms:90YV0N10-M0NA00":"mpn:gpu:90yv0n10m0na00",
-"tms:90YV0N12-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
-"tms:90YV0N15-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb",
+"tms:90YV0N12-M0NA00":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
+"tms:90YV0N15-M0NA00":"model:gpu:5060-dual-gddr7-oc-rtx-8gb",
 "tms:90YV0N60-M0NA00":"mpn:gpu:90yv0n60m0na00",
 "tms:90YV0NR0-M0NA00":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
 "tms:A10-9700T":"manual:cpu:1pc-107265-tms-a10-9700t",
@@ -7884,7 +7884,7 @@
 "tms:BK021":"model:cooler_air:4-bk021-dark-rock-160mm-135mm-black",
 "tms:BK034":"model:cooler_air:lp-pure-rock-45mm-92mm",
 "tms:BK036":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
-"tms:BK037":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
+"tms:BK037":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "tms:BK039":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "tms:BK040":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
 "tms:BK041":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
@@ -10860,7 +10860,7 @@
 "yahav:9602":"model:case_fan:3-light-pwm-wings-140mm-3-rgb-black",
 "yahav:9603":"mpn:cooler_air:assassinx120refinedseargb",
 "yahav:9610":"model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35",
-"yahav:9616":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
+"yahav:9616":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "yahav:9618":"model:cpu:8500g-tray-ryzen5",
 "yahav:9620":"model:cpu:8600g-tray",
 "yahav:9621":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
@@ -15283,10 +15283,6 @@
 "case"
 ],
 "model:case:m10-tl-vision-black-2":[
-"THERMALRIGHT TL M10 VISION ARGB",
-"case"
-],
-"model:case:m10-tl-vision-black-3":[
 "Thermalright TL-M10 Vision Black (TL-M10-VIS-B-FAN4-M)",
 "case"
 ],
@@ -16635,7 +16631,7 @@
 "case_fan"
 ],
 "model:case_fan:2xfans-a14x25r-g2-nf-pp-pwm-sx2-140mm-2":[
-"Noctua NF-A14X25R G2 SX2-PP 140mm PWM Brown",
+"Noctua NF-A14X25R G2 SX2-PP 140mm PWM Brown (NF-A14X25RG2PWMSX2-PP)",
 "case_fan"
 ],
 "model:case_fan:3-3-hs-pure-pwm-wings-120mm-3-black":[
@@ -18218,10 +18214,6 @@
 "Noctua NH-D15 Chromax Black 140MMX2",
 "cooler_air"
 ],
-"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black":[
-"be quiet! Dark Rock Elite BK037 2 280W ARGB",
-"cooler_air"
-],
 "model:cooler_air:16pr-212-212tr-hyper-led-r1-rr-turbo-170mm-120mm-red":[
 "CoolerMaster Hyper 212 LED Turbo Red Cooler",
 "cooler_air"
@@ -18816,6 +18808,10 @@
 ],
 "model:cooler_air:bk-cooler-cpu-lcd-p70-160mm-120mm-black":[
 "Coolleo P70 BK",
+"cooler_air"
+],
+"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black":[
+"be quiet! Dark Rock Elite BK037 2 280W ARGB",
 "cooler_air"
 ],
 "model:cooler_air:black-ca40-157mm-120mm-blacksilver":[
@@ -20926,14 +20922,6 @@
 "Palit Dual GeForce RTX 5060 8GB",
 "gpu"
 ],
-"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb":[
-"ASUS Dual GeForce RTX 5060 8GB OC (90YV0N12-M0NA00)",
-"gpu"
-],
-"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-white-8gb":[
-"ASUS Dual GeForce RTX 5060 8GB",
-"gpu"
-],
 "model:gpu:5060-8gb-edge-gaming-geforce-rtx-ti-twin-8gb":[
 "ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE (ZT-B50610E-10M)",
 "gpu"
@@ -20980,6 +20968,14 @@
 ],
 "model:gpu:5060-dual-fan-rtx-8gb":[
 "PNY GeForce RTX 5060 8GB (VCG50608DFXPB1)",
+"gpu"
+],
+"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb":[
+"ASUS Dual GeForce RTX 5060 8GB OC (90YV0N12-M0NA00)",
+"gpu"
+],
+"model:gpu:5060-dual-gddr7-oc-rtx-8gb":[
+"ASUS Dual GeForce RTX 5060 8GB",
 "gpu"
 ],
 "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb":[
