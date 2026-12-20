@@ -93,13 +93,10 @@ jobs:
         # /web/builder/candidates JSON API plus /web/cat/428+356 for the
         # fan/HDD gap (2,214 rows total, verified 2026-10-13) and is
         # re-enabled here.
-        # YahavPC onboarded 2026-10-14 on its own /api/BuildSearch JSON
-        # builder endpoint (11 part slots, 1,079 rows). Cloud-safe as far as
-        # local verification can tell: nginx answers a browser UA from a
-        # residential IP and robots.txt allows everything, but a datacenter
-        # IP-class block would only show up in a real run — if it does, the
-        # zero-items/min-count check fails loudly and the vendor moves to the
-        # Nano next to TMS.
+        # YahavPC onboarded 2026-10-14 on its builder API, then moved to
+        # public product pages (sitemap discovery) 2026-12-19 after Cloudflare
+        # challenged the canonical builder POST from Actions. Product pages
+        # load normally from the cloud runner; stock stays unknown.
         # 1PC moved to the Nano 2026-10-24 (CAPTCHA page for datacenter IPs;
         # see decisions.md, nano/run_onepc.sh). Its detail scrape stays below.
         # An automated run that GitHub started after the 09:00 Israel hard

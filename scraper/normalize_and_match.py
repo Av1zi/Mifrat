@@ -100,7 +100,7 @@ VENDOR_SPIDER_NAMES = ["tms", "onepc", "ivory", "yahav", "ksp"]
 # Vendors whose listing feed exposes only an internal numeric product id
 # instead of a part number, and whose product pages therefore have to hand
 # the real SKU over through detail `extra` (see _merge_detail_specs).
-# 1PC: /web/builder/candidates ids. YahavPC: /api/BuildSearch ids.
+# 1PC: /web/builder/candidates ids. YahavPC: product-page ids.
 # KSP: numeric uin; its detail feed (spiders/ksp_detail.py) carries the maker
 # part number as extra.mpn, which fills `mpn` but never replaces the uin.
 # Matching already refuses pure-numeric MPNs, so a uin cannot merge products.
@@ -821,10 +821,11 @@ def _adopt_ksp_model_rows(enriched: list[dict],
 
 
 def _drop_included_builder_options(listings: list[dict]) -> list[dict]:
-    """Drop YahavPC's "included in ..." builder slots.
+    """Drop YahavPC's historic "included in ..." builder slots.
 
-    BuildSearch returns the PC-builder's zero-price options as if they were
-    products: BIC-GPU ("integrated graphics in the CPU"), BIC-CPU ("boxed
+    The retired BuildSearch API returned the PC-builder's zero-price options as
+    if they were products (the product-page spider skips them directly now):
+    BIC-GPU ("integrated graphics in the CPU"), BIC-CPU ("boxed
     cooler"), BIC-CASE-YPC ("case + cooler bundle") and WITHPSU ("included
     PSU"). They have no real price, no vendor page worth linking and a
     generic stamp image, yet they used to surface as products in gpu,

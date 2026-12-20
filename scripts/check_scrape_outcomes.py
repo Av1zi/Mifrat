@@ -198,7 +198,7 @@ if __name__ == "__main__":
         from scrapy.utils.project import get_project_settings
         from twisted.internet.defer import succeed
         from scraper import run_spider, run_ksp_detail
-        from scraper.spiders.yahav import BUILD_INIT_URL, YahavSpider
+        from scraper.spiders.yahav import SITEMAP_URL, YahavSpider
         import scraper.spiders.ksp_detail as detail_module
         case = sys.argv[2]
         requests = []
@@ -299,9 +299,9 @@ if __name__ == "__main__":
             assert result["outcome"] == expected_outcome
             assert (temp / "paused").exists() == (case not in {"success", "yahav_denied"})
             if case == "yahav_denied":
-                assert requests == [BUILD_INIT_URL]
+                assert requests == [SITEMAP_URL]
                 assert result["block_status"] == 403 and result["block_challenge"] == 0
-                assert result["http_posts"] == 1 and result["completed_sections"] == 0
+                assert result["http_posts"] == 0 and result["completed_sections"] == 0
             expected = {"success": 14, "detail": 3, "robots": 1, "yahav_denied": 1}.get(case, 2)
             assert len(requests) == expected, f"made {len(requests)} downloads, expected {expected}"
             print(f"engine {case} passed: {len(requests)} in-memory responses, no vendor traffic")

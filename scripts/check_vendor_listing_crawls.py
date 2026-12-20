@@ -32,6 +32,32 @@ def cards_page(price):
             f'<div class="pcard-prices">{price}</div></article>')
 
 
+def yahav_product_page(category, title, price="400", breadcrumb=True):
+    crumbs = (f'<ol class=breadcrumb><li class=breadcrumb-item>'
+              f'<a href=/category/{category}/cat>Category</a></li></ol>'
+              if breadcrumb else "")
+    if price is None:
+        price_block = '<span itemprop=price>התקשרו</span>'
+    else:
+        price_block = f'<span itemprop=price content={price}>{price} ₪</span>'
+    return (f'<html><body>{crumbs}'
+            f'<h1 itemprop=name class=p-name>{title}</h1>'
+            f'<p itemprop=offers class=p-price>{price_block}</p>'
+            f'<img itemprop=image src="/img/p/1/g1.png"></body></html>')
+
+
+def yahav_sitemap(ids):
+    locs = "".join(
+        f'<url><loc>https://yahavpc.co.il/product/{pid}/slug-{pid}</loc></url>'
+        for pid in ids
+    )
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+            '<url><loc>https://yahavpc.co.il/</loc></url>'
+            '<url><loc>https://yahavpc.co.il/category/12/cpu</loc></url>'
+            f'{locs}</urlset>')
+
+
 class FixtureDownloader:
     def __init__(self, crawler):
         self.crawler = crawler
@@ -68,24 +94,37 @@ class FixtureDownloader:
                 elif case == "empty-target":
                     selected["products"] = []
             body = {"Build": {"categories": categories}}
-        elif request.url == yahav.BUILD_INIT_URL:
+        elif parsed.netloc == "yahavpc.co.il" and parsed.path == "/sitemap.xml":
             if case == "challenge":
                 return TextResponse(request.url, status=403, request=request,
                                     headers={"cf-mitigated": "challenge"})
-            if case == "redirect":
-                return TextResponse(request.url, status=301, request=request,
-                                    headers={"Location": "/changed-builder"})
             if case == "blocked":
-                status = 403
-            slots = list(YAHAV_SLOTS.items())
-            if case == "missing-slot":
-                slots.pop()
-            body = {"categories": [{"ids": key, "name": value[0]} for key, value in slots]}
-        elif request.url == yahav.BUILD_SEARCH_URL:
-            first = tuple(json.loads(request.body)["Categories"]) == next(iter(YAHAV_SLOTS))
-            body = {"products": [{"id": 1, "name": "Yahav part", "price": 200}]} if first else {"products": []}
-            if not first and case == "bad-slot":
-                body = {"error": "temporary"}
+                return TextResponse(request.url, status=403, request=request, body=b"forbidden")
+            if case == "sitemap-error":
+                return TextResponse(request.url, status=503, request=request, body=b"error")
+            ids = [] if case == "sitemap-empty" else ["1", "2", "3"]
+            return TextResponse(request.url, status=200, request=request,
+                                body=yahav_sitemap(ids).encode(), encoding="utf8",
+                                headers={"Content-Type": "application/xml"})
+        elif parsed.netloc == "yahavpc.co.il" and parsed.path.startswith("/product/"):
+            pid = parsed.path.split("/")[2]
+            if (case == "redirect" and pid == "1"
+                    and parsed.path in ("/product/1", "/product/1/slug-1")):
+                return TextResponse(request.url, status=301, request=request,
+                                    headers={"Location": "/product/1/slug"})
+            if case == "page-error" and pid == "2":
+                return TextResponse(request.url, status=503, request=request, body=b"error")
+            if pid == "1":
+                html = yahav_product_page(12, "Yahav CPU", 200)
+            elif pid == "2":
+                html = yahav_product_page(
+                    14, "Yahav Board", None if case == "missing-price" else 300,
+                    breadcrumb=case != "missing-breadcrumb")
+            elif pid == "3":
+                html = yahav_product_page(114, "Yahav Bag", 500)
+            else:
+                html = yahav_product_page(11, "Yahav Seed CPU", 250)
+            return HtmlResponse(request.url, request=request, body=html.encode(), encoding="utf8")
         elif "offset" in query:
             offset = int(query["offset"][0])
             product = {"id": offset + 1, "name": "1PC part", "price": 300}
@@ -116,16 +155,35 @@ class FixtureDownloader:
 
 
 class ListingCrawlTests(unittest.TestCase):
-    def test_yahav_builder_posts(self):
+    def test_yahav_product_requests(self):
         spider = yahav.YahavSpider()
-        spider._slot_order = list(yahav.SCOPED_SLOTS)
-        for request, endpoint in ((next(spider.start_requests()), "BuildInit"),
-                                  (spider._slot_request(0), "BuildSearch")):
-            self.assertEqual(request.method, "POST")
-            self.assertEqual(request.url, "https://yahavpc.co.il/api/" + endpoint)
-            self.assertEqual(request.headers["Origin"], b"https://yahavpc.co.il")
-            self.assertEqual(request.headers["Referer"], b"https://yahavpc.co.il/build")
-            self.assertTrue(request.meta.get("dont_redirect"))
+        start = next(spider.start_requests())
+        self.assertEqual(start.method, "GET")
+        self.assertEqual(start.url, yahav.SITEMAP_URL)
+        self.assertFalse(start.meta.get("dont_redirect"))
+        product = spider._product_request("11270")
+        self.assertEqual(product.method, "GET")
+        self.assertEqual(product.url, "https://yahavpc.co.il/product/11270")
+        self.assertEqual(product.callback.__name__, "parse_product")
+        self.assertFalse(product.meta.get("dont_redirect"))
+        canonical = spider._product_request(
+            "11270", "https://yahavpc.co.il/product/11270/slug")
+        self.assertEqual(canonical.url,
+                         "https://yahavpc.co.il/product/11270/slug")
+
+    def test_yahav_previous_snapshot_seed(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            raw = Path(tmp)
+            (raw / "detail").mkdir()
+            (raw / "detail" / "yahav.jsonl").write_text(
+                '{"vendor_sku": "999"}\n', encoding="utf-8")
+            (raw / "2026-12-13").mkdir()
+            (raw / "2026-12-13" / "yahav.jsonl").write_text(
+                '{"vendor_id": "yahav", "vendor_sku": "11270"}\n'
+                '{"vendor_id": "yahav", "vendor_sku": "10957"}\n'
+                '{"vendor_id": "tms", "vendor_sku": "x"}\n', encoding="utf-8")
+            self.assertEqual(yahav.previous_product_ids(raw), {"11270", "10957"})
 
     def test_missing_price_diagnostics(self):
         fixture = Path(__file__).resolve().parents[1] / "scraper/fixtures/eilat/tms_missing_prices.html"
@@ -178,12 +236,15 @@ class ListingCrawlTests(unittest.TestCase):
             (ivory.IvorySpider, "null-target", 1, 2, "partial"),
             (ivory.IvorySpider, "list-target", 1, 2, "partial"),
             (ivory.IvorySpider, "empty-target", 1, 2, "ok"),
-            (yahav.YahavSpider, "complete", 1, 3, "ok"),
+            (yahav.YahavSpider, "complete", 2, 4, "ok"),
+            (yahav.YahavSpider, "redirect", 2, 5, "ok"),
+            (yahav.YahavSpider, "missing-price", 1, 4, "ok"),
+            (yahav.YahavSpider, "missing-breadcrumb", 1, 4, "partial"),
+            (yahav.YahavSpider, "page-error", 1, 4, "partial"),
+            (yahav.YahavSpider, "sitemap-error", 0, 1, "partial"),
+            (yahav.YahavSpider, "sitemap-empty", 0, 1, "partial"),
             (yahav.YahavSpider, "blocked", 0, 1, "blocked"),
             (yahav.YahavSpider, "challenge", 0, 1, "blocked"),
-            (yahav.YahavSpider, "redirect", 0, 1, "partial"),
-            (yahav.YahavSpider, "missing-slot", 1, 2, "partial"),
-            (yahav.YahavSpider, "bad-slot", 1, 3, "partial"),
             (onepc.OnePcSpider, "complete", 3, 3, "ok"),
             (onepc.OnePcSpider, "wrong-offset", 2, 3, "partial"),
             (onepc.OnePcSpider, "repeated", 2, 3, "partial"),
@@ -199,6 +260,7 @@ class ListingCrawlTests(unittest.TestCase):
         with (
             patch.object(ivory, "CATEGORIES", IVORY_ROUTES),
             patch.object(yahav, "SCOPED_SLOTS", YAHAV_SLOTS),
+            patch.object(yahav, "previous_product_ids", return_value=set()),
             patch.object(onepc, "SLOTS", {"cpu": "cpu"}),
             patch.object(onepc, "CAT_PAGES", {428: "case_fans"}),
         ):
@@ -234,6 +296,15 @@ class ListingCrawlTests(unittest.TestCase):
                 if case == "complete" and crawler.spider.name == "onepc":
                     fan = next(i for i in listings if i["category_guess"] == "case_fans")
                     self.assertEqual(fan["price_ils"], 500)
+                if case == "complete" and crawler.spider.name == "yahav":
+                    cpu = next(i for i in listings if i["vendor_sku"] == "1")
+                    self.assertIsNone(cpu["in_stock"])
+                    self.assertEqual(cpu["price_ils"], 200)
+                    self.assertEqual(cpu["category_guess"], "cpu")
+                    self.assertEqual(cpu["url"], "https://yahavpc.co.il/product/1")
+                    self.assertTrue(cpu["image_url"].endswith("/img/p/1/g1.png"))
+                    self.assertEqual(
+                        {i["vendor_sku"] for i in listings}, {"1", "2"})
 
     def test_ambiguous_html_price_stays_unknown(self):
         for text, expected in (("₪600 <span>₪500</span>", None), ("₪1,200", 1200),
@@ -256,19 +327,19 @@ class ListingCrawlTests(unittest.TestCase):
         self.assertEqual(tms.TmsSpider._claris_key("&rlm;CODE123"), "CODE123")
         self.assertEqual(tms.TmsSpider._claris_key("&#8207;CODE123"), "CODE123")
         self.assertEqual(tms.TmsSpider._claris_key("&#x200F;CODE123"), "CODE123")
-        # 1PC/Yahav listing prices: negative is no price (Yahav still drops
-        # its documented ₪0 builder inclusions outright).
+        # 1PC/Yahav listing prices: negative, zero and unreadable prices are
+        # no price.
         onepc_spider = object.__new__(onepc.OnePcSpider)
         row = onepc_spider._to_listing({"id": "123", "name": "Widget", "price": -50}, "cpu")
         assert row is not None
         self.assertIsNone(row["price_ils"])
-        yahav_spider = object.__new__(yahav.YahavSpider)
-        yahav_spider._seen = {}
-        row = yahav_spider._to_listing({"id": 7, "name": "Widget", "price": -50}, "cpu")
-        assert row is not None
-        self.assertIsNone(row["price_ils"])
-        yahav_spider._seen = {}
-        self.assertIsNone(yahav_spider._to_listing({"id": 8, "name": "Free option", "price": 0}, "cpu"))
+        self.assertEqual(yahav._parse_price(["1,200"]), 1200)
+        self.assertEqual(yahav._parse_price(["440 ₪"]), 440)
+        self.assertIsNone(yahav._parse_price(["0"]))
+        self.assertIsNone(yahav._parse_price(["-50"]))
+        self.assertIsNone(yahav._parse_price(["לא זמין"]))
+        self.assertEqual(
+            yahav._product_id("https://yahavpc.co.il/product/11270/slug"), "11270")
         # Yahav detail attributes: a <br> before the value must not swallow
         # the row, and a third repeated label keeps the middle value too.
         detail = object.__new__(YahavDetailSpider)
