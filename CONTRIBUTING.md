@@ -7,8 +7,7 @@ verify the result. Check for an existing issue before opening another.
 
 Issues, pull requests and their attachments are public. Keep passwords, keys,
 private build links, admin screenshots and operational logs out of them.
-For a security concern, use the site's **Contact by email** link to arrange
-private disclosure. Leave sensitive details out of the initial message.
+For a security concern, follow the [private reporting instructions](SECURITY.md).
 
 ## Before editing
 

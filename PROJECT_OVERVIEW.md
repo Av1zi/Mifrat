@@ -128,6 +128,23 @@ lifecycle, full QA backlog and checks. Gone requires two valid absences at least
 
 ## 11. How to verify changes
 
+**Launch baseline.** In a clean checkout, record `git rev-parse HEAD` and run
+`python scripts/launch_baseline.py` (or add `--json`). This reads committed
+reports without crawling, rebuilding or writing results. The catalog source
+revision can precede the commit containing its generated files. Compare the
+report times and source revision before interpreting a change. The full QA
+count includes the public sample. Review candidates can overlap both.
+Exit 1 means the recorded publish checks blocked, exit 2 means inconsistent
+or missing inputs. A warning alone returns 0. Test the reader with
+`python -m unittest scripts.test_launch_baseline`.
+
+**Replaying a catalog.** Use a disposable checkout. CI builds the ignored
+`data/pcpartdb/index.json` from a pinned GitHub dataset with
+`python -m scraper.pcpartdb refresh`. For an offline replay, supply a verified
+copy of that index before normalization. A missing index disables reference
+matches and can change QA and ledger findings even when product counts match.
+Compare reference coverage before proposing any ledger cleanup.
+
 1. **Collection/pipeline:** one policy-permitted test crawl to ignored `*_test.jsonl`,
    then normalize in isolation. Use fixtures for a paused source and disclose the live gap.
 2. Run affected checks and `python scripts/run_checks.py --suite code`. The publish

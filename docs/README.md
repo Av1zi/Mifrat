@@ -9,6 +9,7 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 |---|---|
 | Report an issue or submit a pull request | [Contributing](../CONTRIBUTING.md) |
 | Scope work for a coding assistant | [Public agent guide](AI_GUIDE.md) |
+| Check launch progress or resume a task | [Launch tracker](https://github.com/Av1zi/Mifrat/issues/61) and [local verification](../PROJECT_OVERVIEW.md#11-how-to-verify-changes) |
 | Start here; run locally; check scraping permission | [Root README](../README.md) |
 | Understand the system and its boundaries | [Project overview](../PROJECT_OVERVIEW.md) |
 | Use the project's terms | [Glossary](../GLOSSARY.md) |
