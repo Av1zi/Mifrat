@@ -23,6 +23,15 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 - [ ] Verify Cloudflare hosting, Frankfurter USD rates, Proton email, the contact address and external vendor links match deployment.
 - [ ] Manually check accessibility features including the skip link, themes, keyboard use and small screens before publishing claims.
 
+## Read-only launch tools
+
+- Use `python scripts/launch_baseline.py` for committed data.
+- Use a disposable checkout for an offline replay. Follow the replay steps in `PROJECT_OVERVIEW.md` and normalize with the pinned reference index.
+- Run `python -m scripts.launch_review` to reconcile raw review queue pair decisions and overlapping QA disposition counts from `tmp/qa-replay.json`.
+- Identify distinct pairs by listing ids, never row number.
+- Review old QA decisions individually and get owner approval before archive.
+- These tools do not change production publication checks.
+
 ## Developer materials
 - 40 optional checked-in playbooks under `.agents/skills/*/SKILL.md` are reference instructions available to compatible developer tools. Some are actively used. They are not site dependencies.
 - The manual `.design-sync` export was retired by `f45ee8c2f` after verifying no calls in tracked builds, workflows, dependencies or guides. Generated output remains ignored.
