@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T23:46:06.011597+00:00",
+  "generated_at": "2026-12-21T00:07:06.657000+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1507070,7 +1507070,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "a47c0b1895b75b2e1fc16eec28a6185cf7d7e301",
+  "source_revision": "60bfbb299d576fd3fed35ee63894cc1761dd3966",
   "qa_open_product_fields": [
     [
       "model:aio:360-freezer-iii-liquid-pro-360mm-black",
@@ -1518422,7 +1518422,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-20T22:44:11.091236+00:00",
+      "previous_generated_at": "2026-12-20T23:46:06.011597+00:00",
       "families": [
         {
           "category": "aio",
@@ -1518946,26 +1518946,6 @@
         },
         {
           "category": "gpu",
-          "field": "boost_clock_mhz",
-          "applicable": 247,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.05
-          }
-        },
-        {
-          "category": "gpu",
           "field": "directx",
           "applicable": 247,
           "audited": 0,
@@ -1519042,26 +1519022,6 @@
             "recurring": 4.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "model",
-          "applicable": 247,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.05
           }
         },
         {
@@ -1519414,14 +1519374,14 @@
             "new": 0,
             "recurring": 0,
             "reopened": 1,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.21,
             "new": 0.0,
             "recurring": 0.0,
             "reopened": 3.21,
-            "newly_unknown": 3.21
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1519523,91 +1519483,11 @@
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
-        },
-        {
-          "category": "storage",
-          "field": "pcie_gen",
-          "applicable": 142,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 7.04
-          }
-        },
-        {
-          "category": "storage",
-          "field": "read_speed_mbs",
-          "applicable": 252,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 3.97
-          }
-        },
-        {
-          "category": "storage",
-          "field": "series",
-          "applicable": 252,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 3.97
-          }
-        },
-        {
-          "category": "storage",
-          "field": "write_speed_mbs",
-          "applicable": 252,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 3.97
-          }
         }
       ]
     },
     "decision_changes": {
-      "changed_evidence": 3,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": []
