@@ -1,3 +1,7 @@
+"""Summarize launch QA replay counts and review queue coverage.
+
+Run with python -m scripts.launch_review from the repository root.
+"""
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -13,7 +17,27 @@ DECISIONS = ROOT / "data/matching/review_decisions.json"
 
 
 def _pair(record):
-    return record["listing_a"], record["listing_b"]
+    listing_a = record.get("listing_a")
+    listing_b = record.get("listing_b")
+    if (not isinstance(listing_a, str) or not isinstance(listing_b, str)
+            or not listing_a.strip() or not listing_b.strip()):
+        raise ValueError("pair identifiers must be non-empty strings")
+    return listing_a, listing_b
+
+
+def _listing_keys(record):
+    offers = record.get("offers")
+    if not isinstance(offers, list) or not offers:
+        return None
+    keys = []
+    for offer in offers:
+        if not isinstance(offer, dict):
+            return None
+        key = offer.get("listing_key")
+        if not isinstance(key, str) or not key.strip():
+            return None
+        keys.append(key)
+    return tuple(sorted(keys))
 
 
 def _load(path):
@@ -37,7 +61,9 @@ def inventory(cases, summary, queue, decisions):
     decided_pairs = {}
     for record in decisions.values():
         pair = _pair(record)
-        decision = record["decision"]
+        decision = record.get("decision")
+        if decision not in ("match", "not_match"):
+            raise ValueError("decision must be match or not_match")
         if pair in decided_pairs and decided_pairs[pair] != decision:
             raise ValueError("conflicting decisions for the same ordered pair")
         decided_pairs[pair] = decision
@@ -51,7 +77,7 @@ def inventory(cases, summary, queue, decisions):
     by_disposition = Counter()
     ambiguous = missing = 0
     for row in queue:
-        if "listing_a" in row and "listing_b" in row:
+        if "listing_a" in row or "listing_b" in row:
             pair = _pair(row)
             if pair in queue_pairs:
                 continue
@@ -66,7 +92,17 @@ def inventory(cases, summary, queue, decisions):
         if not matches:
             missing += 1
         elif len(matches) > 1:
-            ambiguous += 1
+            row_keys = _listing_keys(row)
+            if row_keys is None:
+                ambiguous += 1
+            else:
+                exact = [
+                    case for case in matches if _listing_keys(case) == row_keys
+                ]
+                if len(exact) == 1:
+                    by_disposition[qa_reporting.disposition(exact[0])] += 1
+                else:
+                    ambiguous += 1
         else:
             by_disposition[qa_reporting.disposition(matches[0])] += 1
     return {

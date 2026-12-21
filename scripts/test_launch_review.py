@@ -74,6 +74,82 @@ class InventoryTests(unittest.TestCase):
             "missing": 1,
         })
 
+    def test_ambiguous_cases_match_by_sorted_offer_listing_keys(self):
+        cases = [
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "fixed": True, "offers": [{"listing_key": "c"}]},
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "auto_resolved": True,
+             "offers": [{"listing_key": "a"}, {"listing_key": "b"}]},
+        ]
+        queue = [
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "offers": [{"listing_key": "b"}, {"listing_key": "a"}]},
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "offers": [{"listing_key": "c"}]},
+        ]
+        result = inventory(cases, _summary({}), queue, {})
+        self.assertEqual(result["case_queue"], {
+            "by_disposition": {"auto_resolved": 1, "fixed": 1},
+            "ambiguous": 0,
+            "missing": 0,
+        })
+
+    def test_incomplete_offer_keys_keep_ambiguous_cases_ambiguous(self):
+        cases = [
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "fixed": True,
+             "offers": [{"listing_key": "a"}, {}]},
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "fixed": True,
+             "offers": [{"listing_key": "b"}]},
+        ]
+        queue = [
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "offers": [{"listing_key": "a"}]},
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "offers": [{"listing_key": "b"}, {}]},
+            {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme",
+             "offers": [{"listing_key": "c"}]},
+        ]
+        result = inventory(cases, _summary({}), queue, {})
+        self.assertEqual(result["case_queue"], {
+            "by_disposition": {},
+            "ambiguous": 3,
+            "missing": 0,
+        })
+
+    def test_unsupported_decisions_raise(self):
+        queue = [{"listing_a": "a", "listing_b": "b", "category": "model"}]
+        for value in ("maybe", "", None):
+            with self.subTest(decision=value):
+                decisions = {
+                    "1": {"listing_a": "a", "listing_b": "b", "decision": value},
+                }
+                with self.assertRaises(ValueError):
+                    inventory([], _summary({}), queue, decisions)
+
+    def test_invalid_pair_identifiers_raise(self):
+        queue = [{"listing_a": "a", "listing_b": "b", "category": "model"}]
+        invalid_decisions = [
+            {"listing_a": "", "listing_b": "b", "decision": "match"},
+            {"listing_a": "a", "decision": "match"},
+            {"listing_a": 1, "listing_b": "b", "decision": "match"},
+        ]
+        for decision in invalid_decisions:
+            with self.subTest(decision=decision):
+                with self.assertRaises(ValueError):
+                    inventory([], _summary({}), queue, {"1": decision})
+        invalid_queues = [
+            [{"listing_a": "a", "listing_b": "", "category": "model"}],
+            [{"listing_a": "a", "category": "model"}],
+            [{"listing_a": "a", "listing_b": None, "category": "model"}],
+        ]
+        for rows in invalid_queues:
+            with self.subTest(queue=rows):
+                with self.assertRaises(ValueError):
+                    inventory([], _summary({}), rows, {})
+
     def test_invalid_open_totals_raise(self):
         case = {"kind": "price", "product_id": "p1", "vendor": "Acme"}
         with self.assertRaises(ValueError):
