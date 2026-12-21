@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:07:06.657000+00:00",
+  "generated_at": "2026-12-21T00:35:23.694622+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -109675,13 +109675,13 @@
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "214712",
+      "vendor_sku": "AX1000ARGBLILE",
       "url": "https://1pc.co.il/web/product/214712",
       "title_raw": "מארז מחשב Antec AX1000 ARGB Lite בצבע שחור",
       "price_ils": 267,
       "in_stock": true,
       "category_guess": "case",
-      "image_url": "https://1pc.co.il/media/pictures/313515.jpeg",
+      "image_url": "https://1pc.co.il/media/catalog/v1/133c4aa9d36282f82f3cebb23f5a08b4d5e4c030f379a35d16c9c8a0111f3fa6.webp",
       "scraped_at": "2026-12-20T23:39:48.472267+00:00",
       "last_seen": "2026-12-21",
       "seen_day": "2026-12-21",
@@ -109689,9 +109689,9 @@
       "listing_key": "1pc:214712",
       "price_ils_raw": 267,
       "category_normalized": "case",
-      "match_text": "214712 Antec AX1000 ARGB Lite",
+      "match_text": "AX1000ARGBLILE Antec AX1000 ARGB Lite",
       "brand": "Antec",
-      "mpn": null,
+      "mpn": "AX1000ARGBLILE",
       "bundle_only": false,
       "new_pc_deal": false,
       "attributes": {
@@ -109701,10 +109701,48 @@
         "vendor_brand": "Antec",
         "model": "AX1000 Lite",
         "model_name": "AX1000 Lite",
+        "part_numbers": "AX1000ARGBLILE",
+        "part_number": "AX1000ARGBLILE",
+        "mpn": "AX1000ARGBLILE",
+        "type": "Mid Tower",
+        "form_factor": "Mid Tower",
+        "case_type": "Mid Tower",
+        "mb_form_factors": "Mini ITX",
+        "supported_mb_form_factors": "Mini ITX",
+        "motherboard_support": "Mini ITX",
+        "max_gpu_length_mm": 420,
+        "maximum_video_card_length": "420mm",
+        "gpu_max_length_mm": 420,
+        "max_cooler_height_mm": 185,
+        "cooler_max_height_mm": 185,
+        "dimensions_mm": "W=235 H=470 D=480mm",
+        "dimensions": "W=235 H=470 D=480mm",
+        "volume_l": 53.0,
+        "external_volume_l": 53.0,
+        "external_volume": "53.0L",
+        "fan_front": "3 x 140 mm",
+        "fan_rear": "1 x 140 mm",
         "lighting": "ARGB",
         "rgb_lighting": "ARGB",
         "color": "Black",
         "colour": "Black"
+      },
+      "vendor_meta": {
+        "detail_specs": {
+          "צבע": "שחור",
+          "ממשק": "USB 3.2, USB-C",
+          "מפרט": "Hard Drive 3.5: 1+1 Hard Drive 2.5: 2+1",
+          "סוג מארז": "Mid Tower",
+          "תאימות ללוח אם": "| Mini ITX",
+          "סוג תאורה": "ARGB",
+          "גובה מקסימלי קירור למעבד (ממ)": "185",
+          "יציאות קדמיות": "| RGB Controller",
+          "עיצוב תרמי": "Included ARGB Fan Front 3x140mm & Rear 1x140mm",
+          "מידות": "W=235 H=470 D=480mm",
+          "הערות": "Max GPU Length ≤420mm",
+          "נותן האחריות": "CD-LOG",
+          "תקופת ותנאי האחריות": "שנה במעבדה"
+        }
       },
       "product_id": "model:case:ax1000-lite-black"
     },
@@ -150260,13 +150298,13 @@
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "223874",
+      "vendor_sku": "CMK16GX5M1D6000Z38",
       "url": "https://1pc.co.il/web/product/223874",
       "title_raw": "זיכרון למחשב Corsair VENGEANCE DDR5 16GB (1×16GB) 6000 CL38 CMK16GX5M1D6000Z38 אפור",
       "price_ils": 1183,
       "in_stock": true,
       "category_guess": "memory",
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031565-2a4321.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/e49d80b9058b91005f53e14d7ac108f71ce628eaa3554f5cdda6df43d9b2993c.webp",
       "scraped_at": "2026-12-20T23:38:41.540948+00:00",
       "last_seen": "2026-12-21",
       "seen_day": "2026-12-21",
@@ -150274,7 +150312,7 @@
       "listing_key": "1pc:223874",
       "price_ils_raw": 1183,
       "category_normalized": "memory",
-      "match_text": "223874 Corsair VENGEANCE DDR5 16GB (1 16GB) 6000 CL38 CMK16GX5M1D6000Z38",
+      "match_text": "CMK16GX5M1D6000Z38 Corsair VENGEANCE DDR5 16GB (1 16GB) 6000 CL38 CMK16GX5M1D6000Z38",
       "brand": "Corsair",
       "mpn": "CMK16GX5M1D6000Z38",
       "bundle_only": false,
@@ -150284,6 +150322,8 @@
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
+        "model": "VENGEANCE",
+        "model_name": "VENGEANCE",
         "part_numbers": "CMK16GX5M1D6000Z38",
         "part_number": "CMK16GX5M1D6000Z38",
         "mpn": "CMK16GX5M1D6000Z38",
@@ -150296,6 +150336,9 @@
         "speed_rating_mhz": 6000,
         "speed_rating": 6000,
         "memory_speed_mhz": 6000,
+        "form_factor": "DIMM",
+        "dimm_type": "DIMM",
+        "memory_form_factor": "DIMM",
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
@@ -150305,21 +150348,51 @@
         "cas_latency": 38,
         "cas": 38,
         "cl": 38,
+        "registered": "No",
+        "ecc_registered": "No",
+        "buffered": "No",
         "color": "Gray",
         "colour": "Gray",
         "memory": "16GB"
       },
-      "product_id": "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey"
+      "vendor_meta": {
+        "detail_specs": {
+          "נפח זיכרון": "16GB",
+          "סוג זכרון": "DDR5",
+          "מק״ט יצרן": "CMK16GX5M1D6000Z38",
+          "סדרה": "VENGEANCE",
+          "ייעוד": "מחשב נייח",
+          "תכולת האריזה": "1 × 16 GB",
+          "תצורה": "UDIMM",
+          "מספר פינים": "288",
+          "קצב העברה בפרופיל": "6000 MT/s",
+          "דירוג רוחב פס": "PC5-48000",
+          "השהיית CAS": "CL38",
+          "מתח בפרופיל": "1.35 V",
+          "פרופילי זיכרון": "AMD EXPO / Intel XMP",
+          "צבע": "אפור",
+          "קצב העברה ב־SPD": "4800 MT/s",
+          "השהיה ב־SPD": "CL40",
+          "מתח SPD": "1.1 V",
+          "גוף קירור": "אלומיניום",
+          "ניהול מתח": "Overclock PMIC",
+          "מאוורר כלול": "לא",
+          "ערכות שבבים ללוחות DDR5": "AMD 600 / 800, Intel 600 / 700 / 800",
+          "נותן האחריות": "Morlevi",
+          "תקופת ותנאי האחריות": "שלוש שנים"
+        }
+      },
+      "product_id": "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey-dimm"
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "223875",
+      "vendor_sku": "CMK16GX5M1D5600Z40",
       "url": "https://1pc.co.il/web/product/223875",
       "title_raw": "זיכרון למחשב Corsair VENGEANCE DDR5 16GB (1×16GB) 5600 CL40 CMK16GX5M1D5600Z40 אפור",
       "price_ils": 1223,
       "in_stock": true,
       "category_guess": "memory",
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031566-9a373a.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/b0c565078669510803b38fc9753a3d93c318b1591b190d6cb5b39e0e5ef0483e.webp",
       "scraped_at": "2026-12-20T23:38:41.541550+00:00",
       "last_seen": "2026-12-21",
       "seen_day": "2026-12-21",
@@ -150327,7 +150400,7 @@
       "listing_key": "1pc:223875",
       "price_ils_raw": 1223,
       "category_normalized": "memory",
-      "match_text": "223875 Corsair VENGEANCE DDR5 16GB (1 16GB) 5600 CL40 CMK16GX5M1D5600Z40",
+      "match_text": "CMK16GX5M1D5600Z40 Corsair VENGEANCE DDR5 16GB (1 16GB) 5600 CL40 CMK16GX5M1D5600Z40",
       "brand": "Corsair",
       "mpn": "CMK16GX5M1D5600Z40",
       "bundle_only": false,
@@ -150337,6 +150410,8 @@
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
+        "model": "VENGEANCE",
+        "model_name": "VENGEANCE",
         "part_numbers": "CMK16GX5M1D5600Z40",
         "part_number": "CMK16GX5M1D5600Z40",
         "mpn": "CMK16GX5M1D5600Z40",
@@ -150349,6 +150424,9 @@
         "speed_rating_mhz": 5600,
         "speed_rating": 5600,
         "memory_speed_mhz": 5600,
+        "form_factor": "DIMM",
+        "dimm_type": "DIMM",
+        "memory_form_factor": "DIMM",
         "total_gb": 16,
         "capacity_gb": 16,
         "capacity": "16GB",
@@ -150358,21 +150436,46 @@
         "cas_latency": 40,
         "cas": 40,
         "cl": 40,
+        "registered": "No",
+        "ecc_registered": "No",
+        "buffered": "No",
         "color": "Gray",
         "colour": "Gray",
         "memory": "16GB"
       },
-      "product_id": "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey"
+      "vendor_meta": {
+        "detail_specs": {
+          "נפח זיכרון": "16GB",
+          "סוג זכרון": "DDR5",
+          "מק״ט יצרן": "CMK16GX5M1D5600Z40",
+          "סדרה": "VENGEANCE",
+          "ייעוד": "מחשב נייח",
+          "תכולת האריזה": "1 × 16 GB",
+          "תצורה": "UDIMM",
+          "מספר פינים": "288",
+          "קצב העברה בפרופיל": "5600 MT/s",
+          "דירוג רוחב פס": "PC5-44800",
+          "השהיית CAS": "CL40",
+          "מתח בפרופיל": "1.25 V",
+          "פרופילי זיכרון": "AMD EXPO",
+          "צבע": "אפור",
+          "תזמונים": "40-44-44-90",
+          "קירור": "גוף קירור פסיבי",
+          "נותן האחריות": "Morlevi",
+          "תקופת ותנאי האחריות": "שלוש שנים"
+        }
+      },
+      "product_id": "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm"
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "223876",
+      "vendor_sku": "SD250-512GQN",
       "url": "https://1pc.co.il/web/product/223876",
       "title_raw": "כונן SSD AFOX SD250 500GB SATA III 2.5″ SD250-512GQN שחור",
       "price_ils": 326,
       "in_stock": true,
       "category_guess": "storage",
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031577-865c45.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/568e58772a12ab159d1eb336d457c7aea9368a43035e2e6ce2985d124c0c07a5.webp",
       "scraped_at": "2026-12-20T23:39:11.425333+00:00",
       "last_seen": "2026-12-21",
       "seen_day": "2026-12-21",
@@ -150380,9 +150483,9 @@
       "listing_key": "1pc:223876",
       "price_ils_raw": 326,
       "category_normalized": "storage",
-      "match_text": "223876 SSD AFOX SD250 500GB SATA III 2.5 SD250-512GQN",
+      "match_text": "SD250-512GQN SSD AFOX SD250 500GB SATA III 2.5 SD250-512GQN",
       "brand": "AFOX",
-      "mpn": null,
+      "mpn": "SD250-512GQN",
       "bundle_only": false,
       "new_pc_deal": false,
       "attributes": {
@@ -150392,6 +150495,9 @@
         "vendor_brand": "AFOX",
         "model": "SD250 SD250-512GQN",
         "model_name": "SD250 SD250-512GQN",
+        "part_numbers": "SD250-512GQN",
+        "part_number": "SD250-512GQN",
+        "mpn": "SD250-512GQN",
         "capacity_gb": 500,
         "capacity": "500GB",
         "drive_capacity": 500,
@@ -150403,20 +150509,43 @@
         "storage_form_factor": "2.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
-        "series": "AFOX SD250",
-        "family": "AFOX SD250"
+        "series": "SD250",
+        "family": "SD250"
+      },
+      "vendor_meta": {
+        "detail_specs": {
+          "נפח אחסון": "500GB",
+          "גודל הפיזי של הכונן": "\"2.5",
+          "סוג האחסון": "SSD",
+          "צבע": "שחור",
+          "ממשק": "SATA",
+          "מק״ט יצרן": "SD250-512GQN",
+          "סדרה": "SD250",
+          "התקנה": "פנימית",
+          "ממשק נתונים": "SATA III, 6 Gbit/s",
+          "זיכרון הבזק": "3D NAND",
+          "עובי": "7 mm",
+          "פונקציות נתמכות": "TRIM, NCQ, S.M.A.R.T.",
+          "אספקת מתח": "כוח SATA",
+          "מידות המארז": "99.8 × 69.8 mm",
+          "מתח עבודה": "5 V DC",
+          "טמפרטורת עבודה": "0–70 °C",
+          "חיסכון בחשמל": "DevSleep",
+          "נותן האחריות": "Morlevi",
+          "תקופת ותנאי האחריות": "שלוש שנים"
+        }
       },
       "product_id": "model:storage:512gqn-sd250-sd250-500gb-sata-25"
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "223877",
+      "vendor_sku": "ME-300-512GQN",
       "url": "https://1pc.co.il/web/product/223877",
       "title_raw": "כונן SSD AFOX ME300 512GB M.2 2280 NVMe ME-300-512GQN",
       "price_ils": 434,
       "in_stock": true,
       "category_guess": "storage",
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031568-76d584.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/e69d9a8365709908bb4e7beb1ed7f2e7a4a26e2bdf95af2617dea037817ed873.webp",
       "scraped_at": "2026-12-20T23:39:11.426109+00:00",
       "last_seen": "2026-12-21",
       "seen_day": "2026-12-21",
@@ -150424,9 +150553,9 @@
       "listing_key": "1pc:223877",
       "price_ils_raw": 434,
       "category_normalized": "storage",
-      "match_text": "223877 SSD AFOX ME300 512GB M.2 2280 NVMe ME-300-512GQN",
+      "match_text": "ME-300-512GQN SSD AFOX ME300 512GB M.2 2280 NVMe ME-300-512GQN",
       "brand": "AFOX",
-      "mpn": null,
+      "mpn": "ME-300-512GQN",
       "bundle_only": false,
       "new_pc_deal": false,
       "attributes": {
@@ -150436,6 +150565,9 @@
         "vendor_brand": "AFOX",
         "model": "ME300 2280 ME-300-512GQN",
         "model_name": "ME300 2280 ME-300-512GQN",
+        "part_numbers": "ME-300-512GQN",
+        "part_number": "ME-300-512GQN",
+        "mpn": "ME-300-512GQN",
         "capacity_gb": 512,
         "capacity": "512GB",
         "drive_capacity": 512,
@@ -150449,20 +150581,36 @@
         "connection_interface": "M.2 PCIe NVMe",
         "nvme": "Yes",
         "nvme_flag": "Yes",
-        "series": "AFOX ME300",
-        "family": "AFOX ME300"
+        "series": "ME300",
+        "family": "ME300"
+      },
+      "vendor_meta": {
+        "detail_specs": {
+          "נפח אחסון": "512GB",
+          "גודל הפיזי של הכונן": "M.2 2280",
+          "סוג האחסון": "NVMe",
+          "מק״ט יצרן": "ME-300-512GQN",
+          "סדרה": "ME300",
+          "התקנה": "פנימית",
+          "ממשק נתונים": "PCIe 3.0 ×4",
+          "זיכרון הבזק": "QLC 3D NAND",
+          "מידות הכרטיס": "22 × 80 mm",
+          "דרישות תושבת": "M.2 PCIe NVMe, 2280",
+          "נותן האחריות": "Morlevi",
+          "תקופת ותנאי האחריות": "שלוש שנים"
+        }
       },
       "product_id": "model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280"
     },
     {
       "vendor_id": "1pc",
-      "vendor_sku": "223878",
+      "vendor_sku": "SD250-1000GQN",
       "url": "https://1pc.co.il/web/product/223878",
       "title_raw": "כונן SSD AFOX SD250 1TB SATA III 2.5″ SD250-1000GQN שחור",
       "price_ils": 557,
       "in_stock": true,
       "category_guess": "storage",
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031569-333a35.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/fa4e2652a73540ea35847af250aa5502c6aae499f73abf3f11ee9416564cbbd0.webp",
       "scraped_at": "2026-12-20T23:39:11.428123+00:00",
       "last_seen": "2026-12-21",
       "seen_day": "2026-12-21",
@@ -150470,9 +150618,9 @@
       "listing_key": "1pc:223878",
       "price_ils_raw": 557,
       "category_normalized": "storage",
-      "match_text": "223878 SSD AFOX SD250 1TB SATA III 2.5 SD250-1000GQN",
+      "match_text": "SD250-1000GQN SSD AFOX SD250 1TB SATA III 2.5 SD250-1000GQN",
       "brand": "AFOX",
-      "mpn": null,
+      "mpn": "SD250-1000GQN",
       "bundle_only": false,
       "new_pc_deal": false,
       "attributes": {
@@ -150482,6 +150630,9 @@
         "vendor_brand": "AFOX",
         "model": "SD250 SD250-1000GQN",
         "model_name": "SD250 SD250-1000GQN",
+        "part_numbers": "SD250-1000GQN",
+        "part_number": "SD250-1000GQN",
+        "mpn": "SD250-1000GQN",
         "capacity_gb": 1000,
         "capacity": "1TB",
         "drive_capacity": 1000,
@@ -150493,8 +150644,29 @@
         "storage_form_factor": "2.5\"",
         "interface": "SATA 6.0 Gb/s",
         "connection_interface": "SATA 6.0 Gb/s",
-        "series": "AFOX SD250",
-        "family": "AFOX SD250"
+        "series": "SD250",
+        "family": "SD250"
+      },
+      "vendor_meta": {
+        "detail_specs": {
+          "נפח אחסון": "1TB",
+          "גודל הפיזי של הכונן": "\"2.5",
+          "סוג האחסון": "SSD",
+          "צבע": "שחור",
+          "ממשק": "SATA",
+          "מק״ט יצרן": "SD250-1000GQN",
+          "סדרה": "SD250",
+          "התקנה": "פנימית",
+          "ממשק נתונים": "SATA III, 6 Gbit/s",
+          "זיכרון הבזק": "3D NAND",
+          "עובי": "7 mm",
+          "פונקציות נתמכות": "TRIM, NCQ, S.M.A.R.T.",
+          "אספקת מתח": "מתח SATA",
+          "קריאה מרבית": "560 MB/s",
+          "כתיבה מרבית": "520 MB/s",
+          "נותן האחריות": "Morlevi",
+          "תקופת ותנאי האחריות": "שלוש שנים"
+        }
       },
       "product_id": "model:storage:1000gqn-sd250-sd250-1000gb-sata-25"
     },
@@ -667945,7 +668117,7 @@
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "214712",
+          "vendor_sku": "AX1000ARGBLILE",
           "listing_key": "1pc:214712",
           "url": "https://1pc.co.il/web/product/214712",
           "price_ils": 267,
@@ -667957,8 +668129,8 @@
           "category_guess": "case",
           "category_normalized": "case",
           "brand": "Antec",
-          "mpn": null,
-          "image_url": "https://1pc.co.il/media/pictures/313515.jpeg",
+          "mpn": "AX1000ARGBLILE",
+          "image_url": "https://1pc.co.il/media/catalog/v1/133c4aa9d36282f82f3cebb23f5a08b4d5e4c030f379a35d16c9c8a0111f3fa6.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "Antec",
@@ -667967,6 +668139,27 @@
             "vendor_brand": "Antec",
             "model": "AX1000 Lite",
             "model_name": "AX1000 Lite",
+            "part_numbers": "AX1000ARGBLILE",
+            "part_number": "AX1000ARGBLILE",
+            "mpn": "AX1000ARGBLILE",
+            "type": "Mid Tower",
+            "form_factor": "Mid Tower",
+            "case_type": "Mid Tower",
+            "mb_form_factors": "Mini ITX",
+            "supported_mb_form_factors": "Mini ITX",
+            "motherboard_support": "Mini ITX",
+            "max_gpu_length_mm": 420,
+            "maximum_video_card_length": "420mm",
+            "gpu_max_length_mm": 420,
+            "max_cooler_height_mm": 185,
+            "cooler_max_height_mm": 185,
+            "dimensions_mm": "W=235 H=470 D=480mm",
+            "dimensions": "W=235 H=470 D=480mm",
+            "volume_l": 53.0,
+            "external_volume_l": 53.0,
+            "external_volume": "53.0L",
+            "fan_front": "3 x 140 mm",
+            "fan_rear": "1 x 140 mm",
             "lighting": "ARGB",
             "rgb_lighting": "ARGB",
             "color": "Black",
@@ -668043,6 +668236,24 @@
         }
       ],
       "image_url": "https://tms.co.il/image/catalog/products/AX1000ARGBLILE/Bbkjy8SFpd.jpg",
+      "attribute_conflicts": {
+        "mb_form_factors": [
+          "Mini ITX",
+          "ATX, Micro ATX, Mini ITX"
+        ],
+        "supported_mb_form_factors": [
+          "Mini ITX",
+          "ATX, Micro ATX, Mini ITX"
+        ],
+        "motherboard_support": [
+          "Mini ITX",
+          "ATX, Micro ATX, Mini ITX"
+        ],
+        "fan_front": [
+          "3 x 140 mm",
+          "3 x 120 mm"
+        ]
+      },
       "best_offer": {
         "vendor_id": "tms",
         "vendor_sku": "AX1000ARGBLILE",
@@ -668155,22 +668366,22 @@
         "color": "Black"
       },
       "spec_sources": {
-        "lighting": "manufacturer",
         "color": "vendor",
-        "model": "vendor",
-        "manufacturer": "vendor",
         "type": "manufacturer",
         "mb_form_factors": "manufacturer",
-        "drive_bays_35": "vendor",
-        "drive_bays_25": "vendor",
+        "lighting": "manufacturer",
         "max_cooler_height_mm": "manufacturer",
-        "front_usb": "manufacturer",
         "fan_front": "manufacturer",
         "fan_rear": "manufacturer",
         "dimensions_mm": "vendor",
         "max_gpu_length_mm": "manufacturer",
         "volume_l": "vendor",
+        "model": "vendor",
         "part_numbers": "vendor",
+        "manufacturer": "vendor",
+        "drive_bays_35": "vendor",
+        "drive_bays_25": "vendor",
+        "front_usb": "manufacturer",
         "side_panel": "manufacturer",
         "weight_kg": "manufacturer",
         "expansion_slots": "manufacturer",
@@ -1028441,17 +1028652,19 @@
       }
     },
     {
-      "product_id": "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey",
+      "product_id": "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm",
       "canonical_name": "Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40 (CMK16GX5M1D5600Z40)",
       "description": "זיכרון למחשב Corsair VENGEANCE DDR5 16GB (1×16GB) 5600 CL40 CMK16GX5M1D5600Z40 אפור",
       "category": "memory",
       "brand": "Corsair",
-      "model": "CMK16GX5M1D5600Z40",
+      "model": "VENGEANCE",
       "attributes": {
         "manufacturer": "Corsair",
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
+        "model": "VENGEANCE",
+        "model_name": "VENGEANCE",
         "part_numbers": "CMK16GX5M1D5600Z40",
         "part_number": "CMK16GX5M1D5600Z40",
         "mpn": "CMK16GX5M1D5600Z40",
@@ -1028503,7 +1028716,7 @@
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "223875",
+          "vendor_sku": "CMK16GX5M1D5600Z40",
           "listing_key": "1pc:223875",
           "url": "https://1pc.co.il/web/product/223875",
           "price_ils": 1223,
@@ -1028516,13 +1028729,15 @@
           "category_normalized": "memory",
           "brand": "Corsair",
           "mpn": "CMK16GX5M1D5600Z40",
-          "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031566-9a373a.webp",
+          "image_url": "https://1pc.co.il/media/catalog/v1/b0c565078669510803b38fc9753a3d93c318b1591b190d6cb5b39e0e5ef0483e.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "Corsair",
             "brand": "Corsair",
             "maker": "Corsair",
             "vendor_brand": "Corsair",
+            "model": "VENGEANCE",
+            "model_name": "VENGEANCE",
             "part_numbers": "CMK16GX5M1D5600Z40",
             "part_number": "CMK16GX5M1D5600Z40",
             "mpn": "CMK16GX5M1D5600Z40",
@@ -1028535,6 +1028750,9 @@
             "speed_rating_mhz": 5600,
             "speed_rating": 5600,
             "memory_speed_mhz": 5600,
+            "form_factor": "DIMM",
+            "dimm_type": "DIMM",
+            "memory_form_factor": "DIMM",
             "total_gb": 16,
             "capacity_gb": 16,
             "capacity": "16GB",
@@ -1028544,6 +1028762,9 @@
             "cas_latency": 40,
             "cas": 40,
             "cl": 40,
+            "registered": "No",
+            "ecc_registered": "No",
+            "buffered": "No",
             "color": "Gray",
             "colour": "Gray",
             "memory": "16GB"
@@ -1028551,10 +1028772,10 @@
           "model_code": null
         }
       ],
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031566-9a373a.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/b0c565078669510803b38fc9753a3d93c318b1591b190d6cb5b39e0e5ef0483e.webp",
       "best_offer": {
         "vendor_id": "1pc",
-        "vendor_sku": "223875",
+        "vendor_sku": "CMK16GX5M1D5600Z40",
         "listing_key": "1pc:223875",
         "url": "https://1pc.co.il/web/product/223875",
         "price_ils": 1223,
@@ -1028567,13 +1028788,15 @@
         "category_normalized": "memory",
         "brand": "Corsair",
         "mpn": "CMK16GX5M1D5600Z40",
-        "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031566-9a373a.webp",
+        "image_url": "https://1pc.co.il/media/catalog/v1/b0c565078669510803b38fc9753a3d93c318b1591b190d6cb5b39e0e5ef0483e.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "Corsair",
           "brand": "Corsair",
           "maker": "Corsair",
           "vendor_brand": "Corsair",
+          "model": "VENGEANCE",
+          "model_name": "VENGEANCE",
           "part_numbers": "CMK16GX5M1D5600Z40",
           "part_number": "CMK16GX5M1D5600Z40",
           "mpn": "CMK16GX5M1D5600Z40",
@@ -1028586,6 +1028809,9 @@
           "speed_rating_mhz": 5600,
           "speed_rating": 5600,
           "memory_speed_mhz": 5600,
+          "form_factor": "DIMM",
+          "dimm_type": "DIMM",
+          "memory_form_factor": "DIMM",
           "total_gb": 16,
           "capacity_gb": 16,
           "capacity": "16GB",
@@ -1028595,6 +1028821,9 @@
           "cas_latency": 40,
           "cas": 40,
           "cl": 40,
+          "registered": "No",
+          "ecc_registered": "No",
+          "buffered": "No",
           "color": "Gray",
           "colour": "Gray",
           "memory": "16GB"
@@ -1028603,7 +1028832,7 @@
       },
       "specs": {
         "manufacturer": "Corsair",
-        "model": null,
+        "model": "VENGEANCE",
         "part_numbers": [
           "CMK16GX5M1D5600Z40"
         ],
@@ -1028624,37 +1028853,40 @@
         "color": "Black"
       },
       "spec_sources": {
-        "memory_type": "manufacturer",
         "total_gb": "manufacturer",
+        "memory_type": "manufacturer",
+        "model": "vendor",
+        "registered": "manufacturer",
+        "form_factor": "manufacturer",
+        "color": "manufacturer",
         "speed_mhz": "manufacturer",
         "speed": "vendor",
         "cas_latency": "manufacturer",
         "first_word_latency_ns": "vendor",
-        "color": "manufacturer",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "module_count": "manufacturer",
         "module_size_gb": "manufacturer",
         "voltage_v": "manufacturer",
-        "form_factor": "manufacturer",
-        "registered": "manufacturer",
         "lighting": "manufacturer",
         "heat_spreader": "manufacturer",
         "ecc": "derived:memory.no_ecc_marker"
       }
     },
     {
-      "product_id": "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey",
+      "product_id": "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey-dimm",
       "canonical_name": "Corsair Vengeance 16GB DDR5 6000MHz CL38",
       "description": "זיכרון למחשב Corsair VENGEANCE DDR5 16GB (1×16GB) 6000 CL38 CMK16GX5M1D6000Z38 אפור",
       "category": "memory",
       "brand": "Corsair",
-      "model": "CMK16GX5M1D6000Z38",
+      "model": "VENGEANCE",
       "attributes": {
         "manufacturer": "Corsair",
         "brand": "Corsair",
         "maker": "Corsair",
         "vendor_brand": "Corsair",
+        "model": "VENGEANCE",
+        "model_name": "VENGEANCE",
         "part_numbers": "CMK16GX5M1D6000Z38",
         "part_number": "CMK16GX5M1D6000Z38",
         "mpn": "CMK16GX5M1D6000Z38",
@@ -1028684,6 +1028916,8 @@
         "registered": "No",
         "ecc_registered": "No",
         "buffered": "No",
+        "lighting": "No",
+        "rgb_lighting": "No",
         "color": "Gray",
         "colour": "Gray",
         "memory": "16GB"
@@ -1028693,7 +1028927,7 @@
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "223874",
+          "vendor_sku": "CMK16GX5M1D6000Z38",
           "listing_key": "1pc:223874",
           "url": "https://1pc.co.il/web/product/223874",
           "price_ils": 1183,
@@ -1028706,13 +1028940,15 @@
           "category_normalized": "memory",
           "brand": "Corsair",
           "mpn": "CMK16GX5M1D6000Z38",
-          "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031565-2a4321.webp",
+          "image_url": "https://1pc.co.il/media/catalog/v1/e49d80b9058b91005f53e14d7ac108f71ce628eaa3554f5cdda6df43d9b2993c.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "Corsair",
             "brand": "Corsair",
             "maker": "Corsair",
             "vendor_brand": "Corsair",
+            "model": "VENGEANCE",
+            "model_name": "VENGEANCE",
             "part_numbers": "CMK16GX5M1D6000Z38",
             "part_number": "CMK16GX5M1D6000Z38",
             "mpn": "CMK16GX5M1D6000Z38",
@@ -1028725,6 +1028961,9 @@
             "speed_rating_mhz": 6000,
             "speed_rating": 6000,
             "memory_speed_mhz": 6000,
+            "form_factor": "DIMM",
+            "dimm_type": "DIMM",
+            "memory_form_factor": "DIMM",
             "total_gb": 16,
             "capacity_gb": 16,
             "capacity": "16GB",
@@ -1028734,6 +1028973,9 @@
             "cas_latency": 38,
             "cas": 38,
             "cl": 38,
+            "registered": "No",
+            "ecc_registered": "No",
+            "buffered": "No",
             "color": "Gray",
             "colour": "Gray",
             "memory": "16GB"
@@ -1028741,10 +1028983,10 @@
           "model_code": null
         }
       ],
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031565-2a4321.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/e49d80b9058b91005f53e14d7ac108f71ce628eaa3554f5cdda6df43d9b2993c.webp",
       "best_offer": {
         "vendor_id": "1pc",
-        "vendor_sku": "223874",
+        "vendor_sku": "CMK16GX5M1D6000Z38",
         "listing_key": "1pc:223874",
         "url": "https://1pc.co.il/web/product/223874",
         "price_ils": 1183,
@@ -1028757,13 +1028999,15 @@
         "category_normalized": "memory",
         "brand": "Corsair",
         "mpn": "CMK16GX5M1D6000Z38",
-        "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031565-2a4321.webp",
+        "image_url": "https://1pc.co.il/media/catalog/v1/e49d80b9058b91005f53e14d7ac108f71ce628eaa3554f5cdda6df43d9b2993c.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "Corsair",
           "brand": "Corsair",
           "maker": "Corsair",
           "vendor_brand": "Corsair",
+          "model": "VENGEANCE",
+          "model_name": "VENGEANCE",
           "part_numbers": "CMK16GX5M1D6000Z38",
           "part_number": "CMK16GX5M1D6000Z38",
           "mpn": "CMK16GX5M1D6000Z38",
@@ -1028776,6 +1029020,9 @@
           "speed_rating_mhz": 6000,
           "speed_rating": 6000,
           "memory_speed_mhz": 6000,
+          "form_factor": "DIMM",
+          "dimm_type": "DIMM",
+          "memory_form_factor": "DIMM",
           "total_gb": 16,
           "capacity_gb": 16,
           "capacity": "16GB",
@@ -1028785,6 +1029032,9 @@
           "cas_latency": 38,
           "cas": 38,
           "cl": 38,
+          "registered": "No",
+          "ecc_registered": "No",
+          "buffered": "No",
           "color": "Gray",
           "colour": "Gray",
           "memory": "16GB"
@@ -1028793,7 +1029043,7 @@
       },
       "specs": {
         "manufacturer": "Corsair",
-        "model": null,
+        "model": "VENGEANCE",
         "part_numbers": [
           "CMK16GX5M1D6000Z38"
         ],
@@ -1028810,22 +1029060,24 @@
         "ecc": false,
         "registered": false,
         "heat_spreader": null,
-        "lighting": null,
+        "lighting": "No",
         "color": "Gray"
       },
       "spec_sources": {
-        "memory_type": "vendor",
         "total_gb": "vendor",
+        "memory_type": "vendor",
+        "model": "vendor",
+        "registered": "vendor",
+        "form_factor": "vendor",
+        "color": "vendor",
         "speed_mhz": "vendor",
         "speed": "vendor",
         "cas_latency": "vendor",
         "first_word_latency_ns": "vendor",
-        "color": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "form_factor": "derived:memory.no_laptop_marker",
         "ecc": "derived:memory.no_ecc_marker",
-        "registered": "derived:memory.no_registered_marker"
+        "lighting": "derived:memory.no_lighting_mention"
       }
     },
     {
@@ -1429083,6 +1429335,9 @@
         "vendor_brand": "AFOX",
         "model": "SD250 SD250-1000GQN",
         "model_name": "SD250 SD250-1000GQN",
+        "part_numbers": "SD250-1000GQN",
+        "part_number": "SD250-1000GQN",
+        "mpn": "SD250-1000GQN",
         "capacity_gb": 1000,
         "capacity": "1TB",
         "drive_capacity": 1000,
@@ -1429096,15 +1429351,15 @@
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
         "nvme_flag": "No",
-        "series": "AFOX SD250",
-        "family": "AFOX SD250"
+        "series": "SD250",
+        "family": "SD250"
       },
       "matched_by": "identity",
       "vendor_count": 1,
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "223878",
+          "vendor_sku": "SD250-1000GQN",
           "listing_key": "1pc:223878",
           "url": "https://1pc.co.il/web/product/223878",
           "price_ils": 557,
@@ -1429116,8 +1429371,8 @@
           "category_guess": "storage",
           "category_normalized": "storage",
           "brand": "AFOX",
-          "mpn": null,
-          "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031569-333a35.webp",
+          "mpn": "SD250-1000GQN",
+          "image_url": "https://1pc.co.il/media/catalog/v1/fa4e2652a73540ea35847af250aa5502c6aae499f73abf3f11ee9416564cbbd0.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "AFOX",
@@ -1429126,6 +1429381,9 @@
             "vendor_brand": "AFOX",
             "model": "SD250 SD250-1000GQN",
             "model_name": "SD250 SD250-1000GQN",
+            "part_numbers": "SD250-1000GQN",
+            "part_number": "SD250-1000GQN",
+            "mpn": "SD250-1000GQN",
             "capacity_gb": 1000,
             "capacity": "1TB",
             "drive_capacity": 1000,
@@ -1429137,16 +1429395,16 @@
             "storage_form_factor": "2.5\"",
             "interface": "SATA 6.0 Gb/s",
             "connection_interface": "SATA 6.0 Gb/s",
-            "series": "AFOX SD250",
-            "family": "AFOX SD250"
+            "series": "SD250",
+            "family": "SD250"
           },
           "model_code": null
         }
       ],
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031569-333a35.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/fa4e2652a73540ea35847af250aa5502c6aae499f73abf3f11ee9416564cbbd0.webp",
       "best_offer": {
         "vendor_id": "1pc",
-        "vendor_sku": "223878",
+        "vendor_sku": "SD250-1000GQN",
         "listing_key": "1pc:223878",
         "url": "https://1pc.co.il/web/product/223878",
         "price_ils": 557,
@@ -1429158,8 +1429416,8 @@
         "category_guess": "storage",
         "category_normalized": "storage",
         "brand": "AFOX",
-        "mpn": null,
-        "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031569-333a35.webp",
+        "mpn": "SD250-1000GQN",
+        "image_url": "https://1pc.co.il/media/catalog/v1/fa4e2652a73540ea35847af250aa5502c6aae499f73abf3f11ee9416564cbbd0.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "AFOX",
@@ -1429168,6 +1429426,9 @@
           "vendor_brand": "AFOX",
           "model": "SD250 SD250-1000GQN",
           "model_name": "SD250 SD250-1000GQN",
+          "part_numbers": "SD250-1000GQN",
+          "part_number": "SD250-1000GQN",
+          "mpn": "SD250-1000GQN",
           "capacity_gb": 1000,
           "capacity": "1TB",
           "drive_capacity": 1000,
@@ -1429179,15 +1429440,17 @@
           "storage_form_factor": "2.5\"",
           "interface": "SATA 6.0 Gb/s",
           "connection_interface": "SATA 6.0 Gb/s",
-          "series": "AFOX SD250",
-          "family": "AFOX SD250"
+          "series": "SD250",
+          "family": "SD250"
         },
         "model_code": null
       },
       "specs": {
         "manufacturer": "AFOX",
         "model": "SD250 SD250-1000GQN",
-        "part_numbers": null,
+        "part_numbers": [
+          "SD250-1000GQN"
+        ],
         "capacity_gb": 1000,
         "type": "SSD",
         "form_factor": "2.5\"",
@@ -1429199,7 +1429462,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "AFOX SD250",
+        "series": "SD250",
         "dimensions_mm": null,
         "mtbf_hours": null,
         "warranty_years": null,
@@ -1429207,11 +1429470,12 @@
       },
       "spec_sources": {
         "capacity_gb": "vendor",
-        "type": "vendor",
         "form_factor": "vendor",
-        "series": "vendor",
+        "type": "vendor",
         "interface": "vendor",
+        "series": "vendor",
         "model": "vendor",
+        "part_numbers": "vendor",
         "manufacturer": "vendor",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
@@ -1436530,6 +1436794,9 @@
         "vendor_brand": "AFOX",
         "model": "ME300 2280 ME-300-512GQN",
         "model_name": "ME300 2280 ME-300-512GQN",
+        "part_numbers": "ME-300-512GQN",
+        "part_number": "ME-300-512GQN",
+        "mpn": "ME-300-512GQN",
         "capacity_gb": 512,
         "capacity": "512GB",
         "drive_capacity": 512,
@@ -1436543,15 +1436810,15 @@
         "connection_interface": "M.2 PCIe NVMe",
         "nvme": "Yes",
         "nvme_flag": "Yes",
-        "series": "AFOX ME300",
-        "family": "AFOX ME300"
+        "series": "ME300",
+        "family": "ME300"
       },
       "matched_by": "identity",
       "vendor_count": 1,
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "223877",
+          "vendor_sku": "ME-300-512GQN",
           "listing_key": "1pc:223877",
           "url": "https://1pc.co.il/web/product/223877",
           "price_ils": 434,
@@ -1436563,8 +1436830,8 @@
           "category_guess": "storage",
           "category_normalized": "storage",
           "brand": "AFOX",
-          "mpn": null,
-          "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031568-76d584.webp",
+          "mpn": "ME-300-512GQN",
+          "image_url": "https://1pc.co.il/media/catalog/v1/e69d9a8365709908bb4e7beb1ed7f2e7a4a26e2bdf95af2617dea037817ed873.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "AFOX",
@@ -1436573,6 +1436840,9 @@
             "vendor_brand": "AFOX",
             "model": "ME300 2280 ME-300-512GQN",
             "model_name": "ME300 2280 ME-300-512GQN",
+            "part_numbers": "ME-300-512GQN",
+            "part_number": "ME-300-512GQN",
+            "mpn": "ME-300-512GQN",
             "capacity_gb": 512,
             "capacity": "512GB",
             "drive_capacity": 512,
@@ -1436586,16 +1436856,16 @@
             "connection_interface": "M.2 PCIe NVMe",
             "nvme": "Yes",
             "nvme_flag": "Yes",
-            "series": "AFOX ME300",
-            "family": "AFOX ME300"
+            "series": "ME300",
+            "family": "ME300"
           },
           "model_code": null
         }
       ],
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031568-76d584.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/e69d9a8365709908bb4e7beb1ed7f2e7a4a26e2bdf95af2617dea037817ed873.webp",
       "best_offer": {
         "vendor_id": "1pc",
-        "vendor_sku": "223877",
+        "vendor_sku": "ME-300-512GQN",
         "listing_key": "1pc:223877",
         "url": "https://1pc.co.il/web/product/223877",
         "price_ils": 434,
@@ -1436607,8 +1436877,8 @@
         "category_guess": "storage",
         "category_normalized": "storage",
         "brand": "AFOX",
-        "mpn": null,
-        "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031568-76d584.webp",
+        "mpn": "ME-300-512GQN",
+        "image_url": "https://1pc.co.il/media/catalog/v1/e69d9a8365709908bb4e7beb1ed7f2e7a4a26e2bdf95af2617dea037817ed873.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "AFOX",
@@ -1436617,6 +1436887,9 @@
           "vendor_brand": "AFOX",
           "model": "ME300 2280 ME-300-512GQN",
           "model_name": "ME300 2280 ME-300-512GQN",
+          "part_numbers": "ME-300-512GQN",
+          "part_number": "ME-300-512GQN",
+          "mpn": "ME-300-512GQN",
           "capacity_gb": 512,
           "capacity": "512GB",
           "drive_capacity": 512,
@@ -1436630,15 +1436903,17 @@
           "connection_interface": "M.2 PCIe NVMe",
           "nvme": "Yes",
           "nvme_flag": "Yes",
-          "series": "AFOX ME300",
-          "family": "AFOX ME300"
+          "series": "ME300",
+          "family": "ME300"
         },
         "model_code": null
       },
       "specs": {
         "manufacturer": "AFOX",
         "model": "ME300 2280 ME-300-512GQN",
-        "part_numbers": null,
+        "part_numbers": [
+          "ME-300-512GQN"
+        ],
         "capacity_gb": 512,
         "type": "SSD",
         "form_factor": "M.2-2280",
@@ -1436650,7 +1436925,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "AFOX ME300",
+        "series": "ME300",
         "dimensions_mm": null,
         "mtbf_hours": null,
         "warranty_years": null,
@@ -1436658,12 +1436933,13 @@
       },
       "spec_sources": {
         "capacity_gb": "vendor",
-        "type": "vendor",
         "form_factor": "vendor",
-        "nvme": "vendor",
+        "type": "vendor",
         "series": "vendor",
+        "nvme": "vendor",
         "interface": "vendor",
         "model": "vendor",
+        "part_numbers": "vendor",
         "manufacturer": "vendor"
       }
     },
@@ -1447049,6 +1447325,9 @@
         "vendor_brand": "AFOX",
         "model": "SD250 SD250-512GQN",
         "model_name": "SD250 SD250-512GQN",
+        "part_numbers": "SD250-512GQN",
+        "part_number": "SD250-512GQN",
+        "mpn": "SD250-512GQN",
         "capacity_gb": 500,
         "capacity": "500GB",
         "drive_capacity": 500,
@@ -1447062,15 +1447341,15 @@
         "connection_interface": "SATA 6.0 Gb/s",
         "nvme": "No",
         "nvme_flag": "No",
-        "series": "AFOX SD250",
-        "family": "AFOX SD250"
+        "series": "SD250",
+        "family": "SD250"
       },
       "matched_by": "identity",
       "vendor_count": 1,
       "offers": [
         {
           "vendor_id": "1pc",
-          "vendor_sku": "223876",
+          "vendor_sku": "SD250-512GQN",
           "listing_key": "1pc:223876",
           "url": "https://1pc.co.il/web/product/223876",
           "price_ils": 326,
@@ -1447082,8 +1447361,8 @@
           "category_guess": "storage",
           "category_normalized": "storage",
           "brand": "AFOX",
-          "mpn": null,
-          "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031577-865c45.webp",
+          "mpn": "SD250-512GQN",
+          "image_url": "https://1pc.co.il/media/catalog/v1/568e58772a12ab159d1eb336d457c7aea9368a43035e2e6ce2985d124c0c07a5.webp",
           "bundle_only": false,
           "attributes": {
             "manufacturer": "AFOX",
@@ -1447092,6 +1447371,9 @@
             "vendor_brand": "AFOX",
             "model": "SD250 SD250-512GQN",
             "model_name": "SD250 SD250-512GQN",
+            "part_numbers": "SD250-512GQN",
+            "part_number": "SD250-512GQN",
+            "mpn": "SD250-512GQN",
             "capacity_gb": 500,
             "capacity": "500GB",
             "drive_capacity": 500,
@@ -1447103,16 +1447385,16 @@
             "storage_form_factor": "2.5\"",
             "interface": "SATA 6.0 Gb/s",
             "connection_interface": "SATA 6.0 Gb/s",
-            "series": "AFOX SD250",
-            "family": "AFOX SD250"
+            "series": "SD250",
+            "family": "SD250"
           },
           "model_code": null
         }
       ],
-      "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031577-865c45.webp",
+      "image_url": "https://1pc.co.il/media/catalog/v1/568e58772a12ab159d1eb336d457c7aea9368a43035e2e6ce2985d124c0c07a5.webp",
       "best_offer": {
         "vendor_id": "1pc",
-        "vendor_sku": "223876",
+        "vendor_sku": "SD250-512GQN",
         "listing_key": "1pc:223876",
         "url": "https://1pc.co.il/web/product/223876",
         "price_ils": 326,
@@ -1447124,8 +1447406,8 @@
         "category_guess": "storage",
         "category_normalized": "storage",
         "brand": "AFOX",
-        "mpn": null,
-        "image_url": "https://1pc.co.il/media/uploads/products/2026/12/900031577-865c45.webp",
+        "mpn": "SD250-512GQN",
+        "image_url": "https://1pc.co.il/media/catalog/v1/568e58772a12ab159d1eb336d457c7aea9368a43035e2e6ce2985d124c0c07a5.webp",
         "bundle_only": false,
         "attributes": {
           "manufacturer": "AFOX",
@@ -1447134,6 +1447416,9 @@
           "vendor_brand": "AFOX",
           "model": "SD250 SD250-512GQN",
           "model_name": "SD250 SD250-512GQN",
+          "part_numbers": "SD250-512GQN",
+          "part_number": "SD250-512GQN",
+          "mpn": "SD250-512GQN",
           "capacity_gb": 500,
           "capacity": "500GB",
           "drive_capacity": 500,
@@ -1447145,15 +1447430,17 @@
           "storage_form_factor": "2.5\"",
           "interface": "SATA 6.0 Gb/s",
           "connection_interface": "SATA 6.0 Gb/s",
-          "series": "AFOX SD250",
-          "family": "AFOX SD250"
+          "series": "SD250",
+          "family": "SD250"
         },
         "model_code": null
       },
       "specs": {
         "manufacturer": "AFOX",
         "model": "SD250 SD250-512GQN",
-        "part_numbers": null,
+        "part_numbers": [
+          "SD250-512GQN"
+        ],
         "capacity_gb": 500,
         "type": "SSD",
         "form_factor": "2.5\"",
@@ -1447165,7 +1447452,7 @@
         "read_speed_mbs": null,
         "write_speed_mbs": null,
         "nand": null,
-        "series": "AFOX SD250",
+        "series": "SD250",
         "dimensions_mm": null,
         "mtbf_hours": null,
         "warranty_years": null,
@@ -1447173,11 +1447460,12 @@
       },
       "spec_sources": {
         "capacity_gb": "vendor",
-        "type": "vendor",
         "form_factor": "vendor",
-        "series": "vendor",
+        "type": "vendor",
         "interface": "vendor",
+        "series": "vendor",
         "model": "vendor",
+        "part_numbers": "vendor",
         "manufacturer": "vendor",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
@@ -1479343,6 +1479631,8 @@
     "model:cpu:12700f": "model:cpu:corei712700f",
     "model:cpu:14700kf-tray": "model:cpu:corei714700kf-tray",
     "model:cpu:14900k-tray": "model:cpu:corei914900k-tray",
+    "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey": "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey-dimm",
+    "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey": "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm",
     "model:case_fan:140-icue-link-max-rx140-thick-140mm-black": "model:case_fan:fan-icue-link-max-rx140-thick-140mm-black",
     "model:storage:t705-1000gb-nvme-m22280": "model:storage:t705-1000gb-m2pcie-m22280",
     "model:aio:2-celsius-fd-prisma-s36-s3602-w-360mm": "model:aio:celsius-cooling-cpu-prisma-s36-water-360mm",
@@ -1488171,29 +1488461,6 @@
         }
       ],
       "model_code": "ax1000"
-    },
-    {
-      "kind": "identity_merge",
-      "category": "case",
-      "product_id": "model:case:ax1000-lite-black",
-      "vendor": "",
-      "offers": [
-        {
-          "listing_key": "tms:AX1000ARGBLILE",
-          "vendor": "tms",
-          "vendor_sku": "AX1000ARGBLILE",
-          "title": "מארז מחשב Antec AX1000 ARGB Lite",
-          "price": 247
-        },
-        {
-          "listing_key": "1pc:214712",
-          "vendor": "1pc",
-          "vendor_sku": "214712",
-          "title": "מארז מחשב Antec AX1000 ARGB Lite בצבע שחור",
-          "price": 267
-        }
-      ],
-      "model_code": "ax1000-lite"
     },
     {
       "kind": "identity_merge",
@@ -1500975,7 +1501242,7 @@
       "blocked_pairs": []
     }
   ],
-  "review_queue_count": 655,
+  "review_queue_count": 654,
   "skipped_vendors": [
     "ksp"
   ],
@@ -1507070,7 +1507337,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "60bfbb299d576fd3fed35ee63894cc1761dd3966",
+  "source_revision": "eec1c002a9363f1cda3f2a545d89a65c8f58471b",
   "qa_open_product_fields": [
     [
       "model:aio:360-freezer-iii-liquid-pro-360mm-black",
@@ -1507103,14 +1507370,6 @@
     [
       "model:case:argb-cx600m-wood-black",
       "color"
-    ],
-    [
-      "model:case:ax1000-lite-black",
-      "fan_front"
-    ],
-    [
-      "model:case:ax1000-lite-black",
-      "fan_rear"
     ],
     [
       "model:case:ax20-elite-black",
@@ -1515244,19 +1515503,19 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 16578,
+      "conflicts": 16585,
       "issues": 93,
       "invalid": 1362
     },
-    "distinct_disagreements": 6285,
-    "distinct_product_fields": 5157,
-    "open_product_fields": 80,
-    "audit_only_spec_comparisons": 4667,
+    "distinct_disagreements": 6290,
+    "distinct_product_fields": 5160,
+    "open_product_fields": 78,
+    "audit_only_spec_comparisons": 4674,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_bios": 74,
       "compatible_capacity": 20,
-      "compatible_case_roles": 133,
+      "compatible_case_roles": 134,
       "compatible_chipset_support": 3,
       "compatible_color": 60,
       "compatible_cpu_support": 11,
@@ -1515264,13 +1515523,13 @@
       "compatible_directx": 2,
       "compatible_ethernet": 71,
       "compatible_expansion": 27,
-      "compatible_filter": 51,
+      "compatible_filter": 52,
       "compatible_graphics": 57,
       "compatible_lighting": 239,
       "compatible_manufacturer": 39,
       "compatible_model": 31,
       "compatible_nand": 1,
-      "compatible_series": 73,
+      "compatible_series": 76,
       "compatible_side_panel": 67,
       "compatible_sockets": 24,
       "compatible_speeds": 2,
@@ -1515281,26 +1515540,26 @@
       "exact_primary_source": 128,
       "inferred_model": 1124,
       "listing_identifiers": 22,
-      "matching_projection": 729,
+      "matching_projection": 730,
       "model_repeats_kit_specs": 147,
       "model_repeats_specs": 33,
       "part_number_label": 93,
       "part_number_spelling": 123,
-      "ranked_source": 313,
+      "ranked_source": 314,
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 116,
+    "open_total": 113,
     "open_by_kind": {
       "duplicate_vendor": 5,
-      "identity_merge": 2,
+      "identity_merge": 1,
       "packaging_conflict": 14,
-      "spec_conflict": 83,
+      "spec_conflict": 81,
       "variant_conflict": 12
     },
     "sampled_open_by_kind": {
       "duplicate_vendor": 3,
-      "identity_merge": 2,
+      "identity_merge": 1,
       "packaging_conflict": 3,
       "spec_conflict": 20,
       "variant_conflict": 3
@@ -1515412,13 +1515671,6 @@
         "field": "",
         "disposition": "dismissed",
         "count": 63
-      },
-      {
-        "kind": "identity_merge",
-        "category": "case",
-        "field": "",
-        "disposition": "open",
-        "count": 1
       },
       {
         "kind": "identity_merge",
@@ -1515775,7 +1516027,7 @@
         "category": "case",
         "field": "fan_front",
         "disposition": "audit_only",
-        "count": 52
+        "count": 54
       },
       {
         "kind": "spec_conflict",
@@ -1515787,16 +1516039,9 @@
       {
         "kind": "spec_conflict",
         "category": "case",
-        "field": "fan_front",
-        "disposition": "open",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "case",
         "field": "fan_rear",
         "disposition": "audit_only",
-        "count": 39
+        "count": 40
       },
       {
         "kind": "spec_conflict",
@@ -1515817,7 +1516062,7 @@
         "category": "case",
         "field": "fan_rear",
         "disposition": "open",
-        "count": 4
+        "count": 3
       },
       {
         "kind": "spec_conflict",
@@ -1515957,7 +1516202,7 @@
         "category": "case",
         "field": "mb_form_factors",
         "disposition": "audit_only",
-        "count": 120
+        "count": 121
       },
       {
         "kind": "spec_conflict",
@@ -1517882,7 +1518127,7 @@
         "category": "storage",
         "field": "series",
         "disposition": "audit_only",
-        "count": 86
+        "count": 89
       },
       {
         "kind": "spec_conflict",
@@ -1518084,17 +1518329,10 @@
       },
       {
         "category": "case",
-        "field": "fan_front",
-        "decisions": 1,
-        "applicable": 606,
-        "per_1000": 1.65
-      },
-      {
-        "category": "case",
         "field": "fan_rear",
-        "decisions": 3,
+        "decisions": 2,
         "applicable": 606,
-        "per_1000": 4.95
+        "per_1000": 3.3
       },
       {
         "category": "case",
@@ -1518422,7 +1518660,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-20T23:46:06.011597+00:00",
+      "previous_generated_at": "2026-12-21T00:07:06.657000+00:00",
       "families": [
         {
           "category": "aio",
@@ -1518546,40 +1518784,20 @@
         },
         {
           "category": "case",
-          "field": "fan_front",
-          "applicable": 606,
-          "audited": 0,
-          "counts": {
-            "open": 1,
-            "new": 0,
-            "recurring": 1,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 1.65,
-            "new": 0.0,
-            "recurring": 1.65,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case",
           "field": "fan_rear",
           "applicable": 606,
           "audited": 0,
           "counts": {
-            "open": 3,
+            "open": 2,
             "new": 0,
-            "recurring": 3,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 4.95,
+            "open": 3.3,
             "new": 0.0,
-            "recurring": 4.95,
+            "recurring": 3.3,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }

@@ -2639,8 +2639,8 @@
 "1pc:223864":"model:case:ac700g-aorus-c700-gb-black",
 "1pc:223865":"model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white",
 "1pc:223866":"model:psu:ai-aorus-ap1600tm-gp-p1600w-titanium-top-1600w-black",
-"1pc:223874":"model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey",
-"1pc:223875":"model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey",
+"1pc:223874":"model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey-dimm",
+"1pc:223875":"model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm",
 "1pc:223876":"model:storage:512gqn-sd250-sd250-500gb-sata-25",
 "1pc:223877":"model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280",
 "1pc:223878":"model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
@@ -21856,11 +21856,11 @@
 "Netac Shadow III DDR4 16GB 3200 CL16 NTSHD4P32SP 16K",
 "memory"
 ],
-"model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey":[
+"model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm":[
 "Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40 (CMK16GX5M1D5600Z40)",
 "memory"
 ],
-"model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey":[
+"model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey-dimm":[
 "Corsair Vengeance 16GB DDR5 6000MHz CL38",
 "memory"
 ],

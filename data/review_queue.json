@@ -3662,29 +3662,6 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:ax1000-lite-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:AX1000ARGBLILE",
-        "vendor": "tms",
-        "vendor_sku": "AX1000ARGBLILE",
-        "title": "מארז מחשב Antec AX1000 ARGB Lite",
-        "price": 247
-      },
-      {
-        "listing_key": "1pc:214712",
-        "vendor": "1pc",
-        "vendor_sku": "214712",
-        "title": "מארז מחשב Antec AX1000 ARGB Lite בצבע שחור",
-        "price": 267
-      }
-    ],
-    "model_code": "ax1000-lite"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
     "product_id": "model:case:ax67-black",
     "vendor": "",
     "offers": [
