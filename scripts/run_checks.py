@@ -346,11 +346,38 @@ def _parse_since(raw) -> datetime | None:
         return None
 
 
+def _reason_count(raw) -> int | None:
+    """A reason count that can be compared, or None when invalid."""
+    if isinstance(raw, bool) or not isinstance(raw, int) or raw < 0:
+        return None
+    return raw
+
+
+def _reason_trend(count, current: int | None, prior: dict | None,
+                  previous: int | None, prior_trusted: bool) -> str:
+    """Compare one reason with its prior row without inferring missing rows."""
+    if count is None:
+        return "unverified"
+    if current is None:
+        return "baseline"
+    if current == 0:
+        return "resolved" if previous is not None and previous > 0 else "clear"
+    if prior is None:
+        return "new" if prior_trusted else "baseline"
+    if previous is None:
+        return "baseline"
+    if previous == 0:
+        return "new"
+    return "persistent" if current == previous else "changed"
+
+
 def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite: str) -> dict:
     """data/ops/checks.json. A warning keeps the `since` of the previous run's
     open warning of the same name, so `nights` counts the streak."""
-    before = {c["name"]: c for c in (previous or {}).get("checks") or []
-              if isinstance(c, dict) and isinstance(c.get("name"), str)}
+    previous_checks = previous.get("checks") if isinstance(previous, dict) else None
+    before = ({c["name"]: c for c in previous_checks
+               if isinstance(c, dict) and isinstance(c.get("name"), str)}
+              if isinstance(previous_checks, list) else {})
     rows = []
     for o in outcomes:
         since = None
@@ -363,15 +390,45 @@ def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite:
         detail = "\n".join(o.tail)
         if len(detail) > DETAIL_CHARS:
             detail = "..." + detail[-(DETAIL_CHARS - 3):]
-        old_reasons = {row["reason"]: row for row in (before.get(o.check.name, {}).get("reasons") or [])
-                       if isinstance(row, dict) and isinstance(row.get("reason"), str)}
+        prior_check = before.get(o.check.name)
+        old_reasons: dict[str, dict] = {}
+        prior_trusted = False
+        if isinstance(prior_check, dict):
+            raw_reasons = prior_check.get("reasons")
+            if raw_reasons is None:
+                prior_trusted = False
+            elif isinstance(raw_reasons, list):
+                prior_trusted = True
+                for row in raw_reasons:
+                    if not isinstance(row, dict) or not isinstance(row.get("reason"), str):
+                        prior_trusted = False
+                        continue
+                    if row["reason"] in old_reasons:
+                        prior_trusted = False
+                        continue
+                    raw_count = row.get("count")
+                    if "count" not in row or (raw_count is not None and _reason_count(raw_count) is None):
+                        prior_trusted = False
+                    old_reasons[row["reason"]] = row
+            else:
+                prior_trusted = False
         reason_rows = []
         for reason, count in sorted(o.reasons.items()):
-            prior = old_reasons.get(reason, {})
-            prior_count = prior.get("count")
-            carried = _parse_since(prior.get("since")) if (count is None) == (prior_count is None) else None
-            active_since = (carried or now) if count is None or count > 0 else None
+            prior = old_reasons.get(reason)
+            prior_raw = prior.get("count") if prior is not None else None
+            prior_count = _reason_count(prior_raw)
+            current_count = _reason_count(count)
+            prior_usable = (prior is not None and "count" in prior
+                            and (prior_raw is None or prior_count is not None))
+            carried = (_parse_since(prior.get("since"))
+                       if (prior_usable and prior_count != 0
+                           and (current_count is None) == (prior_count is None))
+                       else None)
+            active_since = (carried or now) if current_count is None or current_count > 0 else None
+            trend = _reason_trend(count, current_count, prior, prior_count, prior_trusted)
             reason_rows.append({"reason": reason, "count": count,
+                                **({"previous_count": prior_count} if prior_count is not None else {}),
+                                "trend": trend,
                                 "since": _iso(active_since) if active_since else None,
                                 "nights": max(1, nights_between(active_since, now)) if active_since else 0})
         rows.append({
@@ -404,7 +461,9 @@ def _read_previous(path: Path) -> dict | None:
         doc = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
-    return doc if doc.get("schema") == SCHEMA_VERSION else None
+    if not isinstance(doc, dict) or doc.get("schema") != SCHEMA_VERSION:
+        return None
+    return doc
 
 
 def _summary(doc: dict) -> list[str]:
@@ -567,6 +626,124 @@ def self_test() -> int:
     ages = {r["reason"]: r["nights"] for r in present["checks"][0]["reasons"]}
     expect("ledger ages survive independently of truncated output", ages,
            {"old finding": 3, "missing replay": 0, "new finding": 1})
+
+    # Reason trends are compared row by row. Without a prior report every
+    # comparable reason is a baseline, while a null current count is unverified.
+    fresh = outcome("fresh", QUALITY, 1)
+    fresh.reasons = {"present": 2, "missing": None}
+    fresh_doc = report([fresh], None, t0, PUBLISH)
+    fresh_rows = {r["reason"]: r for r in fresh_doc["checks"][0]["reasons"]}
+    expect("no prior report is baseline", fresh_rows["present"]["trend"], "baseline")
+    expect("baseline has no previous_count", "previous_count" in fresh_rows["present"], False)
+    expect("null current is unverified", fresh_rows["missing"]["trend"], "unverified")
+
+    # One report can carry stable, changed, resolved, clear, unverified, new
+    # and missing-row reasons at the same time.
+    earlier = outcome("trends", QUALITY, 1)
+    earlier.reasons = {"stable": 2, "changing": 3, "cleared": 4,
+                       "unverified": 5, "gone": 7}
+    previous_trends = report([earlier], None, t0, PUBLISH)
+    later = outcome("trends", QUALITY, 1)
+    later.reasons = {"stable": 2, "changing": 1, "cleared": 0,
+                     "unverified": None, "new finding": 1, "missing zero": 0}
+    trends = report([later], previous_trends, t2, PUBLISH)
+    trend_rows = {r["reason"]: r for r in trends["checks"][0]["reasons"]}
+    expect("stable reason is persistent",
+           (trend_rows["stable"].get("previous_count"), trend_rows["stable"]["trend"]),
+           (2, "persistent"))
+    expect("changing reason keeps its prior count",
+           (trend_rows["changing"].get("previous_count"), trend_rows["changing"]["trend"]),
+           (3, "changed"))
+    expect("positive to zero resolves",
+           (trend_rows["cleared"].get("previous_count"), trend_rows["cleared"]["trend"]),
+           (4, "resolved"))
+    expect("null current count is unverified",
+           (trend_rows["unverified"].get("previous_count"), trend_rows["unverified"]["trend"]),
+           (5, "unverified"))
+    expect("absent reason in trustworthy prior list is new",
+           (trend_rows["new finding"].get("previous_count"), trend_rows["new finding"]["trend"]),
+           (None, "new"))
+    expect("zero with no prior row is clear, not new",
+           trend_rows["missing zero"]["trend"], "clear")
+    expect("prior reason absent from this report is not invented",
+           "gone" in trend_rows, False)
+
+    clear = outcome("trends", QUALITY, 1)
+    clear.reasons = {"cleared": 0, "missing zero": 0}
+    t3 = datetime(2026, 11, 16, 5, 30, tzinfo=timezone.utc)
+    cleared = report([clear], trends, t3, PUBLISH)
+    cleared_rows = {r["reason"]: r for r in cleared["checks"][0]["reasons"]}
+    expect("explicit zero after resolution is clear",
+           (cleared_rows["cleared"].get("previous_count"), cleared_rows["cleared"]["trend"]),
+           (0, "clear"))
+    expect("a persistent explicit zero stays clear",
+           cleared_rows["missing zero"]["trend"], "clear")
+
+    no_reasons_previous = {"checks": [{"name": "trends", "status": "warn"}]}
+    no_reasons_now = outcome("trends", QUALITY, 1)
+    no_reasons_now.reasons = {"present": 2}
+    no_reasons_doc = report([no_reasons_now], no_reasons_previous, t2, PUBLISH)
+    expect("prior check without reasons is baseline",
+           no_reasons_doc["checks"][0]["reasons"][0]["trend"], "baseline")
+
+    zero_previous = {"checks": [{"name": "trends", "status": "warn", "reasons": [
+        {"reason": "returned", "count": 0, "since": _iso(t0)},
+    ]}]}
+    zero_now = outcome("trends", QUALITY, 1)
+    zero_now.reasons = {"returned": 2}
+    zero_doc = report([zero_now], zero_previous, t2, PUBLISH)
+    returned = zero_doc["checks"][0]["reasons"][0]
+    expect("positive after known zero is new",
+           (returned.get("previous_count"), returned["trend"]), (0, "new"))
+    expect("prior zero does not carry a stale since",
+           (returned["since"], returned["nights"]), (_iso(t2), 1))
+
+    # Corrupt prior counts and ages restart comparison and age instead of
+    # inventing a trend or crashing the gate.
+    corrupt_previous = {"checks": [{"name": "trends", "status": "warn", "reasons": [
+        {"reason": "stable", "count": "two"},
+        {"reason": "changing", "count": True},
+        {"reason": "fractional", "count": 2.5},
+        {"reason": "unverified", "count": None},
+        {"reason": "aged", "count": 2, "since": "not-a-date"},
+        {"reason": "junk"},
+        "not-a-row",
+    ]}]}
+    corrupt_now = outcome("trends", QUALITY, 1)
+    corrupt_now.reasons = {"stable": 2, "changing": 1, "fractional": 2,
+                           "unverified": 4, "aged": 2, "new finding": 1}
+    corrupt_doc = report([corrupt_now], corrupt_previous, t2, PUBLISH)
+    corrupt_rows = {r["reason"]: r for r in corrupt_doc["checks"][0]["reasons"]}
+    expect("corrupt prior count is baseline",
+           (corrupt_rows["stable"].get("previous_count"), corrupt_rows["stable"]["trend"]),
+           (None, "baseline"))
+    expect("bool prior count is not comparable",
+           (corrupt_rows["changing"].get("previous_count"), corrupt_rows["changing"]["trend"]),
+           (None, "baseline"))
+    expect("fractional prior count is baseline",
+           (corrupt_rows["fractional"].get("previous_count"), corrupt_rows["fractional"]["trend"]),
+           (None, "baseline"))
+    expect("unverified prior count is baseline",
+           (corrupt_rows["unverified"].get("previous_count"), corrupt_rows["unverified"]["trend"]),
+           (None, "baseline"))
+    expect("valid reason survives corrupt siblings",
+           (corrupt_rows["aged"].get("previous_count"), corrupt_rows["aged"]["trend"]),
+           (2, "persistent"))
+    expect("corrupt prior age restarts",
+           (corrupt_rows["aged"]["since"], corrupt_rows["aged"]["nights"]), (_iso(t2), 1))
+    expect("corrupt prior list does not create new",
+           corrupt_rows["new finding"]["trend"], "baseline")
+
+    malformed_previous = {"checks": [{"name": "trends", "status": "warn",
+                                      "reasons": {"stable": 2}}]}
+    malformed_now = outcome("trends", QUALITY, 1)
+    malformed_now.reasons = {"stable": 2}
+    malformed_doc = report([malformed_now], malformed_previous, t2, PUBLISH)
+    expect("malformed prior reasons are baseline",
+           malformed_doc["checks"][0]["reasons"][0]["trend"], "baseline")
+    broken_doc = report([malformed_now], {"checks": "not-a-list"}, t2, PUBLISH)
+    expect("malformed prior report is baseline",
+           broken_doc["checks"][0]["reasons"][0]["trend"], "baseline")
 
     # A real subprocess: exit codes reach the verdict, output is kept.
     code, tail = _run_command([sys.executable, "-c", "print('hello'); raise SystemExit(2)"], echo=False)

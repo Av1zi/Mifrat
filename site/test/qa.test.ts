@@ -1,11 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadQa } from "../src/api";
 import { openQaCases } from "../src/qaCases";
+import { categoryHash, productHash } from "../src/state";
 import type { QaCase } from "../src/types";
 import { renderQa } from "../src/views/qa";
 
 vi.mock("../src/api", () => ({ loadQa: vi.fn(), loadSpecReport: async () => null }));
-vi.mock("../src/titles", () => ({ setPageTitle: vi.fn() }));
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -21,6 +21,10 @@ function qaCase(extra: Partial<QaCase> = {}): QaCase {
     offers: [],
     ...extra,
   };
+}
+
+function stubHash(hash: string): void {
+  vi.stubGlobal("location", { hash });
 }
 
 describe("open QA cases", () => {
@@ -55,8 +59,9 @@ describe("open QA cases", () => {
   });
 });
 
-describe("public quality review", () => {
+describe("admin quality review", () => {
   it("labels the sample and uses the spec label for the case category", async () => {
+    stubHash("#quality");
     vi.mocked(loadQa).mockResolvedValue({
       generated_at: "2026-12-08",
       cases: [
@@ -65,11 +70,9 @@ describe("public quality review", () => {
         qaCase({ product_id: "reviewed", fixed: true }),
       ],
     });
-    vi.stubGlobal("location", { hash: "#/qa" });
     const container = { innerHTML: "" } as HTMLElement;
 
     await renderQa(container, "en", "ILS");
-    expect(container.innerHTML).toContain("Catalog quality review");
     expect(container.innerHTML).toContain("Showing examples of open cases");
     expect(container.innerHTML).toContain(">Liquid CPU Coolers</a>");
     expect(container.innerHTML).toContain(">Type</bdi>");
@@ -78,5 +81,40 @@ describe("public quality review", () => {
     await renderQa(container, "he", "ILS");
     expect(container.innerHTML).toContain(">סוג</bdi>");
     expect(container.innerHTML).not.toContain("סוג כונן");
+  });
+
+  it("filters cases from the quality hash and links to customer pages", async () => {
+    stubHash("#quality?kind=naming_conflict");
+    vi.mocked(loadQa).mockResolvedValue({
+      generated_at: "2026-12-08",
+      cases: [
+        qaCase({
+          product_id: "spec",
+          category: "case",
+          field: "type",
+          kept: "Mini ITX",
+          dropped: "Mini Tower",
+        }),
+        qaCase({
+          product_id: "named",
+          kind: "naming_conflict",
+          category: "aio",
+          titles: ["First name", "Second name"],
+        }),
+      ],
+      identity_counts: { naming_conflict: 1 },
+    });
+    const container = { innerHTML: "" } as HTMLElement;
+
+    await renderQa(container, "en", "ILS");
+
+    expect(container.innerHTML).toContain('href="#quality"');
+    expect(container.innerHTML).toContain('href="#quality?kind=naming_conflict"');
+    expect(container.innerHTML).toContain('href="#quality?kind=spec_conflict"');
+    expect(container.innerHTML).toContain(`href="/${productHash("aio", "named")}"`);
+    expect(container.innerHTML).toContain(`href="/${categoryHash("aio")}"`);
+    expect(container.innerHTML).not.toContain('href="#/');
+    expect(container.innerHTML).toContain("Second name");
+    expect(container.innerHTML).not.toContain("Mini ITX");
   });
 });

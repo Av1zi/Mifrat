@@ -11,6 +11,7 @@ import { applyStoredTheme, setTheme } from "../state";
 import { html, mount, type Html } from "../ui/html";
 import { loadAlerts, loadChanges, loadChecks, loadRuns, loadStatus } from "./data";
 import { ago } from "./format";
+import { renderQa } from "../views/qa";
 import {
   calendarView,
   catalogView,
@@ -30,6 +31,7 @@ const TABS = [
   { id: "gone", label: "No longer sold" },
   { id: "prices", label: "Prices" },
   { id: "catalog", label: "Catalog" },
+  { id: "quality", label: "Quality" },
   { id: "log", label: "Alerts & runs" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -60,6 +62,7 @@ function parseHash(): { tab: Tab; filters: Filters } {
 }
 
 function hashFor(tab: Tab, f: Filters): string {
+  if (tab === "quality") return "#quality";
   const params = new URLSearchParams();
   if (f.vendor) params.set("vendor", f.vendor);
   if (f.category) params.set("category", f.category);
@@ -83,6 +86,58 @@ function filterBar(tab: Tab, f: Filters): Html {
   </form>`;
 }
 
+function qualityOverview(d: Data): Html {
+  const catalog = d.status.catalog;
+  const summary = catalog.qa_summary;
+  const count = (value: number | null | undefined) =>
+    value == null ? "–" : value.toLocaleString("en-US");
+  const rawQueue = html`<p class="panel__lede">Raw review queue rows <strong>${count(catalog.review_queue)}</strong>. This is the mixed raw queue length, including fuzzy pairs and identity records mirrored in QA. Rows can overlap with QA cases and include previously reviewed or automatic cases.</p>`;
+  if (!summary) {
+    return html`<section class="panel">
+      <h2 class="panel__title">Open quality cases</h2>
+      <p class="panel__lede">Full open counts are not included in this report. The capped sample below may be incomplete.</p>
+      ${rawQueue}
+    </section>`;
+  }
+  const fullOpen = Object.values(catalog.qa).reduce((sum, value) => sum + value, 0);
+  const kinds = [...new Set([
+    ...Object.keys(catalog.qa),
+    ...Object.keys(summary.sampled_open_by_kind),
+  ])];
+  const rows = [
+    { label: "Full open total", value: fullOpen },
+    { label: "Open product–field decisions", value: summary.open_product_fields },
+    { label: "Reopened reviews", value: summary.reopened_reviews },
+    { label: "Legacy dismissals awaiting evidence review", value: summary.legacy_unverified },
+  ];
+  return html`<section class="panel">
+    <h2 class="panel__title">Open quality cases</h2>
+    <p class="panel__lede">Full open counts from the latest report, separate from the capped sample below. The raw review queue is a mixed count, not another open case total, and can overlap with these cases.</p>
+    <ul class="hbars">
+      ${rows.map((row) => html`<li class="hrow">
+        <span class="hrow__name">${row.label}</span>
+        <span class="hrow__v">${count(row.value)}</span>
+      </li>`)}
+    </ul>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th scope="col">Kind</th><th scope="col">Full open</th><th scope="col">Sampled</th></tr>
+        </thead>
+        <tbody>
+          ${kinds.map((kind) => html`<tr>
+            <th scope="row">${kind.replace(/_/g, " ")}</th>
+            <td>${count(catalog.qa[kind] ?? 0)}</td>
+            <td>${count(summary.sampled_open_by_kind[kind] ?? 0)}</td>
+          </tr>`)}
+        </tbody>
+      </table>
+    </div>
+    ${rawQueue}
+    ${summary.audit_only_spec_comparisons ? html`<p class="panel__lede">${count(summary.audit_only_spec_comparisons)} spec comparisons kept for audit.</p>` : ""}
+  </section>`;
+}
+
 function body(tab: Tab, f: Filters, now: Date): Html {
   if (loadError) {
     return html`<section class="panel"><h2 class="panel__title">The ops report did not load</h2>
@@ -101,6 +156,12 @@ function body(tab: Tab, f: Filters, now: Date): Html {
     case "gone": return goneView(data, f, now);
     case "prices": return pricesView(data, f, now);
     case "catalog": return catalogView(data);
+    case "quality": return html`${qualityOverview(data)}
+      <section class="panel">
+        <h2 class="panel__title">Sample</h2>
+        <p class="panel__lede">Capped examples of open cases, shown separately from the mixed raw review queue above.</p>
+        <div id="quality-root"></div>
+      </section>`;
     case "log": return logView(data, now);
     default: return tonightView(data, now);
   }
@@ -216,6 +277,10 @@ function render(): void {
       ${body(tab, filters, now)}
     </main>`);
   bind(tab);
+  if (tab === "quality") {
+    const qualityRoot = root.querySelector<HTMLElement>("#quality-root");
+    if (qualityRoot) void renderQa(qualityRoot, "en", "ILS");
+  }
   if (focusedName) {
     const next = document.querySelector<HTMLInputElement | HTMLSelectElement>(`#filters [name="${focusedName}"]`);
     next?.focus();

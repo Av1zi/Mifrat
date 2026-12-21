@@ -142,7 +142,16 @@ export interface OpsCheck {
   /** Last lines of the check's output (empty on a pass). */
   detail: string;
   /** Counts retained independently of the check log's output limit. */
-  reasons?: { reason: string; count: number | null; since: string | null; nights: number }[];
+  reasons?: {
+    reason: string;
+    count: number | null;
+    /** Previous report's count for this reason, when python could compare. */
+    previous_count?: number;
+    /** Trend against the previous report. Older reports omit it. */
+    trend?: "new" | "persistent" | "changed" | "resolved" | "clear" | "unverified" | "baseline";
+    since: string | null;
+    nights: number;
+  }[];
 }
 
 export interface OpsChecks {

@@ -1,24 +1,20 @@
 import { loadQa, loadSpecReport } from "../api";
 import { formatPrice } from "../format";
-import { attributeLabel, categoryLabel, resultsCount, t, vendorLabel } from "../i18n";
+import { attributeLabel, categoryLabel, t, vendorLabel } from "../i18n";
 import { openQaCases } from "../qaCases";
 import { categoryHash, productHash } from "../state";
-import { setPageTitle } from "../titles";
 import type { Currency, Lang, QaCase, QaFile, SpecReport } from "../types";
 import { card } from "../ui/card";
 import { chip } from "../ui/chip";
 import { emptyValue } from "../ui/empty";
-import { pageHero } from "../ui/pageHero";
 import { html, mount, type Html } from "../ui/html";
 import { emptyState, errorState, loadingState } from "../ui/state";
 
-/** Public review list: duplicate listings, naming/spec conflicts and core-spec gaps. */
 export async function renderQa(
   container: HTMLElement,
   lang: Lang,
   currency: Currency
 ): Promise<void> {
-  setPageTitle(lang, t(lang, "qaTitle"));
   mount(container, loadingState(lang));
 
   let cases: QaCase[];
@@ -37,8 +33,10 @@ export async function renderQa(
   }
 
   const he = lang === "he";
+  const kindBase = "#quality";
+  const publicHref = (hash: string) => `/${hash}`;
   const kindParam =
-    new URLSearchParams(location.hash.split("?")[1] ?? "").get("kind") ?? "";
+    new URLSearchParams((globalThis.location?.hash ?? "").split("?")[1] ?? "").get("kind") ?? "";
   const allKinds = [...new Set(cases.map((c) => c.kind))].sort();
   const shown = kindParam ? cases.filter((c) => c.kind === kindParam) : cases;
   const reportPanel = specReport
@@ -88,21 +86,21 @@ export async function renderQa(
 
   const kindFilter = allKinds.length > 1
     ? html`<p class="qa-meta">
-        <a class="btn btn--ghost" href="#/qa">${t(lang, "qaFilterAll")} (${cases.length})</a>
+        <a class="btn btn--ghost" href="${kindBase}">${t(lang, "qaFilterAll")} (${cases.length})</a>
         ${allKinds.map((kind) => {
           const count = identityCounts[kind] ?? cases.filter((c) => c.kind === kind).length;
-          return html`<a class="btn btn--ghost" href="#/qa?kind=${encodeURIComponent(kind)}">${t(lang, kindKey(kind))} (${count})</a>`;
+          return html`<a class="btn btn--ghost" href="${kindBase}?kind=${encodeURIComponent(kind)}">${t(lang, kindKey(kind))} (${count})</a>`;
         })}
       </p>`
     : "";
 
   const rows = shown.map((c) =>
     card(
-      html`<h2><a href="${productHash(c.category, c.product_id)}">${c.product_id}</a></h2>
+      html`<h2><a href="${publicHref(productHash(c.category, c.product_id))}">${c.product_id}</a></h2>
         <p class="qa-meta">
           ${chip(t(lang, kindKey(c.kind)), { tone: c.kind === "core_gap" ? "warn" : "brand" })}
           ${c.collapsed ? html`${chip(t(lang, "qaCollapsed"))} ` : ""}
-          <a href="${categoryHash(c.category)}">${categoryLabel(c.category, lang)}</a>${c.vendor ? ` · ${vendorLabel(c.vendor)}` : ""}
+          <a href="${publicHref(categoryHash(c.category))}">${categoryLabel(c.category, lang)}</a>${c.vendor ? ` · ${vendorLabel(c.vendor)}` : ""}
         </p>
         ${c.kind === "naming_conflict" && c.titles && c.titles.length > 0 ? html`<p class="qa-note">${c.titles.map((x) => html`${x}<br>`)}</p>` : ""}
         ${c.kind === "spec_conflict"
@@ -132,12 +130,11 @@ export async function renderQa(
 
   mount(
     container,
-    html`${pageHero({ lang, crumbs: [{ label: t(lang, "qaTitle") }], title: t(lang, "qaHeading"), sub: shown.length > 0 ? resultsCount(lang, shown.length) : undefined })}
-      <div class="qa-list">
-        ${reportPanel}
-        ${kindFilter}
-        ${cases.length > 0 ? html`<p class="qa-note">${sampleNote}</p>` : ""}
-        ${shown.length === 0 ? emptyState(t(lang, "qaEmptySample")) : rows}
-      </div>`
+    html`<div class="qa-list">
+      ${reportPanel}
+      ${kindFilter}
+      ${cases.length > 0 ? html`<p class="qa-note">${sampleNote}</p>` : ""}
+      ${shown.length === 0 ? emptyState(t(lang, "qaEmptySample")) : rows}
+    </div>`
   );
 }

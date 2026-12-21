@@ -579,9 +579,11 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     await expect(api.loadMeta()).rejects.toThrow();
     await expect(api.loadQa()).rejects.toThrow();
     files["/data/site/meta.json"] = { pid_aliases: {} };
-    files["/data/site/qa.json"] = { cases: [] };
+    files["/admin/data/qa.json"] = { cases: [] };
     await expect(api.loadMeta()).resolves.toEqual({ pid_aliases: {} });
     await expect(api.loadQa()).resolves.toEqual({ cases: [] });
+    files["/admin/data/qa.json"] = { cases: [{ kind: "spec_conflict" }] };
+    await expect(api.loadQa()).resolves.toEqual({ cases: [{ kind: "spec_conflict" }] });
   });
 
   it("loadSpecReport retries after an absent first fetch", async () => {
@@ -589,8 +591,10 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     install({ files });
     const api = await import("../src/api");
     await expect(api.loadSpecReport()).resolves.toBeNull();
-    files["/data/site/spec_report.json"] = { generated_at: "2026-12-10" };
+    files["/admin/data/spec_report.json"] = { generated_at: "2026-12-10" };
     await expect(api.loadSpecReport()).resolves.toEqual({ generated_at: "2026-12-10" });
+    files["/admin/data/spec_report.json"] = { generated_at: "2026-12-11" };
+    await expect(api.loadSpecReport()).resolves.toEqual({ generated_at: "2026-12-11" });
   });
 
   it("loadSignals retries when the history file appears later", async () => {

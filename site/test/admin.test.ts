@@ -1,8 +1,16 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadAlerts, loadChanges, loadRuns } from "../src/admin/data";
-import type { OpsAbsent, OpsChanges, OpsCrawl, OpsEvent, OpsStatus } from "../src/ops/types";
+import type {
+  OpsAbsent,
+  OpsChanges,
+  OpsChecks,
+  OpsCrawl,
+  OpsEvent,
+  OpsStatus,
+} from "../src/ops/types";
 import {
   calendarView,
+  checksPanel,
   goneView,
   newView,
   nightKey,
@@ -355,5 +363,197 @@ describe("admin open problems", () => {
     expect(latest).toContain("913");
     expect(latest).not.toContain("812");
     expect(latest).not.toContain("Not scraped");
+  });
+});
+
+describe("admin publish checks ledger reasons", () => {
+  function checksReport(reasons: NonNullable<OpsChecks["checks"][number]["reasons"]>): OpsChecks {
+    return {
+      schema: 1,
+      generated_at: "2026-11-19T06:00:00Z",
+      night: "2026-11-18",
+      suite: "publish",
+      escalate_nights: 3,
+      blocked: false,
+      checks: [
+        {
+          name: "ledgers",
+          level: "quality",
+          title: "Ledger budgets",
+          status: "warn",
+          exit: 0,
+          seconds: 1,
+          since: "2026-11-17T06:00:00Z",
+          nights: 2,
+          detail: "",
+          reasons,
+        },
+      ],
+    };
+  }
+
+  it("renders positive informational counts with trend, prior count and aggregate caveat", () => {
+    const markup = checksPanel(
+      checksReport([
+        {
+          reason: "Overrides retained for confirmed-gone listings",
+          count: 5,
+          previous_count: 3,
+          trend: "changed",
+          since: "2026-11-17T06:00:00Z",
+          nights: 2,
+        },
+      ])
+    ).value;
+    expect(markup).toContain("Overrides retained for confirmed-gone listings");
+    expect(markup).toContain("Changed");
+    expect(markup).toContain('<td class="num">5</td>');
+    expect(markup).toContain('<td class="num">3</td>');
+    expect(markup).toContain("retention signal");
+    expect(markup).toContain("informational or within budget");
+    expect(markup).toContain("aggregate counts");
+    expect(markup).toContain("Latest observation");
+    expect(markup).toContain("First observed");
+    expect(markup).toContain("Last observed");
+    expect(markup).toContain("2 nights");
+    expect(markup).toContain("finding--warn");
+    expect(markup).not.toContain("finding--high");
+  });
+
+  it("shows recovery trends without converting them into failures or removal advice", () => {
+    const markup = checksPanel(
+      checksReport([
+        {
+          reason: "Unreachable overrides",
+          count: 0,
+          previous_count: 3,
+          trend: "resolved",
+          since: "2026-11-15T06:00:00Z",
+          nights: 4,
+        },
+        {
+          reason: "Overrides deferred for a temporarily missing listing",
+          count: 0,
+          previous_count: 0,
+          trend: "clear",
+          since: null,
+          nights: 0,
+        },
+      ])
+    ).value;
+    expect(markup).toContain("Resolved");
+    expect(markup).toContain("Clear");
+    expect(markup).toContain("Previous");
+    expect(markup).toContain('<td class="num">3</td>');
+    expect(markup).toContain("No removal is indicated for a zero, resolved or clear count");
+    expect(markup).not.toContain("Blocked the publish");
+    expect(markup).not.toContain("prepare a preview only");
+    expect(markup).not.toContain("archive");
+  });
+
+  it("shows unverified evidence safely with replay actions instead of stale-entry claims", () => {
+    const markup = checksPanel(
+      checksReport([
+        {
+          reason: "Override reach and effect unverified",
+          count: null,
+          previous_count: 2,
+          trend: "unverified",
+          since: "2026-11-18T06:00:00Z",
+          nights: 1,
+        },
+        {
+          reason: "Override fields · unverified catalog-wide effect",
+          count: 4,
+          previous_count: 4,
+          trend: "persistent",
+          since: "2026-11-17T06:00:00Z",
+          nights: 2,
+        },
+      ])
+    ).value;
+    expect(markup).toContain("Unverified");
+    expect(markup).toContain("Override reach and effect unverified");
+    expect(markup).toContain("Override fields · unverified catalog-wide effect");
+    expect(markup).toContain('<td class="num">2</td>');
+    expect(markup).toContain('<td class="num">4</td>');
+    expect(markup).toContain("Replay the override evidence");
+    expect(markup).toContain("Replay the full catalog evidence");
+    expect(markup).toContain("Keep overrides in place until the replay is reviewed");
+    expect(markup).not.toContain("stale housekeeping");
+    expect(markup).not.toContain("remove or reconnect");
+    expect(markup).not.toContain("undefined");
+    expect(markup).not.toContain("NaN");
+  });
+
+  it("gives cautious next actions for paused sources, QA dismissals and unreachable overrides", () => {
+    const markup = checksPanel(
+      checksReport([
+        {
+          reason: "qa_dismissed keys with no case",
+          count: 2,
+          previous_count: 0,
+          trend: "new",
+          since: "2026-11-19T06:00:00Z",
+          nights: 1,
+        },
+        {
+          reason: "Unreachable overrides",
+          count: 1,
+          previous_count: 1,
+          trend: "persistent",
+          since: "2026-11-17T06:00:00Z",
+          nights: 2,
+        },
+        {
+          reason: "Overrides deferred for a paused source",
+          count: 4,
+          trend: "baseline",
+          since: "2026-11-18T06:00:00Z",
+          nights: 1,
+        },
+        {
+          reason: "Overrides deferred for a temporarily missing listing",
+          count: 3,
+          previous_count: 3,
+          trend: "persistent",
+          since: "2026-11-17T06:00:00Z",
+          nights: 2,
+        },
+      ])
+    ).value;
+    expect(markup).toContain("scripts/clean_qa_dismissals.py");
+    expect(markup).toContain("preview only");
+    expect(markup).toContain("review the list");
+    expect(markup).toContain("owner approval");
+    expect(markup).toContain("before any archive");
+    expect(markup).toContain("unreachable entries");
+    expect(markup).toContain("Expected deferral");
+    expect(markup).toContain("distinct from a collection failure");
+    expect(markup).toContain("temporarily missing listing");
+    expect(markup).toContain("recheck when it returns");
+    expect(markup).toContain("Baseline");
+    expect(markup).toContain("New");
+    expect(markup).not.toContain("remove or reconnect");
+  });
+
+  it("keeps an unrecognized reason cautious instead of assuming a clean budget", () => {
+    const markup = checksPanel(
+      checksReport([
+        {
+          reason: "future ledger reason awaiting classification",
+          count: 2,
+          previous_count: 1,
+          trend: "new",
+          since: "2026-11-19T06:00:00Z",
+          nights: 1,
+        },
+      ])
+    ).value;
+    expect(markup).toContain("without a specific explanation");
+    expect(markup).toContain("do not establish that an unexplained finding is within budget");
+    expect(markup).toContain("Replay missing evidence");
+    expect(markup).toContain("preview only with owner approval before any archive");
+    expect(markup).not.toContain("No action is required while the count stays within budget");
   });
 });

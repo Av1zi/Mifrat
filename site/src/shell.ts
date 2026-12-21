@@ -12,7 +12,6 @@ import {
   homeHash,
   parseRoute,
   privacyHash,
-  qaHash,
   savedHash,
   termsHash,
   type Theme,
@@ -186,7 +185,6 @@ function footerMarkup(lang: Lang): Html {
         <a href="#/build">${t(lang, "builderNav")}</a>
         <a href="${savedHash()}">${t(lang, "savedNav")}</a>
         <a href="#/compare">${t(lang, "compareTitle")}</a>
-        <a href="${qaHash()}">${t(lang, "qaTitle")}</a>
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerLegalHead")}</h3>

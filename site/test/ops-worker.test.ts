@@ -248,6 +248,9 @@ function setup(
         if (asset === "/admin/data/checks.json" && currentChecks) {
           return new Response(JSON.stringify(currentChecks));
         }
+        if (asset === "/admin/data/qa.json" || asset === "/admin/data/spec_report.json") {
+          return new Response("{}");
+        }
         return new Response("not found", { status: 404 });
       },
     },
@@ -857,6 +860,21 @@ describe("admin password", () => {
         )
       ).status
     ).toBe(401);
+  });
+
+  it.each([
+    ["/admin/data/qa.json", "/admin/data/qa.private.json"],
+    ["/admin/data/spec_report.json", "/admin/data/spec_report.private.json"],
+  ])("guards %s and still refuses %s", async (allowed, unknown) => {
+    const t = withPassword();
+    const ok = basic("correct horse battery");
+    const missing = await handleAdminPage(req(allowed), new URL(`https://x${allowed}`), t.env);
+    expect(missing.status).toBe(401);
+    const res = await handleAdminPage(req(allowed, ok), new URL(`https://x${allowed}`), t.env);
+    expect(res.status).toBe(200);
+    expect(res.headers.get("cache-control")).toBe("private, no-store");
+    const refused = await handleAdminPage(req(unknown, ok), new URL(`https://x${unknown}`), t.env);
+    expect(refused.status).toBe(404);
   });
 
   it("rate-limits a whole IPv6 /64, not just one address (2026-12-10 audit)", () => {

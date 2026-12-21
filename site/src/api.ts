@@ -20,11 +20,11 @@ const DATA_BASE = "/data/site";
 // request so a stuck network becomes an error with a retry instead.
 const FETCH_TIMEOUT_MS = 20000;
 
-async function fetchJson<T>(path: string): Promise<T> {
+async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   const ctrl = new AbortController();
   const timer = window.setTimeout(() => ctrl.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(path, { signal: ctrl.signal });
+    const res = await fetch(path, { ...init, signal: ctrl.signal });
     if (!res.ok) {
       throw new Error(`Failed to fetch ${path}: ${res.status}`);
     }
@@ -60,8 +60,6 @@ function expandSpecs(category: string, specs: ProductSpecs | undefined): Product
 }
 
 let metaPromise: Promise<SiteMeta> | null = null;
-let qaPromise: Promise<QaFile> | null = null;
-let specReportPromise: Promise<SpecReport | null> | null = null;
 let indexPromise: Promise<IndexRow[]> | null = null;
 const categoryPromises = new Map<string, Promise<Product[]>>();
 const historyPromises = new Map<string, Promise<PriceHistoryFile | null>>();
@@ -80,14 +78,12 @@ export function loadMeta(): Promise<SiteMeta> {
 }
 
 export function loadQa(): Promise<QaFile> {
-  if (!qaPromise) {
-    const promise = fetchJson<QaFile>(`${DATA_BASE}/qa.json`);
-    qaPromise = promise;
-    promise.catch(() => {
-      if (qaPromise === promise) qaPromise = null;
-    });
-  }
-  return qaPromise;
+  // Read fresh on every call so an admin reload never reuses an earlier
+  // session's sample. Failures still reject and can be retried.
+  return fetchJson<QaFile>("/admin/data/qa.json", {
+    credentials: "same-origin",
+    cache: "no-store",
+  });
 }
 
 /**
@@ -123,22 +119,16 @@ export async function resolveProductAlias(productId: string, strict = false): Pr
 }
 
 /**
- * Spec coverage dashboard for the current run (data/site/spec_report.json).
+ * Spec coverage dashboard for the current run (/admin/data/spec_report.json).
  * Resolves null when the file is absent (an older deploy) so a page can hide
- * the panel instead of erroring.
+ * the panel instead of erroring. Read fresh on every call so an admin reload
+ * sees the latest run.
  */
 export function loadSpecReport(): Promise<SpecReport | null> {
-  if (!specReportPromise) {
-    const promise = fetchJson<SpecReport>(`${DATA_BASE}/spec_report.json`).catch(() => null);
-    specReportPromise = promise;
-    // A null (absent file / transient failure) is not cached: a later deploy
-    // or recovered network should be picked up on the next call (loadHistory
-    // does the same). Concurrent callers still share the in-flight promise.
-    void promise.then((report) => {
-      if (report === null && specReportPromise === promise) specReportPromise = null;
-    });
-  }
-  return specReportPromise;
+  return fetchJson<SpecReport>("/admin/data/spec_report.json", {
+    credentials: "same-origin",
+    cache: "no-store",
+  }).catch(() => null);
 }
 
 /**
