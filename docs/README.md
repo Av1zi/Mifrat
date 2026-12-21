@@ -19,6 +19,7 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 | Extract quoted facts with a model | [Verified extraction](../scraper/extract/README.md) |
 | Develop, test or deploy the frontend | [Site](../site/README.md) |
 | Set up or diagnose the home machine | [Nano](../nano/NANO_README.md) |
+| Review the proposed home runner trust model (proposal only) | [Home runner trust](home-runner-trust.md) |
 | Understand snapshot/image storage | [Raw data](../data/raw/RAW_README.md) |
 | Configure the console and daily phone report | [Operations](ops-alerts.md) |
 | Investigate the paused KSP transport | [KSP stream status](ksp-stream-transport.md) |
