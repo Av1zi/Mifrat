@@ -3,10 +3,14 @@
 Proposed rollout. Verify each item before launch. This checklist does not assert that checks ran or that the site meets a legal standard.
 
 ## PR and push checks
-- [ ] Keep the empty `pull_request` trigger so every PR, including doc-only changes, starts `site-checks`.
+- [ ] Keep the empty `pull_request` trigger so every PR, including docs-only changes, starts `site-checks`.
 - [ ] Confirm the stable status context is `Mifrat PR checks`. It requires `workflows`, `site` and `specs` to succeed.
 - [ ] Leave push path triggers unchanged. Site and data paths remain covered.
-- [ ] As the single maintainer with automation, before enforcing open a doc-only PR and confirm `Mifrat PR checks` reports success. Then make it a required status check and verify behavior on a failing dependency. Roll back by removing the requirement while keeping the workflow and push triggers intact.
+- [ ] Do not require checks on `main` until data-only automation is checked. Direct pushes have no guaranteed PR-only status context.
+- [ ] Use a disposable repository and make no live changes. Open a docs-only PR and PRs for a site change, a pipeline change and a workflow change. Confirm each starts checks and reports on the latest commit.
+- [ ] Add an intentional failing dependency in the disposable repository. Confirm `Mifrat PR checks` fails. Do not add a blanket bypass.
+- [ ] Verify the solo maintainer path. Confirm a maintainer PR reports `Mifrat PR checks` without a second reviewer, and check the direct push path used by data-only automation before requiring checks on `main`.
+- [ ] Record the rollback before enforcing. Remove only the requirement and keep the workflow and push triggers intact.
 
 ## Origin, indexing and metadata
 - [ ] Current canonical and social metadata use `https://mifrat.avizi.workers.dev`. Hash routes such as `#/p/...` are not sent to servers and generally are not indexed as separate pages.
@@ -20,5 +24,6 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 - [ ] Manually check accessibility features including the skip link, themes, keyboard use and small screens before publishing claims.
 
 ## Developer materials
-- [ ] Inventory the 40 optional `.agents/skills/*/SKILL.md` files as checked-in developer playbooks. Make no promise that they are enforced or loaded automatically.
-- [ ] Treat Design Sync as an independent manual export with no in-repo entrypoint or imports. Do not list it as a CI gate or automated check.
+- 40 optional checked-in playbooks under `.agents/skills/*/SKILL.md` are reference instructions available to compatible developer tools. Some are actively used. They are not site dependencies.
+- The manual `.design-sync` export was retired by `f45ee8c2f` after verifying no calls in tracked builds, workflows, dependencies or guides. Generated output remains ignored.
+- Restore from `954be4092` with `git restore --source=954be4092 -- .design-sync` on a clean separate checkout.
