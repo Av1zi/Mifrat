@@ -425,6 +425,33 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         return "compatible_usb"
     if not isinstance(kept, str) or not isinstance(dropped, str):
         return None
+    if category == "case" and field in {"fan_side", "fan_bottom", "fan_rear"}:
+        def single_mount(value: str) -> tuple[int, int, str] | None:
+            match = re.fullmatch(r"(?:(\d+)\s*x\s*)?(\d+)\s*mm(?:\s+([a-z][a-z0-9]*(?:\s+[a-z][a-z0-9]*)*))?",
+                                 value.strip(), re.I)
+            if not match:
+                return None
+            return (int(match[1]) if match[1] else 1, int(match[2]),
+                    (match[3] or "").casefold())
+
+        left, right = single_mount(kept), single_mount(dropped)
+        if left and right:
+            # One isolated mount can omit "1 x" or add the RGB suffix. Any
+            # other count, size or wording stays a reviewable difference.
+            if (left[:2] == right[:2]
+                    and left[0] > 0 and left[1] > 0
+                    and right[0] > 0 and right[1] > 0
+                    and left[2] in {"", "rgb"} and right[2] in {"", "rgb"}):
+                return "compatible_fan_detail"
+            return None
+    if category == "motherboard" and field == "audio":
+        channels = re.compile(r"2\s*/\s*4\s*/\s*5\.1\s*/\s*7\.1")
+        ports = re.compile(r"(?:[1-9]\d*\s+ports?|(?:realtek\s+hd\s+audio,\s*)?[1-9]\d*\s*[×x]\s*3\.5\s*mm)", re.I)
+        # Channel-mode lists and physical jack summaries describe separate
+        # audio facets, never competing counts or modes.
+        if ((channels.fullmatch(kept.strip()) and ports.fullmatch(dropped.strip()))
+                or (channels.fullmatch(dropped.strip()) and ports.fullmatch(kept.strip()))):
+            return "compatible_audio_scope"
     if category == "storage" and field in {"interface", "form_factor"}:
         if compatible_storage_description(field, kept, dropped):
             return "compatible_storage"
