@@ -481,6 +481,39 @@ describe("GET /api/lists/:id", () => {
     expect(await second.json()).toEqual(await first.json());
     expect(db.sql.length).toBe(before);
   });
+
+  it("handles a burst of eight concurrent reads and a recovery read with bounded work and no new writes", async () => {
+    const { db, pending, send } = setup();
+    const build = newBuild();
+    const id = await created(await send(postBuild(build)));
+    await Promise.all(pending);
+    const rowsBefore = db.rows.map((row) => ({ ...row }));
+    const statementsBefore = db.sql.length;
+
+    const burst = await Promise.all(
+      Array.from({ length: 8 }, () => send(get(`/api/lists/${encodeURIComponent(id)}`)))
+    );
+    for (const res of burst) {
+      expect(res.status).toBe(200);
+      expect(await res.json()).toEqual({ id, build });
+    }
+    await Promise.all(pending);
+
+    const burstSql = db.sql.slice(statementsBefore);
+    expect(burstSql.length).toBeLessThanOrEqual(burst.length);
+    expect(burstSql.every((query) => query === "SELECT build FROM lists WHERE id = ?")).toBe(true);
+    expect(db.rows).toEqual(rowsBefore);
+
+    const recovery = await send(get(`/api/lists/${encodeURIComponent(id)}`));
+    expect(recovery.status).toBe(200);
+    expect(await recovery.json()).toEqual({ id, build });
+    await Promise.all(pending);
+
+    const totalSql = db.sql.slice(statementsBefore);
+    expect(totalSql.length).toBeLessThanOrEqual(9);
+    expect(totalSql.some((query) => query.toUpperCase().includes("INSERT"))).toBe(false);
+    expect(db.rows).toEqual(rowsBefore);
+  });
 });
 
 describe("security headers", () => {
