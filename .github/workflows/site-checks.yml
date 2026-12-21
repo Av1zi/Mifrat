@@ -49,42 +49,7 @@ on:
       - 'scripts/check_ops_notify.sh'
       - 'scripts/check_nano_night.sh'
       - 'nano/run_*.sh'
-  pull_request:
-    paths:
-      - 'site/**'
-      - 'scraper/identity.py'
-      - 'scraper/identity_review.py'
-      - 'scraper/matching.py'
-      - 'scraper/specs/**'
-      - 'requirements.txt'
-      - 'scripts/check_*.py'
-      - 'scripts/run_checks.py'
-      - 'scripts/scrape_window.py'
-      - 'scraper/night.py'
-      - 'scraper/eilat.py'
-      - 'scraper/normalize_and_match.py'
-      - 'scraper/site_data.py'
-      - 'scraper/qa_reporting.py'
-      - 'scraper/qa_metrics.py'
-      - 'scraper/run_spider.py'
-      - 'scraper/crawl_outcome.py'
-      - 'scraper/run_cloud_detail.py'
-      - 'scraper/make_detail_pending.py'
-      - 'data/catalog.json'
-      - 'data/site/**'
-      - 'data/spec_gaps.json'
-      - '.github/workflows/**'
-      - 'scripts/ci_bundle.sh'
-      - 'scripts/check_ci_bundle.sh'
-      - 'scraper/download_images.py'
-      - 'scraper/image_urls.py'
-      - 'scraper/qa_tool.py'
-      - 'scraper/spiders/**'
-      - 'scraper/ops/**'
-      - 'nano/ops_notify.sh'
-      - 'scripts/check_ops_notify.sh'
-      - 'scripts/check_nano_night.sh'
-      - 'nano/run_*.sh'
+  pull_request: {}
   workflow_dispatch: {}
 
 concurrency:
@@ -92,6 +57,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pr-checks:
+    name: Mifrat PR checks
+    if: ${{ always() && github.event_name == 'pull_request' }}
+    needs:
+      - workflows
+      - site
+      - specs
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every dependency job to succeed
+        env:
+          WORKFLOWS_RESULT: ${{ needs.workflows.result }}
+          SITE_RESULT: ${{ needs.site.result }}
+          SPECS_RESULT: ${{ needs.specs.result }}
+        run: |
+          failed=0
+          for result in "$WORKFLOWS_RESULT" "$SITE_RESULT" "$SPECS_RESULT"
+          do
+            if [ "$result" != "success" ]
+            then
+              printf 'Dependency result: %s\n' "${result:-missing}"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
   workflows:
     permissions:
       contents: read
@@ -143,6 +137,23 @@ jobs:
         # prebuild copies ../data/site into public/ (committed daily by the
         # normalize job); build = tsc -b && vite build.
         run: npm run build
+      - name: Verify build data boundaries and sitemap
+        run: |
+          set -euo pipefail
+          for asset in qa spec_report
+          do
+            test -f "dist/admin/data/${asset}.json"
+            if [ -e "dist/data/site/${asset}.json" ]
+            then
+              echo "dist/data/site/${asset}.json must not be published" >&2
+              exit 1
+            fi
+          done
+          if [ -f dist/sitemap.xml ] && grep -q '#/qa' dist/sitemap.xml
+          then
+            echo "dist/sitemap.xml must not contain #/qa" >&2
+            exit 1
+          fi
 
   specs:
     permissions:
@@ -165,3 +176,7 @@ jobs:
         # and cover corpus. The same list normalize-and-deploy runs, so a
         # code check cannot be added to one workflow and forgotten in the other.
         run: python scripts/run_checks.py --suite code
+      - name: Launch baseline tests
+        run: |
+          python -m unittest scripts.test_launch_baseline
+          python -m unittest scripts.test_home_runner_trust
