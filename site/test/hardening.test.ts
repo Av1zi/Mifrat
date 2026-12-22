@@ -278,7 +278,8 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     const ctx = builderCtx(cleanBuild(getStoredBuild()));
     await refreshParts(ctx);
     expect(JSON.parse(env.storage.getItem("mifrat:build") ?? "null")).toEqual({
-      cpu: ["cpu:gone"], gpu: ["gpu:theirs"],
+      cpu: ["cpu:gone"],
+      gpu: ["gpu:theirs"],
     });
     expect(ctx.parts.get("cpu")?.[0]?.unavailable).toBe(true);
     const { buildPricing } = await import("../src/views/builder/parts");
@@ -294,7 +295,8 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     const { cleanBuild, refreshParts, exportLines } = await import("../src/views/builder/parts");
     const { slotsMarkup } = await import("../src/views/builder/slots");
     const ctx = builderCtx(cleanBuild({ cpu: ["cpu:gone"], gpu: ["gpu:theirs"] }), {
-      activeListId: "aB3xQ9", ownDraft: false,
+      activeListId: "aB3xQ9",
+      ownDraft: false,
     });
     await refreshParts(ctx);
     expect(ctx.build.cpu).toEqual(["cpu:gone"]);

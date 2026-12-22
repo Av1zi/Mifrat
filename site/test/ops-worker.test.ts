@@ -822,7 +822,7 @@ describe("admin password", () => {
     ).toBe(404);
   });
 
-  it("serves only the page and its three data files", async () => {
+  it("serves only the page and its data files", async () => {
     const t = withPassword();
     t.setChecks({
       schema: 1,
@@ -870,6 +870,13 @@ describe("admin password", () => {
     const ok = basic("correct horse battery");
     const missing = await handleAdminPage(req(allowed), new URL(`https://x${allowed}`), t.env);
     expect(missing.status).toBe(401);
+    const locked = setup();
+    const noConfig = await handleAdminPage(
+      req(allowed),
+      new URL(`https://x${allowed}`),
+      locked.env
+    );
+    expect(noConfig.status).toBe(403);
     const res = await handleAdminPage(req(allowed, ok), new URL(`https://x${allowed}`), t.env);
     expect(res.status).toBe(200);
     expect(res.headers.get("cache-control")).toBe("private, no-store");
