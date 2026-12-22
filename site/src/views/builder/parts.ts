@@ -73,7 +73,7 @@ export async function findProduct(
   return successor ? search(successor) : undefined;
 }
 
-/** Resolves ids to products and drops ids that no longer exist (stale links, removed listings). */
+/** Resolve aliases and retain unavailable ids so an expiring source cannot erase saved selections. */
 export async function refreshParts(ctx: BuilderCtx): Promise<void> {
   const next = new Map<string, Product[]>();
   const pruned: BuildMap = {};
@@ -83,6 +83,9 @@ export async function refreshParts(ctx: BuilderCtx): Promise<void> {
       for (const productId of ctx.build[slot.id] ?? []) {
         const match = await findProduct(slot.categories, productId);
         if (match) found.push(match);
+        else found.push({ unavailable: true, id: productId, name: t(ctx.lang, "partUnavailable"),
+          category: slot.categories[0], brand: null, model: null, vendor_count: 0,
+          min_price: null, in_stock: false, offers: [] });
       }
       if (found.length > 0) {
         next.set(slot.id, found);
@@ -115,13 +118,13 @@ export function persist(ctx: BuilderCtx): void {
 /** Representative per slot for labels and single-part checks. */
 export function firstPicks(ctx: BuilderCtx): Record<string, Product> {
   const out: Record<string, Product> = {};
-  for (const [slotId, list] of ctx.parts) if (list[0]) out[slotId] = list[0];
+  for (const [slotId, list] of ctx.parts) if (list[0] && !list[0].unavailable) out[slotId] = list[0];
   return out;
 }
 
 export function buildWatts(ctx: BuilderCtx): number {
   let watts = 0;
-  for (const [slotId, list] of ctx.parts) for (const p of list) watts += knownPartWattage(slotId, p);
+  for (const [slotId, list] of ctx.parts) for (const p of list) if (!p.unavailable) watts += knownPartWattage(slotId, p);
   return watts;
 }
 
@@ -163,6 +166,11 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
       : [];
   for (const slot of BUILD_SLOTS) {
     for (const product of ctx.parts.get(slot.id) ?? []) {
+      if (product.unavailable) {
+        const unavailable = t(lang, "partUnavailable");
+        lines.push(mode === "markdown" ? `**${slot.label[lang]}** | ${unavailable} | —` : `${slot.label[lang]}: ${unavailable}`);
+        continue;
+      }
       const price = regionPrice(product, region);
       const priceText = price === null ? t(lang, region === "eilat" ? eilatMissingPriceLabel(product) : "notListed") : formatPrice(price, currency, lang);
       const offer = bestRegionOffer(product, region);

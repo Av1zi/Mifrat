@@ -106,7 +106,7 @@ export async function renderBuilder(
 
 /**
  * Opens a short /list/<id> link: resolves the stored build (live lookup
- * against today's catalog, unknown ids pruned like any stale link), then
+ * against today's catalog, unavailable ids retained without a price), then
  * hands off to the regular builder. Unknown or malformed ids get an in-app
  * panel instead of a dead page.
  */

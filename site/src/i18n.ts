@@ -230,6 +230,7 @@ export function attributeLabel(key: string, lang: Lang, category?: string): stri
 const STRINGS = {
   he: {
     notListed: "לא מצוין",
+    partUnavailable: "החלק אינו זמין כרגע",
     notApplicable: "לא רלוונטי",
     compareTitle: "השוואת מוצרים",
     compareAction: "השוואה",
@@ -583,6 +584,7 @@ const STRINGS = {
   },
   en: {
     notListed: "Not listed",
+    partUnavailable: "Part currently unavailable",
     notApplicable: "Not applicable",
     compareTitle: "Compare parts",
     compareAction: "Compare",
