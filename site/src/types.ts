@@ -60,6 +60,8 @@ export type SpecValue =
 export type ProductSpecs = Record<string, SpecValue>;
 
 export interface Product {
+  /** Local builder placeholder only; the catalog has no current product. */
+  unavailable?: boolean;
   id: string;
   name: string;
   /** Vendor spec prose (the long title the short name was cut from). */

@@ -28,6 +28,15 @@ function partSpecs(product: Product, lang: BuilderCtx["lang"]): Html[] {
 
 function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: boolean): Html {
   const { lang, currency } = ctx;
+  if (product.unavailable) {
+    return html`<tr class="bt-row${first ? "" : " bt-row--extra"}">
+      <th scope="row" class="bt-slot">${slot.label[lang]}</th>
+      <td class="bt-part"><span class="bt-part__text"><b>${t(lang, "partUnavailable")}</b><span class="bt-part__sub" dir="auto">${product.id}</span></span>
+        <a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${slot.choose[lang]}</a></td>
+      <td class="bt-price">${emptyValue(lang)}</td><td class="bt-store"></td><td class="bt-buy"></td>
+      <td class="bt-x"><button type="button" class="x-btn" data-action="remove" data-slot="${slot.id}" data-id="${product.id}" aria-label="${t(lang, "removePart")}">${icon("trash", 16)}</button></td>
+    </tr>`;
+  }
   const region = getRegion();
   const offer = bestRegionOffer(product, region);
   const price = regionPrice(product, region);

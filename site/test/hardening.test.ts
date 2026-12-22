@@ -266,7 +266,7 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     ]);
   });
 
-  it("the stored draft still prunes stale ids on open", async () => {
+  it("the stored draft retains unavailable ids and marks partial pricing", async () => {
     const env = install({
       storage: memStorage({
         "mifrat:build": JSON.stringify({ cpu: ["cpu:gone"], gpu: ["gpu:theirs"] }),
@@ -278,8 +278,30 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     const ctx = builderCtx(cleanBuild(getStoredBuild()));
     await refreshParts(ctx);
     expect(JSON.parse(env.storage.getItem("mifrat:build") ?? "null")).toEqual({
-      gpu: ["gpu:theirs"],
+      cpu: ["cpu:gone"], gpu: ["gpu:theirs"],
     });
+    expect(ctx.parts.get("cpu")?.[0]?.unavailable).toBe(true);
+    const { buildPricing } = await import("../src/views/builder/parts");
+    expect(buildPricing(ctx).incomplete).toBe(true);
+  });
+
+  it("keeps an unavailable shared selection without changing the visitor's draft", async () => {
+    const env = install({
+      storage: memStorage({ "mifrat:build": DRAFT }),
+      pathname: "/list/aB3xQ9",
+      files: { ...CATALOG, "/data/site/meta.json": { pid_aliases: {} } },
+    });
+    const { cleanBuild, refreshParts, exportLines } = await import("../src/views/builder/parts");
+    const { slotsMarkup } = await import("../src/views/builder/slots");
+    const ctx = builderCtx(cleanBuild({ cpu: ["cpu:gone"], gpu: ["gpu:theirs"] }), {
+      activeListId: "aB3xQ9", ownDraft: false,
+    });
+    await refreshParts(ctx);
+    expect(ctx.build.cpu).toEqual(["cpu:gone"]);
+    expect(slotsMarkup(ctx).value).toContain("Part currently unavailable");
+    expect(exportLines(ctx, "text")).toContain("Part currently unavailable");
+    expect(env.storage.getItem("mifrat:build")).toBe(DRAFT);
+    expect(env.replaced).toEqual([]);
   });
 
   it("legacy #/build? links are view-only too", async () => {

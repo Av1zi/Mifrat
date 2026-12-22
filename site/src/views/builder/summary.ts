@@ -21,7 +21,8 @@ interface Summary {
 export function summarize(ctx: BuilderCtx): Summary {
   const watts = buildWatts(ctx);
   const picks = firstPicks(ctx);
-  const selections = [...ctx.parts].flatMap(([slotId, parts]) => parts.map((product) => ({ slotId, product })));
+  const selections = [...ctx.parts].flatMap(([slotId, parts]) => parts.filter((product) => !product.unavailable).map((product) => ({ slotId, product })));
+  const hasUnavailable = [...ctx.parts.values()].some((parts) => parts.some((p) => p.unavailable));
   const issues = checkCompatibility(picks, watts, selections);
   const hasParts = buildItemCount(ctx.build) > 0;
   const applicable = CHECKS.filter((check) => check.needs.every((slot) => picks[slot]) && (check.key !== "psu" || watts > 0));
@@ -31,7 +32,7 @@ export function summarize(ctx: BuilderCtx): Summary {
       ? "err"
       : issues.length > 0
         ? "warn"
-        : applicable.every((check) => canConfirmFit(check.codes[0], picks, ctx.parts)) ? "ok" : "idle";
+        : !hasUnavailable && applicable.every((check) => canConfirmFit(check.codes[0], picks, ctx.parts)) ? "ok" : "idle";
   return { issues, level, watts, hasParts };
 }
 
@@ -84,7 +85,7 @@ export function checksMarkup(ctx: BuilderCtx, summary: Summary): Html {
   const { lang } = ctx;
   const picks = firstPicks(ctx);
   const rows: Html[] = [];
-  let incomplete = false;
+  let incomplete = [...ctx.parts.values()].some((parts) => parts.some((p) => p.unavailable));
   for (const check of CHECKS) {
     if (!check.needs.every((slot) => picks[slot])) continue;
     if (check.key === "psu" && summary.watts === 0) continue;
