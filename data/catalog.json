@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:17:11.903399+00:00",
+  "generated_at": "2026-12-22T00:35:22.618732+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1508871,7 +1508871,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "b316e515c00ca9148e624e96a1b0a9abe27c6913",
+  "source_revision": "c0068b70d95c2a8e153a73b9f520c59305ca27cd",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1520233,7 +1520233,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-21T23:26:54.106616+00:00",
+      "previous_generated_at": "2026-12-22T00:17:11.903399+00:00",
       "families": [
         {
           "category": "aio",
@@ -1520782,15 +1520782,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.07,
-            "new": 4.07,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.07,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1520882,15 +1520882,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.65,
-            "new": 2.65,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 2.65,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1520942,15 +1520942,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.65,
-            "new": 2.65,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 2.65,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1521005,14 +1521005,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.64,
             "new": 0.0,
             "recurring": 1.64,
             "reopened": 0.0,
-            "newly_unknown": 1.64
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1521045,14 +1521045,14 @@
             "new": 0,
             "recurring": 2,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.28,
             "new": 0.0,
             "recurring": 3.28,
             "reopened": 0.0,
-            "newly_unknown": 1.64
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1521318,7 +1521318,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 1,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": []
