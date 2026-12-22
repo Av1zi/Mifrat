@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T00:35:22.618732+00:00",
+  "generated_at": "2026-12-22T01:36:24.583028+00:00",
   "gaps": [
     {
       "category": "case",
@@ -286,9 +286,9 @@
       "label": "יבואן",
       "count": 17,
       "products": [
-        "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
         "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
-        "model:memory:16gx2-32g-5-5600-cl40-cmk32gx5m2b5600c40-ddr-vengeance-32gb-x2-5600mhz-cl40-black"
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black"
       ]
     },
     {
@@ -716,9 +716,9 @@
       "label": "זמן השהיה (CL)",
       "count": 12,
       "products": [
-        "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
         "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
-        "model:memory:16gx2-32g-5-5600-cl40-cmk32gx5m2b5600c40-ddr-vengeance-32gb-x2-5600mhz-cl40-black"
+        "model:memory:2x16gb-32gb-6000mhz-amd-black-cl30-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl30-rgb-black",
+        "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black"
       ]
     },
     {
@@ -3558,7 +3558,7 @@
       "products": [
         "model:storage:0x4-pcie3-256gb-nvme-m22280",
         "model:storage:2-256gb-5-sata3-ssd-256gb-25",
-        "model:storage:cssd-elite-f1000gbmp600enh-gen4x4-mp600-1000gb-nvme-m2"
+        "model:storage:cssd-elite-f1000gbmp600enh-gen4x4-mp600-1000gb-pciex4-m22280"
       ]
     },
     {
@@ -10848,6 +10848,14 @@
       "count": 1,
       "products": [
         "model:storage:c715-cras-1000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "נפח זיכרון מהיר (SSD)",
+      "count": 1,
+      "products": [
+        "model:storage:cssd-elite-f1000gbmp600enh-gen4x4-mp600-1000gb-pciex4-m22280"
       ]
     },
     {
