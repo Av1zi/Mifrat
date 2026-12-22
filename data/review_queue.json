@@ -55,6 +55,17 @@
     "match_text_b": "100-505849 AMD FirePro 2270 1GB PCI-E X16"
   },
   {
+    "score": 100,
+    "category": "case",
+    "brand": "iStarUSA",
+    "listing_a": "1pc:62346",
+    "listing_b": "tms:D-118V2-ITX",
+    "title_a": "iStarUSA מארז תעשייתי 1U קומפקטי Rackmount ללוחות Mini-ITX D-118V2-ITX",
+    "title_b": "מארז תעשייתי 1U קומפקטי iStarUSA Rackmount ללוחות Mini-ITX",
+    "match_text_a": "62346 iStarUSA 1U Rackmount Mini-ITX D-118V2-ITX",
+    "match_text_b": "D-118V2-ITX 1U iStarUSA Rackmount Mini-ITX"
+  },
+  {
     "score": 97,
     "category": "case",
     "brand": "Corsair",
@@ -1170,7 +1181,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3253,
+        "price": 3182,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1192,7 +1203,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2764,
+        "price": 2702,
         "alias_of": "1pc:216274"
       }
     ]
@@ -1508,7 +1519,7 @@
         "vendor": "1pc",
         "vendor_sku": "192581",
         "title": "קירור נוזלי MSI MAG CORELIQUID A13 360 בצבע לבן",
-        "price": 378
+        "price": 333
       }
     ],
     "model_code": "360-a13-coreliquid-mag",
@@ -1525,7 +1536,7 @@
         "vendor": "1pc",
         "vendor_sku": "192580",
         "title": "קירור נוזלי MSI MAG CORELIQUID A13 360 ARGB",
-        "price": 363
+        "price": 333
       }
     ],
     "model_code": "360-a13-coreliquid-mag",
@@ -1882,7 +1893,7 @@
         "vendor": "1pc",
         "vendor_sku": "TULONGW360-B",
         "title": "קירור למעבד Coolleo Tulong Warrior W360 Black Water Cooler",
-        "price": 429
+        "price": 441
       },
       {
         "listing_key": "tms:TULONGW360-B",
@@ -2004,7 +2015,7 @@
         "vendor": "1pc",
         "vendor_sku": "151938",
         "title": "קירור נוזלי למעבד MSI MAG CORELIQUID E360",
-        "price": 407
+        "price": 457
       }
     ],
     "model_code": "coreliquid-e360-mag",
@@ -7055,7 +7066,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001084",
         "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-        "price": 1794
+        "price": 1832
       },
       {
         "listing_key": "yahav:10143",
@@ -8369,7 +8380,7 @@
         "vendor": "1pc",
         "vendor_sku": "204256",
         "title": "לוח אם MSI PRO B850M-P WIFI",
-        "price": 728
+        "price": 825
       },
       {
         "listing_key": "ivory:159634",
@@ -9133,7 +9144,7 @@
         "vendor": "1pc",
         "vendor_sku": "MZ-VAP1T0CW",
         "title": "כונן SSD Samsung 9100 PRO 1TB PCIe 5.0 NVMe M.2 עם קירור",
-        "price": 1407
+        "price": 1145
       },
       {
         "listing_key": "tms:MZ-VAP1T0CW",
@@ -9199,7 +9210,7 @@
         "vendor": "1pc",
         "vendor_sku": "MZ-VAP2T0CW",
         "title": "כונן SSD Samsung 9100 PRO 2TB PCIe 5.0 NVMe M.2 עם קירור",
-        "price": 2221
+        "price": 2560
       },
       {
         "listing_key": "tms:MZ-VAP2T0CW",
@@ -9752,7 +9763,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000719",
         "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
-        "price": 3100
+        "price": 3650
       },
       {
         "listing_key": "ivory:129267",
@@ -9883,6 +9894,13 @@
         "vendor_sku": "100-100000719WOF",
         "title": "מעבד AMD Ryzen 9 9950X3D Box",
         "price": 2910
+      },
+      {
+        "listing_key": "1pc:184604",
+        "vendor": "1pc",
+        "vendor_sku": "100-100000719WOF",
+        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
+        "price": 3407
       },
       {
         "listing_key": "tms:100-100000719WOF",
@@ -10190,7 +10208,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001084",
         "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-        "price": 1794
+        "price": 1832
       },
       {
         "listing_key": "yahav:10143",
@@ -10647,6 +10665,37 @@
     "model_code": "7900x",
     "resolved": false,
     "reason": "price/spec tags disagree"
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "cpu:amd:ryzen-9-9950x3d",
+    "vendor": "1pc",
+    "offers": [
+      {
+        "listing_key": "1pc:184604",
+        "vendor": "1pc",
+        "vendor_sku": "100-100000719WOF",
+        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Box",
+        "price": 3407
+      },
+      {
+        "listing_key": "1pc:187970",
+        "vendor": "1pc",
+        "vendor_sku": "100-000000719",
+        "title": "מעבד AMD Ryzen 9 9950X3D AM5 Tray",
+        "price": 3650
+      }
+    ],
+    "model_code": "9950x3d",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -13564,138 +13613,6 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221421",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 509
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
-        "price": 450
-      },
-      {
-        "listing_key": "yahav:11691",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3B",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221417",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
-        "price": 167
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1B",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
-        "price": 145
-      },
-      {
-        "listing_key": "yahav:11685",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1B",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
-        "price": 145
-      }
-    ],
-    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1B"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221418",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 170
-      },
-      {
-        "listing_key": "tms:12RSLIN1F1W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
-        "price": 150
-      },
-      {
-        "listing_key": "yahav:11687",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F1W",
-        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
-        "price": 150
-      }
-    ],
-    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F1W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221422",
-        "vendor": "1pc",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
-        "price": 494
-      },
-      {
-        "listing_key": "tms:12RSLIN1F3W",
-        "vendor": "tms",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
-        "price": 466
-      },
-      {
-        "listing_key": "yahav:11693",
-        "vendor": "yahav",
-        "vendor_sku": "12RSLIN1F3W",
-        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
-        "price": 440
-      }
-    ],
-    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
-    "manufacturer_pn": [
-      "12RSLIN1F3W"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
     "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black",
     "vendor": "",
     "offers": [
@@ -13823,6 +13740,138 @@
     "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F3W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221421",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 509
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack שחור",
+        "price": 450
+      },
+      {
+        "listing_key": "yahav:11691",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3B",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Triple Pack צבע שחור",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221417",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור 12RSLIN1F1B",
+        "price": 167
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1B",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade שחור",
+        "price": 145
+      },
+      {
+        "listing_key": "yahav:11685",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1B",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm Black Single Pack צבע שחור",
+        "price": 145
+      }
+    ],
+    "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1B"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-1-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221418",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 170
+      },
+      {
+        "listing_key": "tms:12RSLIN1F1W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade לבן",
+        "price": 150
+      },
+      {
+        "listing_key": "yahav:11687",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F1W",
+        "title": "מאוורר חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Single Pack צבע לבן",
+        "price": 150
+      }
+    ],
+    "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F1W"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221422",
+        "vendor": "1pc",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן 12RSLIN1F3W",
+        "price": 494
+      },
+      {
+        "listing_key": "tms:12RSLIN1F3W",
+        "vendor": "tms",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "Lian-Li 120mm UNI FAN SL-INF FLEX Reverse Blade 3-Pack לבן",
+        "price": 466
+      },
+      {
+        "listing_key": "yahav:11693",
+        "vendor": "yahav",
+        "vendor_sku": "12RSLIN1F3W",
+        "title": "מאווררים חברת Lian Li דגם UNI FAN SL-INF Flex Reverse Wireless 120mm White Triple Pack צבע לבן",
+        "price": 440
+      }
+    ],
+    "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
+    "manufacturer_pn": [
+      "12RSLIN1F3W"
     ]
   },
   {
