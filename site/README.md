@@ -37,9 +37,10 @@ Do not regenerate a production catalog just to start the frontend.
 - Compatibility uses known product facts in `src/build.ts`; unknowns are not
   conflicts. Currency conversion in `src/format.ts` is best-effort and cached;
   failure falls back to ILS.
-- QA shows open work only. Human-fixed/dismissed cases and recomputed
-  `auto_resolved` proof history do not consume open-case caps or counts;
-  shadow proposals remain open. `src/qaCases.ts` owns the public filter.
+- QA writes and review decisions remain local. The Worker serves the read-only
+  `/admin/#quality` view, with full and sample counts, to authenticated admins.
+  Reports are removed from public site paths. Public git files and history
+  remain public. A local static server is not access control.
 
 ## Checks
 

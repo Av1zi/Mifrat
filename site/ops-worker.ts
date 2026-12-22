@@ -529,7 +529,8 @@ export async function handleAdminPage(request: Request, url: URL, env: OpsEnv): 
   const path = url.pathname;
   const allowed = path === "/admin" || path === "/admin/" || path === "/admin/index.html" ||
     path === "/admin/data/status.json" || path === "/admin/data/changes.json" ||
-    path === "/admin/data/checks.json";
+    path === "/admin/data/checks.json" || path === "/admin/data/qa.json" ||
+    path === "/admin/data/spec_report.json";
   if (!allowed) return new Response("Not found", { status: 404 });
   const target = path === "/admin" ? new URL("/admin/", url) : url;
   const res = await env.ASSETS.fetch(new Request(target.toString(), { method: request.method }));

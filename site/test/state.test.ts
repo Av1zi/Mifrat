@@ -33,11 +33,17 @@ describe("parseRoute: static pages", () => {
     ["/#/privacy", "privacy"],
     ["/#/terms/", "terms"],
     ["/#/cookies", "cookies"],
-    ["/#/qa", "qa"],
     ["/#/no/such/page", "notfound"],
   ])("%s -> %s", (url, view) => {
     at(url);
     expect(parseRoute().view).toBe(view);
+  });
+
+  it("treats legacy #/qa like any unknown hash", () => {
+    at("/#/qa");
+    expect(parseRoute()).toEqual({ view: "notfound" });
+    at("/#/qa/");
+    expect(parseRoute()).toEqual({ view: "notfound" });
   });
 });
 

@@ -482,8 +482,9 @@ def _self_test_missing_override() -> int:
         overrides = raw / "overrides.json"
         overrides.write_text(json.dumps({"products": {pid: entry},
                                          "listing_keys": {pid: ["tms:tray"]}}), encoding="utf-8")
-        others = [f"other-{i}" for i in range(10)]
-        for day, skus in (("2026-11-28", ["tray", *others]), ("2026-11-29", others),
+        # Losing both listings must leave the next complete crawl above the 85% floor.
+        others = [f"other-{i}" for i in range(14)]
+        for day, skus in (("2026-11-28", ["tray", "tray2", *others]), ("2026-11-29", others),
                           ("2026-11-30", others[:1]), ("2026-12-01", others)):
             (raw / day).mkdir()
             (raw / day / "tms.jsonl").write_text(
@@ -502,12 +503,27 @@ def _self_test_missing_override() -> int:
             first_manual = _unmatched_manual_products(before, manual, set())
             confirmed_manual = _unmatched_manual_products(after, manual, set())
             unmatched_manual = _unmatched_manual_products(lost_in_pipeline, manual, set())
+            still_listed = dict(before, listings=[{"listing_key": "tms:tray"}])
+            listed = check_overrides(still_listed, effects={})[0]
+
+            def findings(*keys: str):
+                data = {"products": {pid: entry}, "listing_keys": {pid: list(keys)}}
+                overrides.write_text(json.dumps(data), encoding="utf-8")
+                return check_overrides(before, effects={})
+
+            unanchored = findings()[0]
+            present = findings("tms:tray", "tms:other")[0]
+            unknown = findings("tms:tray", "tms:never-seen")[0]
+            missing, diagnostics = findings("tms:tray", "tms:tray2")
     expected = [f"override {pid} reaches no product"]
     ok = (first == [] and confirmed == expected and unmatched == expected
           and first_manual == [] and confirmed_manual == unmatched_manual == [pid])
     print(f"  [{'ok' if ok else 'FAIL'}] a missing listing defers its override and manual group until gone; "
           "a listing still present in the raw input never defers it")
-    return not ok
+    anchors_ok = (listed == unanchored == present == unknown == expected and not missing
+                  and any("temporarily missing" in line and "tms:tray2" in line for line in diagnostics))
+    print(f"  [{'ok' if anchors_ok else 'FAIL'}] override deferral requires proof for every listing")
+    return int(not ok) + int(not anchors_ok)
 
 
 ABSENT_DAYS = STALE_LOOKBACK_DAYS

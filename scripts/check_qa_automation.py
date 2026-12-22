@@ -474,6 +474,24 @@ class ManufacturerTests(unittest.TestCase):
 
 
 class PipelineTests(unittest.TestCase):
+    def test_yahav_snapshot_expires_at_the_scrape_night_boundary(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(normalize, 'RAW_DIR', Path(tmp)):
+            def snapshot(day):
+                path = Path(tmp) / day / 'yahav.jsonl'
+                path.parent.mkdir()
+                path.write_text('{}\n', encoding='utf-8')
+                return path, day
+
+            snapshot('2026-12-12')
+            last = snapshot('2026-12-13')
+            before = datetime(2026, 12, 27, 20, 59, 59, tzinfo=timezone.utc)
+            after = datetime(2026, 12, 27, 21, 0, tzinfo=timezone.utc)
+            self.assertEqual(normalize.find_latest_snapshot('yahav', before), last)
+            self.assertIsNone(normalize.find_latest_snapshot('yahav', after))
+            fresh = snapshot('2026-12-28')
+            self.assertEqual(normalize.find_latest_snapshot('yahav', before), last)
+            self.assertEqual(normalize.find_latest_snapshot('yahav', after), fresh)
+
     def replay(self, *, rpm=1600, method='exact', override=None, uncertain=False,
                boxed=False, all_metrics=False, suspect_package=False):
         fixture = json.loads((ROOT / 'scripts/fixtures/qa_automation_2026_11_23.json').read_text(encoding='utf-8'))
@@ -1115,6 +1133,21 @@ class QaPreventionTests(unittest.TestCase):
              "compatible_ethernet"),
             ("motherboard", "ethernet", "Realtek 8111HN", "Realtek RTL8111H Gigabit LAN",
              "compatible_ethernet"),
+            ("motherboard", "audio", "2 / 4 / 5.1 / 7.1", "3 port", "compatible_audio_scope"),
+            ("motherboard", "audio", "3 port", "2 / 4 / 5.1 / 7.1", "compatible_audio_scope"),
+            ("motherboard", "audio", "2 / 4 / 5.1 / 7.1", "Realtek HD Audio, 3 × 3.5 mm",
+             "compatible_audio_scope"),
+            ("motherboard", "audio", "Realtek HD Audio, 3 × 3.5 mm", "2 / 4 / 5.1 / 7.1",
+             "compatible_audio_scope"),
+            ("motherboard", "audio", "3 port", "6 port", None),
+            ("motherboard", "audio", "5.1", "7.1", None),
+            ("motherboard", "audio", "2 / 4 / 5.1 / 7.1 channels", "3 port", None),
+            ("motherboard", "audio", "Realtek HD Audio, 3 × 3.5 mm", "3 port", None),
+            ("motherboard", "audio", "2", "3 port", None),
+            ("motherboard", "audio", "7.1", "3 port", None),
+            ("motherboard", "audio", "4 / 2 / 5.1 / 7.1", "3 port", None),
+            ("motherboard", "audio", "2 / 4 / 5.1 / 7.1", "0 port", None),
+            ("motherboard", "audio", "2 / 4 / 5.1 / 7.1", "0 × 3.5 mm", None),
             ("case", "lighting", "ARGB | LCD", "ARGB", "compatible_lighting"),
             ("case", "type", "Mid-tower", "Mid Tower", "compatible_case_roles"),
             ("motherboard", "storage_interface", ["M.2 PCIe", "SATA3"], ["SATA3 and M.2 PCIe."],
@@ -1123,6 +1156,26 @@ class QaPreventionTests(unittest.TestCase):
              ["SATA3", "M.2 PCIe"], "compatible_storage"),
             ("case", "fan_top", "3 x 120 mm", "3 x 120 mm, 2 x 140 mm", "compatible_filter"),
             ("case", "fan_front", "2 x 120 mm RGB", "2 x 120 mm", "compatible_filter"),
+            ("case", "fan_side", "3 x 120 mm", "3 x 120 mm RGB", "compatible_fan_detail"),
+            ("case", "fan_side", "3 x 120 mm RGB", "3 x 120 mm", "compatible_fan_detail"),
+            ("case", "fan_bottom", "2 x 120 mm", "2 x 120 mm RGB", "compatible_fan_detail"),
+            ("case", "fan_bottom", "2 x 120 mm RGB", "2 x 120 mm", "compatible_fan_detail"),
+            ("case", "fan_rear", "120 mm", "120 mm RGB", "compatible_fan_detail"),
+            ("case", "fan_rear", "120 mm RGB", "120 mm", "compatible_fan_detail"),
+            ("case", "fan_rear", "1 x 120 mm", "120 mm", "compatible_fan_detail"),
+            ("case", "fan_side", "120 mm", "1 x 120 mm", "compatible_fan_detail"),
+            ("case", "fan_side", "120 mm", "2 x 120 mm", None),
+            ("case", "fan_bottom", "1 x 120 mm", "2 x 120 mm", None),
+            ("case", "fan_rear", "2 x 120 mm", "3 x 120 mm", None),
+            ("case", "fan_rear", "120 mm", "140 mm", None),
+            ("case", "fan_rear", "120 mm RGB", "120 mm ARGB", None),
+            ("case", "fan_rear", "3 x 120 mm RGB", "3 x 120 mm ARGB", None),
+            ("case", "fan_rear", "120 mm RGB", "120 mm PWM", None),
+            ("case", "fan_rear", "120 mm RGB", "120 mm RGB fans", None),
+            ("motherboard", "fan_rear", "120 mm", "120 mm RGB", None),
+            ("case", "fan_side", "0 x 120 mm RGB", "0 x 120 mm", None),
+            ("case", "fan_rear", "0 mm", "0 mm RGB", None),
+            ("case", "fan_rear", "120 mm", "120 mm TBD", None),
             ("storage", "interface", "Serial ATA III", "SATA 6.0 Gb/s", "compatible_storage"),
             ("storage", "interface", "U.2", "NVMe", "compatible_storage"),
             ("storage", "interface", "SATA 6.0 Gb/s", "2.5in SATA III (6Gb/s)", "compatible_storage"),

@@ -37,7 +37,6 @@ import { renderHome } from "./views/home";
 import { renderNotFound } from "./views/notfound";
 import { renderPrivacy } from "./views/privacy";
 import { renderProduct } from "./views/product";
-import { renderQa } from "./views/qa";
 import { renderSaved } from "./views/saved";
 import { renderSearch } from "./views/search";
 import { renderTerms } from "./views/terms";
@@ -117,10 +116,6 @@ function renderRoute(): void {
         break;
       case "notfound":
         renderNotFound(main, lang, currency);
-        break;
-      case "qa":
-        setPageTitle(lang, t(lang, "qaTitle"));
-        guard(renderQa(main, lang, currency));
         break;
       case "compare":
         guard(renderCompare(main, lang, currency, route.ids));

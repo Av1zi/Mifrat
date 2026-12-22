@@ -675,7 +675,7 @@ export function catalogView(d: Data): Html {
     ${checksPanel(d.checks)}
     <section class="panel">
       <h2 class="panel__title">Quality queue</h2>
-      <p class="panel__lede"><a href="/#/qa" target="_blank" rel="noopener">Open the public QA sample</a>, or run <code>python -m scraper.qa_tool</code> locally to review cases.</p>
+      <p class="panel__lede"><a href="#quality">Open the Quality tab</a>, or run <code>python -m scraper.qa_tool</code> locally to review cases.</p>
       ${cat.qa_summary ? html`<p class="panel__lede">${n(cat.qa_summary.open_product_fields)} product–field decisions open
         · ${n(cat.qa_summary.reopened_reviews)} reopened
         · ${n(cat.qa_summary.legacy_unverified)} legacy dismissals awaiting evidence review</p>` : ""}
@@ -709,6 +709,88 @@ export function catalogView(d: Data): Html {
 
 const CHECK_LEVEL_LABEL: Record<string, string> = { code: "Code", integrity: "Integrity", quality: "Quality" };
 
+const REASON_TREND_LABEL: Record<string, string> = {
+  new: "New",
+  persistent: "Persistent",
+  changed: "Changed",
+  resolved: "Resolved",
+  clear: "Clear",
+  unverified: "Unverified",
+  baseline: "Baseline",
+};
+
+function reasonImpact(reason: string): string {
+  const key = reason.toLowerCase();
+  if (key.startsWith("override fields · ")) {
+    const category = key.slice("override fields · ".length);
+    if (category === "unverified catalog-wide effect") {
+      return "Field effects that need a full catalog replay before they can be verified as applying or safe.";
+    }
+    return "Per-field override outcomes grouped by disposition or effect. They are evidence for review, not a cleanup decision.";
+  }
+  switch (key) {
+    case "override reach and effect unverified":
+      return "Reach and effect evidence is missing, so overrides cannot be classified as unreachable or safe. Missing evidence is not proof of stale entries.";
+    case "unreachable overrides":
+      return "Overrides that no current listing reaches. A positive count is a cleanup candidate for review, not proof that an entry is safe to remove.";
+    case "overrides deferred for a paused source":
+      return "Expected deferral while the source is paused, distinct from a collection failure.";
+    case "overrides deferred for a temporarily missing listing":
+      return "Deferred while the listing is temporarily missing, not evidence that the override is stale.";
+    case "overrides retained for confirmed-gone listings":
+      return "Overrides intentionally retained for listings confirmed gone. This is a retention signal, not a removal queue.";
+    case "shadowed override routes":
+      return "Override routes shadowed by another route, so these entries may have no visible effect.";
+    case "qa_dismissed keys with no case":
+      return "Housekeeping for dismissed QA keys with no matching case. This is not a missing listing signal.";
+    default:
+      return "Ledger observation without a specific explanation in this view. Aggregate counts do not establish that an unexplained finding is within budget.";
+  }
+}
+
+function reasonAction(reason: string, count?: number | null, trend?: string | null): string {
+  const key = reason.toLowerCase();
+  const trendKey = trend?.toLowerCase();
+  const unverified = count == null || trendKey === "unverified";
+  if (key === "override reach and effect unverified") {
+    return "Replay the override evidence for this report before judging reach or effect. Keep overrides in place until the replay is reviewed.";
+  }
+  if (
+    key.startsWith("override fields · ") &&
+    key.slice("override fields · ".length) === "unverified catalog-wide effect"
+  ) {
+    return "Replay the full catalog evidence before acting on this category. Keep the overrides in place until the replay is reviewed.";
+  }
+  if (key === "qa_dismissed keys with no case" && unverified) {
+    return "Replay the QA case evidence before judging this row. Do not archive anything until the replay is reviewed.";
+  }
+  if (unverified) {
+    return "Replay the missing evidence before judging this row. Keep existing records in place until the replay is reviewed.";
+  }
+  if (count === 0 || trendKey === "resolved" || trendKey === "clear") {
+    return "No removal is indicated for a zero, resolved or clear count. Recheck if the reason returns.";
+  }
+  if (key.startsWith("override fields · ")) {
+    return "Review the field evidence with the override owner. Use a preview only and obtain owner approval before any archive, correction or reconnection.";
+  }
+  switch (key) {
+    case "unreachable overrides":
+      return "Review the unreachable entries. If any should not apply, prepare a preview only and obtain owner approval before any archive.";
+    case "overrides deferred for a paused source":
+      return "No action while the pause is intended. Review the pause if the source should resume.";
+    case "overrides deferred for a temporarily missing listing":
+      return "Keep the override while the listing is missing and recheck when it returns. Do not archive on this signal alone.";
+    case "overrides retained for confirmed-gone listings":
+      return "No action while retention is intended. If retention policy changes, review a preview only and obtain owner approval before any archive.";
+    case "shadowed override routes":
+      return "Review which route should apply. If a route is confirmed redundant, prepare a preview only and obtain owner approval before any archive.";
+    case "qa_dismissed keys with no case":
+      return "Run python scripts/clean_qa_dismissals.py for a preview only, review the list, and obtain owner approval before any archive.";
+    default:
+      return "Review the current ledger check details before acting. Replay missing evidence, and use a preview only with owner approval before any archive.";
+  }
+}
+
 /** The last publish's checks: warnings first, then a one-line pass count. */
 export function checksPanel(checks: OpsChecks | null): Html {
   if (!checks) {
@@ -720,6 +802,7 @@ export function checksPanel(checks: OpsChecks | null): Html {
   const open = checks.checks.filter((c) => c.status !== "pass");
   const passed = checks.checks.length - open.length;
   const ledgerReasons = checks.checks.find((c) => c.name === "ledgers")?.reasons;
+  const latestObservation = checks.generated_at ? ilDateTime(checks.generated_at) : "–";
   return html`<section class="panel">
     <h2 class="panel__title">Publish checks <span class="count">${open.length}</span></h2>
     <p class="panel__lede">From the build of night ${checks.night}. Quality checks only warn: the site still publishes, and a warning open ${checks.escalate_nights}+ nights is pushed as urgent. Code and integrity checks block the publish. ${passed} of ${checks.checks.length} passed.</p>
@@ -733,11 +816,21 @@ export function checksPanel(checks: OpsChecks | null): Html {
       : html`<p class="allclear">Every check passed.</p>`}
     ${ledgerReasons?.length ? html`<details>
       <summary>Ledger findings by reason</summary>
+      <p class="panel__lede">Trends compare aggregate counts between reports and can include different items. A positive count can be informational or within budget and never changes a warning level. Latest observation ${latestObservation}.</p>
       <div class="table-wrap"><table class="table">
-        <thead><tr><th>Reason</th><th class="num">Count</th><th>Recorded since</th></tr></thead>
+        <thead><tr>
+          <th>Reason</th><th>Impact</th><th class="num">Count</th><th class="num">Previous</th>
+          <th>Trend</th><th>First observed</th><th>Last observed</th><th>Next action</th>
+        </tr></thead>
         <tbody>${ledgerReasons.map((row) => html`<tr>
-          <td>${row.reason}</td><td class="num">${row.count ?? "Unverified"}</td>
+          <td>${row.reason}</td>
+          <td>${reasonImpact(row.reason)}</td>
+          <td class="num">${row.count ?? "Unverified"}</td>
+          <td class="num">${row.previous_count == null ? "–" : n(row.previous_count)}</td>
+          <td>${row.trend ? (REASON_TREND_LABEL[row.trend] ?? row.trend) : "–"}</td>
           <td class="nowrap">${row.since ? `${ilDateTime(row.since)} (${row.nights} nights)` : "–"}</td>
+          <td class="nowrap">${latestObservation}</td>
+          <td>${reasonAction(row.reason, row.count, row.trend)}</td>
         </tr>`)}</tbody>
       </table></div>
     </details>` : ""}
@@ -779,7 +872,7 @@ export function logView(d: Data, now: Date): Html {
       <ul class="links">
         <li><a href="https://github.com/Av1zi/Mifrat/actions" target="_blank" rel="noopener noreferrer">GitHub Actions runs</a></li>
         <li><a href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare dashboard (Worker logs, analytics, secrets)</a></li>
-        <li><a href="/#/qa" target="_blank" rel="noopener">Public QA page</a></li>
+        <li><a href="#quality">Quality tab</a></li>
       </ul>
     </section>`;
 }

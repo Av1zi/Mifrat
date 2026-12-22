@@ -278,7 +278,8 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     const ctx = builderCtx(cleanBuild(getStoredBuild()));
     await refreshParts(ctx);
     expect(JSON.parse(env.storage.getItem("mifrat:build") ?? "null")).toEqual({
-      cpu: ["cpu:gone"], gpu: ["gpu:theirs"],
+      cpu: ["cpu:gone"],
+      gpu: ["gpu:theirs"],
     });
     expect(ctx.parts.get("cpu")?.[0]?.unavailable).toBe(true);
     const { buildPricing } = await import("../src/views/builder/parts");
@@ -294,7 +295,8 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     const { cleanBuild, refreshParts, exportLines } = await import("../src/views/builder/parts");
     const { slotsMarkup } = await import("../src/views/builder/slots");
     const ctx = builderCtx(cleanBuild({ cpu: ["cpu:gone"], gpu: ["gpu:theirs"] }), {
-      activeListId: "aB3xQ9", ownDraft: false,
+      activeListId: "aB3xQ9",
+      ownDraft: false,
     });
     await refreshParts(ctx);
     expect(ctx.build.cpu).toEqual(["cpu:gone"]);
@@ -601,9 +603,11 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     await expect(api.loadMeta()).rejects.toThrow();
     await expect(api.loadQa()).rejects.toThrow();
     files["/data/site/meta.json"] = { pid_aliases: {} };
-    files["/data/site/qa.json"] = { cases: [] };
+    files["/admin/data/qa.json"] = { cases: [] };
     await expect(api.loadMeta()).resolves.toEqual({ pid_aliases: {} });
     await expect(api.loadQa()).resolves.toEqual({ cases: [] });
+    files["/admin/data/qa.json"] = { cases: [{ kind: "spec_conflict" }] };
+    await expect(api.loadQa()).resolves.toEqual({ cases: [{ kind: "spec_conflict" }] });
   });
 
   it("loadSpecReport retries after an absent first fetch", async () => {
@@ -611,8 +615,10 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     install({ files });
     const api = await import("../src/api");
     await expect(api.loadSpecReport()).resolves.toBeNull();
-    files["/data/site/spec_report.json"] = { generated_at: "2026-12-10" };
+    files["/admin/data/spec_report.json"] = { generated_at: "2026-12-10" };
     await expect(api.loadSpecReport()).resolves.toEqual({ generated_at: "2026-12-10" });
+    files["/admin/data/spec_report.json"] = { generated_at: "2026-12-11" };
+    await expect(api.loadSpecReport()).resolves.toEqual({ generated_at: "2026-12-11" });
   });
 
   it("loadSignals retries when the history file appears later", async () => {

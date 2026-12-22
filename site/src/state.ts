@@ -214,7 +214,6 @@ type Route =
   | { view: "terms" }
   | { view: "cookies" }
   | { view: "accessibility" }
-  | { view: "qa" }
   | { view: "compare"; ids: string[] }
   | { view: "saved" }
   | { view: "drops" }
@@ -261,10 +260,6 @@ export function parseRoute(): Route {
 
   if (path === "/accessibility" || path === "/accessibility/") {
     return { view: "accessibility" };
-  }
-
-  if (path === "/qa" || path === "/qa/") {
-    return { view: "qa" };
   }
 
   if (path === "/saved" || path === "/saved/") {
@@ -500,10 +495,6 @@ export function cookiesHash(): string {
 
 export function accessibilityHash(): string {
   return "#/accessibility";
-}
-
-export function qaHash(): string {
-  return "#/qa";
 }
 
 /** Real navigation: adds a history entry. */

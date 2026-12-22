@@ -32,11 +32,11 @@ import json
 import socketserver
 import sys
 import threading
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Literal, cast
-from urllib.parse import quote
-
-from playwright.sync_api import sync_playwright
+from urllib.parse import quote, urlsplit
 
 SITE = Path(__file__).resolve().parent.parent
 DIST = SITE / "dist"
@@ -81,7 +81,6 @@ ROUTES = {
     "saved-empty": ("#/saved", None),
     "builder-empty": ("#/build", None),
     "builder-full": ("#/build", BUILD),
-    "qa": ("#/qa", None),
     "privacy": ("#/privacy", None),
     "terms": ("#/terms", None),
     "cookies": ("#/cookies", None),
@@ -101,6 +100,122 @@ def serve() -> tuple[socketserver.TCPServer, int]:
     server.daemon_threads = True
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, server.server_address[1]
+
+
+_BLOCKED_ROUTE_PARTS = {"admin", "qa", "quality"}
+_DIAGNOSTIC_KEY_PARTS = {"qa", "spec", "quality"}
+
+
+class _Head(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.canonical = ""
+        self.og_url = ""
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        values = {name.lower(): value or "" for name, value in attrs}
+        if tag.lower() == "link" and "canonical" in values.get("rel", "").lower().split():
+            self.canonical = values.get("href", "").strip()
+        elif tag.lower() == "meta" and values.get("property", "").lower() == "og:url":
+            self.og_url = values.get("content", "").strip()
+
+
+def _diag(obj: object, name: str = "") -> bool:
+    normalized = name.lower().replace("-", "_")
+    if "diagnostic" in normalized or _DIAGNOSTIC_KEY_PARTS & set(normalized.split("_")):
+        return True
+    if isinstance(obj, dict):
+        return any(_diag(value, str(key)) for key, value in obj.items())
+    if isinstance(obj, list):
+        return any(_diag(value, name) for value in obj)
+    return False
+
+
+def _sitemap_locs(path: Path) -> list[str]:
+    root = ET.parse(path).getroot()
+    namespace = root.tag[1:].split("}", 1)[0] if root.tag.startswith("{") else ""
+    loc_tag = f"{{{namespace}}}loc" if namespace else "loc"
+    return [
+        element.text.strip()
+        for element in root.iter(loc_tag)
+        if element.text and element.text.strip()
+    ]
+
+
+def _blocked_route(url: str) -> bool:
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return False
+    path = parsed.path.split("?", 1)[0]
+    fragment = parsed.fragment.split("?", 1)[0]
+    segments = {segment.lower() for segment in f"{path}/{fragment}".split("/")}
+    return bool(segments & _BLOCKED_ROUTE_PARTS)
+
+
+def static_smoke(dist: Path | str | None = None) -> list[dict]:
+    root = Path(DIST if dist is None else dist)
+    issues: list[dict] = []
+
+    data_dir = root / "data"
+    if data_dir.is_dir():
+        for path in sorted(data_dir.rglob("*.json")):
+            relative = path.relative_to(data_dir).with_suffix("")
+            try:
+                payload = json.loads(path.read_bytes())
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
+                issues.append({"shot": "smoke", "customer data": f"{path.relative_to(root)}: {exc}"})
+                continue
+            if any(_diag(None, part) for part in relative.parts) or _diag(payload):
+                issues.append({"shot": "smoke", "customer data": path.relative_to(root).as_posix()})
+
+    head = _Head()
+    try:
+        head.feed((root / "index.html").read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeDecodeError) as exc:
+        issues.append({"shot": "smoke", "index": str(exc)})
+
+    try:
+        robots = (root / "robots.txt").read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeDecodeError) as exc:
+        robots = ""
+        issues.append({"shot": "smoke", "robots": str(exc)})
+
+    sitemaps = [
+        line.split(":", 1)[1].strip()
+        for line in robots.splitlines()
+        if line.strip().lower().startswith("sitemap:")
+    ]
+
+    try:
+        locs = _sitemap_locs(root / "sitemap.xml")
+    except (OSError, ET.ParseError) as exc:
+        locs = []
+        issues.append({"shot": "smoke", "sitemap": str(exc)})
+
+    for loc in locs:
+        if _blocked_route(loc):
+            issues.append({"shot": "smoke", "sitemap": loc})
+
+    urls = [("canonical", head.canonical), ("og:url", head.og_url)]
+    urls += [("robots", value) for value in sitemaps]
+    urls += [("sitemap", value) for value in locs]
+    origins: set[tuple[str, str]] = set()
+    for _, value in urls:
+        try:
+            parsed = urlsplit(value)
+        except ValueError:
+            origins.add(("", ""))
+            continue
+        origins.add((parsed.scheme.lower(), parsed.netloc.lower()))
+    if (
+        len(origins) != 1
+        or any(not scheme or not netloc for scheme, netloc in origins)
+        or not locs
+        or not sitemaps
+    ):
+        issues.append({"shot": "smoke", "urls": urls})
+    return issues
 
 
 def main() -> int:
@@ -150,7 +265,11 @@ def main() -> int:
     server, port = serve()
     base = f"http://127.0.0.1:{port}/"
     problems: list[dict] = []
+    if args.smoke:
+        problems.extend(static_smoke())
     total = 0
+
+    from playwright.sync_api import sync_playwright
 
     with sync_playwright() as pw:
         browser = pw.chromium.launch()

@@ -30,6 +30,12 @@ def main():
                 draft = {"cpu": [other["id"]]}
                 page.evaluate("d => localStorage.setItem('mifrat:build', JSON.stringify(d))", draft)
                 stored = "JSON.parse(localStorage.getItem('mifrat:build'))"
+                missing = urlencode({"cpu": drive["id"]})
+                page.goto(base + "#/build?" + missing)
+                page.reload()
+                expect(page.locator(".bt-part__text b")).to_be_visible()
+                expect(page.locator('.bt-part__sub[dir="auto"]')).to_have_text(drive["id"])
+                assert page.evaluate(stored) == draft
                 page.goto(base + "#/build?" + urlencode({"cpu": cpu["id"]}))
                 page.locator('.bt-choose a[href*="pick=motherboard"]').click()
                 title = page.locator(".row__title").first

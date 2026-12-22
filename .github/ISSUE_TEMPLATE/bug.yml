@@ -1,0 +1,68 @@
+name: Bug report
+description: Report a problem with prices, products, specs, or builds.
+title: "[Bug] "
+labels:
+  - needs-triage
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Write in Hebrew or English. This issue will be public.
+        For security concerns, use the site's **Contact by email** link to arrange a private report.
+        **Do not share** passwords, API keys, login tokens, links to private builds, or screenshots of admin screens. Redact personal details.
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed outcome
+      description: What actually happened?
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected outcome
+      description: What did you expect to happen?
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: List the actions that led to the problem.
+      placeholder: |
+        1. Open the page
+        2. Select the relevant part
+        3. Note what appears
+    validations: { required: true }
+  - type: input
+    id: page-url
+    attributes:
+      label: Page URL (optional)
+      description: Include only a public product or category link.
+  - type: dropdown
+    id: price-mode
+    attributes:
+      label: Price mode (optional)
+      description: Were you viewing regular prices or Eilat mode?
+      options:
+        - Regular prices
+        - Eilat mode
+        - Not sure
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser (optional)
+      description: For example, iPhone with Safari or Windows laptop with Chrome.
+  - type: dropdown
+    id: language
+    attributes:
+      label: Site language (optional)
+      options:
+        - Hebrew
+        - English
+        - Both
+  - type: input
+    id: time
+    attributes:
+      label: Approximate time (optional)
+      description: When did this happen? Include the date and time if you can.
+      placeholder: For example, 21 Dec around 14:30 Israel time

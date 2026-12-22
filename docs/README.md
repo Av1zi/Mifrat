@@ -7,6 +7,10 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 
 | Task | Read |
 |---|---|
+| Report an issue or submit a pull request | [Contributing](../CONTRIBUTING.md) |
+| Scope work for a coding assistant | [Public agent guide](AI_GUIDE.md) |
+| Check launch progress or resume a task | [Launch tracker](https://github.com/Av1zi/Mifrat/issues/61) and [local verification](../PROJECT_OVERVIEW.md#11-how-to-verify-changes) |
+| Run the launch preflight checklist | [Launch preflight](launch-preflight.md) |
 | Start here; run locally; check scraping permission | [Root README](../README.md) |
 | Understand the system and its boundaries | [Project overview](../PROJECT_OVERVIEW.md) |
 | Use the project's terms | [Glossary](../GLOSSARY.md) |
@@ -16,6 +20,7 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 | Extract quoted facts with a model | [Verified extraction](../scraper/extract/README.md) |
 | Develop, test or deploy the frontend | [Site](../site/README.md) |
 | Set up or diagnose the home machine | [Nano](../nano/NANO_README.md) |
+| Review the proposed home runner trust model (proposal only) | [Home runner trust](home-runner-trust.md) |
 | Understand snapshot/image storage | [Raw data](../data/raw/RAW_README.md) |
 | Configure the console and daily phone report | [Operations](ops-alerts.md) |
 | Investigate the paused KSP transport | [KSP stream status](ksp-stream-transport.md) |

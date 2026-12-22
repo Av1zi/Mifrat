@@ -58,7 +58,11 @@ if (!existsSync(src)) {
 
 rmSync(dest, { recursive: true, force: true });
 mkdirSync(dest, { recursive: true });
-cpSync(src, dest, { recursive: true });
+const adminOnlySiteFiles = new Set(["qa.json", "spec_report.json"]);
+cpSync(src, dest, {
+  recursive: true,
+  filter: (source) => !adminOnlySiteFiles.has(path.relative(src, source)),
+});
 
 console.log(`[copy-data] copied ${src} -> ${dest}`);
 
@@ -74,7 +78,7 @@ for (const { id } of meta.categories ?? []) {
 }
 
 // Scrape-console data (scraper/ops/report.py, scripts/run_checks.py): status,
-// changes and checks only, under
+// changes and checks, plus the QA and spec reports, under
 // /admin/data/, which the Worker serves only after the ADMIN_PASSWORD check
 // (run_worker_first covers /admin/*). memory.json is pipeline state, never shipped. Missing files are not an
 // error (a fresh clone before the first ops run); the console says so.
@@ -86,6 +90,11 @@ for (const name of ["status.json", "changes.json", "checks.json"]) {
   const from = path.join(opsSrc, name);
   if (existsSync(from)) cpSync(from, path.join(opsDest, name));
   else console.warn(`[copy-data] ${from} missing - the scrape console will show no data`);
+}
+for (const name of ["qa.json", "spec_report.json"]) {
+  const from = path.join(src, name);
+  if (existsSync(from)) cpSync(from, path.join(opsDest, name));
+  else console.warn(`[copy-data] ${from} missing - the admin QA reports will be unavailable`);
 }
 
 // Collect every /images/<vendor>/<file> referenced by the site JSON layer
@@ -190,7 +199,7 @@ const xmlEscape = (text) =>
 
 const lastmod = typeof meta.generated_at === "string" ? meta.generated_at.slice(0, 10) : null;
 
-const routes = ["/", "/#/categories", "/#/build", "/#/qa"];
+const routes = ["/", "/#/categories", "/#/build"];
 let products = 0;
 for (const cat of meta.categories ?? []) {
   if (!cat.count) continue;
