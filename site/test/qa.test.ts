@@ -117,4 +117,31 @@ describe("admin quality review", () => {
     expect(container.innerHTML).toContain("Second name");
     expect(container.innerHTML).not.toContain("Mini ITX");
   });
+
+  it("shows a visible failure when the admin QA fetch rejects", async () => {
+    stubHash("#quality");
+    vi.mocked(loadQa).mockRejectedValueOnce(new Error("qa offline"));
+    const container = { innerHTML: "" } as HTMLElement;
+
+    await renderQa(container, "en", "ILS");
+
+    expect(container.innerHTML).toContain("state--error");
+    expect(container.innerHTML).toContain('data-action="reload"');
+    expect(container.innerHTML).toContain("qa offline");
+    expect(container.innerHTML).not.toContain('class="qa-list"');
+  });
+
+  it("recovers with a real open case and no optional report", async () => {
+    stubHash("#quality");
+    vi.mocked(loadQa).mockResolvedValueOnce({
+      generated_at: "2026-12-08",
+      cases: [qaCase({ product_id: "recovered-case" })],
+    });
+    const container = { innerHTML: "" } as HTMLElement;
+
+    await renderQa(container, "en", "ILS");
+
+    expect(container.innerHTML).toContain("recovered-case");
+    expect(container.innerHTML).not.toContain("Spec coverage");
+  });
 });
