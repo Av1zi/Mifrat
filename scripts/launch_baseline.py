@@ -117,7 +117,7 @@ def main() -> int:
         print(f"Catalog {snapshot['catalog_generated_at']}  source {snapshot['source_revision'] or 'unknown'}")
         print(f"{snapshot['products']} products, {snapshot['listings']} listings")
         print("Stale listings", ", ".join(f"{k}={v}" for k, v in snapshot["stale_by_vendor"].items()))
-        print(f"QA {qa['open']} open, {qa['sampled']} sampled, {snapshot['review_candidates']} review candidates")
+        print(f"QA {qa['open']} open, {qa['sampled']} sampled, {snapshot['review_candidates']} raw review queue rows (overlap with QA)")
         print("Open by kind", ", ".join(f"{k}={v}" for k, v in qa["by_kind"].items()))
         print(f"Publish report {checks['generated_at']}  {checks['passed']} passed")
         print("Warnings", ", ".join(checks["warnings"]) or "none")

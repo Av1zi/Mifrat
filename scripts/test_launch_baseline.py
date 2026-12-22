@@ -34,6 +34,18 @@ class LaunchBaselineTests(unittest.TestCase):
         self.assertEqual(result["publish"]["warnings"], ["ledgers"])
         self.assertNotIn("private diagnostic", json.dumps(result))
 
+    def test_cli_human_and_json_review_queue(self):
+        cases = (([], "raw review queue rows (overlap with QA)"), (["--json"], '"review_candidates": 10'))
+        for flags, expected in cases:
+            output = StringIO()
+            argv = ["launch_baseline.py", *flags]
+            with self.subTest(flags=flags), patch.object(baseline, "read_snapshot", return_value=self.snapshot()), \
+                    patch("sys.argv", argv), redirect_stdout(output):
+                self.assertEqual(baseline.main(), 0)
+            self.assertIn(expected, output.getvalue())
+            if flags:
+                self.assertEqual(json.loads(output.getvalue())["review_candidates"], 10)
+
     def test_inconsistent_reports(self):
         for target, updates in (
             (self.meta, {"generated_at": "2026-12-20T20:59:00Z"}),
