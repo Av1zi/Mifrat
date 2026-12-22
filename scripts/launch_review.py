@@ -17,6 +17,8 @@ DECISIONS = ROOT / "data/matching/review_decisions.json"
 
 
 def _pair(record):
+    if not isinstance(record, dict):
+        raise ValueError("pair records must be mappings")
     listing_a = record.get("listing_a")
     listing_b = record.get("listing_b")
     if (not isinstance(listing_a, str) or not isinstance(listing_b, str)
@@ -40,6 +42,11 @@ def _listing_keys(record):
     return tuple(sorted(keys))
 
 
+def _has_offers(record):
+    offers = record.get("offers")
+    return offers is not None and offers != []
+
+
 def _load(path):
     try:
         return json.loads(path.read_text(encoding="utf-8"))
@@ -48,6 +55,8 @@ def _load(path):
 
 
 def inventory(cases, summary, queue, decisions):
+    if not isinstance(queue, list):
+        raise ValueError("review queue must be a list")
     open_by_kind = qa_reporting.open_counts(cases)
     if not isinstance(decisions, dict):
         raise ValueError("review decisions must be a mapping")
@@ -77,17 +86,34 @@ def inventory(cases, summary, queue, decisions):
     by_disposition = Counter()
     ambiguous = missing = 0
     for row in queue:
+        if not isinstance(row, dict):
+            raise ValueError("review queue rows must be mappings")
         if "listing_a" in row or "listing_b" in row:
             pair = _pair(row)
+            category = row.get("category")
+            if not isinstance(category, str) or not category.strip():
+                raise ValueError("pair category must be a non-empty string")
             if pair in queue_pairs:
                 continue
-            queue_pairs[pair] = row["category"]
+            queue_pairs[pair] = category
             if pair not in decided_pairs:
-                unmatched[row["category"]] += 1
+                unmatched[category] += 1
             else:
                 decision_totals[decided_pairs[pair]] += 1
             continue
-        key = row["kind"], row["product_id"], row.get("vendor") or ""
+        kind = row.get("kind")
+        product_id = row.get("product_id")
+        vendor = row.get("vendor")
+        if not isinstance(kind, str) or not kind.strip():
+            raise ValueError("queue kind must be a non-empty string")
+        if not isinstance(product_id, str) or not product_id.strip():
+            raise ValueError("queue product_id must be a non-empty string")
+        if vendor is not None and not isinstance(vendor, str):
+            raise ValueError("queue vendor must be a string")
+        offers = row.get("offers")
+        if offers is not None and not isinstance(offers, list):
+            raise ValueError("queue offers must be a list")
+        key = kind, product_id, vendor or ""
         matches = cases_by_key.get(key, ())
         if not matches:
             missing += 1
@@ -104,7 +130,17 @@ def inventory(cases, summary, queue, decisions):
                 else:
                     ambiguous += 1
         else:
-            by_disposition[qa_reporting.disposition(matches[0])] += 1
+            row_keys = _listing_keys(row)
+            case_keys = _listing_keys(matches[0])
+            if row_keys is None and case_keys is None:
+                if not _has_offers(row) and not _has_offers(matches[0]):
+                    by_disposition[qa_reporting.disposition(matches[0])] += 1
+                else:
+                    ambiguous += 1
+            elif row_keys == case_keys:
+                by_disposition[qa_reporting.disposition(matches[0])] += 1
+            else:
+                ambiguous += 1
     return {
         "qa": {"open_by_kind": open_by_kind, **reported},
         "fuzzy_queue": {

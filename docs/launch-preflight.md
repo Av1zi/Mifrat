@@ -27,6 +27,8 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 
 - Use `python scripts/launch_baseline.py` for committed data.
 - Use a disposable checkout for an offline replay. Follow the replay steps in `PROJECT_OVERVIEW.md` and normalize with the pinned reference index.
+- Run `python -m scripts.launch_expiry` with no arguments to report full snapshot status and expiry. Full snapshots expire at 21:00 UTC; this check does not model partial supplements.
+- After offline normalization, run `python scripts/clean_qa_dismissals.py --summary` for aggregate preview counts.
 - Run `python -m scripts.launch_review` to reconcile raw review queue pair decisions and overlapping QA disposition counts from `tmp/qa-replay.json`.
 - Identify distinct pairs by listing ids, never row number.
 - Review old QA decisions individually and get owner approval before archive.

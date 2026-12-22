@@ -119,6 +119,42 @@ class InventoryTests(unittest.TestCase):
             "missing": 0,
         })
 
+    def test_single_match_offer_mismatch_or_one_sided_evidence_is_ambiguous(self):
+        base = {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme"}
+        offers = [{"listing_key": "a"}]
+        scenarios = [
+            ("changed", {**base, "auto_resolved": True, "offers": offers},
+             {**base, "offers": [{"listing_key": "b"}]}),
+            ("case only", {**base, "fixed": True, "offers": offers}, base),
+            ("queue only", {**base, "fixed": True}, {**base, "offers": offers}),
+        ]
+        for label, case, row in scenarios:
+            with self.subTest(label):
+                result = inventory([case], _summary({}), [row], {})
+                self.assertEqual(result["case_queue"], {
+                    "by_disposition": {},
+                    "ambiguous": 1,
+                    "missing": 0,
+                })
+
+    def test_single_match_complete_or_no_offer_evidence_is_counted(self):
+        base = {"kind": "identity_merge", "product_id": "p1", "vendor": "Acme"}
+        offers = [{"listing_key": "a"}, {"listing_key": "b"}]
+        case = {**base, "fixed": True, "offers": offers}
+        row = {**base, "offers": [{"listing_key": "b"}, {"listing_key": "a"}]}
+        result = inventory([case], _summary({}), [row], {})
+        self.assertEqual(result["case_queue"], {
+            "by_disposition": {"fixed": 1},
+            "ambiguous": 0,
+            "missing": 0,
+        })
+        result = inventory([{**base, "fixed": True}], _summary({}), [base], {})
+        self.assertEqual(result["case_queue"], {
+            "by_disposition": {"fixed": 1},
+            "ambiguous": 0,
+            "missing": 0,
+        })
+
     def test_unsupported_decisions_raise(self):
         queue = [{"listing_a": "a", "listing_b": "b", "category": "model"}]
         for value in ("maybe", "", None):

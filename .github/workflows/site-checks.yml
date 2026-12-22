@@ -176,8 +176,10 @@ jobs:
         # and cover corpus. The same list normalize-and-deploy runs, so a
         # code check cannot be added to one workflow and forgotten in the other.
         run: python scripts/run_checks.py --suite code
-      - name: Launch baseline, review and home runner trust tests
+      - name: Launch, ledger tools and home runner trust tests
         run: |
           python -m unittest scripts.test_launch_baseline
           python -m unittest scripts.test_launch_review
+          python -m unittest scripts.test_launch_expiry
+          python -m unittest scripts.test_dismissal_summary
           python -m unittest scripts.test_home_runner_trust
