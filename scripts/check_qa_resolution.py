@@ -588,6 +588,76 @@ class ReportingAndApplicabilityTests(unittest.TestCase):
                                     'dropped': {'value': dropped}}]}
             self.assertEqual(len(qa_cases(report)), 1)
 
+    def connector_report(self, kept, dropped, *, category='case_fan', pwm=True,
+                         manufacturer='Corsair', uncertain=False):
+        report = CoverageReport()
+        specs = {'connector': kept, 'manufacturer': manufacturer}
+        if pwm is not None:
+            specs['pwm'] = pwm
+        report.add_product(product_id='p', category=category, specs=specs,
+                           sources={'connector': 'vendor'}, invalid=[], reference={}, issues=[],
+                           conflicts=[{'field': 'connector', 'kept': {'value': kept, 'tier': 'vendor'},
+                                       'dropped': {'value': dropped, 'tier': 'vendor'}}],
+                           identity_uncertain=uncertain)
+        return report
+
+    def test_case_fan_connector_roles_are_compatible_audit_only(self):
+        for kept, dropped in [('4-pin', '3-pin'), ('4-pin', '6-pin'),
+                              ('iCUE LINK', '4-pin'), ('4-pin', 'iCUE LINK'),
+                              ('icue link', '4-PIN'), ('4-PIN', 'IcUe LiNk'),
+                              ('4-pin', '3-pin ARGB')]:
+            with self.subTest(kept=kept, dropped=dropped):
+                report = self.connector_report(kept, dropped)
+                cases = qa_cases(report.to_dict())
+                self.assertEqual(len(cases), 1)
+                self.assertEqual(cases[0].get('audit_only'), 'compatible_connector_roles')
+                self.assertNotIn('auto_resolved', cases[0])
+                capped = qa_cases(report.to_dict(), limit=1)
+                self.assertTrue(any(c.get('audit_only') == 'compatible_connector_roles'
+                                    for c in capped))
+
+    def test_case_fan_connector_roles_reject_incompatible_pairs(self):
+        for kept, dropped in [('3-pin', '6-pin'), ('4-pin', '5-pin')]:
+            with self.subTest(kept=kept, dropped=dropped):
+                cases = qa_cases(self.connector_report(kept, dropped).to_dict())
+                self.assertEqual(len(cases), 1)
+                self.assertNotIn('audit_only', cases[0])
+                self.assertNotIn('auto_resolved', cases[0])
+
+    def test_case_fan_connector_roles_require_pwm_and_corsair_for_bare_link_pin(self):
+        for kwargs in ({'pwm': None}, {'pwm': False}):
+            with self.subTest(**kwargs):
+                cases = qa_cases(self.connector_report('4-pin', '3-pin', **kwargs).to_dict())
+                self.assertNotIn('audit_only', cases[0])
+        cases = qa_cases(self.connector_report(
+            '4-pin', '6-pin', manufacturer='Arctic').to_dict())
+        self.assertNotIn('audit_only', cases[0])
+        cases = qa_cases(self.connector_report(
+            '4-pin', '4-pin PWM + 3-pin ARGB').to_dict())
+        self.assertNotIn('audit_only', cases[0])
+
+    def test_case_fan_connector_roles_identity_uncertainty_vetoes(self):
+        cases = qa_cases(self.connector_report(
+            '4-pin', '3-pin', uncertain=True).to_dict())
+        self.assertEqual(len(cases), 1)
+        self.assertNotIn('audit_only', cases[0])
+
+    def test_case_fan_connector_identical_values_merge_without_conflict(self):
+        from scraper.specs.merge import merge_facts
+        facts = {'connector': [Fact('4-pin', TIER_VENDOR, 'vendor:a'),
+                               Fact('4-pin', TIER_VENDOR, 'vendor:b')]}
+        self.assertEqual(merge_facts('case_fan', facts).conflicts, [])
+
+    def test_connector_roles_audit_reason_is_case_fan_only(self):
+        for category in ('case', 'motherboard', 'cpu'):
+            with self.subTest(category=category):
+                cases = [c for c in qa_cases(self.connector_report(
+                    '4-pin', '3-pin', category=category).to_dict())
+                    if c.get('field') == 'connector']
+                self.assertEqual(len(cases), 1)
+                self.assertNotIn('audit_only', cases[0])
+                self.assertNotIn('auto_resolved', cases[0])
+
     def test_dropped_cpu_field_reports_its_actual_final_answer(self):
         specs = {'manufacturer': 'Intel', 'model': 'Core Ultra 7 265F',
                  'socket': 'LGA1851', 'core_count': 20, 'thread_count': 8, 'smt': False}
