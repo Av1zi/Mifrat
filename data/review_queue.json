@@ -7302,58 +7302,6 @@
   {
     "kind": "variant_conflict",
     "category": "memory",
-    "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:210599",
-        "vendor": "1pc",
-        "vendor_sku": "KF560C30BWEAK2-32",
-        "title": "קיט זיכרון Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע לבן",
-        "price": 2547
-      },
-      {
-        "listing_key": "tms:KF560C30BWEAK2-32",
-        "vendor": "tms",
-        "vendor_sku": "KF560C30BWEAK2-32",
-        "title": "Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
-        "price": 2647
-      },
-      {
-        "listing_key": "yahav:10209",
-        "vendor": "yahav",
-        "vendor_sku": "KF560C30BWEAK2-32",
-        "title": "זיכרון חברת Kingston דגם Kingston FURY Beast RGB White DDR5 32GB 16GBX2 6000MHZ CL30",
-        "price": 2400
-      }
-    ],
-    "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
-    "manufacturer_pn": [
-      "KF560C30BWEAK232"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
-    "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:KF560C30BWEK2-32",
-        "vendor": "tms",
-        "vendor_sku": "KF560C30BWEK2-32",
-        "title": "Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
-        "price": 2916
-      }
-    ],
-    "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
-    "manufacturer_pn": [
-      "KF560C30BWEK232"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "memory",
     "product_id": "model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black",
     "vendor": "",
     "offers": [
@@ -9359,58 +9307,6 @@
     "model_code": "2280-5-t710",
     "manufacturer_pn": [
       "CT2000T710SSD5"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "storage",
-    "product_id": "model:storage:24-7-ironwolf-nas-12000gb-sata-35",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:216229",
-        "vendor": "1pc",
-        "vendor_sku": "ST12000NT001",
-        "title": "כונן קשיח פנימי Seagate 12TB SATA III 7200RPM",
-        "price": 2620
-      },
-      {
-        "listing_key": "tms:ST12000NT001",
-        "vendor": "tms",
-        "vendor_sku": "ST12000NT001",
-        "title": "Seagate HDD 12TB 7200 256MB SATA3 NAS IronWolf Pro",
-        "price": 2533
-      }
-    ],
-    "model_code": "24-7-ironwolf-nas",
-    "manufacturer_pn": [
-      "ST12000NT001"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "storage",
-    "product_id": "model:storage:24-7-ironwolf-nas-12000gb-sata-35-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:159754",
-        "vendor": "ivory",
-        "vendor_sku": "ST12000VN0008",
-        "title": "דיסק קשיח Seagate Ironwolf – נפח 12TB – מטמון 256MB – סל''ד 7200RPM – דגם ST12000VN0008",
-        "price": 2370
-      },
-      {
-        "listing_key": "tms:ST12000VN0008",
-        "vendor": "tms",
-        "vendor_sku": "ST12000VN0008",
-        "title": "Seagate HDD 12TB 7200 256MB SATA3 NAS IronWolf",
-        "price": 2160
-      }
-    ],
-    "model_code": "24-7-ironwolf-nas",
-    "manufacturer_pn": [
-      "ST12000VN0008"
     ]
   },
   {

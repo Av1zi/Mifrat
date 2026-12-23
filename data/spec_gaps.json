@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T22:13:39.954269+00:00",
+  "generated_at": "2026-12-23T22:10:39.731573+00:00",
   "gaps": [
     {
       "category": "case",
@@ -1142,6 +1142,16 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "יבואן",
+      "count": 10,
+      "products": [
+        "model:motherboard:a520m-ds3h-wifi6e-microatx",
+        "model:motherboard:ace-b760m-d4-gaming-ii-wifi-microatx",
+        "model:motherboard:b450m-d3hp-microatx"
+      ]
+    },
+    {
       "category": "psu",
       "label": "SILENT",
       "count": 10,
@@ -1269,16 +1279,6 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "יבואן",
-      "count": 9,
-      "products": [
-        "model:motherboard:a520m-ds3h-wifi6e-microatx",
-        "model:motherboard:ace-b760m-d4-gaming-ii-wifi-microatx",
-        "model:motherboard:b450m-d3hp-microatx"
       ]
     },
     {
