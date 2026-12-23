@@ -22,7 +22,8 @@ from .merge import (TIER_CATALOG, TIER_MANUFACTURER, TIER_REFERENCE, TIER_TITLE,
 from .ports import (board_storage_subset, compatible_board_storage,
                     compatible_storage_description, includes_usb_facets, same_port_list,
                     usb_facets_compatible, video_port_counts, video_port_kinds)
-from .resolution import CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution, fan_resolution
+from .resolution import (CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution,
+                         fan_resolution, memory_profile_resolution)
 from .values import looks_like_part_number
 
 CORE_FIELDS = ("socket", "chipset", "memory_type", "wattage_w", "form_factor")
@@ -137,9 +138,15 @@ class CoverageReport:
         for conflict in conflicts:
             by_field.setdefault(str(conflict.get("field") or ""), []).append(conflict)
         for name, claims in by_field.items():
-            resolve = case_clearance_resolution if category == "case" else fan_resolution
-            decision = resolve(category, name, specs.get(name), sources.get(name), claims,
-                               uncertain=identity_uncertain or name in invalid_fields or name in issue_fields)
+            if category == "memory":
+                decision = memory_profile_resolution(
+                    category, name, specs.get(name), sources.get(name), claims,
+                    memory_type=specs.get("memory_type"),
+                    uncertain=identity_uncertain or name in invalid_fields or name in issue_fields)
+            else:
+                resolve = case_clearance_resolution if category == "case" else fan_resolution
+                decision = resolve(category, name, specs.get(name), sources.get(name), claims,
+                                   uncertain=identity_uncertain or name in invalid_fields or name in issue_fields)
             if decision:
                 decisions[name] = decision
 

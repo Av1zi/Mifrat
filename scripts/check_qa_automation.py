@@ -729,6 +729,89 @@ class ResolutionTests(unittest.TestCase):
         self.assertIsNone(resolution.case_clearance_resolution(
             "case", "max_cooler_height_mm", 167, "manufacturer", [wrong]))
 
+    def memory_conflict(self, *, dropped=1.1):
+        proof = {"match_method": "exact_key", "matched_key": "MEM1", "sku_keys": ["MEM1"],
+                 "meaning": "voltage_v", "unit": None, "complete": True,
+                 "origin": "manufacturer:fixture",
+                 "source_url": "https://example.com/mem-1", "fingerprint": "c" * 64}
+        return {"field": "voltage_v",
+                "kept": {"value": 1.35, "tier": "manufacturer", "rank": 0.5,
+                         "source": "manufacturer:fixture", "evidence": proof},
+                "dropped": {"value": dropped, "tier": "vendor", "rank": 1,
+                            "source": "vendor:detail", "listing_key": "tms:mem"}}
+
+    def test_memory_profile_resolution_accepts_manufacturer_ddr5_voltage_over_jedec(self):
+        conflict = self.memory_conflict()
+        result = resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer", [conflict], memory_type="DDR5")
+        assert result is not None
+        self.assertEqual(result["state"], "auto_resolved")
+        self.assertEqual(result["rule"], "manufacturer_memory_profile")
+        self.assertIsNone(resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer", [conflict],
+            memory_type="DDR5", uncertain=True))
+
+    def test_memory_profile_resolution_rejects_non_jedec_or_wrong_generation_dropped(self):
+        self.assertIsNone(resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer",
+            [self.memory_conflict(dropped=1.2)], memory_type="DDR5"))
+        self.assertIsNone(resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer",
+            [self.memory_conflict(dropped=1.1)], memory_type="DDR4"))
+        good = resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer",
+            [self.memory_conflict(dropped=1.2)], memory_type="DDR4")
+        self.assertIsNotNone(good)
+
+    def test_memory_profile_resolution_rejects_vendor_tier_and_missing_proof(self):
+        wrong = self.memory_conflict()
+        wrong["kept"]["tier"] = "vendor"
+        self.assertIsNone(resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer", [wrong], memory_type="DDR5"))
+        wrong = self.memory_conflict()
+        wrong["kept"]["evidence"].pop("fingerprint")
+        self.assertIsNone(resolution.memory_profile_resolution(
+            "memory", "voltage_v", 1.35, "manufacturer", [wrong], memory_type="DDR5"))
+
+    def test_memory_profile_resolution_rejects_when_one_of_several_conflicts_fails_proof(self):
+        good = self.memory_conflict()
+        for key, value in (("complete", False), ("match_method", "name"),
+                           ("matched_key", "OTHER"), ("meaning", "speed_mhz"),
+                           ("unit", "mV"), ("source_url", "http://example.com/mem-1"),
+                           ("fingerprint", "not-a-fingerprint")):
+            bad = self.memory_conflict()
+            bad["kept"]["evidence"][key] = value
+            self.assertIsNone(resolution.memory_profile_resolution(
+                "memory", "voltage_v", 1.35, "manufacturer", [good, bad],
+                memory_type="DDR5"), key)
+
+    def test_memory_profile_resolution_fails_closed_without_generation_or_for_speed(self):
+        conflict = self.memory_conflict()
+        for memory_type in (None, "DDR3", "unknown"):
+            self.assertIsNone(resolution.memory_profile_resolution(
+                "memory", "voltage_v", 1.35, "manufacturer", [conflict],
+                memory_type=memory_type), memory_type)
+        speed = self.memory_conflict(dropped=4800)
+        speed["kept"]["value"] = 6000
+        speed["kept"]["evidence"]["meaning"] = "speed_mhz"
+        speed["field"] = "speed_mhz"
+        self.assertIsNone(resolution.memory_profile_resolution(
+            "memory", "speed_mhz", 6000, "manufacturer", [speed], memory_type="DDR5"))
+
+    def test_memory_profile_dispatch_auto_resolves_and_rejected_stays_open(self):
+        def build(conflict):
+            report = CoverageReport()
+            report.add_product(product_id='p', category='memory',
+                specs={'voltage_v': 1.35, 'memory_type': 'DDR5'},
+                sources={'voltage_v': 'manufacturer'}, conflicts=[conflict],
+                invalid=[], issues=[], reference={})
+            return qa_cases(report.to_dict(), limit=None)[0]
+        good = build(self.memory_conflict())
+        self.assertTrue(good.get('auto_resolved'))
+        self.assertEqual(good['resolution']['rule'], 'manufacturer_memory_profile')
+        bad = build(self.memory_conflict(dropped=1.2))
+        self.assertFalse(bad.get('auto_resolved'))
+
     def test_contradictory_memory_kit_does_not_turn_into_an_automatic_answer(self):
         from scraper.specs.resolvers.vendor_struct import parse_detail_specs
         facts = parse_detail_specs('memory', {'נפח': '96GB (2×24GB)'})

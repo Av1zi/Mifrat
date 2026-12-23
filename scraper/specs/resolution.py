@@ -12,9 +12,16 @@ from . import schema
 from .merge import TIER_MANUFACTURER, same_value
 
 RULE_MODES = {"manufacturer_fan_performance": "enabled",
-              "manufacturer_case_clearance": "enabled"}
+              "manufacturer_case_clearance": "enabled",
+              "manufacturer_memory_profile": "enabled"}
 CASE_CLEARANCES = frozenset({"max_gpu_length_mm", "max_cooler_height_mm"})
 FAN_FIELDS = frozenset({"rpm_max", "airflow_cfm", "noise_db", "static_pressure_mmh2o"})
+MEMORY_PROFILE_FIELDS = frozenset({"voltage_v", "speed_mhz"})
+# JEDEC default (non-XMP/EXPO) voltage per generation. speed_mhz has no
+# single default (it depends on the JEDEC speed bin), so it fails closed
+# until a stated default table exists.
+JEDEC_MEMORY_DEFAULTS = {"DDR5": {"voltage_v": 1.1},
+                         "DDR4": {"voltage_v": 1.2}}
 
 
 def case_clearance_resolution(category: str, field: str, selected, source: str | None,
@@ -102,6 +109,65 @@ def fan_resolution(category: str, field: str, selected, source: str | None,
     return {"state": "auto_resolved" if mode == "enabled" else "shadow",
             "reason": "exact_manufacturer_spec", "rule": rule,
             "evidence_ref": proof["fingerprint"]}
+
+
+def memory_profile_resolution(category: str, field: str, selected, source: str | None,
+                              conflicts: list[dict], *, memory_type: str | None = None,
+                              uncertain: bool = False) -> dict | None:
+    """Exact manufacturer proof over a JEDEC-default dropped profile value.
+
+    Mirrors fan_resolution proof guards, plus: every dropped value must be
+    the JEDEC default voltage for the product's memory generation, so a
+    rated (XMP/EXPO) manufacturer value is never auto-resolved against a
+    different rated value, and speed_mhz fails closed (no default table).
+    """
+    rule = "manufacturer_memory_profile"
+    mode = RULE_MODES[rule]
+    if (mode == "off" or uncertain or category != "memory" or field not in MEMORY_PROFILE_FIELDS
+            or selected is None or source != "manufacturer" or not conflicts):
+        return None
+    default = (JEDEC_MEMORY_DEFAULTS.get(memory_type, {}).get(field)
+               if isinstance(memory_type, str) else None)
+    if default is None:
+        return None
+    from .validate import validate_fact
+    if validate_fact(category, schema.field_map(category)[field], selected):
+        return None
+    proofs = []
+    for conflict in conflicts:
+        kept, dropped = conflict.get("kept"), conflict.get("dropped")
+        if not isinstance(kept, dict) or not isinstance(dropped, dict):
+            return None
+        evidence = kept.get("evidence")
+        if not isinstance(evidence, dict):
+            return None
+        keys = evidence.get("sku_keys")
+        if not isinstance(keys, (list, tuple)) or not all(isinstance(key, str) for key in keys):
+            return None
+        if (kept.get("tier") != "manufacturer"
+                or not same_value(selected, kept.get("value"), field=field)
+                or evidence.get("match_method") != "exact_key"
+                or evidence.get("complete") is not True
+                or evidence.get("meaning") != field
+                or evidence.get("unit") != schema.field_map(category)[field].unit
+                or not str(evidence.get("source_url") or "").startswith("https://")
+                or not isinstance(evidence.get("fingerprint"), str)
+                or not re.fullmatch(r"[0-9a-f]{64}", str(evidence.get("fingerprint") or ""))
+                or not isinstance(evidence.get("origin"), str) or not evidence.get("origin")
+                or not isinstance(evidence.get("matched_key"), str) or not evidence.get("matched_key")
+                or evidence.get("matched_key") not in keys
+                or not same_value(dropped.get("value"), default, field=field)):
+            return None
+        rank = dropped.get("rank")
+        if (not isinstance(rank, (int, float)) or isinstance(rank, bool)
+                or not math.isfinite(rank) or rank <= TIER_MANUFACTURER):
+            return None
+        proofs.append(evidence["fingerprint"])
+    if len(set(proofs)) != 1:
+        return None
+    return {"state": "auto_resolved" if mode == "enabled" else "shadow",
+            "reason": "exact_manufacturer_memory_profile", "rule": rule,
+            "evidence_ref": proofs[0]}
 
 
 def reopen_uncertain(report: dict, identity_cases: list[dict],

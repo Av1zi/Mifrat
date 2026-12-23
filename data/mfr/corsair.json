@@ -6563,6 +6563,54 @@
     "molex4_connectors": 2,
     "length_mm": 140
    }
+  },
+  "https://www.corsair.com/us/en/p/memory/cmk32gx5m2b5600c40/vengeance-32gb-2x16gb-ddr5-dram-5600mt-s-cl40-memory-black-cmk32gx5m2b5600c40": {
+   "url": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2b5600c40/vengeance-32gb-2x16gb-ddr5-dram-5600mt-s-cl40-memory-black-cmk32gx5m2b5600c40",
+   "fetched": "2026-12-23",
+   "category": "memory",
+   "keys": [
+    "CMK32GX5M2B5600C40"
+   ],
+   "names": [
+    "vengeance 32gb ddr5 2x16gb 5600mhz cl40"
+   ],
+   "specs": {
+    "total_gb": 32,
+    "module_count": 2,
+    "module_size_gb": 16,
+    "cas_latency": 40,
+    "speed_mhz": 5600,
+    "voltage_v": 1.25,
+    "form_factor": "DIMM",
+    "registered": false,
+    "memory_type": "DDR5",
+    "color": "Black",
+    "heat_spreader": true
+   }
+  },
+  "https://www.corsair.com/us/en/p/memory/cmk32gx5m2e6000c36w/vengeance-32gb-2x16gb-ddr5-dram-6000mts-cl36-memory-kit-white-cmk32gx5m2e6000c36w": {
+   "url": "https://www.corsair.com/us/en/p/memory/cmk32gx5m2e6000c36w/vengeance-32gb-2x16gb-ddr5-dram-6000mts-cl36-memory-kit-white-cmk32gx5m2e6000c36w",
+   "fetched": "2026-12-23",
+   "category": "memory",
+   "keys": [
+    "CMK32GX5M2E6000C36W"
+   ],
+   "names": [
+    "vengeance 32gb ddr5 2x16gb 6000mhz cl36"
+   ],
+   "specs": {
+    "total_gb": 32,
+    "module_count": 2,
+    "module_size_gb": 16,
+    "cas_latency": 36,
+    "speed_mhz": 6000,
+    "voltage_v": 1.35,
+    "form_factor": "DIMM",
+    "registered": false,
+    "memory_type": "DDR5",
+    "color": "White",
+    "heat_spreader": true
+   }
   }
  }
 }
