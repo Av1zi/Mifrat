@@ -1,0 +1,20 @@
+{
+  "catalog_generated_at": "2026-12-23T21:21:47.750216+00:00",
+  "reason": "Owner-approved removal: no current case after following pid aliases",
+  "entries": {
+    "packaging_conflict|model:cpu:10105f|tms": true,
+    "spec_conflict|model:aio:360-a36-alpha2-se-360mm-white|model": true,
+    "spec_conflict|model:case:2-pop-vision-black|max_cooler_height_mm": true,
+    "spec_conflict|model:case_fan:12-ix120-120mm-1-rgb-black|manufacturer": true,
+    "spec_conflict|model:case_fan:120-a12x25-g2-nf-pp-pull-push-pwm-sx2-120mm-2-black|color": true,
+    "spec_conflict|model:case_fan:120-a12x25-g2-nf-pp-pull-push-pwm-sx2-120mm-2-black|model": true,
+    "spec_conflict|model:cooler_air:120-argb-assassin-peerless-se-155mm-120mm-black|model": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6400-cl36-vengeance-xmp-32gb-x2-6400mhz-cl36-rgb-black|lighting": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6400-cl36-vengeance-xmp-32gb-x2-6400mhz-cl36-rgb-black|model": true,
+    "spec_conflict|model:memory:0-2x16gb-3-6400-cl36-vengeance-xmp-32gb-x2-6400mhz-cl36-rgb-black|voltage_v": true,
+    "variant_conflict|model:aio:360-ts4-360mm-white|": true,
+    "variant_conflict|model:case:2-pop-vision-black|": true,
+    "variant_conflict|model:case:dynamic-evo-o11-black|": true,
+    "variant_conflict|model:cooler_air:120-argb-assassin-peerless-se-155mm-120mm-black|": true
+  }
+}
