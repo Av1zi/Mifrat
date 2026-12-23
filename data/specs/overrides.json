@@ -50,6 +50,9 @@
     ],
     "model:storage:wd60efpx-6000gb-sata": [
       "ivory:75806"
+    ],
+    "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black": [
+      "yahav:6691"
     ]
   },
   "products": {
@@ -943,6 +946,21 @@
     },
     "model:storage:hdwt860uzsva-s300-6000gb-sata": {
       "form_factor": "3.5\""
+    },
+    "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black": {
+      "max_gpu_length_mm": 420
+    }
+  },
+  "field_evidence": {
+    "model:case:3x120mm-5000t-fans-icue-mid-series-tower-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011230-ww/icue-5000t-rgb-tempered-glass-mid-tower-atx-pc-case-black-cc-9011230-ww",
+        "variant": "iCUE 5000T RGB Tempered Glass Mid-Tower ATX Case, Black (CC-9011230-WW)",
+        "label": "maximum gpu length",
+        "unit": "mm",
+        "conditions": "Manufacturer TechSpecItem table fetched 2026-12-23 via the scraper.mfr corsair importer parser",
+        "reason": "Spec conflict kept 400 vs dropped 420; the manufacturer specification for CC-9011230-WW states 420mm, correcting the published 400mm."
+      }
     }
   }
 }
