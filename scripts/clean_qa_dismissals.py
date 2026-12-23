@@ -52,7 +52,9 @@ def preview_summary(stale: list[str], catalog: dict) -> dict:
               "absent_product": 0, "unclassified": 0}
     for key in stale:
         parts = key.split("|", 2) if isinstance(key, str) else []
-        if len(parts) != 3 or not all(parts):
+        if (len(parts) != 3 or not parts[0] or not parts[1]
+                or (not parts[2] and parts[0] not in {
+                    "identity_merge", "variant_conflict", "packaging_conflict"})):
             counts["unclassified"] += 1
             continue
         kind, pid, suffix = parts
