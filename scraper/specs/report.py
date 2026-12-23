@@ -1058,6 +1058,32 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             or not same_value(final_value, kept.get("value"), field=field)):
         return None
 
+    if (category == "case_fan" and field == "connector"
+            and (specs or {}).get("pwm") is True
+            and isinstance(final_value, str) and isinstance(dropped.get("value"), str)):
+        # One fan can carry several connector roles at once: 4-pin PWM power,
+        # a 3-pin ARGB lighting lead, and a 6-pin iCUE LINK system cable are
+        # different cables, not competing claims about one connector.
+        maker = str((specs or {}).get("manufacturer") or "").strip().casefold()
+        maker = maker.replace("®", "").strip()
+
+        def connector_role(value: str) -> str | None:
+            text = " ".join(value.casefold().replace("–", "-").replace("—", "-").split())
+            text = re.sub(r"\b([346])\s*[- ]?\s*pins?\b", r"\1-pin", text)
+            text = " ".join(text.split())
+            if re.fullmatch(r"(?:pwm )?4-pin(?: pwm(?: power)?)?", text):
+                return "pwm"
+            if re.fullmatch(r"(?:5v )?3-pin(?: (?:5v )?argb(?: lighting)?)?", text):
+                return "argb"
+            if (re.fullmatch(r"(?:6-pin )?(?:icue )?link(?: 6-pin)?(?: (?:system )?cable)?", text)
+                    or (text == "6-pin" and maker == "corsair")):
+                return "link"
+            return None
+
+        roles = {connector_role(final_value), connector_role(str(dropped["value"]))}
+        if roles in ({"pwm", "argb"}, {"pwm", "link"}):
+            return "compatible_connector_roles"
+
     if reason := _compatible_description(category, field, final_value, dropped.get("value")):
         return reason
     if category == "gpu" and field == "manufacturer":
