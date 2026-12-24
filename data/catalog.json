@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T00:16:55.796340+00:00",
+  "generated_at": "2026-12-24T00:34:14.293380+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1498671,7 +1498671,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "e3b04a70da8f2ac5cc08d277a53635af4ec07fe1",
+  "source_revision": "07d4eea53bbe36058283601011bc67032a0c234e",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1510002,7 +1510002,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-23T22:51:37.467003+00:00",
+      "previous_generated_at": "2026-12-24T00:16:55.796340+00:00",
       "families": [
         {
           "category": "aio",
@@ -1510626,26 +1510626,6 @@
         },
         {
           "category": "gpu",
-          "field": "model",
-          "applicable": 239,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.18
-          }
-        },
-        {
-          "category": "gpu",
           "field": "recommended_psu_w",
           "applicable": 239,
           "audited": 0,
@@ -1510662,26 +1510642,6 @@
             "recurring": 4.18,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "memory",
-          "field": "heat_spreader",
-          "applicable": 376,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.66
           }
         },
         {
@@ -1510826,26 +1510786,6 @@
         },
         {
           "category": "motherboard",
-          "field": "lighting",
-          "applicable": 609,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.64
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "memory_max_gb",
           "applicable": 609,
           "audited": 0,
@@ -1510962,26 +1510902,6 @@
             "recurring": 3.28,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "thunderbolt_ports",
-          "applicable": 609,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.64
           }
         },
         {
@@ -1511107,7 +1511027,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 4,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
