@@ -184,7 +184,7 @@
 "1pc:126955":"model:motherboard:p-prime-wifi-x670-atx",
 "1pc:126958":"model:motherboard:prime-pro-wifi-x670e-atx",
 "1pc:126961":"model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx",
-"1pc:127386":"model:motherboard:ax-b650m-gaming-x-microatx",
+"1pc:127386":"model:motherboard:ax-b650m-gaming-x-atx",
 "1pc:127414":"model:cpu:7600x-tray",
 "1pc:127415":"model:cpu:7700x-tray",
 "1pc:127416":"model:cpu:ryzen97900x-tray",
@@ -223,7 +223,7 @@
 "1pc:132009":"model:case:dp505-white",
 "1pc:132020":"model:motherboard:eg-h110m-microatx",
 "1pc:132022":"model:case:nx410-black",
-"1pc:132181":"model:motherboard:b660-ds3h",
+"1pc:132181":"model:motherboard:b660-ds3h-atx",
 "1pc:132194":"model:case:04-c-fd-nor1c-north-white",
 "1pc:132195":"model:case:03-c-fd-nor1c-north-white",
 "1pc:132196":"model:case:02-c-charcoal-fd-nor1c-north-black",
@@ -2653,7 +2653,7 @@
 "1pc:223876":"model:storage:512gqn-sd250-sd250-500gb-sata-25",
 "1pc:223877":"model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280",
 "1pc:223878":"model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
-"1pc:223904":"model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w",
+"1pc:223904":"model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -24985,7 +24985,7 @@
 "Gigabyte B650M D3HP AX",
 "motherboard"
 ],
-"model:motherboard:ax-b650m-gaming-x-microatx":[
+"model:motherboard:ax-b650m-gaming-x-atx":[
 "Gigabyte B650M Gaming X AX",
 "motherboard"
 ],
@@ -25277,8 +25277,8 @@
 "Maxsun Terminator B650M WIFI6",
 "motherboard"
 ],
-"model:motherboard:b660-ds3h":[
-"Gigabyte B660 DS3H DDR4",
+"model:motherboard:b660-ds3h-atx":[
+"Gigabyte GB660DS3HDDR4",
 "motherboard"
 ],
 "model:motherboard:b660m-gaming-ice-wifi-microatx":[
@@ -27589,8 +27589,8 @@
 "750W FSP VITA GM 80 PLUS GOLD (VITA-750GM-WHITE)",
 "psu"
 ],
-"model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w":[
-"Cooler Master MWE V4 MPM-75F4-AFG-C3B0CNP 750W 80 PLUS Gold",
+"model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black":[
+"Cooler Master MWE V4 MPM-75F4-AFG-C3B0CNP 750W 80 PLUS Gold Black",
 "psu"
 ],
 "model:psu:80-850w-fully-gold-modular-pfc-psu-850w-full":[

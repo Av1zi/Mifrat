@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T00:34:14.293380+00:00",
+  "generated_at": "2026-12-24T01:20:21.726257+00:00",
   "gaps": [
     {
       "category": "case",
@@ -32,6 +32,16 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "נפח זיכרון",
+      "count": 50,
+      "products": [
+        "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
+        "model:motherboard:a-b850m-prime-wifi-microatx",
+        "model:motherboard:a-csm-h810m-prime-microatx"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "רזולוציה",
       "count": 49,
@@ -39,16 +49,6 @@
         "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
         "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "נפח זיכרון",
-      "count": 49,
-      "products": [
-        "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
-        "model:motherboard:a-b850m-prime-wifi-microatx",
-        "model:motherboard:a-csm-h810m-prime-microatx"
       ]
     },
     {
@@ -462,6 +462,16 @@
       ]
     },
     {
+      "category": "psu",
+      "label": "תקנים",
+      "count": 14,
+      "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:1-atx3-gsk750-750w-full"
+      ]
+    },
+    {
       "category": "storage",
       "label": "ביצועים",
       "count": 14,
@@ -653,12 +663,62 @@
     },
     {
       "category": "psu",
-      "label": "תקנים",
+      "label": "חיבור לכרטיס מסך",
       "count": 13,
       "products": [
         "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
         "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:1-atx3-gsk750-750w-full"
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "WATT",
+      "count": 13,
+      "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבורי MOLEX",
+      "count": 13,
+      "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מק\"ט יצרן",
+      "count": 13,
+      "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "גודל מאוורר בס\"מ",
+      "count": 13,
+      "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "CPU 12V EPS",
+      "count": 13,
+      "products": [
+        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
+        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
       ]
     },
     {
@@ -793,62 +853,12 @@
     },
     {
       "category": "psu",
-      "label": "חיבור לכרטיס מסך",
+      "label": "תקן PCIE",
       "count": 12,
       "products": [
         "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
         "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "WATT",
-      "count": 12,
-      "products": [
-        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "חיבורי MOLEX",
-      "count": 12,
-      "products": [
-        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מק\"ט יצרן",
-      "count": 12,
-      "products": [
-        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "גודל מאוורר בס\"מ",
-      "count": 12,
-      "products": [
-        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "CPU 12V EPS",
-      "count": 12,
-      "products": [
-        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
       ]
     },
     {
@@ -1019,16 +1029,6 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:a520m-pro-s-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תקן PCIE",
-      "count": 11,
-      "products": [
-        "model:psu:1-1-1300w-3-5-active-atx-elite-full-modular-pcie-pfc-platinum-ready-1300w-full-black",
-        "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm"
       ]
     },
     {
@@ -1223,6 +1223,16 @@
     },
     {
       "category": "motherboard",
+      "label": "חיבור USB קדמי",
+      "count": 9,
+      "products": [
+        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
+        "model:motherboard:apex-maximus-rog-z890-atx",
+        "model:motherboard:ax-eagle-z790-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "קירור",
       "count": 9,
       "products": [
@@ -1339,16 +1349,6 @@
         "model:motherboard:90mb1jc0-ace-m0eay0-pro-se-ws-z890-atx",
         "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx",
         "model:motherboard:a-b550m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבור USB קדמי",
-      "count": 8,
-      "products": [
-        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
-        "model:motherboard:apex-maximus-rog-z890-atx",
-        "model:motherboard:ax-eagle-z790-atx"
       ]
     },
     {
@@ -3389,6 +3389,16 @@
         "model:motherboard:b850-gaming-pro-wifi6e",
         "model:motherboard:b850m-gaming-wifi6e-microatx",
         "model:motherboard:b850m-p-pro-wifi-microatx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תדר כניסה",
+      "count": 3,
+      "products": [
+        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:a750bn-iii-mag-pcie5-750w"
       ]
     },
     {
@@ -5582,6 +5592,15 @@
     },
     {
       "category": "motherboard",
+      "label": "כרטיס מסך משולב",
+      "count": 2,
+      "products": [
+        "model:motherboard:b660-ds3h-atx",
+        "model:motherboard:b760-ds3h-atx-2"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "13/14h Gen Intel",
       "count": 2,
       "products": [
@@ -5744,11 +5763,20 @@
     },
     {
       "category": "psu",
-      "label": "תדר כניסה",
+      "label": "מתח כניסה",
       "count": 2,
       "products": [
         "model:psu:1-atx3-gsk750-750w-full",
-        "model:psu:a750bn-iii-mag-pcie5-750w"
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "זרם כניסה",
+      "count": 2,
+      "products": [
+        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
       ]
     },
     {
@@ -9450,10 +9478,10 @@
     },
     {
       "category": "motherboard",
-      "label": "כרטיס מסך משולב",
+      "label": "USB3.2 Ports",
       "count": 1,
       "products": [
-        "model:motherboard:b760-ds3h-atx-2"
+        "model:motherboard:b660-ds3h-atx"
       ]
     },
     {
@@ -10026,22 +10054,6 @@
     },
     {
       "category": "psu",
-      "label": "מתח כניסה",
-      "count": 1,
-      "products": [
-        "model:psu:1-atx3-gsk750-750w-full"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "זרם כניסה",
-      "count": 1,
-      "products": [
-        "model:psu:1-atx3-gsk750-750w-full"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "Power Good Signal",
       "count": 1,
       "products": [
@@ -10110,6 +10122,150 @@
       "count": 1,
       "products": [
         "model:psu:600-e1-helios-pro-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מבנה הכבלים",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מידות (אורך × רוחב × גובה)",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תיקון מקדם ההספק",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "יעילות בעומס טיפוסי",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מחבר ללוח האם",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "אורך כבל לוח האם",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "כבלי המעבד",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "כבלי PCIe",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "אורך כבל 12V-2x6",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "כבלי SATA",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "כבל לציוד היקפי",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "זמן אות Power Good",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "זמן החזקה בעומס מלא",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "טמפרטורת הפעלה",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "זמן ממוצע בין תקלות",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מנגנוני הגנה",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "עמידה בדרישות אנרגיה",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "תקינה",
+      "count": 1,
+      "products": [
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
       ]
     },
     {
