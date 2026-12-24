@@ -703,7 +703,7 @@
         "listing_key": "1pc:175129",
         "vendor_sku": "CW-9061023-WW",
         "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN 360 RX LCD AIO",
-        "price": 1053
+        "price": 1002
       },
       {
         "listing_key": "1pc:222411",
@@ -1089,28 +1089,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:psu:fully-modular-rm1000x-shift-1000w-full-black",
-    "category": "psu",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:212368",
-        "vendor_sku": "CP-9020300-EU",
-        "title": "ספק כוח Corsair RM1000x SHIFT 1000W 80+ Gold מודולרי מלא",
-        "price": 754
-      },
-      {
-        "listing_key": "1pc:215463",
-        "vendor_sku": "215463",
-        "title": "ספק כוח Corsair RM1000x Shift 80 PLUS Gold Fully Modular ATX בצבע שחור",
-        "price": 963,
-        "alias_of": "1pc:212368"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:psu:fully-modular-rm850x-shift-850w-full-black",
     "category": "psu",
     "vendor": "1pc",
@@ -1170,7 +1148,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3182,
+        "price": 3188,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1192,7 +1170,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2702,
+        "price": 2708,
         "alias_of": "1pc:216274"
       }
     ]
@@ -2088,29 +2066,6 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:0-10232-2-761345-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:222857",
-        "vendor": "1pc",
-        "vendor_sku": "0-761345-10232-2",
-        "title": "מארז מחשב ANTEC 0-761345-10232-2",
-        "price": 227
-      },
-      {
-        "listing_key": "yahav:11322",
-        "vendor": "yahav",
-        "vendor_sku": "0-761345-10232-2",
-        "title": "מארז חברת Antec דגם מארז Antec VX310 Mid Tower Gaming Case 4X120MM ARGB FANS צבע שחור",
-        "price": 220
-      }
-    ],
-    "model_code": "0-10232-2-761345"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
     "product_id": "model:case:0-3-761345-81046-description-nx420-product-short-black",
     "vendor": "",
     "offers": [
@@ -2296,13 +2251,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:215503",
-        "vendor": "1pc",
-        "vendor_sku": "FD-C-POA2A-03",
-        "title": "מארז מחשב Fractal Design Pop 2 Air TG RGB בצבע שחור",
-        "price": 541
-      },
-      {
         "listing_key": "tms:FD-C-POA2A-03",
         "vendor": "tms",
         "vendor_sku": "FD-C-POA2A-03",
@@ -2311,9 +2259,7 @@
       }
     ],
     "model_code": "2-air-pop-tg",
-    "manufacturer_pn": [
-      "FDCPOA2A03"
-    ]
+    "manufacturer_pn": []
   },
   {
     "kind": "variant_conflict",
@@ -6345,6 +6291,29 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
+    "product_id": "model:cpu:285",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:197601",
+        "vendor": "1pc",
+        "vendor_sku": "C285B",
+        "title": "מעבד Intel® Core™ Ultra 9 285 דור 15 תושבת 1851 BOX",
+        "price": 2712
+      },
+      {
+        "listing_key": "tms:C285B",
+        "vendor": "tms",
+        "vendor_sku": "C285B",
+        "title": "Intel Core Ultra 9 285 / 1851 Box",
+        "price": 2622
+      }
+    ],
+    "model_code": "285"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
     "product_id": "model:cpu:285-tray",
     "vendor": "",
     "offers": [
@@ -6422,7 +6391,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000457",
         "title": "מעבד AMD Ryzen 5 5500 AM4 Tray צבע שחור",
-        "price": 471
+        "price": 482
       },
       {
         "listing_key": "yahav:6645",
@@ -6475,7 +6444,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000927",
         "title": "מעבד AMD Ryzen 5 5600 AM4 Tray",
-        "price": 468
+        "price": 610
       },
       {
         "listing_key": "yahav:9797",
@@ -8462,16 +8431,9 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:eagle-wifi7-z890",
+    "product_id": "model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:172007",
-        "vendor": "1pc",
-        "vendor_sku": "GZ890EAGLEWIFI7",
-        "title": "לוח אם Gigabyte Z890 EAGLE WiFi7",
-        "price": 1252
-      },
       {
         "listing_key": "tms:GZ890EAGLEWIFI7",
         "vendor": "tms",
@@ -9424,7 +9386,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1020
+        "price": 1014
       },
       {
         "listing_key": "tms:49353",
@@ -9473,7 +9435,7 @@
         "vendor": "1pc",
         "vendor_sku": "CT4000T705SSD5",
         "title": "כונן SSD Crucial T705 4TB PCIe Gen5 NVMe M.2 עם גוף קירור",
-        "price": 2466
+        "price": 3105
       },
       {
         "listing_key": "tms:CT4000T705SSD5",
@@ -10048,7 +10010,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000000927",
         "title": "מעבד AMD Ryzen 5 5600 AM4 Tray",
-        "price": 468
+        "price": 610
       },
       {
         "listing_key": "yahav:9797",
@@ -10472,6 +10434,37 @@
       }
     ],
     "model_code": "270kplus",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:285-tray",
+    "vendor": "1pc",
+    "offers": [
+      {
+        "listing_key": "1pc:189659",
+        "vendor": "1pc",
+        "vendor_sku": "C285T",
+        "title": "מעבד Intel Core Ultra 9 285 1851 Tray",
+        "price": 2712
+      },
+      {
+        "listing_key": "1pc:197601",
+        "vendor": "1pc",
+        "vendor_sku": "C285B",
+        "title": "מעבד Intel® Core™ Ultra 9 285 דור 15 תושבת 1851 BOX",
+        "price": 2712
+      }
+    ],
+    "model_code": "285",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -12884,32 +12877,6 @@
   {
     "kind": "variant_conflict",
     "category": "aio",
-    "product_id": "model:aio:360-aorus-aoruswii360-cooler-gp-gp-ii-liquid-waterforce-360mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:159356",
-        "vendor": "1pc",
-        "vendor_sku": "GP-AORUSWII360",
-        "title": "מערכת קירור נוזלית Gigabyte GP-AORUS WATERFORCE II 360 Liquid Cooler GP-AORUSWII360",
-        "price": 578
-      },
-      {
-        "listing_key": "tms:GP-AORUSWII360",
-        "vendor": "tms",
-        "vendor_sku": "GP-AORUSWII360",
-        "title": "Gigabyte GP-AORUS WATERFORCE II 360 Liquid Cooler",
-        "price": 552
-      }
-    ],
-    "model_code": "360-aorus-aoruswii360-cooler-gp-gp-ii-liquid-waterforce",
-    "manufacturer_pn": [
-      "GPAORUSWII360"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
     "product_id": "model:aio:360-aorus-aoruswii360i-cooler-gp-gp-ice-ii-liquid-waterforce-360mm",
     "vendor": "",
     "offers": [
@@ -12931,6 +12898,25 @@
     "model_code": "360-aorus-aoruswii360i-cooler-gp-gp-ice-ii-liquid-waterforce",
     "manufacturer_pn": [
       "GPAORUSWII360I"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
+    "product_id": "model:aio:360-aorus-cooler-gp-ii-liquid-waterforce-360mm",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:GP-AORUSWII360",
+        "vendor": "tms",
+        "vendor_sku": "GP-AORUSWII360",
+        "title": "Gigabyte GP-AORUS WATERFORCE II 360 Liquid Cooler",
+        "price": 552
+      }
+    ],
+    "model_code": "360-aorus-cooler-gp-ii-liquid-waterforce",
+    "manufacturer_pn": [
+      "GPAORUSWII360"
     ]
   },
   {
@@ -13043,13 +13029,6 @@
     "product_id": "model:aio:360-nautilus-rs-360mm-black",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:179082",
-        "vendor": "1pc",
-        "vendor_sku": "CW-9060089-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS 360mm",
-        "price": 518
-      },
       {
         "listing_key": "ivory:149485",
         "vendor": "ivory",
