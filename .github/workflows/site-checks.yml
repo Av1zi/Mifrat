@@ -25,6 +25,7 @@ on:
       - 'scripts/clean_qa_dismissals.py'
       - 'scripts/test_*.py'
       - 'scripts/run_checks.py'
+      - 'scripts/ledger_budgets.py'
       - 'scripts/scrape_window.py'
       - 'scraper/night.py'
       - 'scraper/eilat.py'

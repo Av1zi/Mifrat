@@ -556,4 +556,103 @@ describe("admin publish checks ledger reasons", () => {
     expect(markup).toContain("preview only with owner approval before any archive");
     expect(markup).not.toContain("No action is required while the count stays within budget");
   });
+
+  it("shows invalid counts as unverified and invalid budgets as dashes", () => {
+    const markup = checksPanel(
+      checksReport([
+        {
+          reason: "Negative count ledger",
+          count: -2,
+          budget: 10,
+          previous_count: 0,
+          trend: "new",
+          since: "2026-11-19T06:00:00Z",
+          nights: 1,
+        },
+        {
+          reason: "Fractional count ledger",
+          count: 1.25,
+          budget: 10,
+          previous_count: 0,
+          trend: "new",
+          since: "2026-11-19T06:00:00Z",
+          nights: 1,
+        },
+        {
+          reason: "Negative budget ledger",
+          count: 2,
+          budget: -7,
+          previous_count: 0,
+          trend: "new",
+          since: "2026-11-19T06:00:00Z",
+          nights: 1,
+        },
+        {
+          reason: "Fractional budget ledger",
+          count: 2,
+          budget: 4.25,
+          previous_count: 0,
+          trend: "new",
+          since: "2026-11-19T06:00:00Z",
+          nights: 1,
+        },
+      ])
+    ).value;
+    expect(markup.match(/10 \(unverified\)/g) ?? []).toHaveLength(2);
+    expect(markup).not.toContain("10 (within)");
+    expect(markup).not.toContain("-7");
+    expect(markup).not.toContain("4.25");
+    expect(markup).toContain("–");
+    expect(markup).not.toContain("– (");
+  });
+
+  it("shows each ledger budget after Previous with exact excess, equality and fallbacks", () => {
+    const reasons = [
+      {
+        reason: "Over-budget ledger",
+        count: 15,
+        previous_count: 12,
+        budget: 10,
+        trend: "changed",
+        since: "2026-11-17T06:00:00Z",
+        nights: 2,
+      },
+      {
+        reason: "Within-budget ledger",
+        count: 10,
+        previous_count: 8,
+        budget: 10,
+        trend: "changed",
+        since: "2026-11-17T06:00:00Z",
+        nights: 2,
+      },
+      {
+        reason: "Unverified-budget ledger",
+        count: null,
+        previous_count: 2,
+        budget: 10,
+        trend: "unverified",
+        since: "2026-11-18T06:00:00Z",
+        nights: 1,
+      },
+      {
+        reason: "Missing-budget ledger",
+        count: 15,
+        previous_count: 12,
+        trend: "changed",
+        since: "2026-11-17T06:00:00Z",
+        nights: 2,
+      },
+    ] as (NonNullable<OpsChecks["checks"][number]["reasons"]>[number] & { budget?: number })[];
+    const markup = checksPanel(checksReport(reasons)).value;
+    const rowFor = (reason: string) =>
+      markup.split("<tr").find((row) => row.includes(reason)) ?? "";
+    expect(markup).toContain("Previous");
+    expect(markup).toContain("Budget");
+    expect(markup.indexOf("Previous")).toBeLessThan(markup.indexOf("Budget"));
+    expect(rowFor("Over-budget ledger")).toContain("10 (5 over)");
+    expect(rowFor("Within-budget ledger")).toContain("10 (within)");
+    expect(rowFor("Unverified-budget ledger")).toContain("10 (unverified)");
+    expect(rowFor("Missing-budget ledger")).toContain("–");
+  });
 });
