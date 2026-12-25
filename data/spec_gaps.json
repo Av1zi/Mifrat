@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:20:21.726257+00:00",
+  "generated_at": "2026-12-25T01:31:48.403234+00:00",
   "gaps": [
     {
       "category": "case",
@@ -162,16 +162,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "תכונות נוספות",
-      "count": 19,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:5800x"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "כרטיס גרפי",
       "count": 19,
@@ -179,6 +169,16 @@
         "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
         "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
         "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "תכונות נוספות",
+      "count": 18,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "model:cpu:5800x"
       ]
     },
     {

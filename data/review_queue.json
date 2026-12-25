@@ -2926,7 +2926,7 @@
         "vendor": "ivory",
         "vendor_sku": "BGW43",
         "title": "מארז מחשב Be Quiet! Pure Base 500FX בצבע שחור כולל חלון צד",
-        "price": 670
+        "price": 599
       },
       {
         "listing_key": "tms:BGW43",
@@ -2963,7 +2963,7 @@
         "vendor": "ivory",
         "vendor_sku": "BGW77",
         "title": "מארז מחשב Be Quiet! PURE BASE 501 DX White – תאורת ARGB – צבע לבן – כולל חלון צד",
-        "price": 590
+        "price": 520
       },
       {
         "listing_key": "tms:BGW77",
@@ -3030,7 +3030,7 @@
         "vendor": "ivory",
         "vendor_sku": "BGW79",
         "title": "מארז מחשב Be Quiet! PURE BASE 501 LX White – תאורת ARGB – צבע לבן – כולל חלון צד",
-        "price": 580
+        "price": 570
       },
       {
         "listing_key": "tms:BGW79",
@@ -3127,7 +3127,7 @@
         "vendor": "ivory",
         "vendor_sku": "BGW66",
         "title": "מארז מחשב Be Quiet! LIGHT BASE 600 DX בצבע לבן עם תאורת RGB",
-        "price": 620
+        "price": 608
       },
       {
         "listing_key": "tms:BGW66",
@@ -3314,7 +3314,7 @@
         "vendor": "ivory",
         "vendor_sku": "BGW69",
         "title": "מארז מחשב Be Quiet! LIGHT BASE 900 DX בצבע שחור עם תאורת RGB",
-        "price": 719
+        "price": 694
       },
       {
         "listing_key": "tms:BGW69",
@@ -4016,7 +4016,7 @@
         "vendor": "ivory",
         "vendor_sku": "CC-H52FW-01",
         "title": "מארז מחשב NZXT H5 Flow בצבע לבן",
-        "price": 460
+        "price": 355
       }
     ],
     "model_code": "flow-h5",
@@ -9769,7 +9769,7 @@
         "vendor": "ivory",
         "vendor_sku": "O11DMIV2W",
         "title": "מארז מחשב ליאן לי Lian Li O11 DYNAMIC MINI V2 – צבע לבן",
-        "price": 430
+        "price": 410
       },
       {
         "listing_key": "tms:O11DMIV2W",
@@ -10583,37 +10583,6 @@
       }
     ],
     "model_code": "12700f",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14100-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:85503",
-        "vendor": "ivory",
-        "vendor_sku": "I3-14100",
-        "title": "מעבד Intel Core i3-14100 up to 4.70GHz 12MB Cache Raptor Lake Tray",
-        "price": 550
-      },
-      {
-        "listing_key": "ivory:85506",
-        "vendor": "ivory",
-        "vendor_sku": "I3-14100B",
-        "title": "מעבד Intel Core i3-14100 up to 4.70GHz 12MB Cache Raptor Lake Box",
-        "price": 585
-      }
-    ],
-    "model_code": "14100",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,

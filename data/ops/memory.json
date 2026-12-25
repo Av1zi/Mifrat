@@ -446,7 +446,7 @@
 "1pc:156765":"model:motherboard:b650m-d3hp-microatx",
 "1pc:156993":"model:storage:mp600-pro-s-series-xt-4000gb-m2pcie-m2",
 "1pc:156995":"model:case_fan:3-bl105-pure-pwm-wings-120mm-black",
-"1pc:156996":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
+"1pc:156996":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
 "1pc:157138":"model:motherboard:b760m-bomber-wifi-microatx",
 "1pc:157266":"model:psu:120-sama-500w",
 "1pc:157270":"model:cpu:14700f-tray",
@@ -3059,7 +3059,7 @@
 "ivory:126585":"model:aio:360-nautilus-rs-360mm-black-rgb",
 "ivory:126588":"model:aio:240-nautilus-rs-240mm-white",
 "ivory:126591":"model:aio:360-nautilus-rs-360mm-white",
-"ivory:127155":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
+"ivory:127155":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
 "ivory:127161":"model:case_fan:3-pure-wings-120mm-1-white",
 "ivory:127209":"mpn:memory:ff3d532g6000hc38adc01",
 "ivory:127212":"mpn:memory:ff4d532g6000hc38adc01",
@@ -5475,7 +5475,7 @@
 "plonter:BK024":"mpn:cooler_air:bk024",
 "plonter:BK030":"mpn:cooler_air:bk030",
 "plonter:BK036":"mpn:cooler_air:bk036",
-"plonter:BK037":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
+"plonter:BK037":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
 "plonter:BK039":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "plonter:BK040":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
 "plonter:BK041":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
@@ -7902,7 +7902,7 @@
 "tms:BK021":"model:cooler_air:4-bk021-dark-rock-160mm-135mm-black",
 "tms:BK034":"model:cooler_air:lp-pure-rock-45mm-92mm",
 "tms:BK036":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
-"tms:BK037":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
+"tms:BK037":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
 "tms:BK039":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "tms:BK040":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
 "tms:BK041":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
@@ -10879,7 +10879,7 @@
 "yahav:9602":"model:case_fan:3-light-pwm-wings-140mm-3-rgb-black",
 "yahav:9603":"mpn:cooler_air:assassinx120refinedseargb",
 "yahav:9610":"model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35",
-"yahav:9616":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
+"yahav:9616":"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black",
 "yahav:9618":"model:cpu:8500g-tray-ryzen5",
 "yahav:9620":"model:cpu:8600g-tray",
 "yahav:9621":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
@@ -18237,6 +18237,10 @@
 "Noctua NH-D15 Chromax Black 140MMX2",
 "cooler_air"
 ],
+"model:cooler_air:168mm-1x120mm-1x135mm-2-2000pm-280w-bk037-dark-elite-fans-height-rgb-rock-tdp-165mm-135mm-black":[
+"be quiet! Dark Rock Elite BK037 2 280W ARGB",
+"cooler_air"
+],
 "model:cooler_air:16pr-212-212tr-hyper-led-r1-rr-turbo-170mm-120mm-red":[
 "CoolerMaster Hyper 212 LED Turbo Red Cooler",
 "cooler_air"
@@ -18831,10 +18835,6 @@
 ],
 "model:cooler_air:bk-cooler-cpu-lcd-p70-160mm-120mm-black":[
 "Coolleo P70 BK",
-"cooler_air"
-],
-"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black":[
-"be quiet! Dark Rock Elite BK037 2 280W ARGB",
 "cooler_air"
 ],
 "model:cooler_air:black-ca40-157mm-120mm-blacksilver":[
@@ -20114,7 +20114,7 @@
 "gpu"
 ],
 "model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb":[
-"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE (ZT-B50610Q-10M)",
+"ZOTAC Twin Edge GeForce RTX 5060 Ti 8GB TWIN EDGE",
 "gpu"
 ],
 "model:gpu:10p-b50710j3-zt-16gb":[
@@ -23010,7 +23010,7 @@
 "memory"
 ],
 "model:memory:32gb-6000mhz-cl38-ddr5-delta-force-rgb-t-32gb-6000mhz-cl38-rgb-white":[
-"TeamGroup T-Force Delta RGB DDR5 32GB (1x32GB) 6000MHz CL38 (FF4D532G6000HC38A01)",
+"TeamGroup T-Force Delta RGB DDR5 32GB (1x32GB) 6000MHz CL38",
 "memory"
 ],
 "model:memory:32gb-ct32g56c46s5-ct32g56c46s5-ddr5-dimm-sk-so-32gb-x1-5600mhz-sodimm":[
