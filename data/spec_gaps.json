@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T22:31:02.545894+00:00",
+  "generated_at": "2026-12-25T23:28:21.657730+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 99,
+      "count": 98,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
@@ -32,6 +32,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 50,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "נפח זיכרון",
       "count": 50,
@@ -39,16 +49,6 @@
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b850m-prime-wifi-microatx",
         "model:motherboard:a-csm-h810m-prime-microatx"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 49,
-      "products": [
-        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
       ]
     },
     {
@@ -152,23 +152,23 @@
       ]
     },
     {
-      "category": "motherboard",
-      "label": "חריצים פנויים",
-      "count": 20,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "כרטיס גרפי",
-      "count": 19,
+      "count": 20,
       "products": [
         "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
         "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
         "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חריצים פנויים",
+      "count": 19,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
       ]
     },
     {
@@ -182,13 +182,13 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "ממשק",
+      "category": "gpu",
+      "label": "סוג האחסון",
       "count": 18,
       "products": [
-        "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
-        "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
-        "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-rgb-black-dimm"
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
       ]
     },
     {
@@ -202,16 +202,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "סוג האחסון",
-      "count": 17,
-      "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
-      ]
-    },
-    {
       "category": "memory",
       "label": "יבואן",
       "count": 17,
@@ -219,6 +209,16 @@
         "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
         "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black",
         "model:memory:2x16g-32g-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "ממשק",
+      "count": 17,
+      "products": [
+        "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
+        "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
+        "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-rgb-black-dimm"
       ]
     },
     {
@@ -289,16 +289,6 @@
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "D-SUB",
-      "count": 16,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
       ]
     },
     {
@@ -393,12 +383,12 @@
     },
     {
       "category": "motherboard",
-      "label": "DISPLAY PORT",
+      "label": "D-SUB",
       "count": 15,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx"
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
     {
@@ -453,12 +443,12 @@
     },
     {
       "category": "motherboard",
-      "label": "PCIe 5.0 x16",
+      "label": "DISPLAY PORT",
       "count": 14,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx"
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
       ]
     },
     {
@@ -552,66 +542,6 @@
       ]
     },
     {
-      "category": "cooler_air",
-      "label": "גודל מאורר",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מק\"ט יצרן",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מספר מאוררים",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תאימות למעבדי AMD",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "גובה Clearance במ\"מ",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "TDP בW",
-      "count": 13,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
       "category": "gpu",
       "label": "צריכת חשמל",
       "count": 13,
@@ -658,6 +588,16 @@
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 5.0 x16",
+      "count": 13,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
       ]
     },
@@ -722,6 +662,66 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "גודל מאורר",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מק\"ט יצרן",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "מספר מאוררים",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תאימות למעבדי AMD",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "גובה Clearance במ\"מ",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "TDP בW",
+      "count": 12,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "סוג זכרון",
       "count": 12,
@@ -729,6 +729,16 @@
         "model:cpu:14900ks-tray",
         "model:cpu:245k-tray",
         "model:cpu:245kf-tray"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 12,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -762,26 +772,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "פרופילי ביצועים",
-      "count": 12,
-      "products": [
-        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
-        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
-        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מק\"ט בינ\"ל",
-      "count": 12,
-      "products": [
-        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-black-sodimm",
-        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-sodimm",
-        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-sodimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "HDMI",
       "count": 12,
@@ -793,51 +783,11 @@
     },
     {
       "category": "motherboard",
-      "label": "HDMI 2.1",
-      "count": 12,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "PCIe 4.0 x16",
-      "count": 12,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "PCIe 3.0 x1",
       "count": 12,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
-        "model:motherboard:b760m-bomber-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "wifi + BT",
-      "count": 12,
-      "products": [
-        "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "קדמי ואחורי",
-      "count": 12,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx"
       ]
     },
@@ -902,16 +852,6 @@
       ]
     },
     {
-      "category": "cooler_air",
-      "label": "תאימות למעבדי INTEL",
-      "count": 11,
-      "products": [
-        "model:cooler_air:0761345400817-f400-black",
-        "model:cooler_air:0761345400824-f400-white",
-        "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "יכולות AI",
       "count": 11,
@@ -919,16 +859,6 @@
         "model:cpu:225",
         "model:cpu:225-tray",
         "model:cpu:225f-tray"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 11,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
-        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -1022,13 +952,63 @@
       ]
     },
     {
+      "category": "memory",
+      "label": "פרופילי ביצועים",
+      "count": 11,
+      "products": [
+        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
+        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
+        "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מק\"ט בינ\"ל",
+      "count": 11,
+      "products": [
+        "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-black-sodimm",
+        "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-sodimm",
+        "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-sodimm"
+      ]
+    },
+    {
       "category": "motherboard",
-      "label": "TPM-HEADER",
+      "label": "HDMI 2.1",
       "count": 11,
       "products": [
         "model:motherboard:a-b760m-pro-wifi-microatx",
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-core-h810m-pro-ultra-microatx"
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "PCIe 4.0 x16",
+      "count": 11,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "wifi + BT",
+      "count": 11,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "קדמי ואחורי",
+      "count": 11,
+      "products": [
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx",
+        "model:motherboard:b760m-e-pro-microatx"
       ]
     },
     {
@@ -1072,6 +1052,16 @@
       ]
     },
     {
+      "category": "cooler_air",
+      "label": "תאימות למעבדי INTEL",
+      "count": 10,
+      "products": [
+        "model:cooler_air:0761345400817-f400-black",
+        "model:cooler_air:0761345400824-f400-white",
+        "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
       "category": "gpu",
       "label": "יבואן",
       "count": 10,
@@ -1099,6 +1089,16 @@
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
         "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
         "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מפרט",
+      "count": 10,
+      "products": [
+        "model:memory:0-2-2x8gb-3200-cl16-rs-vengeance-xmp-16gb-x2-3200mhz-cl16-rgb-black",
+        "model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
+        "model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black"
       ]
     },
     {
@@ -1153,6 +1153,16 @@
     },
     {
       "category": "motherboard",
+      "label": "TPM-HEADER",
+      "count": 10,
+      "products": [
+        "model:motherboard:a-b760m-pro-wifi-microatx",
+        "model:motherboard:b-core-h810m-pro-ultra-microatx",
+        "model:motherboard:b760m-bomber-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
       "label": "HD 7.1",
       "count": 10,
       "products": [
@@ -1203,32 +1213,12 @@
     },
     {
       "category": "memory",
-      "label": "מפרט",
-      "count": 9,
-      "products": [
-        "model:memory:0-2-2x8gb-3200-cl16-rs-vengeance-xmp-16gb-x2-3200mhz-cl16-rgb-black",
-        "model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
-        "model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "עומק",
       "count": 9,
       "products": [
         "model:memory:2-60a300g-kd5agua80-32gb-cl30",
         "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
         "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "חיבור USB קדמי",
-      "count": 9,
-      "products": [
-        "model:motherboard:a-b760m-d4-prime-wifi-microatx",
-        "model:motherboard:apex-maximus-rog-z890-atx",
-        "model:motherboard:ax-eagle-z790-atx"
       ]
     },
     {
@@ -1289,16 +1279,6 @@
         "model:case:0-0-10236-761345",
         "model:case:3200d-argb-rs-white",
         "model:case:801"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "השהיית CAS",
-      "count": 8,
-      "products": [
-        "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm",
-        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
-        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white"
       ]
     },
     {
@@ -1583,6 +1563,16 @@
     },
     {
       "category": "memory",
+      "label": "השהיית CAS",
+      "count": 7,
+      "products": [
+        "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm",
+        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
+        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "מתח פעולה",
       "count": 7,
       "products": [
@@ -1639,6 +1629,16 @@
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b850m-e-evo-pro-microatx",
         "model:motherboard:b850m-gaming-wifi-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "חיבור USB קדמי",
+      "count": 7,
+      "products": [
+        "model:motherboard:apex-maximus-rog-z890-atx",
+        "model:motherboard:ax-eagle-z790-atx",
+        "model:motherboard:b550-f-gaming-ii-rog-strix-wifi-atx"
       ]
     },
     {
@@ -1933,16 +1933,6 @@
     },
     {
       "category": "memory",
-      "label": "קצב נתונים שנבדק",
-      "count": 5,
-      "products": [
-        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
-        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
-        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
-      ]
-    },
-    {
-      "category": "memory",
       "label": "סוג קירור",
       "count": 5,
       "products": [
@@ -2029,16 +2019,6 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx",
         "model:motherboard:b760m-e-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "Micro-ATX",
-      "count": 5,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx",
-        "model:motherboard:b760m-gaming-wifi-microatx"
       ]
     },
     {
@@ -2333,32 +2313,12 @@
     },
     {
       "category": "memory",
-      "label": "מפרט סוג האחריות",
-      "count": 4,
-      "products": [
-        "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm",
-        "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-dimm",
-        "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מבנה מודול",
+      "label": "קצב נתונים שנבדק",
       "count": 4,
       "products": [
         "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
         "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
-        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מתח שנבדק",
-      "count": 4,
-      "products": [
-        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
-        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
-        "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm"
+        "model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-x1-white"
       ]
     },
     {
@@ -2539,6 +2499,16 @@
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-h810m-pro-wifi6e-microatx",
         "model:motherboard:b860m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "Micro-ATX",
+      "count": 4,
+      "products": [
+        "model:motherboard:b-b650m-pro-microatx",
+        "model:motherboard:b760m-gaming-wifi-microatx",
+        "model:motherboard:b860m-p-pro-wifi6e-microatx"
       ]
     },
     {
@@ -3059,6 +3029,36 @@
         "model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
         "model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black",
         "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מפרט סוג האחריות",
+      "count": 3,
+      "products": [
+        "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm",
+        "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-dimm",
+        "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מבנה מודול",
+      "count": 3,
+      "products": [
+        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
+        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
+        "model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-x1-white"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מתח שנבדק",
+      "count": 3,
+      "products": [
+        "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey",
+        "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white",
+        "model:memory:cmk16gx5m1d5600z40w-vengeance-16gb-x1-white"
       ]
     },
     {
@@ -4817,15 +4817,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "מתח VDD",
-      "count": 2,
-      "products": [
-        "model:memory:adds1600w8g11-dimm-s-so-8gb-x1-1600mhz-sodimm",
-        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "PCI-E x8",
       "count": 2,
@@ -5277,15 +5268,6 @@
     },
     {
       "category": "motherboard",
-      "label": "מעבדי AMD Ryzen™",
-      "count": 2,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx",
-        "model:motherboard:b-b650m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "תקן ה-Wi-Fi המתקדם ביותר",
       "count": 2,
       "products": [
@@ -5588,15 +5570,6 @@
       "products": [
         "model:motherboard:b650-e-gaming-tuf-wifi-atx",
         "model:motherboard:h610m-k-lga1700-microatx-prime-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "כרטיס מסך משולב",
-      "count": 2,
-      "products": [
-        "model:motherboard:b660-ds3h-atx",
-        "model:motherboard:b760-ds3h-atx-2"
       ]
     },
     {
@@ -8014,6 +7987,14 @@
     },
     {
       "category": "memory",
+      "label": "Spec / Specifications / גודל זיכרון (RAM)",
+      "count": 1,
+      "products": [
+        "model:memory:2x16gb-6000-cl38-vengeance-32gb-x2-6000mhz-cl38-rgb"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "כרטיס גרפי",
       "count": 1,
       "products": [
@@ -8255,6 +8236,14 @@
     {
       "category": "memory",
       "label": "תקן",
+      "count": 1,
+      "products": [
+        "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "מתח VDD",
       "count": 1,
       "products": [
         "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm"
@@ -8854,22 +8843,6 @@
     },
     {
       "category": "motherboard",
-      "label": "AMD A520",
-      "count": 1,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "AM4",
-      "count": 1,
-      "products": [
-        "model:motherboard:a520m-pro-s-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מספר יציאות VGA (D-Sub)",
       "count": 1,
       "products": [
@@ -8946,6 +8919,14 @@
       "count": 1,
       "products": [
         "model:motherboard:ax-d-z790-atx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מעבדי AMD Ryzen™",
+      "count": 1,
+      "products": [
+        "model:motherboard:b-b650m-pro-microatx"
       ]
     },
     {
@@ -9478,10 +9459,10 @@
     },
     {
       "category": "motherboard",
-      "label": "USB3.2 Ports",
+      "label": "כרטיס מסך משולב",
       "count": 1,
       "products": [
-        "model:motherboard:b660-ds3h-atx"
+        "model:motherboard:b760-ds3h-atx-2"
       ]
     },
     {

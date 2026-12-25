@@ -180,6 +180,7 @@
 "1pc:125842":"model:cooler_air:400-frigusair-160mm-120mm-black",
 "1pc:126890":"model:motherboard:aorus-ax-elite-z790-atx",
 "1pc:126898":"manual:cpu:1pc-126898-tms-c13700kt",
+"1pc:126901":"model:cpu:13900k",
 "1pc:126902":"model:cpu:13900k-tray",
 "1pc:126955":"model:motherboard:p-prime-wifi-x670-atx",
 "1pc:126958":"model:motherboard:prime-pro-wifi-x670e-atx",
@@ -459,6 +460,7 @@
 "1pc:157672":"model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm",
 "1pc:157880":"model:storage:elite-gen4x4-mp600-1000gb-nvme-m22280",
 "1pc:157890":"model:gpu:256bit-580-rx-v4-8gb",
+"1pc:157893":"model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx",
 "1pc:157898":"model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx",
 "1pc:157899":"model:case_fan:120-3-neon-pwm-120mm-rgb-black",
 "1pc:157900":"model:case_fan:120-neon-pwm-120mm-rgb-black",
@@ -521,7 +523,7 @@
 "1pc:161185":"model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
 "1pc:161257":"model:psu:a850gl-mag-pcie5-white-850w-black",
 "1pc:161258":"model:psu:a750bn-mag-pcie5-750w",
-"1pc:161856":"model:memory:rgb-vengeance-64gb-x2-6400mhz-cl32-rgb-black",
+"1pc:161856":"model:memory:0-2x32gb-3-6400-cl32-vengeance-xmp-64gb-x2-6400mhz-cl32-rgb-black",
 "1pc:161860":"model:memory:rgb-vengeance-64gb-x2-6600mhz-cl32-rgb-black",
 "1pc:161862":"model:memory:0-2x24gb-3-48gb-8000-cl38-ddr5-dominator-rgb-titanium-xmp-48gb-x2-8000mhz-cl38-rgb-black",
 "1pc:161864":"model:memory:2x24gb-8200-cl40-vengeance-48gb-x2-8200mhz-cl40-rgb-black",
@@ -592,6 +594,7 @@
 "1pc:164629":"model:case:4x120mm-argb-argb-c3-constellation-fans-included-mid-series-tower-black",
 "1pc:164630":"model:case:511z-fara-black",
 "1pc:164633":"model:case:16-sg16b-sst-sugo-black",
+"1pc:164635":"model:cpu:14900ks",
 "1pc:164643":"model:case:cx200m-black",
 "1pc:164644":"model:case:ax83-ax83rgbelite-elite-black",
 "1pc:164657":"model:cpu:5800x3d-2",
@@ -697,6 +700,7 @@
 "1pc:171360":"model:aio:360-chione-e4-wh-360mm-white",
 "1pc:171361":"model:aio:360-chione-e4-360mm",
 "1pc:171364":"model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-black",
+"1pc:171376":"model:memory:3rd-cl46-d516g5600sa3rd-samsung-16gb-5600mhz-cl46",
 "1pc:171377":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46",
 "1pc:171382":"model:gpu:3050-6gb-90yv0k60-dual-geforce-m0na00-oc-rtx-6gb",
 "1pc:171389":"model:motherboard:eagle-wifi7-x870-atx",
@@ -769,7 +773,7 @@
 "1pc:172004":"model:motherboard:aorus-elite-ice-wifi7-z890m-microatx",
 "1pc:172005":"model:motherboard:aorus-ultra-z890i-miniitx",
 "1pc:172006":"model:motherboard:gaming-wifi7-x-z890",
-"1pc:172007":"model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx",
+"1pc:172007":"model:motherboard:eagle-wifi7-z890",
 "1pc:172009":"model:motherboard:aorus-ice-pro-z890",
 "1pc:172010":"model:motherboard:aorus-master-z890-atx",
 "1pc:172011":"model:motherboard:aorus-elite-ice-x-z890",
@@ -904,7 +908,7 @@
 "1pc:175540":"model:cpu:ryzen79800x3d-tray",
 "1pc:176052":"model:storage:990-evo-1000gb-pcie4-m22280",
 "1pc:176053":"model:storage:990-evo-2000gb-pcie4-m22280",
-"1pc:176054":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
+"1pc:176054":"model:storage:990-evo-4000gb-pcie4-m22280",
 "1pc:176071":"model:psu:atom-g850-850w-semi",
 "1pc:176415":"model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black",
 "1pc:176905":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
@@ -1624,7 +1628,7 @@
 "1pc:207728":"model:psu:1-5-ice-pg5-ud1000gm-v2-1000w",
 "1pc:207729":"model:psu:1-1-120mm-3-5-80-850w-aorus-atx-elite-full-ice-modular-p850w-pcie-platinum-plus-support-white-850w-full-white",
 "1pc:207734":"model:case:c102-c102g-gb-black",
-"1pc:207738":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
+"1pc:207738":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
 "1pc:207742":"model:cpu:ryzen78700f-tray",
 "1pc:207773":"model:motherboard:gaming-h-rog-strix-wifi-z890-atx",
 "1pc:207774":"model:motherboard:b850-btf-gaming-tuf-w-wifi-atx",
@@ -1825,7 +1829,7 @@
 "1pc:212415":"model:psu:1-1-3-5-850-core-gx-gx-v2-850w-full-black",
 "1pc:212416":"model:psu:1-1-3-5-850-core-gx-gx-v2-850w-white",
 "1pc:212417":"model:psu:1-1-3-5-750-focus-gx-gx-v4-750w-black",
-"1pc:212418":"model:psu:1-1-3-5-850-focus-gx-gx-v4-850w-black",
+"1pc:212418":"model:psu:1-3-850-focus-gx-v4-850w-black",
 "1pc:212419":"model:psu:1-1000-3-focus-gx-v4-1000w-full-black",
 "1pc:212420":"model:psu:1-1200-3-gx-vertex-1200w",
 "1pc:212421":"model:psu:1-1200-3-gx-vertex-1200w-white",
@@ -1897,7 +1901,7 @@
 "1pc:214267":"model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb",
 "1pc:214268":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
 "1pc:214270":"model:memory:0-2x8gb-3-6000-cl36-expo-vengeance-xmp-16gb-x2-6000mhz-cl36-rgb-grey",
-"1pc:214271":"mpn:memory:cmh32gx5m2b6000z38",
+"1pc:214271":"model:memory:2x16gb-6000-cl38-vengeance-32gb-x2-6000mhz-cl38-rgb",
 "1pc:214272":"model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white-2",
 "1pc:214326":"model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm",
 "1pc:214329":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
@@ -2044,8 +2048,8 @@
 "1pc:216263":"model:storage:enterprise-gold-wd-10000gb-sata-35",
 "1pc:216264":"model:storage:cache-n300-pro-18000gb-sata-35",
 "1pc:216267":"mpn:storage:hdwr51gxzsta",
-"1pc:216268":"model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35",
-"1pc:216270":"model:storage:x300-8000gb-sata-35",
+"1pc:216268":"model:storage:pro-x300-18000gb-sata-35",
+"1pc:216270":"model:storage:3-5-512mb-8tb-cache-iii-sata-8000gb-sata-35",
 "1pc:216272":"model:storage:purple-wd-8000gb-sata-35",
 "1pc:216273":"model:storage:purple-wd-18000gb-sata-35",
 "1pc:216274":"model:storage:purple-wd-10000gb-sata-35",
@@ -2457,7 +2461,7 @@
 "1pc:222803":"mpn:gpu:n710d32gl",
 "1pc:222804":"model:gpu:2xdp-2xhdmi-5050-8gb-gddr6-geforce-oc-rtx-windforce-8gb",
 "1pc:222805":"model:gpu:1xhdmi-3xdp-5060ti-8gb-gddr7-geforce-max-oc-rtx-windforce-8gb",
-"1pc:222806":"model:cooler_air:212-217pa-3dhp-hyper-may-r1-t2hp-120mm-black",
+"1pc:222806":"model:cooler_air:212-3dhp-hyper-tdp-120mm-black",
 "1pc:222807":"model:cooler_air:217pk-maz-r1-t2hp",
 "1pc:222808":"model:cooler_air:ag400-white",
 "1pc:222809":"model:cooler_air:ak500s-ak500s-digital-g-r-wh-whadmn",
@@ -2654,6 +2658,7 @@
 "1pc:223877":"model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280",
 "1pc:223878":"model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
 "1pc:223904":"model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+"1pc:223928":"model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -2941,7 +2946,7 @@
 "ivory:112805":"mpn:motherboard:x870eaorusmaster",
 "ivory:112835":"model:motherboard:mag-tomahawk-wifi-z890-atx",
 "ivory:112839":"model:memory:kvr56u46bd8-32-32gb-5600mhz-cl46-green-dimm",
-"ivory:112907":"model:psu:1-1-3-5-850-focus-gx-gx-v4-850w-black",
+"ivory:112907":"model:psu:1-3-850-focus-gx-v4-850w-black",
 "ivory:112909":"model:psu:1-1000-3-focus-gx-v4-1000w-full-black",
 "ivory:112965":"model:motherboard:h610m-k-prime-microatx",
 "ivory:113155":"mpn:case:cmt192w",
@@ -3009,7 +3014,7 @@
 "ivory:124416":"model:gpu:9070-amd-pulse-radeon-rx-16gb",
 "ivory:124659":"model:storage:990-evo-1000gb-pcie4-m22280",
 "ivory:124662":"model:storage:990-evo-2000gb-pcie4-m22280",
-"ivory:124665":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
+"ivory:124665":"model:storage:990-evo-4000gb-pcie4-m22280",
 "ivory:125028":"model:case:bw-cs-y60-black",
 "ivory:125031":"model:case:cs-ww-y60-white",
 "ivory:125040":"model:case:cs-ww-y40-white",
@@ -6532,7 +6537,7 @@
 "plonter:MAP-T6PS-218PA-R1":"model:cooler_air:218pa-argb-ma612-map-masterair-r1-stealth-t6ps-130mm-120mm",
 "plonter:MAP-T6PS-218PK-R1":"mpn:cooler_air:mapt6ps218pkr1",
 "plonter:MARS-M2":"mpn:case:marsm2",
-"plonter:MAY-T2HP-217PA-R1":"model:cooler_air:212-217pa-3dhp-hyper-may-r1-t2hp-120mm-black",
+"plonter:MAY-T2HP-217PA-R1":"model:cooler_air:212-3dhp-hyper-tdp-120mm-black",
 "plonter:MAZ-T2HP-217PK-R1":"model:cooler_air:217pk-maz-r1-t2hp",
 "plonter:MB600-KGNN-S00":"mpn:case:mb600kgnns00",
 "plonter:MB600-WGNN-S00":"mpn:case:mb600wgnns00",
@@ -6623,7 +6628,7 @@
 "plonter:MZ-V9P4T0CW":"model:storage:990-heatsink-pro-4000gb-m2pcie-m22280",
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
-"plonter:MZ-V9S4T0BW":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
+"plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
 "plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
@@ -6631,7 +6636,7 @@
 "plonter:MZ-VAP2T0CW":"model:storage:0-5-9100-pro-2000gb-m2pcie-m22280",
 "plonter:MZ-VAP4T0BW":"model:storage:0-5-9100-pro-4000gb-m22280-m22280",
 "plonter:MZ-VAP4T0CW":"model:storage:0-5-9100-pro-4000gb-usb-m22280",
-"plonter:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
+"plonter:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
 "plonter:MZ01-CE1":"mpn:motherboard:mz01ce1",
 "plonter:MZ31-AR0":"mpn:motherboard:mz31ar0",
 "plonter:MZ73-LM0":"mpn:motherboard:mz73lm0",
@@ -7257,7 +7262,7 @@
 "plonter:Z890-AORUS-TACHYON-ICE":"mpn:motherboard:z890aorustachyonice",
 "plonter:Z890-D-PLUS":"mpn:motherboard:z890dplus",
 "plonter:Z890-EAGLE":"mpn:motherboard:z890eagle",
-"plonter:Z890-EAGLE-WIFI7":"model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx",
+"plonter:Z890-EAGLE-WIFI7":"model:motherboard:eagle-wifi7-z890",
 "plonter:Z890-GAMING-PLUS-WIFI":"model:motherboard:1851-1xdp-1xhdmi-1xthunderbolt-atx-ddr5-gaming-lga-plus-wifi-z890-atx",
 "plonter:Z890-GAMING-X-WIFI7":"mpn:motherboard:z890gamingxwifi7",
 "plonter:Z890-LiveMixer-WiFi":"mpn:motherboard:z890livemixerwifi",
@@ -8181,7 +8186,7 @@
 "tms:CMH64GX5M2B6000Z28":"model:memory:0-2x32gb-3-6000-cl28-expo-vengeance-xmp-64gb-x2-6000mhz-cl28-rgb-black",
 "tms:CMH64GX5M2B6000Z30":"model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-black",
 "tms:CMH64GX5M2B6000Z30W":"model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-white",
-"tms:CMH64GX5M2B6400C32":"model:memory:rgb-vengeance-64gb-x2-6400mhz-cl32-rgb-black",
+"tms:CMH64GX5M2B6400C32":"model:memory:0-2x32gb-3-6400-cl32-vengeance-xmp-64gb-x2-6400mhz-cl32-rgb-black",
 "tms:CMH64GX5M2B6400C42":"model:memory:0-2x32gb-3-6400-cl42-vengeance-xmp-64gb-x2-6400mhz-cl42-rgb-black",
 "tms:CMH64GX5M2B6600C32":"model:memory:rgb-vengeance-64gb-x2-6600mhz-cl32-rgb-black",
 "tms:CMH64GX5M2D5600Z40":"model:memory:2x32gb-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-rgb-grey",
@@ -8898,7 +8903,7 @@
 "tms:GZ890DPLUS":"model:motherboard:d-z890-atx",
 "tms:GZ890EAGLE":"model:motherboard:eagle-z890",
 "tms:GZ890EAGLEPLUS":"model:motherboard:eagle-z890-atx",
-"tms:GZ890EAGLEWIFI7":"model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx",
+"tms:GZ890EAGLEWIFI7":"model:motherboard:eagle-wifi7-z890",
 "tms:GZ890EAGLEWIFI7PLUS":"model:motherboard:eagle-wifi7-z890-atx",
 "tms:GZ890GAMINGXWIFI7":"model:motherboard:gaming-wifi7-x-z890",
 "tms:GZ890IAORUSULTRA":"model:motherboard:aorus-ultra-z890i-miniitx",
@@ -8932,7 +8937,7 @@
 "tms:HDWG51JXZSTB":"model:storage:cache-n300-pro-18000gb-sata-35",
 "tms:HDWG82AXZSTA":"model:storage:cache-n300-20000gb-sata-35",
 "tms:HDWR51GXZSTA":"mpn:storage:hdwr51gxzsta",
-"tms:HDWR51JXZSTB":"model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35",
+"tms:HDWR51JXZSTB":"model:storage:pro-x300-18000gb-sata-35",
 "tms:HDWR71AXZSTA":"mpn:storage:hdwr71axzsta",
 "tms:HDWR780XZSTA":"model:storage:x300-8000gb-sata-35",
 "tms:HG2-5600V":"model:psu:5600v-hg2-industrial-power-supply-600w",
@@ -9208,14 +9213,14 @@
 "tms:MZ-V9P4T0BW":"model:storage:990-pro-4000gb-m2-m22280",
 "tms:MZ-V9P4T0CW":"model:storage:990-heatsink-pro-4000gb-m2pcie-m22280",
 "tms:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
-"tms:MZ-V9S4T0BW":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
+"tms:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
 "tms:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "tms:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "tms:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
 "tms:MZ-VAP2T0CW":"model:storage:0-5-9100-pro-2000gb-m2pcie-m22280",
 "tms:MZ-VAP4T0BW":"model:storage:0-5-9100-pro-4000gb-m22280-m22280",
 "tms:MZ-VAP4T0CW":"model:storage:0-5-9100-pro-4000gb-usb-m22280",
-"tms:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
+"tms:MZ-VAP8T0BW":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
 "tms:MZ-VAP8T0CW":"model:storage:0-5-9100-pro-8000gb-pciecard-m22280",
 "tms:MZ1LB1T9HALS-00007":"mpn:storage:mz1lb1t9hals00007",
 "tms:MZ7L37T6HBLA-00A07":"model:storage:enterprise-pm893-sed-8000gb-sata-25",
@@ -9613,7 +9618,7 @@
 "tms:SRP-FGX102-A5A32SF":"model:psu:1-1000-3-focus-gx-v4-1000w-full-black",
 "tms:SRP-FGX102-A5A32SFW":"model:psu:1-1000-3-focus-gx-1000w-full-white",
 "tms:SRP-FGX751-A5A32SF":"model:psu:1-1-3-5-750-focus-gx-gx-v4-750w-black",
-"tms:SRP-FGX851-A5A32SF":"model:psu:1-1-3-5-850-focus-gx-gx-v4-850w-black",
+"tms:SRP-FGX851-A5A32SF":"model:psu:1-3-850-focus-gx-v4-850w-black",
 "tms:SRP-PPX222-A5A22ST":"model:psu:1-2200-3-prime-px-2200w",
 "tms:SS-600H2U":"model:psu:2u-600h2u-ss-600w",
 "tms:SSDPEDMW400G4X1":"model:storage:750-series-400gb-pciex4-pciecard",
@@ -9866,7 +9871,7 @@
 "yahav:10143":"model:cpu:ryzen79800x3d-tray",
 "yahav:10144":"model:motherboard:1851-7-aorus-atx-ddr5-dp-elite-lga-thunderbolt-wifi-z890-atx",
 "yahav:10145":"model:motherboard:gaming-wifi7-x-z890",
-"yahav:10146":"model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx",
+"yahav:10146":"model:motherboard:eagle-wifi7-z890",
 "yahav:10147":"model:motherboard:eagle-z890",
 "yahav:10148":"model:motherboard:1851-aorus-ddr5-dp-itx-lga-mini-thunderbolt-ultra-z890i-miniitx",
 "yahav:10157":"model:case:a3-wood-black",
@@ -9939,7 +9944,7 @@
 "yahav:10328":"model:cooler_air:a30-fan-pro-92mm",
 "yahav:10335":"model:storage:990-evo-1000gb-pcie4-m22280",
 "yahav:10336":"model:storage:990-evo-2000gb-pcie4-m22280",
-"yahav:10337":"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2",
+"yahav:10337":"model:storage:990-evo-4000gb-pcie4-m22280",
 "yahav:10340":"model:aio:240-aio-icue-lcd-link-rx-titan-240mm-black",
 "yahav:10341":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
 "yahav:10342":"model:aio:360-aio-icue-lcd-link-rx-titan-360mm-white",
@@ -10226,7 +10231,7 @@
 "yahav:11266":"model:gpu:16gb-1xhdmi-3x-3xdp-5070ti-fan-gddr7-oc-rtx-triple-ventus-16gb",
 "yahav:11268":"mpn:gpu:4711377301541",
 "yahav:11270":"storage:msi:spatium-s270-480gb",
-"yahav:11276":"model:storage:0-5-9100-pro-8000gb-nvme-m22280",
+"yahav:11276":"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
 "yahav:11279":"model:case_fan:1500rpm-23-2dba-47-4pin-6cfm-argb-halo-pwm-s-s12w-tl-120mm-rgb",
 "yahav:11289":"model:motherboard:b650m-s2h-microatx",
 "yahav:11291":"model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb",
@@ -10247,7 +10252,7 @@
 "yahav:11335":"model:psu:1-1-3-5-850-core-gx-gx-v2-850w-full-black",
 "yahav:11336":"model:psu:1-1-3-5-750-focus-gx-gx-v4-750w-black",
 "yahav:11337":"model:psu:1-1-3-5-850-core-gx-gx-v2-850w-white",
-"yahav:11338":"model:psu:1-1-3-5-850-focus-gx-gx-v4-850w-black",
+"yahav:11338":"model:psu:1-3-850-focus-gx-v4-850w-black",
 "yahav:11339":"model:psu:1-1000-3-focus-gx-v4-1000w-full-black",
 "yahav:11353":"model:case_fan:120mm-3-3x-fans-led-pack-pwm-r-reverse-rgb-rs120-support-120mm-3-rgb-black",
 "yahav:11358":"model:psu:0-5-elite-modular-p1000w-1000w-full-black",
@@ -10327,7 +10332,7 @@
 "yahav:11555":"model:storage:1000gn-sd250-sd250-1000gb-sata-25",
 "yahav:11559":"model:psu:1-1-3-5-active-elite-fan-pfc-ready-850w-black",
 "yahav:11562":"model:gpu:1xhdmi-3xdp-5060-gaming-gddr7-oc-rtx-tuf-8gb",
-"yahav:11566":"model:cooler_air:212-217pa-3dhp-hyper-may-r1-t2hp-120mm-black",
+"yahav:11566":"model:cooler_air:212-3dhp-hyper-tdp-120mm-black",
 "yahav:11568":"model:psu:120mm-800m-800w-active-bronze-hp2-hydro-m-modular-pfc-pro-semi-800w-semi-black",
 "yahav:11569":"model:cpu:ryzen79800x3d-tray",
 "yahav:11570":"model:case:momentum-north-black",
@@ -18329,7 +18334,7 @@
 "CoolerMaster Hyper 212 Halo Black Cooler",
 "cooler_air"
 ],
-"model:cooler_air:212-217pa-3dhp-hyper-may-r1-t2hp-120mm-black":[
+"model:cooler_air:212-3dhp-hyper-tdp-120mm-black":[
 "Cooler Master Hyper 3DHP Black 230W ARGB",
 "cooler_air"
 ],
@@ -19203,6 +19208,10 @@
 ],
 "model:cpu:13900f":[
 "Intel Core i9 13900F Box",
+"cpu"
+],
+"model:cpu:13900k":[
+"Intel Core i9 13900K Box",
 "cpu"
 ],
 "model:cpu:13900k-tray":[
@@ -20254,7 +20263,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb":[
-"Gigabyte GeForce RTX 5070 Ti 16GB",
+"Gigabyte GeForce RTX 5070 Ti 16GB (N507TGAMINGOC16GD)",
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-aero-geforce-gv-n5080aero-oc-oc-rtx-sff-16gb":[
@@ -20506,7 +20515,7 @@
 "gpu"
 ],
 "model:gpu:16gd-5070-gv-if-infinity-n507taorus-rtx-ti-16gb":[
-"Gigabyte GeForce RTX 5070 Ti 16GB (N507TAORUSIF16GD)",
+"Gigabyte GeForce RTX 5070 Ti 16GB (GV-N507TAORUS IF-16GD)",
 "gpu"
 ],
 "model:gpu:16gd-5080-gv-infinity-n5080aorusif-rtx-wd-wood-16gb":[
@@ -20534,7 +20543,7 @@
 "gpu"
 ],
 "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb":[
-"Gigabyte Eagle GeForce RTX 5060 8GB (GV-N5060EAGLEOC-ICE-8GD)",
+"Gigabyte Eagle GeForce RTX 5060 8GB (N5060EAGLEOCICE8GD)",
 "gpu"
 ],
 "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-oc-rtx-8gb":[
@@ -20739,6 +20748,10 @@
 ],
 "model:gpu:3050-6gb-90yv0k60-dual-geforce-m0na00-oc-rtx-6gb":[
 "ASUS Dual GeForce RTX 3050 6GB",
+"gpu"
+],
+"model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx":[
+"Gigabyte GeForce RTX 3050",
 "gpu"
 ],
 "model:gpu:3050-geforce-pegasus-rtx-6gb":[
@@ -21050,7 +21063,7 @@
 "gpu"
 ],
 "model:gpu:5070-gamingpro-geforce-rtx-s-12gb":[
-"Palit GeForce RTX 5070 12GB (NE75070019K9-GB2050U)",
+"Palit GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:5070-gamingpro-geforce-rtx-s-ti-16gb":[
@@ -21774,7 +21787,7 @@
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-cl40-vengeance-xmp-64gb-x2-6000mhz-cl40-black":[
-"Corsair Vengeance 64GB DDR5 (2x32GB) 6000MHz CL40 (CMK64GX5M2B6000C40)",
+"Corsair Vengeance 64GB DDR5 (2x32GB) 6000MHz CL40",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6400-64gb-cl32-ddr5-royal-silver-trident-xmp-z5-64gb-x2-6400mhz-cl32-rgb-silver":[
@@ -21787,6 +21800,10 @@
 ],
 "model:memory:0-2x32gb-3-6400-cl32-m5-ripjaws-xmp-64gb-x2-6400mhz-cl32-rgb-white":[
 "G.Skill Ripjaws M5 ARGB DDR5 64GB (2x32GB) 6400MHz CL32 (6400J3239G32GX2-RM5RW)",
+"memory"
+],
+"model:memory:0-2x32gb-3-6400-cl32-vengeance-xmp-64gb-x2-6400mhz-cl32-rgb-black":[
+"Corsair Vengeance RGB 64GB DDR5 (2x32GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6400-cl42-vengeance-xmp-64gb-x2-6400mhz-cl42-rgb-black":[
@@ -22206,7 +22223,7 @@
 "memory"
 ],
 "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-x2-6000mhz-cl38-rgb-white":[
-"Corsair Vengeance RGB 32GB DDR5 (2x16GB) 6000MHz CL38",
+"Corsair Vengeance RGB 32GB DDR5 (2x16GB) 6000MHz CL38 (CMH32GX5M2D6000Z38W)",
 "memory"
 ],
 "model:memory:2-cmk32gx5m2b6400z32-32gb-cl32-grey":[
@@ -22501,6 +22518,10 @@
 "GeIL 32GB DDR5 (2x16GB) 6000MHz CL36 (GASG532GB6000C36CDC)",
 "memory"
 ],
+"model:memory:2x16gb-6000-cl38-vengeance-32gb-x2-6000mhz-cl38-rgb":[
+"Corsair Vengeance RGB 32GB DDR5 (2x16GB) 6000MHz CL38 (CMH32GX5M2B6000Z38)",
+"memory"
+],
 "model:memory:2x16gb-6000a2836g16gx2-6000mt-cl28-ddr5-f5-g-neo-rgb-s-trident-tz5nxrk-x-z5-32gb-x2-6000mhz-cl28-rgb-black-dimm":[
 "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000MHz CL28",
 "memory"
@@ -22682,7 +22703,7 @@
 "memory"
 ],
 "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-grey-dimm":[
-"Corsair Vengeance 64GB DDR5 (2x32GB) 6000MHz CL40 (CMK64GX5M2D6000Z40)",
+"Corsair 64GB DDR5 (2x32GB) 6000MHz CL40",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-rgb-black":[
@@ -23065,6 +23086,10 @@
 "Micron DDR5 16GB 5600 CL46 3rd Party",
 "memory"
 ],
+"model:memory:3rd-cl46-d516g5600sa3rd-samsung-16gb-5600mhz-cl46":[
+"Samsung 16GB DDR5 5600MHz CL46",
+"memory"
+],
 "model:memory:48-kf560c32rsa-48gb-6000mhz-cl40-rgb-blacksilver":[
 "Kingston Fury RGB 48GB DDR5 (1x48GB) 6000MHz CL40",
 "memory"
@@ -23442,7 +23467,7 @@
 "memory"
 ],
 "model:memory:addu1600w8g11-dimm-s-u-8gb-1600mhz-dimm":[
-"ADATA 8GB DDR3 (1x8GB) 1600MHz (ADDU1600W8G11-S)",
+"ADATA 8GB DDR3 (1x8GB) 1600MHz",
 "memory"
 ],
 "model:memory:amd-aquarius-diamond-rgb-32gb-x2-6000mhz-cl36-rgb-black-dimm":[
@@ -23761,10 +23786,6 @@
 "Corsair Vengeance RGB 64GB DDR5 (2x32GB) 6000MHz CL30 (CMH64GX5M2B6000C30)",
 "memory"
 ],
-"model:memory:rgb-vengeance-64gb-x2-6400mhz-cl32-rgb-black":[
-"Corsair Vengeance RGB 64GB DDR5 (2x32GB) 6400MHz CL32",
-"memory"
-],
 "model:memory:rgb-vengeance-64gb-x2-6600mhz-cl32-rgb-black":[
 "Corsair Vengeance RGB 64GB DDR5 (2x32GB) 6600MHz CL32",
 "memory"
@@ -23967,10 +23988,6 @@
 ],
 "model:motherboard:1851-7-aorus-b860-elite-ice-lga-wifi-atx":[
 "Gigabyte B860 Aorus Elite ICE LGA WIFI7",
-"motherboard"
-],
-"model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx":[
-"Gigabyte Z890 Eagle WIFI7",
 "motherboard"
 ],
 "model:motherboard:1851-a-atx-b860m-csm-ddr5-displayport-hdmi-lga-micro-prime-microatx":[
@@ -26217,6 +26234,10 @@
 "Gigabyte GX870EEAGLEWIFI7",
 "motherboard"
 ],
+"model:motherboard:eagle-wifi7-z890":[
+"Gigabyte Z890 Eagle WIFI7",
+"motherboard"
+],
 "model:motherboard:eagle-wifi7-z890-atx":[
 "Gigabyte Z890 Eagle Plus WIFI7",
 "motherboard"
@@ -26821,10 +26842,6 @@
 "Seasonic GX-850 Core V2 GX 850W 80 PLUS Gold White",
 "psu"
 ],
-"model:psu:1-1-3-5-850-focus-gx-gx-v4-850w-black":[
-"Seasonic Focus GX 850 850W ATX 3.1 80+ Gold",
-"psu"
-],
 "model:psu:1-1-3-5-850w-active-atx-gold-modular-mwe-non-pcie-pfc-ready-v3-850w-no-black":[
 "Cooler Master MWE V3 3.1 Pcie 850W 80 PLUS Gold Black",
 "psu"
@@ -26943,6 +26960,10 @@
 ],
 "model:psu:1-3-750w-atx-focus-gx-white-750w-full-white":[
 "Seasonic Focus GX 3.1 750W 80 PLUS Platinum White",
+"psu"
+],
+"model:psu:1-3-850-focus-gx-v4-850w-black":[
+"Seasonic Focus GX 850 850W ATX 3.1 80+ Gold",
 "psu"
 ],
 "model:psu:1-3-850rx-power-supply-triton-850w":[
@@ -28145,6 +28166,10 @@
 "Crucial E100 1TB NVMe Gen4 M.2-2280 (CT1000E100SSD8-T)",
 "storage"
 ],
+"model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280":[
+"ADATA Legend PRO Sleg-900P-1TCS 1TB NVMe Gen4 M.2-2280",
+"storage"
+],
 "model:storage:0-2-2tb-4-m-nv5000-pcie-ssd-2000gb-pciegen4x4-m22280":[
 "Team Group NV5000 M.2 PCIe 4.0 2TB SSD",
 "storage"
@@ -28317,7 +28342,7 @@
 "Samsung PRO 4TB NVMe Gen5 M.2",
 "storage"
 ],
-"model:storage:0-5-9100-pro-8000gb-nvme-m22280":[
+"model:storage:0-5-9100-pro-8000gb-m2pcie-m22280":[
 "Samsung SSD 8TB 9100 PRO PCIe 5.0 NVMe M.2",
 "storage"
 ],
@@ -28479,10 +28504,6 @@
 ],
 "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35":[
 "Seagate III 512MB 16TB 3.5\" Hdd",
-"storage"
-],
-"model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35":[
-"Toshiba III 512MB 18TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280":[
@@ -29025,6 +29046,10 @@
 "SSD ADATA LEGEND 960 2TB ALEG 960 2TCS",
 "storage"
 ],
+"model:storage:3-5-512mb-8tb-cache-iii-sata-8000gb-sata-35":[
+"Toshiba III 512MB 8TB 3.5\" Hdd",
+"storage"
+],
 "model:storage:32261-usb-m2":[
 "SSD Verbatim M.2 NVMe 32261",
 "storage"
@@ -29035,10 +29060,6 @@
 ],
 "model:storage:4-heatsink-p310-series-4000gb-pciem2-m2":[
 "Crucial P310 GEN 7100MB 4TB NVMe Gen4 M.2",
-"storage"
-],
-"model:storage:4096b-990-evo-mz-series-v9s4t0bw-4000gb-m2pcie-m2":[
-"Samsung MZ-V9S4T0BW EVO Plus 7250MB 4TB NVMe M.2",
 "storage"
 ],
 "model:storage:480g-a400-sa400s37-480gb-sata-25inch":[
@@ -29223,6 +29244,10 @@
 ],
 "model:storage:990-evo-2000gb-pcie4-m22280":[
 "Samsung SSD 990 EVO Plus 2TB NVMe M.2",
+"storage"
+],
+"model:storage:990-evo-4000gb-pcie4-m22280":[
+"Samsung SSD 990 EVO Plus 4TB NVMe M.2",
 "storage"
 ],
 "model:storage:990-heatsink-pro-1000gb-m2-m22280":[
@@ -29691,6 +29716,10 @@
 ],
 "model:storage:pro-wd2002ffsx-2000gb-sata-35":[
 "Western Digital Red Pro 2TB 64MB Sata III",
+"storage"
+],
+"model:storage:pro-x300-18000gb-sata-35":[
+"Toshiba X300 PRO 512MB 18TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:purple-wd-10000gb-sata-35":[

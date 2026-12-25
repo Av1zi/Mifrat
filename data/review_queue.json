@@ -1148,7 +1148,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3188,
+        "price": 3193,
         "alias_of": "1pc:216257"
       }
     ]
@@ -1164,13 +1164,13 @@
         "listing_key": "1pc:216274",
         "vendor_sku": "WD102PURP",
         "title": "כונן קשיח פנימי Western Digital WD Purple Pro 10TB SATA III 512MB Cache",
-        "price": 2202
+        "price": 2455
       },
       {
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2708,
+        "price": 2714,
         "alias_of": "1pc:216274"
       }
     ]
@@ -7864,13 +7864,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:174958",
-        "vendor": "1pc",
-        "vendor_sku": "90MB1CX0-M1EAY0",
-        "title": "לוח אם Asus PRIME B760M-A WiFi D4 Micro-ATX",
-        "price": 846
-      },
-      {
         "listing_key": "tms:90MB1CX0-M1EAY0",
         "vendor": "tms",
         "vendor_sku": "90MB1CX0-M1EAY0",
@@ -8454,9 +8447,16 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
-    "product_id": "model:motherboard:1851-7-atx-ddr5-dp-eagle-lga-thunderbolt-wifi-z890-atx",
+    "product_id": "model:motherboard:eagle-wifi7-z890",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:172007",
+        "vendor": "1pc",
+        "vendor_sku": "GZ890EAGLEWIFI7",
+        "title": "לוח אם Gigabyte Z890 EAGLE WiFi7",
+        "price": 1053
+      },
       {
         "listing_key": "tms:GZ890EAGLEWIFI7",
         "vendor": "tms",
@@ -8507,7 +8507,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLE",
         "title": "לוח אם Gigabyte Z890 EAGLE",
-        "price": 1067
+        "price": 1007
       },
       {
         "listing_key": "tms:GZ890EAGLE",
@@ -9143,16 +9143,9 @@
   {
     "kind": "variant_conflict",
     "category": "storage",
-    "product_id": "model:storage:0-5-9100-pro-8000gb-nvme-m22280",
+    "product_id": "model:storage:0-5-9100-pro-8000gb-m2pcie-m22280",
     "vendor": "",
     "offers": [
-      {
-        "listing_key": "1pc:207738",
-        "vendor": "1pc",
-        "vendor_sku": "MZ-VAP8T0BW",
-        "title": "כונן SSD Samsung 8TB 9100 PRO PCIe 5.0 NVMe M.2 MZ-VAP8T0BW",
-        "price": 9885
-      },
       {
         "listing_key": "tms:MZ-VAP8T0BW",
         "vendor": "tms",
@@ -10334,6 +10327,68 @@
       }
     ],
     "model_code": "1-ft-performance"
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:13900k",
+    "vendor": "1pc",
+    "offers": [
+      {
+        "listing_key": "1pc:126901",
+        "vendor": "1pc",
+        "vendor_sku": "126901",
+        "title": "Intel Core i9 13900K / 1700 Box",
+        "price": 2166
+      },
+      {
+        "listing_key": "1pc:126902",
+        "vendor": "1pc",
+        "vendor_sku": "C13900KT",
+        "title": "Intel Core i9 13900K / 1700 Tray",
+        "price": 2260
+      }
+    ],
+    "model_code": "13900k",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:14900ks-tray",
+    "vendor": "1pc",
+    "offers": [
+      {
+        "listing_key": "1pc:160800",
+        "vendor": "1pc",
+        "vendor_sku": "C14900KST",
+        "title": "מעבד Intel Core i9 14900KS / 1700 Tray",
+        "price": 3822
+      },
+      {
+        "listing_key": "1pc:164635",
+        "vendor": "1pc",
+        "vendor_sku": "164635",
+        "title": "מעבד Intel Core i9 14900KS / 1700 Box",
+        "price": 3654
+      }
+    ],
+    "model_code": "14900ks",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
   },
   {
     "kind": "packaging_conflict",
@@ -14995,6 +15050,13 @@
     "product_id": "model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:191775",
+        "vendor": "1pc",
+        "vendor_sku": "N5060EAGLEOCICE8GD",
+        "title": "כרטיס מסך Gigabyte GeForce RTX 5060 EAGLE OC ICE 8G GV-N5060EAGLEOC",
+        "price": 2599
+      },
       {
         "listing_key": "yahav:10598",
         "vendor": "yahav",
