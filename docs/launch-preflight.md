@@ -35,6 +35,6 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 - These tools do not change production publication checks.
 
 ## Developer materials
-- 40 optional checked-in playbooks under `.agents/skills/*/SKILL.md` are reference instructions available to compatible developer tools. Some are actively used. They are not site dependencies.
+- Keep 17 model-invocable skills under `.agents/skills/*/SKILL.md` and keep `skills-lock.json` matched to them. This is optional development tooling and is not a site dependency.
 - The manual `.design-sync` export was retired by `f45ee8c2f` after verifying no calls in tracked builds, workflows, dependencies or guides. Generated output remains ignored.
 - Restore from `954be4092` with `git restore --source=954be4092 -- .design-sync` on a clean separate checkout.
