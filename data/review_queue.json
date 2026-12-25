@@ -7746,6 +7746,29 @@
   {
     "kind": "identity_merge",
     "category": "memory",
+    "product_id": "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:KD5BGUA80-60A300G",
+        "vendor": "tms",
+        "vendor_sku": "KD5BGUA80-60A300G",
+        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
+        "price": 5518
+      },
+      {
+        "listing_key": "1pc:221536",
+        "vendor": "1pc",
+        "vendor_sku": "221536",
+        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
+        "price": 5636
+      }
+    ],
+    "model_code": "2x32gb-6000-cl30-cras-v"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "memory",
     "product_id": "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
     "vendor": "",
     "offers": [

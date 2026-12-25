@@ -1420,7 +1420,7 @@
 "1pc:205269":"model:motherboard:aorus-ice-tachyon-x870-eatx",
 "1pc:205270":"model:gpu:5060-8g-8gd-geforce-gv-max-n5060wf2max-oc-oc-rtx-windforce-8gb",
 "1pc:205303":"model:motherboard:a-b550m-csm-prime-microatx",
-"1pc:205311":"model:motherboard:crosshair-extreme-rog-x870e-eatx",
+"1pc:205311":"model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx",
 "1pc:205312":"model:motherboard:b850m-gaming-max-wifi-microatx",
 "1pc:205313":"model:motherboard:a-b850m-prime-wifi-microatx",
 "1pc:205316":"model:gpu:16gb-5060-dual-gddr7-geforce-oc-rtx-ti-16gb",
@@ -3216,7 +3216,7 @@
 "ivory:140384":"model:gpu:5070-geforce-gs-phoenix-rtx-s-ti-16gb",
 "ivory:140435":"model:gpu:5070-geforce-phoenix-rtx-s-ti-16gb",
 "ivory:140657":"model:motherboard:apex-crosshair-rog-x870e-atx",
-"ivory:140660":"model:motherboard:crosshair-extreme-rog-x870e-eatx",
+"ivory:140660":"model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx",
 "ivory:140963":"model:motherboard:challenger-h810m-k-microatx",
 "ivory:140966":"model:motherboard:esport-gank-h810m-wifi-microatx",
 "ivory:14180":"model:cooler_air:140-d15-nh-170mm-140mm-brown",
@@ -4552,7 +4552,7 @@
 "ksp:408286":"model:motherboard:a-am5-b850m-prime-wifi-microatx",
 "ksp:408296":"model:motherboard:a-b850m-csm-prime-microatx",
 "ksp:408958":"model:storage:2280-sn8100-1000gb-nvme-m22280",
-"ksp:408989":"model:motherboard:crosshair-extreme-rog-x870e-eatx",
+"ksp:408989":"model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx",
 "ksp:408991":"model:motherboard:b850m-e-gaming-tuf-wifi-microatx",
 "ksp:409001":"model:gpu:2xdp-2xhdmi-5050-8gb-gaming-gddr7-geforce-oc-rtx-8gb",
 "ksp:409002":"model:gpu:5050-8gl-gv-low-n5050oc-oc-profile-rtx-8gb",
@@ -7734,7 +7734,7 @@
 "tms:90MB1KW0-M0EAY0":"model:motherboard:b850-btf-gaming-tuf-w-wifi-atx",
 "tms:90MB1L20-M0EAY0":"model:motherboard:b850-e-gaming-tuf-wifi-atx",
 "tms:90MB1L80-M0EAY0":"model:motherboard:am5-b850-prime-wifi-atx",
-"tms:90MB1LB0-M0EAY0":"model:motherboard:crosshair-extreme-rog-x870e-eatx",
+"tms:90MB1LB0-M0EAY0":"model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx",
 "tms:90MB1LD0-M0EAY0":"model:motherboard:b650e-gaming-max-wifi-atx",
 "tms:90MB1LL0-M0EAY0":"model:motherboard:b850m-gaming-max-wifi-microatx",
 "tms:90MB1LN0-M0EAY0":"model:motherboard:a-b850m-prime-wifi-microatx",
@@ -22666,7 +22666,7 @@
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black":[
-"Klevv ARGB 64GB DDR5 (2x32GB) 6000MT/s CL30",
+"Klevv ARGB 64GB DDR5 (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-dominator-titanium-64gb-x2-6000mhz-cl30-rgb-white":[
@@ -26117,7 +26117,7 @@
 "ASUS Proart Z890-Creator WIFI7",
 "motherboard"
 ],
-"model:motherboard:crosshair-extreme-rog-x870e-eatx":[
+"model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx":[
 "ASUS X870E ROG Crosshair Extreme WIFI7",
 "motherboard"
 ],

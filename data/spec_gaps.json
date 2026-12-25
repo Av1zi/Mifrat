@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T01:31:48.403234+00:00",
+  "generated_at": "2026-12-25T22:04:51.314834+00:00",
   "gaps": [
     {
       "category": "case",
@@ -84,31 +84,11 @@
     {
       "category": "aio",
       "label": "מידות משאבה",
-      "count": 32,
+      "count": 31,
       "products": [
         "model:aio:240-a-freezer-iii-liquid-240mm-white",
         "model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white",
         "model:aio:240-a24-alpha2-se-240mm-white"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 28,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 28,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
       ]
     },
     {
@@ -122,6 +102,26 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 27,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 27,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
       "count": 23,
@@ -132,16 +132,6 @@
       ]
     },
     {
-      "category": "memory",
-      "label": "תאימות",
-      "count": 23,
-      "products": [
-        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
-        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
-        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
-      ]
-    },
-    {
       "category": "aio",
       "label": "הספק תרמי מירבי",
       "count": 22,
@@ -149,6 +139,16 @@
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
         "model:aio:240-cooler-cpu-liquid-symphony-240mm-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "תאימות",
+      "count": 22,
+      "products": [
+        "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
+        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
+        "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white"
       ]
     },
     {
@@ -3198,7 +3198,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:b550-eagle-x-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -3208,7 +3208,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:b550-eagle-x-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -3218,7 +3218,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:a620am-b-evo-pro-microatx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -3228,7 +3228,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:a620am-b-evo-pro-microatx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -3238,7 +3238,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:b550-eagle-x-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -3248,7 +3248,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:a620am-b-evo-pro-microatx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -3258,7 +3258,7 @@
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
         "model:motherboard:b550-eagle-x-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5011,7 +5011,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5020,7 +5020,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5029,7 +5029,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5038,7 +5038,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5047,7 +5047,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5056,7 +5056,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5065,7 +5065,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5074,7 +5074,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5083,7 +5083,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5092,7 +5092,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5101,7 +5101,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5110,7 +5110,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5119,7 +5119,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5128,7 +5128,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5137,7 +5137,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5146,7 +5146,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5155,7 +5155,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5164,7 +5164,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5182,7 +5182,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5191,7 +5191,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5200,7 +5200,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5209,7 +5209,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5218,7 +5218,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5227,7 +5227,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5236,7 +5236,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5245,7 +5245,7 @@
       "count": 2,
       "products": [
         "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -5461,7 +5461,7 @@
       "count": 2,
       "products": [
         "model:motherboard:b550-eagle-x-atx",
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9809,7 +9809,7 @@
       "label": "USB 3.2 Gen 2 (3.1 Gen 2) connectors",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9817,7 +9817,7 @@
       "label": "Front panel connector",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9825,7 +9825,7 @@
       "label": "PS/2 ports quantity",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9833,7 +9833,7 @@
       "label": "WiFi-AP antenna jack",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9841,7 +9841,7 @@
       "label": "Cables included",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9849,7 +9849,7 @@
       "label": "Antenna included",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {
@@ -9857,7 +9857,7 @@
       "label": "Drivers included",
       "count": 1,
       "products": [
-        "model:motherboard:crosshair-extreme-rog-x870e-eatx"
+        "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx"
       ]
     },
     {

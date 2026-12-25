@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T01:36:03+00:00",
- "night": "2026-12-25",
+ "generated_at": "2026-12-25T22:08:55+00:00",
+ "night": "2026-12-26",
  "suite": "publish",
  "escalate_nights": 3,
  "blocked": false,
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.0,
+   "seconds": 2.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.6,
+   "seconds": 5.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.2,
+   "seconds": 1.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.9,
+   "seconds": 5.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -243,7 +243,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -265,7 +265,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.5,
+   "seconds": 4.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 14.8,
+   "seconds": 13.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -320,7 +320,7 @@
    "title": "Saved-page parsers",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.0,
+   "seconds": 1.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.9,
+   "seconds": 2.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -408,7 +408,7 @@
    "title": "Check levels and carry-over",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 24.2,
+   "seconds": 23.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "Spec golden fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 1.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 17.1,
+   "seconds": 16.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 44.8,
+   "seconds": 40.2,
    "since": "2026-12-20T22:27:09+00:00",
-   "nights": 5,
-   "detail": "      variant_conflict|model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white|\n      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35-2|\n      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35|\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1631 (budget 1700)\n  detail ledger drift                           0 (budget 40)\n  cover files no listing uses                 626 (budget 900)\n  [fail] override model:case_fan:12-ix120-120mm-1-rgb-black reaches no product\n  [fail] override model:psu:0-20035-6-761345-atom-g750-black reaches no product\n  [fail] override model:storage:skyhawq-st8000vx010-surveillance-8000gb-sata reaches no product\n  [fail] qa_dismissed keys with no case: 15 > budget 10\n[check-ledgers] 4 failure(s)",
+   "nights": 6,
+   "detail": "      variant_conflict|model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white|\n      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35-2|\n      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35|\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1632 (budget 1700)\n  detail ledger drift                           0 (budget 40)\n  cover files no listing uses                 630 (budget 900)\n  [fail] override model:case_fan:12-ix120-120mm-1-rgb-black reaches no product\n  [fail] override model:psu:0-20035-6-761345-atom-g750-black reaches no product\n  [fail] override model:storage:skyhawq-st8000vx010-surveillance-8000gb-sata reaches no product\n  [fail] qa_dismissed keys with no case: 15 > budget 10\n[check-ledgers] 4 failure(s)",
    "reasons": [
     {
      "reason": "Blocked pairs retained for gone listings",
@@ -606,7 +606,7 @@
      "previous_count": 35,
      "trend": "persistent",
      "since": "2026-12-15T21:09:47+00:00",
-     "nights": 10
+     "nights": 11
     },
     {
      "reason": "Override fields · unverified catalog-wide effect",
@@ -614,7 +614,7 @@
      "previous_count": 184,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "Overrides deferred for a paused source",
@@ -622,7 +622,7 @@
      "previous_count": 8,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "Overrides deferred for a temporarily missing listing",
@@ -638,7 +638,7 @@
      "previous_count": 3,
      "trend": "persistent",
      "since": "2026-12-15T21:09:47+00:00",
-     "nights": 10
+     "nights": 11
     },
     {
      "reason": "Shadowed override routes",
@@ -646,7 +646,7 @@
      "previous_count": 2,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "Unreachable overrides",
@@ -654,7 +654,7 @@
      "previous_count": 3,
      "trend": "persistent",
      "since": "2026-12-22T21:51:05+00:00",
-     "nights": 3
+     "nights": 4
     },
     {
      "reason": "blocked pairs naming a gone key",
@@ -662,15 +662,15 @@
      "previous_count": 2,
      "trend": "persistent",
      "since": "2026-12-21T23:06:07+00:00",
-     "nights": 4
+     "nights": 5
     },
     {
      "reason": "cover files no listing uses",
-     "count": 626,
-     "previous_count": 621,
+     "count": 630,
+     "previous_count": 626,
      "trend": "changed",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "detail ledger drift",
@@ -682,11 +682,11 @@
     },
     {
      "reason": "enrichment entries no listing reaches",
-     "count": 1631,
-     "previous_count": 1632,
+     "count": 1632,
+     "previous_count": 1631,
      "trend": "changed",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "image blocklist entries matching nothing",
@@ -694,7 +694,7 @@
      "previous_count": 1,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "manual products with no live listing",
@@ -702,7 +702,7 @@
      "previous_count": 6,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 14
+     "nights": 15
     },
     {
      "reason": "qa_dismissed keys with no case",
@@ -710,7 +710,7 @@
      "previous_count": 15,
      "trend": "persistent",
      "since": "2026-12-15T22:22:04+00:00",
-     "nights": 10
+     "nights": 11
     }
    ]
   },
@@ -720,7 +720,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 7.2,
+   "seconds": 7.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -731,7 +731,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
