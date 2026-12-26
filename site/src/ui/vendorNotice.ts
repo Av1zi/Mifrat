@@ -30,3 +30,10 @@ export function kspNotice(
   }
   return html`<aside class="vendor-notice" aria-label="KSP"><div class="bleed__inner">${message.join(" ")}</div></aside>`;
 }
+
+/** A skipped source has no valid offer to display; never substitute the old price. */
+export function yahavNotice(lang: Lang, meta?: Pick<SiteMeta, "skipped_vendors">): Html {
+  if (!meta?.skipped_vendors?.includes("yahav")) return html``;
+  const message = lang === "he" ? "מחירי YahavPC אינם זמינים כרגע." : "YahavPC prices are currently unavailable.";
+  return html`<aside class="vendor-notice" aria-label="YahavPC"><div class="bleed__inner">${message}</div></aside>`;
+}

@@ -3,6 +3,7 @@ import json
 import os
 import re
 from datetime import datetime, timedelta, timezone
+from dataclasses import replace
 from pathlib import Path
 import subprocess
 import sys
@@ -15,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 def main():
     from scraper.cloud_detail_gate import eligible
+    from scraper.ops.registry import VENDORS
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         now = datetime(2026, 12, 13, 1, 47, tzinfo=timezone.utc)
@@ -25,6 +27,9 @@ def main():
                "scraped_at": "2026-12-12T23:00:00+00:00"}
         path.write_text(json.dumps(row), encoding="utf-8")
         assert eligible("ivory", now, root)
+        yahav_path = path.with_name("yahav.jsonl")
+        yahav_path.write_text(json.dumps({**row, "vendor_id": "yahav"}), encoding="utf-8")
+        assert eligible("yahav", now, root) == (not VENDORS["yahav"].paused)
         assert not eligible("ivory", now.replace(hour=7), root)
         for stamp in ("2026-12-11T23:00:00+00:00", "2026-12-13T02:00:00+00:00", "invalid"):
             path.write_text(json.dumps({**row, "scraped_at": stamp}), encoding="utf-8")
@@ -34,7 +39,8 @@ def main():
     detail = workflow.split("  detail-scrape:\n", 1)[1].split("  publish-detail:\n", 1)[0]
     publish = workflow.split("  publish-detail:\n", 1)[1]
     for job in (detail, publish):
-        assert "fail-fast: false" in job and "vendor: [ivory, onepc, yahav]" in job
+        expected = "vendor: [ivory, onepc]" if VENDORS["yahav"].paused else "vendor: [ivory, onepc, yahav]"
+        assert "fail-fast: false" in job and expected in job
         assert "publish-detail-${{ matrix.vendor }}" in job, "shared artifact loses vendor isolation"
         assert 'data/raw/detail/$VENDOR.jsonl' in job and 'data/images/$VENDOR/' in job
     assert "python -m scraper.run_cloud_detail" in detail, "workflow bypasses real outcomes"
@@ -73,6 +79,11 @@ if __name__ == "__main__":
     from scraper.items import DetailItem
     vendor, case = sys.argv[2:]
     requests = []
+    # The transport fixtures still test the active code path after a pause.
+    if vendor == "yahav" and runner.VENDORS["yahav"].paused:
+        with patch.object(runner, "CrawlerProcess", side_effect=AssertionError("network runner created")):
+            assert runner.run(vendor) == 1
+        runner.VENDORS["yahav"] = replace(runner.VENDORS["yahav"], paused=None)
 
     class Handler:
         @classmethod

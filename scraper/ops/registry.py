@@ -41,7 +41,9 @@ VENDORS: dict[str, Vendor] = {
             "Nov 22 recovery failed (stream HTTP 403); listing/detail timers remain disabled. "
             "Owner-reviewed cooldown and protocol evidence are required before recovery.")),
         Vendor("ivory", "Ivory", "cloud", True, 500, "06:00"),
-        Vendor("yahav", "YahavPC", "cloud", True, 800, "06:00"),
+        Vendor("yahav", "YahavPC", "cloud", True, 800, "06:00", paused=(
+            "Repeated HTTP 403 on listing sitemap; listing/detail/cover collection temporarily paused. "
+            "Resume only after owner-reviewed source recovery.")),
         Vendor("plonter", "Plonter", "cloud", False, 1800, "06:00", dropped="2026-09-29"),
     )
 }

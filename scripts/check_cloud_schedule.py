@@ -12,6 +12,7 @@ from textwrap import dedent
 
 from check_workflows import ROOT, _jobs, _steps
 from scrape_window import self_test
+sys.path.insert(0, str(ROOT))
 
 
 def _run_step(steps: list[list[tuple[int, str]]], step_id: str) -> str:
@@ -125,6 +126,8 @@ def main() -> int:
         for vendor, now in (("tms", "2026-12-13T22:11:43Z"), ("onepc", "2026-12-13T23:39:38Z")):
             result, _ = run(gate, now, event="push", push_path=f"data/raw/2026-12-14/{vendor}.jsonl")
             assert set(result.splitlines()) >= {"run=true", "night=2026-12-14"}
+            from scraper.ops.registry import VENDORS
+            assert ('list=["ivory"]' if VENDORS["yahav"].paused else 'list=["ivory","yahav"]') in result
             result, log = run(mode, now, event="push")
             assert "fallback=true" in result and "fixture waited" not in log
         for path in ("data/raw/2026-12-13/tms.jsonl", "data/raw/detail/onepc.jsonl",

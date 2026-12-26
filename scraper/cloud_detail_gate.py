@@ -6,10 +6,13 @@ import sys
 
 from scraper.eilat import _stamp
 from scraper.night import scrape_night
+from scraper.ops.registry import VENDORS
 from scripts.scrape_window import allowed, _now
 
 
 def eligible(vendor: str, now: datetime, root: Path = Path(".")) -> bool:
+    if vendor == "yahav" and VENDORS["yahav"].paused:
+        return False
     if not allowed(now):
         return False
     path = root / "data" / "raw" / str(scrape_night(now)) / f"{vendor}.jsonl"

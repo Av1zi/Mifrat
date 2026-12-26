@@ -39,7 +39,7 @@ DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 sys.path.insert(0, str(DATA_DIR.parent))
 
 from scraper.night import install, tonight  # noqa: E402
-from scraper.ops.registry import min_counts  # noqa: E402
+from scraper.ops.registry import VENDORS, min_counts  # noqa: E402
 from scraper.crawl_outcome import outcome, write_result  # noqa: E402
 
 # Per-vendor minimum-item warning thresholds (plan §17 open item, Sep 2026),
@@ -65,6 +65,9 @@ def main():
         sys.exit(1)
 
     spider_name = sys.argv[1]
+    if spider_name == "yahav" and VENDORS["yahav"].paused:
+        print("[error] YahavPC collection paused; no requests made", file=sys.stderr)
+        sys.exit(1)
     if spider_name == "ksp":
         from scraper.ksp_schedule import ready
         if not ready():

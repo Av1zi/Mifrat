@@ -173,6 +173,30 @@ def main() -> int:
                     failures.append("cover failure carried over into another job")
         finally:
             os.chdir(old_cwd)
+    # A paused Yahav offer must not be selected for a new cover fetch;
+    # a healthy alternative remains eligible, and a queued direct image job stops.
+    from scraper.ops.registry import VENDORS
+    from dataclasses import replace
+    with tempfile.TemporaryDirectory() as tmp:
+        old_cwd = Path.cwd()
+        os.chdir(tmp)
+        try:
+            Path("data").mkdir()
+            paused = {"vendor_id": "yahav", "vendor_sku": "paused", "image_url": "https://yahavpc.co.il/photo.jpg"}
+            healthy = {"vendor_id": "1pc", "vendor_sku": "healthy", "image_url": "https://1pc.co.il/photo.jpg"}
+            Path("data/catalog.json").write_text(json.dumps({"products": [
+                {"offers": [paused]},
+                {"offers": [paused, healthy], "image_url": paused["image_url"]}]}))
+            with patch.dict(VENDORS, yahav=replace(VENDORS["yahav"], paused="test pause")), \
+                 patch.object(images, "download_and_save", return_value=False) as fetch, \
+                 patch.object(images, "LAST_HTTP_STATUS", None), \
+                 patch("scraper.site_data._local_image_path", return_value=None):
+                images._backfill_from_catalog(sleep_secs=0)
+                assert fetch.call_count == 1 and fetch.call_args.args[0] == healthy["image_url"]
+                images.process_jsonl("missing.jsonl", "yahav")
+                assert fetch.call_count == 1
+        finally:
+            os.chdir(old_cwd)
     # Real Scrapy engine with an in-memory downloader. Exercises shutdown,
     # robots middleware and feed preservation; never opens a vendor socket.
     engine_cases = ("robots", "catalog", "rate_limit", "challenge", "detail", "success",
@@ -202,6 +226,17 @@ if __name__ == "__main__":
         import scraper.spiders.ksp_detail as detail_module
         case = sys.argv[2]
         requests = []
+        if case == "yahav_denied" and run_spider.VENDORS["yahav"].paused:
+            from dataclasses import replace
+            sys.argv = ["run_spider.py", "yahav"]
+            with patch.object(run_spider, "CrawlerProcess", side_effect=AssertionError("network runner created")):
+                try:
+                    run_spider.main()
+                except SystemExit as exc:
+                    assert exc.code == 1
+                else:
+                    raise AssertionError("paused listing runner did not stop")
+            run_spider.VENDORS["yahav"] = replace(run_spider.VENDORS["yahav"], paused=None)
 
         class FakeHandler:
             def __init__(self, *args, **kwargs):

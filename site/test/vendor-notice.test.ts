@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import schedule from "../../scraper/ksp_schedule.json";
-import { kspNotice } from "../src/ui/vendorNotice";
+import { kspNotice, yahavNotice } from "../src/ui/vendorNotice";
 
 describe("KSP temporary notice", () => {
   it("shows both languages while KSP is paused", () => {
@@ -31,5 +31,15 @@ describe("KSP temporary notice", () => {
     const notice = kspNotice("en", undefined, new Date("2026-11-23T10:00:00Z")).value;
     expect(notice).toContain("temporarily paused");
     expect(notice).not.toContain("planned for");
+  });
+});
+
+describe("YahavPC snapshot expiry notice", () => {
+  it("appears only when the source has been skipped and clears on recovery", () => {
+    expect(yahavNotice("en", { skipped_vendors: ["yahav"] }).value).toContain(
+      "prices are currently unavailable"
+    );
+    expect(yahavNotice("he", { skipped_vendors: ["yahav"] }).value).toContain("אינם זמינים כרגע");
+    expect(yahavNotice("en", { skipped_vendors: [] }).value).toBe("");
   });
 });

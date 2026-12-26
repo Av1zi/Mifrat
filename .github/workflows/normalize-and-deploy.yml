@@ -112,14 +112,10 @@ jobs:
         env:
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            echo "covers=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          event="${{ github.event_name }}"
           last="$(git log -1 --format=%H --grep='^normalize:' || true)"
           read -ra inputs <<< "$NORMALIZE_INPUTS"
-          if [ -n "$last" ] && git diff --quiet "$last" HEAD -- "${inputs[@]}"; then
+          if [ "$event" != "workflow_dispatch" ] && [ -n "$last" ] && git diff --quiet "$last" HEAD -- "${inputs[@]}"; then
             echo "no catalog input change since normalize commit $last; skipping"
             echo "run=false" >> "$GITHUB_OUTPUT"
           else
@@ -129,7 +125,26 @@ jobs:
           # The completion trigger still catches cover input changes since the last build.
           cover_base="${PUSH_BEFORE:-$last}"
           read -ra cover_inputs <<< "$COVER_INPUTS"
-          if [ -z "$cover_base" ] || ! git diff --quiet "$cover_base" HEAD -- "${cover_inputs[@]}"; then
+          # The one explicit Yahav pause activation adds only a network guard
+          # to the downloader; it must not itself trigger vendor cover fetches.
+          # A release commit with the trailer below must be the only downloader
+          # change since cover_base, transition the Yahav registry to paused,
+          # and have no other cover input changes. The same check applies to a
+          # workflow_run or automatic manual-dispatch retry after a racing push.
+          if [ -n "$cover_base" ] &&
+             [ "$(git diff --name-only "$cover_base" HEAD -- "${cover_inputs[@]}" 2>/dev/null)" = "scraper/download_images.py" ]; then
+            pause_commit="$(git log --format=%H "$cover_base"..HEAD -- scraper/download_images.py)"
+            if [ -n "$pause_commit" ] && [[ "$pause_commit" != *$'\n'* ]] &&
+               git show -s --format=%B "$pause_commit" | grep -Fxq 'Mifrat-Cover-Backfill: skip-yahav-pause' &&
+               git show "$pause_commit^:scraper/ops/registry.py" | grep -Fq 'Vendor("yahav", "YahavPC", "cloud", True, 800, "06:00"),' &&
+               git show "$pause_commit:scraper/ops/registry.py" 2>/dev/null | grep -Fq 'Vendor("yahav", "YahavPC", "cloud", True, 800, "06:00", paused=(' &&
+               git show HEAD:scraper/ops/registry.py | grep -Fq 'Vendor("yahav", "YahavPC", "cloud", True, 800, "06:00", paused=(' ; then
+              echo "Yahav pause activation; no cover backfill"
+              echo "covers=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          if [ "$event" = "workflow_dispatch" ] || [ -z "$cover_base" ] || ! git diff --quiet "$cover_base" HEAD -- "${cover_inputs[@]}"; then
             echo "covers=true" >> "$GITHUB_OUTPUT"
           fi
 

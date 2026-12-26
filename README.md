@@ -43,6 +43,8 @@ ended without current prices. The one-shot timer and manual attempts are
 consumed. Further recovery needs a KSP-approved price source; see the
 [KSP status and affiliate API lead](docs/ksp-stream-transport.md).
 
+**YahavPC is temporarily paused.** The cloud sitemap repeatedly returned HTTP 403. Listing and detail jobs and automatic Yahav cover downloads stay disabled; existing snapshots retain the normal 14-day validity window. No new source requests are authorized by the pause. Resume only after owner-reviewed recovery evidence and an explicit reversal of the pause across the registry and cloud matrices.
+
 **Ivory** checks every distinct catalog ID in the published nightly PC
 builder snapshot. The cloud detail job visits ordinary product pages one at
 a time, collecting pending specs first. Each visit also checks both prices.

@@ -344,6 +344,10 @@ LAST_HAD_ALPHA: bool = False
 
 
 def process_jsonl(jsonl_path: str, vendor: str) -> None:
+    from scraper.ops.registry import VENDORS
+    if vendor == "yahav" and VENDORS["yahav"].paused:
+        print("YahavPC image collection paused; no requests made")
+        return
     input_path = Path(jsonl_path)
     if not input_path.exists():
         print(f"No such file: {input_path}")
@@ -545,6 +549,8 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
                 return True
         return False
 
+    from scraper.ops.registry import VENDORS
+
     # One target per photoless product: prefer the offer behind the
     # product's current image_url (keeps catalog ↔ site choice stable),
     # else the first usable offer.
@@ -554,7 +560,9 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
     for product in catalog.get("products", []):
         if _has_photo(product):
             continue
-        offers = [o for o in product.get("offers", []) or [] if _usable_offer(o)]
+        offers = [o for o in product.get("offers", []) or [] if _usable_offer(o)
+                  and not (_vendor_folder(str(o.get("vendor_id") or "")) == "yahav"
+                           and VENDORS["yahav"].paused)]
         if not offers:
             skipped_no_url += 1
             continue
