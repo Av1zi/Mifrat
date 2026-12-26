@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-25T23:30:50+00:00",
+ "generated_at": "2026-12-26T00:01:01+00:00",
  "night": "2026-12-26",
  "suite": "publish",
  "escalate_nights": 3,
@@ -12,7 +12,7 @@
    "title": "Spec schema <-> frontend drift",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -23,7 +23,7 @@
    "title": "Manufacturer data at the schema version",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -45,7 +45,7 @@
    "title": "TMS detail-page parser (fixtures)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -56,7 +56,7 @@
    "title": "Spec merge-layer rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.0,
+   "seconds": 2.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.6,
+   "seconds": 4.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -166,7 +166,7 @@
    "title": "KSP listing-tag mapper",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -177,7 +177,7 @@
    "title": "KSP detail parser",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP delayed recovery and captured routes",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.5,
+   "seconds": 5.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -243,7 +243,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -265,7 +265,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.8,
+   "seconds": 4.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 8.5,
+   "seconds": 12.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -320,7 +320,7 @@
    "title": "Saved-page parsers",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -331,7 +331,7 @@
    "title": "AI-extraction verifier and client",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -364,7 +364,7 @@
    "title": "Spec invariants self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 1.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 2.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 13.9,
+   "seconds": 19.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -474,7 +474,7 @@
    "title": "Site is not a wall of placeholder covers",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -496,7 +496,7 @@
    "title": "Ops report files",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -507,7 +507,7 @@
    "title": "Publish set coherence",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "Spec golden fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -540,7 +540,7 @@
    "title": "Identity-merge invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -551,7 +551,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 8.9,
+   "seconds": 14.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,10 +595,10 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 25.4,
+   "seconds": 39.0,
    "since": "2026-12-20T22:27:09+00:00",
    "nights": 6,
-   "detail": "      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35-2|\n      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35|\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1633 (budget 1700)\n  detail ledger drift                           0 (budget 40)\n  cover files no listing uses                 633 (budget 900)\n  [fail] override manual:storage:ksp-338323-tms-snv3s-4000g reaches no product\n  [fail] override model:case_fan:12-ix120-120mm-1-rgb-black reaches no product\n  [fail] override model:psu:0-20035-6-761345-atom-g750-black reaches no product\n  [fail] override model:storage:skyhawq-st8000vx010-surveillance-8000gb-sata reaches no product\n  [fail] qa_dismissed keys with no case: 16 > budget 10\n[check-ledgers] 5 failure(s)",
+   "detail": "      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35-2|\n      variant_conflict|model:storage:24-7-ironwolf-nas-12000gb-sata-35|\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1633 (budget 1700)\n  detail ledger drift                           0 (budget 40)\n  cover files no listing uses                 638 (budget 900)\n  [fail] override manual:storage:ksp-338323-tms-snv3s-4000g reaches no product\n  [fail] override model:case_fan:12-ix120-120mm-1-rgb-black reaches no product\n  [fail] override model:psu:0-20035-6-761345-atom-g750-black reaches no product\n  [fail] override model:storage:skyhawq-st8000vx010-surveillance-8000gb-sata reaches no product\n  [fail] qa_dismissed keys with no case: 16 > budget 10\n[check-ledgers] 5 failure(s)",
    "reasons": [
     {
      "reason": "Blocked pairs retained for gone listings",
@@ -611,8 +611,8 @@
     {
      "reason": "Override fields · unverified catalog-wide effect",
      "count": 182,
-     "previous_count": 184,
-     "trend": "changed",
+     "previous_count": 182,
+     "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 15
     },
@@ -651,8 +651,8 @@
     {
      "reason": "Unreachable overrides",
      "count": 4,
-     "previous_count": 3,
-     "trend": "changed",
+     "previous_count": 4,
+     "trend": "persistent",
      "since": "2026-12-22T21:51:05+00:00",
      "nights": 4
     },
@@ -666,8 +666,8 @@
     },
     {
      "reason": "cover files no listing uses",
-     "count": 633,
-     "previous_count": 630,
+     "count": 638,
+     "previous_count": 633,
      "trend": "changed",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 15
@@ -683,8 +683,8 @@
     {
      "reason": "enrichment entries no listing reaches",
      "count": 1633,
-     "previous_count": 1632,
-     "trend": "changed",
+     "previous_count": 1633,
+     "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 15
     },
@@ -707,8 +707,8 @@
     {
      "reason": "qa_dismissed keys with no case",
      "count": 16,
-     "previous_count": 15,
-     "trend": "changed",
+     "previous_count": 16,
+     "trend": "persistent",
      "since": "2026-12-15T22:22:04+00:00",
      "nights": 11
     }
@@ -720,7 +720,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.7,
+   "seconds": 5.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -731,7 +731,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -742,7 +742,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -753,7 +753,7 @@
    "title": "Site image resolvability (2% budget)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""

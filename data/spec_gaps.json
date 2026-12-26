@@ -1,6 +1,16 @@
 {
-  "generated_at": "2026-12-25T23:28:21.657730+00:00",
+  "generated_at": "2026-12-25T23:57:32.601596+00:00",
   "gaps": [
+    {
+      "category": "cpu",
+      "label": "מעבד",
+      "count": 100,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "manual:cpu:1pc-105172-tms-c6700t"
+      ]
+    },
     {
       "category": "case",
       "label": "ממשק",
@@ -9,16 +19,6 @@
         "case:lian-li:a4-h2o-silver",
         "model:case:0-4-mitx-ridge-white",
         "model:case:011-case-dynamic-full-pc-tower-white"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מעבד",
-      "count": 98,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "manual:cpu:1pc-105172-tms-c6700t"
       ]
     },
     {
@@ -154,7 +154,7 @@
     {
       "category": "gpu",
       "label": "כרטיס גרפי",
-      "count": 20,
+      "count": 21,
       "products": [
         "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
         "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
@@ -292,6 +292,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "דור מעבד",
+      "count": 15,
+      "products": [
+        "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
+        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
+        "model:cpu:14700f-tray"
+      ]
+    },
+    {
       "category": "aio",
       "label": "חיבורי RGB",
       "count": 15,
@@ -412,16 +422,6 @@
       ]
     },
     {
-      "category": "cpu",
-      "label": "דור מעבד",
-      "count": 14,
-      "products": [
-        "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
-        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
-        "model:cpu:14700f-tray"
-      ]
-    },
-    {
       "category": "aio",
       "label": "מאווררים",
       "count": 14,
@@ -539,6 +539,16 @@
         "model:case:100r-mag-pano-pz",
         "model:case:100r-mag-pano-pz-white",
         "model:case:130r-mag-midi-pano-pz-tower-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה דיגיטלית מקסימלית",
+      "count": 13,
+      "products": [
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
+        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -729,16 +739,6 @@
         "model:cpu:14900ks-tray",
         "model:cpu:245k-tray",
         "model:cpu:245kf-tray"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "רזולוציה דיגיטלית מקסימלית",
-      "count": 12,
-      "products": [
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:08d7-193075n-5060-n506t2-rtx-ti-twin-x2-8gb",
-        "model:gpu:08d7x-193075n-5060-8gb-n506t2-oc-rtx-ti-twin-x2-8gb"
       ]
     },
     {
@@ -2073,6 +2073,26 @@
     },
     {
       "category": "storage",
+      "label": "זיכרון הבזק",
+      "count": 5,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+        "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
+        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "טמפרטורת עבודה",
+      "count": 5,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+        "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280",
+        "model:storage:512gqn-sd250-sd250-500gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "סוג זכרון",
       "count": 5,
       "products": [
@@ -2553,11 +2573,21 @@
     },
     {
       "category": "storage",
-      "label": "זיכרון הבזק",
+      "label": "מק״ט יצרן",
       "count": 4,
       "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
         "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
-        "model:storage:1tb-m450-spatium-v1-1000gb-pcie4",
+        "model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "התקנה",
+      "count": 4,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+        "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
         "model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280"
       ]
     },
@@ -2589,16 +2619,6 @@
         "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2",
         "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "טמפרטורת עבודה",
-      "count": 4,
-      "products": [
-        "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280",
-        "model:storage:512gqn-sd250-sd250-500gb-sata-25",
-        "model:storage:lns100-1000gb-sata-25"
       ]
     },
     {
@@ -2909,6 +2929,16 @@
         "model:cooler_air:410-boreas-e1-120mm-black",
         "model:cooler_air:410-boreas-e1-wh-120mm-white",
         "model:cooler_air:aa13-corefrozr-mag-white"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "מפרט",
+      "count": 3,
+      "products": [
+        "model:cpu:10100-tray",
+        "model:cpu:11400f-tray",
+        "model:cpu:13900k"
       ]
     },
     {
@@ -3523,32 +3553,32 @@
     },
     {
       "category": "storage",
+      "label": "טמפרטורת אחסון",
+      "count": 3,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+        "model:storage:lns100-1000gb-sata-25",
+        "model:storage:pm883-960gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "קירור",
+      "count": 3,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "יבואן",
       "count": 3,
       "products": [
         "model:storage:0x4-pcie3-256gb-nvme-m22280",
         "model:storage:2-256gb-5-sata3-ssd-256gb-25",
         "model:storage:elite-gen4x4-mp600-1000gb-nvme-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק״ט יצרן",
-      "count": 3,
-      "products": [
-        "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
-        "model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280",
-        "model:storage:512gqn-sd250-sd250-500gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "התקנה",
-      "count": 3,
-      "products": [
-        "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
-        "model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280",
-        "model:storage:512gqn-sd250-sd250-500gb-sata-25"
       ]
     },
     {
@@ -4166,15 +4196,6 @@
       "products": [
         "model:cooler_air:410-boreas-e1-120mm-black",
         "model:cooler_air:410-boreas-e1-wh-120mm-white"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "מפרט",
-      "count": 2,
-      "products": [
-        "model:cpu:10100-tray",
-        "model:cpu:11400f-tray"
       ]
     },
     {
@@ -5844,6 +5865,15 @@
     },
     {
       "category": "storage",
+      "label": "מידות עם גוף קירור",
+      "count": 2,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "עובי",
       "count": 2,
       "products": [
@@ -5867,15 +5897,6 @@
       "products": [
         "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
         "model:storage:512gqn-sd250-sd250-500gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "קירור",
-      "count": 2,
-      "products": [
-        "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme",
-        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
       ]
     },
     {
@@ -6047,15 +6068,6 @@
       "products": [
         "model:storage:lns100-1000gb-sata-25",
         "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "טמפרטורת אחסון",
-      "count": 2,
-      "products": [
-        "model:storage:lns100-1000gb-sata-25",
-        "model:storage:pm883-960gb-sata-25"
       ]
     },
     {
@@ -7263,6 +7275,14 @@
       "count": 1,
       "products": [
         "model:cpu:12600kf-tray"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "גודל זיכרון",
+      "count": 1,
+      "products": [
+        "model:cpu:13900k"
       ]
     },
     {
@@ -10603,6 +10623,110 @@
     },
     {
       "category": "storage",
+      "label": "גרסת פרוטוקול",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "קריאה רציפה במחשב",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "כתיבה רציפה במחשב",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "זמן ממוצע בין תקלות",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "תקנים ואישורים",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "משקל עם גוף קירור",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "משקל ללא גוף קירור",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "היקף כתיבה (TBW)",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מידות ללא גוף קירור",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "תיקון שגיאות",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "עמידות בזעזועים",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "תאימות לקונסולה",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מגבלת אחריות היצרן",
+      "count": 1,
+      "products": [
+        "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "קריאה מרבית",
       "count": 1,
       "products": [
@@ -10652,14 +10776,6 @@
     {
       "category": "storage",
       "label": "זיכרון Flash",
-      "count": 1,
-      "products": [
-        "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מידות עם גוף קירור",
       "count": 1,
       "products": [
         "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"

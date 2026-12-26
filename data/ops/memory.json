@@ -460,7 +460,7 @@
 "1pc:157672":"model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm",
 "1pc:157880":"model:storage:elite-gen4x4-mp600-1000gb-nvme-m22280",
 "1pc:157890":"model:gpu:256bit-580-rx-v4-8gb",
-"1pc:157893":"model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx",
+"1pc:157893":"model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx-8gb",
 "1pc:157898":"model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx",
 "1pc:157899":"model:case_fan:120-3-neon-pwm-120mm-rgb-black",
 "1pc:157900":"model:case_fan:120-neon-pwm-120mm-rgb-black",
@@ -700,7 +700,7 @@
 "1pc:171360":"model:aio:360-chione-e4-wh-360mm-white",
 "1pc:171361":"model:aio:360-chione-e4-360mm",
 "1pc:171364":"model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-black",
-"1pc:171376":"model:memory:3rd-cl46-d516g5600sa3rd-samsung-16gb-5600mhz-cl46",
+"1pc:171376":"model:memory:3rd-cl46-d516g5600sa3rd-16gb-x1-5600mhz-cl46",
 "1pc:171377":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46",
 "1pc:171382":"model:gpu:3050-6gb-90yv0k60-dual-geforce-m0na00-oc-rtx-6gb",
 "1pc:171389":"model:motherboard:eagle-wifi7-x870-atx",
@@ -20750,8 +20750,8 @@
 "ASUS Dual GeForce RTX 3050 6GB",
 "gpu"
 ],
-"model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx":[
-"Gigabyte GeForce RTX 3050",
+"model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx-8gb":[
+"Gigabyte GeForce RTX 3050 8GB",
 "gpu"
 ],
 "model:gpu:3050-geforce-pegasus-rtx-6gb":[
@@ -23086,8 +23086,8 @@
 "Micron DDR5 16GB 5600 CL46 3rd Party",
 "memory"
 ],
-"model:memory:3rd-cl46-d516g5600sa3rd-samsung-16gb-5600mhz-cl46":[
-"Samsung 16GB DDR5 5600MHz CL46",
+"model:memory:3rd-cl46-d516g5600sa3rd-16gb-x1-5600mhz-cl46":[
+"Samsung 16GB DDR5 (1x16GB) 5600MHz CL46",
 "memory"
 ],
 "model:memory:48-kf560c32rsa-48gb-6000mhz-cl40-rgb-blacksilver":[
@@ -28167,7 +28167,7 @@
 "storage"
 ],
 "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280":[
-"ADATA Legend PRO Sleg-900P-1TCS 1TB NVMe Gen4 M.2-2280",
+"ADATA Legend PRO Sleg-900P-1TCS 1TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:0-2-2tb-4-m-nv5000-pcie-ssd-2000gb-pciegen4x4-m22280":[
