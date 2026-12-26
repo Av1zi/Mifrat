@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T23:57:32.601596+00:00",
+  "generated_at": "2026-12-26T15:26:10.302158+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -142207,6 +142207,9 @@
         "part_numbers": "GP-P750BS",
         "part_number": "GP-P750BS",
         "mpn": "GP-P750BS",
+        "wattage_w": 750,
+        "wattage": "750W",
+        "power_consumption": 750,
         "sata_connectors": 7,
         "sata_power_connectors": 7
       },
@@ -142226,7 +142229,7 @@
           "תקופת ותנאי האחריות": "שלוש שנים"
         }
       },
-      "product_id": "model:psu:gp-p750bs"
+      "product_id": "model:psu:gp-p750bs-750w"
     },
     {
       "vendor_id": "1pc",
@@ -142259,6 +142262,9 @@
         "part_numbers": "MPM-85F4-AFG-C3B0CNP",
         "part_number": "MPM-85F4-AFG-C3B0CNP",
         "mpn": "MPM-85F4-AFG-C3B0CNP",
+        "wattage_w": 850,
+        "wattage": "850W",
+        "power_consumption": 850,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142288,7 +142294,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:85f4-afg-c3b0cnp-mpm"
+      "product_id": "model:psu:85f4-afg-c3b0cnp-mpm-850w"
     },
     {
       "vendor_id": "1pc",
@@ -142321,6 +142327,9 @@
         "part_numbers": "GP-GME750GM PG5",
         "part_number": "GP-GME750GM PG5",
         "mpn": "GP-GME750GM PG5",
+        "wattage_w": 750,
+        "wattage": "750W",
+        "power_consumption": 750,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142350,7 +142359,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:gme750gm-gp-pg5"
+      "product_id": "model:psu:gme750gm-gp-pg5-750w"
     },
     {
       "vendor_id": "1pc",
@@ -142383,6 +142392,9 @@
         "part_numbers": "GP-GME750GM PG5 ICE",
         "part_number": "GP-GME750GM PG5 ICE",
         "mpn": "GP-GME750GM PG5 ICE",
+        "wattage_w": 750,
+        "wattage": "750W",
+        "power_consumption": 750,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142412,7 +142424,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:gme750gm-gp-ice-pg5"
+      "product_id": "model:psu:gme750gm-gp-ice-pg5-750w"
     },
     {
       "vendor_id": "1pc",
@@ -142445,6 +142457,9 @@
         "part_numbers": "MPM-A0F4-AFG",
         "part_number": "MPM-A0F4-AFG",
         "mpn": "MPM-A0F4-AFG",
+        "wattage_w": 1000,
+        "wattage": "1000W",
+        "power_consumption": 1000,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142473,7 +142488,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:a0f4-afg-mpm"
+      "product_id": "model:psu:a0f4-afg-mpm-1000w"
     },
     {
       "vendor_id": "1pc",
@@ -142506,6 +142521,9 @@
         "part_numbers": "MPW-A001-AFAG-BWO",
         "part_number": "MPW-A001-AFAG-BWO",
         "mpn": "MPW-A001-AFAG-BWO",
+        "wattage_w": 1000,
+        "wattage": "1000W",
+        "power_consumption": 1000,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142534,7 +142552,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:a001-afag-bwo-mpw"
+      "product_id": "model:psu:a001-afag-bwo-mpw-1000w"
     },
     {
       "vendor_id": "1pc",
@@ -142567,6 +142585,9 @@
         "part_numbers": "GP-GME850GM PG5 ICE",
         "part_number": "GP-GME850GM PG5 ICE",
         "mpn": "GP-GME850GM PG5 ICE",
+        "wattage_w": 850,
+        "wattage": "850W",
+        "power_consumption": 850,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142596,7 +142617,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:gme850gm-gp-ice-pg5"
+      "product_id": "model:psu:gme850gm-gp-ice-pg5-850w"
     },
     {
       "vendor_id": "1pc",
@@ -142629,6 +142650,9 @@
         "part_numbers": "GP-GME1000GM PG5 ICE",
         "part_number": "GP-GME1000GM PG5 ICE",
         "mpn": "GP-GME1000GM PG5 ICE",
+        "wattage_w": 1000,
+        "wattage": "1000W",
+        "power_consumption": 1000,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 1,
@@ -142658,7 +142682,7 @@
           "תקופת ותנאי האחריות": "חמש שנים"
         }
       },
-      "product_id": "model:psu:gme1000gm-gp-ice-pg5"
+      "product_id": "model:psu:gme1000gm-gp-ice-pg5-1000w"
     },
     {
       "vendor_id": "1pc",
@@ -142691,6 +142715,9 @@
         "part_numbers": "MPS-K001-AFBP-NBWO",
         "part_number": "MPS-K001-AFBP-NBWO",
         "mpn": "MPS-K001-AFBP-NBWO",
+        "wattage_w": 2000,
+        "wattage": "2000W",
+        "power_consumption": 2000,
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
         "pcie16_connectors": 2,
@@ -1343347,8 +1343374,8 @@
         "color": "vendor",
         "pcie16_connectors": "vendor",
         "sata_connectors": "vendor",
-        "atx_version": "vendor",
         "wattage_w": "vendor",
+        "atx_version": "vendor",
         "efficiency": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1346495,6 +1346522,9 @@
             "part_numbers": "MPS-K001-AFBP-NBWO",
             "part_number": "MPS-K001-AFBP-NBWO",
             "mpn": "MPS-K001-AFBP-NBWO",
+            "wattage_w": 2000,
+            "wattage": "2000W",
+            "power_consumption": 2000,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 2,
@@ -1346592,6 +1346622,9 @@
           "part_numbers": "MPS-K001-AFBP-NBWO",
           "part_number": "MPS-K001-AFBP-NBWO",
           "mpn": "MPS-K001-AFBP-NBWO",
+          "wattage_w": 2000,
+          "wattage": "2000W",
+          "power_consumption": 2000,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 2,
@@ -1346631,6 +1346664,7 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "vendor",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
@@ -1346638,7 +1346672,6 @@
         "manufacturer": "vendor",
         "efficiency": "vendor",
         "color": "vendor",
-        "wattage_w": "vendor",
         "modular": "vendor",
         "fan_size_mm": "vendor",
         "type": "vendor",
@@ -1385433,8 +1385466,8 @@
         "color": "vendor",
         "sata_connectors": "vendor",
         "pcie16_connectors": "vendor",
-        "atx_version": "vendor",
         "wattage_w": "vendor",
+        "atx_version": "vendor",
         "efficiency": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1388535,7 +1388568,7 @@
       }
     },
     {
-      "product_id": "model:psu:85f4-afg-c3b0cnp-mpm",
+      "product_id": "model:psu:85f4-afg-c3b0cnp-mpm-850w",
       "canonical_name": "Cooler Master MPM-85F4-AFG-C3B0CNP 850W",
       "description": null,
       "category": "psu",
@@ -1388602,6 +1388635,9 @@
             "part_numbers": "MPM-85F4-AFG-C3B0CNP",
             "part_number": "MPM-85F4-AFG-C3B0CNP",
             "mpn": "MPM-85F4-AFG-C3B0CNP",
+            "wattage_w": 850,
+            "wattage": "850W",
+            "power_consumption": 850,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1388643,6 +1388679,9 @@
           "part_numbers": "MPM-85F4-AFG-C3B0CNP",
           "part_number": "MPM-85F4-AFG-C3B0CNP",
           "mpn": "MPM-85F4-AFG-C3B0CNP",
+          "wattage_w": 850,
+          "wattage": "850W",
+          "power_consumption": 850,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1388682,13 +1388721,13 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "override",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "series_wattage_range": "extracted",
-        "wattage_w": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
@@ -1389437,7 +1389476,7 @@
       }
     },
     {
-      "product_id": "model:psu:a001-afag-bwo-mpw",
+      "product_id": "model:psu:a001-afag-bwo-mpw-1000w",
       "canonical_name": "Cooler Master MPW-A001-Afag-BWO 1000W 80 PLUS Gold",
       "description": null,
       "category": "psu",
@@ -1389509,6 +1389548,9 @@
             "part_numbers": "MPW-A001-AFAG-BWO",
             "part_number": "MPW-A001-AFAG-BWO",
             "mpn": "MPW-A001-AFAG-BWO",
+            "wattage_w": 1000,
+            "wattage": "1000W",
+            "power_consumption": 1000,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1389550,6 +1389592,9 @@
           "part_numbers": "MPW-A001-AFAG-BWO",
           "part_number": "MPW-A001-AFAG-BWO",
           "mpn": "MPW-A001-AFAG-BWO",
+          "wattage_w": 1000,
+          "wattage": "1000W",
+          "power_consumption": 1000,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1389589,12 +1389634,12 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "vendor",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "wattage_w": "extracted",
         "efficiency": "extracted",
         "eps8_connectors": "extracted",
         "pcie8_connectors": "extracted",
@@ -1389754,8 +1389799,8 @@
       }
     },
     {
-      "product_id": "model:psu:a0f4-afg-mpm",
-      "canonical_name": "COOLER MASTER MPM A0F4 AFG",
+      "product_id": "model:psu:a0f4-afg-mpm-1000w",
+      "canonical_name": "Cooler Master MPM-A0F4-AFG 1000W",
       "description": null,
       "category": "psu",
       "brand": "Cooler Master",
@@ -1389770,12 +1389815,19 @@
         "part_numbers": "MPM-A0F4-AFG",
         "part_number": "MPM-A0F4-AFG",
         "mpn": "MPM-A0F4-AFG",
+        "type": "ATX",
+        "form_factor": "ATX",
+        "wattage_w": 1000,
+        "wattage": "1000W",
+        "power_consumption": 1000,
         "series_wattage_range": "1000W",
         "wattage_range": "1000W",
         "series_power_range": "1000W",
         "fanless": "No",
         "atx_version": "ATX 3.1",
         "atx_standard": "ATX 3.1",
+        "atx4_connectors": 1,
+        "atx_24pin": 1,
         "eps8_connectors": 2,
         "cpu_power_connectors": 2,
         "pcie16_connectors": 1,
@@ -1389816,6 +1389868,9 @@
             "part_numbers": "MPM-A0F4-AFG",
             "part_number": "MPM-A0F4-AFG",
             "mpn": "MPM-A0F4-AFG",
+            "wattage_w": 1000,
+            "wattage": "1000W",
+            "power_consumption": 1000,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1389857,6 +1389912,9 @@
           "part_numbers": "MPM-A0F4-AFG",
           "part_number": "MPM-A0F4-AFG",
           "mpn": "MPM-A0F4-AFG",
+          "wattage_w": 1000,
+          "wattage": "1000W",
+          "power_consumption": 1000,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1389875,8 +1389933,8 @@
         "part_numbers": [
           "MPM-A0F4-AFG"
         ],
-        "type": null,
-        "wattage_w": null,
+        "type": "ATX",
+        "wattage_w": 1000,
         "series_wattage_range": "1000W",
         "efficiency": null,
         "modular": null,
@@ -1389884,7 +1389942,7 @@
         "fan_size_mm": null,
         "fanless": false,
         "atx_version": "ATX 3.1",
-        "atx4_connectors": null,
+        "atx4_connectors": 1,
         "eps8_connectors": 2,
         "pcie16_connectors": 1,
         "pcie8_connectors": null,
@@ -1389896,6 +1389954,7 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "vendor",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
@@ -1389903,6 +1389962,8 @@
         "manufacturer": "vendor",
         "series_wattage_range": "extracted",
         "eps8_connectors": "extracted",
+        "type": "derived:psu.no_small_form_marker",
+        "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
     },
@@ -1393224,8 +1393285,8 @@
         "color": "vendor",
         "sata_connectors": "vendor",
         "pcie16_connectors": "vendor",
-        "atx_version": "vendor",
         "wattage_w": "vendor",
+        "atx_version": "vendor",
         "efficiency": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1400275,7 +1400336,7 @@
       }
     },
     {
-      "product_id": "model:psu:gme1000gm-gp-ice-pg5",
+      "product_id": "model:psu:gme1000gm-gp-ice-pg5-1000w",
       "canonical_name": "Gigabyte GP-GME1000GM PG5 ICE 1000W",
       "description": null,
       "category": "psu",
@@ -1400339,6 +1400400,9 @@
             "part_numbers": "GP-GME1000GM PG5 ICE",
             "part_number": "GP-GME1000GM PG5 ICE",
             "mpn": "GP-GME1000GM PG5 ICE",
+            "wattage_w": 1000,
+            "wattage": "1000W",
+            "power_consumption": 1000,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1400380,6 +1400444,9 @@
           "part_numbers": "GP-GME1000GM PG5 ICE",
           "part_number": "GP-GME1000GM PG5 ICE",
           "mpn": "GP-GME1000GM PG5 ICE",
+          "wattage_w": 1000,
+          "wattage": "1000W",
+          "power_consumption": 1000,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1400419,19 +1400486,19 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "override",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "wattage_w": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
     },
     {
-      "product_id": "model:psu:gme750gm-gp-ice-pg5",
+      "product_id": "model:psu:gme750gm-gp-ice-pg5-750w",
       "canonical_name": "Gigabyte GP-GME750GM PG5 ICE 750W",
       "description": null,
       "category": "psu",
@@ -1400495,6 +1400562,9 @@
             "part_numbers": "GP-GME750GM PG5 ICE",
             "part_number": "GP-GME750GM PG5 ICE",
             "mpn": "GP-GME750GM PG5 ICE",
+            "wattage_w": 750,
+            "wattage": "750W",
+            "power_consumption": 750,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1400536,6 +1400606,9 @@
           "part_numbers": "GP-GME750GM PG5 ICE",
           "part_number": "GP-GME750GM PG5 ICE",
           "mpn": "GP-GME750GM PG5 ICE",
+          "wattage_w": 750,
+          "wattage": "750W",
+          "power_consumption": 750,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1400575,19 +1400648,19 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "override",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "wattage_w": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
     },
     {
-      "product_id": "model:psu:gme750gm-gp-pg5",
+      "product_id": "model:psu:gme750gm-gp-pg5-750w",
       "canonical_name": "Gigabyte GP-GME750GM PG5 750W",
       "description": null,
       "category": "psu",
@@ -1400651,6 +1400724,9 @@
             "part_numbers": "GP-GME750GM PG5",
             "part_number": "GP-GME750GM PG5",
             "mpn": "GP-GME750GM PG5",
+            "wattage_w": 750,
+            "wattage": "750W",
+            "power_consumption": 750,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1400692,6 +1400768,9 @@
           "part_numbers": "GP-GME750GM PG5",
           "part_number": "GP-GME750GM PG5",
           "mpn": "GP-GME750GM PG5",
+          "wattage_w": 750,
+          "wattage": "750W",
+          "power_consumption": 750,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1400731,19 +1400810,19 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "override",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "wattage_w": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
     },
     {
-      "product_id": "model:psu:gme850gm-gp-ice-pg5",
+      "product_id": "model:psu:gme850gm-gp-ice-pg5-850w",
       "canonical_name": "Gigabyte GP-GME850GM PG5 ICE 850W",
       "description": null,
       "category": "psu",
@@ -1400807,6 +1400886,9 @@
             "part_numbers": "GP-GME850GM PG5 ICE",
             "part_number": "GP-GME850GM PG5 ICE",
             "mpn": "GP-GME850GM PG5 ICE",
+            "wattage_w": 850,
+            "wattage": "850W",
+            "power_consumption": 850,
             "atx_version": "ATX 3.1",
             "atx_standard": "ATX 3.1",
             "pcie16_connectors": 1,
@@ -1400848,6 +1400930,9 @@
           "part_numbers": "GP-GME850GM PG5 ICE",
           "part_number": "GP-GME850GM PG5 ICE",
           "mpn": "GP-GME850GM PG5 ICE",
+          "wattage_w": 850,
+          "wattage": "850W",
+          "power_consumption": 850,
           "atx_version": "ATX 3.1",
           "atx_standard": "ATX 3.1",
           "pcie16_connectors": 1,
@@ -1400887,12 +1400972,12 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "override",
         "atx_version": "vendor",
         "pcie16_connectors": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "wattage_w": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
@@ -1401347,7 +1401432,7 @@
       }
     },
     {
-      "product_id": "model:psu:gp-p750bs",
+      "product_id": "model:psu:gp-p750bs-750w",
       "canonical_name": "Gigabyte GP-P750BS 750W",
       "description": null,
       "category": "psu",
@@ -1401407,6 +1401492,9 @@
             "part_numbers": "GP-P750BS",
             "part_number": "GP-P750BS",
             "mpn": "GP-P750BS",
+            "wattage_w": 750,
+            "wattage": "750W",
+            "power_consumption": 750,
             "sata_connectors": 7,
             "sata_power_connectors": 7
           },
@@ -1401441,6 +1401529,9 @@
           "part_numbers": "GP-P750BS",
           "part_number": "GP-P750BS",
           "mpn": "GP-P750BS",
+          "wattage_w": 750,
+          "wattage": "750W",
+          "power_consumption": 750,
           "sata_connectors": 7,
           "sata_power_connectors": 7
         },
@@ -1401473,11 +1401564,11 @@
       },
       "spec_sources": {
         "sata_connectors": "vendor",
+        "wattage_w": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "series_wattage_range": "extracted",
-        "wattage_w": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
@@ -1468365,6 +1468456,14 @@
     "model:cpu:12700f": "model:cpu:corei712700f",
     "model:cpu:14700kf-tray": "model:cpu:corei714700kf-tray",
     "model:cpu:14900k-tray": "model:cpu:corei914900k-tray",
+    "model:psu:gp-p750bs": "model:psu:gp-p750bs-750w",
+    "model:psu:85f4-afg-c3b0cnp-mpm": "model:psu:85f4-afg-c3b0cnp-mpm-850w",
+    "model:psu:gme750gm-gp-pg5": "model:psu:gme750gm-gp-pg5-750w",
+    "model:psu:gme750gm-gp-ice-pg5": "model:psu:gme750gm-gp-ice-pg5-750w",
+    "model:psu:a0f4-afg-mpm": "model:psu:a0f4-afg-mpm-1000w",
+    "model:psu:a001-afag-bwo-mpw": "model:psu:a001-afag-bwo-mpw-1000w",
+    "model:psu:gme850gm-gp-ice-pg5": "model:psu:gme850gm-gp-ice-pg5-850w",
+    "model:psu:gme1000gm-gp-ice-pg5": "model:psu:gme1000gm-gp-ice-pg5-1000w",
     "model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx": "model:gpu:3050-8gd-gv-n3050wf2ocv2-n3050wf2ocv28gd-rtx-8gb",
     "model:memory:3rd-cl46-d516g5600sa3rd-samsung-16gb-5600mhz-cl46": "model:memory:3rd-cl46-d516g5600sa3rd-16gb-x1-5600mhz-cl46",
     "model:memory:rgb-vengeance-64gb-x2-6400mhz-cl32-rgb-black": "model:memory:0-2x32gb-3-6400-cl32-vengeance-xmp-64gb-x2-6400mhz-cl32-rgb-black",
@@ -1470856,12 +1470955,12 @@
     "model:case:cc-9011349-ww": "model:case:9011349-cc-ww",
     "model:case:cc-9011350-ww": "model:case:9011350-cc-ww",
     "model:psu:mpe-8506-acag-bwo": "model:psu:1-1-3-5-850w-active-atx-gold-modular-mwe-non-pcie-pfc-ready-v3-850w-no-black",
-    "model:psu:mpm-85f4-afg-c3b0cnp": "model:psu:85f4-afg-c3b0cnp-mpm",
-    "model:psu:gp-gme750gm-pg5": "model:psu:gme750gm-gp-pg5",
-    "model:psu:gp-gme750gm-pg5-ice": "model:psu:gme750gm-gp-ice-pg5",
-    "model:psu:mpw-a001-afag-bwo": "model:psu:a001-afag-bwo-mpw",
-    "model:psu:gp-gme850gm-pg5-ice": "model:psu:gme850gm-gp-ice-pg5",
-    "model:psu:gp-gme1000gm-pg5-ice": "model:psu:gme1000gm-gp-ice-pg5",
+    "model:psu:mpm-85f4-afg-c3b0cnp": "model:psu:85f4-afg-c3b0cnp-mpm-850w",
+    "model:psu:gp-gme750gm-pg5": "model:psu:gme750gm-gp-pg5-750w",
+    "model:psu:gp-gme750gm-pg5-ice": "model:psu:gme750gm-gp-ice-pg5-750w",
+    "model:psu:mpw-a001-afag-bwo": "model:psu:a001-afag-bwo-mpw-1000w",
+    "model:psu:gp-gme850gm-pg5-ice": "model:psu:gme850gm-gp-ice-pg5-850w",
+    "model:psu:gp-gme1000gm-pg5-ice": "model:psu:gme1000gm-gp-ice-pg5-1000w",
     "model:psu:mps-k001-afbp-nbwo": "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
     "model:memory:premier-ad4u320038g22-sgn-8gb": "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
     "model:motherboard:b760m-aorus-elite-wifi6e-b760m-a-e-wf6e-microatx": "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
@@ -1473622,14 +1473721,14 @@
     "case:1pc:1pc-222860": "model:case:e600-kgnn-s02",
     "mpn:case:cc9011349ww": "model:case:9011349-cc-ww",
     "mpn:case:cc9011350ww": "model:case:9011350-cc-ww",
-    "psu:1pc:1pc-222865": "model:psu:gp-p750bs",
+    "psu:1pc:1pc-222865": "model:psu:gp-p750bs-750w",
     "psu:1pc:1pc-222866": "model:psu:1-1-3-5-850w-active-atx-gold-modular-mwe-non-pcie-pfc-ready-v3-850w-no-black",
-    "psu:1pc:1pc-222867": "model:psu:85f4-afg-c3b0cnp-mpm",
-    "psu:1pc:1pc-222868": "model:psu:gme750gm-gp-pg5",
-    "psu:1pc:1pc-222869": "model:psu:gme750gm-gp-ice-pg5",
-    "psu:1pc:1pc-222871": "model:psu:a001-afag-bwo-mpw",
-    "psu:1pc:1pc-222872": "model:psu:gme850gm-gp-ice-pg5",
-    "psu:1pc:1pc-222874": "model:psu:gme1000gm-gp-ice-pg5",
+    "psu:1pc:1pc-222867": "model:psu:85f4-afg-c3b0cnp-mpm-850w",
+    "psu:1pc:1pc-222868": "model:psu:gme750gm-gp-pg5-750w",
+    "psu:1pc:1pc-222869": "model:psu:gme750gm-gp-ice-pg5-750w",
+    "psu:1pc:1pc-222871": "model:psu:a001-afag-bwo-mpw-1000w",
+    "psu:1pc:1pc-222872": "model:psu:gme850gm-gp-ice-pg5-850w",
+    "psu:1pc:1pc-222874": "model:psu:gme1000gm-gp-ice-pg5-1000w",
     "psu:1pc:1pc-222875": "model:psu:1-1-3-5-active-full-mighty-modular-pfc-x-2000w-full-black",
     "memory:1pc:1pc-222925": "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
     "motherboard:1pc:1pc-222947": "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
@@ -1489848,7 +1489947,7 @@
     {
       "kind": "variant_conflict",
       "category": "psu",
-      "product_id": "model:psu:gme750gm-gp-ice-pg5",
+      "product_id": "model:psu:gme750gm-gp-ice-pg5-750w",
       "vendor": "",
       "offers": [
         {
@@ -1489867,7 +1489966,7 @@
     {
       "kind": "variant_conflict",
       "category": "psu",
-      "product_id": "model:psu:gme750gm-gp-pg5",
+      "product_id": "model:psu:gme750gm-gp-pg5-750w",
       "vendor": "",
       "offers": [
         {
@@ -1496079,7 +1496178,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "368763efdf6173e0329d08eef0102e21759e75f9",
+  "source_revision": "e6f79d4b9856c86ea53e2a0799372a9a3c2b8156",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1496376,14 +1496475,6 @@
     [
       "model:psu:cx750-750w-no-white",
       "eps8_connectors"
-    ],
-    [
-      "model:storage:7100-gx-optimus-1000gb-pciegen40x4-m22280",
-      "interface"
-    ],
-    [
-      "model:storage:7100-gx-optimus-2000gb-pciegen40x4-m22280",
-      "interface"
     ],
     [
       "model:storage:990-evo-4000gb-pcie4-m22280",
@@ -1502322,7 +1502413,7 @@
       "701a9e616a474f4fe8a10b4bff59a5da058f2572427f3948a84351321991f9c1"
     ],
     [
-      "model:psu:85f4-afg-c3b0cnp-mpm",
+      "model:psu:85f4-afg-c3b0cnp-mpm-850w",
       "wattage_w",
       "7f5055093c5362e90d07ed0d3997b4fd697b3c805c4af38e462d2b866bcfa894"
     ],
@@ -1502357,22 +1502448,22 @@
       "7eeab0d2761d16569cd1524ff8d5b495d62f696462d6a2a0698459f5245da7f5"
     ],
     [
-      "model:psu:gme1000gm-gp-ice-pg5",
+      "model:psu:gme1000gm-gp-ice-pg5-1000w",
       "wattage_w",
       "ba1f54a412b3e2f445f9bad8fb302d31661b5b865ace961d47b03447ee57e2fb"
     ],
     [
-      "model:psu:gme750gm-gp-ice-pg5",
+      "model:psu:gme750gm-gp-ice-pg5-750w",
       "wattage_w",
       "d8d4ac109da165b620db6843a3433531a9b6fb140fda82b89c8f35f6fc74bf89"
     ],
     [
-      "model:psu:gme750gm-gp-pg5",
+      "model:psu:gme750gm-gp-pg5-750w",
       "wattage_w",
       "ac9744e1607132df241be6641811b7a022295fa01de32a244dfb4c4b157381e4"
     ],
     [
-      "model:psu:gme850gm-gp-ice-pg5",
+      "model:psu:gme850gm-gp-ice-pg5-850w",
       "wattage_w",
       "2f3b5fdbec5365f03f649de31f12ceaa3c8b38ecb5c6876362b182c9a88bd1be"
     ],
@@ -1502382,7 +1502473,7 @@
       "3e4967fdb9efbe598dc200a0c3b75278c042a08679a449e2fe4f58ed6c487da4"
     ],
     [
-      "model:psu:gp-p750bs",
+      "model:psu:gp-p750bs-750w",
       "wattage_w",
       "2ec87ea4da2a46eba15ae2da4dc1c49a3a553b8f3397242efb42730cc951e6d9"
     ],
@@ -1504197,8 +1504288,8 @@
     },
     "distinct_disagreements": 6241,
     "distinct_product_fields": 5131,
-    "open_product_fields": 77,
-    "audit_only_spec_comparisons": 4627,
+    "open_product_fields": 75,
+    "audit_only_spec_comparisons": 4629,
     "audit_only_by_reason": {
       "calculated_volume": 9,
       "compatible_audio_scope": 4,
@@ -1504224,7 +1504315,7 @@
       "compatible_side_panel": 67,
       "compatible_sockets": 24,
       "compatible_speeds": 2,
-      "compatible_storage": 358,
+      "compatible_storage": 360,
       "compatible_usb": 418,
       "compatible_video_scope": 104,
       "estimated_filter": 37,
@@ -1504240,33 +1504331,26 @@
       "wrong_brand_filter": 22
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 113,
+    "open_total": 110,
     "open_by_kind": {
-      "core_gap": 2,
+      "core_gap": 1,
       "duplicate_vendor": 5,
       "identity_merge": 3,
       "packaging_conflict": 14,
-      "spec_conflict": 77,
+      "spec_conflict": 75,
       "variant_conflict": 12
     },
     "sampled_open_by_kind": {
-      "core_gap": 2,
+      "core_gap": 1,
       "duplicate_vendor": 3,
       "identity_merge": 3,
       "packaging_conflict": 3,
-      "spec_conflict": 19,
+      "spec_conflict": 18,
       "variant_conflict": 3
     },
     "reopened_reviews": 10,
     "legacy_unverified": 832,
     "by_scope": [
-      {
-        "kind": "core_gap",
-        "category": "psu",
-        "field": "",
-        "disposition": "open",
-        "count": 1
-      },
       {
         "kind": "core_gap",
         "category": "storage",
@@ -1506778,7 +1506862,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "audit_only",
-        "count": 245
+        "count": 247
       },
       {
         "kind": "spec_conflict",
@@ -1506799,7 +1506883,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "open",
-        "count": 3
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1507380,9 +1507464,9 @@
       {
         "category": "storage",
         "field": "interface",
-        "decisions": 3,
+        "decisions": 1,
         "applicable": 247,
-        "per_1000": 12.15
+        "per_1000": 4.05
       }
     ],
     "audit": {
@@ -1507395,7 +1507479,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-25T23:28:21.657730+00:00",
+      "previous_generated_at": "2026-12-25T23:57:32.601596+00:00",
       "families": [
         {
           "category": "aio",
@@ -1507784,15 +1507868,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 9.52,
-            "new": 4.76,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.76,
             "reopened": 4.76,
             "newly_unknown": 0.0
           }
@@ -1507824,15 +1507908,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.76,
-            "new": 4.76,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1508403,16 +1508487,16 @@
           "applicable": 247,
           "audited": 0,
           "counts": {
-            "open": 3,
+            "open": 1,
             "new": 0,
-            "recurring": 3,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
-            "open": 12.15,
+            "open": 4.05,
             "new": 0.0,
-            "recurring": 12.15,
+            "recurring": 4.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1508426,7 +1508510,7 @@
     "critical": [
       {
         "key": "core-compatibility",
-        "title": "2 products have a core compatibility gap",
+        "title": "1 products have a core compatibility gap",
         "detail": "Required compatibility facts are unknown. See the private QA workbench."
       }
     ]
