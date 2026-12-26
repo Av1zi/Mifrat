@@ -12,6 +12,8 @@
    publishing helpers. A code task grants no permission to deploy, dispatch a
    job, contact a vendor, send a notification, change settings or push to
    `main`. Keep credentials and private reports out of prompts and logs.
+   Report suspected security issues privately. Follow the
+   [security policy](../SECURITY.md).
 4. **Protect the catalog.** Follow the [scraping rules](../README.md#scraping-rules)
    and stop on blocks. Use fixtures for paused sources. Preserve snapshots,
    images and human decisions. Resolve generated conflicts in an isolated
