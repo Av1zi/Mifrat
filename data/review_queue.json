@@ -6760,29 +6760,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:ryzen77800x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "yahav:8631",
-        "vendor": "yahav",
-        "vendor_sku": "100-100000910TRAY",
-        "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
-        "price": 1280
-      },
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
-      }
-    ],
-    "model_code": "7800x3d"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:8400f-tray",
     "vendor": "",
     "offers": [
@@ -9492,13 +9469,6 @@
         "vendor_sku": "100-100000910TRAY",
         "title": "מעבד חברת AMD דגם Ryzen 7 7800X3D Boost 5.0Ghz 96MB Cache AM5 TRAY",
         "price": 1280
-      },
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
       }
     ],
     "model_code": "7800x3d",
@@ -10909,37 +10879,6 @@
       }
     ],
     "model_code": "7700x",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:ryzen77800x3d-tray",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:108908",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000910",
-        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
-      },
-      {
-        "listing_key": "ivory:69566",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000910WOF",
-        "title": "מעבד AMD Ryzen 7 7800X3D 8 Core Box",
-        "price": 1480
-      }
-    ],
-    "model_code": "7800x3d",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
