@@ -35,10 +35,12 @@ describe("socket compatibility", () => {
   const lgaBoard = product("b2", "MSI PRO B760-P", { socket: "LGA1700" });
 
   it("accepts matching sockets", () => {
+    expect(isProductCompatibleWithBuild(am5Cpu, "cpu", { motherboard: am5Board })).toBe(true);
     expect(codes({ cpu: am5Cpu, motherboard: am5Board })).toEqual([]);
   });
 
   it("errors on mismatched sockets", () => {
+    expect(isProductCompatibleWithBuild(am5Cpu, "cpu", { motherboard: lgaBoard })).toBe(false);
     const issues = checkCompatibility({ cpu: am5Cpu, motherboard: lgaBoard }, 0);
     expect(issues).toHaveLength(1);
     expect(issues[0]).toMatchObject({
@@ -72,6 +74,7 @@ describe("socket compatibility", () => {
     expect(isProductCompatibleWithBuild(cpu, "cpu", { cooler })).toBe(true);
     expect(isProductCompatibleWithBuild(am5Cpu, "cpu", { cooler })).toBe(false);
     expect(isProductCompatibleWithBuild(cooler, "cooler", { cpu: am5Cpu })).toBe(false);
+    expect(isProductCompatibleWithBuild(cooler, "cooler", { cpu })).toBe(true);
   });
 
   it("warns when the cooler lists sockets that exclude the CPU", () => {
@@ -96,6 +99,29 @@ describe("complete selections", () => {
       expect(isProductCompatibleWithBuild(motherboard, "motherboard", { cpu })).toBe(false);
     }
   );
+  it("matches DDR4 and rejects DDR5 on the board in both picker orders", () => {
+    const ddr4 = product("a", "ddr4", { memory_type: "DDR4", total_gb: 16, module_count: 1 });
+    const ddr5 = product("ram5", "ddr5", { memory_type: "DDR5", total_gb: 16, module_count: 1 });
+    const boardItem = { slotId: "motherboard", product: motherboard };
+    const ddr4Item = { slotId: "memory", product: ddr4 };
+    const ddr5Item = { slotId: "memory", product: ddr5 };
+    expect(isProductCompatibleWithBuild(ddr4, "memory", { motherboard }, [boardItem])).toBe(true);
+    expect(
+      isProductCompatibleWithBuild(motherboard, "motherboard", { memory: ddr4 }, [ddr4Item])
+    ).toBe(true);
+    expect(checkCompatibility({ motherboard, memory: ddr4 }, 0, [boardItem, ddr4Item])).toEqual([]);
+    expect(isProductCompatibleWithBuild(ddr5, "memory", { motherboard }, [boardItem])).toBe(false);
+    expect(
+      isProductCompatibleWithBuild(motherboard, "motherboard", { memory: ddr5 }, [ddr5Item])
+    ).toBe(false);
+    expect(
+      checkCompatibility({ motherboard, memory: ddr5 }, 0, [boardItem, ddr5Item])
+    ).toContainEqual({
+      level: "err",
+      code: "memoryType",
+      params: { memory: "DDR5", board: "DDR4" },
+    });
+  });
   it("checks every kit, combined capacity and module count", () => {
     const memory = product("a", "first", { memory_type: "DDR4", total_gb: 32, module_count: 2 });
     const other = product("b", "second", { memory_type: "DDR5", total_gb: 8, module_count: 1 });
@@ -106,6 +132,23 @@ describe("complete selections", () => {
     expect(
       isProductCompatibleWithBuild(memory, "memory", { motherboard, memory }, items.slice(0, 1))
     ).toBe(false);
+  });
+  it("accepts a GPU at the clearance limit and rejects one millimetre over in either order", () => {
+    const enclosure = product("clearance-case", "Clearance case", { max_gpu_length_mm: 300 });
+    const exact = product("clearance-exact", "Exact GPU", { length_mm: 300 });
+    const tooLong = product("clearance-tooLong", "Long GPU", { length_mm: 301 });
+    expect(isProductCompatibleWithBuild(enclosure, "case", { gpu: exact })).toBe(true);
+    expect(isProductCompatibleWithBuild(exact, "gpu", { case: enclosure })).toBe(true);
+    expect(
+      checkCompatibility({ case: enclosure, gpu: exact }, 0).some((issue) => issue.level === "err")
+    ).toBe(false);
+    expect(isProductCompatibleWithBuild(enclosure, "case", { gpu: tooLong })).toBe(false);
+    expect(isProductCompatibleWithBuild(tooLong, "gpu", { case: enclosure })).toBe(false);
+    expect(
+      checkCompatibility({ case: enclosure, gpu: tooLong }, 0).some(
+        (issue) => issue.level === "err" && issue.code === "gpuLength"
+      )
+    ).toBe(true);
   });
   it("checks the second GPU and withholds clearance claims when dimensions are missing", () => {
     const enclosure = product("case", "case", { max_gpu_length_mm: 300 });
