@@ -1084,6 +1084,18 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         if roles in ({"pwm", "argb"}, {"pwm", "link"}):
             return "compatible_connector_roles"
 
+    if (category == "storage" and field == "interface"
+            and not review_required and not identity_uncertain
+            and final_value == "PCIe Gen 4.0 x4"
+            and kept.get("value") == "PCIe Gen 4.0 x4"
+            and dropped.get("value") == "M.2 2280 (S3-M)"
+            and kept.get("source") == "vendor:detail"
+            and dropped.get("source") == "vendor:detail"
+            and isinstance(kept.get("listing_key"), str) and kept["listing_key"]
+            and kept["listing_key"] == dropped.get("listing_key")
+            and (specs or {}).get("form_factor") == "M.2-2280"):
+        # Same-listing vendor facts: the connector designation is not an interface conflict.
+        return "compatible_storage"
     if reason := _compatible_description(category, field, final_value, dropped.get("value")):
         return reason
     if category == "gpu" and field == "manufacturer":

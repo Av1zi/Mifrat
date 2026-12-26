@@ -187,4 +187,5 @@ jobs:
           python -m unittest scripts.test_dismissal_summary
           python -m unittest scripts.test_dismissal_cli
           python -m unittest scripts.test_static_smoke
+          python -m unittest scripts.test_launch_facets
           python -m unittest scripts.test_home_runner_trust
