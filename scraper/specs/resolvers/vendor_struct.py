@@ -2032,6 +2032,11 @@ def parse_detail_specs(category: str | None, detail_specs,
         if cat == "memory":
             _emit_memory_ecc(facts, cat, value, SOURCE_DETAIL)
         token = labels.translate_vendor_label(key, cat)
+        if (cat == "psu" and labels.normalize_label(key) == "watt"
+                and isinstance(value, str)
+                and re.fullmatch(r"\s*[1-9][0-9]{2,3}\s*[Ww]\s*", value)):
+            # PSU-only exact label: a broad alias would also capture "WATT (peak)".
+            token = "wattage_w"
         if cat == "gpu" and GPU_DIMENSIONS_MODE == "enabled":
             explicit_length = token == "length_mm" or labels.normalize_label(key) == "אורך"
             if token == labels.GPU_DIMENSIONS or explicit_length:

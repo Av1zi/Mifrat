@@ -182,6 +182,7 @@ jobs:
       - name: Launch, ledger tools and home runner trust tests
         run: |
           python -m unittest scripts.test_launch_baseline
+          python -m unittest scripts.test_psu_watt_label
           python -m unittest scripts.test_launch_review
           python -m unittest scripts.test_launch_expiry
           python -m unittest scripts.test_dismissal_summary
