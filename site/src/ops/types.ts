@@ -147,6 +147,7 @@ export interface OpsCheck {
     count: number | null;
     /** Previous report's count for this reason, when python could compare. */
     previous_count?: number;
+    budget?: number;
     /** Trend against the previous report. Older reports omit it. */
     trend?: "new" | "persistent" | "changed" | "resolved" | "clear" | "unverified" | "baseline";
     since: string | null;

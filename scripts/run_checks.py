@@ -48,6 +48,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scraper.night import nights_between, scrape_night  # noqa: E402
+from scripts.ledger_budgets import BUDGETS  # noqa: E402
 
 OUT = ROOT / "data" / "ops" / "checks.json"
 CATALOG = ROOT / "data" / "catalog.json"
@@ -430,7 +431,9 @@ def report(outcomes: list[Outcome], previous: dict | None, now: datetime, suite:
                                 **({"previous_count": prior_count} if prior_count is not None else {}),
                                 "trend": trend,
                                 "since": _iso(active_since) if active_since else None,
-                                "nights": max(1, nights_between(active_since, now)) if active_since else 0})
+                                "nights": max(1, nights_between(active_since, now)) if active_since else 0,
+                                **({"budget": BUDGETS[reason]}
+                                   if o.check.name == "ledgers" and reason in BUDGETS else {})})
         rows.append({
             "name": o.check.name,
             "level": o.check.level,
@@ -626,6 +629,19 @@ def self_test() -> int:
     ages = {r["reason"]: r["nights"] for r in present["checks"][0]["reasons"]}
     expect("ledger ages survive independently of truncated output", ages,
            {"old finding": 3, "missing replay": 0, "new finding": 1})
+
+    ledger_budget = outcome("ledgers", QUALITY, 1)
+    ledger_budget.reasons = {"detail ledger drift": 41, "unknown": 1}
+    other_budget = outcome("other", QUALITY, 1)
+    other_budget.reasons = {"detail ledger drift": 41}
+    ledger_doc, other_doc = report([ledger_budget, other_budget], None, t0, PUBLISH)["checks"]
+    ledger_budget_rows = {r["reason"]: r for r in ledger_doc["reasons"]}
+    expect("known ledger reason carries budget",
+           ledger_budget_rows["detail ledger drift"].get("budget"),
+           BUDGETS["detail ledger drift"])
+    expect("unknown or non-ledger reason omits budget",
+           ("budget" in ledger_budget_rows["unknown"], "budget" in other_doc["reasons"][0]),
+           (False, False))
 
     # Reason trends are compared row by row. Without a prior report every
     # comparable reason is a baseline, while a null current count is unverified.

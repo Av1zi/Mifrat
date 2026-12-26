@@ -748,6 +748,23 @@ function reasonImpact(reason: string): string {
   }
 }
 
+function reasonBudget(count?: number | null, budget?: number | null): string {
+  if (typeof budget !== "number" || !Number.isSafeInteger(budget) || budget < 0) {
+    return "–";
+  }
+  const budgetLabel = `${n(budget)}`;
+  if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) {
+    return `${budgetLabel} (unverified)`;
+  }
+  if (count > budget) {
+    return `${budgetLabel} (${n(count - budget)} over)`;
+  }
+  if (count <= budget) {
+    return `${budgetLabel} (within)`;
+  }
+  return `${budgetLabel} (unverified)`;
+}
+
 function reasonAction(reason: string, count?: number | null, trend?: string | null): string {
   const key = reason.toLowerCase();
   const trendKey = trend?.toLowerCase();
@@ -819,7 +836,7 @@ export function checksPanel(checks: OpsChecks | null): Html {
       <p class="panel__lede">Trends compare aggregate counts between reports and can include different items. A positive count can be informational or within budget and never changes a warning level. Latest observation ${latestObservation}.</p>
       <div class="table-wrap"><table class="table">
         <thead><tr>
-          <th>Reason</th><th>Impact</th><th class="num">Count</th><th class="num">Previous</th>
+          <th>Reason</th><th>Impact</th><th class="num">Count</th><th class="num">Previous</th><th class="num">Budget</th>
           <th>Trend</th><th>First observed</th><th>Last observed</th><th>Next action</th>
         </tr></thead>
         <tbody>${ledgerReasons.map((row) => html`<tr>
@@ -827,6 +844,7 @@ export function checksPanel(checks: OpsChecks | null): Html {
           <td>${reasonImpact(row.reason)}</td>
           <td class="num">${row.count ?? "Unverified"}</td>
           <td class="num">${row.previous_count == null ? "–" : n(row.previous_count)}</td>
+          <td class="num">${reasonBudget(row.count, row.budget)}</td>
           <td>${row.trend ? (REASON_TREND_LABEL[row.trend] ?? row.trend) : "–"}</td>
           <td class="nowrap">${row.since ? `${ilDateTime(row.since)} (${row.nights} nights)` : "–"}</td>
           <td class="nowrap">${latestObservation}</td>
