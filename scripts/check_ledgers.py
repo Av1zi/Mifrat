@@ -112,7 +112,8 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
     held = {key for key in unreached if anchors.get(key) and paused_keys.issuperset(anchors[key])}
     missing = _temporarily_missing_entries(catalog,
                                            {key: anchors[key] for key in unreached
-                                            if key not in held and anchors.get(key)}, RAW)
+                                            if key not in held and anchors.get(key)}, RAW,
+                                           paused_keys=paused_keys)
     for key in unreached:
         if key in held:
             warn.append(f"override {key} retained for a paused source ({', '.join(anchors[key])})")
@@ -498,13 +499,47 @@ def _self_test_missing_override() -> int:
             present = findings("tms:tray", "tms:other")[0]
             unknown = findings("tms:tray", "tms:never-seen")[0]
             missing, diagnostics = findings("tms:tray", "tms:tray2")
+            mixed_overrides = raw / "mixed-overrides.json"
+            mixed_overrides.write_text(json.dumps({
+                "products": {pid: entry},
+                "listing_keys": {pid: ["ksp:saved", "tms:tray"]},
+            }), encoding="utf-8")
+            paused_mixed = PausedListings({"ksp:saved"}, set())
+            with patch.object(reference, "OVERRIDES_PATH", mixed_overrides):
+                mixed, mixed_diagnostics = check_overrides(before, paused_mixed, effects={})
+                mixed_after = check_overrides(after, paused_mixed, effects={})[0]
+                mixed_unpaused = check_overrides(
+                    before, PausedListings(set(), set()), effects={})[0]
+                ksp_seen = check_overrides(
+                    dict(before, source_listing_keys=["ksp:saved", "tms:other"]),
+                    paused_mixed, effects={})[0]
+                tray_seen = check_overrides(
+                    dict(before, source_listing_keys=["tms:tray", "tms:other"]),
+                    paused_mixed, effects={})[0]
+                ksp_in_catalog = check_overrides(
+                    dict(before, listings=[{"listing_key": "ksp:saved"}]),
+                    paused_mixed, effects={})[0]
+                tray_in_catalog = check_overrides(
+                    dict(before, listings=[{"listing_key": "tms:tray"}]),
+                    paused_mixed, effects={})[0]
+            unknown_overrides = raw / "unknown-overrides.json"
+            unknown_overrides.write_text(json.dumps({
+                "products": {pid: entry},
+                "listing_keys": {pid: ["ksp:saved", "tms:tray", "tms:never-seen"]},
+            }), encoding="utf-8")
+            with patch.object(reference, "OVERRIDES_PATH", unknown_overrides):
+                mixed_unknown = check_overrides(before, paused_mixed, effects={})[0]
     expected = [f"override {pid} reaches no product"]
     ok = (first == [] and confirmed == expected and unmatched == expected
           and first_manual == [] and confirmed_manual == unmatched_manual == [pid])
     print(f"  [{'ok' if ok else 'FAIL'}] a missing listing defers its override and manual group until gone; "
           "a listing still present in the raw input never defers it")
     anchors_ok = (listed == unanchored == present == unknown == expected and not missing
-                  and any("temporarily missing" in line and "tms:tray2" in line for line in diagnostics))
+                  and any("temporarily missing" in line and "tms:tray2" in line for line in diagnostics)
+                  and mixed == [] and mixed_after == mixed_unpaused == ksp_seen == tray_seen
+                  == ksp_in_catalog == tray_in_catalog == mixed_unknown == expected
+                  and any("temporarily missing" in line and "tms:tray" in line
+                          for line in mixed_diagnostics))
     print(f"  [{'ok' if anchors_ok else 'FAIL'}] override deferral requires proof for every listing")
     return int(not ok) + int(not anchors_ok)
 
@@ -563,7 +598,13 @@ def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
     return result
 
 
-def _temporarily_missing_entries(catalog: dict, anchors: dict[str, list[str]], raw: Path) -> dict[str, list[str]]:
+def _temporarily_missing_entries(
+    catalog: dict,
+    anchors: dict[str, list[str]],
+    raw: Path,
+    *,
+    paused_keys: set[str] | frozenset[str] = frozenset(),
+) -> dict[str, list[str]]:
     """Find entries whose exact listings are missing but not yet gone."""
     source_keys = catalog.get("source_listing_keys")
     if not anchors or not isinstance(source_keys, list):
@@ -578,10 +619,13 @@ def _temporarily_missing_entries(catalog: dict, anchors: dict[str, list[str]], r
     states, _ = _listing_evidence(raw, at)
     cutoff = scrape_night(at) - timedelta(days=ABSENT_DAYS)
     missing = {}
+    # Check every key for sightings first. A verified pause replaces only
+    # the lifecycle evidence for that exact absent listing.
     for key, keys in candidates.items():
-        if not all(k in states and states[k].state in {"missing", "gone"} for k in keys):
+        required = [k for k in keys if k not in paused_keys]
+        if not all(k in states and states[k].state in {"missing", "gone"} for k in required):
             continue
-        recent = [k for k in keys if states[k].state == "missing" and scrape_night(states[k].last) >= cutoff]
+        recent = [k for k in required if states[k].state == "missing" and scrape_night(states[k].last) >= cutoff]
         if recent:
             missing[key] = recent
     return missing
