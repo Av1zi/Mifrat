@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-27T22:02:53+00:00",
+ "generated_at": "2026-12-27T22:19:45+00:00",
  "night": "2026-12-28",
  "suite": "publish",
  "escalate_nights": 3,
@@ -34,7 +34,7 @@
    "title": "Golden-fixture resolver self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.4,
+   "seconds": 2.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 1.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.7,
+   "seconds": 5.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.0,
+   "seconds": 3.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 12.1,
+   "seconds": 12.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.7,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.3,
+   "seconds": 2.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -430,7 +430,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.8,
+   "seconds": 2.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 19.1,
+   "seconds": 24.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -516,12 +516,12 @@
    "name": "source_churn",
    "level": "quality",
    "title": "Category reduction from source absences",
-   "status": "warn",
-   "exit": 1,
+   "status": "pass",
+   "exit": 0,
    "seconds": 0.9,
-   "since": "2026-12-27T22:02:53+00:00",
-   "nights": 1,
-   "detail": "[source-churn] accessories: 22 -> 1, 21 products absent from vendor input (not confirmed gone); 21 from expired paused snapshots\n[source-churn] aio: 232 -> 190, 46 products absent from vendor input (not confirmed gone); 46 from expired paused snapshots\n[source-churn] case: 605 -> 487, 116 products absent from vendor input (not confirmed gone); 113 from expired paused snapshots\n[source-churn] case_fan: 471 -> 388, 85 products absent from vendor input (not confirmed gone); 84 from expired paused snapshots\n[source-churn] cooler_air: 244 -> 198, 45 products absent from vendor input (not confirmed gone); 42 from expired paused snapshots"
+   "since": null,
+   "nights": 0,
+   "detail": ""
   },
   {
    "name": "golden",
@@ -532,7 +532,7 @@
    "seconds": 1.2,
    "since": "2026-12-27T22:02:53+00:00",
    "nights": 1,
-   "detail": "...lves it to model:case:5000d-airflow-black\n[golden] note: 206 product(s) were re-keyed since the previous catalog\n  - manual:gpu:1pc-221469-yahav-11053 -> model:gpu:5060-dual-fan-oc-rtx-ti-8gb\n  - model:aio:110-2800rpm-2k-360-360mm-5cfm-6-60hz-67-curved-hydroshift-ii-oled-p28-v2-360mm-black -> model:aio:360p28-curved-hydroshift-ii-oled-360mm-black\n  - model:aio:110-2800rpm-2k-360-360mm-5cfm-6-60hz-67-curved-hydroshift-ii-oled-p28-v2-360mm-white -> model:aio:360p28-curved-hydroshift-ii-oled-360mm-white\n  - model:aio:1cfm-2800rpm-2k-360mm-360tl-6-60hz-67-90-curved-hydroshift-ii-oled-360mm-black -> model:aio:360tl-curved-hydroshift-ii-oled-360mm-black\n  - model:aio:1cfm-2800rpm-2k-360mm-360tl-6-60hz-67-90-curved-hydroshift-ii-oled-360mm-white -> model:aio:360tl-curved-hydroshift-ii-oled-360mm-white\n  - ... and 201 more\n[golden] pass (identity churn) — 86 assertions over 13 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black (Corsair iCUE 5000D Airflow RGB Black): its product id is gone; an anchor still resolves it to model:case:5000d-airflow-black"
+   "detail": "[golden] warn: model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black (Corsair iCUE 5000D Airflow RGB Black): its product id is gone; an anchor still resolves it to model:case:5000d-airflow-black\n[golden] note: 1 product(s) were re-keyed since the previous catalog\n  - model:cpu:14700b -> model:cpu:14700\n[golden] pass (identity churn) — 86 assertions over 13 product(s)\n[golden] 1 case(s) resolved through an anchor (identity churn, not a failure)\n::warning::model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black (Corsair iCUE 5000D Airflow RGB Black): its product id is gone; an anchor still resolves it to model:case:5000d-airflow-black"
   },
   {
    "name": "identity",
@@ -540,7 +540,7 @@
    "title": "Identity-merge invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 12.6,
+   "seconds": 13.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,7 +595,7 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 35.0,
+   "seconds": 32.9,
    "since": "2026-12-20T22:27:09+00:00",
    "nights": 8,
    "detail": "  [fail] override manual:gpu:1pc-221469-yahav-11053 on model:gpu:5060-dual-fan-oc-rtx-ti-8gb: manufacturer: provenance_only\n  [fail] override model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white on model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white: color: provenance_only\n  [fail] override model:psu:85f4-afg-c3b0cnp-mpm on model:psu:85f4-afg-c3b0cnp-mpm-850w: wattage_w: provenance_only\n  [fail] override model:psu:gme1000gm-gp-ice-pg5 on model:psu:gme1000gm-gp-ice-pg5-1000w: wattage_w: provenance_only\n  [fail] override model:psu:gme750gm-gp-ice-pg5 on model:psu:gme750gm-gp-ice-pg5-750w: wattage_w: provenance_only\n  [fail] override model:psu:gme750gm-gp-pg5 on model:psu:gme750gm-gp-pg5-750w: wattage_w: provenance_only\n  [fail] override model:psu:gme850gm-gp-ice-pg5 on model:psu:gme850gm-gp-ice-pg5-850w: wattage_w: provenance_only\n  [fail] override model:psu:gp-p750bs on model:psu:gp-p750bs-750w: wattage_w: provenance_only\n  [fail] qa_dismissed keys with no case: 273 > budget 10\n  [fail] enrichment entries no listing reaches: 1758 > budget 1700\n  [fail] cover files no listing uses: 1273 > budget 900\n[check-ledgers] 35 failure(s)",
@@ -611,24 +611,24 @@
     {
      "reason": "Override fields · provenance only",
      "count": 11,
-     "previous_count": 6,
-     "trend": "changed",
+     "previous_count": 11,
+     "trend": "persistent",
      "since": "2026-12-26T15:28:56+00:00",
      "nights": 3
     },
     {
      "reason": "Override fields · unverified catalog-wide effect",
      "count": 163,
-     "previous_count": 176,
-     "trend": "changed",
+     "previous_count": 163,
+     "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 17
     },
     {
      "reason": "Overrides deferred for a paused source",
      "count": 9,
-     "previous_count": 8,
-     "trend": "changed",
+     "previous_count": 9,
+     "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 17
     },
@@ -659,16 +659,16 @@
     {
      "reason": "Unreachable overrides",
      "count": 21,
-     "previous_count": 4,
-     "trend": "changed",
+     "previous_count": 21,
+     "trend": "persistent",
      "since": "2026-12-22T21:51:05+00:00",
      "nights": 6
     },
     {
      "reason": "blocked pairs naming a gone key",
      "count": 4,
-     "previous_count": 2,
-     "trend": "changed",
+     "previous_count": 4,
+     "trend": "persistent",
      "since": "2026-12-21T23:06:07+00:00",
      "nights": 7,
      "budget": 8
@@ -676,8 +676,8 @@
     {
      "reason": "cover files no listing uses",
      "count": 1273,
-     "previous_count": 638,
-     "trend": "changed",
+     "previous_count": 1273,
+     "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 17,
      "budget": 900
@@ -694,8 +694,8 @@
     {
      "reason": "enrichment entries no listing reaches",
      "count": 1758,
-     "previous_count": 1633,
-     "trend": "changed",
+     "previous_count": 1758,
+     "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 17,
      "budget": 1700
@@ -721,8 +721,8 @@
     {
      "reason": "qa_dismissed keys with no case",
      "count": 273,
-     "previous_count": 16,
-     "trend": "changed",
+     "previous_count": 273,
+     "trend": "persistent",
      "since": "2026-12-15T22:22:04+00:00",
      "nights": 13,
      "budget": 10
@@ -735,7 +735,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.6,
+   "seconds": 5.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -757,7 +757,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
