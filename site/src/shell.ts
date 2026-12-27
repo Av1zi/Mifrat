@@ -202,6 +202,11 @@ function footerMarkup(lang: Lang): Html {
 /** Header + empty <main> + footer. Returns after wiring the header controls. */
 export function renderShell(app: HTMLElement, state: ShellState, handlers: ShellHandlers): void {
   app.innerHTML = html`<a class="skip-link" href="#main-content">${t(state.lang, "skipToContent")}</a>${headerMarkup(state)}<div data-vendor-notice>${kspNotice(state.lang)}</div><main id="main-content" tabindex="-1"></main>${footerMarkup(state.lang)}<aside class="compare-tray" id="compare-tray" aria-label="${t(state.lang, "compareTitle")}" hidden></aside>`.value;
+  // Keep the current hash route when moving keyboard focus to the content.
+  app.querySelector<HTMLAnchorElement>(".skip-link")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    app.querySelector<HTMLElement>("#main-content")?.focus();
+  });
   const noticeHost = app.querySelector("[data-vendor-notice]");
   void loadMeta().then((meta) => {
     if (noticeHost?.isConnected) noticeHost.innerHTML = html`${kspNotice(state.lang, meta)}${yahavNotice(state.lang, meta)}`.value;
