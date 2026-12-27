@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T23:26:58.758784+00:00",
+  "generated_at": "2026-12-27T23:43:01.730469+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1304438,7 +1304438,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "e15575fcf96c57df8472b6e844db448c0c029bda",
+  "source_revision": "3f7336dd70b6c36540b7e6ed02187bda63a892c8",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1314433,7 +1314433,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-27T22:16:37.332999+00:00",
+      "previous_generated_at": "2026-12-27T23:26:58.758784+00:00",
       "families": [
         {
           "category": "aio",
@@ -1314625,14 +1314625,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.06,
             "new": 0.0,
             "recurring": 2.06,
             "reopened": 0.0,
-            "newly_unknown": 2.06
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1314645,14 +1314645,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.06,
             "new": 0.0,
             "recurring": 2.06,
             "reopened": 0.0,
-            "newly_unknown": 2.06
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1314957,26 +1314957,6 @@
         },
         {
           "category": "cpu",
-          "field": "part_numbers",
-          "applicable": 183,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 5.46
-          }
-        },
-        {
-          "category": "cpu",
           "field": "tdp_w",
           "applicable": 183,
           "audited": 0,
@@ -1315205,14 +1315185,14 @@
             "new": 0,
             "recurring": 1,
             "reopened": 0,
-            "newly_unknown": 1
+            "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.94,
             "new": 0.0,
             "recurring": 1.94,
             "reopened": 0.0,
-            "newly_unknown": 1.94
+            "newly_unknown": 0.0
           }
         },
         {
@@ -1315558,7 +1315538,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 2,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
