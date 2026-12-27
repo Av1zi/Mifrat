@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T00:05:47.024901+00:00",
+  "generated_at": "2026-12-27T00:23:35.627321+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1495962,7 +1495962,7 @@
     "yahav:9998",
     "yahav:9999"
   ],
-  "source_revision": "3af54515294c831b3a6bea24cd8453e0a6efa28b",
+  "source_revision": "2755e7c4ee76dd75c2c51fbe1d7f37373657cc5f",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1507263,7 +1507263,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-26T22:12:57.876861+00:00",
+      "previous_generated_at": "2026-12-27T00:05:47.024901+00:00",
       "families": [
         {
           "category": "aio",
@@ -1507272,15 +1507272,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.31,
-            "new": 4.31,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.31,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1507532,15 +1507532,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 2,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.25,
-            "new": 4.25,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.25,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1507552,15 +1507552,15 @@
           "audited": 0,
           "counts": {
             "open": 4,
-            "new": 3,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 3,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 8.49,
-            "new": 6.37,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 6.37,
             "reopened": 2.12,
             "newly_unknown": 0.0
           }
@@ -1507572,15 +1507572,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.13,
-            "new": 4.13,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.13,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1507652,15 +1507652,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 9.52,
-            "new": 4.76,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.76,
             "reopened": 4.76,
             "newly_unknown": 0.0
           }
@@ -1507672,15 +1507672,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 1,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 9.52,
-            "new": 4.76,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.76,
             "reopened": 4.76,
             "newly_unknown": 0.0
           }
@@ -1507692,15 +1507692,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.76,
-            "new": 4.76,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1507992,15 +1507992,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.66,
-            "new": 1.66,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.66,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1508052,15 +1508052,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 2,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 3.32,
-            "new": 3.32,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 3.32,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1508272,15 +1508272,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.05,
-            "new": 4.05,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.05,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1508288,7 +1508288,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 56,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
