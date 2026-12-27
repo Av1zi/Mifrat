@@ -60,6 +60,112 @@
     ],
     "model:cpu:7700": [
       "ivory:89571"
+    ],
+    "model:motherboard:b760m-ds3h-microatx": [
+      "1pc:132738",
+      "ivory:62097",
+      "tms:GB760MDS3HDDR4",
+      "yahav:7712"
+    ],
+    "model:motherboard:b550-f-gaming-ii-rog-strix-wifi-atx": [
+      "1pc:172697",
+      "tms:90MB19V0-M0EAY0"
+    ],
+    "model:motherboard:b850m-gaming-wifi6e-microatx": [
+      "1pc:205755"
+    ],
+    "model:cooler_air:d15-g2-nh-170mm-140mm-brown": [
+      "1pc:171816",
+      "ivory:112285",
+      "tms:NH-D15G2",
+      "yahav:9948"
+    ],
+    "model:cooler_air:77-l12sx77-nh-77mm-120mm": [
+      "1pc:216696",
+      "tms:NH-L12SX77"
+    ],
+    "model:cooler_air:17-1700-1851-co-77mm-black": [
+      "ivory:70385"
+    ],
+    "model:case:cx700-elite-rgb-black": [
+      "ivory:180953",
+      "tms:CX700RGBELITE",
+      "yahav:9494"
+    ],
+    "model:case:cx200m-cx200mrgbelitew-elite-black": [
+      "1pc:162134",
+      "tms:CX200MRGBELITEW"
+    ],
+    "model:psu:9020279-cp-eu-750w-no-black": [
+      "1pc:161888",
+      "1pc:182909",
+      "ivory:86643",
+      "yahav:9152"
+    ],
+    "model:storage:990-evo-4000gb-pcie4-m22280": [
+      "1pc:176054",
+      "yahav:10337"
+    ],
+    "model:cpu:285k-tray": [
+      "1pc:189660",
+      "1pc:171970",
+      "ivory:113309",
+      "tms:C285KT",
+      "yahav:9973"
+    ],
+    "model:cpu:corei712700f": [
+      "1pc:116096",
+      "1pc:109579",
+      "ivory:43099",
+      "tms:C12700FB"
+    ],
+    "model:case:3x120mm-5000t-fans-icue-mid-series-tower-white": [
+      "1pc:111298",
+      "tms:CC-9011231-WW",
+      "yahav:6690"
+    ],
+    "model:gpu:5070-geforce-ichill-rtx-x3-16gb": [
+      "ivory:173665"
+    ],
+    "model:case:cx700-white": [
+      "1pc:171583",
+      "ivory:180962",
+      "tms:CX700ARGB-W"
+    ],
+    "model:motherboard:aorus-b650m-elite-microatx": [
+      "1pc:197605",
+      "tms:GB650MAORUSELITE"
+    ],
+    "model:motherboard:b850m-gaming-wifi6e-x-microatx": [
+      "1pc:177655",
+      "ivory:125196",
+      "tms:GB850MGAMINGXWIFI6E",
+      "yahav:10283"
+    ],
+    "model:motherboard:ac-aorus-b550-pro": [
+      "1pc:77750"
+    ],
+    "model:motherboard:aorus-elite-ice-wifi7-x870": [
+      "1pc:170330",
+      "tms:GX870AORUSELITEWIFI7"
+    ],
+    "model:psu:a1000gl-mag-pcie5-white": [
+      "1pc:222983"
+    ],
+    "model:storage:4tb-purple-4000gb": [
+      "1pc:222343"
+    ],
+    "model:storage:8tb-pro-purple-smart-video-wd-8000gb": [
+      "1pc:196670"
+    ],
+    "model:storage:960gb-s270-spatium-960gb-sata": [
+      "1pc:223032"
+    ],
+    "model:storage:ironwolf-st12000vn0008-12000gb-sata": [
+      "ivory:159754"
+    ],
+    "model:storage:m461-spatium-1000gb-pciexpress40": [
+      "1pc:222535"
     ]
   },
   "products": {
@@ -880,7 +986,8 @@
       "part_numbers": [
         "NH-D15G2",
         "FNT1-CL1-0096"
-      ]
+      ],
+      "tdp_w": 228
     },
     "model:cooler_air:140-d15-nh-170mm-140mm-brown": {
       "model": "NH-D15"
@@ -943,7 +1050,8 @@
       "color": "White"
     },
     "model:psu:a1000gl-mag-pcie5-white": {
-      "color": "White"
+      "color": "White",
+      "wattage_w": 1000
     },
     "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white": {
       "color": "White"
@@ -963,6 +1071,82 @@
     },
     "model:cpu:7700": {
       "base_clock_ghz": 3.8
+    },
+    "model:motherboard:b760m-ds3h-microatx": {
+      "memory_max_gb": 128,
+      "expansion_slots": "PCIe 4.0 x16 | PCIe 3.0 x1"
+    },
+    "model:motherboard:b550-f-gaming-ii-rog-strix-wifi-atx": {
+      "pcie_x16_slots": 2,
+      "expansion_slots": "PCIe 4.0 x16 | PCIe 3.0 x16 (x4 mode) | PCIe 3.0 x1"
+    },
+    "model:motherboard:b850m-gaming-wifi6e-microatx": {
+      "wireless": "Wi-Fi 6E"
+    },
+    "model:cooler_air:77-l12sx77-nh-77mm-120mm": {
+      "height_mm": 77
+    },
+    "model:cooler_air:17-1700-1851-co-77mm-black": {
+      "model": "Alpine 17 CO"
+    },
+    "model:case:cx700-elite-rgb-black": {
+      "lighting": "RGB"
+    },
+    "model:psu:9020279-cp-eu-750w-no-black": {
+      "model": "CX750",
+      "part_numbers": [
+        "CP-9020279-EU",
+        "840006671015"
+      ]
+    },
+    "model:storage:990-evo-4000gb-pcie4-m22280": {
+      "interface": "M.2 PCIe 5.0 x2"
+    },
+    "model:cpu:285k-tray": {
+      "base_clock_ghz": 3.7
+    },
+    "model:cpu:corei712700f": {
+      "base_clock_ghz": 2.1
+    },
+    "model:case:3x120mm-5000t-fans-icue-mid-series-tower-white": {
+      "max_gpu_length_mm": 420
+    },
+    "model:gpu:5070-geforce-ichill-rtx-x3-16gb": {
+      "model": "GeForce RTX 5070 Ti iCHILL X3",
+      "chipset": "GeForce RTX 5070 Ti"
+    },
+    "model:case:cx700-white": {
+      "part_numbers": [
+        "CX700ARGB-W",
+        "CX700-ARGB-WHITE"
+      ]
+    },
+    "model:motherboard:aorus-b650m-elite-microatx": {
+      "form_factor": "Micro-ATX"
+    },
+    "model:motherboard:b850m-gaming-wifi6e-x-microatx": {
+      "form_factor": "Micro-ATX"
+    },
+    "model:motherboard:ac-aorus-b550-pro": {
+      "form_factor": "ATX"
+    },
+    "model:motherboard:aorus-elite-ice-wifi7-x870": {
+      "form_factor": "ATX"
+    },
+    "model:storage:4tb-purple-4000gb": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:8tb-pro-purple-smart-video-wd-8000gb": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:960gb-s270-spatium-960gb-sata": {
+      "form_factor": "2.5\""
+    },
+    "model:storage:ironwolf-st12000vn0008-12000gb-sata": {
+      "form_factor": "3.5\""
+    },
+    "model:storage:m461-spatium-1000gb-pciexpress40": {
+      "form_factor": "M.2-2280"
     }
   },
   "field_evidence": {
@@ -1002,6 +1186,288 @@
         "unit": "GHz",
         "conditions": "Manufacturer product page specification table fetched 2026-12-23 via the scraper.mfr amd importer parser",
         "reason": "Spec conflict kept 3.6 vs dropped 3.8; the manufacturer specification states a 3.8 GHz base clock, correcting the published 3.6."
+      }
+    },
+    "model:motherboard:b760m-ds3h-microatx": {
+      "memory_max_gb": {
+        "source": "https://gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x/sp",
+        "variant": "Gigabyte B760M DS3H DDR4 (Rev. 1.x), part GB760MDS3HDDR4",
+        "label": "maximum memory capacity",
+        "unit": "GB",
+        "conditions": "Gigabyte official specifications checked 2026-12-27.",
+        "reason": "QA kept 192 GB vs rival 128 GB. Gigabyte states 4 DIMM sockets supporting up to 128 GB (32 GB single DIMM); 192 is the DDR5 sibling value."
+      },
+      "expansion_slots": {
+        "source": "https://gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x/sp",
+        "variant": "Gigabyte B760M DS3H DDR4 (Rev. 1.x)",
+        "label": "expansion slots",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-27.",
+        "reason": "Catalog slot list wrongly includes TPM (a header, not a slot) and omits modes. Official: 1 x PCIe x16 (PCIe 4.0, x16) + 2 x PCIe x1 (PCIe 3.0)."
+      }
+    },
+    "model:motherboard:b550-f-gaming-ii-rog-strix-wifi-atx": {
+      "pcie_x16_slots": {
+        "source": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-f-gaming-wifi-ii-model/spec",
+        "variant": "ASUS ROG STRIX B550-F GAMING (WI-FI) II, part 90MB19V0-M0EAY0",
+        "label": "expansion slots",
+        "unit": "slot",
+        "conditions": "ASUS ROG official specifications checked 2026-12-27.",
+        "reason": "QA kept 1 vs rival 2. ASUS lists 1 x PCIe 4.0 x16 (x16) + 1 x PCIe 3.0 x16 (x4): two physical x16-length slots."
+      },
+      "expansion_slots": {
+        "source": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-b550-f-gaming-wifi-ii-model/spec",
+        "variant": "ASUS ROG STRIX B550-F GAMING (WI-FI) II",
+        "label": "expansion slots",
+        "unit": "text",
+        "conditions": "ASUS ROG official specifications checked 2026-12-27.",
+        "reason": "Catalog list was garbled ('PCI Express x1 slot'). Official: PCIe 4.0 x16 (x16), PCIe 3.0 x16 (x4), 3 x PCIe 3.0 x1."
+      }
+    },
+    "model:motherboard:b850m-gaming-wifi6e-microatx": {
+      "wireless": {
+        "source": "https://gigabyte.com/Motherboard/B850-GAMING-WIFI6E/sp",
+        "variant": "Gigabyte B850 GAMING WIFI6E family, EAN 4711377365345",
+        "label": "wireless module",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-27. Wireless module supports 2.4/5/6 GHz (6 GHz = Wi-Fi 6E).",
+        "reason": "QA kept Wi-Fi 6 vs rival Wi-Fi 6E. The official wireless module supports the 6 GHz band, i.e. Wi-Fi 6E."
+      }
+    },
+    "model:cooler_air:d15-g2-nh-170mm-140mm-brown": {
+      "tdp_w": {
+        "source": "https://noctua.at/en/products/nh-d15-g2/specifications",
+        "variant": "Noctua NH-D15 G2, part NH-D15G2",
+        "label": "NSPR",
+        "unit": "W",
+        "conditions": "Noctua official specifications checked 2026-12-27. Noctua publishes no TDP for this cooler; its standardized rating is NSPR 228, which the catalog stores in tdp_w (as for NH-U12A/NH-D15 siblings).",
+        "reason": "QA kept 250 (retailer figure) vs rival 228. 228 is Noctua's official NSPR rating for NH-D15G2."
+      }
+    },
+    "model:cooler_air:77-l12sx77-nh-77mm-120mm": {
+      "height_mm": {
+        "source": "https://noctua.at/en/products/nh-l12sx77/specification",
+        "variant": "Noctua NH-L12Sx77, part NH-L12SX77",
+        "label": "height",
+        "unit": "mm",
+        "conditions": "Noctua official specifications checked 2026-12-27. Spec table: Height without fan(s) 77 mm, with fan(s) 93 mm (fan-on-top alternative); product is specified at 77 mm total height in default fan-under configuration.",
+        "reason": "QA kept 90 (retailer figure) vs rival 77. 77 mm is Noctua's specified total height for NH-L12SX77."
+      }
+    },
+    "model:cooler_air:17-1700-1851-co-77mm-black": {
+      "model": {
+        "source": "https://www.arctic.de/en/Alpine-17-CO/ACALP00041A",
+        "variant": "ARCTIC Alpine 17 CO, part ACALP00041A",
+        "label": "model",
+        "unit": "text",
+        "conditions": "ARCTIC official product page and SKU spec sheet checked 2026-12-27.",
+        "reason": "Catalog model was the garbled string '17 CO 1700 1851'. Official model name is Alpine 17 CO."
+      }
+    },
+    "model:case:cx700-elite-rgb-black": {
+      "lighting": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "variant": "Antec CX700 RGB ELITE (black), UPC 0-761345-10043-4",
+        "label": "included fans lighting",
+        "unit": "text",
+        "conditions": "Antec official specifications checked 2026-12-27. Included fans: fixed mode RGB reverse fans (no motherboard ARGB header).",
+        "reason": "QA kept ARGB vs rival RGB. The ELITE ships fixed-mode RGB fans; only the CX700 ARGB variant has ARGB PWM fans."
+      }
+    },
+    "model:case:cx200m-cx200mrgbelitew-elite-black": {
+      "color": {
+        "source": "https://antec.com/product/case/cx200m-rgb-elite",
+        "variant": "Antec CX200M RGB ELITE WHITE, part CX200MRGBELITEW",
+        "label": "colorway",
+        "unit": "text",
+        "conditions": "Antec official page checked 2026-12-27; both tracked listings (1pc:162134, tms:CX200MRGBELITEW) are titled White.",
+        "reason": "Catalog product was grouped as the black colorway, but CX200MRGBELITEW is the WHITE Elite SKU. Product id retains its historical slug; color corrected to White."
+      }
+    },
+    "model:psu:9020279-cp-eu-750w-no-black": {
+      "model": {
+        "source": "https://www.corsair.com/eu/en/p/psu/cp-9020279-eu/cx-series-cx750-750-watt-80-plus-bronze-atx-power-supply-eu-cp-9020279-eu",
+        "variant": "Corsair CX750 80 PLUS Bronze (EU), SKU CP-9020279-EU",
+        "label": "model",
+        "unit": "text",
+        "conditions": "Corsair official product page checked 2026-12-27. Page title/series: CX Series CX750, SKU CP-9020279-EU.",
+        "reason": "QA kept the part number CP-9020279-EU as model vs rival 'CX Series'. Official model is CX750."
+      },
+      "part_numbers": {
+        "source": "https://www.corsair.com/eu/en/p/psu/cp-9020279-eu/cx-series-cx750-750-watt-80-plus-bronze-atx-power-supply-eu-cp-9020279-eu",
+        "variant": "Corsair CX750 (EU), SKU CP-9020279-EU, UPC 840006671015",
+        "label": "part number / UPC",
+        "unit": "text",
+        "conditions": "Corsair official SKU page checked 2026-12-27; UPC 840006671015 recorded for Model Number CP-9020279-EU in distributor product data (Amazon/LDLC listings for the same SKU).",
+        "reason": "Both identifiers denote the same unit; catalog keeps manufacturer part number and UPC together (sibling convention)."
+      }
+    },
+    "model:storage:990-evo-4000gb-pcie4-m22280": {
+      "interface": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_datasheet_rev.1.1.pdf",
+        "variant": "Samsung 990 EVO 4TB, MZ-V9S4T0BW",
+        "label": "interface",
+        "unit": "text",
+        "conditions": "Samsung official datasheet checked 2026-12-27: Interface PCIe 4.0 x4 / 5.0 x2 NVMe 2.0 (dual-mode).",
+        "reason": "Rival 'PCIe 4.0' names the same dual-mode interface partially. Same pin form as the 1TB/2TB MZ-V9S* siblings already in overrides."
+      }
+    },
+    "model:cpu:285k-tray": {
+      "base_clock_ghz": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+        "variant": "Intel Core Ultra 9 285K (Tray)",
+        "label": "performance-core base frequency",
+        "unit": "GHz",
+        "conditions": "Intel ARK specifications checked 2026-12-27: Performance-core Base Frequency 3.7 GHz, Efficient-core 3.2 GHz.",
+        "reason": "Catalog kept 3.2 (the Efficient-core base) vs rival 3.7. Catalog base_clock convention is the Performance-core base."
+      }
+    },
+    "model:cpu:corei712700f": {
+      "base_clock_ghz": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/134592/intel-core-i712700f-processor-25m-cache-up-to-4-90-ghz/specifications.html",
+        "variant": "Intel Core i7-12700F",
+        "label": "performance-core base frequency",
+        "unit": "GHz",
+        "conditions": "Intel ARK specifications checked 2026-12-27: Performance-core Base Frequency 2.10 GHz, Efficient-core 1.60 GHz.",
+        "reason": "Catalog kept 1.6 (Efficient-core base) vs rival 2.1. Catalog convention is Performance-core base."
+      }
+    },
+    "model:case:3x120mm-5000t-fans-icue-mid-series-tower-white": {
+      "max_gpu_length_mm": {
+        "source": "https://www.corsair.com/us/en/p/null/cc-9011231-ww/icue-5000t-rgb-tempered-glass-mid-tower-atx-pc-case-white-cc-9011231-ww",
+        "variant": "iCUE 5000T RGB Tempered Glass Mid-Tower ATX Case, White (CC-9011231-WW)",
+        "label": "maximum gpu length",
+        "unit": "mm",
+        "conditions": "Corsair Tech Specs checked 2026-12-27. Maximum GPU Length listed as 420mm.",
+        "reason": "Catalog kept 400 vs rival 420. Corsair Tech Specs for CC-9011231-WW state 420mm. (Same correction as draft #91.)"
+      }
+    },
+    "model:gpu:5070-geforce-ichill-rtx-x3-16gb": {
+      "model": {
+        "source": "https://www.inno3d.com/graphics-card?class=GeForce+RTX+5070+Ti",
+        "variant": "INNO3D GeForce RTX 5070 Ti iCHILL X3 16GB, part C507T3-16D7X-176069R",
+        "label": "gpu model",
+        "unit": "text",
+        "conditions": "Inno3D official listing checked 2026-12-27 for exact part C507T3-16D7X-176069R.",
+        "reason": "Exact part is listed as RTX 5070 Ti iCHILL X3, so the model string must include Ti. (Same correction as draft #91.)"
+      },
+      "chipset": {
+        "source": "https://www.inno3d.com/graphics-card?class=GeForce+RTX+5070+Ti",
+        "variant": "INNO3D GeForce RTX 5070 Ti iCHILL X3 16GB, part C507T3-16D7X-176069R",
+        "label": "gpu chipset",
+        "unit": "text",
+        "conditions": "Inno3D official listing checked 2026-12-27 for exact part C507T3-16D7X-176069R.",
+        "reason": "Exact part is listed under GeForce RTX 5070 Ti, so chipset must be GeForce RTX 5070 Ti. (Same correction as draft #91.)"
+      }
+    },
+    "model:case:cx700-white": {
+      "part_numbers": {
+        "source": "https://www.antec.com/documents/product/case-CX700_ARGB_Flyer_EN_240523.pdf",
+        "variant": "Antec CX700 ARGB White, UPC 0-761345-10132-5",
+        "label": "part number",
+        "unit": "text",
+        "conditions": "Antec official flyer checked 2026-12-27: single CX700 ARGB White SKU (UPC 0-761345-10132-5). TMS form CX700ARGB-W and Ivory form CX700-ARGB-WHITE denote it.",
+        "reason": "Both code forms denote the one official white SKU; catalog keeps both forms."
+      }
+    },
+    "model:motherboard:aorus-b650m-elite-microatx": {
+      "form_factor": {
+        "source": "https://www.gigabyte.com/Motherboard/B650M-AORUS-ELITE-rev-10/sp",
+        "variant": "Gigabyte B650M AORUS ELITE (Rev. 1.0)",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-27: Micro ATX Form Factor; 24.4cm x 24.4cm.",
+        "reason": "Catalog kept ATX vs rival Micro-ATX. The M-designated board is Micro-ATX."
+      }
+    },
+    "model:motherboard:b850m-gaming-wifi6e-x-microatx": {
+      "form_factor": {
+        "source": "https://www.gigabyte.com/us/Motherboard/B850M-GAMING-X-WIFI6E-rev-11",
+        "variant": "Gigabyte B850M GAMING X WIFI6E",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Gigabyte official product page checked 2026-12-27: addressed as B850M (microATX) GAMING X WIFI6E.",
+        "reason": "Catalog rival said ATX. The B850M board is Micro-ATX."
+      }
+    },
+    "model:motherboard:ac-aorus-b550-pro": {
+      "form_factor": {
+        "source": "https://www.gigabyte.com/Motherboard/B550-AORUS-PRO-AC-rev-1x/sp",
+        "variant": "Gigabyte B550 AORUS PRO AC (Rev. 1.x)",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-27: ATX Form Factor; 30.5cm x 24.4cm.",
+        "reason": "Core gap: form_factor missing. Official ATX."
+      }
+    },
+    "model:motherboard:aorus-elite-ice-wifi7-x870": {
+      "form_factor": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-ICE-rev-12/sp",
+        "variant": "Gigabyte X870E AORUS ELITE WIFI7 ICE (Rev. 1.2)",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-27: ATX Form Factor; 30.5cm x 24.4cm.",
+        "reason": "Core gap: form_factor missing. Official ATX."
+      }
+    },
+    "model:psu:a1000gl-mag-pcie5-white": {
+      "wattage_w": {
+        "source": "https://www.msi.com/Power-Supply/MAG-A1000GL-PCIE5/Specification",
+        "variant": "MSI MAG A1000GL PCIE5 WHITE",
+        "label": "power watt",
+        "unit": "W",
+        "conditions": "MSI official specifications checked 2026-12-27: Power Watt 1000W.",
+        "reason": "Core gap: wattage_w missing. Official 1000W."
+      }
+    },
+    "model:storage:4tb-purple-4000gb": {
+      "form_factor": {
+        "source": "https://support-en.wd.com/app/products/product-detailweb/p/291",
+        "variant": "WD Purple 4TB SATA HDD",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "WD official support page checked 2026-12-27: 'Internal Desktop (3.5\")' WD Purple.",
+        "reason": "Core gap: form_factor missing. WD Purple desktop drives are 3.5 inch."
+      }
+    },
+    "model:storage:8tb-pro-purple-smart-video-wd-8000gb": {
+      "form_factor": {
+        "source": "https://support-en.wd.com/app/products/product-detailweb/p/2294",
+        "variant": "WD Purple Pro 8TB SATA HDD",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "WD official support page checked 2026-12-27: 'Internal Desktop (3.5\")' WD Purple Pro.",
+        "reason": "Core gap: form_factor missing. WD Purple Pro desktop drives are 3.5 inch."
+      }
+    },
+    "model:storage:960gb-s270-spatium-960gb-sata": {
+      "form_factor": {
+        "source": "https://www.msi.com/Storage/SPATIUM-S270-SATA-2.5/Specification",
+        "variant": "MSI SPATIUM S270 SATA 960GB",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "MSI official product page checked 2026-12-27: SPATIUM S270 SATA 2.5-inch SSD.",
+        "reason": "Core gap: form_factor missing. S270 line is 2.5 inch SATA."
+      }
+    },
+    "model:storage:ironwolf-st12000vn0008-12000gb-sata": {
+      "form_factor": {
+        "source": "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/ironwolf-18tb-DS1904-21-2207GB-en_AS.pdf#page=2",
+        "variant": "Seagate IronWolf 12 TB (ST12000VN0008)",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Seagate IronWolf data sheet checked 2026-12-27, page 2 Standard Model Number table, 12 TB column.",
+        "reason": "Core gap: form_factor missing. Data sheet gives 3.5 inch for ST12000VN0008. (Same pin as draft #91.)"
+      }
+    },
+    "model:storage:m461-spatium-1000gb-pciexpress40": {
+      "form_factor": {
+        "source": "https://www.msi.com/Storage/SPATIUM-M461-PCIe-4.0-NVMe-M.2/Specification",
+        "variant": "MSI SPATIUM M461 PCIe 4.0 NVMe M.2 1TB",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "MSI official product page checked 2026-12-27: SPATIUM M461 PCIe 4.0 NVMe M.2 (2280).",
+        "reason": "Core gap: form_factor missing. M461 is an M.2 2280 drive."
       }
     }
   }
