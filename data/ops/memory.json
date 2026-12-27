@@ -24,7 +24,6 @@
 "1pc:101268":"mpn:memory:ld4au016gb3200gsst",
 "1pc:101387":"model:case_fan:12st3b-3-3-cooler-fan-st120-120mm-3-rgb-black",
 "1pc:102394":"model:cooler_air:black-ch-chromax-cooler-cpu-d15-d15-nh-nh-black",
-"1pc:102406":"mpn:psu:atomg750",
 "1pc:102408":"model:psu:apfc-atom-atom-b650-650w",
 "1pc:102669":"model:gpu:3070-8gd-geforce-gv-n307tgaming-oc-rtx-ti-8gb",
 "1pc:102820":"model:cpu:10105f-tray",
@@ -7856,7 +7855,6 @@
 "tms:AP3A7N6T-5110":"model:case:16gb-1tb-3-5060-9700x-aorus-ap351-prime-r7-rtx-ti-w11h-black",
 "tms:ARC-B580-MILESTONE-12G":"mpn:gpu:arcb580milestone12g",
 "tms:ATOM-B650":"model:psu:apfc-atom-atom-b650-650w",
-"tms:ATOM-G750":"mpn:psu:atomg750",
 "tms:ATOM-G850":"model:psu:atom-g850-850w-semi",
 "tms:ATOM-V650":"model:psu:atom-v650-650w",
 "tms:ATOM-V750":"model:psu:active-atom-pfc-series-v750-750w-no-black",
@@ -8206,7 +8204,6 @@
 "tms:CMK32GX5M2B5600Z40-B":"model:memory:5600-bulk-cl40-cmk5x16g1b56z40a2-16gb-x1-5600mhz-cl40-grey-dimm",
 "tms:CMK32GX5M2B6400C32":"model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm",
 "tms:CMK32GX5M2B6400Z30":"mpn:memory:cmk32gx5m2b6400z30",
-"tms:CMK32GX5M2E6000C36-B":"mpn:memory:cmk32gx5m2e6000c36b",
 "tms:CMK32GX5M2E6000C36W":"model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
 "tms:CMK48GX5M2B5600C40":"model:memory:24x2-5600-cl40-ram-vengeance-48gb-x2-5600mhz-cl40-black",
 "tms:CMK48GX5M2B6000C30W":"model:memory:0-2x24gb-3-6000-cl30-vengeance-xmp-48gb-x2-6000mhz-cl30-white",
@@ -33712,10 +33709,6 @@
 ],
 "mpn:memory:cmk32gx5m2d6000z38w":[
 "Corsair Vengeance DDR5 32GB (2x16GB) 6000MHz CL38",
-"memory"
-],
-"mpn:memory:cmk32gx5m2e6000c36b":[
-"Corsair 32GB DDR5 (2x16GB) 6000MHz CL36",
 "memory"
 ],
 "mpn:memory:cmk32gx5m2e6000c36w":[
