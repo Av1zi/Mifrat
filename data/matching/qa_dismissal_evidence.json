@@ -12580,6 +12580,203 @@
         "source": "https://github.com/Av1zi/Mifrat/blob/1aa1eab9967498b2603e27a852e5a231933581ce/data/specs/overrides.json",
         "reason": "Migrated the prior decision for storage:msi:spatium-s270-480gb / dimensions_mm. The same value resolves independently with the override removed."
       }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb|length_mm",
+      "values": {
+        "kept": 244,
+        "dropped": 111,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "length_mm",
+      "listing_keys": [
+        "ivory:133692",
+        "tms:11350-04-20G"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 244,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 244,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:133692"
+              }
+            ]
+          }
+        },
+        {
+          "value": 111,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:11350-04-20G"
+        }
+      ],
+      "published": {
+        "value": 244,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T11:05:19.059164+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+        "reason": "SAPPHIRE's official product page for the exact PULSE RX 9060 XT OC 8GB 11350-04-20G lists a 244 mm length as a dimension distinct from its 111.25 mm width, confirming length_mm."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb|max_displays",
+      "values": {
+        "kept": 3,
+        "dropped": 4,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "max_displays",
+      "listing_keys": [
+        "ivory:133692",
+        "tms:11350-04-20G"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 3,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:133692"
+              }
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:11350-04-20G"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T11:05:19.059164+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+        "reason": "SAPPHIRE's official product page for the exact PULSE RX 9060 XT OC 8GB part 11350-04-20G states in its Displays section that the maximum is 3 displays, supporting the existing value of 3 over the competing claim of 4."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b850m-f-prime-wifi-microatx|ethernet",
+      "values": {
+        "kept": "lan1gb/s",
+        "dropped": "lan2.5gb/s",
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "ethernet",
+      "listing_keys": [
+        "1pc:216406",
+        "tms:90MB1N80-M0EAY0"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "lan1gb/s",
+          "tier": "catalog",
+          "rank": 0.75,
+          "source": "catalog:icecat:asus",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "90MB1N80M0EAY0",
+            "source_url": "https://icecat.biz/p/product/138344568",
+            "fingerprint": "2c9aa12ca3a16a51a7168f8b59e97443273661ca7fbb30f7a33a88406f1987a2",
+            "sku_keys": [
+              "4711636260176",
+              "90MB1N80M0EAY0"
+            ],
+            "meaning": "ethernet",
+            "unit": null,
+            "origin": "catalog:icecat:https://icecat.biz/p/product/138344568",
+            "complete": true
+          }
+        },
+        {
+          "value": "lan2.5gb/s",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "LAN 2.5 Gb/s",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:216406"
+              },
+              {
+                "value": "LAN 2.5 Gb/s",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:90MB1N80-M0EAY0"
+              }
+            ]
+          }
+        },
+        {
+          "value": "ethernet",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:216406"
+        },
+        {
+          "value": "lan2.5gb/s",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:216406"
+        },
+        {
+          "value": "lan2.5gb/s",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:90MB1N80-M0EAY0"
+        }
+      ],
+      "published": {
+        "value": "lan1gb/s",
+        "source": "catalog"
+      },
+      "reviewed_at_build": "2026-12-27T11:05:19.059164+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://webshop.asus.com/de-de/products/asus-prime-b850m-f-wifi-amd-am5-ddr5-matx-1",
+        "reason": "ASUS's official webshop lists Gigabit Ethernet (1 Gb/s) for the exact ASUS PRIME B850M-F WIFI part number 90MB1N80-M0EAY0, matching the existing catalog value."
+      }
     }
   ]
 }
