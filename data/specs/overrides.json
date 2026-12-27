@@ -15,6 +15,11 @@
     "model:storage:skyhawq-st8000vx010-surveillance-8000gb-sata": [
       "ivory:63171"
     ],
+    "model:motherboard:ax-b650-eagle-atx": [
+      "1pc:162812",
+      "ivory:157270",
+      "tms:GB650EAGLEAX"
+    ],
     "model:motherboard:gaming-tuf-wifi-z890-atx": [
       "tms:90MB1IQ0-M0EAY0"
     ],
@@ -487,6 +492,9 @@
     },
     "cpu:amd:ryzen-9-9950x3d": {
       "integrated_graphics": "AMD Radeon Graphics"
+    },
+    "model:motherboard:ax-b650-eagle-atx": {
+      "memory_max_gb": 256
     },
     "model:motherboard:a-b760m-csm-prime-microatx": {
       "memory_max_gb": 256
@@ -974,6 +982,16 @@
         "unit": "mm",
         "conditions": "Manufacturer TechSpecItem table fetched 2026-12-23 via the scraper.mfr corsair importer parser",
         "reason": "Spec conflict kept 400 vs dropped 420; the manufacturer specification for CC-9011230-WW states 420mm, correcting the published 400mm."
+      }
+    },
+    "model:motherboard:ax-b650-eagle-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B650-EAGLE-AX-rev-10-11/sp",
+        "variant": "GIGABYTE B650 EAGLE AX (rev. 1.0/1.1 and 1.2)",
+        "label": "Memory",
+        "unit": "GB",
+        "conditions": "Official GIGABYTE specifications verified 2026-12-26 for rev. 1.0/1.1 list 4 x DDR5 DIMM sockets up to 256 GB (64 GB single DIMM capacity), subject to CPU and memory configuration. The same limit appears for rev. 1.2 at https://www.gigabyte.com/Motherboard/B650-EAGLE-AX-rev-12/sp",
+        "reason": "The reference value of 192 GB understates the 256 GB board limit across all published revisions."
       }
     },
     "model:psu:rm850e-850w-full-white": {
