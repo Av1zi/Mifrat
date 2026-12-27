@@ -80,6 +80,20 @@ class ReleaseStateTests(unittest.TestCase):
         self.assertEqual(state.active, "old")
         self.assertEqual(state.source_stops, {"forum"})
 
+    def test_rollback_refuses_unrecognized_release(self):
+        state = ReleaseState({"old", "new"}, pinned="new", active="new")
+        with self.assertRaises(TrustError):
+            state.rollback("missing")
+        self.assertEqual(state.active, "new")
+        self.assertEqual(state.source_stops, {"forum"})
+
+    def test_owner_approval_refuses_pinned_release_absent_from_releases(self):
+        state = ReleaseState({"old"}, pinned="missing", active="old")
+        with self.assertRaises(TrustError):
+            state.owner_update("missing", owner_approved=True)
+        self.assertEqual(state.active, "old")
+        self.assertEqual(state.source_stops, {"forum"})
+
 
 class DataRefreshTests(unittest.TestCase):
     def setUp(self):
@@ -112,3 +126,71 @@ class DataRefreshTests(unittest.TestCase):
         self.assert_rejected_without_write(files, stale)
         oversized = {path: b"x" * (DataRefresh.MAX_BYTES + 1)}
         self.assert_rejected_without_write(oversized, manifest_for(oversized))
+
+    def test_max_file_count_and_size_are_inclusive(self):
+        files = {
+            "snapshots/2026-12-20.jsonl": b"a" * DataRefresh.MAX_BYTES,
+            "snapshots/2026-12-21.jsonl": b"b" * DataRefresh.MAX_BYTES,
+        }
+        self.assertEqual(len(files), DataRefresh.MAX_FILES)
+        self.refresh.apply(files, manifest_for(files))
+        for path, content in files.items():
+            self.assertEqual(len(content), DataRefresh.MAX_BYTES)
+            self.assertEqual((self.exchange / path).read_bytes(), content)
+        self.assertEqual(
+            {path.relative_to(self.exchange).as_posix() for path in self.exchange.rglob("*") if path.is_file()},
+            set(files),
+        )
+
+    def test_mismatched_manifest_keys_are_rejected(self):
+        files = {"snapshots/2026-12-20.jsonl": b'{"id": 1}\n'}
+        manifest = manifest_for({"snapshots/2026-12-21.jsonl": b'{"id": 2}\n'})
+        self.assert_rejected_without_write(files, manifest)
+
+    def test_valid_digest_with_incorrect_size_is_rejected(self):
+        path = "snapshots/2026-12-20.jsonl"
+        content = b'{"id": 1}\n'
+        manifest = {path: {"sha256": sha256(content), "size": len(content) + 1}}
+        self.assert_rejected_without_write({path: content}, manifest)
+
+    def test_exceeding_max_files_is_rejected(self):
+        files = {
+            "snapshots/2026-12-20.jsonl": b'{"id": 1}\n',
+            "snapshots/2026-12-21.jsonl": b'{"id": 2}\n',
+            "snapshots/2026-12-22.jsonl": b'{"id": 3}\n',
+        }
+        self.assertGreater(len(files), DataRefresh.MAX_FILES)
+        self.assert_rejected_without_write(files, manifest_for(files))
+
+    def test_invalid_second_entry_is_rejected_before_first_write(self):
+        files = {
+            "snapshots/2026-12-20.jsonl": b'{"id": 1}\n',
+            "snapshots/2026-12-21.jsonl": b"new data",
+        }
+        manifest = manifest_for(files)
+        manifest["snapshots/2026-12-21.jsonl"] = {
+            "sha256": sha256(b"old data"),
+            "size": len(b"new data"),
+        }
+        self.assert_rejected_without_write(files, manifest)
+
+    def test_rejected_update_preserves_existing_snapshot(self):
+        path = "snapshots/2026-12-20.jsonl"
+        original = b'{"id": 1}\n'
+        self.refresh.apply({path: original}, manifest_for({path: original}))
+        target = self.exchange / path
+        files = {
+            path: b'{"id": 2}\n',
+            "snapshots/2026-12-21.jsonl": b"new data",
+        }
+        manifest = manifest_for(files)
+        manifest["snapshots/2026-12-21.jsonl"] = {
+            "sha256": sha256(b"old data"),
+            "size": len(b"new data"),
+        }
+        with self.assertRaises(TrustError):
+            self.refresh.apply(files, manifest)
+        self.assertEqual(target.read_bytes(), original)
+        self.assertFalse(target.is_symlink())
+        self.assertEqual(list((self.exchange / "snapshots").iterdir()), [target])
+        self.assertFalse(any(entry.is_symlink() for entry in self.exchange.rglob("*")))
