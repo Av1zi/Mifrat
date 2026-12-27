@@ -817,7 +817,7 @@
 "1pc:172762":"manual:aio:1pc-172762-1pc-222383",
 "1pc:172763":"manual:aio:1pc-172763-1pc-222384",
 "1pc:173268":"model:motherboard:gaming-tuf-wifi-x870-atx",
-"1pc:173275":"model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280",
+"1pc:173275":"model:storage:0-2280-4-bulk-nv3-1000gb-m2pcie-m22280",
 "1pc:173281":"model:motherboard:p-prime-wifi-x870-atx",
 "1pc:173282":"model:motherboard:p-prime-x870-atx",
 "1pc:173283":"model:motherboard:creator-proart-wifi-x870e-atx",
@@ -1334,7 +1334,7 @@
 "1pc:203127":"model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb",
 "1pc:203128":"model:gpu:16g-3x-5070-oc-rtx-ti-ventus-16gb",
 "1pc:203129":"model:gpu:16g-3x-5080-oc-rtx-shadow-16gb",
-"1pc:203133":"model:gpu:5090-rtx-32gb-black",
+"1pc:203133":"model:gpu:5090-rtx-32gb",
 "1pc:203138":"model:motherboard:b850-gaming-pro-wifi6e",
 "1pc:203279":"model:gpu:5090-rtx-32gb",
 "1pc:203359":"model:psu:1-atx3-iii-leadex-1300w",
@@ -1495,7 +1495,7 @@
 "1pc:206395":"manual:aio:1pc-206395-1pc-222386",
 "1pc:206447":"model:storage:4xb7b07588-thinksystem-va-480gb-nvme-m2",
 "1pc:206448":"model:storage:4xb7a90874-hs-thinksystem-v2-960gb-serialataiii-25",
-"1pc:206516":"model:memory:ddr5-pro-white-64gb-x2-6400mhz-cl40-black",
+"1pc:206516":"model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black",
 "1pc:206538":"model:motherboard:aorus-b760m-elite-wifi6e-microatx",
 "1pc:206539":"model:motherboard:b760m-ds3h-microatx-ddr5",
 "1pc:206540":"model:motherboard:b860m-eagle-v2-microatx",
@@ -1978,7 +1978,7 @@
 "1pc:215463":"model:psu:rm1000x-shift-1000w-full-black",
 "1pc:215496":"model:cpu:5500x3d-tray",
 "1pc:215497":"model:cpu:9950x3d2-tray",
-"1pc:215502":"mpn:case:fdcpoa2a02",
+"1pc:215502":"model:case:2-air-pop-tg-black-2",
 "1pc:215503":"model:case:2-air-pop-tg-black",
 "1pc:215504":"model:case:2-air-pop-tg-white",
 "1pc:215508":"model:case:momentum-north-black",
@@ -2570,7 +2570,7 @@
 "1pc:223282":"model:cooler_air:0761345400831-f600-black",
 "1pc:223283":"model:cooler_air:0761345400855-digital-f620-pro-black",
 "1pc:223284":"model:cooler_air:0761345400862-digital-f620-pro-white",
-"1pc:223285":"model:psu:0-20035-6-761345-atom-g750-black",
+"1pc:223285":"model:psu:0-20035-6-761345-atom-g750-750w-black",
 "1pc:223290":"model:case:360-hs-white",
 "1pc:223291":"model:case:360-hs-black",
 "1pc:223292":"model:case:420-f1-hs-mercedes-black",
@@ -8357,7 +8357,7 @@
 "tms:CP-9020339-EU":"model:psu:rm1000e-1000w-full-white-platinum",
 "tms:CP2K16G64C32U5B":"model:memory:overclocking-pro-32gb-x2-6400mhz-cl32-black",
 "tms:CP2K32G60C40U5W":"mpn:memory:cp2k32g60c40u5w",
-"tms:CP2K32G64C40U5B":"model:memory:ddr5-pro-white-64gb-x2-6400mhz-cl40-black",
+"tms:CP2K32G64C40U5B":"model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black",
 "tms:CP2K32G64C40U5W":"model:memory:2x32gb-6400-64gb-cl40-ddr5-gaming-oc-pro-ram-64gb-x2-6400mhz-cl40-white",
 "tms:CP2K48G56C46U5":"model:memory:0-2x48gb-3-5600-96gb-black-cl46-ddr5-expo-pro-xmp-96gb-x2-5600mhz-cl46-black",
 "tms:CP32G56C46U5":"model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
@@ -9603,7 +9603,7 @@
 "tms:SKC3000D-4096G":"mpn:storage:skc3000d4096g",
 "tms:SNV2S-2000G":"mpn:storage:snv2s2000g",
 "tms:SNV3S-1000G":"manual:storage:ksp-325682-tms-snv3s-1000g",
-"tms:SNV3S-1000G-B":"model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280",
+"tms:SNV3S-1000G-B":"model:storage:0-2280-4-bulk-nv3-1000gb-m2pcie-m22280",
 "tms:SNV3S-2000G":"manual:storage:ksp-325683-tms-snv3s-2000g",
 "tms:SNV3S-4000G":"model:storage:0-2280-4-4000g-nv3-snv3s-4000gb-pcie4-m22280",
 "tms:SNV3SM3-2T0":"model:storage:0-2230-4-nv3-2000gb-usb-m22230",
@@ -21167,10 +21167,6 @@
 "gpu"
 ],
 "model:gpu:5090-rtx-32gb":[
-"MSI Ventus 3X GeForce RTX 5090 32GB",
-"gpu"
-],
-"model:gpu:5090-rtx-32gb-black":[
 "MSI GeForce RTX 5090 32GB TRIO OC",
 "gpu"
 ],
@@ -22750,6 +22746,10 @@
 "Klevv ARGB 64GB DDR5 (2x32GB) 6400MHz CL32",
 "memory"
 ],
+"model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black":[
+"Crucial 64GB DDR5 (2x32GB) 6400MHz CL40 (CP2K32G64C40U5B)",
+"memory"
+],
 "model:memory:2x32gb-6800mt-cl34-m5-ripjaws-s-64gb-x2-6800mhz-cl34-rgb-white-dimm":[
 "G.Skill Ripjaws M5 RGB DDR5 64GB (2x32GB) 6800MHz CL34",
 "memory"
@@ -23640,10 +23640,6 @@
 ],
 "model:memory:ddr5-pro-white-16gb-6400mhz-cl38-white":[
 "Crucial 16GB DDR5 (1x16GB) 6400MHz CL38",
-"memory"
-],
-"model:memory:ddr5-pro-white-64gb-x2-6400mhz-cl40-black":[
-"Crucial 64GB DDR5 (2x32GB) 6400MHz CL40 (CP2K32G64C40U5B)",
 "memory"
 ],
 "model:memory:ddr5-sodimm-32gb-5600mhz-cl46-sodimm":[
@@ -26714,7 +26710,7 @@
 "Corsair RM750E RME PCIE5 3.0 750W 80 PLUS Gold Black",
 "psu"
 ],
-"model:psu:0-20035-6-761345-atom-g750-black":[
+"model:psu:0-20035-6-761345-atom-g750-750w-black":[
 "Antec Atom G750 0-761345-20035-6 750W Black",
 "psu"
 ],
@@ -28230,7 +28226,7 @@
 "AGI 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
-"model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280":[
+"model:storage:0-2280-4-bulk-nv3-1000gb-m2pcie-m22280":[
 "Kingston NV3 1TB NVMe Gen4 M.2-2280 (SNV3S-1000G-B)",
 "storage"
 ],
@@ -29303,7 +29299,7 @@
 "storage"
 ],
 "model:storage:ai-skyhawk-16000gb-sata-35":[
-"Seagate Skyhawk 7200RPM 512MB 16TB 3.5\" Hdd",
+"Seagate 512MB Skyhawk AI 16TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ai-skyhawk-20000gb-sata-35":[
@@ -31340,10 +31336,6 @@
 ],
 "mpn:case:en9726":[
 "EN9726 Prosper RGB Black",
-"case"
-],
-"mpn:case:fdcpoa2a02":[
-"Fractal Design Pop 2 Air Black TG",
 "case"
 ],
 "mpn:case:fdcpov2a01":[

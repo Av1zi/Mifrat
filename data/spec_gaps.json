@@ -1,24 +1,24 @@
 {
-  "generated_at": "2026-12-27T22:16:37.332999+00:00",
+  "generated_at": "2026-12-27T23:26:58.758784+00:00",
   "gaps": [
-    {
-      "category": "cpu",
-      "label": "מעבד",
-      "count": 100,
-      "products": [
-        "cpu:amd:ryzen-9-9950x3d",
-        "cpu:amd:ryzen-9-9950x3d-tray",
-        "manual:cpu:1pc-105172-tms-c6700t"
-      ]
-    },
     {
       "category": "case",
       "label": "ממשק",
-      "count": 99,
+      "count": 100,
       "products": [
         "case:lian-li:a4-h2o-silver",
         "model:case:0-4-mitx-ridge-white",
         "model:case:011-case-dynamic-full-pc-tower-white"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "מעבד",
+      "count": 99,
+      "products": [
+        "cpu:amd:ryzen-9-9950x3d",
+        "cpu:amd:ryzen-9-9950x3d-tray",
+        "manual:cpu:1pc-105172-tms-c6700t"
       ]
     },
     {
@@ -32,16 +32,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "רזולוציה",
-      "count": 50,
-      "products": [
-        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
-        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "נפח זיכרון",
       "count": 50,
@@ -49,6 +39,16 @@
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b850m-prime-wifi-microatx",
         "model:motherboard:a-csm-h810m-prime-microatx"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "רזולוציה",
+      "count": 49,
+      "products": [
+        "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
+        "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb"
       ]
     },
     {
@@ -74,11 +74,11 @@
     {
       "category": "case",
       "label": "מפרט",
-      "count": 36,
+      "count": 35,
       "products": [
-        "manual:case:1pc-157901-tms-c8",
         "model:case:0-3-761345-80100-flux-p10",
-        "model:case:01-7-c-compact-def7c-define-fd-black"
+        "model:case:01-7-c-compact-def7c-define-fd-black",
+        "model:case:01-c-fd-pop-pos1m-silent-black"
       ]
     },
     {
@@ -413,6 +413,16 @@
     },
     {
       "category": "psu",
+      "label": "תקנים",
+      "count": 15,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
+      ]
+    },
+    {
+      "category": "psu",
       "label": "מידות",
       "count": 15,
       "products": [
@@ -463,10 +473,50 @@
     },
     {
       "category": "psu",
-      "label": "תקנים",
+      "label": "חיבורי MOLEX",
       "count": 14,
       "products": [
-        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מק\"ט יצרן",
+      "count": 14,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "גודל מאוורר בס\"מ",
+      "count": 14,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבור לכרטיס מסך",
+      "count": 14,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "CPU 12V EPS",
+      "count": 14,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
         "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
         "model:psu:85f4-afg-c3b0cnp-mpm-850w"
       ]
@@ -622,56 +672,6 @@
       ]
     },
     {
-      "category": "psu",
-      "label": "חיבורי MOLEX",
-      "count": 13,
-      "products": [
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מק\"ט יצרן",
-      "count": 13,
-      "products": [
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "גודל מאוורר בס\"מ",
-      "count": 13,
-      "products": [
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "חיבור לכרטיס מסך",
-      "count": 13,
-      "products": [
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "CPU 12V EPS",
-      "count": 13,
-      "products": [
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w"
-      ]
-    },
-    {
       "category": "cooler_air",
       "label": "גודל מאורר",
       "count": 12,
@@ -729,16 +729,6 @@
         "model:cooler_air:0761345400817-f400-black",
         "model:cooler_air:0761345400824-f400-white",
         "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "סוג זכרון",
-      "count": 12,
-      "products": [
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray",
-        "model:cpu:245kf-tray"
       ]
     },
     {
@@ -839,6 +829,16 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:360-a13-coreliquid-mag-360mm"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "סוג זכרון",
+      "count": 11,
+      "products": [
+        "model:cpu:14900ks-tray",
+        "model:cpu:245k-tray",
+        "model:cpu:245kf-tray"
       ]
     },
     {
@@ -999,6 +999,16 @@
         "model:motherboard:b-b650m-pro-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx",
         "model:motherboard:b760m-e-pro-microatx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "SILENT",
+      "count": 11,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
+        "model:psu:a001-afag-bwo-mpw-1000w"
       ]
     },
     {
@@ -1192,16 +1202,6 @@
       ]
     },
     {
-      "category": "psu",
-      "label": "SILENT",
-      "count": 10,
-      "products": [
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w",
-        "model:psu:a0f4-afg-mpm-1000w"
-      ]
-    },
-    {
       "category": "cpu",
       "label": "יבואן",
       "count": 9,
@@ -1269,26 +1269,6 @@
         "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
         "model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
         "model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "רוחב",
-      "count": 8,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "צבע מארז",
-      "count": 8,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
       ]
     },
     {
@@ -1433,112 +1413,22 @@
     },
     {
       "category": "case",
-      "label": "חיבור",
+      "label": "רוחב",
       "count": 7,
       "products": [
         "model:case:0-0-10236-761345",
         "model:case:3200d-argb-rs-white",
-        "model:case:801"
+        "model:case:9011349-cc-ww"
       ]
     },
     {
       "category": "case",
-      "label": "מק\"ט יצרן",
+      "label": "צבע מארז",
       "count": 7,
       "products": [
         "model:case:0-0-10236-761345",
         "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 3.5 פנימיים",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "כמות דיסקים 2.5 פנימיים",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל לוח נתמך",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה במ\"מ",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "אורך במ\"מ",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מקום לקירור נוזלי",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
-      "label": "מיקום ספק כוח",
-      "count": 7,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
+        "model:case:9011349-cc-ww"
       ]
     },
     {
@@ -1549,16 +1439,6 @@
         "model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm",
         "model:cooler_air:a41-cooler-coolleo-cpu-155mm-120mm-intel",
         "model:cooler_air:a61-cooler-coolleo-cpu-150mm-120mm"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "ממשק",
-      "count": 7,
-      "products": [
-        "model:cpu:245kf-tray",
-        "model:cpu:250kplus-tray",
-        "model:cpu:265k-tray"
       ]
     },
     {
@@ -1673,11 +1553,111 @@
     },
     {
       "category": "case",
-      "label": "חיבורי USB 3.0",
+      "label": "חיבור",
       "count": 6,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:801",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מק\"ט יצרן",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 3.5 פנימיים",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "כמות דיסקים 2.5 פנימיים",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל לוח נתמך",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה במ\"מ",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "אורך במ\"מ",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מקום לקירור נוזלי",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גודל מקסימלי לכרטיס מסך במ\"מ",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "גובה מקסימלי לקירור מעבד במ\"מ",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מיקום ספק כוח",
+      "count": 6,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white",
         "model:case:9011349-cc-ww"
       ]
     },
@@ -1689,6 +1669,16 @@
         "model:cooler_air:0761345400817-f400-black",
         "model:cooler_air:0761345400824-f400-white",
         "model:cooler_air:0761345400831-f600-black"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "ממשק",
+      "count": 6,
+      "products": [
+        "model:cpu:245kf-tray",
+        "model:cpu:250kplus-tray",
+        "model:cpu:265k-tray"
       ]
     },
     {
@@ -1793,12 +1783,12 @@
     },
     {
       "category": "case",
-      "label": "מקום לצורב",
+      "label": "חיבורי USB 3.0",
       "count": 5,
       "products": [
         "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
+        "model:case:9011349-cc-ww",
+        "model:case:9011350-cc-ww"
       ]
     },
     {
@@ -2123,11 +2113,11 @@
     },
     {
       "category": "case",
-      "label": "מקום לתוספת מאוררים 120/140",
+      "label": "מקום לצורב",
       "count": 4,
       "products": [
+        "model:case:0-0-10236-761345",
         "model:case:3200d-argb-rs-white",
-        "model:case:801",
         "model:case:9011349-cc-ww"
       ]
     },
@@ -2319,16 +2309,6 @@
         "model:memory:ad5u480016g-dimm-s-u-16gb-4800mhz-dimm",
         "model:memory:ad5u480032g-dimm-s-u-32gb-4800mhz-dimm",
         "model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "זיכרון מירבי",
-      "count": 4,
-      "products": [
-        "model:memory:ddr5-pro-16gb-6000mhz-cl36-dimm",
-        "model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
-        "model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm"
       ]
     },
     {
@@ -2613,16 +2593,6 @@
     },
     {
       "category": "case",
-      "label": "חיבורי 2.0 USB",
-      "count": 3,
-      "products": [
-        "model:case:0-0-10236-761345",
-        "model:case:3200d-argb-rs-white",
-        "model:case:801"
-      ]
-    },
-    {
-      "category": "case",
       "label": "תאימות לוח אם",
       "count": 3,
       "products": [
@@ -2639,6 +2609,16 @@
         "model:case:2500x-black",
         "model:case:cc-flow-h6-h61fw-r1-white",
         "model:case:cx200m-cx200mrgbelitew-elite-black"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "מקום לתוספת מאוררים 120/140",
+      "count": 3,
+      "products": [
+        "model:case:3200d-argb-rs-white",
+        "model:case:9011349-cc-ww",
+        "model:case:9011350-cc-ww"
       ]
     },
     {
@@ -2962,16 +2942,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "Spec / Specifications / SKU",
-      "count": 3,
-      "products": [
-        "model:gpu:5070-rtx-12gb",
-        "model:gpu:5090-rtx-32gb",
-        "model:gpu:5090-rtx-32gb-black"
-      ]
-    },
-    {
       "category": "memory",
       "label": "מעבד גרפי",
       "count": 3,
@@ -3069,6 +3039,16 @@
         "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
         "model:memory:ax4u320016g16a-d35g-spectrix-swhd35g-xpg-16gb-rgb-white-dimm",
         "model:memory:ax5u6000c3616g-blade-lancer-slabrwh-xpg-16gb-rgb-white-dimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "זיכרון מירבי",
+      "count": 3,
+      "products": [
+        "model:memory:ddr5-pro-16gb-6000mhz-cl36-dimm",
+        "model:memory:ddr5-pro-32gb-x1-5600mhz-cl46-black-dimm",
+        "model:memory:ddr5-pro-48gb-x1-5600mhz-cl46-black-dimm"
       ]
     },
     {
@@ -3776,6 +3756,15 @@
       "products": [
         "model:aio:aura-gl240-lite-240mm",
         "model:aio:aura-gl360-lite-360mm"
+      ]
+    },
+    {
+      "category": "case",
+      "label": "חיבורי 2.0 USB",
+      "count": 2,
+      "products": [
+        "model:case:0-0-10236-761345",
+        "model:case:3200d-argb-rs-white"
       ]
     },
     {
@@ -4514,6 +4503,15 @@
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
         "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Spec / Specifications / SKU",
+      "count": 2,
+      "products": [
+        "model:gpu:5070-rtx-12gb",
+        "model:gpu:5090-rtx-32gb"
       ]
     },
     {

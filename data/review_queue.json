@@ -1803,6 +1803,13 @@
     "vendor": "",
     "offers": [
       {
+        "listing_key": "1pc:215503",
+        "vendor": "1pc",
+        "vendor_sku": "FD-C-POA2A-03",
+        "title": "מארז מחשב Fractal Design Pop 2 Air TG RGB בצבע שחור",
+        "price": 541
+      },
+      {
         "listing_key": "tms:FD-C-POA2A-03",
         "vendor": "tms",
         "vendor_sku": "FD-C-POA2A-03",
@@ -1811,7 +1818,9 @@
       }
     ],
     "model_code": "2-air-pop-tg",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "FDCPOA2A03"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -1819,6 +1828,13 @@
     "product_id": "model:case:2-air-pop-tg-black-2",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:215502",
+        "vendor": "1pc",
+        "vendor_sku": "FD-C-POA2A-02",
+        "title": "מארז מחשב Fractal Design Pop 2 Air TG בצבע שחור",
+        "price": 468
+      },
       {
         "listing_key": "tms:FD-C-POA2A-02",
         "vendor": "tms",
@@ -1828,7 +1844,9 @@
       }
     ],
     "model_code": "2-air-pop-tg",
-    "manufacturer_pn": []
+    "manufacturer_pn": [
+      "FDCPOA2A02"
+    ]
   },
   {
     "kind": "variant_conflict",
@@ -3760,7 +3778,7 @@
         "vendor": "1pc",
         "vendor_sku": "P7S",
         "title": "מארז מחשב Antec P7 Silent בצבע שחור",
-        "price": 297
+        "price": 363
       },
       {
         "listing_key": "tms:P7S",
@@ -5922,29 +5940,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:5600gt-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:158563",
-        "vendor": "1pc",
-        "vendor_sku": "100-000001488",
-        "title": "מעבד AMD Ryzen™ 5 5600GT AM4 Tray",
-        "price": 880
-      },
-      {
-        "listing_key": "tms:100-000001488",
-        "vendor": "tms",
-        "vendor_sku": "100-000001488",
-        "title": "AMD Ryzen 5 5600GT AM4 Tray",
-        "price": 724
-      }
-    ],
-    "model_code": "5600gt"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:5600x-tray",
     "vendor": "",
     "offers": [
@@ -6178,7 +6173,7 @@
         "vendor": "1pc",
         "vendor_sku": "100-000001591",
         "title": "מעבד AMD Ryzen 5 8400F AM5 Tray",
-        "price": 468
+        "price": 509
       },
       {
         "listing_key": "tms:100-000001591",
@@ -7009,7 +7004,7 @@
         "vendor": "1pc",
         "vendor_sku": "221535",
         "title": "זיכרון Klevv DDR5 32GB (2x16GB) 6000 CL30 CRAS V RGB White",
-        "price": 2758
+        "price": 2734
       }
     ],
     "model_code": "2x16gb-6000-cl30-cras-v"
@@ -7032,7 +7027,7 @@
         "vendor": "1pc",
         "vendor_sku": "221536",
         "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5636
+        "price": 5339
       }
     ],
     "model_code": "2x32gb-6000-cl30-cras-v"
@@ -7595,13 +7590,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:172007",
-        "vendor": "1pc",
-        "vendor_sku": "GZ890EAGLEWIFI7",
-        "title": "לוח אם Gigabyte Z890 EAGLE WiFi7",
-        "price": 1053
-      },
-      {
         "listing_key": "tms:GZ890EAGLEWIFI7",
         "vendor": "tms",
         "vendor_sku": "GZ890EAGLEWIFI7",
@@ -7651,7 +7639,7 @@
         "vendor": "1pc",
         "vendor_sku": "GZ890EAGLE",
         "title": "לוח אם Gigabyte Z890 EAGLE",
-        "price": 1007
+        "price": 1067
       },
       {
         "listing_key": "tms:GZ890EAGLE",
@@ -8289,7 +8277,7 @@
         "vendor": "1pc",
         "vendor_sku": "MS256GBX8",
         "title": "כונן SSD MAXSUN 256GB SATA3 2.5\"",
-        "price": 202
+        "price": 194
       },
       {
         "listing_key": "tms:MS256GBX8",
@@ -8488,7 +8476,7 @@
         "vendor": "1pc",
         "vendor_sku": "152798",
         "title": "כונן VERBATIM Vi550 S3 2.5\" SSD 1TB",
-        "price": 1014
+        "price": 900
       },
       {
         "listing_key": "tms:49353",
@@ -13078,58 +13066,6 @@
     "model_code": "aorus-pro-x3d-x870e",
     "manufacturer_pn": [
       "GX870EAORUSPROX3D"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b550m-gaming-ice-wifi-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207699",
-        "vendor": "1pc",
-        "vendor_sku": "MS-B550MGAMINGWIFIICE",
-        "title": "לוח אם MAXSUN B550M GAMING WIFI ICE",
-        "price": 414
-      },
-      {
-        "listing_key": "tms:MS-B550MGAMINGWIFIICE",
-        "vendor": "tms",
-        "vendor_sku": "MS-B550MGAMINGWIFIICE",
-        "title": "MAXSUN B550M GAMING WiFi ICE",
-        "price": 390
-      }
-    ],
-    "model_code": "b550m-gaming-ice-wifi",
-    "manufacturer_pn": [
-      "MSB550MGAMINGWIFIICE"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b550m-gaming-wifi-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207700",
-        "vendor": "1pc",
-        "vendor_sku": "MS-B550MGAMINGWIFI",
-        "title": "לוח אם MAXSUN B550M GAMING WIFI",
-        "price": 414
-      },
-      {
-        "listing_key": "tms:MS-B550MGAMINGWIFI",
-        "vendor": "tms",
-        "vendor_sku": "MS-B550MGAMINGWIFI",
-        "title": "MAXSUN B550M GAMING WIFI",
-        "price": 390
-      }
-    ],
-    "model_code": "b550m-gaming-wifi",
-    "manufacturer_pn": [
-      "MSB550MGAMINGWIFI"
     ]
   },
   {
