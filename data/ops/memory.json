@@ -863,7 +863,7 @@
 "1pc:174943":"model:case:c8-curve-wood-blackbrown",
 "1pc:174944":"model:case:cx500m-white",
 "1pc:174945":"model:case:cx500m-black",
-"1pc:174946":"model:case:cx300-black",
+"1pc:174946":"model:case:argb-cx300-black",
 "1pc:174949":"model:motherboard:b760m-gaming-ii-tuf-microatx",
 "1pc:174950":"model:motherboard:b760m-gaming-ii-tuf-wifi-microatx",
 "1pc:174952":"model:motherboard:b760m-prime-microatx",
@@ -1880,7 +1880,7 @@
 "1pc:214171":"model:storage:2-256gb-5-sata3-ssd-256gb-sata-25",
 "1pc:214172":"model:storage:0x4-nm300a-pcie3-1000gb-m2pcie-m22280",
 "1pc:214173":"model:cpu:7500x3d",
-"1pc:214249":"model:case:4-p7-s-black",
+"1pc:214249":"model:case:p7-s-black",
 "1pc:214250":"model:case:3500x-icue-link-lx-r-white",
 "1pc:214251":"model:case:3500x-icue-link-lx-r-black",
 "1pc:214252":"model:case:4000d-frame-lcd-premium-rs-white",
@@ -3346,8 +3346,8 @@
 "ivory:152749":"model:memory:32-kf556c36bbe2-32gb-5600mhz-cl36-black",
 "ivory:152767":"model:storage:green-wd-wds500g5g0a-500gb-sata-25inch",
 "ivory:153016":"model:storage:hdwt860uzsva-s300-6000gb-sata",
-"ivory:153112":"model:case:cx300-black",
-"ivory:153115":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
+"ivory:153112":"model:case:argb-cx300-black",
+"ivory:153115":"model:case:argb-cx300-white",
 "ivory:153142":"model:case:argb-omnyx-black",
 "ivory:153145":"model:case:argb-omnyx-white",
 "ivory:153946":"model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -3451,7 +3451,7 @@
 "ivory:160690":"model:psu:rm1000e-1000w-full-white",
 "ivory:160693":"model:psu:fully-modular-rm850x-shift-850w-full-black",
 "ivory:160780":"model:case:argb-ax1000-black",
-"ivory:160786":"model:case:4-p7-s-grey",
+"ivory:160786":"model:case:p7-s-grey",
 "ivory:161206":"model:motherboard:a620am-pulse-microatx",
 "ivory:161212":"model:motherboard:b550m-pulse-microatx",
 "ivory:161230":"model:cpu:250kfplus-tray",
@@ -5891,7 +5891,7 @@
 "plonter:CX-Mirror-White":"sku:case:cxmirrorwhite",
 "plonter:CX200M-RGB-ELITE":"mpn:case:cx200mrgbelite",
 "plonter:CX200M-RGB-ELITE-WHITE":"mpn:case:cx200mrgbelitewhite",
-"plonter:CX300-ARGB":"model:case:cx300-black",
+"plonter:CX300-ARGB":"model:case:argb-cx300-black",
 "plonter:CX300-White-ARGB":"mpn:case:cx300whiteargb",
 "plonter:CX300M-ARGB":"mpn:case:cx300margb",
 "plonter:CX300M-RGB":"mpn:case:cx300mrgb",
@@ -8459,7 +8459,7 @@
 "tms:CW-9061056-WW":"model:aio:360-ii-nautilus-rs-360mm-black-2",
 "tms:CX200MARGB":"model:case:cx200m-black",
 "tms:CX200MRGBELITEW":"model:case:cx200m-cx200mrgbelitew-elite-black",
-"tms:CX300ARGB":"model:case:cx300-black",
+"tms:CX300ARGB":"model:case:argb-cx300-black",
 "tms:CX300ARGB-W":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "tms:CX300MRGB":"model:case:cx300m-black",
 "tms:CX500MARGB":"model:case:cx500m-black",
@@ -9449,7 +9449,7 @@
 "tms:P30ARGB":"model:case:p30-black",
 "tms:P31S2TBM":"model:storage:2-2000gm-p31-shgp31-2000gb-m2pcie-m22280",
 "tms:P60TP-BK":"model:cooler_air:p60t-performance-pro-160mm-130mm-black",
-"tms:P7S":"model:case:4-p7-s-black",
+"tms:P7S":"model:case:p7-s-black",
 "tms:PB8-BK-2FH7R-1FH7":"model:case:case-pb8-black",
 "tms:PB8-WH-2FH7R-W-1FH7-W":"model:case:case-pb8-white",
 "tms:PC-011AIR":"model:case:air-o11-black",
@@ -10277,7 +10277,7 @@
 "yahav:11391":"model:case:flux-rear-black",
 "yahav:11392":"model:psu:1-1-3-5-850-active-full-gsk-modular-pfc-850w-full-white",
 "yahav:11402":"model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-black",
-"yahav:11404":"model:case:4-p7-s-black",
+"yahav:11404":"model:case:p7-s-black",
 "yahav:11410":"model:aio:a18pa-d36m-mlw-rw",
 "yahav:11411":"model:psu:650-csk-dc-650w",
 "yahav:11412":"model:case:3x120mm-3x120mm-fans-flux-m-tower-black",
@@ -10881,7 +10881,7 @@
 "yahav:9566":"model:case_fan:icue-link-rgb-rx120-120mm-3-rgb-white",
 "yahav:9567":"model:case_fan:icue-link-rgb-rx140-140mm-1-rgb-white",
 "yahav:9568":"model:case_fan:icue-link-rgb-rx140-140mm-2-rgb-white",
-"yahav:9572":"model:case:cx300-black",
+"yahav:9572":"model:case:argb-cx300-black",
 "yahav:9573":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "yahav:9577":"mpn:accessories:cc8900548",
 "yahav:9580":"model:case:4x120mm-duoface-mid-pro-tower-black",
@@ -11414,7 +11414,7 @@
 "case"
 ],
 "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573":[
-"Antec CX300 ARGB White",
+"Antec CX300 ARGB White (CX300ARGB-W)",
 "case"
 ],
 "manual:case:1pc-222407-ksp-448641":[
@@ -13561,14 +13561,6 @@
 "Jonsbo TK-4 4 Black",
 "case"
 ],
-"model:case:4-p7-s-black":[
-"Antec P7S",
-"case"
-],
-"model:case:4-p7-s-grey":[
-"Antec P7 S Gray",
-"case"
-],
 "model:case:4-tk-white-white":[
 "Jonsbo TK-4 4 White",
 "case"
@@ -14449,6 +14441,14 @@
 "ASUS GR801 ROG Cronox ARGB White",
 "case"
 ],
+"model:case:argb-cx300-black":[
+"Antec CX300 ARGB Black",
+"case"
+],
+"model:case:argb-cx300-white":[
+"Antec CX300 ARGB White (CX300-ARGB-WHITE)",
+"case"
+],
 "model:case:argb-cx600m-wood-black":[
 "Antec CX600M Wood ARGB Black",
 "case"
@@ -14997,10 +14997,6 @@
 "Antec CX200M RGB Elite Black",
 "case"
 ],
-"model:case:cx300-black":[
-"Antec CX300 ARGB Black",
-"case"
-],
 "model:case:cx300m-black":[
 "Antec CX300M RGB CX300MRGB Black",
 "case"
@@ -15527,6 +15523,14 @@
 ],
 "model:case:p30-black":[
 "Antec P30 ARGB Black",
+"case"
+],
+"model:case:p7-s-black":[
+"Antec P7S",
+"case"
+],
+"model:case:p7-s-grey":[
+"Antec P7 S Gray",
 "case"
 ],
 "model:case:pa602-proart-black":[

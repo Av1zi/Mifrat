@@ -1951,29 +1951,6 @@
     "model_code": "3-bifrost-rainbow"
   },
   {
-    "kind": "identity_merge",
-    "category": "case",
-    "product_id": "model:case:4-p7-s-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:214249",
-        "vendor": "1pc",
-        "vendor_sku": "P7S",
-        "title": "מארז מחשב Antec P7 Silent בצבע שחור",
-        "price": 363
-      },
-      {
-        "listing_key": "tms:P7S",
-        "vendor": "tms",
-        "vendor_sku": "P7S",
-        "title": "מארז מחשב Antec P7S",
-        "price": 281
-      }
-    ],
-    "model_code": "4-p7-s"
-  },
-  {
     "kind": "variant_conflict",
     "category": "case",
     "product_id": "model:case:4000d-frame-modular-rs-black",
@@ -3811,6 +3788,29 @@
     ],
     "model_code": "p20c",
     "manufacturer_pn": []
+  },
+  {
+    "kind": "identity_merge",
+    "category": "case",
+    "product_id": "model:case:p7-s-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:214249",
+        "vendor": "1pc",
+        "vendor_sku": "P7S",
+        "title": "מארז מחשב Antec P7 Silent בצבע שחור",
+        "price": 363
+      },
+      {
+        "listing_key": "tms:P7S",
+        "vendor": "tms",
+        "vendor_sku": "P7S",
+        "title": "מארז מחשב Antec P7S",
+        "price": 281
+      }
+    ],
+    "model_code": "p7-s"
   },
   {
     "kind": "identity_merge",
@@ -11400,6 +11400,56 @@
       }
     ],
     "model_code": "2800x-r-rs",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:argb-cx300-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:174946",
+        "vendor": "1pc",
+        "vendor_sku": "CX300ARGB",
+        "title": "מארז מחשב Antec CX300 ARGB בצבע שחור",
+        "price": 299
+      },
+      {
+        "listing_key": "ivory:153112",
+        "vendor": "ivory",
+        "vendor_sku": "CX300-ARGB-BLACK",
+        "title": "מארז מחשב Antec CX300 ARGB – צבע שחור",
+        "price": 299
+      },
+      {
+        "listing_key": "tms:CX300ARGB",
+        "vendor": "tms",
+        "vendor_sku": "CX300ARGB",
+        "title": "מארז מחשב Antec CX300 ARGB",
+        "price": 251
+      }
+    ],
+    "model_code": "argb-cx300",
+    "manufacturer_pn": [
+      "CX300ARGB"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:argb-cx300-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:153115",
+        "vendor": "ivory",
+        "vendor_sku": "CX300-ARGB-WHITE",
+        "title": "מארז מחשב Antec CX300 ARGB – צבע לבן",
+        "price": 299
+      }
+    ],
+    "model_code": "argb-cx300",
     "manufacturer_pn": []
   },
   {
