@@ -34,6 +34,17 @@
   },
   {
     "score": 100,
+    "category": "case",
+    "brand": "Antec",
+    "listing_a": "ivory:160786",
+    "listing_b": "tms:P7S",
+    "title_a": "מארז מחשב Antec P7 S עם ריפוד פנימי – כולל 4 מאווררים – צבע אפור",
+    "title_b": "מארז מחשב Antec P7S",
+    "match_text_a": "P7S Antec P7 S 4",
+    "match_text_b": "P7S Antec P7S"
+  },
+  {
+    "score": 100,
     "category": "storage",
     "brand": "Kingston",
     "listing_a": "1pc:174980",
@@ -86,6 +97,17 @@
     "title_b": "מארז מחשב Antec FLUX עם חזית עץ ו-5 מאווררים בצבע לבן",
     "match_text_a": "FLUX-B Antec FLUX -5",
     "match_text_b": "FLUX-W Antec FLUX -5"
+  },
+  {
+    "score": 94,
+    "category": "case",
+    "brand": "Antec",
+    "listing_a": "ivory:160780",
+    "listing_b": "tms:0-761345-10240-7",
+    "title_a": "מארז מחשב Antec AX1000 ARGB – כולל 4 מאווררים – צבע שחור",
+    "title_b": "מארז מחשב Antec AX1000 ARGB",
+    "match_text_a": "AX1000 Antec AX1000 ARGB 4",
+    "match_text_b": "0-761345-10240-7 Antec AX1000 ARGB"
   },
   {
     "score": 93,
@@ -1929,6 +1951,29 @@
     "model_code": "3-bifrost-rainbow"
   },
   {
+    "kind": "identity_merge",
+    "category": "case",
+    "product_id": "model:case:4-p7-s-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:214249",
+        "vendor": "1pc",
+        "vendor_sku": "P7S",
+        "title": "מארז מחשב Antec P7 Silent בצבע שחור",
+        "price": 363
+      },
+      {
+        "listing_key": "tms:P7S",
+        "vendor": "tms",
+        "vendor_sku": "P7S",
+        "title": "מארז מחשב Antec P7S",
+        "price": 281
+      }
+    ],
+    "model_code": "4-p7-s"
+  },
+  {
     "kind": "variant_conflict",
     "category": "case",
     "product_id": "model:case:4000d-frame-modular-rs-black",
@@ -3766,29 +3811,6 @@
     ],
     "model_code": "p20c",
     "manufacturer_pn": []
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
-    "product_id": "model:case:p7-silent-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:214249",
-        "vendor": "1pc",
-        "vendor_sku": "P7S",
-        "title": "מארז מחשב Antec P7 Silent בצבע שחור",
-        "price": 363
-      },
-      {
-        "listing_key": "tms:P7S",
-        "vendor": "tms",
-        "vendor_sku": "P7S",
-        "title": "מארז מחשב Antec P7S",
-        "price": 281
-      }
-    ],
-    "model_code": "p7-silent"
   },
   {
     "kind": "identity_merge",
@@ -6014,49 +6036,6 @@
     "model_code": "5755g"
   },
   {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:5800x3d",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:168817",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000651POF",
-        "title": "מעבד AMD Ryzen 7 5800X3D | טכנולוגיית 3D V-Cache | תושבת AM4 | אריזת Box",
-        "price": 1540
-      }
-    ],
-    "model_code": "5800x3d",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:5800x3d-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:164657",
-        "vendor": "1pc",
-        "vendor_sku": "100-100000651WOF",
-        "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1823
-      },
-      {
-        "listing_key": "tms:100-100000651WOF",
-        "vendor": "tms",
-        "vendor_sku": "100-100000651WOF",
-        "title": "AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1635
-      }
-    ],
-    "model_code": "5800x3d",
-    "manufacturer_pn": [
-      "100100000651WOF"
-    ]
-  },
-  {
     "kind": "identity_merge",
     "category": "cpu",
     "product_id": "model:cpu:7600x-tray",
@@ -6409,6 +6388,13 @@
         "vendor_sku": "100-000001277",
         "title": "AMD Ryzen 9 9950X AM5 Tray",
         "price": 2156
+      },
+      {
+        "listing_key": "ivory:150286",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001277",
+        "title": "מעבד AMD Ryzen 9 9950X Tray",
+        "price": 2030
       }
     ],
     "model_code": "9950x"
@@ -6966,6 +6952,29 @@
   {
     "kind": "identity_merge",
     "category": "memory",
+    "product_id": "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:KD5AGUA80-60A300H",
+        "vendor": "tms",
+        "vendor_sku": "KD5AGUA80-60A300H",
+        "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
+        "price": 2499
+      },
+      {
+        "listing_key": "1pc:221534",
+        "vendor": "1pc",
+        "vendor_sku": "221534",
+        "title": "Klevv DDR5 32GB (2x16GB) 6000 CL30 BOLT V Grey",
+        "price": 2561
+      }
+    ],
+    "model_code": "2x16gb-6000-bolt-cl30-v"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "memory",
     "product_id": "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
     "vendor": "",
     "offers": [
@@ -7008,29 +7017,6 @@
       }
     ],
     "model_code": "2x16gb-6000-cl30-cras-v"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "memory",
-    "product_id": "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:KD5BGUA80-60A300G",
-        "vendor": "tms",
-        "vendor_sku": "KD5BGUA80-60A300G",
-        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5226
-      },
-      {
-        "listing_key": "1pc:221536",
-        "vendor": "1pc",
-        "vendor_sku": "221536",
-        "title": "זיכרון Klevv DDR5 64GB (2x32GB) 6000 CL30 CRAS V RGB Black",
-        "price": 5339
-      }
-    ],
-    "model_code": "2x32gb-6000-cl30-cras-v"
   },
   {
     "kind": "identity_merge",
@@ -8541,9 +8527,9 @@
     ]
   },
   {
-    "kind": "split_candidate",
+    "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:7800x3d",
+    "product_id": "model:cpu:ryzen77800x3d-tray",
     "vendor": "",
     "offers": [
       {
@@ -8559,9 +8545,17 @@
         "vendor_sku": "100-000000910",
         "title": "AMD Ryzen 7 7800X3D AM5 Tray",
         "price": 1377
+      },
+      {
+        "listing_key": "ivory:108908",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000910",
+        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
+        "price": 1290
       }
     ],
-    "model_code": "7800x3d"
+    "model_code": "7800x3d",
+    "merged_from": "model:cpu:7800x3d-tray"
   },
   {
     "kind": "split_candidate",
@@ -8585,29 +8579,6 @@
       }
     ],
     "model_code": "0-1000g-2280-4-nv3-snv3s"
-  },
-  {
-    "kind": "split_candidate",
-    "category": "case",
-    "product_id": "model:case:cx300-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:176905",
-        "vendor": "1pc",
-        "vendor_sku": "CX300ARGB-W",
-        "title": "מארז מחשב Antec CX300 ARGB בצבע לבן",
-        "price": 293
-      },
-      {
-        "listing_key": "tms:CX300ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "CX300ARGB-W",
-        "title": "מארז מחשב Antec CX300 ARGB White",
-        "price": 251
-      }
-    ],
-    "model_code": "cx300"
   },
   {
     "kind": "split_candidate",
@@ -8700,6 +8671,37 @@
       }
     ],
     "model_code": "green-sn3000-wd"
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:ryzen79800x3d-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:119039",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
+        "price": 1840
+      },
+      {
+        "listing_key": "tms:100-000001084",
+        "vendor": "tms",
+        "vendor_sku": "100-000001084",
+        "title": "AMD Ryzen 7 9800X3D AM5 Tray",
+        "price": 1964
+      },
+      {
+        "listing_key": "1pc:175540",
+        "vendor": "1pc",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
+        "price": 1832
+      }
+    ],
+    "model_code": "9800x3d",
+    "merged_from": "model:cpu:9800x3d-tray"
   },
   {
     "kind": "split_candidate",
@@ -8864,30 +8866,6 @@
     ],
     "model_code": "5600",
     "merged_from": "model:cpu:5600-tray"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:ryzen79800x3d-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:100-000001084",
-        "vendor": "tms",
-        "vendor_sku": "100-000001084",
-        "title": "AMD Ryzen 7 9800X3D AM5 Tray",
-        "price": 1964
-      },
-      {
-        "listing_key": "1pc:175540",
-        "vendor": "1pc",
-        "vendor_sku": "100-000001084",
-        "title": "מעבד AMD Ryzen™ 7 9800X3D AM5 Tray",
-        "price": 1832
-      }
-    ],
-    "model_code": "9800x3d",
-    "merged_from": "model:cpu:9800x3d-tray"
   },
   {
     "kind": "identity_merge",
@@ -9374,6 +9352,37 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:14700-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:85536",
+        "vendor": "ivory",
+        "vendor_sku": "I7-14700",
+        "title": "מעבד Intel Core i7-14700 up to 5.40GHz 33MB Cache Raptor Lake Tray",
+        "price": 1445
+      },
+      {
+        "listing_key": "ivory:85539",
+        "vendor": "ivory",
+        "vendor_sku": "I7-14700B",
+        "title": "מעבד Intel Core i7-14700 | תדר עד 5.40GHz | זיכרון מטמון 33MB | דור 14 Raptor Lake | גרסת Box",
+        "price": 1390
+      }
+    ],
+    "model_code": "14700",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:14700f-tray",
     "vendor": "ivory",
     "offers": [
@@ -9622,6 +9631,37 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
+    "product_id": "model:cpu:ryzen77800x3d-tray",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:108908",
+        "vendor": "ivory",
+        "vendor_sku": "100-000000910",
+        "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
+        "price": 1290
+      },
+      {
+        "listing_key": "ivory:69566",
+        "vendor": "ivory",
+        "vendor_sku": "100-100000910WOF",
+        "title": "מעבד AMD Ryzen 7 7800X3D 8 Core Box",
+        "price": 1480
+      }
+    ],
+    "model_code": "7800x3d",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
     "product_id": "model:cpu:9600x",
     "vendor": "ivory",
     "offers": [
@@ -9641,6 +9681,37 @@
       }
     ],
     "model_code": "9600x",
+    "resolved": false,
+    "reason": "price/spec tags disagree",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "reason": "explicit_box_and_tray_titles",
+      "rule": "distinct_cpu_packages"
+    }
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:9800x3d",
+    "vendor": "ivory",
+    "offers": [
+      {
+        "listing_key": "ivory:115177",
+        "vendor": "ivory",
+        "vendor_sku": "100-1000001084WOF",
+        "title": "מעבד AMD Ryzen 7 9800X3D | טכנולוגיית 3D V-Cache | תושבת AM5 | גרסת Box",
+        "price": 1990
+      },
+      {
+        "listing_key": "ivory:119039",
+        "vendor": "ivory",
+        "vendor_sku": "100-000001084",
+        "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
+        "price": 1840
+      }
+    ],
+    "model_code": "9800x3d",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,

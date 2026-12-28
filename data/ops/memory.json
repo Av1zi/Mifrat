@@ -596,7 +596,7 @@
 "1pc:164635":"model:cpu:14900ks",
 "1pc:164643":"model:case:cx200m-black",
 "1pc:164644":"model:case:ax83-ax83rgbelite-elite-black",
-"1pc:164657":"model:cpu:5800x3d-2",
+"1pc:164657":"model:cpu:5800x3d",
 "1pc:164662":"model:case:case-cs382-black",
 "1pc:164663":"model:motherboard:aorus-ax-b650e-elite-ice-x-atx",
 "1pc:164793":"model:case_fan:icue-link-rgb-rx120-120mm-1-rgb-white",
@@ -1880,7 +1880,7 @@
 "1pc:214171":"model:storage:2-256gb-5-sata3-ssd-256gb-sata-25",
 "1pc:214172":"model:storage:0x4-nm300a-pcie3-1000gb-m2pcie-m22280",
 "1pc:214173":"model:cpu:7500x3d",
-"1pc:214249":"model:case:p7-silent-black",
+"1pc:214249":"model:case:4-p7-s-black",
 "1pc:214250":"model:case:3500x-icue-link-lx-r-white",
 "1pc:214251":"model:case:3500x-icue-link-lx-r-black",
 "1pc:214252":"model:case:4000d-frame-lcd-premium-rs-white",
@@ -2664,7 +2664,7 @@
 "1pc:33178":"model:cooler_air:2-rock-shadow-tf-115mm-140mm-black",
 "1pc:33186":"model:cooler_air:cooler-cpu-l12s-nh-90mm-120mm",
 "1pc:33191":"model:cooler_air:cooler-cpu-d15-nh-170mm-140mm",
-"1pc:35557":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
+"1pc:35557":"model:storage:a400-256gb-sata-25",
 "1pc:36046":"model:storage:480g-a400-sa400s37-480gb-sata-25inch",
 "1pc:38928":"model:psu:750w-current-gamer-gold-high-psu-750w",
 "1pc:44086":"model:motherboard:gx299ud4pro-pro-ud4-x299-atx",
@@ -2937,7 +2937,7 @@
 "ivory:112283":"model:case_fan:140-a14x25r-g2-g2-nf-pwm-140mm-1-brown",
 "ivory:112285":"model:cooler_air:d15-g2-nh-170mm-140mm-brown",
 "ivory:112289":"model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm",
-"ivory:112679":"model:cooler_air:1x120mm-1x135mm-2-2000pm-5-bk036-dark-fans-pro-rock-170mm-120mm",
+"ivory:112679":"model:cooler_air:bk036-168mm-120mm-black",
 "ivory:112783":"model:motherboard:eagle-wifi7-x870-atx",
 "ivory:112789":"mpn:motherboard:x870aelitewf7ice",
 "ivory:112793":"sku:motherboard:4711377254557",
@@ -3267,7 +3267,7 @@
 "ivory:143798":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "ivory:143804":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
 "ivory:143810":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
-"ivory:143813":"model:cooler_air:3-pro-pure-rock-155mm-120mm-black",
+"ivory:143813":"model:cooler_air:3-bk042-pro-pure-rock-155mm-120mm-black",
 "ivory:143819":"model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black",
 "ivory:145136":"model:case_fan:p14-pro-140mm-1-black",
 "ivory:145139":"model:case_fan:a-p14-pro-rgb-140mm-3-rgb-black",
@@ -3346,6 +3346,8 @@
 "ivory:152749":"model:memory:32-kf556c36bbe2-32gb-5600mhz-cl36-black",
 "ivory:152767":"model:storage:green-wd-wds500g5g0a-500gb-sata-25inch",
 "ivory:153016":"model:storage:hdwt860uzsva-s300-6000gb-sata",
+"ivory:153112":"model:case:cx300-black",
+"ivory:153115":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "ivory:153142":"model:case:argb-omnyx-black",
 "ivory:153145":"model:case:argb-omnyx-white",
 "ivory:153946":"model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -3448,7 +3450,8 @@
 "ivory:160687":"model:psu:rm1000x-shift-1000w-full-black",
 "ivory:160690":"model:psu:rm1000e-1000w-full-white",
 "ivory:160693":"model:psu:fully-modular-rm850x-shift-850w-full-black",
-"ivory:160780":"mpn:case:ax1000",
+"ivory:160780":"model:case:argb-ax1000-black",
+"ivory:160786":"model:case:4-p7-s-grey",
 "ivory:161206":"model:motherboard:a620am-pulse-microatx",
 "ivory:161212":"model:motherboard:b550m-pulse-microatx",
 "ivory:161230":"model:cpu:250kfplus-tray",
@@ -3751,7 +3754,7 @@
 "ivory:181181":"model:memory:6000j3636f16gx2-f5-w-32gb-x2-6000mhz-cl36-white",
 "ivory:181223":"model:case:m10-tl-vision-black-2",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
-"ivory:22070":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
+"ivory:22070":"model:storage:a400-256gb-sata-25",
 "ivory:22993":"mpn:storage:wd10purz",
 "ivory:23562":"model:storage:480g-a400-sa400s37-480gb-sata-25inch",
 "ivory:25215":"model:storage:960g-a400-sa400s37-960gb-sata-25inch",
@@ -4514,7 +4517,7 @@
 "ksp:397908":"model:cooler_air:8i-co-freezer-black",
 "ksp:397944":"model:cooler_air:8a-amd-freezer-black",
 "ksp:398028":"model:cooler_air:8a-amd-co-freezer-black",
-"ksp:39823":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
+"ksp:39823":"model:storage:a400-256gb-sata-25",
 "ksp:39824":"model:storage:480g-a400-sa400s37-480gb-sata-25inch",
 "ksp:398280":"model:cooler_air:50-freezer-tr-120mm",
 "ksp:398486":"model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb",
@@ -6995,7 +6998,7 @@
 "plonter:S340-BA":"mpn:case:s340ba",
 "plonter:S340-WA":"mpn:case:s340wa",
 "plonter:S380-BA":"mpn:case:s380ba",
-"plonter:SA400S37-240G":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
+"plonter:SA400S37-240G":"model:storage:a400-256gb-sata-25",
 "plonter:SA400S37-480G":"model:storage:480g-a400-sa400s37-480gb-sata-25inch",
 "plonter:SA400S37-960G":"mpn:storage:sa400s37960g",
 "plonter:SAT5210-3840G":"mpn:storage:sat52103840g",
@@ -7413,7 +7416,7 @@
 "tms:100-100000071":"sku:cpu:100100000071-tray",
 "tms:100-1000001084WOF":"model:cpu:9800x3d",
 "tms:100-100000589WOF":"model:cpu:7900x",
-"tms:100-100000651WOF":"model:cpu:5800x3d-2",
+"tms:100-100000651WOF":"model:cpu:5800x3d",
 "tms:100-100000718BOX":"model:cpu:9600",
 "tms:100-100000719WOF":"cpu:amd:ryzen-9-9950x3d",
 "tms:100-100001904WOF":"model:cpu:7500x3d",
@@ -9446,7 +9449,7 @@
 "tms:P30ARGB":"model:case:p30-black",
 "tms:P31S2TBM":"model:storage:2-2000gm-p31-shgp31-2000gb-m2pcie-m22280",
 "tms:P60TP-BK":"model:cooler_air:p60t-performance-pro-160mm-130mm-black",
-"tms:P7S":"model:case:p7-silent-black",
+"tms:P7S":"model:case:4-p7-s-black",
 "tms:PB8-BK-2FH7R-1FH7":"model:case:case-pb8-black",
 "tms:PB8-WH-2FH7R-W-1FH7-W":"model:case:case-pb8-white",
 "tms:PC-011AIR":"model:case:air-o11-black",
@@ -9567,7 +9570,7 @@
 "tms:RX9070XT16G-LOCREVA":"model:gpu:16gb-9070-gddr6-hellhound-radeon-reva-rx-xt-16gb",
 "tms:RX9070XT16G-LOCWHITE":"model:gpu:16gb-9070-alphyn-am10-gddr6-hellhound-rx-spectral-white-xt-16gb",
 "tms:SA16G16ECR":"model:memory:1600-ecc-reg-16gb-x1-1600mhz-cl9-black",
-"tms:SA400S37-240G":"model:storage:240g-a400-sa400s37-240gb-sata-25inch",
+"tms:SA400S37-240G":"model:storage:a400-256gb-sata-25",
 "tms:SA8G16ECR":"model:memory:1600-bulk-ecc-reg-8gb-x1-1600mhz-cl9",
 "tms:SF-1000F14GE":"model:psu:1-atx3-iii-leadex-1000w",
 "tms:SF-1000F14SP":"model:psu:1-atx3-leadex-pro-viii-1000w-black",
@@ -10274,7 +10277,7 @@
 "yahav:11391":"model:case:flux-rear-black",
 "yahav:11392":"model:psu:1-1-3-5-850-active-full-gsk-modular-pfc-850w-full-white",
 "yahav:11402":"model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-black",
-"yahav:11404":"model:case:p7-silent-black",
+"yahav:11404":"model:case:4-p7-s-black",
 "yahav:11410":"model:aio:a18pa-d36m-mlw-rw",
 "yahav:11411":"model:psu:650-csk-dc-650w",
 "yahav:11412":"model:case:3x120mm-3x120mm-fans-flux-m-tower-black",
@@ -13558,6 +13561,14 @@
 "Jonsbo TK-4 4 Black",
 "case"
 ],
+"model:case:4-p7-s-black":[
+"Antec P7S",
+"case"
+],
+"model:case:4-p7-s-grey":[
+"Antec P7 S Gray",
+"case"
+],
 "model:case:4-tk-white-white":[
 "Jonsbo TK-4 4 White",
 "case"
@@ -14394,6 +14405,10 @@
 "GAMDIAS Aura GC4 Elite ARGB Black",
 "case"
 ],
+"model:case:argb-ax1000-black":[
+"Antec AX1000 ARGB Black",
+"case"
+],
 "model:case:argb-black-p1-black":[
 "Ivory Gaming P1 ARGB Black",
 "case"
@@ -14555,7 +14570,7 @@
 "case"
 ],
 "model:case:ax1000-black":[
-"Antec AX1000 ARGB Black",
+"Antec AX1000 ARGB Black (0-761345-10240-7)",
 "case"
 ],
 "model:case:ax1000-lite-black":[
@@ -15512,10 +15527,6 @@
 ],
 "model:case:p30-black":[
 "Antec P30 ARGB Black",
-"case"
-],
-"model:case:p7-silent-black":[
-"Antec P7S",
 "case"
 ],
 "model:case:pa602-proart-black":[
@@ -18414,6 +18425,10 @@
 "be quiet! Pure Rock 3 LX BK040 RGB",
 "cooler_air"
 ],
+"model:cooler_air:3-bk042-pro-pure-rock-155mm-120mm-black":[
+"be quiet! Pure Rock PRO 3 Black",
+"cooler_air"
+],
 "model:cooler_air:3-intel-pure-rock-155mm-120mm-silver":[
 "be quiet! Pure Rock 3 Silver",
 "cooler_air"
@@ -18848,6 +18863,10 @@
 ],
 "model:cooler_air:bk-cooler-cpu-lcd-p70-160mm-120mm-black":[
 "Coolleo P70 BK",
+"cooler_air"
+],
+"model:cooler_air:bk036-168mm-120mm-black":[
+"be quiet! Dark Rock PRO 5 BK036",
 "cooler_air"
 ],
 "model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black":[
@@ -19599,11 +19618,7 @@
 "cpu"
 ],
 "model:cpu:5800x3d":[
-"AMD Ryzen 7 5800X3D Box (100-100000651POF)",
-"cpu"
-],
-"model:cpu:5800x3d-2":[
-"AMD Ryzen 7 5800X3D Box (100-100000651WOF)",
+"AMD Ryzen 7 5800X3D Box",
 "cpu"
 ],
 "model:cpu:5900xt":[
@@ -22427,7 +22442,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MT/s CL30",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300H)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-black":[
@@ -22703,7 +22718,7 @@
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black":[
-"Klevv ARGB 64GB DDR5 (2x32GB) 6000MHz CL30",
+"Klevv ARGB 64GB DDR5 (2x32GB) 6000MT/s CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-dominator-titanium-64gb-x2-6000mhz-cl30-rgb-white":[
@@ -28934,10 +28949,6 @@
 "WD 4TB 5400 128MB 3.5 SATA3 Purple HDD",
 "storage"
 ],
-"model:storage:240g-a400-sa400s37-240gb-sata-25inch":[
-"Kingston SSD 240GB A400 7mm 2.5 SATA III",
-"storage"
-],
 "model:storage:24tb-512mb-7200-hdd-ironwolf-nas-pro-sata3-24000gb-sata-35":[
 "Seagate Ironwolf PRO 512MB NAS 24TB 3.5\" Hdd",
 "storage"
@@ -29280,6 +29291,10 @@
 ],
 "model:storage:990-pro-4000gb-m2-m22280":[
 "Samsung SSD 4TB 990 PRO NVMe M.2 (MZ-V9P4T0BW)",
+"storage"
+],
+"model:storage:a400-256gb-sata-25":[
+"Kingston A400 III 256GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:a58-ace-sp001tbss3a58a25-1000gb-sata-25":[
@@ -30816,10 +30831,6 @@
 ],
 "mpn:case:auragc9melitewhargb":[
 "Aura GC9M Elite ARGB White",
-"case"
-],
-"mpn:case:ax1000":[
-"Antec AX1000 ARGB Black",
 "case"
 ],
 "mpn:case:ax1000argb":[
