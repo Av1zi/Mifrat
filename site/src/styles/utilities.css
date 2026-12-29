@@ -26,3 +26,12 @@
 .contents {
   display: contents;
 }
+
+/* iOS zooms the page into any field set below 16px, and leaves it zoomed. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"]),
+  select,
+  textarea {
+    font-size: max(1rem, 16px);
+  }
+}

@@ -288,6 +288,8 @@ def main() -> int:
                         hash_, seed = routes[name]
                         errors: list[str] = []
                         page = ctx.new_page()
+                        # The Worker answers this one; the static server has no API.
+                        page.route("**/api/popular", lambda r: r.fulfill(json={"slots": {}}))
                         page.on(
                             "console",
                             lambda m, errors=errors: errors.append(m.text)

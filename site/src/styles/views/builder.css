@@ -95,11 +95,11 @@
   align-items: center;
   gap: 0.625rem;
   padding: 0.6875rem var(--sp-4);
-  color: #fff;
+  color: var(--compat-text, #fff);
 }
 
 .build-status__compat:hover {
-  color: #fff;
+  color: var(--compat-text, #fff);
   text-decoration: none;
 }
 
@@ -110,6 +110,12 @@
 
 .build-status__compat--ok {
   background: var(--ok-solid);
+}
+
+/* These two solids turn light in dark mode, so their text turns dark. */
+.build-status__compat--warn,
+.build-status__compat--err {
+  --compat-text: var(--surface);
 }
 
 .build-status__compat--warn {

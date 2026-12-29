@@ -167,7 +167,6 @@
 .buy-cta__text small {
   font-size: var(--fs-xs);
   font-weight: var(--fw-medium);
-  opacity: 0.9;
 }
 
 .buy-cta__price {

@@ -357,12 +357,6 @@
 }
 
 @media (max-width: 639px) {
-  /* iOS zooms the page into any field set below 16px. */
-  .toolbar__search input,
-  .toolbar__sort {
-    font-size: 1rem;
-  }
-
   /* Active filters scroll sideways in one line instead of pushing the list down. */
   .results-bar__chips {
     flex-wrap: nowrap;
