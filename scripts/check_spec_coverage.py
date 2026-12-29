@@ -273,6 +273,11 @@ PRODUCT_TARGET_FLOORS: dict[str, float] = {
     "storage": 0,
 }
 
+# 2026-12-30: a share of products says nothing about a handful of them.
+# Accessories fell from 22 products to 1 when YahavPC expired, so its share
+# can only be 0% or 100%. The fill floors above still apply to small buckets.
+MIN_TARGET_PRODUCTS = 10
+
 # Rates are counted exactly as filled * 100 / n over integers, so a true value
 # of exactly 95.0 is the double 95.0, and the smallest real gap between two
 # rates at these sample sizes is ~100/4000 = 0.025pp. The epsilon only absorbs
@@ -367,6 +372,8 @@ def evaluate(report: dict, analysed: dict, summary: dict) -> tuple[list[str], di
 
     for category, floor in sorted(PRODUCT_TARGET_FLOORS.items()):
         measured = (summary.get(category) or {}).get("at_target_pct")
+        if 0 < int((analysed.get(category) or {}).get("n") or 0) < MIN_TARGET_PRODUCTS:
+            continue
         if measured is None:
             failures.append(f"category {category!r} missing from the scoreboard")
         elif _below(float(measured), floor):
@@ -456,6 +463,16 @@ def self_test() -> int:
     failures, _ = evaluate(report, analysed, summary)
     check("stale spec_report fails", any("stale" in f for f in failures), "; ".join(failures))
 
+    # The product-share floor needs enough products to be a share.
+    for n, fails in ((MIN_TARGET_PRODUCTS - 1, False), (MIN_TARGET_PRODUCTS, True), (0, True)):
+        report, analysed, summary = _passing_dataset()
+        report["products"] += n - analysed["accessories"]["n"]
+        analysed["accessories"]["n"] = n
+        summary["accessories"]["at_target_pct"] = 0.0
+        failures, _ = evaluate(report, analysed, summary)
+        check(f"product share with {n} products",
+              any("accessories" in f and "of products" in f for f in failures) is fails)
+
     # A core field nobody carries is a failure, not a silent pass.
     report, analysed, summary = _passing_dataset()
     for bucket in analysed.values():
@@ -463,7 +480,7 @@ def self_test() -> int:
     failures, _ = evaluate(report, analysed, summary)
     check("unmatched core field fails", any("matches no category" in f for f in failures))
 
-    total_checks = 15
+    total_checks = 18
     if problems:
         print(f"[spec-coverage] self-test FAILED — {len(problems)} of ~{total_checks} checks:")
         for problem in problems:
