@@ -24,11 +24,12 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
         <li><code>mifrat:saved</code> מוצרים שמורים</li>
         <li><code>mifrat:builds</code> רשימות חלקים שמורות</li>
         <li><code>mifrat:fx:ils-usd</code> שער חליפין לשימוש חוזר עד סוף יום העדכון לפי UTC</li>
+        <li><code>mifrat:visit</code> תאריך היום האחרון שבו הדפדפן נספר בסטטיסטיקה האנונימית</li>
       </ul>
       <p>אפשר לנקות את נתוני האתר דרך הגדרות הדפדפן. הניקוי מסיר העדפות, טיוטות, סימוני השוואה ורשימות שמורות במכשיר.</p>
 
       <h2>עוגיות תשתית</h2>
-      <p>ממשק האתר אינו מגדיר עוגיות ואינו כולל סקריפטים למעקב פרסומי או למדידת קהל. Cloudflare, ספקית האירוח והאבטחה, עשויה להציב עוגיות אבטחה כמו <code>__cf_bm</code> כאשר מופעלת הגנה מפני בוטים. מידע על בקשות רשת ויומני תפעול מופיע ב<a href="${privacyHash()}">מדיניות הפרטיות</a>.</p>`
+      <p>ממשק האתר אינו מגדיר עוגיות ואינו כולל סקריפטים למעקב פרסומי או כלי מדידה של צד שלישי. ספירת הביקורים האנונימית שלנו אינה משתמשת בעוגיות. Cloudflare, ספקית האירוח והאבטחה, עשויה להציב עוגיות אבטחה כמו <code>__cf_bm</code> כאשר מופעלת הגנה מפני בוטים. מידע על בקשות רשת ויומני תפעול מופיע ב<a href="${privacyHash()}">מדיניות הפרטיות</a>.</p>`
     : `
       <h2>Browser storage</h2>
       <p>Mifrat uses your browser's local storage to remember preferences and work between visits.</p>
@@ -43,11 +44,12 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
         <li><code>mifrat:saved</code> saved parts</li>
         <li><code>mifrat:builds</code> saved parts lists</li>
         <li><code>mifrat:fx:ils-usd</code> exchange rate reused through the end of its UTC update day</li>
+        <li><code>mifrat:visit</code> date of the last day this browser was counted in the anonymous statistics</li>
       </ul>
       <p>You can clear site data in your browser settings. This removes preferences, drafts, comparison selections and saved lists from this device.</p>
 
       <h2>Infrastructure cookies</h2>
-      <p>The site interface sets no cookies and includes no advertising or audience-measurement scripts. Cloudflare, our hosting and security provider, may set security cookies such as <code>__cf_bm</code> when bot protection is enabled. See the <a href="${privacyHash()}">Privacy Policy</a> for details on network requests and operational logs.</p>`;
+      <p>The site interface sets no cookies and includes no advertising scripts or third-party analytics. Our anonymous visit count does not use cookies. Cloudflare, our hosting and security provider, may set security cookies such as <code>__cf_bm</code> when bot protection is enabled. See the <a href="${privacyHash()}">Privacy Policy</a> for details on network requests and operational logs.</p>`;
 
   renderLegalPage(container, lang, title, he ? "אחסון בדפדפן ועוגיות אבטחה" : "Browser storage and security cookies", body);
 }

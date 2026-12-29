@@ -24,6 +24,7 @@ import {
 import { setPageTitle } from "./titles";
 import type { Currency, Lang } from "./types";
 import { mount } from "./ui/html";
+import { countThisVisit } from "./visit";
 import { bindPickControls } from "./ui/pick";
 import { errorState } from "./ui/state";
 import { renderAccessibility } from "./views/accessibility";
@@ -35,6 +36,7 @@ import { renderCookies } from "./views/cookies";
 import { renderDrops } from "./views/drops";
 import { renderHome } from "./views/home";
 import { renderNotFound } from "./views/notfound";
+import { renderPopular } from "./views/popular";
 import { renderPrivacy } from "./views/privacy";
 import { renderProduct } from "./views/product";
 import { renderSaved } from "./views/saved";
@@ -126,6 +128,9 @@ function renderRoute(): void {
       case "drops":
         guard(renderDrops(main, lang, currency));
         break;
+      case "popular":
+        guard(renderPopular(main, lang, currency));
+        break;
       case "search":
         guard(renderSearch(main, lang, currency, route.q));
         break;
@@ -176,3 +181,4 @@ window.addEventListener("hashchange", () => {
 // visitors make zero third-party requests on load.
 if (currency === "USD") void ensureFxRate();
 renderApp();
+countThisVisit();
