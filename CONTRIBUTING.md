@@ -1,6 +1,7 @@
 # Contributing to Mifrat
 
-Open an [issue](https://github.com/Av1zi/Mifrat/issues) in Hebrew or English.
+Open an [issue](https://github.com/Av1zi/Mifrat/issues) in Hebrew or English
+for ordinary bugs or suggestions.
 For a catalog problem, include the public product link, vendor, time, price mode
 and what you expected to see. For a proposed change, explain how someone can
 verify the result. Check for an existing issue before opening another.
