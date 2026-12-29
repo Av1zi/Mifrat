@@ -191,9 +191,9 @@ if (totalRefs > 0 && ratio < 0.9) {
 // Routes are hash routes (#/c/<category>, #/p/<category>/<id>), the only
 // route form the site serves; see decisions.md for what that means for
 // crawlers. Gitignored (site/.gitignore), rebuilt on every dev/build run.
-// Default = the live workers.dev host until a custom domain is bought; keep
+// Default = the public domain; keep
 // it in step with the canonical/og tags in index.html and public/robots.txt.
-const origin = (process.env.SITE_ORIGIN ?? "https://mifrat.avizi.workers.dev").replace(/\/+$/, "");
+const origin = (process.env.SITE_ORIGIN ?? "https://mifrat.me").replace(/\/+$/, "");
 const xmlEscape = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

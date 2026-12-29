@@ -2,8 +2,9 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// Matches the Worker name already created (mifrat.avizi.workers.dev)
 	// — keep this the same so deploys update it in place.
-	// Once a custom domain serves the site, set "workers_dev": false and
-	// "preview_urls": false (today workers.dev is the only hostname).
+	// The public domain is mifrat.me. Keep workers.dev on until the Nano's
+	// OPS_EVENT_URL (~/.config/pc-parts-il/notify.env) points at mifrat.me:
+	// turning it off earlier silently drops the scrape run reports.
 	"name": "mifrat",
 	"compatibility_date": "2026-08-25",
 	// The uptime probe must reach the public route of this same Worker.

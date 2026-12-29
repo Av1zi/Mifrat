@@ -13,8 +13,8 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 - [ ] Record the rollback before enforcing. Remove only the requirement and keep the workflow and push triggers intact.
 
 ## Origin, indexing and metadata
-- [ ] Current canonical and social metadata use `https://mifrat.avizi.workers.dev`. Hash routes such as `#/p/...` are not sent to servers and generally are not indexed as separate pages.
-- [ ] Decide the public domain before promotion. If it changes, update canonical, `og:url`, `og:image`, `twitter:image`, the `robots.txt` sitemap URL and the sitemap generator default or `SITE_ORIGIN` together.
+- [x] Canonical and social metadata use `https://mifrat.me`. Hash routes such as `#/p/...` are not sent to servers and generally are not indexed as separate pages.
+- [x] The public domain is `mifrat.me`. If it changes, update canonical, `og:url`, `og:image`, `twitter:image`, the `robots.txt` sitemap URL and the sitemap generator default or `SITE_ORIGIN` together.
 - [ ] Check that generated sitemap, robots and page metadata agree on one origin.
 
 ## Product facts and policy pages

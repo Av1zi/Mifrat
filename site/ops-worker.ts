@@ -54,7 +54,7 @@ export interface OpsEnv {
   SITE_ORIGIN?: string;
 }
 
-export const DEFAULT_ORIGIN = "https://mifrat.avizi.workers.dev";
+export const DEFAULT_ORIGIN = "https://mifrat.me";
 /** First Israel hour that tries the daily report (later ticks retry if rejected). */
 export const REPORT_HOUR_ISRAEL = 10;
 const RUN_RETENTION_DAYS = 60;

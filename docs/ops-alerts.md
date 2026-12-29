@@ -110,7 +110,7 @@ Nano scrape unit ──OnFailure / ExecStartPost──► nano/ops_notify.sh ─
    `npx wrangler d1 migrations apply mifrat-lists --remote`. This applies
    `migrations/0002_ops.sql`. The tables go in the existing short-link
    database.
-4. **Log in.** Open `https://mifrat.avizi.workers.dev/admin/`. The browser
+4. **Log in.** Open `https://mifrat.me/admin/`. The browser
    asks for a username and password: type anything as the username and
    your `ADMIN_PASSWORD`. Add it to your phone's home screen. (Cloudflare
    Access was the first plan; Zero Trust asks for a card, so the Worker
@@ -119,7 +119,7 @@ Nano scrape unit ──OnFailure / ExecStartPost──► nano/ops_notify.sh ─
    1 day and grace 1 hour. Put its ping URL in `HEALTHCHECK_URL` to record
    daily delivery, but do not attach an ntfy integration for daily-only messages.
 6. **Uptime (optional).** In UptimeRobot (free), add an HTTP monitor on
-   `https://mifrat.avizi.workers.dev/data/site/meta.json` every 5 min, with
+   `https://mifrat.me/data/site/meta.json` every 5 min, with
    no ntfy webhook. This tracks outages independently without extra phone pushes.
 7. **Other notification sources.** If previously enabled, disable the ntfy
    integrations in Healthchecks/UptimeRobot/Cloudflare and GitHub Mobile
