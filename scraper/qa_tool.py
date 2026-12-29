@@ -324,9 +324,9 @@ def _dismiss(cid: str, dismiss: bool, citation: dict | None = None) -> None:
     def same_scope(old):
         if identity:
             return old.get("scope") == "identity" and old.get("fingerprint") == receipt["fingerprint"]
-        return (old.get("scope") != "identity"
+        return (old.get("scope") not in {"identity", "answer"}
                 and receipt["case_id"] in follow_aliases(frozenset({old["case_id"]}), aliases)
-                and qa_reporting.same_review(old, receipt))
+                and qa_reporting.still_settled(receipt, old))
 
     if dismiss:
         source = citation.get("source", "").strip() if isinstance(citation, dict) else ""

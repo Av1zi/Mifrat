@@ -8,6 +8,10 @@ paused vendors have their own diagnostics:
     hard    a spec override that no product reaches (exact pid, a pid alias,
             or the `mpn:`/`sku:` part-number fallback of
             `specs.resolvers.reference.overrides_for`), or an override field with no value effect in the same-run comparison
+    info    a decision at rest: its product left the shops (every remembered
+            listing is absent from this build's input), its dispute ended, or
+            the sources now agree with it. It re-attaches by itself when the
+            listing returns (scraper/decision_memory.py)
     warn    an override reached only through an alias or that fallback (it
             applies; rekey it to the live pid when convenient)
     budget  curated manual products none of whose listings is in the
@@ -25,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -53,8 +58,11 @@ from scripts.ledger_budgets import BUDGETS  # noqa: E402
 MATCHING = ROOT / "data" / "matching"
 IMAGES = ROOT / "data" / "images"
 RAW = ROOT / "data" / "raw"
+RESTING_DISMISSALS = "Dismissals at rest"
 RETAINED_PAIRS = "Blocked pairs retained for gone listings"
 RETAINED_OVERRIDE = "retained for a confirmed-gone listing"
+DORMANT_OVERRIDE = "at rest, its product is not on sale"
+CONFIRMED_OVERRIDE = "confirmed by its sources"
 
 
 def _read(path: Path, default):
@@ -78,6 +86,18 @@ def replay_cases(report: dict, catalog: dict, catalog_path: Path) -> tuple[list[
     except OSError:
         return None, "catalog fingerprint could not be checked"
     return cases, None
+
+
+def dormant_pids(catalog: dict) -> set[str]:
+    """Remembered ids with no listing in this build's input or its catalog.
+
+    A single listing still on sale means the decision lost a live product.
+    """
+    present = set(catalog.get("source_listing_keys") or []) | {
+        row.get("listing_key") for row in catalog.get("listings") or []}
+    memory = (catalog.get("decision_memory") or {}).get("products") or {}
+    return {pid for pid, anchor in memory.items()
+            if anchor.get("listing_keys") and present.isdisjoint(anchor["listing_keys"])}
 
 
 def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
@@ -113,6 +133,7 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
     missing = _temporarily_missing_entries(catalog,
                                            {key: anchors[key] for key in unreached
                                             if key not in held and anchors.get(key)}, RAW)
+    dormant = dormant_pids(catalog)
     for key in unreached:
         if key in held:
             warn.append(f"override {key} retained for a paused source ({', '.join(anchors[key])})")
@@ -120,9 +141,18 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
             warn.append(f"override {key} retained for a temporarily missing listing ({', '.join(missing[key])})")
         elif key in retained:
             warn.append(f"override {key} {RETAINED_OVERRIDE} ({retained[key]})")
+        elif key in dormant:
+            warn.append(f"override {key} {DORMANT_OVERRIDE}")
         else:
             hard.append(f"override {key} reaches no product")
     return hard, warn
+
+
+def _settles_dispute(details: dict) -> bool:
+    """The sources now pick the pinned value, but one still disputes it."""
+    qa = details.get("qa") or {}
+    return (details.get("effect") == "review_only" and not details.get("disposition")
+            and bool(qa.get("gained")) and not qa.get("lost"))
 
 
 def check_override_effect(effects: dict) -> list[str]:
@@ -134,6 +164,10 @@ def check_override_effect(effects: dict) -> list[str]:
             # A locally changed typed answer is already enough to protect this
             # field. Its catalog-wide replay requirement remains a diagnostic.
             if effect == "correction":
+                continue
+            # Sources that caught up with a pin prove it right. Removing it
+            # then is what let 5 corrected values drift back (2026-12-29).
+            if effect == "provenance_only" or _settles_dispute(details):
                 continue
             if details.get("requires_full_replay"):
                 effect = f"unverified globally (local result: {effect})"
@@ -440,7 +474,7 @@ def _self_test_paused() -> int:
         snapshot.write_text('{"vendor_sku":"saved"}\n', encoding="utf-8")
         with patch.dict(VENDORS, ksp=replace(VENDORS["ksp"], min_rows=1, paused="test")):
             got = _expired_paused_listings(catalog, raw)
-            ok = got == PausedListings({"ksp:saved"}, {"ksp/saved.webp"})
+            ok = got == PausedListings({"ksp:saved"}, {"ksp/saved.webp"}, {"SAVED"})
             # A fresh file at the inclusive lookback boundary is not expiry.
             current = dict(catalog, generated_at="2026-11-30T01:00:00+00:00")
             ok &= not _expired_paused_listings(current, raw).keys
@@ -515,6 +549,7 @@ ABSENT_DAYS = STALE_LOOKBACK_DAYS
 class PausedListings(NamedTuple):
     keys: set[str]
     covers: set[str]
+    codes: set[str]  # part numbers and SKUs, letters and digits only
 
 
 def _catalog_clock(catalog: dict) -> datetime | None:
@@ -527,7 +562,7 @@ def _catalog_clock(catalog: dict) -> datetime | None:
 
 def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
     """Positive sightings in the last snapshot of a skipped, paused vendor."""
-    result = PausedListings(set(), set())
+    result = PausedListings(set(), set(), set())
     candidates = {name for name in catalog.get("skipped_vendors") or []
                   if name in VENDORS and VENDORS[name].paused}
     source_keys = catalog.get("source_listing_keys")
@@ -555,10 +590,20 @@ def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
             latest = crawls[-1]
             if (day.name < cutoff.isoformat() and latest.keys >= VENDORS[vendor].min_rows
                     and scrape_night(latest.start) < cutoff):
+                # The build renames a listing to the maker code its product
+                # page prints, and saves the cover under that name (Yahav:
+                # row 10264, cover 100-100001350WOF.webp).
+                pages: dict[str, set[str]] = {}
+                detail = raw / "detail" / f"{vendor}.jsonl"
+                for page in read_rows(detail) if detail.is_file() else []:
+                    extra = page.get("extra") or {}
+                    pages.setdefault(str(page.get("vendor_sku") or ""), set()).update(
+                        str(extra[name]) for name in ("real_sku", "mpn") if extra.get(name))
                 for key, row in latest.items.items():
                     result.keys.add(key)
-                    if row.sku:
-                        result.covers.add(f"{_image_vendor_key(vendor)}/{_safe_image_stem(row.sku)}.webp")
+                    for sku in {str(row.sku)} | pages.get(str(row.sku), set()) if row.sku else ():
+                        result.covers.add(f"{_image_vendor_key(vendor)}/{_safe_image_stem(sku)}.webp")
+                        result.codes.add(re.sub(r"[^A-Z0-9]", "", sku.upper()))
             break
     return result
 
@@ -678,6 +723,16 @@ def stale_dismissals(ledger: dict, cases: list[dict], aliases: dict | None) -> l
             and not (follow_aliases(frozenset({key}), aliases) & case_ids)]
 
 
+def split_resting(stale: list[str], catalog: dict) -> tuple[list[str], list[str]]:
+    """Separate decisions that lost their product from decisions at rest."""
+    dormant = dormant_pids(catalog)
+    settled = (catalog.get("decision_memory") or {}).get("settled") or {}
+    lost, resting = [], []
+    for key in stale:
+        (resting if key in settled or key.split("|", 2)[1] in dormant else lost).append(key)
+    return lost, resting
+
+
 def _unmatched_manual_products(catalog: dict, products: list[dict], retained: set[str]) -> list[str]:
     unmatched = {str(p.get("product_id")): p.get("listing_keys") or [] for p in products
                  if retained.isdisjoint(p.get("listing_keys") or [])}
@@ -707,9 +762,9 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     if qa is None:
         qa = _read(ROOT / "data" / "site" / "qa.json", {})
     # Same rule as the site build: a dismissal follows its product's pid alias.
-    out["qa_dismissed keys with no case"] = stale_dismissals(
-        _read(MATCHING / "qa_dismissed.json", {}) or {},
-        (qa or {}).get("cases") or [], catalog.get("pid_aliases"))
+    stale = stale_dismissals(_read(MATCHING / "qa_dismissed.json", {}) or {},
+                             (qa or {}).get("cases") or [], catalog.get("pid_aliases"))
+    out["qa_dismissed keys with no case"], out[RESTING_DISMISSALS] = split_resting(stale, catalog)
 
     images = [(_image_vendor_key(e.get("vendor_id")), str(e.get("image_url") or ""))
               for e in catalog.get("listings") or []]
@@ -722,11 +777,10 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
 
     # Audit F10: enrichment entries (manufacturer pages, Icecat sheets) whose
     # keys no listing's part number, SKU or EAN carries.
-    import re as _re
-    codes: set[str] = set()
+    codes: set[str] = {form for code in paused.codes for form in (code, code.lstrip("0")) if form}
     for e in catalog.get("listings") or []:
         for value in (e.get("mpn"), e.get("vendor_sku"), (e.get("attributes") or {}).get("ean")):
-            key = _re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
+            key = re.sub(r"[^A-Z0-9]", "", str(value or "").upper())
             if key:
                 codes.add(key)
                 codes.add(key.lstrip("0"))
@@ -734,7 +788,7 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     for folder in ("mfr", "icecat"):
         for path in sorted((ROOT / "data" / folder).glob("*.json")):
             for url, entry in ((_read(path, {}).get("entries")) or {}).items():
-                keys = {_re.sub(r"[^A-Z0-9]", "", str(k).upper()) for k in entry.get("keys") or []}
+                keys = {re.sub(r"[^A-Z0-9]", "", str(k).upper()) for k in entry.get("keys") or []}
                 if keys and not any(k in codes or k.lstrip("0") in codes for k in keys):
                     orphans.append(f"{folder}/{path.stem}: {url}")
     out["enrichment entries no listing reaches"] = orphans
@@ -821,6 +875,7 @@ def main() -> int:
         reasons["Unreachable overrides"] = len(hard)
         reasons["Overrides deferred for a paused source"] = sum("retained for a paused source" in w for w in warn)
         reasons["Overrides deferred for a temporarily missing listing"] = sum("temporarily missing listing" in w for w in warn)
+        reasons["Overrides at rest"] = sum(DORMANT_OVERRIDE in w for w in warn)
         reasons["Overrides retained for confirmed-gone listings"] = sum(RETAINED_OVERRIDE in w for w in warn)
         for evidence in effects.values():
             if evidence["shadowed"]:
@@ -831,6 +886,8 @@ def main() -> int:
                     category = "unverified catalog-wide effect"
                 elif category == "correction":
                     continue
+                elif category == "provenance_only" or _settles_dispute(result):
+                    category = CONFIRMED_OVERRIDE
                 key = f"Override fields · {category.replace('_', ' ')}"
                 reasons[key] = (reasons.get(key) or 0) + 1
         hard.extend(check_override_effect(effects))
@@ -845,7 +902,7 @@ def main() -> int:
     if case_error:
         hard.append(f"QA dismissal reach unverified: {case_error}")
     for line in warn:
-        level = "info" if RETAINED_OVERRIDE in line else "warn"
+        level = "info" if RETAINED_OVERRIDE in line or DORMANT_OVERRIDE in line else "warn"
         print(f"  [{level}] {line}")
     if paused.keys:
         print(f"  [info] last expired snapshot of paused sources: {len(paused.keys)} listings; "
@@ -859,8 +916,9 @@ def main() -> int:
             print(f"  {label:42} unverified (budget {BUDGETS[label]})")
             continue
         reasons[label] = len(items)
-        if label == RETAINED_PAIRS:
-            print("  %-42s %4d (reviewed retention)" % (label, len(items)))
+        if label in {RETAINED_PAIRS, RESTING_DISMISSALS}:
+            print("  %-42s %4d (%s)" % (label, len(items), "reviewed retention" if label == RETAINED_PAIRS
+                                        else "product off sale or dispute ended"))
             if args.verbose:
                 for item in items:
                     print("      " + item)

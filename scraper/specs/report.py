@@ -21,9 +21,10 @@ from .merge import (TIER_CATALOG, TIER_MANUFACTURER, TIER_REFERENCE, TIER_TITLE,
                     TIER_VENDOR, same_value)
 from .ports import (board_storage_subset, compatible_board_storage,
                     compatible_storage_description, includes_usb_facets, same_port_list,
-                    usb_facets_compatible, video_port_counts, video_port_kinds)
+                    same_slot_widths, usb_facets_compatible, video_port_counts, video_port_kinds)
 from .resolution import (CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution,
                          fan_resolution, memory_profile_resolution)
+from .validate import NO_SERIES_CLAIM, SERIES_GENERIC, storage_series_words
 from .values import looks_like_part_number
 
 CORE_FIELDS = ("socket", "chipset", "memory_type", "wattage_w", "form_factor")
@@ -76,7 +77,10 @@ class CoverageReport:
         else:
             self.reference["unmatched"] += 1
 
-        invalid_fields = {str(item.get("field")) for item in invalid}
+        # A title fragment that names no product line made no claim, so it
+        # leaves nothing uncertain about the field.
+        invalid_fields = {str(item.get("field")) for item in invalid
+                          if not str(item.get("reason") or "").endswith(NO_SERIES_CLAIM)}
         issue_fields = {str(item.get("field")) for item in issues if item.get("field")}
         for field in schema.field_names(category):
             if schema.answered(category, field, specs):
@@ -286,6 +290,8 @@ def _retailer_claim(fact: dict) -> str:
     return ""
 
 
+_AMD_OPN = re.compile(r"100-?\d(\d{8})(?:WOF|BOX|MPK|TRAY)?", re.I)
+_HYBRID_CPU = re.compile(r"\bcore\s+(?:ultra\s+[3579]\s+\d{3}|i[3579][\s-]*1[2-4]\d{3})", re.I)
 _AMI_UEFI = re.compile(r"uefi\s+ami(?:\s+bios)?", re.I)
 _AMI_ROM = re.compile(r"\d[\d()+x ]*mb(?:it)?(?:\s*\(\d+\s*mb(?:it)?\))?\s+flash\s+rom,?\s+uefi\s+ami\s+bios"
                       r"(?:\s*\(text-based\))?", re.I)
@@ -297,7 +303,10 @@ _MEMORY_MODEL_DETAIL = re.compile(
     r"(.+?)\s+(\d{1,2})\s*[x×]\s*(\d{1,3})\s*gb\s+(\d{4,5})(?:\s*(?:mhz|mt/s))?"
     r"\s+cl\s*(\d{1,3})(?:\s+(?:xmp|expo)(?:\s+\d(?:\.\d)?)?)?", re.I)
 _CASE_BOARD_SIZE = frozenset({"atx", "e-atx", "micro atx", "mini itx", "mini-itx", "xl-atx", "flex atx"})
-_CASE_ENCLOSURE = frozenset({"mini tower", "small tower", "mid tower", "full tower", "super tower", "rackmount"})
+_CASE_ENCLOSURE = frozenset({"mini tower", "small tower", "mid tower", "full tower", "super tower", "rackmount",
+                             "1u", "2u", "3u", "4u", "5u"})
+_APU_CODENAME = re.compile(r",\s*(?:raven ridge|picasso|renoir|lucienne|cezanne|barcelo|rembrandt|phoenix|"
+                           r"raphael|granite ridge|hawk point)\s*$", re.I)
 _LAN_NAMES = re.compile(r"(?:realtek(?:®)?|intel)\s+((?:rtl)?\d{4}[a-z0-9]*|i\d{3}[a-z0-9-]*)", re.I)
 _LAN_MEASURED = re.compile(
     r"(?:(?:realtek(?:®)?|intel)\s+)?(?:((?:rtl)?\d{4}[a-z0-9]*|i\d{3}[a-z0-9-]*)\s+)?"
@@ -342,7 +351,7 @@ def _compatible_wired_network(left: str, right: str) -> bool:
 
 
 def _compatible_graphics(kept: str, dropped: str) -> bool:
-    kept, dropped = kept.replace("™", ""), dropped.replace("™", "")
+    kept, dropped = (_APU_CODENAME.sub("", value.replace("™", "")) for value in (kept, dropped))
     ryzen = re.compile(r"ryzen\s+\d{4}\s+graphics", re.I)
     if (ryzen.fullmatch(kept.strip()) and _RADEON_GRAPHICS.fullmatch(dropped.strip())
             or ryzen.fullmatch(dropped.strip()) and _RADEON_GRAPHICS.fullmatch(kept.strip())):
@@ -448,7 +457,8 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
             if (left[:2] == right[:2]
                     and left[0] > 0 and left[1] > 0
                     and right[0] > 0 and right[1] > 0
-                    and left[2] in {"", "rgb"} and right[2] in {"", "rgb"}):
+                    and (left[2], right[2]) in {("", ""), ("", "rgb"), ("rgb", ""), ("rgb", "rgb"),
+                                                ("", "argb"), ("argb", ""), ("argb", "argb")}):
                 return "compatible_fan_detail"
             return None
     if category == "motherboard" and field == "audio":
@@ -505,6 +515,11 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
             return {token.strip().casefold() for token in value.split("|") if token.strip()}
 
         kept_tokens, dropped_tokens = light_tokens(kept), light_tokens(dropped)
+        if category == "memory" and {frozenset(kept_tokens), frozenset(dropped_tokens)} == {
+                frozenset({"rgb"}), frozenset({"argb"})}:
+            # A module's lighting has no header of its own: a shop's "RGB"
+            # facet is the coarser name. On fans the two are different plugs.
+            return "compatible_lighting"
         allowed = {"rgb", "argb", "lcd", "led"}
         if (kept_tokens and dropped_tokens and kept_tokens <= allowed
                 and dropped_tokens <= allowed
@@ -539,6 +554,8 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         kept_slots, dropped_slots = slot_tokens(kept), slot_tokens(dropped)
         if kept_slots and dropped_slots and (kept_slots <= dropped_slots
                                              or dropped_slots <= kept_slots):
+            return "compatible_expansion"
+        if same_slot_widths(kept, dropped):
             return "compatible_expansion"
     if category == "case" and field == "type":
         left = " ".join(kept.casefold().replace("-", " ").split())
@@ -583,6 +600,14 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
         dropped_tokens = {token for token in re.findall(r"[a-z0-9]+", dropped.casefold()) if token != "series"}
         if "ryzen" in kept_tokens and kept_tokens <= dropped_tokens:
             return "compatible_cpu_support"
+    if category == "case" and field == "color":
+        accents = {"wood", "multi"}
+        pair = [value.strip().casefold() for value in (kept, dropped)]
+        # A wood front or an RGB panel sits on a painted chassis: a shop's
+        # finish facet beside the chassis colour is a second fact, while two
+        # paint colours still conflict.
+        if len(set(pair) & accents) == 1:
+            return "compatible_color"
     if category == "motherboard" and field == "color":
         def colours(value: str) -> set[str]:
             return {token.strip().casefold() for token in value.split("/") if token.strip()}
@@ -603,17 +628,9 @@ def _compatible_description(category: str, field: str | None, kept, dropped) -> 
     return None
 
 
-_SERIES_GENERIC = {"ssd", "hdd", "nas", "series", "iii", "ii", "i", "cache",
-                   "enterprise", "video", "sas", "sata", "pcie", "24", "7"}
-
-
 def _series_tokens(value: str, manufacturer: str | None) -> list[str]:
-    tokens = re.findall(r"[a-z0-9]+", value.casefold())
-    remove = set(_SERIES_GENERIC)
-    if manufacturer:
-        remove.update(re.findall(r"[a-z0-9]+", manufacturer.casefold()))
-    return [token for token in tokens
-            if token not in remove and not re.fullmatch(r"\d+(gb|tb|mb|rpm|gbps|g)", token)]
+    brand = set(re.findall(r"[a-z0-9]+", (manufacturer or "").casefold()))
+    return [token for token in storage_series_words(value) if token not in brand]
 
 
 def _same_series(left: str, right: str, manufacturer: str | None) -> bool:
@@ -648,15 +665,32 @@ def _pn_abbreviation(short: str, long: str) -> bool:
             out.add(key[2:])
         if key.startswith("g") and len(key) > 8 and key[1].isalpha():
             out.add(key[1:])
+        # A board code after Gigabyte's G, with the shop's doubled letter
+        # ("GBB760MDS3HD4" for GB760MDS3HDDR4).
+        out.update({key[match.end():] for match in [re.match(r"gb?(?=[abhqxz]\d{3})", key)] if match})
         return out
 
     def subsequence(needle: str, haystack: str) -> bool:
         chars = iter(haystack)
         return all(char in chars for char in needle)
 
+    if variants(short) & variants(long) and re.match(r"g?[abhqxz]\d{3}", short):
+        return True
     return any(len(short_variant) >= 8 and len(short_variant) <= len(long_variant)
                and subsequence(short_variant, long_variant)
                for short_variant in variants(short) for long_variant in variants(long))
+
+
+def _pn_variant_word(first: str, second: str, specs: dict) -> bool:
+    """One code spells out what the other abbreviates to an initial.
+
+    ``CX700ARGBW`` / ``CX700ARGBWHITE`` and ``AX20E`` / ``AX20ELITE``: same
+    base, and the longer word is this product's own colour or model name.
+    """
+    short, long = sorted((first, second), key=len)
+    words = set(re.findall(r"[a-z]{4,}", f"{specs.get('color') or ''} {specs.get('model') or ''}".casefold()))
+    return any(long.endswith(word) and short == long[:-len(word)] + word[0]
+               and re.search(r"\d", short) for word in words)
 
 
 def _part_number_key(value: str) -> str:
@@ -746,7 +780,7 @@ def _storage_model_tokens(value: str, specs: dict) -> set[str]:
         return set(re.findall(r"[a-z0-9]+", str(text or "").casefold()))
 
     found = tokens(value)
-    remove = set(_SERIES_GENERIC)
+    remove = set(SERIES_GENERIC)
     remove.update(tokens(specs.get("manufacturer")))
     for part in specs.get("part_numbers") or []:
         remove.update(tokens(part))
@@ -805,6 +839,23 @@ def _model_description(kept, dropped, specs: dict, category: str) -> str | None:
     if (looks_like_part_number(dropped) and not looks_like_part_number(kept)
             and candidates & known_keys):
         return "part_number_label"
+    if category == "cpu" and (opn := _AMD_OPN.fullmatch(dropped.strip())):
+        # AMD prints one processor's number in its tray and boxed codes
+        # (100-000001404 / 100-100001404WOF).
+        if any((own := _AMD_OPN.fullmatch(str(part).strip())) and own[1] == opn[1] for part in part_numbers):
+            return "part_number_label"
+    if category in {"cooler_air", "aio"}:
+        sockets = {"1150", "1151", "1155", "1156", "1200", "1700", "1851", "115x", "am4", "am5"}
+
+        def cooler_tokens(value: str) -> set[str]:
+            return set(re.findall(r"[a-z0-9]+", value.casefold())) - sockets
+
+        left_tokens, right_tokens = cooler_tokens(kept), cooler_tokens(dropped)
+        if any(re.search(r"\d", token) for token in left_tokens) and left_tokens <= right_tokens \
+                and all(not re.search(r"\d", token) for token in right_tokens - left_tokens) \
+                and right_tokens - left_tokens <= set(re.findall(
+                    r"[a-z0-9]+", f"{specs.get('manufacturer') or ''} {specs.get('series') or ''} alpine freezer".casefold())):
+            return "compatible_model"
     if category == "psu":
         def model_tokens(value: str) -> list[str]:
             return re.findall(r"[a-z0-9]+", value.casefold())
@@ -974,6 +1025,25 @@ def _evidence_is_bbox(evidence) -> bool:
                for item in evidence.get("inputs") or [])
 
 
+def _core_cluster_figure(field: str, chip, stated, specs: dict) -> bool:
+    """A hybrid Intel CPU's row that states one core cluster, not the chip.
+
+    Shops print the E-core base (14900KS: 2.4 beside the P-core 3.2), the
+    E-core count (16 of 24) or the all-P-core turbo under the favoured-core
+    one (265K: 5.4 beside 5.5). Each is lower than the chip's own figure; a
+    higher one is still a contradiction.
+    """
+    if not (isinstance(chip, (int, float)) and isinstance(stated, (int, float)) and 0 < stated < chip):
+        return False
+    if not _HYBRID_CPU.search(f"Core {specs.get('series') or ''} {specs.get('model') or ''}".replace("Core Core", "Core")):
+        return False
+    if field == "core_count":
+        return stated % 4 == 0 and chip - stated in {2, 4, 6, 8}
+    if field == "boost_clock_ghz":
+        return chip - stated <= 0.2001
+    return 0.5 <= stated / chip
+
+
 def _audit_reason(category: str, field: str | None, conflict: dict, field_conflicts: list[dict], final_value, final_source,
                   *, review_required: bool, specs: dict | None = None,
                   listing_identifiers: dict[str, set[str]] | None = None,
@@ -1001,6 +1071,16 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
                 any(_pn_abbreviation(dropped_key, final_key) for final_key in final_keys)
                 for dropped_key in dropped_keys):
             return "part_number_spelling"
+        if dropped_keys and final_keys and all(
+                any(_pn_variant_word(dropped_key, final_key, specs or {}) for final_key in final_keys)
+                for dropped_key in dropped_keys):
+            return "part_number_spelling"
+        if dropped_keys and final_keys and all(
+                re.fullmatch(r"\d{12,14}", key) for key in dropped_keys) and not any(
+                re.fullmatch(r"\d{12,14}", key) for key in final_keys):
+            # A barcode and the maker's ordering code are two identifier
+            # systems; two different barcodes still conflict.
+            return "listing_identifiers"
         if (category == "cpu" and kept.get("source") == "matching:computed"
                 and dropped.get("source") == "matching:computed"
                 and isinstance(dropped.get("value"), list) and dropped["value"]
@@ -1264,6 +1344,11 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
                        or kept_counts[kind] == dropped_counts[kind]
                        for kind in kept_kinds & dropped_kinds):
                     return "compatible_video_scope"
+
+    if (category == "cpu" and field in {"base_clock_ghz", "boost_clock_ghz", "core_count"}
+            and kept.get("rank") == TIER_REFERENCE and _core_cluster_figure(
+                field, final_value, dropped.get("value"), specs or {})):
+        return "compatible_core_scope"
 
     rank, losing_rank = kept.get("rank"), dropped.get("rank")
     if (conflict.get("kind") != "cross_tier" or not isinstance(rank, (int, float))

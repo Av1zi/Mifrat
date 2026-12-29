@@ -12580,6 +12580,3663 @@
         "source": "https://github.com/Av1zi/Mifrat/blob/1aa1eab9967498b2603e27a852e5a231933581ce/data/specs/overrides.json",
         "reason": "Migrated the prior decision for storage:msi:spatium-s270-480gb / dimensions_mm. The same value resolves independently with the override removed."
       }
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 3.5,
+      "listing_keys": [
+        "1pc:152181",
+        "1pc:199729",
+        "tms:C14600KT",
+        "yahav:8753"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha|interface",
+      "category": "gpu",
+      "metric": "interface",
+      "value": "PCIe 5.0 x16",
+      "listing_keys": [
+        "1pc:195916",
+        "ivory:128658",
+        "tms:90YV0L71-M0NA00",
+        "yahav:10443",
+        "yahav:11828"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|manual:gpu:1pc-222751-tms-90yv0l75-m0na00|core_clock_mhz",
+      "category": "gpu",
+      "metric": "core_clock_mhz",
+      "value": 2460,
+      "listing_keys": [
+        "1pc:222751",
+        "tms:90YV0L75-M0NA00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:3000rpm-360mm-77cfm-argb-cooling-freezer-iii-liquid-pro-360mm|fan_rpm_max",
+      "category": "aio",
+      "metric": "fan_rpm_max",
+      "value": 3000,
+      "listing_keys": [
+        "yahav:10778"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:360-nautilus-rs-360mm-black-rgb|lighting",
+      "category": "aio",
+      "metric": "lighting",
+      "value": "ARGB",
+      "listing_keys": [
+        "1pc:206392",
+        "1pc:222392",
+        "ivory:126585",
+        "tms:CW-9060093-WW",
+        "yahav:10404"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:360-nautilus-rs-360mm-white|lighting",
+      "category": "aio",
+      "metric": "lighting",
+      "value": "ARGB",
+      "listing_keys": [
+        "1pc:206394",
+        "1pc:221795",
+        "ivory:126591",
+        "tms:CW-9060095-WW",
+        "yahav:10405"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:360mm-70-7cfm-amd-argb-coreliquid-i360-light-mag-mystic-support-white-360mm-white|manufacturer",
+      "category": "aio",
+      "metric": "manufacturer",
+      "value": "MSI",
+      "listing_keys": [
+        "yahav:10941"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:42-420-lc1-nl-420mm-blackbrown|model",
+      "category": "aio",
+      "metric": "model",
+      "value": "NL-LC1-42 420",
+      "listing_keys": [
+        "1pc:219544",
+        "ivory:167560",
+        "tms:NL-LC1-42"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black|color",
+      "category": "aio",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:141859",
+        "tms:CW-9060072-WW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:cooler-tulong-w360-warrior-water-360mm-black-2|color",
+      "category": "aio",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:165187",
+        "tms:TULONGW360-W"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:aio:flux-pl360-360mm-black-2|color",
+      "category": "aio",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:132844",
+        "tms:MLY-D36M-A23PZ-RW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:1x120mm-2x200mm-500-haf-mid-tower-black|color",
+      "category": "case",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:122135",
+        "tms:H500-KGNN-S00",
+        "yahav:7363"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:21-3l-b4-case-compact-mesh-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 159,
+      "listing_keys": [
+        "1pc:219285",
+        "tms:B4X",
+        "yahav:11680"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:21-3l-b4-case-compact-mesh-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 159,
+      "listing_keys": [
+        "1pc:219287",
+        "tms:B4W",
+        "yahav:11681"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:2800x-r-rs-black|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Micro ATX",
+      "listing_keys": [
+        "1pc:221842"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:2800x-r-rs-white|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Micro ATX",
+      "listing_keys": [
+        "1pc:221844"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:2x-3x-700-berserker-haf-mastercase-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 166,
+      "listing_keys": [
+        "tms:H700-IGNN-S00",
+        "yahav:9154"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:2x200mm-nr200p-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 155,
+      "listing_keys": [
+        "1pc:96942",
+        "tms:MCB-NR200P-KGNN-S00",
+        "yahav:8684"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:2x200mm-nr200p-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 155,
+      "listing_keys": [
+        "1pc:96944",
+        "tms:MCB-NR200P-WGNN-S00",
+        "yahav:8685"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:313-fara-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 156,
+      "listing_keys": [
+        "1pc:212141",
+        "tms:SST-FA313-B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:360-4u-chassis-rackmount-rm45-server|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 148,
+      "listing_keys": [
+        "tms:SST-RM45-360"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:3x-fans-masterbox-mesh-td500-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 165,
+      "listing_keys": [
+        "1pc:78100",
+        "tms:MCB-D500D-KGNN-S01",
+        "yahav:6247"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:3x120mm-fans-flow-h6-included-mid-tower-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 163,
+      "listing_keys": [
+        "1pc:159854",
+        "tms:CC-H61FW-R1",
+        "yahav:9645"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:3x140mm-800-argb-base-bgw64-fans-fx-shadow-white|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mid Tower",
+      "listing_keys": [
+        "tms:BGW64",
+        "yahav:9430"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:4-tk-wood-black|color",
+      "category": "case",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "ivory:161326"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:4u-chassis-rackmount-rm44-server-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 148,
+      "listing_keys": [
+        "tms:SST-RM44"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:4x120mm-ax20-case-elite-fans-fixed-gaming-mid-rgb-tower-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 155,
+      "listing_keys": [
+        "1pc:154848",
+        "tms:AX20ELITE",
+        "yahav:9118"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:5-masterbox-pro-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 167,
+      "listing_keys": [
+        "1pc:85168",
+        "tms:MCY-B5P2-KWGN-03"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:5000d-frame-rs-black|lighting",
+      "category": "case",
+      "metric": "lighting",
+      "value": "No",
+      "listing_keys": [
+        "1pc:207605",
+        "ivory:157396",
+        "tms:CC-9011307-WW",
+        "yahav:11655"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:5000d-frame-rs-white|lighting",
+      "category": "case",
+      "metric": "lighting",
+      "value": "No",
+      "listing_keys": [
+        "1pc:207604",
+        "ivory:157399",
+        "tms:CC-9011308-WW",
+        "yahav:11677"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:5000d-tg-white|max_gpu_length_mm",
+      "category": "case",
+      "metric": "max_gpu_length_mm",
+      "value": 420,
+      "listing_keys": [
+        "1pc:124462",
+        "tms:CC-9011209-WW",
+        "yahav:6192"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:500fx-base-pure-black|dimensions_mm",
+      "category": "case",
+      "metric": "dimensions_mm",
+      "value": "W=232 H=463 D=450mm",
+      "listing_keys": [
+        "1pc:143614",
+        "ivory:64482",
+        "tms:BGW43",
+        "yahav:8237"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:500fx-base-pure-black|drive_bays_25",
+      "category": "case",
+      "metric": "drive_bays_25",
+      "value": 4,
+      "listing_keys": [
+        "1pc:143614",
+        "ivory:64482",
+        "tms:BGW43",
+        "yahav:8237"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:500fx-base-pure-black|model",
+      "category": "case",
+      "metric": "model",
+      "value": "Pure Base 500FX",
+      "listing_keys": [
+        "1pc:143614",
+        "ivory:64482",
+        "tms:BGW43",
+        "yahav:8237"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:600-base-dx-light-black|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mid Tower",
+      "listing_keys": [
+        "1pc:171785",
+        "ivory:125556",
+        "tms:BGW65",
+        "yahav:9942"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:600-base-dx-light-white|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mid Tower",
+      "listing_keys": [
+        "1pc:171784",
+        "ivory:125559",
+        "tms:BGW66",
+        "yahav:9943"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:7000x-full-icue-series-tower-black|lighting",
+      "category": "case",
+      "metric": "lighting",
+      "value": "ARGB",
+      "listing_keys": [
+        "1pc:105169",
+        "ivory:69506",
+        "tms:CC-9011226-WW",
+        "yahav:7553"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:800dx-base-shadow-black|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mid Tower",
+      "listing_keys": [
+        "tms:BGW61",
+        "yahav:9424"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:900-base-dx-light-black|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Full Tower",
+      "listing_keys": [
+        "1pc:172030",
+        "ivory:125568",
+        "tms:BGW69",
+        "yahav:9952"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:a3-matx-wood-white|color",
+      "category": "case",
+      "metric": "color",
+      "value": "White",
+      "listing_keys": [
+        "ivory:138114"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:a3-wood-white|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Micro ATX",
+      "listing_keys": [
+        "1pc:180226",
+        "tms:A3W-WD",
+        "yahav:10414"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:argb-omnyx-white|front_usb",
+      "category": "case",
+      "metric": "front_usb",
+      "value": [
+        "2 x USB 20Gbps (Type-C)",
+        "4 x USB 5Gbps (Type-A)",
+        "Earphone/Mic"
+      ],
+      "listing_keys": [
+        "ivory:153145"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:black-t7-black|color",
+      "category": "case",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "ivory:161335"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:black-v12-black|color",
+      "category": "case",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "ivory:161329"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:c200-mid-tower-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 165,
+      "listing_keys": [
+        "1pc:203702",
+        "tms:GBC200G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:c5-curve-white|color",
+      "category": "case",
+      "metric": "color",
+      "value": "White",
+      "listing_keys": [
+        "1pc:207639",
+        "tms:0-761345-10225-4"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:c700m-cosmos-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 198,
+      "listing_keys": [
+        "1pc:85162",
+        "tms:MCC-C700M-MG5N-S00",
+        "yahav:11435"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:c8-curve-wood-blackbrown|color",
+      "category": "case",
+      "metric": "color",
+      "value": "Black / Brown",
+      "listing_keys": [
+        "1pc:174943",
+        "tms:C8CURVEWOOD",
+        "yahav:10316"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:case-digital-m-o11-vision-black|lighting",
+      "category": "case",
+      "metric": "lighting",
+      "value": "LCD",
+      "listing_keys": [
+        "1pc:218354",
+        "tms:O11VMDX",
+        "yahav:11594"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:case-digital-m-o11-vision-white|lighting",
+      "category": "case",
+      "metric": "lighting",
+      "value": "LCD",
+      "listing_keys": [
+        "1pc:218355",
+        "tms:O11VMDW",
+        "yahav:11595"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:compact-o11-vision-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 167,
+      "listing_keys": [
+        "1pc:180227",
+        "ivory:127377",
+        "tms:O11VPX",
+        "yahav:11018"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:compact-o11-vision-white|expansion_slots",
+      "category": "case",
+      "metric": "expansion_slots",
+      "value": "6+1",
+      "listing_keys": [
+        "1pc:180228",
+        "ivory:127380",
+        "tms:O11VPW",
+        "yahav:10500"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:compact-o11-vision-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 167,
+      "listing_keys": [
+        "1pc:180228",
+        "ivory:127380",
+        "tms:O11VPW",
+        "yahav:10500"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:crystal-masterbox-td500-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 165,
+      "listing_keys": [
+        "1pc:78102",
+        "tms:MCB-D500D-KGNN-SAU",
+        "yahav:5251"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:cs-ww-y70tti-white|front_usb",
+      "category": "case",
+      "metric": "front_usb",
+      "value": [
+        "USB 3.2 Gen 2 (Type-C)",
+        "2 x USB 3.2 Gen 1 (Type-A)",
+        "Earphone/Mic"
+      ],
+      "listing_keys": [
+        "ivory:125055"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:cx-mirror-white-white|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mid Tower",
+      "listing_keys": [
+        "tms:CXMIRROR-W"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:cx200m-cx200mrgbelitew-elite-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 164,
+      "listing_keys": [
+        "1pc:162134",
+        "tms:CX200MRGBELITEW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:d33-white-wood-white|color",
+      "category": "case",
+      "metric": "color",
+      "value": "White",
+      "listing_keys": [
+        "ivory:161302"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:dynamic-o11-v2-black|drive_bays_35",
+      "category": "case",
+      "metric": "drive_bays_35",
+      "value": 2,
+      "listing_keys": [
+        "1pc:207998",
+        "tms:O11DMIV2X",
+        "yahav:10970"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:h500m-mastercase-black|max_gpu_length_mm",
+      "category": "case",
+      "metric": "max_gpu_length_mm",
+      "value": 412,
+      "listing_keys": [
+        "1pc:78099",
+        "tms:MCM-H500M-IHNN-S00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:m-o11-vision-black|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mini Tower",
+      "listing_keys": [
+        "1pc:218345",
+        "ivory:162139",
+        "tms:O11VMX"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:masterbox-nr200|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 155,
+      "listing_keys": [
+        "tms:MCB-NR200-KNNN-S00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:nx200m-black|type",
+      "category": "case",
+      "metric": "type",
+      "value": "Mini Tower",
+      "listing_keys": [
+        "1pc:107257",
+        "tms:0-761345-81027-2",
+        "yahav:9012"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:nx300-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 165,
+      "listing_keys": [
+        "1pc:73506",
+        "tms:NX300W"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:nx410-black|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 168,
+      "listing_keys": [
+        "1pc:132022",
+        "tms:0-761345-81041-8"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:nx410-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 168,
+      "listing_keys": [
+        "1pc:97365",
+        "tms:0-761345-81042-5"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:nx800-black|fan_front",
+      "category": "case",
+      "metric": "fan_front",
+      "value": "3 x 120 mm, 3 x 140 mm",
+      "listing_keys": [
+        "1pc:66153",
+        "tms:NX800"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:nx800-white|fan_front",
+      "category": "case",
+      "metric": "fan_front",
+      "value": "3 x 120 mm, 3 x 140 mm",
+      "listing_keys": [
+        "1pc:90721",
+        "tms:0-761345-81082-1"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:sg13-sugo-white|max_cooler_height_mm",
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "value": 61,
+      "listing_keys": [
+        "1pc:106303",
+        "tms:SST-SG13WB-Q"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case:v12-white-white|color",
+      "category": "case",
+      "metric": "color",
+      "value": "White",
+      "listing_keys": [
+        "ivory:161332"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "tms:NF-A12X25G2PWMSX2-PPCH"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black|airflow_cfm",
+      "category": "case_fan",
+      "metric": "airflow_cfm",
+      "value": 51.5,
+      "listing_keys": [
+        "1pc:172028",
+        "tms:BL121"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black|noise_db",
+      "category": "case_fan",
+      "metric": "noise_db",
+      "value": 25.5,
+      "listing_keys": [
+        "1pc:172028",
+        "tms:BL121"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 1600,
+      "listing_keys": [
+        "1pc:172028",
+        "tms:BL121"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:120mm-light-pwm-wings-120mm-rgb-black|airflow_cfm",
+      "category": "case_fan",
+      "metric": "airflow_cfm",
+      "value": 41.5,
+      "listing_keys": [
+        "tms:BL072"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:120mm-megacool-pack-single-120mm-1-black|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:163552",
+        "tms:SF-PF121-BK"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:14-al-prisma-pwm-140mm-rgb-black|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "tms:FD-FAN-PRI-AL14-PWM"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:14-al-prisma-pwm-140mm-rgb-white|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "White",
+      "listing_keys": [
+        "1pc:155603",
+        "tms:FD-FAN-PRI-AL14-PWM-WT"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:140-a14x25r-g2-nf-pp-pull-push-pwm-sx2-140mm-2-brown|model",
+      "category": "case_fan",
+      "metric": "model",
+      "value": "NF-A14x25r G2 PWM SX2-PP Push-Pull 140",
+      "listing_keys": [
+        "ivory:158056"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:2018-af140-fan-led-140mm-rgb-black-2|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 1150,
+      "listing_keys": [
+        "1pc:59373",
+        "tms:CO-9050087-WW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:2018-af140-fan-led-140mm-rgb-black|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 1150,
+      "listing_keys": [
+        "1pc:59374",
+        "tms:CO-9050086-WW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:3-light-pwm-wings-120mm-3-rgb-black|airflow_cfm",
+      "category": "case_fan",
+      "metric": "airflow_cfm",
+      "value": 41.51,
+      "listing_keys": [
+        "1pc:109600",
+        "tms:BL076"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:3-light-pwm-wings-120mm-3-rgb-black|noise_db",
+      "category": "case_fan",
+      "metric": "noise_db",
+      "value": 20.6,
+      "listing_keys": [
+        "1pc:109600",
+        "tms:BL076"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:3-light-pwm-wings-120mm-3-rgb-black|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 1700,
+      "listing_keys": [
+        "1pc:109600",
+        "tms:BL076"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 800,
+      "listing_keys": [
+        "1pc:49958",
+        "tms:NF-S12AULN"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:9050168-ar120-co-digital-fan-icue-pwm-ww-120mm-1-rgb-white|connector",
+      "category": "case_fan",
+      "metric": "connector",
+      "value": "4-pin",
+      "listing_keys": [
+        "1pc:155075",
+        "ivory:80681"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:9050169-co-ww-120mm-3-rgb-white|connector",
+      "category": "case_fan",
+      "metric": "connector",
+      "value": "4-pin",
+      "listing_keys": [
+        "ivory:80684"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a-p12-pro-rgb-120mm-1-rgb-black|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 3000,
+      "listing_keys": [
+        "ivory:145157"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white|noise_db",
+      "category": "case_fan",
+      "metric": "noise_db",
+      "value": 25.0,
+      "listing_keys": [
+        "ivory:145145"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a-p14-pro-rgb-140mm-1-rgb-white|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 2500,
+      "listing_keys": [
+        "ivory:145145"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white|noise_db",
+      "category": "case_fan",
+      "metric": "noise_db",
+      "value": 25.0,
+      "listing_keys": [
+        "ivory:145148"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a-p14-pro-rgb-140mm-3-rgb-white|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 2500,
+      "listing_keys": [
+        "ivory:145148"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "tms:NF-A12X25G2PWMCH.BK"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 1100,
+      "listing_keys": [
+        "tms:NF-A12X25G2LS-PWM"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a14x25-black-chromax-fan-g2-nf-pwm-140mm-black|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "tms:NF-A14X25G2PWMCH.BK"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black|color",
+      "category": "case_fan",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "ivory:158068"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:af120-elite-icue-series-single-120mm-1-rgb|airflow_cfm",
+      "category": "case_fan",
+      "metric": "airflow_cfm",
+      "value": 65.57,
+      "listing_keys": [
+        "yahav:8987"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:af120-elite-icue-series-single-120mm-1-rgb|noise_db",
+      "category": "case_fan",
+      "metric": "noise_db",
+      "value": 34.1,
+      "listing_keys": [
+        "yahav:8987"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:af120-elite-icue-series-single-120mm-1-rgb|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 2100,
+      "listing_keys": [
+        "yahav:8987"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 1600,
+      "listing_keys": [
+        "1pc:171794",
+        "tms:BL120"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 2150,
+      "listing_keys": [
+        "1pc:208052",
+        "tms:12CL1W3B",
+        "yahav:10977"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white|rpm_max",
+      "category": "case_fan",
+      "metric": "rpm_max",
+      "value": 2150,
+      "listing_keys": [
+        "1pc:208006",
+        "tms:12CL1W3W",
+        "yahav:10980"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:case_fan:f140-fan-retail-single-140mm-1-rgb-black|size_mm",
+      "category": "case_fan",
+      "metric": "size_mm",
+      "value": 140,
+      "listing_keys": [
+        "tms:RF-R14SF-B1",
+        "yahav:8479"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:140-black-phantom-spirit-157mm-120mm-black|fan_size_mm",
+      "category": "cooler_air",
+      "metric": "fan_size_mm",
+      "value": 120,
+      "listing_keys": [
+        "ivory:173641"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:140-phantom-spirit-157mm-120mm-blacksilver|fan_size_mm",
+      "category": "cooler_air",
+      "metric": "fan_size_mm",
+      "value": 120,
+      "listing_keys": [
+        "ivory:173638"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:140-phantom-spirit-white-157mm-120mm-white|fan_size_mm",
+      "category": "cooler_air",
+      "metric": "fan_size_mm",
+      "value": 120,
+      "listing_keys": [
+        "ivory:173644"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:36-a-black-freezer-rgb-s-156mm-120mm-black|lighting",
+      "category": "cooler_air",
+      "metric": "lighting",
+      "value": "ARGB",
+      "listing_keys": [
+        "ivory:167728"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:36-a-freezer-rgb-s-white-156mm-120mm-white|lighting",
+      "category": "cooler_air",
+      "metric": "lighting",
+      "value": "ARGB",
+      "listing_keys": [
+        "ivory:167731"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:400-frigusair-160mm-120mm-black|color",
+      "category": "cooler_air",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:125842",
+        "tms:0-761345-74007-4",
+        "yahav:7309"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cooler_air:black-chromax-nh-u9s-125mm-92mm-black|height_mm",
+      "category": "cooler_air",
+      "metric": "height_mm",
+      "value": 125,
+      "listing_keys": [
+        "1pc:96020",
+        "ivory:36993",
+        "tms:NH-U9SCH-BK"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:14400|part_numbers",
+      "category": "cpu",
+      "metric": "part_numbers",
+      "value": [
+        "BX8071514400"
+      ],
+      "listing_keys": [
+        "yahav:8960"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:14700k-tray|part_numbers",
+      "category": "cpu",
+      "metric": "part_numbers",
+      "value": [
+        "CM8071504820721"
+      ],
+      "listing_keys": [
+        "yahav:8758"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:225-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:189653",
+        "ivory:126192",
+        "tms:C225T",
+        "yahav:10387"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:225f-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:189654",
+        "ivory:126186",
+        "tms:C225FT",
+        "yahav:10385"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:225f|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "yahav:10602"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:225f|part_numbers",
+      "category": "cpu",
+      "metric": "part_numbers",
+      "value": [
+        "BX80768225F"
+      ],
+      "listing_keys": [
+        "yahav:10602"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:225|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "ivory:126195",
+        "yahav:10388"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:245-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:178028",
+        "tms:C245T"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:245k-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:171974",
+        "tms:C245KT",
+        "yahav:9967"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:245kf-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:171975",
+        "tms:C245KFT",
+        "yahav:9965"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:245kf|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:189655",
+        "yahav:9966"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:245k|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:189994"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:250kfplus-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:216131",
+        "ivory:161230",
+        "tms:C250KFPLUST",
+        "yahav:11523"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:250kplus-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:216287",
+        "ivory:161236",
+        "tms:C250KPLUST",
+        "yahav:11497"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:250kplus|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "ivory:161239"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:265f-tray|generation",
+      "category": "cpu",
+      "metric": "generation",
+      "value": "Ultra Series 2",
+      "listing_keys": [
+        "1pc:190072",
+        "tms:C265FT"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285-tray|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 2.5,
+      "listing_keys": [
+        "1pc:189659",
+        "tms:C285T"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285k-tray|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 3.7,
+      "listing_keys": [
+        "1pc:171970",
+        "1pc:189660",
+        "ivory:113309",
+        "tms:C285KT",
+        "yahav:9973"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285k-tray|boost_clock_ghz",
+      "category": "cpu",
+      "metric": "boost_clock_ghz",
+      "value": 5.7,
+      "listing_keys": [
+        "1pc:171970",
+        "1pc:189660",
+        "ivory:113309",
+        "tms:C285KT",
+        "yahav:9973"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285k|boost_clock_ghz",
+      "category": "cpu",
+      "metric": "boost_clock_ghz",
+      "value": 5.7,
+      "listing_keys": [
+        "ivory:113311"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 2.5,
+      "listing_keys": [
+        "tms:C285B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285|boost_clock_ghz",
+      "category": "cpu",
+      "metric": "boost_clock_ghz",
+      "value": 5.6,
+      "listing_keys": [
+        "tms:C285B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:285|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 65,
+      "listing_keys": [
+        "tms:C285B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:7500-tray|integrated_graphics",
+      "category": "cpu",
+      "metric": "integrated_graphics",
+      "value": "Intel HD Graphics 630",
+      "listing_keys": [
+        "tms:C7500T-P"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:7500|integrated_graphics",
+      "category": "cpu",
+      "metric": "integrated_graphics",
+      "value": "Intel HD Graphics 630",
+      "listing_keys": [
+        "1pc:134718"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:7600-tray|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 3.5,
+      "listing_keys": [
+        "tms:C7600T-P"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:7600-tray|boost_clock_ghz",
+      "category": "cpu",
+      "metric": "boost_clock_ghz",
+      "value": 4.1,
+      "listing_keys": [
+        "tms:C7600T-P"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:7713|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 225,
+      "listing_keys": [
+        "tms:EP7713"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:8400f-tray|core_count",
+      "category": "cpu",
+      "metric": "core_count",
+      "value": 6,
+      "listing_keys": [
+        "1pc:188423",
+        "ivory:154048",
+        "tms:100-000001591",
+        "yahav:11202"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:8400f-tray|thread_count",
+      "category": "cpu",
+      "metric": "thread_count",
+      "value": 12,
+      "listing_keys": [
+        "1pc:188423",
+        "ivory:154048",
+        "tms:100-000001591",
+        "yahav:11202"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:8500g-tray-ryzen5|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 4.1,
+      "listing_keys": [
+        "1pc:158569",
+        "yahav:9618"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:8500g-tray|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 4.1,
+      "listing_keys": [
+        "1pc:214851",
+        "tms:100-000001183"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:8500g|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 4.1,
+      "listing_keys": [
+        "ivory:86892"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:9124-tray|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 200,
+      "listing_keys": [
+        "tms:100-000000802"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:corei712700f|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 2.1,
+      "listing_keys": [
+        "1pc:109579",
+        "1pc:116096",
+        "ivory:43099",
+        "tms:C12700FB"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:corei714700kf-tray|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 3.4,
+      "listing_keys": [
+        "1pc:152187",
+        "tms:C14700KFT",
+        "yahav:8760"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:corei914900k-tray|base_clock_ghz",
+      "category": "cpu",
+      "metric": "base_clock_ghz",
+      "value": 3.2,
+      "listing_keys": [
+        "1pc:152189",
+        "tms:C14900KT",
+        "yahav:8762"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:epyc9334-tray|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 210,
+      "listing_keys": [
+        "tms:100-000000800"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:epyc9554-tray|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 360,
+      "listing_keys": [
+        "tms:100-000000790"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:epyc9654-tray|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 360,
+      "listing_keys": [
+        "tms:EP9654"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:epyc9754-tray|tdp_w",
+      "category": "cpu",
+      "metric": "tdp_w",
+      "value": 360,
+      "listing_keys": [
+        "tms:100-000001234"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:cpu:ryzen79800x3d-tray|model",
+      "category": "cpu",
+      "metric": "model",
+      "value": "Ryzen 7 9800X3D",
+      "listing_keys": [
+        "1pc:175540",
+        "ivory:119039",
+        "tms:100-000001084",
+        "yahav:10143"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb|length_mm",
+      "category": "gpu",
+      "metric": "length_mm",
+      "value": 288,
+      "listing_keys": [
+        "1pc:183307",
+        "tms:R9070GAMINGOC16GD",
+        "yahav:10445"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:16gb-16gd-9070-gaming-gddr6-gv-r9070gaming-radeon-rx-16gb|length_mm",
+      "category": "gpu",
+      "metric": "length_mm",
+      "value": 288,
+      "listing_keys": [
+        "tms:R9070GAMING16GD"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:16gb-9060-amd-challenger-oc-radeon-rx-xt-16gb|max_displays",
+      "category": "gpu",
+      "metric": "max_displays",
+      "value": 3,
+      "listing_keys": [
+        "ivory:175552",
+        "tms:90-GA5QZZ-00UANF"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:1xhdmi-3xdp-5060-8gb-eagle-gddr7-geforce-ice-oc-rtx-8gb|memory_gb",
+      "category": "gpu",
+      "metric": "memory_gb",
+      "value": 8,
+      "listing_keys": [
+        "1pc:191775",
+        "yahav:10598"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:2270-512m-amd-ex1-firepro-pci|interface",
+      "category": "gpu",
+      "metric": "interface",
+      "value": "PCI-Ex1",
+      "listing_keys": [
+        "1pc:98615",
+        "tms:31004-18-40A"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:2270-512m-amd-ex1-firepro-pci|memory_type",
+      "category": "gpu",
+      "metric": "memory_type",
+      "value": "DDR3",
+      "listing_keys": [
+        "1pc:98615",
+        "tms:31004-18-40A"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb|model",
+      "category": "gpu",
+      "metric": "model",
+      "value": "GeForce RTX 5060 8G VENTUS 2X OC V1",
+      "listing_keys": [
+        "1pc:216918"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:32g-32gd-5090-geforce-gv-n5090wf3oc-oc-rtx-windforce-32gb|external_power",
+      "category": "gpu",
+      "metric": "external_power",
+      "value": [
+        "16 Pin x1"
+      ],
+      "listing_keys": [
+        "1pc:177022",
+        "tms:N5090WF3OC32GD"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb|core_clock_mhz",
+      "category": "gpu",
+      "metric": "core_clock_mhz",
+      "value": 2565,
+      "listing_keys": [
+        "1pc:191954",
+        "tms:90YV0N12-M0NA00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb|model",
+      "category": "gpu",
+      "metric": "model",
+      "value": "DUAL-RTX5060-O8G",
+      "listing_keys": [
+        "1pc:191954",
+        "tms:90YV0N12-M0NA00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:6000-96g-blackwell-pro-rtx-server-96gb|memory_type",
+      "category": "gpu",
+      "metric": "memory_type",
+      "value": "GDDR7",
+      "listing_keys": [
+        "tms:900-2G153-0000-000"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb|length_mm",
+      "category": "gpu",
+      "metric": "length_mm",
+      "value": 240,
+      "listing_keys": [
+        "1pc:214268",
+        "ivory:133689",
+        "tms:11350-03-20G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb|max_displays",
+      "category": "gpu",
+      "metric": "max_displays",
+      "value": 3,
+      "listing_keys": [
+        "1pc:214268",
+        "ivory:133689",
+        "tms:11350-03-20G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb|recommended_psu_w",
+      "category": "gpu",
+      "metric": "recommended_psu_w",
+      "value": 450,
+      "listing_keys": [
+        "1pc:214268",
+        "ivory:133689",
+        "tms:11350-03-20G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-dual-gddr6-rx-xt-16gb-white|boost_clock_mhz",
+      "category": "gpu",
+      "metric": "boost_clock_mhz",
+      "value": 3250,
+      "listing_keys": [
+        "1pc:206067",
+        "tms:90YV0LG3-M0NA00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-dual-gddr6-rx-xt-16gb|boost_clock_mhz",
+      "category": "gpu",
+      "metric": "boost_clock_mhz",
+      "value": 3230,
+      "listing_keys": [
+        "1pc:207859",
+        "ivory:175549",
+        "tms:90YV0LG2-M0NA00"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb|recommended_psu_w",
+      "category": "gpu",
+      "metric": "recommended_psu_w",
+      "value": 450,
+      "listing_keys": [
+        "1pc:214264",
+        "ivory:136491",
+        "tms:11350-01-20G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb|recommended_psu_w",
+      "category": "gpu",
+      "metric": "recommended_psu_w",
+      "value": 450,
+      "listing_keys": [
+        "1pc:214265",
+        "ivory:133686",
+        "tms:11350-02-20G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9060-gddr6-reaper-rx-xt-16gb|length_mm",
+      "category": "gpu",
+      "metric": "length_mm",
+      "value": 220,
+      "listing_keys": [
+        "1pc:203371",
+        "ivory:175558",
+        "tms:RX9060XT16G-A"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9070-amd-nitro-oc-radeon-rx-16gb|dp_outputs",
+      "category": "gpu",
+      "metric": "dp_outputs",
+      "value": {
+        "DisplayPort": 2
+      },
+      "listing_keys": [
+        "ivory:124410"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:9070-amd-nitro-oc-radeon-rx-16gb|hdmi_outputs",
+      "category": "gpu",
+      "metric": "hdmi_outputs",
+      "value": {
+        "HDMI": 2
+      },
+      "listing_keys": [
+        "ivory:124410"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:gpu:arc-b50-pro-16gb|color",
+      "category": "gpu",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "ivory:169813"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:16gbit-2x16-3200mhz-32gb-8-cl22-cp2k16g4dfra32a-ddr4-dimm-kit-pro-32gb-x2-3200mhz-cl22-black-dimm|total_gb",
+      "category": "memory",
+      "metric": "total_gb",
+      "value": 32,
+      "listing_keys": [
+        "1pc:151413",
+        "ivory:77627"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black|lighting",
+      "category": "memory",
+      "metric": "lighting",
+      "value": "ARGB",
+      "listing_keys": [
+        "1pc:223498",
+        "tms:F4-3600C18D-16GTZRX"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm|total_gb",
+      "category": "memory",
+      "metric": "total_gb",
+      "value": 48,
+      "listing_keys": [
+        "1pc:223075"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey|speed_mhz",
+      "category": "memory",
+      "metric": "speed_mhz",
+      "value": 5600,
+      "listing_keys": [
+        "1pc:221504",
+        "tms:GAMSG532GB5600C38ADC"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey|speed_mhz",
+      "category": "memory",
+      "metric": "speed_mhz",
+      "value": 5600,
+      "listing_keys": [
+        "1pc:221503"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:2x32gb-6400-cl40-gaming-oc-pro-64gb-x2-6400mhz-cl40-black|model",
+      "category": "memory",
+      "metric": "model",
+      "value": "Pro 2x32GB 6400 CL40 OC Gaming",
+      "listing_keys": [
+        "1pc:206516",
+        "tms:CP2K32G64C40U5B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:3200-cl22-sodimm-16gb-x1-3200mhz-cl22-sodimm|total_gb",
+      "category": "memory",
+      "metric": "total_gb",
+      "value": 16,
+      "listing_keys": [
+        "1pc:218804"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:6400-cl52-cudimm-32gb-x1-6400mhz-cl52-dimm|speed_mhz",
+      "category": "memory",
+      "metric": "speed_mhz",
+      "value": 6400,
+      "listing_keys": [
+        "1pc:221510",
+        "tms:M333R4GA3EB1-CCP"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:lpx-vengeance-16gb-x1-3600mhz-cl18-black|voltage_v",
+      "category": "memory",
+      "metric": "voltage_v",
+      "value": 1.35,
+      "listing_keys": [
+        "1pc:175449",
+        "tms:CMK16GX4M1Z3600C18-B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-black|total_gb",
+      "category": "memory",
+      "metric": "total_gb",
+      "value": 32,
+      "listing_keys": [
+        "1pc:175453",
+        "tms:CMH32GX5M2E6000Z36"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:memory:rgb-vengeance-32gb-x2-6000mhz-cl36-rgb-white|total_gb",
+      "category": "memory",
+      "metric": "total_gb",
+      "value": 32,
+      "listing_keys": [
+        "1pc:175452",
+        "tms:CMH32GX5M2E6000Z36W"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx|color",
+      "category": "motherboard",
+      "metric": "color",
+      "value": "White",
+      "listing_keys": [
+        "1pc:216412",
+        "ivory:173314",
+        "tms:90MB1P30-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:a-gaming-rog-strix-wifi-z890-atx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 256,
+      "listing_keys": [
+        "1pc:173290",
+        "ivory:113327",
+        "tms:90MB1I90-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:a520m-h-microatx|memory_slots",
+      "category": "motherboard",
+      "metric": "memory_slots",
+      "value": 2,
+      "listing_keys": [
+        "1pc:215048",
+        "tms:GA520MHARGB"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:a620am-b-evo-pro-microatx|memory_slots",
+      "category": "motherboard",
+      "metric": "memory_slots",
+      "value": 2,
+      "listing_keys": [
+        "1pc:222536"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:a620m-h-microatx|ethernet",
+      "category": "motherboard",
+      "metric": "ethernet",
+      "value": "LAN 1 Gb/s",
+      "listing_keys": [
+        "1pc:144667",
+        "tms:GA620MH"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:a620m-s2h-microatx|ethernet",
+      "category": "motherboard",
+      "metric": "ethernet",
+      "value": "LAN 1 Gb/s",
+      "listing_keys": [
+        "1pc:145058",
+        "tms:GA620MS2H"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx|form_factor",
+      "category": "motherboard",
+      "metric": "form_factor",
+      "value": "ATX",
+      "listing_keys": [
+        "1pc:157898",
+        "tms:AK-H610MSEG"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:am5-b-b840m-pro-microatx|wireless",
+      "category": "motherboard",
+      "metric": "wireless",
+      "value": "No",
+      "listing_keys": [
+        "1pc:211711",
+        "ivory:162085"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx|form_factor",
+      "category": "motherboard",
+      "metric": "form_factor",
+      "value": "Micro-ATX",
+      "listing_keys": [
+        "1pc:177652",
+        "tms:GB850MAORUSELTWF6EICE",
+        "yahav:10288"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:aorus-elite-wifi7-x870-atx|model",
+      "category": "motherboard",
+      "metric": "model",
+      "value": "X870 AORUS ELITE WIFI7",
+      "listing_keys": [
+        "1pc:170331",
+        "tms:GX870AORUSELITEWIFI"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:apex-crosshair-rog-x870e-atx|m2_slots",
+      "category": "motherboard",
+      "metric": "m2_slots",
+      "value": [
+        "5"
+      ],
+      "listing_keys": [
+        "1pc:205331",
+        "ivory:140657",
+        "tms:90MB1KR0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:apex-maximus-rog-z890-atx|memory_slots",
+      "category": "motherboard",
+      "metric": "memory_slots",
+      "value": 2,
+      "listing_keys": [
+        "1pc:174174",
+        "tms:90MB1IP0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:ax-b650-gaming-v2-x-atx|bluetooth",
+      "category": "motherboard",
+      "metric": "bluetooth",
+      "value": "Bluetooth 5.3",
+      "listing_keys": [
+        "1pc:161907",
+        "ivory:116461",
+        "tms:GB650GAMINGXAXV2"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b550-eagle-x-atx|memory_slots",
+      "category": "motherboard",
+      "metric": "memory_slots",
+      "value": 4,
+      "listing_keys": [
+        "1pc:223448",
+        "tms:GB550XEAGLE"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b550m-ds3h-r2-microatx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 128,
+      "listing_keys": [
+        "ivory:156406",
+        "tms:GB550MDS3HR2"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b550m-pro-vdh-microatx|memory_speeds",
+      "category": "motherboard",
+      "metric": "memory_speeds",
+      "value": [
+        "1866",
+        "2133",
+        "2400",
+        "2667",
+        "2800",
+        "2933",
+        "3000",
+        "3066",
+        "3200",
+        "3466",
+        "3600",
+        "3733",
+        "3866",
+        "4000",
+        "4133",
+        "4266"
+      ],
+      "listing_keys": [
+        "1pc:222507",
+        "ivory:157261"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b760m-bomber-wifi-microatx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 128,
+      "listing_keys": [
+        "1pc:157138"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b760m-d3hp-microatx-ddr4|sata_ports",
+      "category": "motherboard",
+      "metric": "sata_ports",
+      "value": 4,
+      "listing_keys": [
+        "1pc:167972",
+        "tms:GB760MD3HPDDR4"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b850m-dark-pro-terminator-wifi-microatx|wireless",
+      "category": "motherboard",
+      "metric": "wireless",
+      "value": "Wi-Fi 6E",
+      "listing_keys": [
+        "1pc:207687",
+        "ivory:159787",
+        "tms:MS-TER-B850MPRODARKWF"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b850m-e-gaming-tuf-wifi-microatx|color",
+      "category": "motherboard",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:205317",
+        "ivory:135087",
+        "tms:90MB1LS0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b850m-eagle-ice-wifi6e-microatx|wireless",
+      "category": "motherboard",
+      "metric": "wireless",
+      "value": "Wi-Fi 6E",
+      "listing_keys": [
+        "1pc:203709",
+        "tms:GB850MEAGLEWIFI6EICE",
+        "yahav:10764"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b850m-f-prime-wifi-microatx|ethernet",
+      "category": "motherboard",
+      "metric": "ethernet",
+      "value": "LAN 1 Gb/s",
+      "listing_keys": [
+        "1pc:216406",
+        "ivory:173287",
+        "tms:90MB1N80-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760|chipset",
+      "category": "motherboard",
+      "metric": "chipset",
+      "value": "B850",
+      "listing_keys": [
+        "1pc:214812",
+        "ivory:153946",
+        "tms:90MB1MU0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:b860-p-pro|socket",
+      "category": "motherboard",
+      "metric": "socket",
+      "value": "LGA1851",
+      "listing_keys": [
+        "1pc:179933"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:creator-proart-wifi-x870e-atx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 256,
+      "listing_keys": [
+        "ivory:113413",
+        "tms:90MB1IG0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:crosshair-extreme-rog-x870e-eatx|m2_slots",
+      "category": "motherboard",
+      "metric": "m2_slots",
+      "value": [
+        "5"
+      ],
+      "listing_keys": [
+        "1pc:205311",
+        "ivory:140660",
+        "tms:90MB1LB0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:crosshair-extreme-rog-x870e-eatx|memory_slots",
+      "category": "motherboard",
+      "metric": "memory_slots",
+      "value": 4,
+      "listing_keys": [
+        "1pc:205311",
+        "ivory:140660",
+        "tms:90MB1LB0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:e-h610m-pro-microatx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 96,
+      "listing_keys": [
+        "1pc:172045",
+        "ivory:176668"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:e-h610m-pro-microatx|memory_slots",
+      "category": "motherboard",
+      "metric": "memory_slots",
+      "value": 2,
+      "listing_keys": [
+        "1pc:172045",
+        "ivory:176668"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:eagle-wifi7-x870-atx|m2_slots",
+      "category": "motherboard",
+      "metric": "m2_slots",
+      "value": [
+        "3"
+      ],
+      "listing_keys": [
+        "1pc:171389",
+        "ivory:112783",
+        "tms:GX870EAGLEWIFI7"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx|chipset",
+      "category": "motherboard",
+      "metric": "chipset",
+      "value": "X870E",
+      "listing_keys": [
+        "1pc:216549",
+        "tms:90MB1M90-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-h810m-wifi6e-microatx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 128,
+      "listing_keys": [
+        "1pc:204175"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx|chipset",
+      "category": "motherboard",
+      "metric": "chipset",
+      "value": "X670E",
+      "listing_keys": [
+        "1pc:126961",
+        "tms:90MB1B70-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx|sata_ports",
+      "category": "motherboard",
+      "metric": "sata_ports",
+      "value": 2,
+      "listing_keys": [
+        "1pc:126961",
+        "tms:90MB1B70-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-mag-max-wifi-x870e|model",
+      "category": "motherboard",
+      "metric": "model",
+      "value": "MAG X870E GAMING MAX WIFI",
+      "listing_keys": [
+        "1pc:213830"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-max-wifi7-x870-atx|expansion_slots",
+      "category": "motherboard",
+      "metric": "expansion_slots",
+      "value": "PCIe 5.0 x16 | PCIe 4.0 x16 | PCIe 4.0 x16 (x1 mode) | PCIe 3.0 x16 (x1 mode)",
+      "listing_keys": [
+        "1pc:194029",
+        "ivory:134865",
+        "tms:90MB1LY0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:gaming-wifi6-x870-atx|m2_slots",
+      "category": "motherboard",
+      "metric": "m2_slots",
+      "value": [
+        "3"
+      ],
+      "listing_keys": [
+        "1pc:172015",
+        "ivory:116465",
+        "tms:GX870GAMINGWIFI6",
+        "yahav:9986"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:h610m-k-lga1700-microatx-prime-microatx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 96,
+      "listing_keys": [
+        "1pc:158776"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:h610m-s2h-v2-microatx|ethernet",
+      "category": "motherboard",
+      "metric": "ethernet",
+      "value": "LAN 1 Gb/s",
+      "listing_keys": [
+        "1pc:173294",
+        "tms:GH610MS2HV2"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:p-prime-wifi-z790-atx|memory_max_gb",
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "value": 192,
+      "listing_keys": [
+        "1pc:158242",
+        "ivory:57128",
+        "tms:90MB1CJ0-M1EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:plus-prime-wifi-z890m-atx|form_factor",
+      "category": "motherboard",
+      "metric": "form_factor",
+      "value": "Micro-ATX",
+      "listing_keys": [
+        "1pc:171983",
+        "ivory:113313",
+        "tms:90MB1J80-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:motherboard:prime-pro-wifi-x670e-atx|chipset",
+      "category": "motherboard",
+      "metric": "chipset",
+      "value": "X670E",
+      "listing_keys": [
+        "1pc:126958",
+        "tms:90MB1BL0-M0EAY0"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:1-3-9020328-cp-cx650-eu-650w-white|pcie8_connectors",
+      "category": "psu",
+      "metric": "pcie8_connectors",
+      "value": 2,
+      "listing_keys": [
+        "1pc:223683",
+        "tms:CP-9020328-EU"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:1000w-black-edge-gold-1000w-black|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Gold",
+      "listing_keys": [
+        "1pc:180252",
+        "tms:EG1000G-B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:450-h3-450w-no-black|model",
+      "category": "psu",
+      "metric": "model",
+      "value": "H3-450",
+      "listing_keys": [
+        "ivory:40326"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:550-h3-550w-no-black|model",
+      "category": "psu",
+      "metric": "model",
+      "value": "H3-550",
+      "listing_keys": [
+        "ivory:71780"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:650-h3-650w-no-black|model",
+      "category": "psu",
+      "metric": "model",
+      "value": "H3-650",
+      "listing_keys": [
+        "ivory:71786"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:650w-bronze-zillion-650w|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Bronze",
+      "listing_keys": [
+        "tms:SF-650Z12DB"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:650w-g12-gm-650w-semi-black|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Gold",
+      "listing_keys": [
+        "ivory:151078"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:750-hd2-750w-no-black|model",
+      "category": "psu",
+      "metric": "model",
+      "value": "HD2-750",
+      "listing_keys": [
+        "ivory:81693"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:750w-current-gamer-gold-high-psu-750w|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Gold",
+      "listing_keys": [
+        "1pc:38928",
+        "tms:HCG750GOLD"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:750w-current-gamer-gold-high-psu-750w|modular",
+      "category": "psu",
+      "metric": "modular",
+      "value": "full",
+      "listing_keys": [
+        "1pc:38928",
+        "tms:HCG750GOLD"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:750w-g12-gm-750w-semi-black|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Gold",
+      "listing_keys": [
+        "ivory:151081"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:750w-g12-gm-750w-semi-black|wattage_w",
+      "category": "psu",
+      "metric": "wattage_w",
+      "value": 750,
+      "listing_keys": [
+        "ivory:151081"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:850w-black-edge-gold-850w-black|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Gold",
+      "listing_keys": [
+        "1pc:180257",
+        "tms:EG0850G-B"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:850w-g12-gm-850w-semi-black|efficiency",
+      "category": "psu",
+      "metric": "efficiency",
+      "value": "80+ Gold",
+      "listing_keys": [
+        "ivory:151084"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:9020279-cp-cx750-eu-750w-no-black|model",
+      "category": "psu",
+      "metric": "model",
+      "value": "CP-9020279-EU",
+      "listing_keys": [
+        "1pc:161888",
+        "ivory:86643",
+        "yahav:9152"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:fully-modular-rm750x-shift-750w-full-black|color",
+      "category": "psu",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:167529",
+        "tms:CP-9020273-EU",
+        "yahav:9807"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:psu:sfx-sp750-v2-750w-black|color",
+      "category": "psu",
+      "metric": "color",
+      "value": "Black",
+      "listing_keys": [
+        "1pc:209567",
+        "tms:SP0750G"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:0-3-c715-cras-1000gb-pcie3-m22280|form_factor",
+      "category": "storage",
+      "metric": "form_factor",
+      "value": "M.2-2280",
+      "listing_keys": [
+        "ivory:180256"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:0-3-c715-cras-1000gb-pcie3-m22280|model",
+      "category": "storage",
+      "metric": "model",
+      "value": "KLEVV CRAS C715 3.0",
+      "listing_keys": [
+        "ivory:180256"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:0-5-9100-pro-4000gb-usb-m22280|interface",
+      "category": "storage",
+      "metric": "interface",
+      "value": "NVMe",
+      "listing_keys": [
+        "1pc:189443",
+        "tms:MZ-VAP4T0CW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:0-5-9100-pro-8000gb-pciecard-m22280|interface",
+      "category": "storage",
+      "metric": "interface",
+      "value": "M.2 PCIe 5.0 x4",
+      "listing_keys": [
+        "1pc:208896",
+        "tms:MZ-VAP8T0CW"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25|form_factor",
+      "category": "storage",
+      "metric": "form_factor",
+      "value": "2.5\"",
+      "listing_keys": [
+        "1pc:158782"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:750-series-400gb-pciex4-pciecard|capacity_gb",
+      "category": "storage",
+      "metric": "capacity_gb",
+      "value": 400,
+      "listing_keys": [
+        "1pc:91453",
+        "tms:SSDPEDMW400G4X1"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:990-evo-4000gb-pcie4-m22280|interface",
+      "category": "storage",
+      "metric": "interface",
+      "value": "M.2 PCIe 5.0 x2",
+      "listing_keys": [
+        "1pc:176054",
+        "ivory:124665",
+        "tms:MZ-V9S4T0BW",
+        "yahav:10337"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:990-evo-4000gb-pcie4-m22280|pcie_gen",
+      "category": "storage",
+      "metric": "pcie_gen",
+      "value": 5,
+      "listing_keys": [
+        "1pc:176054",
+        "ivory:124665",
+        "tms:MZ-V9S4T0BW",
+        "yahav:10337"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:enterprise-exos-x-24000gb-sata-35|model",
+      "category": "storage",
+      "metric": "model",
+      "value": "Seagate Exos Enterprise ST24000NM002H",
+      "listing_keys": [
+        "1pc:217048",
+        "tms:ST24000NM002H"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|model:storage:wd23purz-2000gb-sata|capacity_gb",
+      "category": "storage",
+      "metric": "capacity_gb",
+      "value": 2000,
+      "listing_keys": [
+        "ivory:72467"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|sku:cpu:100000001476-tray|integrated_graphics",
+      "category": "cpu",
+      "metric": "integrated_graphics",
+      "value": "Radeon",
+      "listing_keys": [
+        "tms:100-000001476"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "scope": "answer",
+      "case_id": "spec_conflict|storage:msi:spatium-s270-480gb|dimensions_mm",
+      "category": "storage",
+      "metric": "dimensions_mm",
+      "value": "100.2x69.85x7mm",
+      "listing_keys": [
+        "1pc:163190",
+        "yahav:11270"
+      ],
+      "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
+      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
+      "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
     }
   ]
 }

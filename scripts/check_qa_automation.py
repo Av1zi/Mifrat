@@ -1373,8 +1373,6 @@ class QaPreventionTests(unittest.TestCase):
              "compatible_series"),
             ("storage", "series", "Skyhawk 20TB", "Seagate 20TB", {"manufacturer": "Seagate"},
              "compatible_series"),
-            ("storage", "series", "NV3", "Series 500GB", {"manufacturer": "Kingston"},
-             "compatible_series"),
             ("storage", "series", "WD Purple Pro", "Pro 12TB", {"manufacturer": "Western Digital"},
              "compatible_series"),
             ("storage", "series", "NM610 PRO", "Lexar NM610PRO", {"manufacturer": "Lexar"},
@@ -2273,7 +2271,19 @@ class QaPreventionTests(unittest.TestCase):
         current["pid_aliases"] = {"old": "new"}
         rekey = collect_qa(current, report, frozenset(), decisions=[record])
         self.assertEqual(rekey["reviews"]["scoped"][0]["reason"], "rekeyed")
-        for claim in (self.conflict("new", 1, "tms:new-witness"), self.conflict("new", 6)):
+        # Another shop repeating the rejected value, or a new rival value, is
+        # not new evidence for this pair; the new rival opens its own case.
+        for claim, opened in ((self.conflict("new", 1, "tms:new-witness"), []), (self.conflict("new", 6), [["6"]])):
+            joined = {"conflicts": report["conflicts"] + [claim]}
+            kept_closed = collect_qa(current, joined, frozenset(), decisions=[record])
+            self.assertEqual(kept_closed["reviews"]["scoped"][0]["status"], "dismissed")
+            self.assertEqual([c["dropped"] for c in kept_closed["cases"]
+                              if c["product_id"] == "new" and c["kind"] == "spec_conflict"
+                              and not c.get("dismissed") and c["dropped"] not in (["2"], ["4"])], opened)
+        # A stronger source behind the rejected value is.
+        for rank, source in ((0.5, "manufacturer:asus"), (0, "reference:pcpartdb")):
+            claim = self.conflict("new", 1)
+            claim["dropped"].update(rank=rank, source=source, listing_key=None)
             changed = {"conflicts": report["conflicts"] + [claim]}
             result = collect_qa(current, changed, frozenset(), decisions=[record])
             self.assertEqual(result["reviews"]["scoped"][0]["status"], "reopened")

@@ -315,10 +315,27 @@ def compatible_board_storage(left, right) -> bool:
     return True
 
 
+_STORAGE_KIND_SUMMARY = {"m.2 pcie": {"m.2", "pcie"}, "m.2": {"m.2"}, "sata3": {"sata"}, "sata": {"sata"},
+                         "sata iii": {"sata"}, "sata 6gb/s": {"sata"}}
+
+
+def _storage_kind_summary(summary: list, detail: list) -> bool:
+    """['M.2 PCIe', 'SATA3'] only names the kinds a counted list spells out."""
+    kinds = [_STORAGE_KIND_SUMMARY.get(" ".join(str(token).casefold().split())) for token in summary]
+    if not kinds or None in kinds:
+        return False
+    text = " | ".join(str(token) for token in detail).casefold()
+    stated = {kind for kind, pattern in (("m.2", r"\bm\.?2|\bm2[a-z]?_"), ("sata", r"\bsata"),
+                                         ("pcie", r"\bpci")) if re.search(pattern, text)}
+    return set().union(*kinds) <= stated
+
+
 def board_storage_subset(left, right) -> bool:
     """Every entry of the shorter storage list pairs uniquely into the longer."""
     if not isinstance(left, list) or not isinstance(right, list):
         return False
+    if _storage_kind_summary(left, right) or _storage_kind_summary(right, left):
+        return True
     left, right = _expand_storage_entries(left), _expand_storage_entries(right)
     if not left or not right:
         return False
@@ -455,7 +472,10 @@ def _usb_facet_matches(wanted: tuple, available: tuple) -> bool:
     return ((not count or not q or q == count)
             and (not connector or not c or c == connector)
             and (not rates or not r or bool(rates & r))
-            and ((connector and c) or (rates and r)))
+            and ((connector and c) or (rates and r)
+                 # "USB 10Gbps" beside "USB-C": one names only the speed, the
+                 # other only the plug, so nothing crosses.
+                 or (rates and not connector and c and not r) or (connector and not rates and r and not c)))
 
 
 def usb_facets_compatible(left, right) -> bool:
@@ -487,3 +507,23 @@ def includes_usb_facets(selected, facets) -> bool:
                    and ((connector and c) or (rates and r)) for q, c, r, v in available):
             return False
     return True
+
+
+_SLOT_WIDTH = re.compile(r"(?:pcie?|pci[ -]?e(?:xpress)?)\s*(?P<gen>[2-5]\.0)?\s*x(?P<width>1|4|8|16)\b", re.I)
+
+
+def same_slot_widths(left: str, right: str) -> bool:
+    """Two slot lists naming the same PCIe widths with no crossing generation.
+
+    One shop annotates ("PCIe 4.0 x16 | PCIe 3.0 x1"), another counts ("1x PCI
+    Express x16 slot ... 2x PCI Express x1 slots, supporting PCIe 3.0").
+    """
+    def slots(value: str) -> dict[str, set[str]]:
+        out: dict[str, set[str]] = {}
+        for match in _SLOT_WIDTH.finditer(value):
+            out.setdefault(match["width"], set()).update({match["gen"]} - {None})
+        return out
+
+    first, second = slots(left), slots(right)
+    return bool(first) and first.keys() == second.keys() and all(
+        not first[width] or not second[width] or first[width] & second[width] for width in first)
