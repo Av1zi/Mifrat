@@ -3620,29 +3620,6 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:nx291-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:125048",
-        "vendor": "1pc",
-        "vendor_sku": "NX291",
-        "title": "מארז מחשב Antec NX291 בצבע שחור",
-        "price": 239
-      },
-      {
-        "listing_key": "tms:NX291",
-        "vendor": "tms",
-        "vendor_sku": "NX291",
-        "title": "מארז מחשב Antec NX291",
-        "price": 178
-      }
-    ],
-    "model_code": "nx291"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "case",
     "product_id": "model:case:nx300-black",
     "vendor": "",
     "offers": [
@@ -8770,6 +8747,30 @@
       "reason": "titles_and_ordering_codes_confirm_box_tray_split",
       "rule": "distinct_cpu_packages"
     }
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:corei512400-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:43093",
+        "vendor": "ivory",
+        "vendor_sku": "I5-12400",
+        "title": "מעבד Intel Core i5-12400 Alder Lake Tray",
+        "price": 745
+      },
+      {
+        "listing_key": "1pc:109018",
+        "vendor": "1pc",
+        "vendor_sku": "C12400T",
+        "title": "מעבד Intel Core i5 12400 /1700 - TRAY",
+        "price": 619
+      }
+    ],
+    "model_code": "12400",
+    "merged_from": "model:cpu:12400-tray"
   },
   {
     "kind": "identity_merge",

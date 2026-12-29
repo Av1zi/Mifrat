@@ -397,7 +397,7 @@
 "1pc:152800":"model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2",
 "1pc:152803":"model:storage:iii-sata-vi550-512gb-sata-25",
 "1pc:152932":"model:storage:air-cooler-mp700-pcie5x4-pro-1000gb-m2pcie-m22280",
-"1pc:152934":"model:storage:mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
+"1pc:152934":"model:storage:cssd-f2000gbmp700pnh-mp700-pcie5x4-pnh-2000gb-m2pcie-m22280",
 "1pc:152935":"model:storage:air-cooler-mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
 "1pc:152937":"model:memory:dominator-rgb-titanium-32gb-x2-7200mhz-cl34-rgb-black",
 "1pc:152938":"model:memory:dominator-rgb-titanium-32gb-x2-6000mhz-cl30-rgb-black",
@@ -817,7 +817,7 @@
 "1pc:172762":"manual:aio:1pc-172762-1pc-222383",
 "1pc:172763":"manual:aio:1pc-172763-1pc-222384",
 "1pc:173268":"model:motherboard:gaming-tuf-wifi-x870-atx",
-"1pc:173275":"model:storage:0-2280-4-bulk-nv3-1000gb-m2pcie-m22280",
+"1pc:173275":"model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280",
 "1pc:173281":"model:motherboard:p-prime-wifi-x870-atx",
 "1pc:173282":"model:motherboard:p-prime-x870-atx",
 "1pc:173283":"model:motherboard:creator-proart-wifi-x870e-atx",
@@ -2641,7 +2641,7 @@
 "1pc:223847":"model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black",
 "1pc:223848":"model:motherboard:a520m-ds3h-wifi6e-microatx",
 "1pc:223849":"model:motherboard:b450m-d3hp-microatx",
-"1pc:223857":"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
+"1pc:223857":"model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb",
 "1pc:223858":"model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
 "1pc:223859":"model:aio:360-aorus-elite-gp-ice-360mm-white",
 "1pc:223860":"model:memory:08k-1-3200-8gb-8gb-cl16-ddr4-iii-ntshd4p32sp-shadow-8gb-3200mhz-cl16-black",
@@ -2658,6 +2658,9 @@
 "1pc:223878":"model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
 "1pc:223904":"model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
 "1pc:223928":"model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
+"1pc:223947":"model:psu:0-1-20001-761345-atom-b750-750w",
+"1pc:223948":"model:psu:1-1-3-5-gsk750-v2-750w",
+"1pc:223949":"model:psu:0-1-11393-3-761345-9-m-ne1000g-neoeco-1000w",
 "1pc:2836":"model:cooler_air:002-e41997",
 "1pc:32632":"manual:cpu:1pc-32632-tms-g4400t",
 "1pc:32633":"manual:cpu:1pc-32633-tms-c7100t",
@@ -3435,7 +3438,6 @@
 "ivory:160306":"model:case_fan:12-fan-sl-uni-wireless-120mm-1-rgb-black",
 "ivory:160312":"model:case_fan:120mm-12rsl1w1b-black-fan-reverse-sl-uni-wireless-120mm-1-rgb-black",
 "ivory:160315":"mpn:case_fan:ufslin1201w",
-"ivory:160318":"mpn:case_fan:12tl1w1b",
 "ivory:160321":"model:case_fan:12rtl1w1w-120mm-1-rgb-white",
 "ivory:160324":"mpn:case_fan:12rtllcd1w1b",
 "ivory:160327":"model:case_fan:12-fan-tl-uni-wireless-120mm-1-rgb-white",
@@ -8388,7 +8390,7 @@
 "tms:CSSD-F2000GBMP600MCR2":"model:storage:0-2242-gen4x4-mp600-pcie4-2000gb-m2pcie-m22242",
 "tms:CSSD-F2000GBMP700EHS":"model:storage:elite-gen5x4-mp700-2000gb-pcie5-m22280",
 "tms:CSSD-F2000GBMP700MCR":"model:storage:0-2242-5-mp700-2000gb-m2pcie-m22242",
-"tms:CSSD-F2000GBMP700PNH":"model:storage:mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
+"tms:CSSD-F2000GBMP700PNH":"model:storage:cssd-f2000gbmp700pnh-mp700-pcie5x4-pnh-2000gb-m2pcie-m22280",
 "tms:CSSD-F2000GBMP700PRO":"model:storage:air-cooler-mp700-pcie5x4-pro-2000gb-m2pcie-m22280",
 "tms:CSSD-F2000GBMP700PROS":"model:storage:gen5x4-mp700-pro-se-2000gb-pciegen5-m22280",
 "tms:CSSD-F4000GBMP600PLP":"model:storage:lpx-mp600-pro-4000gb-m2pcie-m22280",
@@ -9244,7 +9246,7 @@
 "tms:N307TGAMINGOC8GD":"model:gpu:3070-8gd-geforce-gv-n307tgaming-oc-rtx-ti-8gb",
 "tms:N3090TURBO24GD":"model:gpu:24gd-3090-gv-n3090turbo-rtx-24gb",
 "tms:N5060AEROOC8GD":"model:gpu:5060-8g-8gd-aero-geforce-gv-n5060aero-oc-oc-rtx-8gb",
-"tms:N5060AORUSARI8GD":"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
+"tms:N5060AORUSARI8GD":"model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb",
 "tms:N5060AORUSE8GD":"model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb",
 "tms:N5060EAGLEMAXOC8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb",
 "tms:N5060EAGLEOC8GD":"model:gpu:5060-8g-8gd-eagle-geforce-gv-n5060eagle-oc-oc-rtx-8gb",
@@ -9606,7 +9608,7 @@
 "tms:SKC3000D-4096G":"mpn:storage:skc3000d4096g",
 "tms:SNV2S-2000G":"mpn:storage:snv2s2000g",
 "tms:SNV3S-1000G":"manual:storage:ksp-325682-tms-snv3s-1000g",
-"tms:SNV3S-1000G-B":"model:storage:0-2280-4-bulk-nv3-1000gb-m2pcie-m22280",
+"tms:SNV3S-1000G-B":"model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280",
 "tms:SNV3S-2000G":"manual:storage:ksp-325683-tms-snv3s-2000g",
 "tms:SNV3S-4000G":"model:storage:0-2280-4-4000g-nv3-snv3s-4000gb-pcie4-m22280",
 "tms:SNV3SM3-2T0":"model:storage:0-2230-4-nv3-2000gb-usb-m22230",
@@ -20842,7 +20844,7 @@
 "gpu"
 ],
 "model:gpu:3x-5070-geforce-oc-rtx-ti-ventus-16gb":[
-"MSI Ventus 3X GeForce RTX 5070 Ti 16GB (V531-092R)",
+"MSI Ventus 3X GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:3x-5080-gddr7-oc-rtx-ventus-16gb":[
@@ -20909,12 +20911,8 @@
 "Gigabyte Aero GeForce RTX 5060 8GB",
 "gpu"
 ],
-"model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb":[
-"Gigabyte Aorus GeForce RTX 5060 8GB (GV-N5060AORUS ARI-8GD)",
-"gpu"
-],
 "model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb":[
-"Gigabyte Aorus GeForce RTX 5060 8GB (N5060AORUSE8GD)",
+"Gigabyte Aorus GeForce RTX 5060 8GB",
 "gpu"
 ],
 "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb":[
@@ -20991,6 +20989,10 @@
 ],
 "model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb":[
 "Gigabyte Aero GeForce RTX 5060 Ti 8GB",
+"gpu"
+],
+"model:gpu:5060-8gd-ari-gv-n5060aorus-rtx-8gb":[
+"Gigabyte GeForce RTX 5060 8GB (N5060AORUSARI8GD)",
 "gpu"
 ],
 "model:gpu:5060-8gd-eagle-geforce-gv-ice-n506teagleoc-oc-rtx-ti-8gb":[
@@ -21098,7 +21100,7 @@
 "gpu"
 ],
 "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb":[
-"ASUS Prime GeForce RTX 5070 12GB (90YV0M19-M0NA00)",
+"ASUS Prime GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:5070-gddr7-oc-prime-rtx-ti-16gb":[
@@ -26721,6 +26723,14 @@
 "ANTEC PSU 1000W NE1000G M NeoECO Gold White",
 "psu"
 ],
+"model:psu:0-1-11393-3-761345-9-m-ne1000g-neoeco-1000w":[
+"Antec Neoeco NE1000G M 3.1 1000W 80 PLUS Gold",
+"psu"
+],
+"model:psu:0-1-20001-761345-atom-b750-750w":[
+"Antec Atom B750 750W 80 PLUS Bronze",
+"psu"
+],
 "model:psu:0-1200w-120mm-3-active-atx-hydro-modular-pcie5-pfc-platinum-pro-ptm-x-1200w-white":[
 "FSP Hydro PTM X PRO 1200W 80 PLUS Platinum White",
 "psu"
@@ -26843,6 +26853,10 @@
 ],
 "model:psu:1-1-3-5-full-modular-support-ud750gm-750w-full-white":[
 "Gigabyte UD750GM 3.1 Pcie 5.1 750W 80 PLUS Gold White",
+"psu"
+],
+"model:psu:1-1-3-5-gsk750-v2-750w":[
+"Antec GSK750 V2 3.1 Pcie 750W 80 PLUS Gold",
 "psu"
 ],
 "model:psu:1-1-3-5-p650g-pg5-650w":[
@@ -28245,7 +28259,7 @@
 "AGI 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
-"model:storage:0-2280-4-bulk-nv3-1000gb-m2pcie-m22280":[
+"model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280":[
 "Kingston NV3 1TB NVMe Gen4 M.2-2280 (SNV3S-1000G-B)",
 "storage"
 ],
@@ -29433,6 +29447,10 @@
 "Crucial P310 1TB NVMe Gen4 M.2",
 "storage"
 ],
+"model:storage:cssd-f2000gbmp700pnh-mp700-pcie5x4-pnh-2000gb-m2pcie-m22280":[
+"Corsair SSD 2TB MP700 PRO NVMe PCIE5x4 M.2 (CSSD-F2000GBMP700PNH)",
+"storage"
+],
 "model:storage:ct1000t705ssd5-t705-1000gb-nvme-m22280":[
 "Crucial T705 CT1000T705SSD5 1TB NVMe Gen5 M.2-2280",
 "storage"
@@ -29695,10 +29713,6 @@
 ],
 "model:storage:mp600-pro-s-series-xt-8000gb-m2pcie-m2":[
 "Corsair MP600 PRO XT 7000MB 8TB NVMe Gen4 M.2",
-"storage"
-],
-"model:storage:mp700-pcie5x4-pro-2000gb-m2pcie-m22280":[
-"Corsair SSD 2TB MP700 PRO NVMe PCIE5x4 M.2 (CSSD-F2000GBMP700PNH)",
 "storage"
 ],
 "model:storage:mp700-pro-2000gb-nvme-m22280":[
@@ -31823,10 +31837,6 @@
 ],
 "mpn:case_fan:12rtllcd1w1b":[
 "Lian Li UNI TL Wireless 120mm ARGB Black",
-"case_fan"
-],
-"mpn:case_fan:12tl1w1b":[
-"Lian Li TL120 UNI Wireless 120mm ARGB Black",
 "case_fan"
 ],
 "mpn:case_fan:3x120mmargb":[

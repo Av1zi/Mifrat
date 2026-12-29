@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T23:46:29.674210+00:00",
+  "generated_at": "2026-12-29T00:26:23.345584+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 99,
+      "count": 100,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
@@ -34,7 +34,7 @@
     {
       "category": "motherboard",
       "label": "נפח זיכרון",
-      "count": 50,
+      "count": 49,
       "products": [
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b850m-prime-wifi-microatx",
@@ -44,7 +44,7 @@
     {
       "category": "gpu",
       "label": "רזולוציה",
-      "count": 49,
+      "count": 48,
       "products": [
         "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
         "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
@@ -64,7 +64,7 @@
     {
       "category": "case_fan",
       "label": "ממשק",
-      "count": 36,
+      "count": 35,
       "products": [
         "manual:case-fan:1pc-172710-ksp-360488",
         "manual:case-fan:ksp-453184-tms-co-9051027-ww",
@@ -192,16 +192,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "סוג האחסון",
-      "count": 18,
-      "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
-        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
-      ]
-    },
-    {
       "category": "cooler_air",
       "label": "פרופיל קירור",
       "count": 17,
@@ -283,12 +273,12 @@
     },
     {
       "category": "gpu",
-      "label": "ממשק זיכרון",
+      "label": "סוג האחסון",
       "count": 16,
       "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb",
+        "model:gpu:12g-12gd-5070-eagle-gv-n5070eagle-oc-oc-rtx-sff-12gb"
       ]
     },
     {
@@ -353,7 +343,7 @@
     },
     {
       "category": "gpu",
-      "label": "משקל",
+      "label": "ממשק זיכרון",
       "count": 15,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -413,16 +403,6 @@
     },
     {
       "category": "psu",
-      "label": "תקנים",
-      "count": 15,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-750w-black",
-        "model:psu:1-atx3-gsk750-750w-full",
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
-      ]
-    },
-    {
-      "category": "psu",
       "label": "מידות",
       "count": 15,
       "products": [
@@ -452,6 +432,16 @@
       ]
     },
     {
+      "category": "gpu",
+      "label": "משקל",
+      "count": 14,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
       "category": "memory",
       "label": "זמן השהיה (CL)",
       "count": 14,
@@ -473,52 +463,12 @@
     },
     {
       "category": "psu",
-      "label": "חיבורי MOLEX",
+      "label": "תקנים",
       "count": 14,
       "products": [
         "model:psu:0-20035-6-761345-atom-g750-750w-black",
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "מק\"ט יצרן",
-      "count": 14,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-750w-black",
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "גודל מאוורר בס\"מ",
-      "count": 14,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-750w-black",
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "חיבור לכרטיס מסך",
-      "count": 14,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-750w-black",
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "CPU 12V EPS",
-      "count": 14,
-      "products": [
-        "model:psu:0-20035-6-761345-atom-g750-750w-black",
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+        "model:psu:1-atx3-gsk750-750w-full",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black"
       ]
     },
     {
@@ -612,36 +562,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "צריכת חשמל",
-      "count": 13,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "נפח אחסון",
-      "count": 13,
-      "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "RAM",
-      "count": 13,
-      "products": [
-        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
-        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "כרטיס גרפי",
       "count": 13,
@@ -669,6 +589,56 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-b650m-pro-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבורי MOLEX",
+      "count": 13,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "מק\"ט יצרן",
+      "count": 13,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "גודל מאוורר בס\"מ",
+      "count": 13,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "חיבור לכרטיס מסך",
+      "count": 13,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
+      ]
+    },
+    {
+      "category": "psu",
+      "label": "CPU 12V EPS",
+      "count": 13,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w"
       ]
     },
     {
@@ -733,7 +703,7 @@
     },
     {
       "category": "gpu",
-      "label": "ספק כח מומלץ",
+      "label": "צריכת חשמל",
       "count": 12,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -749,6 +719,26 @@
         "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm",
         "model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
         "model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "נפח אחסון",
+      "count": 12,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
+      ]
+    },
+    {
+      "category": "memory",
+      "label": "RAM",
+      "count": 12,
+      "products": [
+        "model:memory:16g-jm3200hse-sodimm-16gb-3200mhz-cl22-sodimm",
+        "model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
+        "model:memory:16g-jm4800ase-sodimm-16gb-4800mhz-cl40-sodimm"
       ]
     },
     {
@@ -779,16 +769,6 @@
         "model:psu:0-5-elite-ice-modular-p1000w-1000w-white",
         "model:psu:0-5-elite-modular-p1000w-1000w",
         "model:psu:1-3-fully-modular-rm750e-750w-full-white"
-      ]
-    },
-    {
-      "category": "psu",
-      "label": "תקן PCIE",
-      "count": 12,
-      "products": [
-        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
-        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
-        "model:psu:a001-afag-bwo-mpw-1000w"
       ]
     },
     {
@@ -853,67 +833,7 @@
     },
     {
       "category": "gpu",
-      "label": "HDMI",
-      "count": 11,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "DisplayPort",
-      "count": 11,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ממשק חיבור",
-      "count": 11,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ליבות מעבד גרפי",
-      "count": 11,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה ב G-SYNC",
-      "count": 11,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "תמיכה ברזולוציה",
-      "count": 11,
-      "products": [
-        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
-        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "dvi",
+      "label": "ספק כח מומלץ",
       "count": 11,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -1003,10 +923,10 @@
     },
     {
       "category": "psu",
-      "label": "SILENT",
+      "label": "תקן PCIE",
       "count": 11,
       "products": [
-        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black",
         "model:psu:85f4-afg-c3b0cnp-mpm-850w",
         "model:psu:a001-afag-bwo-mpw-1000w"
       ]
@@ -1083,7 +1003,7 @@
     },
     {
       "category": "gpu",
-      "label": "D-SUB",
+      "label": "HDMI",
       "count": 10,
       "products": [
         "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
@@ -1093,12 +1013,62 @@
     },
     {
       "category": "gpu",
-      "label": "חיבור לספק כח",
+      "label": "DisplayPort",
       "count": 10,
       "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
         "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
-        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
-        "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ממשק חיבור",
+      "count": 10,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ליבות מעבד גרפי",
+      "count": 10,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תמיכה ב G-SYNC",
+      "count": 10,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תמיכה ברזולוציה",
+      "count": 10,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "dvi",
+      "count": 10,
+      "products": [
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
       ]
     },
     {
@@ -1193,6 +1163,16 @@
     },
     {
       "category": "psu",
+      "label": "SILENT",
+      "count": 10,
+      "products": [
+        "model:psu:0-20035-6-761345-atom-g750-750w-black",
+        "model:psu:85f4-afg-c3b0cnp-mpm-850w",
+        "model:psu:a001-afag-bwo-mpw-1000w"
+      ]
+    },
+    {
+      "category": "psu",
       "label": "הספק נקוב",
       "count": 10,
       "products": [
@@ -1213,12 +1193,22 @@
     },
     {
       "category": "gpu",
-      "label": "תושבת מעבד (Socket)",
+      "label": "D-SUB",
       "count": 9,
       "products": [
-        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
-        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
-        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
+        "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "חיבור לספק כח",
+      "count": 9,
+      "products": [
+        "model:gpu:12g-2x-5070-oc-rtx-ventus-12gb",
+        "model:gpu:12g-3x-5070-geforce-oc-rtx-shadow-12gb",
+        "model:gpu:16g-2x-5060-geforce-oc-plus-rtx-shadow-ti-16gb"
       ]
     },
     {
@@ -1269,6 +1259,16 @@
         "manual:gpu:1pc-195916-ivory-128658-tms-90yv0l71-m0na00-yahav-10443-yaha",
         "model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
         "model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "תושבת מעבד (Socket)",
+      "count": 8,
+      "products": [
+        "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+        "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
+        "model:gpu:12g-12gd-5070-aero-gv-n5070aero-oc-oc-rtx-12gb"
       ]
     },
     {
@@ -1682,16 +1682,6 @@
       ]
     },
     {
-      "category": "gpu",
-      "label": "אפיק זיכרון",
-      "count": 6,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb",
-        "model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "אודיו",
       "count": 6,
@@ -1848,7 +1838,17 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "אפיק זיכרון",
+      "count": 5,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb",
+        "model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb"
       ]
     },
     {
@@ -1858,7 +1858,7 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -1868,7 +1868,7 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -1878,7 +1878,7 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -2168,7 +2168,7 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -2178,27 +2178,7 @@
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "עומק",
-      "count": 4,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "גובה",
-      "count": 4,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -2217,7 +2197,7 @@
       "count": 4,
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
         "model:gpu:9060-dual-gddr6-rx-xt-16gb"
       ]
     },
@@ -2227,7 +2207,7 @@
       "count": 4,
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
         "model:gpu:9060-dual-gddr6-rx-xt-16gb"
       ]
     },
@@ -2237,7 +2217,7 @@
       "count": 4,
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb",
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
         "model:gpu:9060-dual-gddr6-rx-xt-16gb"
       ]
     },
@@ -2873,22 +2853,22 @@
     },
     {
       "category": "gpu",
-      "label": "תדר מעבד",
+      "label": "עומק",
       "count": 3,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:8gd-gv-n506twf2max-oc-8gb"
       ]
     },
     {
       "category": "gpu",
-      "label": "אורך",
+      "label": "גובה",
       "count": 3,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:8gd-gv-n506twf2max-oc-8gb"
       ]
     },
     {
@@ -2923,12 +2903,12 @@
     },
     {
       "category": "gpu",
-      "label": "CUDA Cores",
+      "label": "SFF ready",
       "count": 3,
       "products": [
-        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb",
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
       ]
     },
     {
@@ -2939,6 +2919,36 @@
         "model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
         "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb",
         "model:gpu:dp-nitro-oc-p01-rx9070xt-z4dww-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Cooling type",
+      "count": 3,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Depth",
+      "count": 3,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Height",
+      "count": 3,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
       ]
     },
     {
@@ -4138,83 +4148,29 @@
     },
     {
       "category": "gpu",
-      "label": "תדר המעבד",
+      "label": "תדר מעבד",
       "count": 2,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
       ]
     },
     {
       "category": "gpu",
-      "label": "Quick installation guide",
+      "label": "אורך",
       "count": 2,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
       ]
     },
     {
       "category": "gpu",
-      "label": "מהירות שעון הזיכרון",
+      "label": "CUDA cores",
       "count": 2,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "זיכרון כרטיס מסך ייעודי",
-      "count": 2,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "משפחת המעבד הגרפי",
-      "count": 2,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "סוג זיכרון כרטיס המסך",
-      "count": 2,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "ספק כוח מינימלי למערכת",
-      "count": 2,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מספר חריצים",
-      "count": 2,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מקלט טלוויזיה משולב",
-      "count": 2,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -4264,11 +4220,11 @@
     },
     {
       "category": "gpu",
-      "label": "פקטור צורה",
+      "label": "CUDA Cores",
       "count": 2,
       "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
+        "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb",
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
       ]
     },
     {
@@ -4277,25 +4233,7 @@
       "count": 2,
       "products": [
         "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "קצב העברת נתונים",
-      "count": 2,
-      "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "SFF ready",
-      "count": 2,
-      "products": [
-        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
       ]
     },
     {
@@ -4507,38 +4445,47 @@
     },
     {
       "category": "gpu",
+      "label": "HDCP",
+      "count": 2,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "HDCP version",
+      "count": 2,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Form factor",
+      "count": 2,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Weight",
+      "count": 2,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb",
+        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "Spec / Specifications / SKU",
       "count": 2,
       "products": [
         "model:gpu:5070-rtx-12gb",
         "model:gpu:5090-rtx-32gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Cooling type",
-      "count": 2,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Depth",
-      "count": 2,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Height",
-      "count": 2,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb",
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
       ]
     },
     {
@@ -5965,24 +5912,6 @@
     },
     {
       "category": "storage",
-      "label": "נפח זיכרון",
-      "count": 2,
-      "products": [
-        "model:storage:512rb-lns100-lns100-512gb-sata-25",
-        "model:storage:lnm620-lnm620x256g-pcie3-rnnng-256gb-pcie3-m2"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "כרטיס גרפי",
-      "count": 2,
-      "products": [
-        "model:storage:512rb-lns100-lns100-512gb-sata-25",
-        "model:storage:lnm620-lnm620x256g-pcie3-rnnng-256gb-pcie3-m2"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "קבוצת נפח",
       "count": 2,
       "products": [
@@ -7184,6 +7113,22 @@
     },
     {
       "category": "gpu",
+      "label": "תדר המעבד",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Quick installation guide",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "מספר יציאות HDMI",
       "count": 1,
       "products": [
@@ -7192,7 +7137,7 @@
     },
     {
       "category": "gpu",
-      "label": "CUDA cores",
+      "label": "מהירות שעון הזיכרון",
       "count": 1,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
@@ -7208,7 +7153,55 @@
     },
     {
       "category": "gpu",
+      "label": "זיכרון כרטיס מסך ייעודי",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "משפחת המעבד הגרפי",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "סוג זיכרון כרטיס המסך",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "מחברי חשמל נוספים",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "ספק כוח מינימלי למערכת",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מספר חריצים",
+      "count": 1,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "מקלט טלוויזיה משולב",
       "count": 1,
       "products": [
         "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb"
@@ -7292,6 +7285,22 @@
       "count": 1,
       "products": [
         "model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "פקטור צורה",
+      "count": 1,
+      "products": [
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "קצב העברת נתונים",
+      "count": 1,
+      "products": [
+        "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb"
       ]
     },
     {
@@ -7520,62 +7529,6 @@
     },
     {
       "category": "gpu",
-      "label": "תמיכה בטכנולוגיית עיבוד מקבילי",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מספר מרבי של צגים לכל כרטיס מסך",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "כמות יציאות HDMI",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "מחברי מתח נוספים",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Memory clock speed",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Commercial guarantee of durability",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Illumination",
-      "count": 1,
-      "products": [
-        "model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "נפח זיכרון הווידאו",
       "count": 1,
       "products": [
@@ -7688,6 +7641,30 @@
     },
     {
       "category": "gpu",
+      "label": "Processor frequency (OC mode)",
+      "count": 1,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "Virtual Reality (VR) ready",
+      "count": 1,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "NPU performance up to",
+      "count": 1,
+      "products": [
+        "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "Single-Precision TFLOPS",
       "count": 1,
       "products": [
@@ -7708,38 +7685,6 @@
       "count": 1,
       "products": [
         "model:gpu:9060-dual-gddr6-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "HDCP",
-      "count": 1,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "HDCP version",
-      "count": 1,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Form factor",
-      "count": 1,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "Weight",
-      "count": 1,
-      "products": [
-        "model:gpu:9060-dual-gddr6-rx-xt-16gb-white"
       ]
     },
     {
@@ -10836,6 +10781,22 @@
       "count": 1,
       "products": [
         "model:storage:512gqn-sd250-sd250-500gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "נפח זיכרון",
+      "count": 1,
+      "products": [
+        "model:storage:512rb-lns100-lns100-512gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "כרטיס גרפי",
+      "count": 1,
+      "products": [
+        "model:storage:512rb-lns100-lns100-512gb-sata-25"
       ]
     },
     {
