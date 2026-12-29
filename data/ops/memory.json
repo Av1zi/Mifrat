@@ -1525,7 +1525,7 @@
 "1pc:207591":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "1pc:207592":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
 "1pc:207593":"model:cooler_air:3-pro-pure-rock-155mm-120mm-black",
-"1pc:207594":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
+"1pc:207594":"model:cooler_air:3-bk041-pro-pure-rock-155mm-120mm-blacksilver",
 "1pc:207595":"model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black",
 "1pc:207597":"model:cooler_air:3-intel-pure-rock-155mm-120mm-silver",
 "1pc:207601":"model:case:5000d-frame-rs-white-2",
@@ -2497,7 +2497,7 @@
 "1pc:222840":"model:memory:2-cmp32gx5m2b6400c32-32gb-cl32-rgb-black",
 "1pc:222843":"model:storage:c715-cras-512gb-nvme",
 "1pc:222848":"model:storage:c715-cras-1000gb-nvme",
-"1pc:222849":"model:storage:mz-v9v1t0bw-1000gb",
+"1pc:222849":"model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
 "1pc:222852":"model:case:0-0-10236-761345",
 "1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
 "1pc:222854":"model:case:801",
@@ -2869,7 +2869,7 @@
 "1pc:94247":"model:cooler_air:218pc-ma610p-map-masterair-r1-t6pn-170mm-120mm",
 "1pc:94248":"model:aio:coolermaster-liquid-mirror-ml360-tr4-360mm-black",
 "1pc:94249":"model:cooler_air:ma620p-masterair-170mm-120mm-black",
-"1pc:94252":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black",
+"1pc:94252":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19",
 "1pc:94260":"model:psu:750v-afbag-mpy-750w-full",
 "1pc:94263":"mpn:psu:mpe8501afaagwo",
 "1pc:94881":"model:psu:80-850w-fully-gold-modular-pfc-psu-850w-full",
@@ -3269,7 +3269,7 @@
 "ivory:143777":"model:case:501-base-lx-pure-white",
 "ivory:143798":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "ivory:143804":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
-"ivory:143810":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
+"ivory:143810":"model:cooler_air:3-bk041-pro-pure-rock-155mm-120mm-blacksilver",
 "ivory:143813":"model:cooler_air:3-bk042-pro-pure-rock-155mm-120mm-black",
 "ivory:143819":"model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black",
 "ivory:145136":"model:case_fan:p14-pro-140mm-1-black",
@@ -3577,7 +3577,7 @@
 "ivory:170248":"mpn:gpu:sb580g12g",
 "ivory:171049":"model:storage:2-480gb-e100-gen4-m-nvme-pcie-ssd-480gb-pciegen4x4-m22280",
 "ivory:171628":"mpn:case_fan:12rslin1w3b",
-"ivory:171700":"model:storage:mz-v9v1t0bw-1000gb",
+"ivory:171700":"model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
 "ivory:172309":"model:storage:exceria-g3-2000gb-pciegen40-m22280",
 "ivory:172312":"model:storage:exceria-g4-1000gb-pciegen50-m22280",
 "ivory:172729":"model:storage:exceria-g3-2000gb-pciegen50-m22280",
@@ -5489,7 +5489,7 @@
 "plonter:BK037":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "plonter:BK039":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "plonter:BK040":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
-"plonter:BK041":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
+"plonter:BK041":"model:cooler_air:3-bk041-pro-pure-rock-155mm-120mm-blacksilver",
 "plonter:BK042":"model:cooler_air:3-pro-pure-rock-155mm-120mm-black",
 "plonter:BK043":"model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black",
 "plonter:BK044":"mpn:cooler_air:bk044",
@@ -6635,7 +6635,7 @@
 "plonter:MZ-V9S1T0BW":"model:storage:990-evo-1000gb-pcie4-m22280",
 "plonter:MZ-V9S2T0BW":"model:storage:990-evo-2000gb-pcie4-m22280",
 "plonter:MZ-V9S4T0BW":"model:storage:990-evo-4000gb-pcie4-m22280",
-"plonter:MZ-V9V1T0BW":"model:storage:mz-v9v1t0bw-1000gb",
+"plonter:MZ-V9V1T0BW":"model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
 "plonter:MZ-VAP1T0BW":"model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
 "plonter:MZ-VAP1T0CW":"model:storage:0-5-9100-pro-1000gb-nvme-m22280",
 "plonter:MZ-VAP2T0BW":"model:storage:0-5-9100-pro-2000gb-nvme-m22280",
@@ -7916,7 +7916,7 @@
 "tms:BK037":"model:cooler_air:bk037-dark-elite-rock-165mm-135mm-black",
 "tms:BK039":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "tms:BK040":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
-"tms:BK041":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
+"tms:BK041":"model:cooler_air:3-bk041-pro-pure-rock-155mm-120mm-blacksilver",
 "tms:BK042":"model:cooler_air:3-pro-pure-rock-155mm-120mm-black",
 "tms:BK043":"model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black",
 "tms:BK044":"mpn:cooler_air:bk044",
@@ -8494,7 +8494,7 @@
 "tms:D-413ASE":"model:case:4u-rackmount",
 "tms:D416G3200MI3RD":"model:memory:3200-3rd-party-16gb-x1-3200mhz-green",
 "tms:D432G3200SA3RD":"model:memory:3200-3rd-party-32gb-x1-3200mhz-black",
-"tms:D48G3200SA3RD":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black",
+"tms:D48G3200SA3RD":"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19",
 "tms:D516G5600MI3RD":"model:memory:3rd-5600-cl46-party-16gb-x1-5600mhz-cl46",
 "tms:D516G5600SA3RD":"model:memory:3rd-5600-cl46-16gb-x1-5600mhz-cl46",
 "tms:D532G5600SA3RD":"model:memory:3rd-5600-cl46-32gb-x1-5600mhz-cl46",
@@ -10105,7 +10105,7 @@
 "yahav:10750":"mpn:gpu:n3050oc6gl",
 "yahav:10756":"model:cooler_air:3-bk039-pure-rock-155mm-120mm-black",
 "yahav:10757":"model:cooler_air:3-bk040-lx-pure-rock-155mm-120mm-black",
-"yahav:10758":"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver",
+"yahav:10758":"model:cooler_air:3-bk041-pro-pure-rock-155mm-120mm-blacksilver",
 "yahav:10760":"model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black",
 "yahav:10761":"model:aio:3-loop-silent-360mm",
 "yahav:10764":"model:motherboard:b850m-eagle-ice-wifi6e-microatx",
@@ -18427,6 +18427,10 @@
 "be quiet! Pure Rock 3 LX BK040 RGB",
 "cooler_air"
 ],
+"model:cooler_air:3-bk041-pro-pure-rock-155mm-120mm-blacksilver":[
+"be quiet! Pure Rock PRO 3 BK041 Silver",
+"cooler_air"
+],
 "model:cooler_air:3-bk042-pro-pure-rock-155mm-120mm-black":[
 "be quiet! Pure Rock PRO 3 Black",
 "cooler_air"
@@ -18441,10 +18445,6 @@
 ],
 "model:cooler_air:3-pro-pure-rock-155mm-120mm-black":[
 "be quiet! Pure Rock PRO 3 Black",
-"cooler_air"
-],
-"model:cooler_air:3-pro-pure-rock-155mm-120mm-silver":[
-"be quiet! Pure Rock PRO 3 Silver",
 "cooler_air"
 ],
 "model:cooler_air:3-pure-rock-slim-130mm-100mm":[
@@ -21004,7 +21004,7 @@
 "gpu"
 ],
 "model:gpu:5060-8gd-gv-n5060wf2max-ocv2-rtx-8gb":[
-"Gigabyte GeForce RTX 5060 8GB (GV-N5060WF2MAX OCV2-8GD)",
+"Gigabyte GeForce RTX 5060 8GB (N5060WF2MAXOCV28GD)",
 "gpu"
 ],
 "model:gpu:5060-8gd-gv-n506teaglemax-oc-rtx-ti-8gb":[
@@ -22352,7 +22352,7 @@
 "memory"
 ],
 "model:memory:2x16g-32g-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-black":[
-"Corsair Vengeance 16GX2 DDR5 32GB (2x16GB) 5600MHz CL40",
+"Corsair Vengeance 2X16G DDR5 32GB (2x16GB) 5600MHz CL40",
 "memory"
 ],
 "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey":[
@@ -22943,7 +22943,7 @@
 "Samsung 128GB DDR4 (1x128GB) 3200MHz CL26",
 "memory"
 ],
-"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19-black":[
+"model:memory:3200-3rd-cl19-party-8gb-x1-3200mhz-cl19":[
 "Samsung 8GB DDR4 (1x8GB) 3200MHz CL19",
 "memory"
 ],
@@ -25580,7 +25580,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-wifi-microatx-ddr4":[
-"Gigabyte B760M Gaming Plus WIFI6",
+"Gigabyte B760M Gaming Plus WiFi",
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-wifi6e-x-microatx":[
@@ -28364,7 +28364,7 @@
 "storage"
 ],
 "model:storage:0-4-nv3-500gb-pcie4-m22280":[
-"Kingston NV3 500GB NVMe Gen4 M.2",
+"Kingston 500GB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:0-4-p400-p400vp1tbm28h-v4-1000gb-pciecard-m22280":[
@@ -28845,6 +28845,10 @@
 ],
 "model:storage:2280-860-legend-x4-2000gb-pcie4-m22280":[
 "ADATA X4 Legend 2TB NVMe Gen4 M.2-2280",
+"storage"
+],
+"model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280":[
+"SSD Samsung 990 1TB M.2 2280 MZ",
 "storage"
 ],
 "model:storage:2280-990-pro-1000gb-nvme-m22280":[
@@ -29737,10 +29741,6 @@
 ],
 "model:storage:mp700-pro-2000gb-nvme-m22280":[
 "Corsair MP700 PRO 2TB NVMe M.2-2280",
-"storage"
-],
-"model:storage:mz-v9v1t0bw-1000gb":[
-"Samsung MZ-V9V1T0BW 1TB M.2-2280 Ssd",
 "storage"
 ],
 "model:storage:n300-pro-14000gb-sata-35":[
