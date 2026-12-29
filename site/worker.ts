@@ -3,6 +3,8 @@
  *
  * - POST /api/lists      store a build -> { id } (6-char /list/<id>)
  * - GET  /api/lists/:id  fetch a stored build -> { id, build }
+ * - POST /api/visit      add one to the anonymous visitor count
+ * - GET  /api/popular    parts used in the most shared builds
  * - GET  /list/*          serve index.html so the SPA resolves the short id
  * - everything else       never reaches us (run_worker_first, see
  *                         wrangler.jsonc) — static assets serve directly.
@@ -19,8 +21,9 @@
  */
 
 import { BUILD_SLOTS } from "./src/build";
-import { handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
+import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { rateLimitKey, readBodyCapped } from "./shared";
+import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
   canonicalizeListBuild,
   generateListId,
@@ -81,6 +84,7 @@ const VALID_SLOTS = new Set<string>(SLOT_ORDER);
 // byte cap admits every build the old 8192-char cap did.
 const MAX_BODY_BYTES = 8192;
 const ID_ATTEMPTS = 5;
+const MAX_VISIT_BYTES = 64;
 // Abuse guards, cheapest first: header checks, the LISTS_RATE_LIMITER
 // binding (approximate, per Cloudflare location) backed by a per-isolate
 // limiter, then O(1) D1 growth caps for genuinely new builds. A zone WAF
@@ -367,6 +371,57 @@ async function handleGet(
   return res;
 }
 
+/** The site's own page only; the count holds no address, id or page (stats-worker.ts). */
+async function handleVisit(request: Request, url: URL, env: Env): Promise<Response> {
+  if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
+  if (!isJsonContentType(request.headers.get("content-type"))) {
+    return json({ error: "content-type must be application/json" }, 415);
+  }
+  if (isCrossSite(request, url)) return json({ error: "cross-site request" }, 403);
+  // The workers.dev address keeps its own browser storage: counting it too
+  // would count the same browser twice.
+  if (url.origin !== DEFAULT_ORIGIN) return new Response(null, { status: 204, headers: SECURITY_HEADERS });
+  if (await isOverRateLimit(`visit:${rateLimitKey(clientIp(request))}`, env)) {
+    return json({ error: "try again later" }, 429);
+  }
+  let visit: ReturnType<typeof parseVisit>;
+  try {
+    const text = await readBodyCapped(request, MAX_VISIT_BYTES);
+    visit = text ? parseVisit(JSON.parse(text)) : null;
+  } catch {
+    visit = null;
+  }
+  if (!visit) return json({ error: "bad visit" }, 400);
+  try {
+    await countVisit(env.LISTS_DB as unknown as StatsDb, visit, new Date());
+  } catch {
+    return json({ error: "storage unavailable" }, 500);
+  }
+  return new Response(null, { status: 204, headers: SECURITY_HEADERS });
+}
+
+/** The query reads every shared build, so the answer is cached for an hour. */
+async function handlePopular(url: URL, env: Env, ctx: WorkerContext): Promise<Response> {
+  const cache = edgeCache();
+  const cacheKey = new Request(`${url.origin}/api/popular`);
+  try {
+    const hit = await cache?.match(cacheKey);
+    if (hit) return hit;
+  } catch {
+    // A cache failure is never fatal: fall through to D1.
+  }
+  if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
+  let res: Response;
+  try {
+    res = json(await popularParts(env.LISTS_DB as unknown as StatsDb));
+  } catch {
+    return json({ error: "storage unavailable" }, 500);
+  }
+  res.headers.set("cache-control", "public, max-age=600, s-maxage=3600");
+  if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
+  return res;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: WorkerContext): Promise<Response> {
     const url = new URL(request.url);
@@ -381,6 +436,15 @@ export default {
     // The scrape console: password-protected here (no Cloudflare Access).
     if (path === "/admin" || url.pathname.startsWith("/admin/")) {
       return withSecurityHeaders(await handleAdminPage(request, url, opsEnv(env)));
+    }
+
+    if (path === "/api/visit") {
+      if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
+      return handleVisit(request, url, env);
+    }
+    if (path === "/api/popular") {
+      if (request.method !== "GET") return json({ error: "method not allowed" }, 405);
+      return handlePopular(url, env, ctx);
     }
 
     if (path === "/api/lists") {

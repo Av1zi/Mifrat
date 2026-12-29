@@ -156,10 +156,27 @@ def review_record(case: dict, catalog: dict, evidence: dict, product: dict) -> d
     }
 
 
-def same_review(a: dict, b: dict) -> bool:
-    """The reviewed evidence can survive a new build clock or product id."""
-    return all(encode(a[key]) == encode(b[key]) for key in
-               ("values", "category", "metric", "listing_keys", "reviewed_scope", "published"))
+def _claim_rank(record: dict, side: str) -> float:
+    """Strongest authority behind one side of the reviewed pair (lower wins)."""
+    ranks = [claim["rank"] for claim in record["reviewed_scope"]
+             if isinstance(claim.get("rank"), (int, float))
+             and encode(claim.get("value")) == encode(record["values"][side])]
+    return min(ranks, default=float("inf"))
+
+
+def still_settled(current: dict, record: dict) -> bool:
+    """A reviewed answer outlives shops joining or leaving the product.
+
+    It reopens when the published answer or the disputed pair changes, when no
+    reviewed listing is left, or when a stronger source now backs the rejected
+    value. Another shop repeating a value that was already rejected is not new
+    evidence.
+    """
+    return (all(encode(current[key]) == encode(record[key]) for key in ("values", "category", "metric"))
+            and encode(current["published"]["value"]) == encode(record["published"]["value"])
+            and (current["listing_keys"] == record["listing_keys"]
+                 or bool(set(current["listing_keys"]) & set(record["listing_keys"])))
+            and _claim_rank(current, "dropped") >= _claim_rank(record, "dropped"))
 
 
 def identity_review_record(case: dict, catalog: dict, listings: dict | None = None) -> dict | None:
@@ -196,13 +213,88 @@ def identity_review_record(case: dict, catalog: dict, listings: dict | None = No
 
 def settled_identity(cases: list[dict], catalog: dict, decisions: list[dict]) -> set[int]:
     """Return object identities so two rows sharing a legacy case key can differ."""
-    fingerprints = {row.get("fingerprint") for row in decisions if row.get("scope") == "identity"}
-    if not fingerprints:
+    reviewed = [row for row in decisions if row.get("scope") == "identity"]
+    if not reviewed:
         return set()
     listings = {row["listing_key"]: row for row in catalog.get("listings", []) if row.get("listing_key")}
     return {id(case) for case in cases
             if (record := identity_review_record(case, catalog, listings)) is not None
-            and record["fingerprint"] in fingerprints}
+            and any(_same_grouping(record, old) for old in reviewed)}
+
+
+def _same_grouping(current: dict, reviewed: dict) -> bool:
+    """The reviewed group, or what is left of it after a shop dropped a listing."""
+    if current["fingerprint"] == reviewed.get("fingerprint"):
+        return True
+    before, now = reviewed.get("facts"), current["facts"]
+    if not isinstance(before, dict) or len(now["members"]) < 2:
+        return False
+    return (encode({**before, "members": None}) == encode({**now, "members": None})
+            and {encode(member) for member in now["members"]}
+            <= {encode(member) for member in before.get("members") or []})
+
+
+def verified_answers(products: list[dict], decisions: list[dict]) -> dict[str, dict]:
+    """Human-verified values by product, joined through the reviewed listings.
+
+    Listings that now sit in several products no longer say which one the
+    answer describes, so it applies to none of them.
+    """
+    holders = {offer["listing_key"]: p for p in products for offer in p.get("offers") or []
+               if offer.get("listing_key")}
+    answers: dict[str, dict] = defaultdict(dict)
+    for row in decisions:
+        if row.get("scope") != "answer":
+            continue
+        now = {holders[key]["product_id"]: holders[key] for key in row["listing_keys"] if key in holders}
+        if len(now) == 1:
+            pid, product = now.popitem()
+            if product.get("category") == row["category"]:
+                answers[str(pid)][row["metric"]] = row["value"]
+    return dict(answers)
+
+
+def _apply_answers(cases: list[dict], answers: list[dict], products: dict, holders: dict) -> list[dict]:
+    """Close disputes whose published value is the one a human verified.
+
+    The build already restores an answer that shop data drifted away from
+    (`specs.build.restore_verified`). Anything that still departs from it, such
+    as a manufacturer sheet that says otherwise, becomes an open case, even
+    when no source pair is in dispute any more.
+    """
+    by_field = defaultdict(list)
+    for case in cases:
+        if case["kind"] == "spec_conflict":
+            by_field[case["product_id"], case.get("field")].append(case)
+    results = []
+    for answer in answers:
+        field = answer["metric"]
+        now = {holders[key] for key in answer["listing_keys"] if key in holders}
+        product = products[next(iter(now))] if len(now) == 1 else None
+        published = None
+        if product is None or product.get("category") != answer["category"]:
+            status = "split" if len(now) > 1 else "inactive"
+        elif (published := (product.get("specs") or {}).get(field)) is None:
+            status = "unpublished"
+        else:
+            disputes = by_field[product["product_id"], field]
+            if encode(_canonical(field, published)) == encode(_canonical(field, answer["value"])):
+                status = "confirmed"
+                for case in disputes:
+                    if disposition(case) == "open":
+                        case["dismissed"] = True
+            elif any(disposition(case) == "fixed" for case in disputes):
+                status = "superseded"
+            else:
+                status = "departed"
+                if not any(disposition(case) == "open" for case in disputes):
+                    cases.append({"kind": "spec_conflict", "product_id": product["product_id"],
+                                  "category": product["category"], "vendor": "", "field": field,
+                                  "titles": [], "kept": published, "dropped": answer["value"],
+                                  "detail": "published value departs from the verified answer", "offers": []})
+        results.append({"metric": field, "value": answer["value"], "status": status,
+                        "product_id": product["product_id"] if product else None, "published": published})
+    return results
 
 
 def reconcile(cases: list[dict], spec_report: dict, catalog: dict,
@@ -219,7 +311,11 @@ def reconcile(cases: list[dict], spec_report: dict, catalog: dict,
     for case in cases:
         if id(case) in identity_closed:
             case["dismissed"] = True
-    decisions = [row for row in decisions if row.get("scope") != "identity"]
+    holders = {offer["listing_key"]: p["product_id"] for p in catalog["products"]
+               for offer in p.get("offers", []) if offer.get("listing_key")}
+    answers = _apply_answers(cases, [row for row in decisions if row.get("scope") == "answer"],
+                             products, holders)
+    decisions = [row for row in decisions if row.get("scope") not in {"identity", "answer"}]
     evidence = evidence_by_field(spec_report) if decisions else {}
     history = []
     active = set()
@@ -227,14 +323,19 @@ def reconcile(cases: list[dict], spec_report: dict, catalog: dict,
     for record in decisions:
         kind, old_pid, field = record["case_id"].split("|", 2)
         pid = aliases.get(old_pid, old_pid)
+        now = {holders[key] for key in record["listing_keys"] if key in holders}
+        filed = {offer.get("listing_key") for offer in products.get(pid, {}).get("offers") or []}
+        if len(now) == 1 and filed.isdisjoint(record["listing_keys"]):
+            # The reviewed listings outrank the id they were filed under.
+            pid = next(iter(now))
         candidates = by_field[f"{kind}|{pid}|{field}"]
         values = encode(record["values"])
         matched = next((case for case in candidates if encode(_values(case)) == values), None)
-        if set(record["listing_keys"]) - live_keys:
+        if not live_keys.intersection(record["listing_keys"]):
             status, reason = "inactive", "listing_absent"
         elif matched is not None:
             current = review_record(matched, catalog, evidence, products[pid])
-            same_evidence = same_review(current, record)
+            same_evidence = still_settled(current, record)
             status = "dismissed" if same_evidence else "reopened"
             reason = ("rekeyed" if old_pid != pid else "unchanged") if same_evidence else "changed_evidence"
             if same_evidence:
@@ -255,7 +356,7 @@ def reconcile(cases: list[dict], spec_report: dict, catalog: dict,
         field_key = (review["current_product_id"], review["record"]["metric"])
         if current_id in active or (current_id is None and field_key in active_fields):
             review["status"] = "superseded"
-    return {"scoped": history,
+    return {"scoped": history, "answers": answers,
             "legacy_unverified": sorted({case_id(case) for case in cases
                                          if case["kind"] == "spec_conflict"
                                          and case.get("dismissed")

@@ -5,6 +5,7 @@ import { allVendorHealth, dueAt, evaluate, nightStart, SEVERITY_RANK, type Findi
 import type { OpsAbsent, OpsChanges, OpsChecks, OpsCrawl, OpsEvent, OpsStatus } from "../ops/types";
 import { html, type Html } from "../ui/html";
 import { safeUrl } from "../utils";
+import type { VisitorStats } from "../popular";
 import type { AlertRow, RunRow } from "./data";
 import { ago, ilDateKey, ilDateTime, ilDay, ilTime, ils, n, pct } from "./format";
 
@@ -15,6 +16,7 @@ export interface Data {
   checks: OpsChecks | null;
   runs: RunRow[] | null;
   alerts: AlertRow[] | null;
+  visitors: VisitorStats | null;
 }
 
 export interface Filters {
@@ -726,6 +728,9 @@ function reasonImpact(reason: string): string {
     if (category === "unverified catalog-wide effect") {
       return "Field effects that need a full catalog replay before they can be verified as applying or safe.";
     }
+    if (category === "confirmed by its sources") {
+      return "The sources now agree with the human answer. The override stays so the value cannot drift back.";
+    }
     return "Per-field override outcomes grouped by disposition or effect. They are evidence for review, not a cleanup decision.";
   }
   switch (key) {
@@ -739,6 +744,10 @@ function reasonImpact(reason: string): string {
       return "Deferred while the listing is temporarily missing, not evidence that the override is stale.";
     case "overrides retained for confirmed-gone listings":
       return "Overrides intentionally retained for listings confirmed gone. This is a retention signal, not a removal queue.";
+    case "overrides at rest":
+      return "Overrides whose product no shop in this build sells. They attach again when a remembered listing returns.";
+    case "dismissals at rest":
+      return "Reviewed answers whose dispute ended or whose product left the shops. A different dispute on the same field opens as a new case.";
     case "shadowed override routes":
       return "Override routes shadowed by another route, so these entries may have no visible effect.";
     case "qa_dismissed keys with no case":
@@ -786,6 +795,9 @@ function reasonAction(reason: string, count?: number | null, trend?: string | nu
   }
   if (count === 0 || trendKey === "resolved" || trendKey === "clear") {
     return "No removal is indicated for a zero, resolved or clear count. Recheck if the reason returns.";
+  }
+  if (key === "override fields · confirmed by its sources" || key === "overrides at rest" || key === "dismissals at rest") {
+    return "No action. Keep these records so the answer applies again by itself.";
   }
   if (key.startsWith("override fields · ")) {
     return "Review the field evidence with the override owner. Use a preview only and obtain owner approval before any archive, correction or reconnection.";
@@ -893,4 +905,36 @@ export function logView(d: Data, now: Date): Html {
         <li><a href="#quality">Quality tab</a></li>
       </ul>
     </section>`;
+}
+
+// ---- Visitors --------------------------------------------------------------------
+
+export function visitorsView(d: Data, now: Date): Html {
+  const stats = d.visitors;
+  if (!stats) {
+    return html`<section class="panel"><h2 class="panel__title">Visitors</h2>
+      <p class="panel__lede">Not available here. The counts come from the Worker on the deployed site.</p></section>`;
+  }
+  const today = ilDateKey(now);
+  const count = (list: VisitorStats["days"], period: string) => list.find((r) => r.period === period)?.visitors ?? 0;
+  const table = (title: string, head: string, list: VisitorStats["days"]) => {
+    const max = Math.max(1, ...list.map((r) => r.visitors));
+    return html`<section class="panel">
+      <h2 class="panel__title">${title}</h2>
+      ${list.length ? html`<ul class="hbars" aria-label="${head}">${list.map((r) => html`<li class="hrow">
+        <span class="hrow__name">${r.period}</span>
+        <span class="hrow__bar">${bar([{ value: r.visitors, cls: "sbar__seg--ok", label: "visitors" }], max)}</span>
+        <span class="hrow__v">${n(r.visitors)}</span>
+      </li>`)}</ul>` : html`<p class="panel__lede">No visits counted yet.</p>`}
+    </section>`;
+  };
+  return html`
+    <section class="tiles">
+      <div class="tile"><span class="tile__v">${n(count(stats.days, today))}</span><span class="tile__k">unique browsers today</span></div>
+      <div class="tile"><span class="tile__v">${n(count(stats.months, today.slice(0, 7)))}</span><span class="tile__k">this month</span></div>
+      <div class="tile"><span class="tile__v">${n(stats.all)}</span><span class="tile__k">since counting began</span></div>
+    </section>
+    <p class="panel__lede">Each browser counts once per day, month and overall. One person on a phone and a PC counts twice, and clearing site data counts again. Browsers with Do Not Track or Global Privacy Control are left out.</p>
+    ${table("By day", "Unique browsers per day", stats.days)}
+    ${table("By month", "Unique browsers per month", stats.months)}`;
 }

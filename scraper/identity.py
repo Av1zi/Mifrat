@@ -900,6 +900,42 @@ def title_axis_values(category: str | None, title) -> dict[str, str]:
     return out
 
 
+_MEMORY_FILLER_RE = re.compile(_he_word("זיכרון", "זכרון", "למחשב", "נייח", "צבע", "בצבע", "ערכת"))
+
+
+def memory_title_words(title) -> frozenset[str] | None:
+    """The words of a memory title in one language, or None when it is vague.
+
+    Only a title that states generation, speed, latency and capacity can prove
+    that two shops mean one kit.
+    """
+    text = html.unescape(_text(title))
+    for name, pattern in _TITLE_COLOURS:
+        text = pattern.sub(f" {name} ", text)
+    text = _MEMORY_FILLER_RE.sub(" ", text).lower()
+    if not all(re.search(rx, text) for rx in (r"\bddr[345]\b", r"\bcl\d{2}\b", r"\b\d+\s?gb\b", r"\b\d{4,5}(?!\d)")):
+        return None
+    return frozenset(re.findall(rf"[a-z0-9]+|[{_HE}]+", text))
+
+
+def white_part_number(category: str | None, listing: dict) -> str | None:
+    """``CX700ARGB`` for both ``CX700ARGB-W`` and ``CX700-ARGB-WHITE``.
+
+    Shops spell a maker's white suffix out. Only a listing that is white by its
+    own colour evidence qualifies, and only for a separated suffix.
+    """
+    if category not in {"case", "psu", "aio", "cooler_air", "case_fan"}:
+        return None
+    if variant_values(category, listing).get("color") != "white":
+        return None
+    for value in (listing.get("mpn"), listing.get("vendor_sku")):
+        match = re.fullmatch(r"(.+?)[-_ /](?:W|WHITE)", _text(value).strip(), re.I)
+        base = re.sub(r"[^A-Z0-9]", "", match[1].upper()) if match else ""
+        if len(base) >= 6 and re.search(r"[A-Z]", base) and re.search(r"\d", base):
+            return base
+    return None
+
+
 def title_colours(title) -> set[str]:
     """Every colour/finish word a raw title states, in any category."""
     plain = _NOT_COLOUR_RE.sub(" ", html.unescape(_text(title)))

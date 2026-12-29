@@ -328,7 +328,7 @@ describe("ops cron: daily report", () => {
     expect(t.pushes).toHaveLength(1);
     expect(t.pushes[0].body).toMatchObject({ topic: "mifrat-test-topic-0123456789", priority: 2 });
     expect(t.pushes[0].headers.authorization).toBe("Bearer tk_test");
-    expect(String(t.pushes[0].body.click)).toBe("https://mifrat.avizi.workers.dev/admin/");
+    expect(String(t.pushes[0].body.click)).toBe("https://mifrat.me/admin/");
     expect(t.pings).toEqual(["2026-11-12"]);
 
     // The 10:30 tick (same Israel date) does not repeat it.

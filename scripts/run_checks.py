@@ -181,6 +181,8 @@ CHECKS: list[Check] = [
           py("scripts/check_qa_resolution.py"), BOTH),
     Check("qa_automation", CODE, "Evidence-backed QA automation (offline pipeline corpus)",
           py("scripts/check_qa_automation.py"), BOTH),
+    Check("recurring_qa", CODE, "Reviewed decisions survive shop churn; fixed parser bugs stay fixed",
+          py("scripts/check_recurring_qa.py"), BOTH),
     Check("categories_fixtures", CODE, "Category assignment fixtures",
           py("scripts/check_categories.py", "--self-test"), BOTH),
     Check("identity_fixtures", CODE, "Identity reader fixtures",

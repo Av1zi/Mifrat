@@ -1040,6 +1040,8 @@ _IGNORED_LABELS = frozenset({
         # on DDR4-3200 kits and failed the title backtest.
         "spd speed", "spd voltage",
         "מהירות זיכרון (default)", "מהירות זכרון (default)",
+        # 1PC translated the same row (Dec 2026).
+        "מהירות זיכרון (ברירת מחדל)", "מהירות זיכרון ברירת מחדל", "מהירות זיכרון בסיסית",
         "דרישות ותאימות", "תוכנות ואפליקציות", "עמידות",
         "תצוגה ותאורה", "פאנל תצוגה (מסך)", "חיבור סיריאלי com",
         "spec / specifications", "spec / operating system",

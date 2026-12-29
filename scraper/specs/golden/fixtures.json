@@ -409,7 +409,7 @@
       }
     },
     {
-      "product_id": "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black",
+      "product_id": "model:case:5000d-airflow-black",
       "category": "case",
       "name": "Corsair iCUE 5000D Airflow RGB Black",
       "_pins": "Phase 1d: second manufacturer-sourced case (5000D clears 420mm GPUs / 170mm coolers per corsair.com).",
@@ -420,6 +420,7 @@
       },
       "anchors": {
         "ids": [
+          "model:case:5000d-airflow-black",
           "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black",
           "mpn:case:cc9011242ww"
         ],

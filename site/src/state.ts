@@ -217,6 +217,7 @@ type Route =
   | { view: "compare"; ids: string[] }
   | { view: "saved" }
   | { view: "drops" }
+  | { view: "popular" }
   | { view: "search"; q: string }
   | { view: "build"; shared: BuildMap | null; listId: string | null }
   | { view: "category"; category: string; params: CategoryParams }
@@ -268,6 +269,10 @@ export function parseRoute(): Route {
 
   if (path === "/drops" || path === "/drops/") {
     return { view: "drops" };
+  }
+
+  if (path === "/popular" || path === "/popular/") {
+    return { view: "popular" };
   }
 
   if (path === "/search" || path === "/search/") {
@@ -470,6 +475,10 @@ export function savedHash(): string {
 
 export function dropsHash(): string {
   return "#/drops";
+}
+
+export function popularHash(): string {
+  return "#/popular";
 }
 
 /** Full search results: #/search?q=<query>. */

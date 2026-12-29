@@ -51,7 +51,8 @@ except ImportError:
     from image_score import blocklist as _image_blocklist  # type: ignore[no-redef]
 
 try:
-    from scraper import qa_reporting
+    from scraper import decision_memory, qa_reporting
+    from scraper.matching import twin_resolution
     from scraper.specs.report import case_id as qa_case_id
     from scraper.specs.report import qa_cases as spec_qa_cases
 except ImportError:
@@ -60,6 +61,8 @@ except ImportError:
     # site_data loads as a top-level module): import via the top-level
     # `specs` package instead. A bare relative `from .specs...` breaks that
     # path with "attempted relative import with no known parent package".
+    import decision_memory  # type: ignore[no-redef]
+    from matching import twin_resolution  # type: ignore[no-redef]
     import qa_reporting  # type: ignore[no-redef]
     from specs.report import case_id as qa_case_id
     from specs.report import qa_cases as spec_qa_cases
@@ -871,7 +874,8 @@ def collect_qa(catalog: dict, spec_report: dict | None,
                *, decisions: list[dict] | None = None) -> dict:
     """Collect finalized cases once for operations, the workbench and the site."""
     ledger = _load_qa_dismissed() if qa_dismissed is None else qa_dismissed
-    qa_dismissed = follow_aliases(ledger, catalog.get("pid_aliases"))
+    qa_dismissed = (follow_aliases(ledger, catalog.get("pid_aliases"))
+                    - decision_memory.outdated(catalog.get("decision_memory"), catalog, ledger))
     qa_cases: list[dict] = []
     for product in catalog["products"]:
         dup_vendors = product.get("duplicate_vendors") or []
@@ -890,6 +894,7 @@ def collect_qa(catalog: dict, spec_report: dict | None,
                     "vendor": vendor,
                     # Folded into one offer (matching.collapse_vendor_twins).
                     "collapsed": sum(1 for o in olist if not o.get("alias_of")) == 1,
+                    **twin_resolution(product.get("category"), olist),
                     "offers": [
                         {
                             "listing_key": o.get("listing_key"),

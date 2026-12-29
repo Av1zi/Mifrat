@@ -75,6 +75,64 @@ def refine_chipset_suffix(category: str | None, facts: dict) -> None:
             chipsets[index] = replace(fact, value=refined)
 
 
+# Chips sold with exactly one memory size. A row that prints another belongs
+# to a neighbouring chip (1PC lists an RTX 5080 with 12GB). Chips sold in two
+# sizes (RTX 5060 Ti, RX 9060 XT, RTX 3060...) are left out on purpose.
+_ONLY_VRAM_GB = {
+    "RTX 5090": 32, "RTX 5080": 16, "RTX 5070 TI": 16, "RTX 5070": 12, "RTX 5060": 8,
+    "RTX 4090": 24, "RTX 4080 SUPER": 16, "RTX 4080": 16, "RTX 4070 TI SUPER": 16, "RTX 4070 TI": 12,
+    "RTX 4070 SUPER": 12, "RTX 4070": 12, "RTX 4060": 8,
+    "RX 9070 XT": 16, "RX 9070": 16, "RX 7900 XTX": 24, "RX 7900 XT": 20, "RX 7800 XT": 16,
+    "RX 7700 XT": 12, "RX 7600 XT": 16, "RX 7600": 8,
+}
+_GPU_SUFFIX = re.compile(r"\s+(?:TI(?:\s+SUPER)?|SUPER|XTX|XT|GRE)$")
+
+
+def _gpu_chip(value) -> str:
+    chip = " ".join(str(value).upper().split())
+    return re.sub(r"^(?:NVIDIA\s+|AMD\s+)?(?:GEFORCE\s+|RADEON\s+)?", "", chip)
+
+
+def refine_listing_rows(category: str | None, listing: dict, facts: dict) -> None:
+    """One listing: its own title settles a coarser or copied detail row.
+
+    The same reading as `refine_chipset_suffix`, for the other fields where a
+    shop's template row drops the last part of the name its title prints:
+    Wi-Fi 6 under a WIFI6E board, RTX 5070 under a 5070 Ti card, and a 256GB
+    row on the SKU SA400S37/240G. Only this listing's rows change, and only
+    towards what this listing itself states twice. Mutates `facts`.
+    """
+    def titled(field: str) -> set:
+        return {fact.value for fact in facts.get(field) or [] if fact.tier == TIER_TITLE}
+
+    def rows(field: str):
+        return [(index, fact) for index, fact in enumerate(facts.get(field) or []) if fact.tier < TIER_TITLE]
+
+    title = str(listing.get("title_raw") or "")
+    if category == "motherboard" and titled("wireless") == {"Wi-Fi 6E"} and re.search(r"wi-?fi\s*6e", title, re.I):
+        for index, fact in rows("wireless"):
+            if fact.value == "Wi-Fi 6":
+                facts["wireless"][index] = replace(fact, value="Wi-Fi 6E")
+    elif category == "gpu":
+        chips = {_gpu_chip(value): value for value in titled("chipset")}
+        if len(chips) == 1:
+            chip, value = next(iter(chips.items()))
+            for index, fact in rows("chipset"):
+                if _gpu_chip(fact.value) == _GPU_SUFFIX.sub("", chip) != chip:
+                    facts["chipset"][index] = replace(fact, value=value)
+            only = _ONLY_VRAM_GB.get(chip)
+            if only and titled("memory_gb") == {only} and any(fact.value != only for _, fact in rows("memory_gb")):
+                facts["memory_gb"] = [fact for fact in facts["memory_gb"]
+                                      if fact.tier >= TIER_TITLE or fact.value == only]
+    elif category == "storage":
+        stated = titled("capacity_gb")
+        code = str(listing.get("vendor_sku") or "") + " " + str(listing.get("mpn") or "")
+        if len(stated) == 1 and re.search(rf"(?<!\d){next(iter(stated))}G(?:B)?\b", code, re.I):
+            for index, fact in rows("capacity_gb"):
+                if fact.value != next(iter(stated)):
+                    facts["capacity_gb"][index] = replace(fact, value=next(iter(stated)))
+
+
 # CPU packaging, one listing (audit 2026-11-10 D, owner Q3 "code decides, flag
 # it"). Order: the listing's own title label, then its vendor attribute, then
 # the maker's part number, then the retailer's catalogue-code letter (weak);

@@ -2349,6 +2349,52 @@ def _identity_qr_case(category: str, members: list[dict], *,
     return case
 
 
+def _proven_same_part(category: str, members: list[dict]) -> str | None:
+    """Why listings with no shared maker part number are still one part.
+
+    A processor number plus a stated Box/Tray names one CPU. A memory kit whose
+    titles state the same maker, series, capacity, speed, latency and colour,
+    word for word, names one kit. Anything looser stays a review case.
+    """
+    if category == "cpu":
+        codes = {identity.model_code("cpu", e) for e in members}
+        packs = {identity.stated_packaging(e) for e in members}
+        if len(codes) == 1 and None not in codes and len(packs) == 1 and None not in packs:
+            return "exact_processor_and_packaging"
+    if category == "memory":
+        titles = {identity.memory_title_words(e.get("title_raw")) for e in members}
+        if len(titles) == 1 and None not in titles:
+            return "same_memory_kit_title"
+    return None
+
+
+def _auto_resolution(rule: str, reason: str) -> dict:
+    return {"auto_resolved": True, "resolution": {"state": "auto_resolved", "rule": rule, "reason": reason}}
+
+
+def _sold_separately(offers_a: list[dict], offers_b: list[dict]) -> bool:
+    """One shop lists both sides, plainly, under two different part numbers.
+
+    A shop's own catalogue then says they are two products, which is what the
+    split says. Retailer row numbers are not part numbers.
+    """
+    def codes(offers: list[dict]) -> dict[str, set[str]]:
+        out: dict[str, set[str]] = {}
+        for offer in offers:
+            code = None if offer_decoration(offer) else _offer_code(offer)
+            if code and len(code) >= 5 and re.search(r"[A-Z]", code) and re.search(r"\d", code):
+                out.setdefault(str(offer.get("vendor_id") or ""), set()).add(code)
+        return out
+
+    left, right = codes(offers_a), codes(offers_b)
+    return any(left[vendor].isdisjoint(right[vendor]) for vendor in left.keys() & right.keys() if vendor)
+
+
+def _titles_state_other_colours(a: dict, b: dict) -> bool:
+    left, right = (identity.title_colours(offer.get("title_raw")) for offer in (a, b))
+    return bool(left and right) and left.isdisjoint(right)
+
+
 def _codes_differ(codes_a: list[str], codes_b: list[str],
                   variant_tokens: set[str]) -> bool:
     """Only-spelling difference: some pair of codes differs, and only by
@@ -2394,6 +2440,11 @@ def flag_identity_collisions(products: list[dict],
     """
     flagged = {str(case.get("product_id")) for case in existing_cases or []
                if case.get("product_id")}
+    # pid -> why every split this pass sees is right: one shop sells both
+    # sides under their own part numbers, or every listing on one side states
+    # another colour/size than every listing on the other. None = unexplained.
+    explained: dict[str, str | None] = {}
+    paired: set[tuple[str, str]] = set()
     shared_pns = identity.shared_part_numbers(
         offer for product in products for offer in product.get("offers") or [])
     by_pid: dict[str, dict] = {}
@@ -2430,6 +2481,21 @@ def flag_identity_collisions(products: list[dict],
 
     cases: list[dict] = []
 
+    def _pair(pid_a: str, pid_b: str) -> None:
+        if (pid_a, pid_b) in paired or (pid_b, pid_a) in paired:
+            return
+        paired.add((pid_a, pid_b))
+        info_a, info_b = by_pid[pid_a], by_pid[pid_b]
+        why = None
+        if _sold_separately(info_a["offers"], info_b["offers"]):
+            why = "one_shop_sells_both_part_numbers"
+        elif not info_a["pns"] & info_b["pns"] and all(
+                identity.variant_conflict(info_a["category"], x, y) or _titles_state_other_colours(x, y)
+                for x in info_a["offers"] for y in info_b["offers"]):
+            why = "every_listing_states_another_variant"
+        for pid in (pid_a, pid_b):
+            explained[pid] = why if explained.get(pid, why) else None
+
     def _emit(pid: str) -> None:
         """One `variant_conflict` case for `pid`, once (already-flagged
         products keep their original case)."""
@@ -2452,6 +2518,9 @@ def flag_identity_collisions(products: list[dict],
         pns = [by_pid[pid]["pns"] for pid in pids]
         if not any(pns) or len(set(pns)) < 2:
             continue
+        for i, pid in enumerate(pids):
+            for other in pids[i + 1:]:
+                _pair(pid, other)
         for pid in pids:
             _emit(pid)
 
@@ -2497,8 +2566,24 @@ def flag_identity_collisions(products: list[dict],
                         identity.variant_conflict(category, x, y)
                         for x in info_a["offers"] for y in info_b["offers"]):
                     continue
+                _pair(pid_a, pid_b)
                 for pid in (pid_a, pid_b):
                     _emit(pid)
+    # The matcher raises its own conflicts one model code at a time, before the
+    # list is final; judge those pairs on the same shipped offers.
+    raised: dict[tuple[str, str], list[str]] = {}
+    for case in existing_cases or []:
+        pid = str(case.get("product_id") or "")
+        if case.get("kind") == "variant_conflict" and pid in by_pid:
+            raised.setdefault((str(case.get("category")), str(case.get("model_code"))), []).append(pid)
+    for pids in raised.values():
+        for i, pid in enumerate(pids):
+            for other in pids[i + 1:]:
+                if other != pid:
+                    _pair(pid, other)
+    for case in [*(existing_cases or []), *cases]:
+        if case.get("kind") == "variant_conflict" and (why := explained.get(str(case.get("product_id")))):
+            case.update(_auto_resolution("distinct_products", why))
     return cases
 
 
@@ -6116,6 +6201,8 @@ def match_listings(
             # A vendor SKU that IS a part number ("GB760DS3HDDR4", an EAN)
             # joins the product reached through that part number.
             keys.append(("pn", category, sku_key))
+        if white := identity.white_part_number(category, enriched):
+            keys.append(("pn-white", category, white))
         if not keys:
             continue
         _parent[listing_key] = listing_key
@@ -6287,7 +6374,9 @@ def match_listings(
                         _identity_cases.append(_identity_qr_case(
                             category, accepted,
                             kind="identity_merge", pid=pid,
-                            extra={"model_code": code},
+                            extra={"model_code": code,
+                                   **(_auto_resolution("same_part", reason) if (
+                                       reason := _proven_same_part(category, accepted)) else {})},
                         ))
 
             # Two different manufacturer part numbers inside one axis
@@ -6571,6 +6660,28 @@ def match_listings(
             _pid_aliases[source_pid] = survivor
             return True
 
+        # Two curated groups made at different times for one part number
+        # (Kingston SNV3S-1000G: a KSP+TMS group and a 1PC+Ivory one) are one
+        # product. Both keep the curator's grouping; only the split goes.
+        _curated: dict[tuple[str, str], list[str]] = {}
+        for _pid, _meta in product_meta.items():
+            _members = [_e_by_lk[lk] for lk in _rec_members.get(_pid, []) if lk in _e_by_lk]
+            if _meta.get("matched_by") != "manual" or not _members:
+                continue
+            _category = str(_members[0].get("category_normalized"))
+            _member_pns = {identity.part_number_key(e.get("mpn")) if identity.part_number_class(
+                e.get("mpn"), e, shared_pns.get(_category, ())) == "manufacturer" else None for e in _members}
+            if len(_member_pns) == 1 and (_pn := next(iter(_member_pns))):
+                _curated.setdefault((_category, _pn), []).append(_pid)
+        for (_category, _pn), _pids in sorted(_curated.items()):
+            _survivor = min(_pids, key=lambda pid: (-len(_rec_members[pid]), pid))
+            for _pid in sorted(_pids):
+                if _pid != _survivor and not any(
+                        identity.variant_conflict(_category, _e_by_lk[a], _e_by_lk[b])
+                        for a in _rec_members[_pid] for b in _rec_members[_survivor]
+                        if a in _e_by_lk and b in _e_by_lk):
+                    _absorb(_pid, _survivor)
+
         for _pid in list(product_meta):
             if _pid in _identity_info:
                 continue
@@ -6643,6 +6754,9 @@ def match_listings(
                                 "model_code": _dominant_code(
                                     str(_category), _members + _target_members),
                                 "merged_from": _absorbed,
+                                **(_auto_resolution("same_part", _reason) if (
+                                    _reason := _proven_same_part(str(_category), _members + _target_members))
+                                   else {}),
                             },
                         ))
                     _merged = True
@@ -6652,6 +6766,12 @@ def match_listings(
             # Same code, evidence that cannot be reconciled: both products
             # stay, and the pair is worth a human look (D3).
             extra: dict[str, object] = {"model_code": sorted(_codes)[0] if _codes else None}
+            if all(identity.variant_conflict(_category, a, _e_by_lk[lk])
+                   for target in _targets for lk in _rec_members.get(target, []) if lk in _e_by_lk
+                   for a in _members):
+                # A 500GB and a 1TB drive of one series share the series code
+                # and nothing else to reconcile.
+                extra.update(_auto_resolution("distinct_products", "every_listing_states_another_variant"))
             if _category == "cpu":
                 target_members = [_e_by_lk[lk] for lk in _rec_members.get(_targets[0], []) if lk in _e_by_lk]
                 packages = {_confirmed_cpu_packaging(_members), _confirmed_cpu_packaging(target_members)}
@@ -6947,7 +7067,15 @@ def match_listings(
                     and enriched.get("packaging_basis") in _weak_basis
                     and assignments.get(enriched["listing_key"])):
                 _weak_by_pid.setdefault(assignments[enriched["listing_key"]], []).append(enriched)
+        # Box by default only places a listing. The product still publishes "not
+        # stated", so the guess matters only when some listing of the same
+        # processor does state Box or Tray and this one could belong there.
+        _stated_codes = {identity.model_code("cpu", e) for e in enriched_listings
+                         if e.get("category_normalized") == "cpu" and identity.stated_packaging(e)}
         for _pid, _weak in sorted(_weak_by_pid.items()):
+            if all(e["packaging_basis"] == "default" and not e.get("packaging_retailer_code")
+                   and identity.model_code("cpu", e) not in _stated_codes for e in _weak):
+                continue
             _packaging_cases.append(_identity_qr_case(
                 "cpu", _weak,
                 kind="packaging_conflict", pid=_pid,
@@ -7189,7 +7317,7 @@ def match_listings(
     }
 
 
-CLEARANCE_TITLE_RE = re.compile(r"^\s*מציאון\s+ועודפים\s*[-–:|]?\s*")
+CLEARANCE_TITLE_RE = re.compile(r"^\s*מציאון(?:\s+ועודפים\s*[-–:|]?|\s*[-–:|])\s*")
 _PC_SKU_SUFFIX_RE = re.compile(r"-PC$", re.I)
 
 
@@ -7197,7 +7325,8 @@ def offer_decoration(offer: dict) -> str | None:
     """How a vendor marks a second listing of a part it already sells.
 
     ``"bundle"``: the price needs a whole PC (Yahav's ``-PC`` SKU twins).
-    ``"clearance"``: KSP/Ivory "מציאון ועודפים" outlet listings. None: plain.
+    ``"clearance"``: KSP/Ivory "מציאון ועודפים" / "מציאון - " outlet listings
+    (Ivory sells refurbished parts there). None: plain.
     """
     if is_conditional_offer(offer) or _PC_SKU_SUFFIX_RE.search(str(offer.get("vendor_sku") or "")):
         return "bundle"
@@ -7272,6 +7401,22 @@ def collapse_vendor_twins(offers: list[dict], category) -> None:
             if offer is not primary:
                 offer["alias_of"] = primary.get("listing_key")
                 offer["alias_kind"] = offer_decoration(offer) or "relisting"
+
+
+def twin_resolution(category, offers: list[dict]) -> dict:
+    """Close a folded pair whose sameness the shop itself states.
+
+    Every folded listing must be marked as an outlet or whole-PC copy, print
+    the kept listing's code, or be a CPU with its processor number and package.
+    """
+    kept = [offer for offer in offers if not offer.get("alias_of")]
+    if len(kept) != 1 or len(offers) < 2:
+        return {}
+    if all(offer is kept[0] or offer_decoration(offer)
+           or (_offer_code(offer) and _offer_code(offer) == _offer_code(kept[0]))
+           or _proven_same_part(str(category), [offer, kept[0]]) for offer in offers):
+        return _auto_resolution("folded_shop_copy", "shop_lists_one_part_twice")
+    return {}
 
 
 def find_cross_product_twin_cases(products: list[dict]) -> list[dict]:

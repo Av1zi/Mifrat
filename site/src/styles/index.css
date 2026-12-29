@@ -36,6 +36,7 @@
 @import "./views/compare.css" layer(views);
 @import "./views/page.css" layer(views);
 @import "./views/drops.css" layer(views);
+@import "./views/popular.css" layer(views);
 @import "./views/saved.css" layer(views);
 
 @import "./utilities.css" layer(utilities);

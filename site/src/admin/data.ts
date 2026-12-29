@@ -5,6 +5,7 @@
 
 import type { OpsChanges, OpsChecks, OpsStatus } from "../ops/types";
 import { CHECKS_SCHEMA, OPS_SCHEMA } from "../ops/types";
+import type { VisitorStats } from "../popular";
 
 export interface RunRow {
   vendor: string;
@@ -59,6 +60,15 @@ export async function loadRuns(): Promise<RunRow[] | null> {
   try {
     const { runs } = await getJson<{ runs: RunRow[] }>("/api/admin/runs");
     return Array.isArray(runs) ? runs : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadVisitors(): Promise<VisitorStats | null> {
+  try {
+    const stats = await getJson<VisitorStats>("/api/admin/visitors");
+    return Array.isArray(stats.days) && Array.isArray(stats.months) ? stats : null;
   } catch {
     return null;
   }

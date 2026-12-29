@@ -11,6 +11,7 @@ import {
   dropsHash,
   homeHash,
   parseRoute,
+  popularHash,
   privacyHash,
   savedHash,
   termsHash,
@@ -156,6 +157,7 @@ function headerMarkup(state: ShellState): Html {
           ${icon("chip", 16)}<span>${t(lang, "productsMenu")}</span><span class="nav-link__chev">${icon("chevron", 13)}</span>
         </button>
         ${navLink("drops", dropsHash(), icon("trend-down", 16), t(lang, "dropsNav"), route.view === "drops")}
+        ${navLink("popular", popularHash(), icon("chart", 16), t(lang, "popularNav"), route.view === "popular")}
         ${navLink("compare", "#/compare", icon("compare", 16), t(lang, "compareTitle"), route.view === "compare")}
         <span class="hdr-nav__status" data-updated hidden></span>
       </div>
@@ -179,6 +181,7 @@ function footerMarkup(lang: Lang): Html {
         <a href="${categoryHash("gpu")}">${categoryLabel("gpu", lang)}</a>
         <a href="${categoryHash("motherboard")}">${categoryLabel("motherboard", lang)}</a>
         <a href="${dropsHash()}">${t(lang, "dropsNav")}</a>
+        <a href="${popularHash()}">${t(lang, "popularNav")}</a>
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerBuildHead")}</h3>
@@ -202,6 +205,11 @@ function footerMarkup(lang: Lang): Html {
 /** Header + empty <main> + footer. Returns after wiring the header controls. */
 export function renderShell(app: HTMLElement, state: ShellState, handlers: ShellHandlers): void {
   app.innerHTML = html`<a class="skip-link" href="#main-content">${t(state.lang, "skipToContent")}</a>${headerMarkup(state)}<div data-vendor-notice>${kspNotice(state.lang)}</div><main id="main-content" tabindex="-1"></main>${footerMarkup(state.lang)}<aside class="compare-tray" id="compare-tray" aria-label="${t(state.lang, "compareTitle")}" hidden></aside>`.value;
+  // Keep the current hash route when moving keyboard focus to the content.
+  app.querySelector<HTMLAnchorElement>(".skip-link")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    app.querySelector<HTMLElement>("#main-content")?.focus();
+  });
   const noticeHost = app.querySelector("[data-vendor-notice]");
   void loadMeta().then((meta) => {
     if (noticeHost?.isConnected) noticeHost.innerHTML = html`${kspNotice(state.lang, meta)}${yahavNotice(state.lang, meta)}`.value;
@@ -244,6 +252,7 @@ export function syncNav(): void {
     build: route.view === "build",
     products: route.view === "categories" || route.view === "category" || route.view === "product",
     drops: route.view === "drops",
+    popular: route.view === "popular",
     compare: route.view === "compare",
     saved: route.view === "saved",
   };

@@ -1,6 +1,7 @@
 # Contributing to Mifrat
 
-Open an [issue](https://github.com/Av1zi/Mifrat/issues) in Hebrew or English.
+Open an [issue](https://github.com/Av1zi/Mifrat/issues) in Hebrew or English
+for ordinary bugs or suggestions.
 For a catalog problem, include the public product link, vendor, time, price mode
 and what you expected to see. For a proposed change, explain how someone can
 verify the result. Check for an existing issue before opening another.
@@ -8,6 +9,13 @@ verify the result. Check for an existing issue before opening another.
 Issues, pull requests and their attachments are public. Keep passwords, keys,
 private build links, admin screenshots and operational logs out of them.
 For a security concern, follow the [private reporting instructions](SECURITY.md).
+
+## Mark AI work with 🤖
+
+If AI found the problem or wrote any part of the report or fix, start the issue
+or pull request title with 🤖, for example `🤖 [Bug] Wrong price on a CPU` or
+`🤖 Fix the price filter`. AI work is welcome. Check it yourself before you
+submit it.
 
 ## Before editing
 
@@ -40,3 +48,12 @@ Never hand-merge generated JSON.
 
 In the pull request, list checks run, remaining risks and how to undo the
 change safely. Use synthetic examples or redacted public evidence.
+
+## Changes that need the owner's review
+
+A pull request from anyone but the owner that touches code, workflows,
+dependencies or catalog data gets a red **Owner review** status. This includes
+everything the home runner executes. It clears within about an hour after the
+owner approves the latest commit. New commits need a new approval. Automated
+pushes may only write generated data; anything else opens a security issue.
+The rules are in [`scripts/owner_review.py`](scripts/owner_review.py).

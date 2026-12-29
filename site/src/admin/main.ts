@@ -9,7 +9,7 @@ import "@fontsource/ibm-plex-sans-hebrew/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import { applyStoredTheme, setTheme } from "../state";
 import { html, mount, type Html } from "../ui/html";
-import { loadAlerts, loadChanges, loadChecks, loadRuns, loadStatus } from "./data";
+import { loadAlerts, loadChanges, loadChecks, loadRuns, loadStatus, loadVisitors } from "./data";
 import { ago } from "./format";
 import { renderQa } from "../views/qa";
 import {
@@ -20,6 +20,7 @@ import {
   newView,
   pricesView,
   tonightView,
+  visitorsView,
   type Data,
   type Filters,
 } from "./views";
@@ -33,6 +34,7 @@ const TABS = [
   { id: "catalog", label: "Catalog" },
   { id: "quality", label: "Quality" },
   { id: "log", label: "Alerts & runs" },
+  { id: "visitors", label: "Visitors" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 const FILTERED: ReadonlySet<Tab> = new Set(["new", "gone", "prices"]);
@@ -163,6 +165,7 @@ function body(tab: Tab, f: Filters, now: Date): Html {
         <div id="quality-root"></div>
       </section>`;
     case "log": return logView(data, now);
+    case "visitors": return visitorsView(data, now);
     default: return tonightView(data, now);
   }
 }
@@ -335,15 +338,16 @@ async function load(): Promise<void> {
   // Keep showing the current data while the new one loads.
   render();
   try {
-    const [status, changes, checks, runs, alerts] = await Promise.all([
+    const [status, changes, checks, runs, alerts, visitors] = await Promise.all([
       loadStatus(),
       loadChanges().catch(() => null),
       loadChecks(),
       loadRuns(),
       loadAlerts(),
+      loadVisitors(),
     ]);
     if (version !== loadVersion) return;
-    data = { status, changes, checks, runs, alerts };
+    data = { status, changes, checks, runs, alerts, visitors };
   } catch (err) {
     if (version !== loadVersion) return;
     const message = err instanceof Error ? err.message : String(err);

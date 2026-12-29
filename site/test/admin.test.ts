@@ -91,7 +91,15 @@ function data(extra: Partial<Data> = {}): Data {
       spec_counts: {},
     },
   };
-  return { status, changes: null, checks: null, runs: null, alerts: null, ...extra };
+  return {
+    status,
+    changes: null,
+    checks: null,
+    runs: null,
+    alerts: null,
+    visitors: null,
+    ...extra,
+  };
 }
 
 function changes(events: OpsEvent[] = [], absent: OpsAbsent[] = []): OpsChanges {

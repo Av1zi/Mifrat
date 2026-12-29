@@ -105,6 +105,15 @@ without creating a D1 record. API security covers same-origin JSON, body/id
 bounds, rate limiting, dedupe and daily/lifetime growth caps. Fixed short ids do not replace legacy
 long links or shorten product ids.
 
+## Site statistics
+
+`stats-worker.ts` keeps aggregate counts only. `POST /api/visit` adds one to the
+day, month and all-time totals in `ops_meta`; the browser decides whether it was
+already counted from the date in `mifrat:visit`, so no identifier is sent. The
+console's Visitors tab shows the totals. `GET /api/popular` ranks parts across
+shared builds created since `POPULAR_SINCE`. If either changes what it collects,
+update the privacy and cookie pages in both languages in the same change.
+
 To provision a new environment, from `site/` with the owner's Wrangler login:
 
 ```bash

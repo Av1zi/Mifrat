@@ -258,7 +258,6 @@ const STRINGS = {
     metaCompareDesc: "השוואה צד לצד של מפרט ומחירים בין רכיבי מחשב.",
     metaSavedDesc: "רכיבי המחשב ששמרתם, עם המחיר העדכני ביותר.",
     details: "פרטים",
-    homeHeroSub: "אותו רכיב, ארבע חנויות, מחירים שונים. אנחנו מראים לכם את הזול ביותר.",
     homeSearchPlaceholder: "חפשו מעבד, כרטיס מסך, לוח אם…",
     viewCards: "תצוגת כרטיסים",
     viewTable: "תצוגת טבלה",
@@ -441,6 +440,12 @@ const STRINGS = {
     megaCooling: "קירור מעבד",
     megaMoreHead: "עוד קטגוריות",
     megaClose: "סגירת תפריט המוצרים",
+    popularNav: "פופולריים",
+    popularTitle: "החלקים הפופולריים",
+    popularSub: "החלקים שמופיעים בהכי הרבה מפרטים ששותפו באתר",
+    popularEmpty: "עדיין אין מספיק מפרטים כדי לדרג.",
+    popularEmptyBody: "הדירוג מבוסס על מפרטים שנוצר להם קישור קצר לשיתוף, ויופיע כאן כשיהיו מספיק כאלה.",
+    popularNote: "הנתונים מתעדכנים בערך פעם בשעה וכוללים רק ספירה של חלקים, בלי מידע על מי שבנה את המפרט.",
     dropsNav: "ירידות מחיר",
     skipToContent: "דילוג לתוכן",
     homeCrumb: "דף הבית",
@@ -612,7 +617,6 @@ const STRINGS = {
     metaCompareDesc: "Side-by-side specs and prices for PC parts.",
     metaSavedDesc: "The PC parts you saved, with their latest prices.",
     details: "Details",
-    homeHeroSub: "Same part, four stores, different prices. We show you the cheapest.",
     homeSearchPlaceholder: "Search a CPU, graphics card, motherboard…",
     viewCards: "Card view",
     viewTable: "Table view",
@@ -795,6 +799,12 @@ const STRINGS = {
     megaCooling: "CPU cooling",
     megaMoreHead: "More categories",
     megaClose: "Close the products menu",
+    popularNav: "Popular parts",
+    popularTitle: "Popular parts",
+    popularSub: "The parts that appear in the most builds shared on the site",
+    popularEmpty: "Not enough builds to rank yet.",
+    popularEmptyBody: "The ranking uses builds that were given a short share link. It will show up here once there are enough of them.",
+    popularNote: "Updated about once an hour. Only parts are counted, with nothing about who made the build.",
     dropsNav: "Price drops",
     skipToContent: "Skip to content",
     homeCrumb: "Home",
@@ -1102,6 +1112,15 @@ export function updatedText(lang: Lang, iso: string): string | null {
   return lang === "he" ? `המחירים עודכנו ב-${date}` : `Prices updated ${date}`;
 }
 
+/** Home intro: names how many stores have prices now, so it follows pauses and returns. */
+export function homeHeroSub(lang: Lang, stores: number): string {
+  const he = ["", "", "שתי חנויות", "שלוש חנויות", "ארבע חנויות", "חמש חנויות", "שש חנויות"];
+  const en = ["", "", "two stores", "three stores", "four stores", "five stores", "six stores"];
+  return lang === "he"
+    ? `אותו רכיב, ${he[stores] || "חנויות שונות"}, מחירים שונים. אנחנו מראים לכם את הזול ביותר.`
+    : `Same part, ${en[stores] || "different stores"}, different prices. We show you the cheapest.`;
+}
+
 export function homeCatsSub(lang: Lang, cats: number, parts: string, vendors: number = ACTIVE_VENDORS.length): string {
   return lang === "he"
     ? `${cats} קטגוריות, ${parts} מוצרים מ-${vendors} חנויות`
@@ -1110,6 +1129,14 @@ export function homeCatsSub(lang: Lang, cats: number, parts: string, vendors: nu
 
 export function dropsCount(lang: Lang, n: number, days: number): string {
   return lang === "he" ? `${n} מוצרים ירדו במחיר ב-${days} הימים האחרונים` : `${n} parts dropped in price over the last ${days} days`;
+}
+
+export function popularBasis(lang: Lang, builds: number): string {
+  return lang === "he" ? `מבוסס על ${builds} מפרטים ששותפו` : `Based on ${builds} shared builds`;
+}
+
+export function popularShare(lang: Lang, percent: number, builds: number): string {
+  return lang === "he" ? `ב-${percent}% מהמפרטים (${builds})` : `In ${percent}% of builds (${builds})`;
 }
 
 export function savingText(lang: Lang, amount: string): string {

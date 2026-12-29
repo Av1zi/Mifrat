@@ -98,6 +98,20 @@ def _looks_like_junk(text: str) -> bool:
     return bool(_PROMO_TEXT.search(text))
 
 
+# The largest case on sale is under 1 m on every side; "D=4450" is a typo.
+_MAX_AXIS_MM = 1500
+NO_SERIES_CLAIM = "names no product line"
+SERIES_GENERIC = frozenset({"ssd", "hdd", "nas", "series", "iii", "ii", "i", "cache",
+                             "enterprise", "video", "sas", "sata", "pcie", "24", "7"})
+
+
+def storage_series_words(value: str) -> list[str]:
+    """Words of a drive's series name, without bus, cache and capacity."""
+    return [token for token in re.findall(r"[a-z0-9]+", value.casefold())
+            if token not in SERIES_GENERIC
+            and not re.fullmatch(r"\d+(gb|tb|mb|rpm|gbps|g)", token)]
+
+
 def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
     """Return a drop-reason for `value`, or None when it is acceptable."""
     if value is None:
@@ -191,6 +205,14 @@ def validate_fact(category: str | None, field: FieldSpec, value) -> str | None:
         # unit/parse error ("2 TB" extracted as 2).
         if value < 16:
             return f"storage capacity {value}GB is implausibly small"
+    if field.name == "series" and category == "storage" and isinstance(value, str):
+        # Fragments of a cleaned title ("III 512MB", "HDD 400GB", "III
+        # 5400RPM") name a bus, a cache or a capacity, never a product line.
+        if not storage_series_words(value):
+            return f"storage series {value!r} {NO_SERIES_CLAIM}"
+    if field.name == "dimensions_mm" and isinstance(value, str):
+        if any(float(number) > _MAX_AXIS_MM for number in re.findall(r"\d+(?:\.\d+)?", value)):
+            return f"dimensions {value!r} exceed any part on sale"
     if field.name == "ethernet" and isinstance(value, str):
         if _NOT_ETHERNET.search(value):
             return "ethernet value carries Bluetooth, so it is a wireless row"

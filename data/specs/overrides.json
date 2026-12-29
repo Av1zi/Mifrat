@@ -166,6 +166,61 @@
     ],
     "model:storage:m461-spatium-1000gb-pciexpress40": [
       "1pc:222535"
+    ],
+    "model:gpu:9070-mercury-oc-rx-xt-16gb": [
+      "ivory:175537",
+      "tms:RX-97TRGBBB9"
+    ],
+    "model:motherboard:aorus-elite-ice-wifi7-z890": [
+      "1pc:172013",
+      "tms:GZ890AORUSELITEWF7ICE"
+    ],
+    "model:gpu:8gd-gv-n506twf2max-oc-8gb": [
+      "1pc:222805"
+    ],
+    "model:motherboard:f-mb-x14sae": [
+      "tms:X14SAE-F-B"
+    ],
+    "model:motherboard:h14ssl-mb-nt": [
+      "tms:H14SSL-NT-B"
+    ],
+    "model:motherboard:ax-b650-eagle-atx": [
+      "1pc:162812",
+      "ivory:157270",
+      "tms:GB650EAGLEAX"
+    ],
+    "model:case:cx700-elite-rgb-white": [
+      "ivory:180956",
+      "tms:CX700RGBELITE-W"
+    ],
+    "model:psu:550-h3-550w-no-black": [
+      "ivory:71780"
+    ],
+    "model:cpu:14700": [
+      "ivory:85539"
+    ],
+    "model:cpu:14700f": [
+      "ivory:85533"
+    ],
+    "model:cpu:12400-tray": [
+      "1pc:109018"
+    ],
+    "model:cpu:265kf": [
+      "1pc:189658"
+    ],
+    "model:cpu:265kf-tray": [
+      "1pc:171978",
+      "tms:C265KFT"
+    ],
+    "model:cpu:10100-tray": [
+      "1pc:83667"
+    ],
+    "model:cpu:11400-tray": [
+      "tms:C11400T"
+    ],
+    "model:cpu:285": [
+      "1pc:197601",
+      "tms:C285B"
     ]
   },
   "products": {
@@ -1147,6 +1202,63 @@
     },
     "model:storage:m461-spatium-1000gb-pciexpress40": {
       "form_factor": "M.2-2280"
+    },
+    "model:gpu:9070-mercury-oc-rx-xt-16gb": {
+      "recommended_psu_w": 850
+    },
+    "model:motherboard:aorus-elite-ice-wifi7-z890": {
+      "form_factor": "ATX"
+    },
+    "model:gpu:8gd-gv-n506twf2max-oc-8gb": {
+      "chipset": "GeForce RTX 5060 Ti"
+    },
+    "model:motherboard:f-mb-x14sae": {
+      "socket": "LGA1851",
+      "chipset": "W880",
+      "form_factor": "ATX"
+    },
+    "model:motherboard:h14ssl-mb-nt": {
+      "chipset": "SoC",
+      "form_factor": "ATX",
+      "memory_type": "DDR5",
+      "socket": "SP5"
+    },
+    "model:motherboard:ax-b650-eagle-atx": {
+      "memory_max_gb": 256
+    },
+    "model:case:cx700-elite-rgb-white": {
+      "lighting": "RGB"
+    },
+    "model:psu:550-h3-550w-no-black": {
+      "eps8_connectors": 1
+    },
+    "model:cpu:14700": {
+      "max_memory_gb": 192,
+      "thread_count": 28
+    },
+    "model:cpu:14700f": {
+      "max_memory_gb": 192,
+      "thread_count": 28
+    },
+    "model:cpu:12400-tray": {
+      "max_memory_gb": 128,
+      "thread_count": 12
+    },
+    "model:cpu:265kf": {
+      "max_memory_gb": 256
+    },
+    "model:cpu:265kf-tray": {
+      "max_memory_gb": 256
+    },
+    "model:cpu:10100-tray": {
+      "max_memory_gb": 128,
+      "thread_count": 8
+    },
+    "model:cpu:11400-tray": {
+      "max_memory_gb": 128
+    },
+    "model:cpu:285": {
+      "max_memory_gb": 256
     }
   },
   "field_evidence": {
@@ -1226,12 +1338,12 @@
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
       "wireless": {
-        "source": "https://gigabyte.com/Motherboard/B850-GAMING-WIFI6E/sp",
-        "variant": "Gigabyte B850 GAMING WIFI6E family, EAN 4711377365345",
+        "source": "https://storage-asset.msi.com/datasheet/mb/global/B850M-GAMING-PLUS-WIFI6E.pdf",
+        "variant": "MSI B850M GAMING PLUS WIFI6E, EAN 4711377365345",
         "label": "wireless module",
         "unit": "text",
-        "conditions": "Gigabyte official specifications checked 2026-12-27. Wireless module supports 2.4/5/6 GHz (6 GHz = Wi-Fi 6E).",
-        "reason": "QA kept Wi-Fi 6 vs rival Wi-Fi 6E. The official wireless module supports the 6 GHz band, i.e. Wi-Fi 6E."
+        "conditions": "MSI official datasheet checked 2026-12-30: Wi-Fi 6E Solution, Bluetooth 5.3.",
+        "reason": "The earlier citation was a Gigabyte ATX board. The MSI datasheet for this board states Wi-Fi 6E."
       }
     },
     "model:cooler_air:d15-g2-nh-170mm-140mm-brown": {
@@ -1246,12 +1358,12 @@
     },
     "model:cooler_air:77-l12sx77-nh-77mm-120mm": {
       "height_mm": {
-        "source": "https://noctua.at/en/products/nh-l12sx77/specification",
+        "source": "https://www.noctua.at/en/products/nh-l12sx77/features",
         "variant": "Noctua NH-L12Sx77, part NH-L12SX77",
         "label": "height",
         "unit": "mm",
-        "conditions": "Noctua official specifications checked 2026-12-27. Spec table: Height without fan(s) 77 mm, with fan(s) 93 mm (fan-on-top alternative); product is specified at 77 mm total height in default fan-under configuration.",
-        "reason": "QA kept 90 (retailer figure) vs rival 77. 77 mm is Noctua's specified total height for NH-L12SX77."
+        "conditions": "Noctua official features page checked 2026-12-30: 77mm total height with the pre-installed fan underneath the fin stack.",
+        "reason": "QA kept 90 (retailer figure) vs rival 77. Noctua states 77 mm total height in the default configuration."
       }
     },
     "model:cooler_air:17-1700-1851-co-77mm-black": {
@@ -1294,22 +1406,22 @@
         "reason": "QA kept the part number CP-9020279-EU as model vs rival 'CX Series'. Official model is CX750."
       },
       "part_numbers": {
-        "source": "https://www.corsair.com/eu/en/p/psu/cp-9020279-eu/cx-series-cx750-750-watt-80-plus-bronze-atx-power-supply-eu-cp-9020279-eu",
+        "source": "https://greatecno.com/gb/power-supplies/472210-food-source-corsair-cx-series-cx750-750w-80-bronze-cp-9020279-eu-0840006671015.html",
         "variant": "Corsair CX750 (EU), SKU CP-9020279-EU, UPC 840006671015",
         "label": "part number / UPC",
         "unit": "text",
-        "conditions": "Corsair official SKU page checked 2026-12-27; UPC 840006671015 recorded for Model Number CP-9020279-EU in distributor product data (Amazon/LDLC listings for the same SKU).",
-        "reason": "Both identifiers denote the same unit; catalog keeps manufacturer part number and UPC together (sibling convention)."
+        "conditions": "Two independent retailers list barcode 0840006671015 for CP-9020279-EU, checked 2026-12-30. Corsair confirms the part number but does not print the barcode.",
+        "reason": "Both identifiers denote the same CX750 EU unit."
       }
     },
     "model:storage:990-evo-4000gb-pcie4-m22280": {
       "interface": {
-        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/samsung_nvme_ssd_990_evo_datasheet_rev.1.1.pdf",
-        "variant": "Samsung 990 EVO 4TB, MZ-V9S4T0BW",
+        "source": "https://www.samsung.com/uk/business/memory-storage/nvme-ssd/990-evo-plus-4tb-nvme-pcie-gen-4-mz-v9s4t0bw/",
+        "variant": "Samsung 990 EVO Plus 4TB, MZ-V9S4T0BW",
         "label": "interface",
         "unit": "text",
-        "conditions": "Samsung official datasheet checked 2026-12-27: Interface PCIe 4.0 x4 / 5.0 x2 NVMe 2.0 (dual-mode).",
-        "reason": "Rival 'PCIe 4.0' names the same dual-mode interface partially. Same pin form as the 1TB/2TB MZ-V9S* siblings already in overrides."
+        "conditions": "Samsung official product page checked 2026-12-30: PCIe 4.0 x4 / 5.0 x2 NVMe 2.0 (dual-mode).",
+        "reason": "Rival 'PCIe 4.0' names the same dual-mode interface partially. The earlier citation was the 990 EVO sheet, which has no 4TB model."
       }
     },
     "model:cpu:285k-tray": {
@@ -1344,29 +1456,29 @@
     },
     "model:gpu:5070-geforce-ichill-rtx-x3-16gb": {
       "model": {
-        "source": "https://www.inno3d.com/graphics-card?class=GeForce+RTX+5070+Ti",
+        "source": "https://inno3d.com/product/inno3d-geforce-rtx-5070-ti-ichill-x3",
         "variant": "INNO3D GeForce RTX 5070 Ti iCHILL X3 16GB, part C507T3-16D7X-176069R",
         "label": "gpu model",
         "unit": "text",
-        "conditions": "Inno3D official listing checked 2026-12-27 for exact part C507T3-16D7X-176069R.",
+        "conditions": "Inno3D official product page checked 2026-12-30: INNO3D GeForce RTX 5070 Ti iCHILL X3, C507T3-16D7X-176069R, 16GB.",
         "reason": "Exact part is listed as RTX 5070 Ti iCHILL X3, so the model string must include Ti. (Same correction as draft #91.)"
       },
       "chipset": {
-        "source": "https://www.inno3d.com/graphics-card?class=GeForce+RTX+5070+Ti",
+        "source": "https://inno3d.com/product/inno3d-geforce-rtx-5070-ti-ichill-x3",
         "variant": "INNO3D GeForce RTX 5070 Ti iCHILL X3 16GB, part C507T3-16D7X-176069R",
         "label": "gpu chipset",
         "unit": "text",
-        "conditions": "Inno3D official listing checked 2026-12-27 for exact part C507T3-16D7X-176069R.",
+        "conditions": "Inno3D official product page checked 2026-12-30: INNO3D GeForce RTX 5070 Ti iCHILL X3, C507T3-16D7X-176069R, 16GB.",
         "reason": "Exact part is listed under GeForce RTX 5070 Ti, so chipset must be GeForce RTX 5070 Ti. (Same correction as draft #91.)"
       }
     },
     "model:case:cx700-white": {
       "part_numbers": {
-        "source": "https://www.antec.com/documents/product/case-CX700_ARGB_Flyer_EN_240523.pdf",
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
         "variant": "Antec CX700 ARGB White, UPC 0-761345-10132-5",
         "label": "part number",
         "unit": "text",
-        "conditions": "Antec official flyer checked 2026-12-27: single CX700 ARGB White SKU (UPC 0-761345-10132-5). TMS form CX700ARGB-W and Ivory form CX700-ARGB-WHITE denote it.",
+        "conditions": "Antec official page checked 2026-12-30: one CX700 ARGB White SKU (UPC 0-761345-10132-5).",
         "reason": "Both code forms denote the one official white SKU; catalog keeps both forms."
       }
     },
@@ -1382,11 +1494,11 @@
     },
     "model:motherboard:b850m-gaming-wifi6e-x-microatx": {
       "form_factor": {
-        "source": "https://www.gigabyte.com/us/Motherboard/B850M-GAMING-X-WIFI6E-rev-11",
-        "variant": "Gigabyte B850M GAMING X WIFI6E",
+        "source": "https://www.gigabyte.com/Motherboard/B850M-GAMING-X-WIFI6E-rev-10/sp",
+        "variant": "Gigabyte B850M GAMING X WIFI6E (Rev. 1.0)",
         "label": "form factor",
         "unit": "text",
-        "conditions": "Gigabyte official product page checked 2026-12-27: addressed as B850M (microATX) GAMING X WIFI6E.",
+        "conditions": "Gigabyte official specifications checked 2026-12-30: Micro ATX Form Factor; 24.4cm x 24.4cm.",
         "reason": "Catalog rival said ATX. The B850M board is Micro-ATX."
       }
     },
@@ -1402,12 +1514,12 @@
     },
     "model:motherboard:aorus-elite-ice-wifi7-x870": {
       "form_factor": {
-        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-WIFI7-ICE-rev-12/sp",
-        "variant": "Gigabyte X870E AORUS ELITE WIFI7 ICE (Rev. 1.2)",
+        "source": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-ICE-rev-12/sp",
+        "variant": "Gigabyte X870 AORUS ELITE WIFI7 ICE (Rev. 1.2)",
         "label": "form factor",
         "unit": "text",
-        "conditions": "Gigabyte official specifications checked 2026-12-27: ATX Form Factor; 30.5cm x 24.4cm.",
-        "reason": "Core gap: form_factor missing. Official ATX."
+        "conditions": "Gigabyte official specifications checked 2026-12-30: AMD X870; ATX Form Factor; 30.5cm x 24.4cm.",
+        "reason": "Core gap: form_factor missing. The earlier citation was the X870E board; the X870 page also states ATX."
       }
     },
     "model:psu:a1000gl-mag-pcie5-white": {
@@ -1422,21 +1534,21 @@
     },
     "model:storage:4tb-purple-4000gb": {
       "form_factor": {
-        "source": "https://support-en.wd.com/app/products/product-detailweb/p/291",
+        "source": "https://documents.westerndigital.com/content/dam/doc-library/en_us/assets/public/western-digital/product/internal-drives/wd-purple-hdd/data-sheet-wd-purple-hdd.pdf",
         "variant": "WD Purple 4TB SATA HDD",
         "label": "form factor",
         "unit": "text",
-        "conditions": "WD official support page checked 2026-12-27: 'Internal Desktop (3.5\")' WD Purple.",
+        "conditions": "Western Digital data sheet checked 2026-12-30: 3.5-inch for every WD Purple model, 4TB included.",
         "reason": "Core gap: form_factor missing. WD Purple desktop drives are 3.5 inch."
       }
     },
     "model:storage:8tb-pro-purple-smart-video-wd-8000gb": {
       "form_factor": {
-        "source": "https://support-en.wd.com/app/products/product-detailweb/p/2294",
+        "source": "https://www.westerndigital.com/products/internal-drives/wd-purple-pro-sata-hdd?sku=WD8003PURP",
         "variant": "WD Purple Pro 8TB SATA HDD",
         "label": "form factor",
         "unit": "text",
-        "conditions": "WD official support page checked 2026-12-27: 'Internal Desktop (3.5\")' WD Purple Pro.",
+        "conditions": "Western Digital official product page checked 2026-12-30: 8TB WD Purple Pro, Form Factor 3.5-Inch.",
         "reason": "Core gap: form_factor missing. WD Purple Pro desktop drives are 3.5 inch."
       }
     },
@@ -1468,6 +1580,238 @@
         "unit": "text",
         "conditions": "MSI official product page checked 2026-12-27: SPATIUM M461 PCIe 4.0 NVMe M.2 (2280).",
         "reason": "Core gap: form_factor missing. M461 is an M.2 2280 drive."
+      }
+    },
+    "model:gpu:9070-mercury-oc-rx-xt-16gb": {
+      "recommended_psu_w": {
+        "source": "https://xfxforce.com/shop/xfx-mercury-amd-radeon-rx-9070xt-oc-gaming-edition-with-rgb",
+        "variant": "XFX Mercury RX 9070 XT OC, RX-97TRGBBB9",
+        "label": "minimum power supply requirement",
+        "unit": "W",
+        "conditions": "XFX official product page checked 2026-12-30: 850 watt.",
+        "reason": "Shops state 800 and 850. XFX states 850 W for this exact model."
+      }
+    },
+    "model:motherboard:aorus-elite-ice-wifi7-z890": {
+      "form_factor": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7-ICE/sp",
+        "variant": "Gigabyte Z890 AORUS ELITE WIFI7 ICE",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-30: ATX Form Factor; 30.5cm x 24.4cm.",
+        "reason": "Core gap: form_factor missing."
+      }
+    },
+    "model:gpu:8gd-gv-n506twf2max-oc-8gb": {
+      "chipset": {
+        "source": "https://www.gigabyte.com/Graphics-Card/GV-N506TWF2MAX-OC-8GD/sp",
+        "variant": "Gigabyte GV-N506TWF2MAX OC-8GD",
+        "label": "graphics processing",
+        "unit": "text",
+        "conditions": "Gigabyte official specifications checked 2026-12-30: GeForce RTX 5060 Ti, 8 GB GDDR7.",
+        "reason": "Core gap: chipset missing."
+      }
+    },
+    "model:motherboard:f-mb-x14sae": {
+      "socket": {
+        "source": "https://www.supermicro.com/support/manuals/product/motherboard/x14sae/Content/introduction/quick-reference/motherboard-features-x14sae-all.htm",
+        "variant": "Supermicro X14SAE-F",
+        "label": "socket",
+        "unit": "text",
+        "conditions": "Supermicro official motherboard features checked 2026-12-30: LGA 1851 socket, Intel PCH W880, ATX 12 x 9.6 in, DDR5 UDIMM/CUDIMM.",
+        "reason": "Core gap: socket missing."
+      },
+      "chipset": {
+        "source": "https://www.supermicro.com/support/manuals/product/motherboard/x14sae/Content/introduction/quick-reference/motherboard-features-x14sae-all.htm",
+        "variant": "Supermicro X14SAE-F",
+        "label": "chipset",
+        "unit": "text",
+        "conditions": "Supermicro official motherboard features checked 2026-12-30: LGA 1851 socket, Intel PCH W880, ATX 12 x 9.6 in, DDR5 UDIMM/CUDIMM.",
+        "reason": "Core gap: chipset missing."
+      },
+      "form_factor": {
+        "source": "https://www.supermicro.com/support/manuals/product/motherboard/x14sae/Content/introduction/quick-reference/motherboard-features-x14sae-all.htm",
+        "variant": "Supermicro X14SAE-F",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Supermicro official motherboard features checked 2026-12-30: LGA 1851 socket, Intel PCH W880, ATX 12 x 9.6 in, DDR5 UDIMM/CUDIMM.",
+        "reason": "Core gap: form_factor missing."
+      }
+    },
+    "model:motherboard:h14ssl-mb-nt": {
+      "chipset": {
+        "source": "https://www.supermicro.com/en/products/motherboard/h14ssl-nt",
+        "variant": "Supermicro H14SSL-NT",
+        "label": "chipset",
+        "unit": "text",
+        "conditions": "Supermicro official product page checked 2026-12-30: System on Chip, ATX 12 x 10.1 in, DDR5 RDIMM.",
+        "reason": "Core gap: chipset missing."
+      },
+      "form_factor": {
+        "source": "https://www.supermicro.com/en/products/motherboard/h14ssl-nt",
+        "variant": "Supermicro H14SSL-NT",
+        "label": "form factor",
+        "unit": "text",
+        "conditions": "Supermicro official product page checked 2026-12-30: System on Chip, ATX 12 x 10.1 in, DDR5 RDIMM.",
+        "reason": "Core gap: form_factor missing."
+      },
+      "memory_type": {
+        "source": "https://www.supermicro.com/en/products/motherboard/h14ssl-nt",
+        "variant": "Supermicro H14SSL-NT",
+        "label": "memory type",
+        "unit": "text",
+        "conditions": "Supermicro official product page checked 2026-12-30: System on Chip, ATX 12 x 10.1 in, DDR5 RDIMM.",
+        "reason": "Core gap: memory_type missing."
+      },
+      "socket": {
+        "source": "https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9355.html",
+        "variant": "Supermicro H14SSL-NT with AMD EPYC 9005/9004",
+        "label": "CPU platform",
+        "unit": "text",
+        "conditions": "AMD official EPYC 9005 page checked 2026-12-30: Platform SP5. Supermicro lists the board for EPYC 9005/9004 without naming the socket.",
+        "reason": "Core gap: socket missing. The supported processors use SP5 only."
+      }
+    },
+    "model:motherboard:ax-b650-eagle-atx": {
+      "memory_max_gb": {
+        "source": "https://gigabyte.com/Motherboard/B650-EAGLE-AX-rev-10-11/sp",
+        "variant": "Gigabyte B650 EAGLE AX (Rev. 1.0/1.1)",
+        "label": "maximum memory capacity",
+        "unit": "GB",
+        "conditions": "Gigabyte official specifications checked 2026-12-30: up to 256 GB (64 GB single DIMM).",
+        "reason": "Reference said 192. Gigabyte states 256 GB."
+      }
+    },
+    "model:case:cx700-elite-rgb-white": {
+      "lighting": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "variant": "Antec CX700 RGB ELITE WHITE, UPC 0-761345-10044-1",
+        "label": "included fans lighting",
+        "unit": "text",
+        "conditions": "Antec official page checked 2026-12-30: fixed mode RGB fans.",
+        "reason": "Only the CX700 ARGB models have ARGB fans."
+      }
+    },
+    "model:psu:550-h3-550w-no-black": {
+      "eps8_connectors": {
+        "source": "https://katalog.atcomp.cz/katalog/1930704007/HYPER_80_PRO_Bulk_Version_EDM_2020-07-21.pdf",
+        "variant": "FSP HYPER 80+ PRO H3-550",
+        "label": "CPU 4+4 pin connectors",
+        "unit": "connectors",
+        "conditions": "FSP brochure hosted by a distributor, checked 2026-12-30: H3-550 has 1, H3-650 has 2.",
+        "reason": "The shop lists 4+4-pin and 8-pin plugs for both sizes; FSP gives one CPU connector for the 550 W unit."
+      }
+    },
+    "model:cpu:14700": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html",
+        "variant": "Intel Core i7-14700",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 192.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      },
+      "thread_count": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/236781/intel-core-i7-processor-14700-33m-cache-up-to-5-40-ghz/specifications.html",
+        "variant": "Intel Core i7-14700",
+        "label": "Total Threads",
+        "unit": "threads",
+        "conditions": "Intel official specifications checked 2026-12-30: Total Threads 28.",
+        "reason": "thread_count was missing; no shop states it."
+      }
+    },
+    "model:cpu:14700f": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
+        "variant": "Intel Core i7-14700F",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 192.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      },
+      "thread_count": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/236854/intel-core-i7-processor-14700f-33m-cache-up-to-5-40-ghz/specifications.html",
+        "variant": "Intel Core i7-14700F",
+        "label": "Total Threads",
+        "unit": "threads",
+        "conditions": "Intel official specifications checked 2026-12-30: Total Threads 28.",
+        "reason": "thread_count was missing; no shop states it."
+      }
+    },
+    "model:cpu:12400-tray": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+        "variant": "Intel Core i5-12400",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 128.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      },
+      "thread_count": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+        "variant": "Intel Core i5-12400",
+        "label": "Total Threads",
+        "unit": "threads",
+        "conditions": "Intel official specifications checked 2026-12-30: Total Threads 12.",
+        "reason": "thread_count was missing; no shop states it."
+      }
+    },
+    "model:cpu:265kf": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
+        "variant": "Intel Core Ultra 7 265KF",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 256.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      }
+    },
+    "model:cpu:265kf-tray": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/241062/intel-core-ultra-7-processor-265kf-30m-cache-up-to-5-50-ghz/specifications.html",
+        "variant": "Intel Core Ultra 7 265KF",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 256.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      }
+    },
+    "model:cpu:10100-tray": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+        "variant": "Intel Core i3-10100",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 128.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      },
+      "thread_count": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/199283/intel-core-i310100-processor-6m-cache-up-to-4-30-ghz/specifications.html",
+        "variant": "Intel Core i3-10100",
+        "label": "Total Threads",
+        "unit": "threads",
+        "conditions": "Intel official specifications checked 2026-12-30: Total Threads 8.",
+        "reason": "thread_count was missing; no shop states it."
+      }
+    },
+    "model:cpu:11400-tray": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/212270/intel-core-i511400-processor-12m-cache-up-to-4-40-ghz/specifications.html",
+        "variant": "Intel Core i5-11400",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 128.",
+        "reason": "max_memory_gb was missing; no shop states it."
+      }
+    },
+    "model:cpu:285": {
+      "max_memory_gb": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/241061/intel-core-ultra-9-processor-285-36m-cache-up-to-5-60-ghz/specifications.html",
+        "variant": "Intel Core Ultra 9 285",
+        "label": "Max Memory Size",
+        "unit": "GB",
+        "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 256.",
+        "reason": "max_memory_gb was missing; no shop states it."
       }
     }
   }
