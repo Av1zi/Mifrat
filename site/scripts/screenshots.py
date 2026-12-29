@@ -81,6 +81,7 @@ ROUTES = {
     "saved-empty": ("#/saved", None),
     "builder-empty": ("#/build", None),
     "builder-full": ("#/build", BUILD),
+    "popular": ("#/popular", None),
     "privacy": ("#/privacy", None),
     "terms": ("#/terms", None),
     "cookies": ("#/cookies", None),

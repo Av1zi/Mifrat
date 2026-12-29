@@ -6,7 +6,7 @@
  *
  * Storage: the existing `mifrat-lists` D1 database (binding LISTS_DB), tables `ops_alerts` (one row per open/closed finding key),
  * `ops_runs` (Nano run reports) and `ops_meta` (daily-report date, abuse
- * window). See migrations/0002_ops.sql. All writes are bounded: one upsert
+ * window, visitor counts from stats-worker.ts). See migrations/0002_ops.sql. All writes are bounded: one upsert
  * per changed finding per cron tick, one row per Nano run (pruned at 60
  * days), never per visitor request.
  *
@@ -19,6 +19,7 @@
  */
 
 import { rateLimitKey, readBodyCapped } from "./shared";
+import { visitorStats } from "./stats-worker";
 import { dailyReport, type PushMessage } from "./src/ops/report";
 import { evaluate, israelParts, runFinding, type Finding, type LiveFacts, type NanoRun, type PipelineRun } from "./src/ops/rules";
 import type { OpsChecks, OpsStatus } from "./src/ops/types";
@@ -611,6 +612,7 @@ export async function handleAdmin(path: string, request: Request, env: OpsEnv, f
     ).all();
     return json({ runs: results });
   }
+  if (path === "/api/admin/visitors") return json(await visitorStats(env.LISTS_DB));
   if (path === "/api/admin/alerts") {
     const { results } = await env.LISTS_DB.prepare(
       "SELECT key, severity, title, detail, opened_at, last_push, closed_at FROM ops_alerts " +

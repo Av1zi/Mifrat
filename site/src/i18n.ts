@@ -440,6 +440,12 @@ const STRINGS = {
     megaCooling: "קירור מעבד",
     megaMoreHead: "עוד קטגוריות",
     megaClose: "סגירת תפריט המוצרים",
+    popularNav: "פופולריים",
+    popularTitle: "החלקים הפופולריים",
+    popularSub: "החלקים שמופיעים בהכי הרבה מפרטים ששותפו באתר",
+    popularEmpty: "עדיין אין מספיק מפרטים כדי לדרג.",
+    popularEmptyBody: "הדירוג מבוסס על מפרטים שנוצר להם קישור קצר לשיתוף, ויופיע כאן כשיהיו מספיק כאלה.",
+    popularNote: "הנתונים מתעדכנים בערך פעם בשעה וכוללים רק ספירה של חלקים, בלי מידע על מי שבנה את המפרט.",
     dropsNav: "ירידות מחיר",
     skipToContent: "דילוג לתוכן",
     homeCrumb: "דף הבית",
@@ -793,6 +799,12 @@ const STRINGS = {
     megaCooling: "CPU cooling",
     megaMoreHead: "More categories",
     megaClose: "Close the products menu",
+    popularNav: "Popular parts",
+    popularTitle: "Popular parts",
+    popularSub: "The parts that appear in the most builds shared on the site",
+    popularEmpty: "Not enough builds to rank yet.",
+    popularEmptyBody: "The ranking uses builds that were given a short share link. It will show up here once there are enough of them.",
+    popularNote: "Updated about once an hour. Only parts are counted, with nothing about who made the build.",
     dropsNav: "Price drops",
     skipToContent: "Skip to content",
     homeCrumb: "Home",
@@ -1117,6 +1129,14 @@ export function homeCatsSub(lang: Lang, cats: number, parts: string, vendors: nu
 
 export function dropsCount(lang: Lang, n: number, days: number): string {
   return lang === "he" ? `${n} מוצרים ירדו במחיר ב-${days} הימים האחרונים` : `${n} parts dropped in price over the last ${days} days`;
+}
+
+export function popularBasis(lang: Lang, builds: number): string {
+  return lang === "he" ? `מבוסס על ${builds} מפרטים ששותפו` : `Based on ${builds} shared builds`;
+}
+
+export function popularShare(lang: Lang, percent: number, builds: number): string {
+  return lang === "he" ? `ב-${percent}% מהמפרטים (${builds})` : `In ${percent}% of builds (${builds})`;
 }
 
 export function savingText(lang: Lang, amount: string): string {
