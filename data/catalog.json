@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T23:29:42.757105+00:00",
+  "generated_at": "2026-12-29T23:46:44.534218+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1299957,7 +1299957,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "a17bba7bb67c7eb6d1ceda456aef1f9fa4dc19d7",
+  "source_revision": "a623d9c609fe9c9e6414775eb6bd86ece394b8b0",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1317758,7 +1317758,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-29T23:14:50.204599+00:00",
+      "previous_generated_at": "2026-12-29T23:29:42.757105+00:00",
       "families": [
         {
           "category": "aio",
@@ -1318021,26 +1318021,6 @@
           }
         },
         {
-          "category": "memory",
-          "field": "color",
-          "applicable": 357,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.8
-          }
-        },
-        {
           "category": "motherboard",
           "field": "color",
           "applicable": 510,
@@ -1318167,15 +1318147,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.46,
-            "new": 4.46,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.46,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1318187,15 +1318167,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.46,
-            "new": 4.46,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.46,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1318203,7 +1318183,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 1,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
