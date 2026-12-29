@@ -1,0 +1,42 @@
+name: owner-review
+# Red flag for sensitive changes the owner did not make: pull requests get an
+# `Owner review` status, unexpected pushes to main get an issue and a failed
+# run. Rules and limits: scripts/owner_review.py. Every trigger here runs the
+# copy on main, so a pull request cannot edit its own check. (GitHub blocks
+# pull_request_target by default, and check_workflows.py refuses it.)
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [site-checks]
+    types: [requested, completed]
+  schedule:
+    - cron: '17 * * * *'  # approvals, fork PRs awaiting a run, bot pushes
+  workflow_dispatch: {}
+
+concurrency:
+  group: owner-review
+  cancel-in-progress: false
+
+jobs:
+  flag:
+    name: flag sensitive changes
+    if: ${{ github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+          filter: blob:none
+          persist-credentials: false
+      - name: Check open pull requests and recent pushes to main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.owner_review
