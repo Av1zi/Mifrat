@@ -120,6 +120,17 @@ def main() -> int:
                                 expected_lang = "en" if lang == "he" else "he"
                                 page.wait_for_function("lang => document.documentElement.lang === lang", arg=expected_lang)
                                 assert page.locator(f'[data-dropdown="lang"] [data-value="{expected_lang}"]').get_attribute("aria-selected") == "true"
+                                if route == "#/c/cpu":
+                                    page.keyboard.press("Tab")
+                                    assert page.evaluate(
+                                        "document.activeElement === document.querySelector('a.skip-link[href=\"#main-content\"]')"
+                                    ), "first Tab does not focus the skip link"
+                                    before_url = page.url
+                                    page.keyboard.press("Enter")
+                                    assert page.url == before_url, f"skip link changed URL from {before_url} to {page.url}"
+                                    assert page.evaluate(
+                                        "document.activeElement === document.getElementById('main-content')"
+                                    ), "skip link did not focus main"
                                 assert not errors, f"page errors: {errors}"
                             except Exception as error:
                                 problems.append(f"{tag}: {str(error).splitlines()[0]}")
