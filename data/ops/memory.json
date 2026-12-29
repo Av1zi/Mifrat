@@ -3755,7 +3755,7 @@
 "ivory:180968":"model:case:5-flux-white",
 "ivory:181181":"model:memory:6000j3636f16gx2-f5-w-32gb-x2-6000mhz-cl36-white",
 "ivory:181223":"model:case:m10-tl-vision-black-2",
-"ivory:181343":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
+"ivory:181343":"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-xt-16gb",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
 "ivory:22070":"model:storage:a400-256gb-sata-25",
 "ivory:22993":"mpn:storage:wd10purz",
@@ -21303,6 +21303,10 @@
 "XFX Mercury Radeon RX 9070 XT 16GB (RX-97TMARGW9)",
 "gpu"
 ],
+"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-xt-16gb":[
+"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3B9)",
+"gpu"
+],
 "model:gpu:9070-amd-mortis-nitro-oc-radeon-rx-valor-xt-16gb":[
 "Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-12-20G)",
 "gpu"
@@ -21333,10 +21337,6 @@
 ],
 "model:gpu:9070-evo-gddr6-oc-prime-rx-16gb":[
 "ASUS Prime Radeon RX 9070 16GB",
-"gpu"
-],
-"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb":[
-"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3B9)",
 "gpu"
 ],
 "model:gpu:9070-gaming-gre-oc-pulse-radeon-rx-12gb":[
