@@ -12052,84 +12052,6 @@
       }
     },
     {
-      "case_id": "spec_conflict|model:storage:0-5-9100-pro-8000gb-pciecard-m22280|interface",
-      "values": {
-        "kept": "m.2pcie5.0x4",
-        "dropped": "pci-ecard",
-        "detail": null,
-        "rule": null
-      },
-      "category": "storage",
-      "metric": "interface",
-      "listing_keys": [
-        "1pc:208896",
-        "tms:MZ-VAP8T0CW"
-      ],
-      "reviewed_scope": [
-        {
-          "value": "pci-ecard",
-          "tier": "vendor",
-          "rank": 1,
-          "source": "matching:computed",
-          "evidence": {
-            "match_method": "projection",
-            "inputs": [
-              {
-                "value": "PCI-E Card",
-                "tier": "vendor",
-                "rank": 1,
-                "source": "vendor:detail",
-                "listing_key": "1pc:208896"
-              }
-            ]
-          }
-        },
-        {
-          "value": "m.2pcie",
-          "tier": "vendor",
-          "rank": 1,
-          "source": "vendor:detail",
-          "listing_key": "1pc:208896"
-        },
-        {
-          "value": "pci-ecard",
-          "tier": "vendor",
-          "rank": 1,
-          "source": "vendor:detail",
-          "listing_key": "1pc:208896"
-        },
-        {
-          "value": "m.2pcie",
-          "tier": "vendor",
-          "rank": 1,
-          "source": "vendor:detail",
-          "listing_key": "tms:MZ-VAP8T0CW"
-        },
-        {
-          "value": "nvme",
-          "tier": "reference",
-          "rank": 0,
-          "source": "reference:pckombo"
-        },
-        {
-          "value": "m.2pcie5.0x4",
-          "tier": "reference",
-          "rank": 0,
-          "source": "reference:pcpartdb"
-        }
-      ],
-      "published": {
-        "value": "m.2pcie5.0x4",
-        "source": "reference"
-      },
-      "reviewed_at_build": "2026-12-13T14:03:06.449479+00:00",
-      "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
-      "citation": {
-        "source": "https://github.com/Av1zi/Mifrat/blob/1aa1eab9967498b2603e27a852e5a231933581ce/data/specs/overrides.json",
-        "reason": "Migrated the prior decision for model:storage:0-5-9100-pro-8000gb-pciecard-m22280 / interface. The same value resolves independently with the override removed."
-      }
-    },
-    {
       "case_id": "spec_conflict|model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25|form_factor",
       "values": {
         "kept": "2.5\"",
@@ -16237,6 +16159,4221 @@
       "reviewed_at_build": "2026-12-13T02:06:14.209695+00:00",
       "source_revision": "1aa1eab9967498b2603e27a852e5a231933581ce",
       "origin": "docs/qa-resolution/2026-12-13-archived-ledgers.json"
+    },
+    {
+      "case_id": "spec_conflict|model:aio:360-nautilus-rs-360mm-black-rgb|lighting",
+      "values": {
+        "kept": "argb",
+        "dropped": "no",
+        "detail": null,
+        "rule": null
+      },
+      "category": "aio",
+      "metric": "lighting",
+      "listing_keys": [
+        "1pc:222392",
+        "ivory:126585",
+        "tms:CW-9060093-WW",
+        "yahav:10404"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "argb",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CW-9060093-WW",
+          "evidence": {
+            "origin": "tms:CW-9060093-WW:vendor:detail",
+            "source_url": "https://tms.co.il/cpu-cooling/corsair-cw-9060093-ww",
+            "meaning": "lighting",
+            "unit": null,
+            "listed_mpn": "CW-9060093-WW",
+            "label": "סוג תאורה",
+            "raw": "ARGB",
+            "fingerprint": "c1adcb914510b34b32f402e76bad6d9dcb775a1cf2c91d48c7c2ed1c2c7a147e"
+          }
+        },
+        {
+          "value": "no",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "yahav:10404",
+          "evidence": {
+            "origin": "yahav:10404:vendor:detail",
+            "source_url": "https://www.yahavpc.co.il/product/10404",
+            "meaning": "lighting",
+            "unit": null,
+            "listed_mpn": "CW-9060093-WW",
+            "label": "תאורה",
+            "raw": "ללא",
+            "fingerprint": "efd60233fb14f4598642ba5182a6e27b5baeb6b0fb72fce4dc7433f827d8bee3"
+          }
+        }
+      ],
+      "published": {
+        "value": "argb",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://corsair.com/us/en/p/cpu-coolers/cw-9060093-ww/nautilus-360-rs-argb-liquid-cpu-cooler-cw-9060093-ww",
+        "reason": "Corsair official page for SKU CW-9060093-WW: NAUTILUS 360 RS ARGB with RS120 ARGB fans; lighting is ARGB."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-black|drive_bays_25",
+      "values": {
+        "kept": 3,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_25",
+      "listing_keys": [
+        "1pc:171584",
+        "ivory:180959",
+        "tms:CX700ARGB"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:171584"
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180959"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec CX700 page: 2.5in x2 plus 3.5/2.5 combo mount 2/1 gives 3 x 2.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-black|drive_bays_35",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_35",
+      "listing_keys": [
+        "1pc:171584",
+        "ivory:180959",
+        "tms:CX700ARGB"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:171584"
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180959"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec CX700 page: 3.5/2.5 combo mounts x2 give 2 x 3.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-black|fan_rear",
+      "values": {
+        "kept": "1x120mm",
+        "dropped": "120mmargb",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "fan_rear",
+      "listing_keys": [
+        "1pc:171584",
+        "ivory:180959",
+        "tms:CX700ARGB"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "1x120mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "1 x 120 mm",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:171584"
+              },
+              {
+                "value": "1 x 120 mm",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:CX700ARGB"
+              }
+            ]
+          }
+        },
+        {
+          "value": "120mmargb",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180959"
+        }
+      ],
+      "published": {
+        "value": "1x120mm",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec CX700 page: rear support and included fan are 1 x 120mm (ARGB); kept count form is correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-elite-rgb-black|drive_bays_25",
+      "values": {
+        "kept": 3,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_25",
+      "listing_keys": [
+        "ivory:180953",
+        "tms:CX700RGBELITE",
+        "yahav:9494"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:180953"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180953"
+        },
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CX700RGBELITE"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec official: 3.5/2.5 mounts 2/1 plus 2.5in x2 gives 3 x 2.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-elite-rgb-black|drive_bays_35",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_35",
+      "listing_keys": [
+        "ivory:180953",
+        "tms:CX700RGBELITE",
+        "yahav:9494"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:180953"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180953"
+        },
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CX700RGBELITE"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec official: combo mounts give 2 x 3.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-elite-rgb-black|fan_top",
+      "values": {
+        "kept": "3x120mm,2x140mm",
+        "dropped": "3x140mm",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "fan_top",
+      "listing_keys": [
+        "ivory:180953",
+        "tms:CX700RGBELITE",
+        "yahav:9494"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "3x120mm,2x140mm",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:antec",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "CX700RGBELITE",
+            "source_url": "https://www.antec.com/product/case/cx700-rgb-elite.php",
+            "fingerprint": "726755c81897cb80343a97f8e60fb1eec23640568234c912dfe7a2d7e99445bc",
+            "sku_keys": [
+              "0761345100434",
+              "0761345100441",
+              "0761345100953",
+              "0761345101202",
+              "0761345101325",
+              "CX700RGBELITE",
+              "cx700rgbelite"
+            ],
+            "meaning": "fan_top",
+            "unit": null,
+            "origin": "manufacturer:https://www.antec.com/product/case/cx700-rgb-elite.php",
+            "complete": true
+          }
+        },
+        {
+          "value": "3x140mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "3 x 140 mm",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:180953"
+              }
+            ]
+          }
+        },
+        {
+          "value": "3x140mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180953"
+        }
+      ],
+      "published": {
+        "value": "3x120mm,2x140mm",
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec official fan support Top: 3 x 120 / 2 x 140mm."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:cx700-elite-rgb-black|",
+      "listing_keys": [
+        "ivory:180953",
+        "tms:CX700RGBELITE",
+        "yahav:9494"
+      ],
+      "fingerprint": "a07bd8601daa51e015929a65ca94bc66d4000b42ac5ca3064be5347abd625006",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "6x120mm cx700 elite fixed mid mode nx rgb rgb series tower",
+        "manufacturer_pn": [
+          "cx700rgbelite"
+        ],
+        "members": [
+          {
+            "key": "ivory:180953",
+            "mpn": "cx700-rgb-elite",
+            "model": "cx700 rgb elite",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CX700RGBELITE",
+            "mpn": "cx700rgbelite",
+            "model": "cx700 elite",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "yahav:9494",
+            "mpn": "cx700-rgb-elite",
+            "model": null,
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "CX700 RGB ELITE black UPC 0-761345-10043-4; listings are CX700-RGB-ELITE forms of it."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:cx700-elite-rgb-white|",
+      "listing_keys": [
+        "ivory:180956",
+        "yahav:9495"
+      ],
+      "fingerprint": "f7adaea808d91330731c00a445596b27df9de75013a5adc08182c6ad02a78b53",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "6x120mm cx700 elite fixed mid mode nx rgb rgb series tower white",
+        "manufacturer_pn": [
+          "cx700rgbelitewhite"
+        ],
+        "members": [
+          {
+            "key": "ivory:180956",
+            "mpn": "cx700-rgb-elite-white",
+            "model": "cx700 rgb elite",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "yahav:9495",
+            "mpn": "cx700-rgb-elite-white",
+            "model": null,
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "CX700 RGB ELITE WHITE is a distinct official SKU (UPC 0-761345-10044-1) from the black Elite; split is correct."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:4000d-frame-modular-rs-white-3|",
+      "listing_keys": [
+        "1pc:206382",
+        "tms:CC-9011313-WW"
+      ],
+      "fingerprint": "de4662b6314aeb280df92ca838933f93388ec1416f16d4e519962eb205a33abe",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "4000d frame modular rs",
+        "manufacturer_pn": [
+          "cc9011313ww"
+        ],
+        "members": [
+          {
+            "key": "1pc:206382",
+            "mpn": "cc-9011313-ww",
+            "model": "frame 4000d rs modular",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CC-9011313-WW",
+            "mpn": "cc-9011313-ww",
+            "model": "frame 4000d rs modular",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011313-ww/frame-4000d-rs-modular-mid-tower-pc-case-white-cc-9011313-ww",
+        "reason": "Both listings carry CC-9011313-WW = official FRAME 4000D RS Modular White; same variant."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:case:4000d-frame-mid-tower-white|1pc",
+      "listing_keys": [
+        "1pc:188431",
+        "1pc:222415"
+      ],
+      "fingerprint": "78186af02c17be8f78cf60c2c34d2fd1739ebdff85ba6d5d5036253296a25880",
+      "facts": {
+        "category": "case",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:188431",
+            "mpn": "cc-9011291-ww",
+            "model": "frame 4000d",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222415",
+            "mpn": null,
+            "model": "corsair frame 4000d mid tower",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011291-ww/frame-4000d-modular-mid-tower-pc-case-white-cc-9011291-ww",
+        "reason": "1pc:222415 and 1pc:188431 are the same vendor's two listings of CC-9011291-WW FRAME 4000D White (identical titles; part number on sibling listing)."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:case:4000d-frame-modular-rs-black|1pc",
+      "listing_keys": [
+        "1pc:188656",
+        "1pc:222418"
+      ],
+      "fingerprint": "85e864d67e05350003dd116100cda866623ae9a069626b668028284d72d2ba01",
+      "facts": {
+        "category": "case",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:188656",
+            "mpn": "cc-9011296-ww",
+            "model": "frame 4000d rs mid tower",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222418",
+            "mpn": null,
+            "model": "corsair frame 4000d rs argb",
+            "model_code": null,
+            "axes": {
+              "type": null,
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011296-ww/frame-4000d-rs-argb-modular-mid-tower-pc-case-cc-9011296-ww",
+        "reason": "1pc:222418 and 1pc:188656 are the same vendor's two listings of CC-9011296-WW FRAME 4000D RS ARGB Black (identical titles)."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:argb-cx800-white|",
+      "listing_keys": [
+        "ivory:128835"
+      ],
+      "fingerprint": "2213abaf7a8cd728e3f8751be57a6694a070559d451e9a2343db3f7b8a012c30",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "argb cx800",
+        "manufacturer_pn": [],
+        "members": [
+          {
+            "key": "ivory:128835",
+            "mpn": "cx800-argb-white",
+            "model": "cx800 argb",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.antec.com/product/case/cx800-wood-argb",
+        "reason": "CX800 ARGB White_B (UPC 0-761345-10171-4) is a distinct official SKU from CX800 ARGB_B black and CX800 Wood ARGB; split is correct."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:cx200m-elite-rgb-black|",
+      "listing_keys": [
+        "ivory:180947"
+      ],
+      "fingerprint": "74c47b674749d50f043c2809142095e1d04578f927827d8cf04a61e3c04142af",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "cx200m elite rgb",
+        "manufacturer_pn": [],
+        "members": [
+          {
+            "key": "ivory:180947",
+            "mpn": "cx200m-rgb-e",
+            "model": "cx200m rgb elite",
+            "model_code": null,
+            "axes": {
+              "type": "minitower",
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx200m-rgb-elite",
+        "reason": "CX200M RGB ELITE black colorway is distinct from the WHITE Elite SKU; catalog split is correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:dynamic-o11-v2-black|drive_bays_35",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_35",
+      "listing_keys": [
+        "1pc:207998",
+        "ivory:147538",
+        "tms:O11DMIV2X",
+        "yahav:10970"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:207998"
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:147538"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://lian-li.com/product/o11-dynamic-mini-v2/",
+        "reason": "O11DMIV2X (O11 Dynamic MINI V2) official: Drive Cage 2.5in SSD x2 or 3.5in HDD x2."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:ac700g-aorus-c700-gb-black|color",
+      "values": {
+        "kept": "black",
+        "dropped": "multi",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "color",
+      "listing_keys": [
+        "1pc:223864"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:223864"
+        },
+        {
+          "value": "multi",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:223864"
+        }
+      ],
+      "published": {
+        "value": "black",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/PC-Case/GB-AC700G/sp",
+        "reason": "Gigabyte official spec for GB-AC700G: Color Black. Rival 'Multi' describes RGB lighting, not chassis color."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:118v2-1u-d-rackmount|type",
+      "values": {
+        "kept": "1u",
+        "dropped": "mini-itx",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "type",
+      "listing_keys": [
+        "1pc:62346",
+        "tms:D-118V2-ITX"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "mini-itx",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Mini-ITX",
+                "tier": "weak",
+                "rank": 3,
+                "source": "weak:plonter-fragments",
+                "listing_key": "1pc:62346"
+              }
+            ]
+          }
+        },
+        {
+          "value": "mini-itx",
+          "tier": "weak",
+          "rank": 3,
+          "source": "weak:plonter-fragments",
+          "listing_key": "1pc:62346"
+        },
+        {
+          "value": "1u",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:D-118V2-ITX"
+        }
+      ],
+      "published": {
+        "value": "1u",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://istarusa.com/assets/pdf/datasheet/D-118V2-ITX_datasheet.pdf",
+        "reason": "iStarUSA D-118V2-ITX datasheet: '1U Compact Rackmount mini-ITX Chassis', height 44.5mm; Mini-ITX is the supported motherboard size, chassis class is 1U."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:ax20-elite-black|drive_bays_25",
+      "values": {
+        "kept": 3,
+        "dropped": 5,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_25",
+      "listing_keys": [
+        "1pc:154848",
+        "ivory:82650",
+        "tms:AX20ELITE",
+        "yahav:9118"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:154848"
+        },
+        {
+          "value": 5,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:82650"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/ax20",
+        "reason": "Antec AX20 Elite drive table: 3.5/2.5 mounts 2/1 plus 2.5in x2 gives 3 x 2.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:ax20-elite-black|drive_bays_35",
+      "values": {
+        "kept": 2,
+        "dropped": 3,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_35",
+      "listing_keys": [
+        "1pc:154848",
+        "ivory:82650",
+        "tms:AX20ELITE",
+        "yahav:9118"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:154848"
+        },
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:82650"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/ax20",
+        "reason": "Antec AX20 Elite drive table: combo mounts give 2 x 3.5in mounts."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "identity_merge|model:cpu:285|",
+      "listing_keys": [
+        "1pc:197601",
+        "tms:C285B"
+      ],
+      "fingerprint": "5e9f3216ff2ee2e687a1f964177d886818e9839b1f3b40f9d5dfca028116e28e",
+      "facts": {
+        "category": "cpu",
+        "kind": "identity_merge",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "285",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:197601",
+            "mpn": "c285b",
+            "model": "core ultra 9 285",
+            "model_code": null,
+            "axes": {
+              "family": "ultra9",
+              "packaging": "boxed",
+              "includes_cooler": null,
+              "socket": "lga1851",
+              "generation": "g2"
+            },
+            "listed_packaging": "box",
+            "packaging_basis": "title"
+          },
+          {
+            "key": "tms:C285B",
+            "mpn": "c285b",
+            "model": "core ultra 9 285",
+            "model_code": null,
+            "axes": {
+              "family": "ultra9",
+              "packaging": "boxed",
+              "includes_cooler": null,
+              "socket": "lga1851",
+              "generation": "g2"
+            },
+            "listed_packaging": "box",
+            "packaging_basis": "title"
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/241061/intel-core-ultra-9-processor-285-36m-cache-up-to-5-60-ghz/specifications.html",
+        "reason": "ARK Processor Number 285 = Core Ultra 9 285; both listings (1pc+tms C285B) are titled Core Ultra 9 285 BOX - same boxed product."
+      }
+    },
+    {
+      "case_id": "spec_conflict|cpu:amd:ryzen-9-9950x3d|max_memory_gb",
+      "values": {
+        "kept": 256,
+        "dropped": 192,
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "max_memory_gb",
+      "listing_keys": [
+        "1pc:184604",
+        "ivory:128577",
+        "tms:100-100000719WOF"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 256,
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:amd",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "100100000719WOF",
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+            "fingerprint": "187c75783080b8a124e9b0ad301940143d2a7bfc9b8f583efbeeac5c8e6f5352",
+            "sku_keys": [
+              "100000000719",
+              "100100000719",
+              "100100000719WOF",
+              "9950X3D"
+            ],
+            "meaning": "max_memory_gb",
+            "unit": null,
+            "origin": "manufacturer:https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+            "complete": true
+          }
+        },
+        {
+          "value": 192,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 192,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:128577"
+              }
+            ]
+          }
+        },
+        {
+          "value": 192,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:128577"
+        }
+      ],
+      "published": {
+        "value": 256,
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+        "reason": "AMD official 9950X3D spec: Max. Memory 256 GB."
+      }
+    },
+    {
+      "case_id": "spec_conflict|cpu:amd:ryzen-9-9950x3d-tray|max_memory_gb",
+      "values": {
+        "kept": 256,
+        "dropped": 192,
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "max_memory_gb",
+      "listing_keys": [
+        "1pc:187970",
+        "ivory:129267",
+        "tms:100-000000719",
+        "yahav:10512"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 256,
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:amd",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "100000000719",
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+            "fingerprint": "187c75783080b8a124e9b0ad301940143d2a7bfc9b8f583efbeeac5c8e6f5352",
+            "sku_keys": [
+              "100000000719",
+              "100100000719",
+              "100100000719WOF",
+              "9950X3D"
+            ],
+            "meaning": "max_memory_gb",
+            "unit": null,
+            "origin": "manufacturer:https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+            "complete": true
+          }
+        },
+        {
+          "value": 192,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 192,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:129267"
+              }
+            ]
+          }
+        },
+        {
+          "value": 192,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:129267"
+        }
+      ],
+      "published": {
+        "value": 256,
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+        "reason": "AMD official 9950X3D spec: Max. Memory 256 GB (same CPU in tray form)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|cpu:amd:ryzen-9-9950x3d-tray|model",
+      "values": {
+        "kept": "ryzen 9 9950x3d",
+        "dropped": "100 100000719wof",
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "model",
+      "listing_keys": [
+        "1pc:187970",
+        "ivory:129267",
+        "tms:100-000000719",
+        "yahav:10512"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "ryzen 9 9950x3d",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Ryzen 9 9950X3D",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "1pc:187970"
+              },
+              {
+                "value": "Ryzen 9 9950X3D",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "ivory:129267"
+              },
+              {
+                "value": "Ryzen 9 9950X3D",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "tms:100-000000719"
+              },
+              {
+                "value": "Ryzen 9 9950X3D",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "yahav:10512"
+              }
+            ]
+          }
+        },
+        {
+          "value": "100 100000719wof",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:129267"
+        }
+      ],
+      "published": {
+        "value": "ryzen 9 9950x3d",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d.html",
+        "reason": "Model is the product name Ryzen 9 9950X3D; tray ordering code 100-000000719 and boxed code 100-100000719WOF are part numbers, not model names."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:cpu:9700x-tray|model",
+      "values": {
+        "kept": "ryzen 7 9700x",
+        "dropped": "100 100001404",
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "model",
+      "listing_keys": [
+        "1pc:169702",
+        "ivory:109064",
+        "tms:100-000001404",
+        "yahav:9794"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "ryzen 7 9700x",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Ryzen 7 9700X",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "1pc:169702"
+              },
+              {
+                "value": "Ryzen 7 9700X",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "ivory:109064"
+              },
+              {
+                "value": "Ryzen 7 9700X",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "tms:100-000001404"
+              },
+              {
+                "value": "Ryzen 7 9700X",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "yahav:9794"
+              }
+            ]
+          }
+        },
+        {
+          "value": "100 100001404",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:109064"
+        }
+      ],
+      "published": {
+        "value": "ryzen 7 9700x",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-7-9700x.html",
+        "reason": "Model is Ryzen 7 9700X; 100-000001404 is the tray ordering code appearing in a listing detail field."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:cpu:5700g|integrated_graphics",
+      "values": {
+        "kept": "radeonvega8",
+        "dropped": "radeonrxvega8,cezanne",
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "integrated_graphics",
+      "listing_keys": [
+        "ivory:39983"
+      ],
+      "reviewed_scope": [],
+      "published": {
+        "value": "radeonvega8",
+        "source": "reference"
+      },
+      "reviewed_at_build": "2026-12-27T09:29:14.930766+00:00",
+      "source_revision": "97e064a8fbf6f2edbea8c3207ef60e3013728c7f",
+      "citation": {
+        "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-7-5700g.html",
+        "reason": "AMD official 5700G page: Radeon Graphics with 8 graphics cores. 'RX Vega' is discrete-card branding; Cezanne is the codename."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|manual:cpu:1pc-199732-tms-c14600kft-yahav-8755|1pc",
+      "listing_keys": [
+        "1pc:152183",
+        "1pc:199732"
+      ],
+      "fingerprint": "5881910e072806d3979c82a4f28ce1213f879d9982df348789cb5406e272ca6d",
+      "facts": {
+        "category": "cpu",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:152183",
+            "mpn": "c14600kft",
+            "model": "core i5 14600kf",
+            "model_code": null,
+            "axes": {
+              "family": "i5",
+              "packaging": "tray",
+              "includes_cooler": null,
+              "socket": "lga1700",
+              "generation": "g14"
+            },
+            "listed_packaging": "tray",
+            "packaging_basis": "title_over_attribute"
+          },
+          {
+            "key": "1pc:199732",
+            "mpn": "cm8071504821014srn42",
+            "model": "core i5 14600kf",
+            "model_code": null,
+            "axes": {
+              "family": "i5",
+              "packaging": "tray",
+              "includes_cooler": null,
+              "socket": "lga1700",
+              "generation": "g14"
+            },
+            "listed_packaging": "tray",
+            "packaging_basis": "title_over_attribute"
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/236778/intel-core-i5-processor-14600kf-24m-cache-up-to-5-30-ghz/ordering.html",
+        "reason": "Intel ARK ordering page: 14600KF Tray code CM8071504821014 (Spec SRN42). Both 1pc listings are titled Core i5 14600KF Tray - same-vendor duplicate of one tray SKU."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:aio:240-aqua-argb-black-elite-v6-240mm-black|ivory",
+      "listing_keys": [
+        "ivory:141806",
+        "ivory:180046"
+      ],
+      "fingerprint": "fcced8c8942188a849bacb248a3f96ddfe485a1d4496c9a82a5fdf3ed087ca08",
+      "facts": {
+        "category": "aio",
+        "kind": "duplicate_vendor",
+        "vendor": "ivory",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "ivory:141806",
+            "mpn": null,
+            "model": "aqua elite 240 argb black v6",
+            "model_code": null,
+            "axes": {
+              "radiator_size_mm": "240",
+              "color": "black",
+              "lighting": "yes"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "ivory:180046",
+            "mpn": "81425602091-6p",
+            "model": "aqua elite 240 argb black v6",
+            "model_code": null,
+            "axes": {
+              "radiator_size_mm": "240",
+              "color": "black",
+              "lighting": "yes"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.thermalright.com/product/aqua-elite-240-argb-black-v6/",
+        "reason": "Both ivory listings are the same Thermalright Aqua Elite 240 ARGB BLACK V6 product; ivory:180046 (81425602091-6P) is the renewed/clearance listing of the same unit sold new as ivory:141806. Same-vendor duplicate."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:16g-5080-gaming-oc-rtx-trio-16gb|memory_gb",
+      "values": {
+        "kept": 16,
+        "dropped": 12,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "memory_gb",
+      "listing_keys": [
+        "1pc:204149"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 12,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:204149"
+        },
+        {
+          "value": 16,
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "1pc:204149"
+        }
+      ],
+      "published": {
+        "value": 16,
+        "source": "title"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://msi.com/Graphics-Card/GeForce-RTX-5080-16G-GAMING-TRIO-OC/Specification",
+        "reason": "MSI official spec: Memory 16GB GDDR7 for RTX 5080 GAMING TRIO OC."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:5060-8g-8gd-aorus-ari-ari-geforce-gv-n5060aorus-rtx-8gb|directx",
+      "values": {
+        "kept": "12.0",
+        "dropped": "12ultimate",
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "directx",
+      "listing_keys": [
+        "1pc:223857",
+        "tms:N5060AORUSARI8GD"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "12.0",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:223857"
+        },
+        {
+          "value": "12ultimate",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:N5060AORUSARI8GD"
+        }
+      ],
+      "published": {
+        "value": "12.0",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Graphics-Card/GV-N5060AORUS-ARI-8GD/sp",
+        "reason": "Gigabyte official spec: DirectX 12 API; '12 Ultimate' is NVIDIA's marketing name for the same API level."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:5070-geforce-ichill-rtx-x3-16gb|memory_gb",
+      "values": {
+        "kept": 16,
+        "dropped": 12,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "memory_gb",
+      "listing_keys": [
+        "ivory:173665"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 12,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:173665"
+        },
+        {
+          "value": 16,
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "ivory:173665"
+        }
+      ],
+      "published": {
+        "value": 16,
+        "source": "title"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://inno3d.com/product/inno3d-geforce-rtx-5070-ti-ichill-x3",
+        "reason": "Inno3D official part table lists C507T3-16D7X-176069R as RTX 5070Ti 16GB GDDR7 iChill X3 (12 GB is the non-Ti reference default)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb|recommended_psu_w",
+      "values": {
+        "kept": 450,
+        "dropped": 750,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "recommended_psu_w",
+      "listing_keys": [
+        "ivory:133692",
+        "tms:11350-04-20G"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 450,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:133692"
+        },
+        {
+          "value": 750,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:11350-04-20G"
+        }
+      ],
+      "published": {
+        "value": 450,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+        "reason": "Sapphire official system requirements for 11350-04-20G: Minimum 450 Watt Power Supply."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "identity_merge|model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black|",
+      "listing_keys": [
+        "1pc:221536",
+        "tms:KD5BGUA80-60A300G"
+      ],
+      "fingerprint": "8be6762fc1ed6c27c9253aa3bd8b45888000ef55bc110bf3a2ec2cf9a63cd0d9",
+      "facts": {
+        "category": "memory",
+        "kind": "identity_merge",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "2x32gb 6000 cl30 cras v",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:221536",
+            "mpn": null,
+            "model": "klevv 2x32gb 6000 cl30 cras v",
+            "model_code": null,
+            "axes": {
+              "memory_type": "ddr5",
+              "total_gb": "64",
+              "module_count": "2",
+              "speed_mhz": "6000",
+              "cas_latency": "30",
+              "form_factor": null,
+              "lighting": "yes",
+              "color": "black"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:KD5BGUA80-60A300G",
+            "mpn": "kd5bgua80-60a300g",
+            "model": "klevv 2x32gb 6000 cl30 cras v",
+            "model_code": null,
+            "axes": {
+              "memory_type": "ddr5",
+              "total_gb": "64",
+              "module_count": "2",
+              "speed_mhz": "6000",
+              "cas_latency": "30",
+              "form_factor": null,
+              "lighting": "yes",
+              "color": "black"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.klevv.com/ken/products_details/memory/Klevv_CrasVRGB",
+        "reason": "KLEVV official CRAS V RGB table lists KD5BGUA80-60A300G = 64GB (32GBx2); 1pc listing title is the same 64GB 6000 CL30 CRAS V RGB Black kit."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:a520m-ds3h-wifi6e-microatx|storage_interface",
+      "values": {
+        "kept": [
+          "4×sata6gb/s",
+          "m.22280(sata/pcie3.0x4/x2)"
+        ],
+        "dropped": [
+          "m.2pcie",
+          "sata3"
+        ],
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "storage_interface",
+      "listing_keys": [
+        "1pc:223848",
+        "tms:GA520MDS3HWIFI6E"
+      ],
+      "reviewed_scope": [
+        {
+          "value": [
+            "4×sata6gb/s",
+            "m.22280(sata/pcie3.0x4/x2)"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:223848"
+        },
+        {
+          "value": [
+            "m.2pcie",
+            "sata3"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:GA520MDS3HWIFI6E"
+        }
+      ],
+      "published": {
+        "value": [
+          "4×sata6gb/s",
+          "m.22280(sata/pcie3.0x4/x2)"
+        ],
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10/sp",
+        "reason": "Gigabyte official: M.2 supporting SATA and PCIe 3.0 x4/x2 SSDs + 4 x SATA 6Gb/s; rival short forms name the same interfaces."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b450m-d3hp-microatx|storage_interface",
+      "values": {
+        "kept": [
+          "4×sata6gb/s",
+          "m2a_cpu(sata/pcie3.0x4/x2)",
+          "m2b_sb(pcie2.0x2)"
+        ],
+        "dropped": [
+          "m.2pcie",
+          "sata3"
+        ],
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "storage_interface",
+      "listing_keys": [
+        "1pc:223849",
+        "tms:GB450MD3HP"
+      ],
+      "reviewed_scope": [
+        {
+          "value": [
+            "4×sata6gb/s",
+            "m2a_cpu(sata/pcie3.0x4/x2)",
+            "m2b_sb(pcie2.0x2)"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:223849"
+        },
+        {
+          "value": [
+            "m.2pcie",
+            "sata3"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:GB450MD3HP"
+        }
+      ],
+      "published": {
+        "value": [
+          "4×sata6gb/s",
+          "m2a_cpu(sata/pcie3.0x4/x2)",
+          "m2b_sb(pcie2.0x2)"
+        ],
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/B450M-D3HP/sp",
+        "reason": "Gigabyte official: M2A_CPU supports SATA and PCIe 3.0 x4/x2, M2B_SB in chipset, plus SATA connectors; rival short forms name the same interfaces."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b550m-k-microatx|part_numbers",
+      "values": {
+        "kept": [
+          "b550m-k"
+        ],
+        "dropped": [
+          "gb550mk"
+        ],
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "part_numbers",
+      "listing_keys": [
+        "ivory:157258",
+        "tms:GB550MK"
+      ],
+      "reviewed_scope": [
+        {
+          "value": [
+            "b550m-k"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "listing_key": "ivory:157258"
+        },
+        {
+          "value": [
+            "gb550mk"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "listing_key": "tms:GB550MK"
+        }
+      ],
+      "published": {
+        "value": [
+          "b550m-k"
+        ],
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/B550M-K-rev-10/sp",
+        "reason": "Official product name B550M K (part form B550M-K); GB550MK is the TMS compressed supplier code for the same board."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b760m-ds3h-microatx|part_numbers",
+      "values": {
+        "kept": [
+          "gb760mds3hddr4"
+        ],
+        "dropped": [
+          "gbb760mds3hd4"
+        ],
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "part_numbers",
+      "listing_keys": [
+        "1pc:132738",
+        "ivory:62097",
+        "tms:GB760MDS3HDDR4",
+        "yahav:7712"
+      ],
+      "reviewed_scope": [
+        {
+          "value": [
+            "gb760mds3hddr4"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "listing_key": "1pc:132738"
+        },
+        {
+          "value": [
+            "gbb760mds3hd4"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "listing_key": "ivory:62097"
+        },
+        {
+          "value": [
+            "b760m-ds3h-ddr4"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "listing_key": "yahav:7712"
+        }
+      ],
+      "published": {
+        "value": [
+          "b760mds3hddr4",
+          "gb760mds3hddr4"
+        ],
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/B760M-DS3H-DDR4-rev-1x/sp",
+        "reason": "Official model B760M DS3H DDR4; GB760MDS3HDDR4 is Gigabyte's compressed part form, GBB760MDS3HD4 the ivory-internal form of the same SKU."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "identity_merge|model:motherboard:b760-dp-gaming-hdmi-lga1700-wifi-atx|",
+      "listing_keys": [
+        "ivory:83262",
+        "yahav:9095"
+      ],
+      "fingerprint": "de7fd4f2395831e653547361398874ed2fabe69321eee86f704e401c7ca9d185",
+      "facts": {
+        "category": "motherboard",
+        "kind": "identity_merge",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "b760 dp gaming hdmi lga1700 wifi",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "ivory:83262",
+            "mpn": null,
+            "model": "b760 gaming plus wifi",
+            "model_code": null,
+            "axes": {
+              "chipset": "b760",
+              "form_factor": "atx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "yahav:9095",
+            "mpn": "4711377086561",
+            "model": "b760 gaming wifi lga1700 hdmi dp",
+            "model_code": null,
+            "axes": {
+              "chipset": "b760",
+              "form_factor": "atx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://msi.com/Motherboard/B760-GAMING-PLUS-WIFI/Specification",
+        "reason": "Both listings carry EAN 4711377086561 / titles MSI B760 GAMING PLUS WIFI DDR5; one product (MSI 7D98)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b760-dp-gaming-hdmi-lga1700-wifi-atx|audio",
+      "values": {
+        "kept": "realtekalc897",
+        "dropped": "realtekalc897codec7.1-channelhighdefinitionaudio",
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "audio",
+      "listing_keys": [
+        "ivory:83262",
+        "yahav:9095"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "realtekalc897",
+          "tier": "catalog",
+          "rank": 0.75,
+          "source": "catalog:icecat:msi",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "4711377086561",
+            "source_url": "https://icecat.biz/p/product/109793604",
+            "fingerprint": "2bfea4524c6b31662def47cfbb82eaffdc4a0eb91f173d97c957b6fa35af7595",
+            "sku_keys": [
+              "0824142319420",
+              "4711377086561",
+              "824142319420",
+              "B760GAMINGPLUSWIFI"
+            ],
+            "meaning": "audio",
+            "unit": null,
+            "origin": "catalog:icecat:https://icecat.biz/p/product/109793604",
+            "complete": true
+          }
+        },
+        {
+          "value": "realtekalc897codec7.1-channelhighdefinitionaudio",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Realtek ALC897 Codec 7.1-Channel High Definition Audio",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:83262"
+              }
+            ]
+          }
+        },
+        {
+          "value": "realtekalc897codec7.1-channelhighdefinitionaudio",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:83262"
+        }
+      ],
+      "published": {
+        "value": "realtekalc897",
+        "source": "catalog"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://msi.com/Motherboard/B760-GAMING-PLUS-WIFI/Specification",
+        "reason": "MSI official: Realtek ALC897 Codec 7.1-Channel HD Audio - same codec, wording only."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b760-dp-gaming-hdmi-lga1700-wifi-atx|onboard_video",
+      "values": {
+        "kept": "1xdisplayport|1xhdmi",
+        "dropped": "displayport|hdmi",
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "onboard_video",
+      "listing_keys": [
+        "ivory:83262",
+        "yahav:9095"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "1xdisplayport|1xhdmi",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:83262",
+          "evidence": {
+            "origin": "ivory:83262:vendor:detail",
+            "source_url": "https://www.ivory.co.il/catalog.php?id=83262",
+            "meaning": "onboard_video",
+            "unit": null,
+            "listed_mpn": null,
+            "label": "rear outputs",
+            "raw": "1x Keyboard / Mouse 1x DisplayPort 1x 2.5G LAN 4x USB 2.0 2x Wi-Fi / Bluetooth antenna connectors 5x Audio Connectors 1x HDMI 2x USB 3.2 Gen 2 10Gbps (Type-A) 1x USB 3.2 Gen 2 10Gbps (Type-C) 1x S/PDIF-OUT",
+            "metric": "video_ports",
+            "fingerprint": "5f593ba58265e934f4e95802275fb4182878a65653ce2ee47dcf0890a6b989c1"
+          }
+        },
+        {
+          "value": "displayport|hdmi",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "yahav:9095",
+          "evidence": {
+            "origin": "yahav:9095:vendor:detail",
+            "source_url": "https://www.yahavpc.co.il/product/9095",
+            "meaning": "onboard_video",
+            "unit": null,
+            "listed_mpn": "4711377086561",
+            "label": "rear outputs",
+            "raw": "HDMI, Display Port",
+            "metric": "video_ports",
+            "fingerprint": "6e16fd285024c545a3347befd0285f8c245a11baf42da08f21fe2bb8975e5e5d"
+          }
+        },
+        {
+          "value": "displayport|hdmi",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "DisplayPort | HDMI",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "yahav:9095",
+                "evidence": {
+                  "origin": "yahav:9095:vendor:detail",
+                  "source_url": "https://www.yahavpc.co.il/product/9095",
+                  "meaning": "onboard_video",
+                  "unit": null,
+                  "listed_mpn": "4711377086561",
+                  "label": "rear outputs",
+                  "raw": "HDMI, Display Port",
+                  "metric": "video_ports",
+                  "fingerprint": "6e16fd285024c545a3347befd0285f8c245a11baf42da08f21fe2bb8975e5e5d"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "value": "hdmi|displayport",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "ivory:cut-label",
+          "listing_key": "ivory:83262"
+        }
+      ],
+      "published": {
+        "value": "1xdisplayport|1xhdmi",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://msi.com/Motherboard/B760-GAMING-PLUS-WIFI/Specification",
+        "reason": "MSI official: 1x HDMI 2.1 + 1x DisplayPort 1.4. Same outputs, order only."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:ax-b650-eagle-atx|memory_speeds",
+      "values": {
+        "kept": [
+          "8000"
+        ],
+        "dropped": [
+          "7600"
+        ],
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "memory_speeds",
+      "listing_keys": [
+        "1pc:162812",
+        "ivory:157270",
+        "tms:GB650EAGLEAX"
+      ],
+      "reviewed_scope": [
+        {
+          "value": [
+            "8000"
+          ],
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": [
+                  "8000"
+                ],
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:157270"
+              }
+            ]
+          }
+        },
+        {
+          "value": [
+            "7600"
+          ],
+          "tier": "extracted",
+          "rank": 1.5,
+          "source": "extracted:intern-latest"
+        }
+      ],
+      "published": {
+        "value": [
+          "8000"
+        ],
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/B650-EAGLE-AX-rev-10-11/sp",
+        "reason": "Gigabyte official DDR5 support list starts at 8000(OC); kept 8000 is the maximum supported speed, rival 7600 a partial list entry."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:psu:9020279-cp-eu-750w-no-black|1pc",
+      "listing_keys": [
+        "1pc:161888",
+        "1pc:182909"
+      ],
+      "fingerprint": "f8eacafbb789052084ddbc7c4622d901d752391148a7444b0b56f5bf8ca5e494",
+      "facts": {
+        "category": "psu",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:161888",
+            "mpn": "cp-9020279-eu",
+            "model": "cx750 cp 9020279 eu",
+            "model_code": null,
+            "axes": {
+              "wattage_w": "750",
+              "efficiency": "bronze",
+              "modular": null,
+              "color": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:182909",
+            "mpn": "840006671015",
+            "model": "cp 9020279 eu",
+            "model_code": null,
+            "axes": {
+              "wattage_w": "750",
+              "efficiency": "bronze",
+              "modular": null,
+              "color": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/eu/en/p/psu/cp-9020279-eu/cx-series-cx750-750-watt-80-plus-bronze-atx-power-supply-eu-cp-9020279-eu",
+        "reason": "Both 1pc listings are a CX750 750W 80 PLUS Bronze; Corsair lists that EU unit as CP-9020279-EU."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:psu:cx650-650w-no-white|eps8_connectors",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "psu",
+      "metric": "eps8_connectors",
+      "listing_keys": [
+        "1pc:223683",
+        "ivory:180620",
+        "tms:CP-9020328-EU"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180620",
+          "evidence": {
+            "origin": "ivory:180620:vendor:detail",
+            "source_url": "https://www.ivory.co.il/catalog.php?id=180620",
+            "meaning": "eps8_connectors",
+            "unit": "connectors",
+            "listed_mpn": "CP-9020328-EU",
+            "label": "eps8_connectors",
+            "raw": "1 חיבור CPU 8-pin, 1 חיבור CPU 4+4-pin",
+            "fingerprint": "ebf240664c5d7a0e047030b27c9988822dc42ba90e1c866ec70818ed6ebc732c"
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:180620",
+                "evidence": {
+                  "origin": "ivory:180620:vendor:detail",
+                  "source_url": "https://www.ivory.co.il/catalog.php?id=180620",
+                  "meaning": "eps8_connectors",
+                  "unit": "connectors",
+                  "listed_mpn": "CP-9020328-EU",
+                  "label": "eps8_connectors",
+                  "raw": "1 חיבור CPU 8-pin, 1 חיבור CPU 4+4-pin",
+                  "fingerprint": "ebf240664c5d7a0e047030b27c9988822dc42ba90e1c866ec70818ed6ebc732c"
+                }
+              },
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "ivory:cut-label",
+                "listing_key": "ivory:180620"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "ivory:cut-label",
+          "listing_key": "ivory:180620"
+        },
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CP-9020328-EU"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/ch/en/p/psu/cp-9020328-eu/cx650-atx-31-low-noise-power-supply-eu-white-cp-9020328-eu",
+        "reason": "Corsair cable listing for CP-9020328-EU: 1x Dual ATX12V/EPS12V (8-pin/4+4-pin) = 2 EPS connectors."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:psu:cx650-650w-no-white|pcie8_connectors",
+      "values": {
+        "kept": 2,
+        "dropped": 4,
+        "detail": null,
+        "rule": null
+      },
+      "category": "psu",
+      "metric": "pcie8_connectors",
+      "listing_keys": [
+        "1pc:223683",
+        "ivory:180620",
+        "tms:CP-9020328-EU"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:223683"
+        },
+        {
+          "value": 4,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CP-9020328-EU"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/ch/en/p/psu/cp-9020328-eu/cx650-atx-31-low-noise-power-supply-eu-white-cp-9020328-eu",
+        "reason": "Corsair cable listing: 1x Dual 8-pin PCIe (6+2-pin) = 2 PCIe 8-pin connectors."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:psu:cx750-750w-no-white|eps8_connectors",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "psu",
+      "metric": "eps8_connectors",
+      "listing_keys": [
+        "1pc:223684",
+        "ivory:180623",
+        "tms:CP-9020329-EU"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180623",
+          "evidence": {
+            "origin": "ivory:180623:vendor:detail",
+            "source_url": "https://www.ivory.co.il/catalog.php?id=180623",
+            "meaning": "eps8_connectors",
+            "unit": "connectors",
+            "listed_mpn": "CP-9020329-EU",
+            "label": "eps8_connectors",
+            "raw": "1 חיבור CPU 8-pin, 1 חיבור CPU 4+4-pin",
+            "fingerprint": "bdd9e5c45c3738397bfbf6ff9eebf5c01a635c6d0f0b4a3955ffc80f63c4d03b"
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:180623",
+                "evidence": {
+                  "origin": "ivory:180623:vendor:detail",
+                  "source_url": "https://www.ivory.co.il/catalog.php?id=180623",
+                  "meaning": "eps8_connectors",
+                  "unit": "connectors",
+                  "listed_mpn": "CP-9020329-EU",
+                  "label": "eps8_connectors",
+                  "raw": "1 חיבור CPU 8-pin, 1 חיבור CPU 4+4-pin",
+                  "fingerprint": "bdd9e5c45c3738397bfbf6ff9eebf5c01a635c6d0f0b4a3955ffc80f63c4d03b"
+                }
+              },
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "ivory:cut-label",
+                "listing_key": "ivory:180623"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "ivory:cut-label",
+          "listing_key": "ivory:180623"
+        },
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CP-9020329-EU"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/ch/en/p/psu/cp-9020329-eu/cx750-atx-31-low-noise-power-supply-eu-white-cp-9020329-eu",
+        "reason": "Corsair cable listing for CP-9020329-EU: 1x Dual ATX12V/EPS12V (8-pin/4+4-pin) = 2 EPS connectors."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:motherboard:b850m-eagle-ice-wifi6e-microatx|",
+      "listing_keys": [
+        "1pc:203709",
+        "tms:GB850MEAGLEWIFI6EICE",
+        "yahav:10764"
+      ],
+      "fingerprint": "e8c6e90751588071e16599fd50acfe9b2d6b10213bba2380f8a5e15f678bfda1",
+      "facts": {
+        "category": "motherboard",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "1xhdmi 2xdp 6e am5 b850m eagle ice wifi",
+        "manufacturer_pn": [
+          "gb850meaglewifi6eice"
+        ],
+        "members": [
+          {
+            "key": "1pc:203709",
+            "mpn": "gb850meaglewifi6eice",
+            "model": "b850m eagle wifi6e ice",
+            "model_code": "b850m eagle wifi6e ice",
+            "axes": {
+              "chipset": "b850",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:GB850MEAGLEWIFI6EICE",
+            "mpn": "gb850meaglewifi6eice",
+            "model": "b850m eagle wifi6e ice",
+            "model_code": "b850m eagle wifi6e ice",
+            "axes": {
+              "chipset": "b850",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "yahav:10764",
+            "mpn": "b850m-eagle-wifi6e-ice",
+            "model": "b850m eagle wifi 6e ice am5 1xhdmi 2xdp",
+            "model_code": "b850m eagle wifi 6e ice",
+            "axes": {
+              "chipset": "b850",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-ICE-rev-10/sp",
+        "reason": "B850M EAGLE WIFI6E ICE has its own official product page; catalog split is correct."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:motherboard:b850m-eagle-wifi6e-microatx|",
+      "listing_keys": [
+        "tms:GB850MEAGLEWIFI6"
+      ],
+      "fingerprint": "58a2178feae92420f928390f7afda6643cb33e27894f4c38f38d20d4c7f597fb",
+      "facts": {
+        "category": "motherboard",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "b850m eagle wifi6e",
+        "manufacturer_pn": [
+          "gb850meaglewifi6"
+        ],
+        "members": [
+          {
+            "key": "tms:GB850MEAGLEWIFI6",
+            "mpn": "gb850meaglewifi6",
+            "model": "b850m eagle wifi6e",
+            "model_code": "b850m eagle wifi6e",
+            "axes": {
+              "chipset": "b850",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-ICE-rev-10/sp",
+        "reason": "B850M EAGLE WIFI6E and the ICE edition have separate official pages; catalog split is correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760|chipset",
+      "values": {
+        "kept": "b850",
+        "dropped": "b760",
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "chipset",
+      "listing_keys": [
+        "1pc:214812",
+        "tms:90MB1MU0-M0EAY0"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "b760",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "B760",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:214812"
+              }
+            ]
+          }
+        },
+        {
+          "value": "b760",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:214812"
+        },
+        {
+          "value": "b850",
+          "tier": "reference",
+          "rank": 0,
+          "source": "reference:pckombo"
+        }
+      ],
+      "published": {
+        "value": "b850",
+        "source": "reference"
+      },
+      "reviewed_at_build": "2026-12-27T12:38:30.781950+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://api.icecat.biz/product-pdf/v1/133558891?languageId=9",
+        "reason": "ASUS product data sheet for article 90MB1MU0-M0EAY0: Product name TUF GAMING B850M-PLUS WIFI7, AMD B850 chipset."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:5-flux-white|color",
+      "values": {
+        "kept": "white",
+        "dropped": "wood",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "color",
+      "listing_keys": [
+        "ivory:180968"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "white",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "White",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "ivory:cut-label",
+                "listing_key": "ivory:180968"
+              },
+              {
+                "value": "White",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "ivory:180968"
+              }
+            ]
+          }
+        },
+        {
+          "value": "wood",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "ivory:cut-label",
+          "listing_key": "ivory:180968"
+        }
+      ],
+      "published": {
+        "value": "white",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.antec.com/product/case/flux-white",
+        "reason": "Antec FLUX WHITE official page: birch wood front; colorway is White. Rival 'Wood' names the front material."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx200m-cx200mrgbelitew-elite-black|max_cooler_height_mm",
+      "values": {
+        "kept": 164,
+        "dropped": 160,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "max_cooler_height_mm",
+      "listing_keys": [
+        "1pc:162134",
+        "tms:CX200MRGBELITEW"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 164,
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:antec",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "CX200MRGBELITEW",
+            "source_url": "https://www.antec.com/product/case/cx200m-rgb-elite.php",
+            "fingerprint": "10e1bd2779f8e466e64e72d4d9b7b4bdd0ec3c31b7bdb56ee90f2192f96b5f4b",
+            "sku_keys": [
+              "0761345100243",
+              "0761345100267",
+              "0761345100533",
+              "CX200MRGBELITE",
+              "CX200MRGBELITEW",
+              "cx200mrgbelite"
+            ],
+            "meaning": "max_cooler_height_mm",
+            "unit": null,
+            "origin": "manufacturer:https://www.antec.com/product/case/cx200m-rgb-elite.php",
+            "complete": true
+          }
+        },
+        {
+          "value": 160,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CX200MRGBELITEW",
+          "evidence": {
+            "origin": "tms:CX200MRGBELITEW:vendor:detail",
+            "source_url": "https://tms.co.il/desktop-pc-cases/antec-cx200mrgbelitew",
+            "meaning": "max_cooler_height_mm",
+            "unit": "mm",
+            "listed_mpn": "CX200MRGBELITEW",
+            "label": "גובה מקסימלי קירור למעבד (ממ)",
+            "raw": "160",
+            "fingerprint": "897f8a67cc4c6ce88f8ad3cbab2ac7b8aaf338d6de51944bc678408b8823c520"
+          }
+        },
+        {
+          "value": 160,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 160,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:CX200MRGBELITEW",
+                "evidence": {
+                  "origin": "tms:CX200MRGBELITEW:vendor:detail",
+                  "source_url": "https://tms.co.il/desktop-pc-cases/antec-cx200mrgbelitew",
+                  "meaning": "max_cooler_height_mm",
+                  "unit": "mm",
+                  "listed_mpn": "CX200MRGBELITEW",
+                  "label": "גובה מקסימלי קירור למעבד (ממ)",
+                  "raw": "160",
+                  "fingerprint": "897f8a67cc4c6ce88f8ad3cbab2ac7b8aaf338d6de51944bc678408b8823c520"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "published": {
+        "value": 164,
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx200m-rgb-elite",
+        "reason": "Antec official CX200M RGB ELITE compatibility: Max CPU Cooler Height 164mm."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:cx200m-cx200mrgbelitew-elite-black|",
+      "listing_keys": [
+        "1pc:162134",
+        "tms:CX200MRGBELITEW"
+      ],
+      "fingerprint": "4a2b754af7c1ca53827da75f866adb06fcf2a3f7115a7852814198505024bd12",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "cx200m cx200mrgbelitew elite",
+        "manufacturer_pn": [
+          "cx200mrgbelitew"
+        ],
+        "members": [
+          {
+            "key": "1pc:162134",
+            "mpn": "cx200mrgbelitew",
+            "model": "cx200m elite cx200mrgbelitew",
+            "model_code": null,
+            "axes": {
+              "type": null,
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CX200MRGBELITEW",
+            "mpn": "cx200mrgbelitew",
+            "model": "cx200m elite",
+            "model_code": null,
+            "axes": {
+              "type": "minitower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx200m-rgb-elite",
+        "reason": "CX200MRGBELITEW is the WHITE Elite colorway (both listings titled White, color pinned White), distinct from the black Elite product; split is correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-white|drive_bays_25",
+      "values": {
+        "kept": 3,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_25",
+      "listing_keys": [
+        "1pc:171583",
+        "ivory:180962",
+        "tms:CX700ARGB-W"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:171583"
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180962"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec CX700 page (white SKU page specifications identical chassis): 2.5in x2 plus combo 2/1 gives 3 x 2.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-white|drive_bays_35",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_35",
+      "listing_keys": [
+        "1pc:171583",
+        "ivory:180962",
+        "tms:CX700ARGB-W"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:171583"
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180962"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec CX700 page: combo mounts give 2 x 3.5in mounts."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-white|fan_rear",
+      "values": {
+        "kept": "1x120mm",
+        "dropped": "120mmargb",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "fan_rear",
+      "listing_keys": [
+        "1pc:171583",
+        "ivory:180962",
+        "tms:CX700ARGB-W"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "1x120mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "1 x 120 mm",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:171583"
+              },
+              {
+                "value": "1 x 120 mm",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:CX700ARGB-W"
+              }
+            ]
+          }
+        },
+        {
+          "value": "120mmargb",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180962"
+        }
+      ],
+      "published": {
+        "value": "1x120mm",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec CX700 page: rear fan 1 x 120mm ARGB included; kept count form correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:aio:360-nautilus-rs-360mm-black-rgb|fan_rpm_max",
+      "values": {
+        "kept": 2100,
+        "dropped": 1700,
+        "detail": null,
+        "rule": null
+      },
+      "category": "aio",
+      "metric": "fan_rpm_max",
+      "listing_keys": [
+        "1pc:222392",
+        "ivory:126585",
+        "tms:CW-9060093-WW",
+        "yahav:10404"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2100,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 2100,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:126585"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1700,
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "yahav:10404"
+        }
+      ],
+      "published": {
+        "value": 2100,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/ch/en/p/cpu-coolers/cw-9060093-ww/nautilus-360-rs-argb-liquid-cpu-cooler-cw-9060093-ww",
+        "reason": "Corsair official Tech Specs for CW-9060093-WW: Fan Speed 2100 RPM (RS120 ARGB)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:aio:360-nautilus-rs-360mm-white|fan_rpm_max",
+      "values": {
+        "kept": 2100,
+        "dropped": 1700,
+        "detail": null,
+        "rule": null
+      },
+      "category": "aio",
+      "metric": "fan_rpm_max",
+      "listing_keys": [
+        "1pc:206394",
+        "1pc:221795",
+        "ivory:126591",
+        "tms:CW-9060095-WW",
+        "yahav:10405"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2100,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 2100,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:126591"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1700,
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "yahav:10405"
+        }
+      ],
+      "published": {
+        "value": 2100,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.corsair.com/ww/fr/p/cpu-coolers/cw-9060095-ww/nautilus-360-rs-argb-liquid-cpu-cooler-white-cw-9060095-ww",
+        "reason": "Corsair official Tech Specs for the white NAUTILUS 360 RS ARGB (CW-9060095-WW): Fan Speed 2100 RPM."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:aio:360-aorus-elite-gp-ice-360mm-white|",
+      "listing_keys": [
+        "1pc:223859"
+      ],
+      "fingerprint": "47285b5f053864ee1b500a4280ef48b589c8182ad13982f00f061122da56e33c",
+      "facts": {
+        "category": "aio",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "360 aorus elite gp ice",
+        "manufacturer_pn": [
+          "gpaoruselite360ice"
+        ],
+        "members": [
+          {
+            "key": "1pc:223859",
+            "mpn": "gp-aoruselite360ice",
+            "model": "gp aorus elite 360 ice",
+            "model_code": null,
+            "axes": {
+              "radiator_size_mm": "360",
+              "color": "white",
+              "lighting": "yes"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.gigabyte.com/CPU-Cooler/AORUS-ELITE-360-ICE/sp",
+        "reason": "Gigabyte official: AORUS ELITE 360 ICE (GP-AORUS ELITE 360I) is the white edition of ELITE 360; ICE suffix denotes the white colorway. Split correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb|length_mm",
+      "values": {
+        "kept": 244,
+        "dropped": 111,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "length_mm",
+      "listing_keys": [
+        "ivory:133692",
+        "tms:11350-04-20G"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 244,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 244,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:133692"
+              }
+            ]
+          }
+        },
+        {
+          "value": 111,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:11350-04-20G"
+        }
+      ],
+      "published": {
+        "value": 244,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+        "reason": "Sapphire official page for PULSE RX 9060 XT OC 8GB 11350-04-20G lists 244 mm length distinct from 111.25 mm width."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb|max_displays",
+      "values": {
+        "kept": 3,
+        "dropped": 4,
+        "detail": null,
+        "rule": null
+      },
+      "category": "gpu",
+      "metric": "max_displays",
+      "listing_keys": [
+        "ivory:133692",
+        "tms:11350-04-20G"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 3,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:133692"
+              }
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:11350-04-20G"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+        "reason": "Sapphire official specification: Maximum 3 Displays (2x HDMI + 1x DisplayPort)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:cpu:8400f-tray|core_count",
+      "values": {
+        "kept": 6,
+        "dropped": 4,
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "core_count",
+      "listing_keys": [
+        "1pc:188423",
+        "ivory:154048",
+        "tms:100-000001591",
+        "yahav:11202"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 6,
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:amd",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "100000001591",
+            "source_url": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
+            "fingerprint": "8731a007d25b619a2792a0433f9f6be4e946574d01c11e517529e42d085a5d2f",
+            "sku_keys": [
+              "100000001591",
+              "100100001591",
+              "100100001591BOX",
+              "100100001591CBX",
+              "8400F"
+            ],
+            "meaning": "core_count",
+            "unit": null,
+            "origin": "manufacturer:https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
+            "complete": true
+          }
+        },
+        {
+          "value": 4,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 4,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:188423"
+              },
+              {
+                "value": 4,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:100-000001591"
+              }
+            ]
+          }
+        },
+        {
+          "value": 4,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:188423"
+        },
+        {
+          "value": 4,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:100-000001591"
+        }
+      ],
+      "published": {
+        "value": 6,
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.amd.com/en/products/processors/desktops/ryzen/8000-series/amd-ryzen-5-8400f.html",
+        "reason": "AMD official 8400F specifications: # of CPU Cores 6."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:cpu:285k-tray|boost_clock_ghz",
+      "values": {
+        "kept": 5.7,
+        "dropped": 5.5,
+        "detail": null,
+        "rule": null
+      },
+      "category": "cpu",
+      "metric": "boost_clock_ghz",
+      "listing_keys": [
+        "1pc:171970",
+        "1pc:189660",
+        "ivory:113309",
+        "tms:C285KT",
+        "yahav:9973"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 5.5,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:113309",
+          "evidence": {
+            "origin": "ivory:113309:vendor:detail",
+            "source_url": "https://www.ivory.co.il/catalog.php?id=113309",
+            "meaning": "boost_clock_ghz",
+            "unit": "GHz",
+            "listed_mpn": "ULTRA-9-285K",
+            "label": "clock range",
+            "raw": "3.7GHz - 5.5GHz ליבות Performance 3.2GHz - 4.6GHz ליבות Efficiency *המעבד כולל טכנולוגיית Turbo Boost המאפשרת לו להגביר ליבה אחת עד 5.7GHz",
+            "metric": "performance_core_turbo",
+            "components": {
+              "performance_core_base": 3.7,
+              "performance_core_turbo": 5.5,
+              "efficient_core_base": 3.2,
+              "efficient_core_turbo": 4.6
+            },
+            "fingerprint": "60dafe10486eea7307306f187cdba0acd3b821323ab7348f36c78b7fedda6d05"
+          }
+        },
+        {
+          "value": 5.7,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 5.7,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:189660"
+              },
+              {
+                "value": 5.7,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:C285KT"
+              }
+            ]
+          }
+        }
+      ],
+      "published": {
+        "value": 5.7,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/241060/intel-core-ultra-9-processor-285k-36m-cache-up-to-5-70-ghz/specifications.html",
+        "reason": "Intel ARK 285K: Max Turbo Frequency 5.7 GHz; 5.5 is the generic Performance-core max turbo field."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:b850m-f-prime-wifi-microatx|ethernet",
+      "values": {
+        "kept": "lan1gb/s",
+        "dropped": "lan2.5gb/s",
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "ethernet",
+      "listing_keys": [
+        "1pc:216406",
+        "tms:90MB1N80-M0EAY0"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "lan1gb/s",
+          "tier": "catalog",
+          "rank": 0.75,
+          "source": "catalog:icecat:asus",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "90MB1N80M0EAY0",
+            "source_url": "https://icecat.biz/p/product/138344568",
+            "fingerprint": "2c9aa12ca3a16a51a7168f8b59e97443273661ca7fbb30f7a33a88406f1987a2",
+            "sku_keys": [
+              "4711636260176",
+              "90MB1N80M0EAY0"
+            ],
+            "meaning": "ethernet",
+            "unit": null,
+            "origin": "catalog:icecat:https://icecat.biz/p/product/138344568",
+            "complete": true
+          }
+        },
+        {
+          "value": "lan2.5gb/s",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "LAN 2.5 Gb/s",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:216406"
+              },
+              {
+                "value": "LAN 2.5 Gb/s",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:90MB1N80-M0EAY0"
+              }
+            ]
+          }
+        },
+        {
+          "value": "ethernet",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:216406"
+        },
+        {
+          "value": "lan2.5gb/s",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:216406"
+        },
+        {
+          "value": "lan2.5gb/s",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:90MB1N80-M0EAY0"
+        }
+      ],
+      "published": {
+        "value": "lan1gb/s",
+        "source": "catalog"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://webshop.asus.com/de-de/products/asus-prime-b850m-f-wifi-amd-am5-ddr5-matx-1",
+        "reason": "ASUS's official webshop lists Gigabit Ethernet (1 Gb/s) for the exact ASUS PRIME B850M-F WIFI part number 90MB1N80-M0EAY0, matching the catalog value."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:motherboard:e-h610m-pro-microatx|memory_max_gb",
+      "values": {
+        "kept": 96,
+        "dropped": 48,
+        "detail": null,
+        "rule": null
+      },
+      "category": "motherboard",
+      "metric": "memory_max_gb",
+      "listing_keys": [
+        "1pc:172045",
+        "ivory:176668"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 96,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:172045"
+        },
+        {
+          "value": 48,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:176668"
+        }
+      ],
+      "published": {
+        "value": 96,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://download-2.msi.com/archive/mnu_exe/mb/PROH610M-E.pdf",
+        "reason": "MSI PRO H610M-E (DDR5) manual: 2x DDR5 slots supporting up to 96GB. Catalog product is the MSI DDR5 board (4711377125147)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:psu:750w-g12-gm-750w-semi-black|wattage_w",
+      "values": {
+        "kept": 750,
+        "dropped": 700,
+        "detail": null,
+        "rule": null
+      },
+      "category": "psu",
+      "metric": "wattage_w",
+      "listing_keys": [
+        "ivory:151081"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 700,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "ivory:cut-label",
+          "listing_key": "ivory:151081"
+        },
+        {
+          "value": 750,
+          "tier": "reference",
+          "rank": 0,
+          "source": "reference:pckombo"
+        }
+      ],
+      "published": {
+        "value": 750,
+        "source": "reference"
+      },
+      "reviewed_at_build": "2026-12-27T12:43:06.512424+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://seasonic.com/wp-content/uploads/2024/04/G12-GM.pdf",
+        "reason": "Seasonic official G12 GM power distribution table: G12 GM-750 total power 750W."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "split_candidate|model:case:cx700-black|",
+      "listing_keys": [
+        "1pc:171583",
+        "ivory:180962",
+        "tms:CX700ARGB-W"
+      ],
+      "fingerprint": "6e24282f943020d0f2a712b9c4cddc534c6f3735834f6c57ac7538466dff9367",
+      "facts": {
+        "category": "case",
+        "kind": "split_candidate",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "argb cx700",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:171583",
+            "mpn": "cx700argb-w",
+            "model": "cx700",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "ivory:180962",
+            "mpn": "cx700-argb-white",
+            "model": "cx700 argb",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CX700ARGB-W",
+            "mpn": "cx700argb-w",
+            "model": "cx700",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-27T12:44:25.874296+00:00",
+      "source_revision": "4cd255dfb20f371a28a6508d39adfa438a6a3a8e",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "CX700 ARGB black (UPC 0-761345-10120-2) and CX700 ARGB White (UPC 0-761345-10132-5) are distinct official SKUs. The white listings named in this candidate now sit on the white product; no split of the black product is warranted."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:aio:360-freezer-iii-liquid-pro-360mm-black|fan_rpm_max",
+      "values": {
+        "kept": 3000,
+        "dropped": 2500,
+        "detail": null,
+        "rule": null
+      },
+      "category": "aio",
+      "metric": "fan_rpm_max",
+      "listing_keys": [
+        "ivory:135495"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2500,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 2500,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:135495"
+              }
+            ]
+          }
+        },
+        {
+          "value": 2500,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:135495"
+        },
+        {
+          "value": 3000,
+          "tier": "reference",
+          "rank": 0,
+          "source": "reference:pcpartdb"
+        }
+      ],
+      "published": {
+        "value": 3000,
+        "source": "reference"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://www.arctic.de/media/e3/d9/86/1741780098/Spec_Sheet_Liquid_Freezer_III_Pro_360_EN.pdf",
+        "reason": "ARCTIC spec sheet for ACFRE00180A: radiator fans 600-3000 rpm; 2500 is the separate VRM fan."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:a70-vision-white|",
+      "listing_keys": [
+        "ivory:155107"
+      ],
+      "fingerprint": "58af4935239473290c29343e6b21c7d7469c34260a89fc9ab22b18636c7b59bd",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "a70 vision",
+        "manufacturer_pn": [],
+        "members": [
+          {
+            "key": "ivory:155107",
+            "mpn": null,
+            "model": "a70 vision",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://www.thermalright.com/product/a70-vision-white/",
+        "reason": "Thermalright sells the A70 VISION WHITE without fans (Pre-Installed Fans: NA). The shop sells that unit (81425602232-3) and a separate one with fans installed (81425602359-7), so the split is correct."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:case:a70-vision-white-2|",
+      "listing_keys": [
+        "ivory:173815"
+      ],
+      "fingerprint": "3f7404125ae74c67871a9958c2a781fcae7181876a5d6202ee3d97c756f7ef43",
+      "facts": {
+        "category": "case",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "a70 vision",
+        "manufacturer_pn": [],
+        "members": [
+          {
+            "key": "ivory:173815",
+            "mpn": null,
+            "model": "a70 vision",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://www.thermalright.com/product/a70-vision-white/",
+        "reason": "Thermalright sells the A70 VISION WHITE without fans (Pre-Installed Fans: NA). The shop sells that unit (81425602232-3) and a separate one with fans installed (81425602359-7), so the split is correct."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:argb-cx300-black|dimensions_mm",
+      "values": {
+        "kept": "w=219h=456d=450mm",
+        "dropped": "w=219h=456d=445mm",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "dimensions_mm",
+      "listing_keys": [
+        "1pc:174946",
+        "ivory:153112",
+        "tms:CX300ARGB"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "w=219h=456d=450mm",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:antec",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "CX300ARGB",
+            "source_url": "https://www.antec.com/product/case/cx300-argb.php",
+            "fingerprint": "fb3160aa47e85f006b5f11bef5a4eaaf6d3bd9af7412ec60b8a7d7db35121f13",
+            "sku_keys": [
+              "0761345101493",
+              "0761345101516",
+              "CX300ARGB",
+              "CX300ARGBW",
+              "cx300argb"
+            ],
+            "meaning": "dimensions_mm",
+            "unit": null,
+            "origin": "manufacturer:https://www.antec.com/product/case/cx300-argb.php",
+            "complete": true
+          }
+        },
+        {
+          "value": "w=219h=456d=445mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CX300ARGB"
+        }
+      ],
+      "published": {
+        "value": "w=219h=456d=450mm",
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://www.antec.com/product/case/cx300-argb",
+        "reason": "Antec CX300 ARGB page: 450 x 219 x 456 mm (DWH)."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:argb-cx300-white|fan_top",
+      "values": {
+        "kept": "3x120mm,2x140mm",
+        "dropped": "3x140mm",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "fan_top",
+      "listing_keys": [
+        "ivory:153115"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "3x120mm,2x140mm",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:antec",
+          "evidence": {
+            "match_method": "name",
+            "matched_key": "cx300 argb white",
+            "source_url": "https://www.antec.com/product/case/cx300-argb.php",
+            "fingerprint": "fb3160aa47e85f006b5f11bef5a4eaaf6d3bd9af7412ec60b8a7d7db35121f13",
+            "sku_keys": [
+              "0761345101493",
+              "0761345101516",
+              "CX300ARGB",
+              "CX300ARGBW",
+              "cx300argb"
+            ],
+            "meaning": "fan_top",
+            "unit": null,
+            "origin": "manufacturer:https://www.antec.com/product/case/cx300-argb.php",
+            "complete": true
+          }
+        },
+        {
+          "value": "3x140mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "3 x 140 mm",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:153115"
+              }
+            ]
+          }
+        },
+        {
+          "value": "3x140mm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:153115"
+        }
+      ],
+      "published": {
+        "value": "3x120mm,2x140mm",
+        "source": "manufacturer"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://www.antec.com/product/case/cx300-argb",
+        "reason": "Antec CX300 ARGB page: top 3 x 120 / 2 x 140 mm."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "identity_merge|model:case:cx700-elite-rgb-white|",
+      "listing_keys": [
+        "ivory:180956",
+        "tms:CX700RGBELITE-W"
+      ],
+      "fingerprint": "2fc292f243bb3397b8a291220eff798f647ca01afe978e4adfe9f89f5cb49e59",
+      "facts": {
+        "category": "case",
+        "kind": "identity_merge",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "cx700 elite rgb",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "ivory:180956",
+            "mpn": "cx700-rgb-elite-white",
+            "model": "cx700 rgb elite",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CX700RGBELITE-W",
+            "mpn": "cx700rgbelite-w",
+            "model": "cx700 elite",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec lists one CX700 RGB Elite White SKU (UPC 0-761345-10044-1); both shop codes name it."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-elite-rgb-white|drive_bays_25",
+      "values": {
+        "kept": 3,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_25",
+      "listing_keys": [
+        "ivory:180956",
+        "tms:CX700RGBELITE-W"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180956"
+        },
+        {
+          "value": 3,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CX700RGBELITE-W"
+        }
+      ],
+      "published": {
+        "value": 3,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec: 3.5/2.5 mounts 2/1 plus two 2.5in mounts gives 3 x 2.5in."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:case:cx700-elite-rgb-white|drive_bays_35",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "drive_bays_35",
+      "listing_keys": [
+        "ivory:180956",
+        "tms:CX700RGBELITE-W"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:180956"
+        },
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CX700RGBELITE-W"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://antec.com/product/case/cx700-rgb-elite",
+        "reason": "Antec: 3.5/2.5 mounts 2/1 gives 2 x 3.5in."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:cooler_air:17-acalp00040a-alpine-77mm-92mm-white|fan_rpm_min",
+      "values": {
+        "kept": 100,
+        "dropped": 200,
+        "detail": null,
+        "rule": null
+      },
+      "category": "cooler_air",
+      "metric": "fan_rpm_min",
+      "listing_keys": [
+        "ivory:43188"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 200,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 200,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:43188"
+              }
+            ]
+          }
+        },
+        {
+          "value": 200,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:43188"
+        },
+        {
+          "value": 100,
+          "tier": "reference",
+          "rank": 0,
+          "source": "reference:pcpartdb"
+        }
+      ],
+      "published": {
+        "value": 100,
+        "source": "reference"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://www.arctic.de/media/b4/21/54/1690270233/Spec_Sheet_Alpine_17_EN.pdf",
+        "reason": "ARCTIC spec sheet for ACALP00040A: 100-2000 rpm."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:psu:650-h3-650w-no-black|eps8_connectors",
+      "values": {
+        "kept": 2,
+        "dropped": 1,
+        "detail": null,
+        "rule": null
+      },
+      "category": "psu",
+      "metric": "eps8_connectors",
+      "listing_keys": [
+        "ivory:71786"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 2,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "ivory:71786",
+                "evidence": {
+                  "origin": "ivory:71786:vendor:detail",
+                  "source_url": "https://www.ivory.co.il/catalog.php?id=71786",
+                  "meaning": "eps8_connectors",
+                  "unit": "connectors",
+                  "listed_mpn": "H3-650",
+                  "label": "eps8_connectors",
+                  "raw": "• חיבור CPU 4+4-pin • חיבור CPU 8-pin",
+                  "fingerprint": "84632d4d24b714084ef45815735dd93dc68dc88178a25c2f1950bd460a60da5e"
+                }
+              },
+              {
+                "value": 2,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "ivory:cut-label",
+                "listing_key": "ivory:71786"
+              }
+            ]
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "ivory:cut-label",
+          "listing_key": "ivory:71786"
+        }
+      ],
+      "published": {
+        "value": 2,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2026-12-29T22:43:00+00:00",
+      "source_revision": "bec690298b4cfa455f418708705abbdd8a021253",
+      "citation": {
+        "source": "https://katalog.atcomp.cz/katalog/1930704007/HYPER_80_PRO_Bulk_Version_EDM_2020-07-21.pdf",
+        "reason": "FSP brochure, hosted by a distributor: H3-650 has 2 CPU 4+4 pin connectors."
+      }
     }
   ]
 }
