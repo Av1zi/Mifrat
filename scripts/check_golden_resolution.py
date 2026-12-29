@@ -184,6 +184,15 @@ def main() -> int:
     reviewed = board_case(retired, anchors=anchors, expect=expected)
     expect("reviewed successor corroborated by catalog alias and listing", run(
         [reviewed], [board], aliases={retired: current}).exit_code, EXIT_OK)
+    unlisted = dict(reviewed, anchors={"listing_keys": ["1pc:1"]})
+    expect("successor proven by alias, listing and part needs no reviewed id", run(
+        [unlisted], [board], aliases={retired: current}).exit_code, EXIT_OK)
+    expect("successor without an asserted part number still reports churn", run(
+        [dict(unlisted, expect={"chipset": "B850"})], [board],
+        aliases={retired: current}).exit_code, EXIT_CHURN)
+    expect("proven successor with a wrong value fails", run(
+        [dict(unlisted, expect=dict(expected, chipset="X870"))], [board],
+        aliases={retired: current}).exit_code, EXIT_FAIL)
     expect("reviewed id without catalog alias still reports churn", run(
         [reviewed], [board]).exit_code, EXIT_CHURN)
     expect("reviewed id without listing continuity still reports churn", run(

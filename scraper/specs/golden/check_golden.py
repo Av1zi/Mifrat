@@ -25,8 +25,8 @@ is:
 
 1. the fixture's own `product_id`, if it is in the catalog — and then ONLY it,
    because a live product whose values changed is a regression, not churn;
-2. otherwise a reviewed successor in `anchors.ids` that the catalog aliases
-   to and all surviving listing anchors agree on, with a part number asserted;
+2. otherwise a proven successor: the catalog aliases the old id to it, every
+   surviving listing anchor lands on it, and a part number is asserted;
 3. otherwise `anchors.ids`;
 4. otherwise products owning an `anchors.listing_keys` entry;
 5. otherwise products whose `specs.part_numbers` match an anchor / an
@@ -40,7 +40,7 @@ alias is not a regression.
 
 Exit codes
 ----------
-0  every case resolved by its own product id or a reviewed successor,
+0  every case resolved by its own product id or a proven successor,
    and every assertion held.
 2  no wrong value anywhere, but identity churn was visible: a case resolved
    through an anchor, or a case has no product at all (within the missing
@@ -222,10 +222,10 @@ def resolve_case(case: dict, indexes: Indexes) -> tuple[list[dict], str]:
 
     successor_id = indexes.aliases.get(primary_id)
     successor = indexes.by_id.get(successor_id or "")
-    if (successor is not None and successor_id in (anchors.get("ids") or [])
+    if (successor is not None
             and part_key_set((case.get("expect") or {}).get("part_numbers"))
             and _dedupe(by_listings()) == [successor]):
-        return [successor], "reviewed_successor"
+        return [successor], "proven_successor"
 
     for level in (by_ids, by_listings, by_parts, by_models):
         found = _dedupe(level())
@@ -502,7 +502,7 @@ def check(
 
         result.checked += count_assertions(case, have_reference)
 
-        if mode in {"primary", "reviewed_successor"}:
+        if mode in {"primary", "proven_successor"}:
             problems = evaluate(case, candidates[0], have_reference)
             if problems:
                 result.failures.extend(problems)
@@ -782,7 +782,7 @@ def update_anchors(
     for case in fixtures.get("cases") or []:
         label = _case_label(case)
         candidates, mode = resolve_case(case, indexes)
-        if mode == "reviewed_successor":
+        if mode == "proven_successor":
             # Its stable fixture already accepts this exact identity. Rewriting
             # the primary whenever an offer returns would just flip it back.
             untouched += 1

@@ -221,6 +221,10 @@
     "model:cpu:285": [
       "1pc:197601",
       "tms:C285B"
+    ],
+    "model:storage:0-4-nv3-500gb-pcie4-m22280": [
+      "1pc:188292",
+      "ivory:107884"
     ]
   },
   "products": {
@@ -1259,6 +1263,10 @@
     },
     "model:cpu:285": {
       "max_memory_gb": 256
+    },
+    "model:storage:0-4-nv3-500gb-pcie4-m22280": {
+      "read_speed_mbs": 5000,
+      "write_speed_mbs": 3000
     }
   },
   "field_evidence": {
@@ -1812,6 +1820,24 @@
         "unit": "GB",
         "conditions": "Intel official specifications checked 2026-12-30: Max Memory Size 256.",
         "reason": "max_memory_gb was missing; no shop states it."
+      }
+    },
+    "model:storage:0-4-nv3-500gb-pcie4-m22280": {
+      "read_speed_mbs": {
+        "source": "https://www.kingston.com/datasheets/SNV3S_it.pdf",
+        "variant": "Kingston NV3 M.2 2280 500GB (SNV3S/500G)",
+        "label": "Sequential Read/Write",
+        "unit": "MB/s",
+        "conditions": "Kingston datasheet checked 2026-12-30: 500GB 5,000/3,000MB/s; 1TB 6,000/4,000MB/s.",
+        "reason": "read_speed_mbs: Ivory states 5000, 1PC states the 1TB figure 6000."
+      },
+      "write_speed_mbs": {
+        "source": "https://www.kingston.com/datasheets/SNV3S_it.pdf",
+        "variant": "Kingston NV3 M.2 2280 500GB (SNV3S/500G)",
+        "label": "Sequential Read/Write",
+        "unit": "MB/s",
+        "conditions": "Kingston datasheet checked 2026-12-30: 500GB 5,000/3,000MB/s; 1TB 6,000/4,000MB/s.",
+        "reason": "write_speed_mbs: Ivory states 3000, 1PC states the 1TB figure 4000."
       }
     }
   }
