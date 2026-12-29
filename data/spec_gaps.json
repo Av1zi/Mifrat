@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T03:09:54.582688+00:00",
+  "generated_at": "2026-12-29T23:01:25.424770+00:00",
   "gaps": [
     {
       "category": "case",
@@ -104,7 +104,7 @@
     {
       "category": "storage",
       "label": "מהירות קריאה אקראית",
-      "count": 26,
+      "count": 27,
       "products": [
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
@@ -114,7 +114,7 @@
     {
       "category": "storage",
       "label": "מהירות כתיבה אקראית",
-      "count": 26,
+      "count": 27,
       "products": [
         "manual:storage:ivory-71621-ksp-235491",
         "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
@@ -124,7 +124,7 @@
     {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
-      "count": 23,
+      "count": 24,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
@@ -164,7 +164,7 @@
     {
       "category": "cpu",
       "label": "תכונות נוספות",
-      "count": 19,
+      "count": 20,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
@@ -174,7 +174,7 @@
     {
       "category": "memory",
       "label": "יבואן",
-      "count": 19,
+      "count": 20,
       "products": [
         "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
         "model:memory:0-2x16gb-3-6000-cl38-expo-vengeance-xmp-32gb-x2-6000mhz-cl38-rgb-grey",
@@ -772,6 +772,16 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "יבואן",
+      "count": 12,
+      "products": [
+        "model:motherboard:a520m-ds3h-wifi6e-microatx",
+        "model:motherboard:ace-b760m-d4-gaming-ii-wifi-microatx",
+        "model:motherboard:b450m-d3hp-microatx"
+      ]
+    },
+    {
       "category": "psu",
       "label": "SILENT",
       "count": 12,
@@ -849,6 +859,16 @@
         "model:cpu:225",
         "model:cpu:225-tray",
         "model:cpu:225f-tray"
+      ]
+    },
+    {
+      "category": "gpu",
+      "label": "יבואן",
+      "count": 11,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:128bit-7600-gddr6-rx-xt-8gb",
+        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb"
       ]
     },
     {
@@ -1003,16 +1023,6 @@
     },
     {
       "category": "gpu",
-      "label": "יבואן",
-      "count": 10,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
-        "model:gpu:16g-16gd-5060-geforce-gv-max-n506twf2max-oc-oc-rtx-ti-windforce-16gb"
-      ]
-    },
-    {
-      "category": "gpu",
       "label": "HDMI",
       "count": 10,
       "products": [
@@ -1159,16 +1169,6 @@
         "model:motherboard:a-b760m-pro-wifi-microatx",
         "model:motherboard:b-core-h810m-pro-ultra-microatx",
         "model:motherboard:b760m-bomber-wifi-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "יבואן",
-      "count": 10,
-      "products": [
-        "model:motherboard:a520m-ds3h-wifi6e-microatx",
-        "model:motherboard:ace-b760m-d4-gaming-ii-wifi-microatx",
-        "model:motherboard:b450m-d3hp-microatx"
       ]
     },
     {
@@ -1479,16 +1479,6 @@
         "model:memory:16gb-16k-2-3200-8gb-cl16-ddr4-iii-ntshd4p32dp-shadow-16gb-3200mhz-cl16-black",
         "model:memory:16gb-2-3200-32gb-32k-cl16-ddr4-iii-ntshd4p32dp-shadow-32gb-3200mhz-cl16-black",
         "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "מהירות זיכרון בסיסית",
-      "count": 7,
-      "products": [
-        "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey",
-        "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black",
-        "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white"
       ]
     },
     {

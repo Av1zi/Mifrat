@@ -45,17 +45,6 @@
   },
   {
     "score": 100,
-    "category": "storage",
-    "brand": "Kingston",
-    "listing_a": "1pc:174980",
-    "listing_b": "tms:SNV3S-1000G",
-    "title_a": "כונן Kingston NV3 SSD 1TB עם M.2 2280 PCIe 4.0 NVMe, SNV3S/1000G",
-    "title_b": "Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
-    "match_text_a": "SNV3S-1000G Kingston NV3 SSD 1TB M.2 2280 PCIe 4.0 NVMe SNV3S/1000G",
-    "match_text_b": "SNV3S-1000G Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe"
-  },
-  {
-    "score": 100,
     "category": "gpu",
     "brand": "AMD",
     "listing_a": "1pc:48118",
@@ -108,17 +97,6 @@
     "title_b": "מארז מחשב Antec AX1000 ARGB",
     "match_text_a": "AX1000 Antec AX1000 ARGB 4",
     "match_text_b": "0-761345-10240-7 Antec AX1000 ARGB"
-  },
-  {
-    "score": 93,
-    "category": "storage",
-    "brand": "Kingston",
-    "listing_a": "ivory:107886",
-    "listing_b": "tms:SNV3S-1000G",
-    "title_a": "כונן Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
-    "title_b": "Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
-    "match_text_a": "SNV3S/1000G Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
-    "match_text_b": "SNV3S-1000G Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe"
   },
   {
     "score": 92,
@@ -659,14 +637,14 @@
         "listing_key": "ivory:180046",
         "vendor_sku": "81425602091-6P",
         "title": "מציאון - קירור נוזלי למעבד THERMALRIGHT Aqua Elite 240 ARGB BLACK V6 – גודל 240 מ''מ – צבע שחור - מוחדש",
-        "price": 199
+        "price": 199,
+        "alias_of": "ivory:141806"
       },
       {
         "listing_key": "ivory:141806",
         "vendor_sku": "81425602091-6",
         "title": "קירור נוזלי למעבד THERMALRIGHT Aqua Elite 240 ARGB BLACK V6 – גודל 240 מ''מ – צבע שחור",
-        "price": 249,
-        "alias_of": "ivory:180046"
+        "price": 249
       }
     ]
   },
@@ -1106,7 +1084,13 @@
       }
     ],
     "model_code": "240-omni",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1123,7 +1107,13 @@
       }
     ],
     "model_code": "240-omni",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -1229,7 +1219,13 @@
     "model_code": "360-kraken",
     "manufacturer_pn": [
       "RLKR360B1"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1255,7 +1251,13 @@
     "model_code": "360-kraken",
     "manufacturer_pn": [
       "RLKR360B2"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1272,7 +1274,13 @@
       }
     ],
     "model_code": "360-nautilus-rs",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1305,7 +1313,13 @@
     "model_code": "360-nautilus-rs",
     "manufacturer_pn": [
       "CW9060093WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -1421,7 +1435,13 @@
       }
     ],
     "model_code": "360mm-io-lcd-light-loop",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1445,7 +1465,13 @@
       }
     ],
     "model_code": "360mm-io-lcd-light-loop",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1478,7 +1504,13 @@
     "model_code": "aio-cooler-cpu-h100i-icue-link-liquid",
     "manufacturer_pn": [
       "CW9061005WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1504,7 +1536,13 @@
     "model_code": "aio-cooler-cpu-h100i-icue-link-liquid",
     "manufacturer_pn": [
       "CW9061001WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1530,7 +1568,13 @@
     "model_code": "cooler-tulong-w360-warrior-water",
     "manufacturer_pn": [
       "TULONGW360B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1556,7 +1600,13 @@
     "model_code": "cooler-tulong-w360-warrior-water",
     "manufacturer_pn": [
       "TULONGW360W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1616,7 +1666,13 @@
     "model_code": "flux-pl360",
     "manufacturer_pn": [
       "MLYD36MA23PZR1"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1642,7 +1698,13 @@
     "model_code": "flux-pl360",
     "manufacturer_pn": [
       "MLYD36MA23PZRW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -1842,7 +1904,13 @@
     "model_code": "2-air-pop-tg",
     "manufacturer_pn": [
       "FDCPOA2A03"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1868,7 +1936,13 @@
     "model_code": "2-air-pop-tg",
     "manufacturer_pn": [
       "FDCPOA2A02"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -1988,7 +2062,13 @@
     "model_code": "4000d-frame-modular-rs",
     "manufacturer_pn": [
       "CC9011296WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2014,7 +2094,13 @@
     "model_code": "4000d-frame-modular-rs",
     "manufacturer_pn": [
       "CC9011312WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2185,7 +2271,13 @@
     "model_code": "5000d-frame-rs",
     "manufacturer_pn": [
       "CC9011307WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2211,7 +2303,13 @@
     "model_code": "5000d-frame-rs",
     "manufacturer_pn": [
       "CC9011309WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2244,7 +2342,13 @@
     "model_code": "5000d-frame-rs",
     "manufacturer_pn": [
       "CC9011308WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2270,7 +2374,13 @@
     "model_code": "5000d-frame-rs",
     "manufacturer_pn": [
       "CC9011310WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -2628,7 +2738,13 @@
     "model_code": "a3-wood",
     "manufacturer_pn": [
       "A3WWD"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2654,7 +2770,13 @@
     "model_code": "a3-wood",
     "manufacturer_pn": [
       "A3WWDG"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2680,7 +2802,13 @@
     "model_code": "a3-wood",
     "manufacturer_pn": [
       "A3XWD"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2706,7 +2834,13 @@
     "model_code": "a3-wood",
     "manufacturer_pn": [
       "A3XWDG"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -2736,6 +2870,40 @@
         "vendor": "ivory",
         "vendor_sku": "81425602358-0",
         "title": "מארז מחשב THERMALRIGHT A70 VISION – עם מסך ומאווררים מורכבים – פס תאורה ARGB – חלון צד – צבע שחור",
+        "price": 799
+      }
+    ],
+    "model_code": "a70-vision",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:a70-vision-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:155107",
+        "vendor": "ivory",
+        "vendor_sku": "81425602232-3",
+        "title": "מארז מחשב THERMALRIGHT A70 VISION – עם מסך מורכב – פס תאורה ARGB – חלון צד – צבע לבן",
+        "price": 599
+      }
+    ],
+    "model_code": "a70-vision",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:a70-vision-white-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:173815",
+        "vendor": "ivory",
+        "vendor_sku": "81425602359-7",
+        "title": "מארז מחשב THERMALRIGHT A70 VISION – עם מסך ומאווררים מורכבים – פס תאורה ARGB – חלון צד – צבע לבן",
         "price": 799
       }
     ],
@@ -2994,7 +3162,13 @@
       }
     ],
     "model_code": "c5-curve",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3018,7 +3192,13 @@
       }
     ],
     "model_code": "c5-curve",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "identity_merge",
@@ -3113,47 +3293,27 @@
     "model_code": "chp-era-era-gold-itx-itx-tg"
   },
   {
-    "kind": "variant_conflict",
+    "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:cx700-white",
+    "product_id": "model:case:cx700-elite-rgb-white",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:171583",
-        "vendor": "1pc",
-        "vendor_sku": "CX700ARGB-W",
-        "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 417
+        "listing_key": "tms:CX700RGBELITE-W",
+        "vendor": "tms",
+        "vendor_sku": "CX700RGBELITE-W",
+        "title": "מארז מחשב Antec CX700 RGB Elite White",
+        "price": 308
       },
       {
-        "listing_key": "tms:CX700ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "CX700ARGB-W",
-        "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 315
-      }
-    ],
-    "model_code": "cx700",
-    "manufacturer_pn": [
-      "CX700ARGBW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:cx700-white-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:180962",
+        "listing_key": "ivory:180956",
         "vendor": "ivory",
-        "vendor_sku": "CX700-ARGB-WHITE",
-        "title": "מארז מחשב Antec CX700 ARGB בצבע לבן",
-        "price": 345
+        "vendor_sku": "CX700-RGB-ELITE-WHITE",
+        "title": "מארז מחשב Antec CX700 RGB ELITE עם 6 מאווררי RGB בצבע לבן",
+        "price": 330
       }
     ],
-    "model_code": "cx700",
-    "manufacturer_pn": []
+    "model_code": "cx700-elite-rgb"
   },
   {
     "kind": "identity_merge",
@@ -3420,7 +3580,13 @@
       }
     ],
     "model_code": "m10-tl-vision",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3437,7 +3603,13 @@
       }
     ],
     "model_code": "m10-tl-vision",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3454,7 +3626,13 @@
       }
     ],
     "model_code": "m10-tl-vision",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3471,7 +3649,13 @@
       }
     ],
     "model_code": "m10-tl-vision",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3497,7 +3681,13 @@
     "model_code": "masterbox-nr200p",
     "manufacturer_pn": [
       "MCBNR200PKGNNS00"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3523,7 +3713,13 @@
     "model_code": "masterbox-nr200p",
     "manufacturer_pn": [
       "MCBNR200PWGNNS00"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -3889,7 +4085,13 @@
     "model_code": "12-fan-sl-uni-wireless",
     "manufacturer_pn": [
       "12RSLLCD1W1B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -3906,7 +4108,13 @@
       }
     ],
     "model_code": "12-fan-sl-uni-wireless",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -4084,7 +4292,13 @@
       }
     ],
     "model_code": "120mm-blade-fan-flex-reverse-sl-uni",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4101,7 +4315,13 @@
       }
     ],
     "model_code": "120mm-blade-fan-flex-reverse-sl-uni",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4230,7 +4450,13 @@
     "model_code": "2000-a14ippc-nf",
     "manufacturer_pn": [
       "NFA14IPPC2000"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4256,7 +4482,13 @@
     "model_code": "2000-a14ippc-nf",
     "manufacturer_pn": [
       "NFA14IPPC2000PWM"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4282,7 +4514,13 @@
     "model_code": "2018-af140-fan-led",
     "manufacturer_pn": [
       "CO9050086WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4308,7 +4546,13 @@
     "model_code": "2018-af140-fan-led",
     "manufacturer_pn": [
       "CO9050087WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4334,7 +4578,13 @@
     "model_code": "3-light-pwm-wings",
     "manufacturer_pn": [
       "BL079"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4353,7 +4603,13 @@
     "model_code": "3-light-pwm-wings",
     "manufacturer_pn": [
       "BL078"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4379,7 +4635,13 @@
     "model_code": "3-light-pwm-wings",
     "manufacturer_pn": [
       "BL100"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4405,7 +4667,13 @@
     "model_code": "3-light-pwm-wings",
     "manufacturer_pn": [
       "BL101"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4431,7 +4699,13 @@
     "model_code": "elite-icue-ml140-premium-pwm",
     "manufacturer_pn": [
       "CO9050118WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4457,7 +4731,13 @@
     "model_code": "elite-icue-ml140-premium-pwm",
     "manufacturer_pn": [
       "CO9050119WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4483,7 +4763,13 @@
     "model_code": "fan-nf-r8-redux",
     "manufacturer_pn": [
       "NFR8DUX1200"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4509,7 +4795,13 @@
     "model_code": "fan-nf-r8-redux",
     "manufacturer_pn": [
       "NFR8DUX1800"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -4588,7 +4880,13 @@
     "model_code": "frame-icue-ii-link-pwm-rx360-unified",
     "manufacturer_pn": [
       "CO9051060WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4621,7 +4919,13 @@
     "model_code": "frame-icue-ii-link-pwm-rx360-unified",
     "manufacturer_pn": [
       "CO9051062WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4647,7 +4951,13 @@
     "model_code": "led-ml140-pro-pwm",
     "manufacturer_pn": [
       "CO9050077WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4673,7 +4983,13 @@
     "model_code": "led-ml140-pro-pwm",
     "manufacturer_pn": [
       "CO9050078WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -4722,7 +5038,13 @@
     "model_code": "3-rock-shadow",
     "manufacturer_pn": [
       "BK005"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4748,7 +5070,13 @@
     "model_code": "3-rock-shadow",
     "manufacturer_pn": [
       "BK004"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -4797,7 +5125,13 @@
     "model_code": "a60-cooler-cpu-etian",
     "manufacturer_pn": [
       "CLA60HARGB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4823,7 +5157,13 @@
     "model_code": "a60-cooler-cpu-etian",
     "manufacturer_pn": [
       "CLA60ARGB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4849,7 +5189,13 @@
     "model_code": "b60-bk-cooler-cpu-dig-v2",
     "manufacturer_pn": [
       "CLB60DIGBK"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4875,7 +5221,13 @@
     "model_code": "b60-bk-cooler-cpu-dig-v2",
     "manufacturer_pn": [
       "CLB60DIGBKV2ARGB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -4938,7 +5290,13 @@
       }
     ],
     "model_code": "digital-f620-pro",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4955,7 +5313,13 @@
       }
     ],
     "model_code": "digital-f620-pro",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4974,7 +5338,13 @@
     "model_code": "f400",
     "manufacturer_pn": [
       "F400ARGBW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4993,7 +5363,13 @@
     "model_code": "f400",
     "manufacturer_pn": [
       "F400ARGB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -5010,7 +5386,13 @@
       }
     ],
     "model_code": "f600",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -5027,7 +5409,13 @@
       }
     ],
     "model_code": "f600",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5073,7 +5461,13 @@
         "price": 206
       }
     ],
-    "model_code": "10105f"
+    "model_code": "10105f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5096,7 +5490,13 @@
         "price": 579
       }
     ],
-    "model_code": "10400"
+    "model_code": "10400",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5119,7 +5519,13 @@
         "price": 413
       }
     ],
-    "model_code": "10400f"
+    "model_code": "10400f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5142,7 +5548,13 @@
         "price": 682
       }
     ],
-    "model_code": "10600k"
+    "model_code": "10600k",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5165,7 +5577,13 @@
         "price": 807
       }
     ],
-    "model_code": "10700kf"
+    "model_code": "10700kf",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5188,7 +5606,13 @@
         "price": 480
       }
     ],
-    "model_code": "11400f"
+    "model_code": "11400f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5211,7 +5635,13 @@
         "price": 516
       }
     ],
-    "model_code": "12100"
+    "model_code": "12100",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5234,7 +5664,13 @@
         "price": 658
       }
     ],
-    "model_code": "12600kf"
+    "model_code": "12600kf",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5264,7 +5700,13 @@
         "price": 1283
       }
     ],
-    "model_code": "12700"
+    "model_code": "12700",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5310,7 +5752,13 @@
         "price": 1199
       }
     ],
-    "model_code": "12700f"
+    "model_code": "12700f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5333,7 +5781,13 @@
         "price": 1009
       }
     ],
-    "model_code": "12700kf"
+    "model_code": "12700kf",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5356,7 +5810,13 @@
         "price": 1867
       }
     ],
-    "model_code": "13900f"
+    "model_code": "13900f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5379,7 +5839,13 @@
         "price": 1897
       }
     ],
-    "model_code": "13900k"
+    "model_code": "13900k",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5402,7 +5868,13 @@
         "price": 2050
       }
     ],
-    "model_code": "13900k"
+    "model_code": "13900k",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5432,7 +5904,13 @@
         "price": 550
       }
     ],
-    "model_code": "14100"
+    "model_code": "14100",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5455,7 +5933,13 @@
         "price": 731
       }
     ],
-    "model_code": "14400"
+    "model_code": "14400",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5478,7 +5962,13 @@
         "price": 592
       }
     ],
-    "model_code": "14400f"
+    "model_code": "14400f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5508,7 +5998,13 @@
         "price": 1225
       }
     ],
-    "model_code": "14700f"
+    "model_code": "14700f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5531,7 +6027,13 @@
         "price": 1503
       }
     ],
-    "model_code": "14700k"
+    "model_code": "14700k",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5554,7 +6056,13 @@
         "price": 3412
       }
     ],
-    "model_code": "14900ks"
+    "model_code": "14900ks",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5577,7 +6085,13 @@
         "price": 3349
       }
     ],
-    "model_code": "14900ks"
+    "model_code": "14900ks",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5607,7 +6121,13 @@
         "price": 780
       }
     ],
-    "model_code": "225"
+    "model_code": "225",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5637,7 +6157,13 @@
         "price": 625
       }
     ],
-    "model_code": "225f"
+    "model_code": "225f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5660,7 +6186,13 @@
         "price": 1289
       }
     ],
-    "model_code": "245"
+    "model_code": "245",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5690,7 +6222,13 @@
         "price": 910
       }
     ],
-    "model_code": "250kfplus"
+    "model_code": "250kfplus",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5720,7 +6258,13 @@
         "price": 1020
       }
     ],
-    "model_code": "250kplus"
+    "model_code": "250kplus",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5743,7 +6287,13 @@
         "price": 1320
       }
     ],
-    "model_code": "265f"
+    "model_code": "265f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5766,7 +6316,13 @@
         "price": 1541
       }
     ],
-    "model_code": "270kplus"
+    "model_code": "270kplus",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5796,7 +6352,13 @@
         "price": 1490
       }
     ],
-    "model_code": "270kplus"
+    "model_code": "270kplus",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5819,7 +6381,13 @@
         "price": 2622
       }
     ],
-    "model_code": "285"
+    "model_code": "285",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5842,7 +6410,13 @@
         "price": 2622
       }
     ],
-    "model_code": "285"
+    "model_code": "285",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5865,7 +6439,13 @@
         "price": 193
       }
     ],
-    "model_code": "3300x"
+    "model_code": "3300x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5888,7 +6468,13 @@
         "price": 211
       }
     ],
-    "model_code": "3500"
+    "model_code": "3500",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5911,7 +6497,13 @@
         "price": 404
       }
     ],
-    "model_code": "5500"
+    "model_code": "5500",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5934,7 +6526,13 @@
         "price": 426
       }
     ],
-    "model_code": "5500f"
+    "model_code": "5500f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5964,7 +6562,13 @@
         "price": 538
       }
     ],
-    "model_code": "5600x"
+    "model_code": "5600x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5987,7 +6591,13 @@
         "price": 709
       }
     ],
-    "model_code": "5700x"
+    "model_code": "5700x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6010,7 +6620,56 @@
         "price": 806
       }
     ],
-    "model_code": "5755g"
+    "model_code": "5755g",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:5800x3d",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:164657",
+        "vendor": "1pc",
+        "vendor_sku": "100-100000651WOF",
+        "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
+        "price": 1823
+      },
+      {
+        "listing_key": "tms:100-100000651WOF",
+        "vendor": "tms",
+        "vendor_sku": "100-100000651WOF",
+        "title": "AMD Ryzen 7 5800X3D AM4 Box",
+        "price": 1635
+      }
+    ],
+    "model_code": "5800x3d",
+    "manufacturer_pn": [
+      "100100000651WOF"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:5800x3d-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:168817",
+        "vendor": "ivory",
+        "vendor_sku": "100-100000651POF",
+        "title": "מעבד AMD Ryzen 7 5800X3D | טכנולוגיית 3D V-Cache | תושבת AM4 | אריזת Box",
+        "price": 1540
+      }
+    ],
+    "model_code": "5800x3d",
+    "manufacturer_pn": []
   },
   {
     "kind": "identity_merge",
@@ -6033,7 +6692,13 @@
         "price": 785
       }
     ],
-    "model_code": "7600x"
+    "model_code": "7600x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6063,7 +6728,13 @@
         "price": 825
       }
     ],
-    "model_code": "7700"
+    "model_code": "7700",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6079,13 +6750,6 @@
         "price": 1091
       },
       {
-        "listing_key": "ivory:72257",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000591",
-        "title": "מעבד AMD Ryzen 7 7700X 4.5GHz 8MB AM5 Tray",
-        "price": 955
-      },
-      {
         "listing_key": "tms:100-000000591",
         "vendor": "tms",
         "vendor_sku": "100-000000591",
@@ -6093,7 +6757,13 @@
         "price": 1009
       }
     ],
-    "model_code": "7700x"
+    "model_code": "7700x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6116,7 +6786,13 @@
         "price": 660
       }
     ],
-    "model_code": "7740x"
+    "model_code": "7740x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6146,7 +6822,13 @@
         "price": 475
       }
     ],
-    "model_code": "8400f"
+    "model_code": "8400f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6166,10 +6848,16 @@
         "vendor": "tms",
         "vendor_sku": "100-000001183",
         "title": "AMD Ryzen 5 PRO 8500G AM5 Tray",
-        "price": 628
+        "price": 641
       }
     ],
-    "model_code": "8500g"
+    "model_code": "8500g",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6192,7 +6880,13 @@
         "price": 670
       }
     ],
-    "model_code": "8700f"
+    "model_code": "8700f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6215,7 +6909,13 @@
         "price": 404
       }
     ],
-    "model_code": "9300t"
+    "model_code": "9300t",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6238,7 +6938,13 @@
         "price": 829
       }
     ],
-    "model_code": "9600x"
+    "model_code": "9600x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6268,7 +6974,13 @@
         "price": 1099
       }
     ],
-    "model_code": "9700x"
+    "model_code": "9700x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6291,7 +7003,13 @@
         "price": 2131
       }
     ],
-    "model_code": "9850x3d"
+    "model_code": "9850x3d",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6314,7 +7032,13 @@
         "price": 1794
       }
     ],
-    "model_code": "9900x"
+    "model_code": "9900x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6344,7 +7068,13 @@
         "price": 2199
       }
     ],
-    "model_code": "9900x3d"
+    "model_code": "9900x3d",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6374,7 +7104,13 @@
         "price": 2030
       }
     ],
-    "model_code": "9950x"
+    "model_code": "9950x",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6404,7 +7140,13 @@
         "price": 3890
       }
     ],
-    "model_code": "9950x3d2"
+    "model_code": "9950x3d2",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6477,6 +7219,63 @@
   {
     "kind": "variant_conflict",
     "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-rgb-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:210599",
+        "vendor": "1pc",
+        "vendor_sku": "KF560C30BWEAK2-32",
+        "title": "קיט זיכרון Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 בצבע לבן",
+        "price": 2547
+      },
+      {
+        "listing_key": "tms:KF560C30BWEAK2-32",
+        "vendor": "tms",
+        "vendor_sku": "KF560C30BWEAK2-32",
+        "title": "Kingston FURY Beast RGB DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
+        "price": 2647
+      }
+    ],
+    "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
+    "manufacturer_pn": [
+      "KF560C30BWEAK232"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-6000-beast-cl30-expo-fury-xmp-32gb-x2-6000mhz-cl30-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:KF560C30BWEK2-32",
+        "vendor": "tms",
+        "vendor_sku": "KF560C30BWEK2-32",
+        "title": "Kingston FURY Beast DDR5 32GB (2x16GB) 6000 CL30 White EXPO/XMP 3.0",
+        "price": 2916
+      }
+    ],
+    "model_code": "0-2x16gb-3-6000-beast-cl30-expo-fury-xmp",
+    "manufacturer_pn": [
+      "KF560C30BWEK232"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
     "product_id": "model:memory:0-2x16gb-3-6000-cl30-ripjaws-s5-xmp-32gb-x2-6000mhz-cl30-black",
     "vendor": "",
     "offers": [
@@ -6498,7 +7297,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-ripjaws-s5-xmp",
     "manufacturer_pn": [
       "6000J3036F16GX2RS5K"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6524,7 +7329,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-ripjaws-s5-xmp",
     "manufacturer_pn": [
       "6000J3040F16GX2RS5K"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6550,7 +7361,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
     "manufacturer_pn": [
       "6000J3036F16GX2TZ5RK"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6576,7 +7393,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
     "manufacturer_pn": [
       "6000J3040F16GX2TZ5K"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6602,7 +7425,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
     "manufacturer_pn": [
       "6000J3040F16GX2TZ5RK"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6628,7 +7457,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
     "manufacturer_pn": [
       "6000J3040F16GX2TZ5RS"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6654,7 +7489,13 @@
     "model_code": "0-2x16gb-3-6000-cl30-trident-xmp-z5",
     "manufacturer_pn": [
       "6000J3040F16GX2TZ5S"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6680,7 +7521,13 @@
     "model_code": "0-2x16gb-3-6200-cl36-dominator-xmp",
     "manufacturer_pn": [
       "CMT32GX5M2E6200C36"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6706,7 +7553,13 @@
     "model_code": "0-2x16gb-3-6200-cl36-dominator-xmp",
     "manufacturer_pn": [
       "CMT32GX5M2X6200C36"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6732,7 +7585,13 @@
     "model_code": "0-2x24gb-3-7000-cl40-vengeance-xmp",
     "manufacturer_pn": [
       "CMH48GX5M2B7000C40"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6758,7 +7617,13 @@
     "model_code": "0-2x24gb-3-7000-cl40-vengeance-xmp",
     "manufacturer_pn": [
       "CMK48GX5M2B7000C40"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6861,13 +7726,19 @@
         "vendor": "tms",
         "vendor_sku": "GAOG432GB3200C16BDC",
         "title": "GeIL DDR4 32GB (2x16GB) 3200 CL16 ORION Edition Gray",
-        "price": 1045
+        "price": 1090
       }
     ],
     "model_code": "2x16gb-3200-cl16-orion",
     "manufacturer_pn": [
       "GAOG432GB3200C16BDC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6879,14 +7750,20 @@
         "listing_key": "tms:GAOSG432GB3200C16BDC",
         "vendor": "tms",
         "vendor_sku": "GAOSG432GB3200C16BDC",
-        "title": "GEIL DDR4 32GB (2x16GB) 3200 CL16 ORION RGB מהדורת בצבע אפור",
-        "price": 1077
+        "title": "GEIL DDR4 32GB (2x16GB) 3200 CL16 ORION RGB בצבע אפור",
+        "price": 1121
       }
     ],
     "model_code": "2x16gb-3200-cl16-orion",
     "manufacturer_pn": [
       "GAOSG432GB3200C16BDC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6905,7 +7782,13 @@
     "model_code": "2x16gb-6000-amd-cl36-orion-v",
     "manufacturer_pn": [
       "GAVSG532GB6000C36CDC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -6924,7 +7807,13 @@
     "model_code": "2x16gb-6000-amd-cl36-orion-v",
     "manufacturer_pn": [
       "GAVG532GB6000C36CDC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6947,7 +7836,13 @@
         "price": 2561
       }
     ],
-    "model_code": "2x16gb-6000-bolt-cl30-v"
+    "model_code": "2x16gb-6000-bolt-cl30-v",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "same_memory_kit_title"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6970,7 +7865,13 @@
         "price": 2803
       }
     ],
-    "model_code": "2x16gb-6000-cl28-urban-v"
+    "model_code": "2x16gb-6000-cl28-urban-v",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "same_memory_kit_title"
+    }
   },
   {
     "kind": "identity_merge",
@@ -6993,7 +7894,13 @@
         "price": 2734
       }
     ],
-    "model_code": "2x16gb-6000-cl30-cras-v"
+    "model_code": "2x16gb-6000-cl30-cras-v",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "same_memory_kit_title"
+    }
   },
   {
     "kind": "identity_merge",
@@ -7016,7 +7923,13 @@
         "price": 5727
       }
     ],
-    "model_code": "2x32gb-6400-cl32-cras-v"
+    "model_code": "2x32gb-6400-cl32-cras-v",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "same_memory_kit_title"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7028,8 +7941,8 @@
         "listing_key": "tms:GAOG416GB3200C16BDC",
         "vendor": "tms",
         "vendor_sku": "GAOG416GB3200C16BDC",
-        "title": "GEIL DDR4 16GB (2x8GB) 3200 CL16 ORION מהדורת בצבע אפור",
-        "price": 579
+        "title": "GEIL DDR4 16GB (2x8GB) 3200 CL16 ORION בצבע אפור",
+        "price": 556
       },
       {
         "listing_key": "1pc:222244",
@@ -7042,7 +7955,13 @@
     "model_code": "2x8gb-3200-cl16-orion",
     "manufacturer_pn": [
       "GAOG416GB3200C16BDC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7054,14 +7973,20 @@
         "listing_key": "tms:GAOSG416GB3200C16BDC",
         "vendor": "tms",
         "vendor_sku": "GAOSG416GB3200C16BDC",
-        "title": "GEIL DDR4 16GB (2x8GB) 3200 CL16 ORION RGB מהדורת בצבע אפור",
-        "price": 592
+        "title": "GEIL DDR4 16GB (2x8GB) 3200 CL16 ORION RGB בצבע אפור",
+        "price": 588
       }
     ],
     "model_code": "2x8gb-3200-cl16-orion",
     "manufacturer_pn": [
       "GAOSG416GB3200C16BDC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -7133,7 +8058,13 @@
     "model_code": "aorus-elite-wifi7-x870m",
     "manufacturer_pn": [
       "GX870MAORUSELITEWIFI7"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7159,7 +8090,13 @@
     "model_code": "aorus-elite-wifi7-x870m",
     "manufacturer_pn": [
       "GX870MAORUSELITEWIFI7I"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7192,7 +8129,13 @@
     "model_code": "b550m-k-prime",
     "manufacturer_pn": [
       "90MB1GC0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7218,7 +8161,13 @@
     "model_code": "b550m-k-prime",
     "manufacturer_pn": [
       "90MB14V0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -7267,7 +8216,13 @@
     "model_code": "b650-e-gaming-tuf-wifi",
     "manufacturer_pn": [
       "90MB1GT0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7293,7 +8248,13 @@
     "model_code": "b650-e-gaming-tuf-wifi",
     "manufacturer_pn": [
       "90MB1LT0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7319,7 +8280,13 @@
     "model_code": "b760-ds3h",
     "manufacturer_pn": [
       "GB760DS3HGEN5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7345,7 +8312,13 @@
     "model_code": "b760-ds3h",
     "manufacturer_pn": [
       "GB760DS3H"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -7440,7 +8413,13 @@
     "model_code": "b860m-e",
     "manufacturer_pn": [
       "GB860ME"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7466,7 +8445,13 @@
     "model_code": "b860m-e",
     "manufacturer_pn": [
       "GB860MEGEN5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7492,7 +8477,13 @@
     "model_code": "b860m-gaming-tuf-wifi",
     "manufacturer_pn": [
       "90MB1JV0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7518,7 +8509,13 @@
     "model_code": "b860m-gaming-tuf-wifi",
     "manufacturer_pn": [
       "90MB1JW0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7544,7 +8541,13 @@
     "model_code": "eagle-wifi7-z890",
     "manufacturer_pn": [
       "GZ890EAGLEWIFI7PLUS"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7563,7 +8566,13 @@
     "model_code": "eagle-wifi7-z890",
     "manufacturer_pn": [
       "GZ890EAGLEWIFI7"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7589,7 +8598,13 @@
     "model_code": "eagle-z890",
     "manufacturer_pn": [
       "GZ890EAGLEPLUS"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7615,7 +8630,13 @@
     "model_code": "eagle-z890",
     "manufacturer_pn": [
       "GZ890EAGLE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7641,7 +8662,13 @@
     "model_code": "gaming-h810m-wifi6",
     "manufacturer_pn": [
       "GH810MGAMINGWIFI6"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7667,7 +8694,13 @@
     "model_code": "gaming-h810m-wifi6",
     "manufacturer_pn": [
       "GH810MGAMINGWIFI6GEN5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7693,7 +8726,13 @@
     "model_code": "1-1000rz-3-triton",
     "manufacturer_pn": [
       "SSTTR1000RGMWWW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7719,7 +8758,13 @@
     "model_code": "1-1000rz-3-triton",
     "manufacturer_pn": [
       "SSTTR1000RGM"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7754,6 +8799,61 @@
     ],
     "model_code": "1-1200-3-gx-vertex",
     "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "psu",
+    "product_id": "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:216309",
+        "vendor": "1pc",
+        "vendor_sku": "GSK850V2-W",
+        "title": "ספק כוח Antec GSK 850 V2 850W מודולרי לחלוטין בצבע לבן",
+        "price": 479
+      },
+      {
+        "listing_key": "tms:GSK850V2-W",
+        "vendor": "tms",
+        "vendor_sku": "GSK850V2-W",
+        "title": "ספק כוח Antec GSK 850 V2 850W ATX3.1 80+ Gold Full Modular White",
+        "price": 453
+      }
+    ],
+    "model_code": "1-850-atx3-full-gsk-modular-v2",
+    "manufacturer_pn": [
+      "GSK850V2W"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "psu",
+    "product_id": "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:GSK850V2",
+        "vendor": "tms",
+        "vendor_sku": "GSK850V2",
+        "title": "ספק כוח Antec GSK 850 V2 850W ATX3.1 80+ Gold Full Modular",
+        "price": 435
+      }
+    ],
+    "model_code": "1-850-atx3-full-gsk-modular-v2",
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -7940,7 +9040,13 @@
     "model_code": "750-csk-dc",
     "manufacturer_pn": [
       "CSK750DCW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7966,7 +9072,13 @@
     "model_code": "750-csk-dc",
     "manufacturer_pn": [
       "CSK750DC"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -7992,7 +9104,13 @@
     "model_code": "fully-modular-rm750x-shift",
     "manufacturer_pn": [
       "CP9020273EU"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8018,7 +9136,13 @@
     "model_code": "fully-modular-rm750x-shift",
     "manufacturer_pn": [
       "CP9020298EU"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8097,7 +9221,13 @@
     "model_code": "0-5-9100-pro",
     "manufacturer_pn": [
       "MZVAP1T0BW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8123,7 +9253,13 @@
     "model_code": "0-5-9100-pro",
     "manufacturer_pn": [
       "MZVAP1T0CW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8156,7 +9292,13 @@
     "model_code": "0-5-9100-pro",
     "manufacturer_pn": [
       "MZVAP2T0BW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8176,13 +9318,19 @@
         "vendor": "tms",
         "vendor_sku": "MZ-VAP2T0CW",
         "title": "Samsung 9100 PRO SSD 2TB PCIe 5.0 NVMe M.2 with Heatsink",
-        "price": 2198
+        "price": 2243
       }
     ],
     "model_code": "0-5-9100-pro",
     "manufacturer_pn": [
       "MZVAP2T0CW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8208,7 +9356,13 @@
     "model_code": "0-5-9100-pro",
     "manufacturer_pn": [
       "MZVAP8T0CW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8227,7 +9381,13 @@
     "model_code": "0-5-9100-pro",
     "manufacturer_pn": [
       "MZVAP8T0BW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8253,7 +9413,13 @@
     "model_code": "2-256gb-5-sata3-ssd",
     "manufacturer_pn": [
       "MS256GBX8"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8270,7 +9436,13 @@
       }
     ],
     "model_code": "2-256gb-5-sata3-ssd",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8303,7 +9475,13 @@
     "model_code": "2280-5-t710",
     "manufacturer_pn": [
       "CT2000T710SSD8"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8322,7 +9500,13 @@
     "model_code": "2280-5-t710",
     "manufacturer_pn": [
       "CT2000T710SSD5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8348,7 +9532,13 @@
     "model_code": "ai-skyhawk",
     "manufacturer_pn": [
       "ST20000VE002"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8374,7 +9564,13 @@
     "model_code": "ai-skyhawk",
     "manufacturer_pn": [
       "ST20000VE003"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8400,7 +9596,13 @@
     "model_code": "blue-wd",
     "manufacturer_pn": [
       "WD40EZAX"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8426,7 +9628,13 @@
     "model_code": "blue-wd",
     "manufacturer_pn": [
       "WD40EZZX"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8475,7 +9683,13 @@
     "model_code": "t705",
     "manufacturer_pn": [
       "CT4000T705SSD3"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8501,7 +9715,13 @@
     "model_code": "t705",
     "manufacturer_pn": [
       "CT4000T705SSD5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8532,7 +9752,13 @@
       }
     ],
     "model_code": "7800x3d",
-    "merged_from": "model:cpu:7800x3d-tray"
+    "merged_from": "model:cpu:7800x3d-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "split_candidate",
@@ -8553,9 +9779,22 @@
         "vendor_sku": "SNV3S/1000G",
         "title": "כונן Kingston 1TB NV3 PCIe 4.0 NVMe SSD M.2",
         "price": 649
+      },
+      {
+        "listing_key": "tms:SNV3S-1000G",
+        "vendor": "tms",
+        "vendor_sku": "SNV3S-1000G",
+        "title": "Kingston 1TB SSD NV3 M.2 2280 PCIe 4.0 NVMe",
+        "price": 736
       }
     ],
-    "model_code": "0-1000g-2280-4-nv3-snv3s"
+    "model_code": "0-1000g-2280-4-nv3-snv3s",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "split_candidate",
@@ -8601,7 +9840,13 @@
         "price": 845
       }
     ],
-    "model_code": "a4-case-h2o"
+    "model_code": "a4-case-h2o",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "split_candidate",
@@ -8678,7 +9923,13 @@
       }
     ],
     "model_code": "9800x3d",
-    "merged_from": "model:cpu:9800x3d-tray"
+    "merged_from": "model:cpu:9800x3d-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "split_candidate",
@@ -8708,7 +9959,13 @@
         "price": 414
       }
     ],
-    "model_code": "dynamic-mini-o11-v2"
+    "model_code": "dynamic-mini-o11-v2",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "split_candidate",
@@ -8724,7 +9981,13 @@
         "price": 2350
       }
     ],
-    "model_code": "9850x3d"
+    "model_code": "9850x3d",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "split_candidate",
@@ -8751,30 +10014,6 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:corei512400-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:43093",
-        "vendor": "ivory",
-        "vendor_sku": "I5-12400",
-        "title": "מעבד Intel Core i5-12400 Alder Lake Tray",
-        "price": 745
-      },
-      {
-        "listing_key": "1pc:109018",
-        "vendor": "1pc",
-        "vendor_sku": "C12400T",
-        "title": "מעבד Intel Core i5 12400 /1700 - TRAY",
-        "price": 619
-      }
-    ],
-    "model_code": "12400",
-    "merged_from": "model:cpu:12400-tray"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
     "product_id": "model:cpu:ryzen97900x-tray",
     "vendor": "",
     "offers": [
@@ -8794,7 +10033,13 @@
       }
     ],
     "model_code": "7900x",
-    "merged_from": "model:cpu:7900x-tray"
+    "merged_from": "model:cpu:7900x-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8818,7 +10063,13 @@
       }
     ],
     "model_code": "7500f",
-    "merged_from": "model:cpu:7500f-tray"
+    "merged_from": "model:cpu:7500f-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8842,7 +10093,13 @@
       }
     ],
     "model_code": "5800x3d",
-    "merged_from": "model:cpu:5800x3d-tray"
+    "merged_from": "model:cpu:5800x3d-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8866,7 +10123,13 @@
       }
     ],
     "model_code": "5600",
-    "merged_from": "model:cpu:5600-tray"
+    "merged_from": "model:cpu:5600-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8897,7 +10160,13 @@
       }
     ],
     "model_code": "9600x",
-    "merged_from": "model:cpu:9600x-tray"
+    "merged_from": "model:cpu:9600x-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8910,7 +10179,7 @@
         "vendor": "tms",
         "vendor_sku": "100-000001406",
         "title": "AMD Ryzen 5 9500F AM5 Tray",
-        "price": 707
+        "price": 676
       },
       {
         "listing_key": "1pc:221475",
@@ -8921,7 +10190,13 @@
       }
     ],
     "model_code": "9500f",
-    "merged_from": "model:cpu:9500f-tray"
+    "merged_from": "model:cpu:9500f-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -8952,7 +10227,13 @@
       }
     ],
     "model_code": "8700f",
-    "merged_from": "model:cpu:8700f-tray"
+    "merged_from": "model:cpu:8700f-tray",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -9589,37 +10870,6 @@
       }
     ],
     "model_code": "7700",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7700x",
-    "vendor": "ivory",
-    "offers": [
-      {
-        "listing_key": "ivory:57254",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000591WOF",
-        "title": "מעבד AMD Ryzen 7 7700X 4.5GHz 32MB AM5 Box",
-        "price": 1354
-      },
-      {
-        "listing_key": "ivory:72257",
-        "vendor": "ivory",
-        "vendor_sku": "100-000000591",
-        "title": "מעבד AMD Ryzen 7 7700X 4.5GHz 8MB AM5 Tray",
-        "price": 955
-      }
-    ],
-    "model_code": "7700x",
     "resolved": false,
     "reason": "price/spec tags disagree",
     "auto_resolved": true,
@@ -10586,216 +11836,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:4210",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XES4210",
-        "vendor": "tms",
-        "vendor_sku": "XES4210",
-        "title": "Intel XEON Silver 4210",
-        "price": 2347
-      }
-    ],
-    "model_code": "4210",
-    "resolved": false,
-    "reason": "tms:XES4210: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XES4210": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:4214",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XES4214",
-        "vendor": "tms",
-        "vendor_sku": "XES4214",
-        "title": "Intel XEON Silver 4214",
-        "price": 3178
-      }
-    ],
-    "model_code": "4214",
-    "resolved": false,
-    "reason": "tms:XES4214: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XES4214": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:4314",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XES4314",
-        "vendor": "tms",
-        "vendor_sku": "XES4314",
-        "title": "Intel XEON Silver 4314",
-        "price": null
-      }
-    ],
-    "model_code": "4314",
-    "resolved": false,
-    "reason": "tms:XES4314: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XES4314": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:4316",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XES4316",
-        "vendor": "tms",
-        "vendor_sku": "XES4316",
-        "title": "Intel XEON Silver 4316",
-        "price": null
-      }
-    ],
-    "model_code": "4316",
-    "resolved": false,
-    "reason": "tms:XES4316: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XES4316": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:5215",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XEG5215",
-        "vendor": "tms",
-        "vendor_sku": "XEG5215",
-        "title": "XEON Gold 5215",
-        "price": 31027
-      }
-    ],
-    "model_code": "5215",
-    "resolved": false,
-    "reason": "tms:XEG5215: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XEG5215": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:6230",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XEG6230",
-        "vendor": "tms",
-        "vendor_sku": "XEG6230",
-        "title": "XEON Gold 6230",
-        "price": 9263
-      }
-    ],
-    "model_code": "6230",
-    "resolved": false,
-    "reason": "tms:XEG6230: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XEG6230": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:6240m",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:XEG6240M",
-        "vendor": "tms",
-        "vendor_sku": "XEG6240M",
-        "title": "Intel XEON Gold 6240M",
-        "price": 31027
-      }
-    ],
-    "model_code": "6240m",
-    "resolved": false,
-    "reason": "tms:XEG6240M: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:XEG6240M": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7302",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP7302",
-        "vendor": "tms",
-        "vendor_sku": "EP7302",
-        "title": "AMD EPYC 7302 16-Core (32-Threads)",
-        "price": 2667
-      }
-    ],
-    "model_code": "7302",
-    "resolved": false,
-    "reason": "tms:EP7302: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP7302": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7402",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP7402",
-        "vendor": "tms",
-        "vendor_sku": "EP7402",
-        "title": "AMD EPYC 7402 24-Core (48-Threads)",
-        "price": null
-      }
-    ],
-    "model_code": "7402",
-    "resolved": false,
-    "reason": "tms:EP7402: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP7402": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7402p",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP7402P",
-        "vendor": "tms",
-        "vendor_sku": "EP7402P",
-        "title": "AMD EPYC 7402P 24-Core (48-Threads)",
-        "price": 3555
-      }
-    ],
-    "model_code": "7402p",
-    "resolved": false,
-    "reason": "tms:EP7402P: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP7402P": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:7500",
     "vendor": "",
     "offers": [
@@ -10812,69 +11852,6 @@
     "reason": "1pc:134718: no packaging stated: Box by default (retailer code C7500T-P not read as packaging)",
     "packaging_basis": {
       "1pc:134718": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7642",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP7642",
-        "vendor": "tms",
-        "vendor_sku": "EP7642",
-        "title": "AMD EPYC 7642 48-Core (96-Threads)",
-        "price": null
-      }
-    ],
-    "model_code": "7642",
-    "resolved": false,
-    "reason": "tms:EP7642: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP7642": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7713",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP7713",
-        "vendor": "tms",
-        "vendor_sku": "EP7713",
-        "title": "AMD EPYC 7713 64-Core (128-Threads)",
-        "price": null
-      }
-    ],
-    "model_code": "7713",
-    "resolved": false,
-    "reason": "tms:EP7713: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP7713": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7763",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP7763",
-        "vendor": "tms",
-        "vendor_sku": "EP7763",
-        "title": "AMD EPYC 7763 64-Сore (128-Threads)",
-        "price": null
-      }
-    ],
-    "model_code": "7763",
-    "resolved": false,
-    "reason": "tms:EP7763: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP7763": "default"
     }
   },
   {
@@ -10930,27 +11907,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:epyc9654-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:EP9654",
-        "vendor": "tms",
-        "vendor_sku": "EP9654",
-        "title": "AMD EPYC 9654 96-Core (192-Threads)",
-        "price": 17682
-      }
-    ],
-    "model_code": "9654",
-    "resolved": false,
-    "reason": "tms:EP9654: no packaging stated: Box by default",
-    "packaging_basis": {
-      "tms:EP9654": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:g2030",
     "vendor": "",
     "offers": [
@@ -11000,7 +11956,13 @@
     "model_code": "240-nautilus-rs",
     "manufacturer_pn": [
       "CW9060088WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11040,7 +12002,13 @@
     "model_code": "240-argb-nautilus-rs",
     "manufacturer_pn": [
       "CW9060092WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11080,7 +12048,13 @@
     "model_code": "240-argb-nautilus-rs",
     "manufacturer_pn": [
       "CW9060094WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11106,7 +12080,13 @@
     "model_code": "360-360-aorus-aorus-elite-elite-gp",
     "manufacturer_pn": [
       "GPAORUSELITE360"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11125,7 +12105,13 @@
     "model_code": "360-aorus-elite-ice",
     "manufacturer_pn": [
       "GPAORUSELITE360I"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11144,7 +12130,13 @@
     "model_code": "360-aorus-elite-gp-ice",
     "manufacturer_pn": [
       "GPAORUSELITE360ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11170,7 +12162,13 @@
     "model_code": "360-aorus-aoruswii360i-cooler-gp-gp-ice-ii-liquid-waterforce",
     "manufacturer_pn": [
       "GPAORUSWII360I"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11189,7 +12187,13 @@
     "model_code": "360-aorus-cooler-gp-ii-liquid-waterforce",
     "manufacturer_pn": [
       "GPAORUSWII360"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11215,7 +12219,13 @@
     "model_code": "360-eagle",
     "manufacturer_pn": [
       "GPGIGABYTEEAGLE360"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11241,7 +12251,13 @@
     "model_code": "360-eagle-ice",
     "manufacturer_pn": [
       "GPGIGABYTEEAGLE360I"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11267,7 +12283,13 @@
     "model_code": "360-gaming",
     "manufacturer_pn": [
       "GPGIGABYTEGME360"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11293,7 +12315,13 @@
     "model_code": "360-gaming-ice",
     "manufacturer_pn": [
       "GPGIGABYTEGME360I"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11333,7 +12361,13 @@
     "model_code": "360-argb-nautilus-rs",
     "manufacturer_pn": [
       "CW9060095WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11350,7 +12384,13 @@
       }
     ],
     "model_code": "2800x-argb-r-rs",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11367,7 +12407,13 @@
       }
     ],
     "model_code": "2800x-r-rs",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11384,7 +12430,13 @@
       }
     ],
     "model_code": "2800x-argb-r-rs",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11401,7 +12453,13 @@
       }
     ],
     "model_code": "2800x-r-rs",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11434,7 +12492,13 @@
     "model_code": "argb-cx300",
     "manufacturer_pn": [
       "CX300ARGB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11451,7 +12515,13 @@
       }
     ],
     "model_code": "argb-cx300",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11468,7 +12538,13 @@
       }
     ],
     "model_code": "argb-cx800",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11494,7 +12570,13 @@
     "model_code": "c201-ice-panoramic",
     "manufacturer_pn": [
       "GBC201PI"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11508,19 +12590,18 @@
         "vendor_sku": "GB-C201P",
         "title": "מארז מחשב Gigabyte C201 Panoramic בצבע שחור",
         "price": 359
-      },
-      {
-        "listing_key": "tms:GB-C201P",
-        "vendor": "tms",
-        "vendor_sku": "GB-C201P",
-        "title": "מארז מחשב Gigabyte C201 Panoramic",
-        "price": 343
       }
     ],
     "model_code": "c201-panoramic",
     "manufacturer_pn": [
       "GBC201P"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11546,7 +12627,13 @@
     "model_code": "c500-ice-panoramic-stealth",
     "manufacturer_pn": [
       "GBC500PIST"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11572,7 +12659,13 @@
     "model_code": "c500-panoramic-stealth",
     "manufacturer_pn": [
       "GBC500PST"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11598,7 +12691,13 @@
     "model_code": "cx200m-cx200mrgbelitew-elite",
     "manufacturer_pn": [
       "CX200MRGBELITEW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11615,7 +12714,13 @@
       }
     ],
     "model_code": "cx200m-elite-rgb",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11648,7 +12753,75 @@
     "model_code": "argb-cx700",
     "manufacturer_pn": [
       "CX700ARGB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:cx700-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:171583",
+        "vendor": "1pc",
+        "vendor_sku": "CX700ARGB-W",
+        "title": "מארז מחשב Antec CX700 ARGB White",
+        "price": 417
+      },
+      {
+        "listing_key": "ivory:180962",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-ARGB-WHITE",
+        "title": "מארז מחשב Antec CX700 ARGB בצבע לבן",
+        "price": 345
+      },
+      {
+        "listing_key": "tms:CX700ARGB-W",
+        "vendor": "tms",
+        "vendor_sku": "CX700ARGB-W",
+        "title": "מארז מחשב Antec CX700 ARGB White",
+        "price": 315
+      }
+    ],
+    "model_code": "argb-cx700",
+    "manufacturer_pn": [
+      "CX700ARGBW"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case",
+    "product_id": "model:case:cx700-elite-rgb-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:180953",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-RGB-ELITE",
+        "title": "מארז מחשב Antec CX700 RGB ELITE עם 6 מאווררי RGB בצבע שחור",
+        "price": 330
+      }
+    ],
+    "model_code": "cx700-elite-rgb",
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11674,7 +12847,13 @@
     "model_code": "120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIN1F3B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11700,7 +12879,13 @@
     "model_code": "120mm-12rslin1f1b-blade-fan-flex-inf-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIN1F1B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11726,7 +12911,13 @@
     "model_code": "120mm-blade-fan-flex-inf-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIN1F1W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11752,7 +12943,13 @@
     "model_code": "120mm-12rslin1f3w-3-blade-fan-flex-inf-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIN1F3W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11778,7 +12975,13 @@
     "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F3B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11804,7 +13007,13 @@
     "model_code": "120mm-12rslind1f1b-blade-fan-flex-inf-lcd-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F1B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11830,7 +13039,13 @@
     "model_code": "120mm-blade-fan-flex-inf-lcd-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F1W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11856,7 +13071,13 @@
     "model_code": "120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni",
     "manufacturer_pn": [
       "12RSLIND1F3W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11882,7 +13103,13 @@
     "model_code": "120mm-12rtllcd1f3b-3-blade-fan-flex-lcd-pack-reverse-tl-uni",
     "manufacturer_pn": [
       "12RTLLCD1F3B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11908,7 +13135,13 @@
     "model_code": "120mm-blade-fan-flex-lcd-reverse-tl-uni",
     "manufacturer_pn": [
       "12RTLLCD1F1B"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11934,7 +13167,13 @@
     "model_code": "120mm-blade-fan-flex-lcd-reverse-tl-uni",
     "manufacturer_pn": [
       "12RTLLCD1F1W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11960,7 +13199,13 @@
     "model_code": "120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni",
     "manufacturer_pn": [
       "12RTLLCD1F3W"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -11986,7 +13231,13 @@
     "model_code": "2-fan-icue-pwm-ql140-single",
     "manufacturer_pn": [
       "CO9050100WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12019,7 +13270,13 @@
     "model_code": "9050099-co-icue-ql140-ww",
     "manufacturer_pn": [
       "CO9050099WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12045,7 +13302,13 @@
     "model_code": "3-bl066-pwm-silent-wings",
     "manufacturer_pn": [
       "BL066"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12071,7 +13334,13 @@
     "model_code": "4-pwm-silent-wings",
     "manufacturer_pn": [
       "BL093"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12097,7 +13366,13 @@
     "model_code": "4-bl114-pwm-silent-wings",
     "manufacturer_pn": [
       "BL114"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12123,7 +13398,13 @@
     "model_code": "4-pwm-silent-wings",
     "manufacturer_pn": [
       "BL096"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12149,7 +13430,13 @@
     "model_code": "3-bl070-high-pwm-silent-speed-wings",
     "manufacturer_pn": [
       "BL070"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12175,7 +13462,13 @@
     "model_code": "4-bl117-high-pwm-silent-speed-wings",
     "manufacturer_pn": [
       "BL117"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12201,7 +13494,13 @@
     "model_code": "3-d12tf-duo-f120-fans-rf-triple-w1",
     "manufacturer_pn": [
       "RFD12TFW1"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12227,7 +13526,13 @@
     "model_code": "d12sf-duo-f120-fans-rf-w1",
     "manufacturer_pn": [
       "RFD12SFW1"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12244,7 +13549,13 @@
       }
     ],
     "model_code": "3-fan-icue-pwm-ql120-single",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12270,7 +13581,13 @@
     "model_code": "9050097-co-icue-ql120-ww",
     "manufacturer_pn": [
       "CO9050097WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12296,7 +13613,13 @@
     "model_code": "fan-h14",
     "manufacturer_pn": [
       "PGWACHVN018"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12322,7 +13645,13 @@
     "model_code": "fans-h14-triple-x3",
     "manufacturer_pn": [
       "PGWACHVN024"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12348,7 +13677,13 @@
     "model_code": "140-h14",
     "manufacturer_pn": [
       "PGWACHVN017"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12374,7 +13709,13 @@
     "model_code": "140-3-h14",
     "manufacturer_pn": [
       "PGWACHVN025"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12400,7 +13741,13 @@
     "model_code": "fan-pwm-rs120",
     "manufacturer_pn": [
       "CO9050180WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12426,7 +13773,13 @@
     "model_code": "3x-fans-pwm-rs120-triple",
     "manufacturer_pn": [
       "CO9050181WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12459,7 +13812,13 @@
     "model_code": "argb-rs120",
     "manufacturer_pn": [
       "CO9050185WW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12485,7 +13844,13 @@
     "model_code": "fans-h12-triple-x3",
     "manufacturer_pn": [
       "PGWACHVN023"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12511,7 +13876,13 @@
     "model_code": "fan-h12",
     "manufacturer_pn": [
       "PGWACHVN016"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12528,7 +13899,13 @@
       }
     ],
     "model_code": "h12",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12554,7 +13931,13 @@
     "model_code": "fans-h12-triple-x3",
     "manufacturer_pn": [
       "PGWACHVN022"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12571,7 +13954,13 @@
       }
     ],
     "model_code": "360-argb-matrix-omni",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12588,7 +13977,13 @@
       }
     ],
     "model_code": "360-matrix-omni",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12621,7 +14016,13 @@
     "model_code": "16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt",
     "manufacturer_pn": [
       "R9070XTGAMINGOC16GD"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12647,7 +14048,13 @@
     "model_code": "16g-9070-gaming-ice-oc-radeon-rx-xt",
     "manufacturer_pn": [
       "R907XGAMINGOCICE16GD"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12673,7 +14080,13 @@
     "model_code": "am5-b650e-gaming-max-wifi",
     "manufacturer_pn": [
       "90MB1M00M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12699,7 +14112,13 @@
     "model_code": "b650e-gaming-max-wifi",
     "manufacturer_pn": [
       "90MB1LD0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12725,7 +14144,13 @@
     "model_code": "am5-gaming-max-wifi7-x870",
     "manufacturer_pn": [
       "90MB1LZ0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12758,7 +14183,13 @@
     "model_code": "gaming-max-wifi7-x870",
     "manufacturer_pn": [
       "90MB1LY0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12791,7 +14222,13 @@
     "model_code": "aorus-b850-elite-ice-wifi7",
     "manufacturer_pn": [
       "GB850AORUSELITEWF7ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12824,7 +14261,13 @@
     "model_code": "aorus-b850-elite-wifi7",
     "manufacturer_pn": [
       "GB850AORUSELITEWIFI7"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12850,7 +14293,13 @@
     "model_code": "aorus-b850-ice-stealth",
     "manufacturer_pn": [
       "GB850AORUSSTEALTHICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12876,7 +14325,13 @@
     "model_code": "aorus-b850-stealth",
     "manufacturer_pn": [
       "GB850AORUSSTEALTH"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12902,7 +14357,13 @@
     "model_code": "aorus-b850m-elite-ice-wifi6e",
     "manufacturer_pn": [
       "GB850MAORUSELTWF6EICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12928,7 +14389,13 @@
     "model_code": "aorus-b850m-elite-wifi6e",
     "manufacturer_pn": [
       "GB850MAORUSELTWF6E"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12954,7 +14421,13 @@
     "model_code": "aorus-elite-ice-wifi7-x870",
     "manufacturer_pn": [
       "GX870AORUSELITEWIFI7"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -12980,7 +14453,13 @@
     "model_code": "aorus-elite-wifi7-x870",
     "manufacturer_pn": [
       "GX870AORUSELITEWIFI"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13006,7 +14485,13 @@
     "model_code": "aorus-elite-ice-wifi7-x870e",
     "manufacturer_pn": [
       "GX870EAORUSELITEWIFI7I"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13032,7 +14517,13 @@
     "model_code": "aorus-elite-wifi7-x870e",
     "manufacturer_pn": [
       "GX870EAORUSELITEWIFI7"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13058,7 +14549,13 @@
     "model_code": "aorus-elite-ice-wifi7-z890",
     "manufacturer_pn": [
       "GZ890AORUSELITEWF7ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13084,7 +14581,13 @@
     "model_code": "aorus-elite-wifi7-z890",
     "manufacturer_pn": [
       "GZ890AORUSELITEWIFI7P"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13110,7 +14613,13 @@
     "model_code": "aorus-ice-master-x3d-x870e",
     "manufacturer_pn": [
       "GX870EAORUSMASTERX3DI"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13136,7 +14645,13 @@
     "model_code": "aorus-master-x3d-x870e",
     "manufacturer_pn": [
       "GX870EAORUSMASTERX3D"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13162,7 +14677,13 @@
     "model_code": "aorus-ice-pro-x3d-x870e",
     "manufacturer_pn": [
       "GX870EAORUSPROX3DICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13188,7 +14709,13 @@
     "model_code": "aorus-pro-x3d-x870e",
     "manufacturer_pn": [
       "GX870EAORUSPROX3D"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13214,7 +14741,13 @@
     "model_code": "b650m-challenger-ice-v2-wifi",
     "manufacturer_pn": [
       "MSCHAB650MWIFIICEV2"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13240,7 +14773,13 @@
     "model_code": "b650m-challenger-v2-wifi",
     "manufacturer_pn": [
       "MSCHAB650MWIFIV2"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13266,7 +14805,13 @@
     "model_code": "b760m-gaming-ice-wifi",
     "manufacturer_pn": [
       "MSB760MGAMINGWIFIICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13283,7 +14828,13 @@
       }
     ],
     "model_code": "b760m-gaming-wifi",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13303,13 +14854,19 @@
         "vendor": "tms",
         "vendor_sku": "GB760MGPWIFIDDR4",
         "title": "Gigabyte B760M GAMING PLUS WiFi DDR4",
-        "price": 588
+        "price": 619
       }
     ],
     "model_code": "b760m-gaming-wifi",
     "manufacturer_pn": [
       "GB760MGPWIFIDDR4"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13335,7 +14892,13 @@
     "model_code": "b850m-eagle-ice-wifi6e",
     "manufacturer_pn": [
       "GB850MEAGLEWIFI6EICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13354,7 +14917,13 @@
     "model_code": "b850m-eagle-wifi6e",
     "manufacturer_pn": [
       "GB850MEAGLEWIFI6"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13387,7 +14956,13 @@
     "model_code": "b850m-gaming-plus-tuf-w-wifi7",
     "manufacturer_pn": [
       "90MB1MD0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13413,7 +14988,13 @@
     "model_code": "b850m-gaming-tuf-wifi7",
     "manufacturer_pn": [
       "90MB1MU0M0EAY0"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13439,7 +15020,13 @@
     "model_code": "challenger-ice-wifi-z890m",
     "manufacturer_pn": [
       "MSCHAZ890MWIFIICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13465,7 +15052,13 @@
     "model_code": "challenger-wifi-z890m",
     "manufacturer_pn": [
       "MSCHAZ890MWIFI"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13491,7 +15084,13 @@
     "model_code": "0-5-elite-ice-modular-p1000w",
     "manufacturer_pn": [
       "GPAE1000PMPG5ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13517,7 +15116,13 @@
     "model_code": "0-5-elite-modular-p1000w",
     "manufacturer_pn": [
       "GPAE1000PMPG5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13543,7 +15148,13 @@
     "model_code": "1-5-ice-pg5-ud1000gm-v2",
     "manufacturer_pn": [
       "GPUD1000GMPG5V2ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13569,7 +15180,13 @@
     "model_code": "1-5-pg5-ud1000gm-v2",
     "manufacturer_pn": [
       "GPUD1000GMPG5V2"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13595,7 +15212,13 @@
     "model_code": "1-5-ice-pg5-ud750gm-v2",
     "manufacturer_pn": [
       "GPUD750GMPG5V2ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13621,7 +15244,13 @@
     "model_code": "1-5-pg5-ud750gm-v2",
     "manufacturer_pn": [
       "GPUD750GMPG5V2"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13647,7 +15276,13 @@
     "model_code": "1000w-black-gold-hub-rs",
     "manufacturer_pn": [
       "RS1000GB"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13673,7 +15308,13 @@
     "model_code": "1000w-gold-hub-rs-white",
     "manufacturer_pn": [
       "RS1000GW"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13699,7 +15340,13 @@
     "model_code": "aorus-elite-ice-modular-p850w",
     "manufacturer_pn": [
       "GPAE850PMPG5ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13725,7 +15372,13 @@
     "model_code": "aorus-elite-modular-p850w",
     "manufacturer_pn": [
       "GPAE850PMPG5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13744,7 +15397,13 @@
     "model_code": "gme750gm-gp-ice-pg5",
     "manufacturer_pn": [
       "GPGME750GMPG5ICE"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -13763,7 +15422,13 @@
     "model_code": "gme750gm-gp-pg5",
     "manufacturer_pn": [
       "GPGME750GMPG5"
-    ]
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "identity_merge",
