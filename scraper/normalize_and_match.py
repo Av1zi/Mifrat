@@ -57,7 +57,7 @@ try:
     from scraper.image_urls import best_of, candidate_urls
     from scraper.text_hygiene import clean_tree
     from scraper.night import STALE_LOOKBACK_DAYS, scrape_night
-    from scraper import eilat, qa_reporting
+    from scraper import decision_memory, eilat, qa_reporting
     from scraper import identity
 except ImportError:
     from matching import (
@@ -82,6 +82,7 @@ except ImportError:
     from build_price_history import build_price_history
     from text_hygiene import clean_tree  # type: ignore[no-redef]
     from night import STALE_LOOKBACK_DAYS, scrape_night  # type: ignore[no-redef]
+    import decision_memory  # type: ignore[no-redef]
     import qa_reporting  # type: ignore[no-redef]
     import eilat  # type: ignore[no-redef]
     import identity  # type: ignore[no-redef]
@@ -1279,6 +1280,10 @@ def _carry_pid_aliases(catalog: dict, previous: dict | None) -> None:
         old_pid: target for old_pid, target in resolved.items()
         if old_pid not in current
     }
+    # A reviewed decision outlives a product that vanished for a while: when
+    # its listings are back under another id, the decision follows them.
+    catalog["pid_aliases"].update(decision_memory.reattach(
+        decision_memory.load(previous), catalog.get("products") or [], catalog["pid_aliases"]))
 
 
 def main():
@@ -1313,7 +1318,10 @@ def main():
     catalog["source_revision"] = qa_reporting.source_revision()
     decisions = qa_reporting.read_decisions()
     dismissed = follow_aliases(_load_qa_dismissed(), catalog["pid_aliases"])
+    memory = catalog["decision_memory"] = decision_memory.load(previous)
     qa_result = collect_qa(catalog, spec_report, decisions=decisions)
+    catalog["decision_memory"] = decision_memory.update(memory, catalog, qa_result["cases"],
+                                                        dismissed=_load_qa_dismissed())
     override_effects = override_audit.compare(catalog, qa_result, spec_report, dismissed,
                                               decisions, _finalize_override_candidate)
     from scraper.qa_metrics import add_metrics

@@ -32,7 +32,7 @@ from . import legacy, schema
 from . import text as text_module
 from . import witness
 from .derive import infer_specs
-from .merge import TIER_REFERENCE, Fact, _fact_payload, merge_facts, same_value
+from .merge import TIER_MANUFACTURER, TIER_OVERRIDE, TIER_REFERENCE, Fact, _fact_payload, merge_facts, same_value
 from .resolvers import reference, title_parse, vendor_struct, weak_vendor
 from .validate import cross_check, fill_derived, revalidate_derived
 
@@ -43,6 +43,12 @@ try:  # scraper/mfr is a sibling package; absent only when specs/ runs standalon
     from ..xref import store as xref_store
 except ImportError:  # pragma: no cover
     extract_store = icecat_store = mfr_store = xref_store = None
+try:
+    from .. import qa_reporting
+except ImportError:  # Script-path normalize
+    import qa_reporting  # type: ignore[no-redef]
+
+SOURCE_VERIFIED = "verified-answer"
 
 
 def listing_text(listing: dict) -> str:
@@ -81,6 +87,7 @@ def listing_facts(category: str | None, listing: dict,
     for key, value in vendor_struct.parse_listing_identity(category, listing).items():
         facts.setdefault(key, []).extend(value)
     witness.refine_chipset_suffix(category, facts)
+    witness.refine_listing_rows(category, listing, facts)
     witness.resolve_cpu_packaging(category, listing, facts)
     return facts
 
@@ -263,6 +270,25 @@ def resolve_product_specs(category: str | None, facts: dict[str, list[Fact]],
     return merged, issues, derived_fields
 
 
+def restore_verified(category: str | None, facts: dict[str, list[Fact]], merged, answers: dict,
+                     override_facts: dict[str, list[Fact]]) -> bool:
+    """Put back human-verified values that the current sources drifted away from.
+
+    A source that already agrees keeps its own provenance. A manufacturer that
+    disagrees is new evidence for a reviewer, so its value stays and the
+    departure is reported (`qa_reporting.reconcile`).
+    """
+    restored = False
+    for field, value in answers.items():
+        if (field in override_facts or same_value(merged.specs.get(field), value, field=field)
+                or any(fact.tier == TIER_MANUFACTURER for fact in facts.get(field, []))):
+            continue
+        facts[field] = [*facts.get(field, []), Fact(value=value, tier=TIER_OVERRIDE,
+                                                    source=SOURCE_VERIFIED, confidence=1.0)]
+        restored = True
+    return restored
+
+
 def record_product_specs(product: dict, merged, issues: list[dict], offers: list[dict],
                          ref_info: dict, label_gaps: dict[str, int], report) -> None:
     category = product.get("category")
@@ -313,6 +339,7 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
             by_product.setdefault(str(product_id), []).append(listing)
 
     derived_total = 0
+    answers = qa_reporting.verified_answers(products, qa_reporting.read_decisions())
 
     for product in products:
         category = product.get("category")
@@ -356,7 +383,7 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
         if reference_row is not None:
             confidence = min(1.0, float(score or 0) / 100.0)
             for key, value in reference.reference_facts(
-                    category, reference_row, confidence, method).items():
+                    category, reference_row, confidence, method, facts).items():
                 facts.setdefault(key, []).extend(value)
         reference_anchors = merge_facts(category, facts).specs
         for key, value in _pckombo_facts(
@@ -410,6 +437,10 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
             override_facts = reference.overrides_for(product)
         merged, issues, derived_fields = resolve_product_specs(
             category, facts, per_listing, offers, context, override_facts)
+        if restore_verified(category, facts, merged, answers.get(str(product.get("product_id")), {}),
+                            override_facts):
+            merged, issues, derived_fields = resolve_product_specs(
+                category, facts, per_listing, offers, context, override_facts)
         derived_total += len(derived_fields)
 
         record_product_specs(product, merged, issues, offers, ref_info, label_gaps, report)

@@ -178,7 +178,7 @@ _FAN_WORD = re.compile(r"מאוורר|fans?\b|\d{2,3}\s*mm|\b(?:120|140)\b(?!\s*
 _IS_A_WORDS = [
     ("panel_only", r"(?:panel|glass|זכוכית|פאנל)[^|]*(?:\bonly\b|בלבד)", {"case"}),
     ("kit_no_fan", r"\bkit\b|ערכת", {"case"}),
-    ("module", r"מודול|\bmodule\b", {"aio", "case_fan", "case"}),
+    ("module", r"מודול(?!רי)|\bmodule\b", {"aio", "case_fan", "case"}),
     ("bracket", r"(?<!תאימות ל)תושבת|\bbracket\b|mounting\s+kit", {"case_fan", "aio", "cooler_air"}),
     ("cage", r"כלוב|\bcage\b", {"storage", "case"}),
     ("block", r"בלוק\s+מעבד|water\s*block|custom\s+loop", {"aio"}),

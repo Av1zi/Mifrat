@@ -728,6 +728,9 @@ function reasonImpact(reason: string): string {
     if (category === "unverified catalog-wide effect") {
       return "Field effects that need a full catalog replay before they can be verified as applying or safe.";
     }
+    if (category === "confirmed by its sources") {
+      return "The sources now agree with the human answer. The override stays so the value cannot drift back.";
+    }
     return "Per-field override outcomes grouped by disposition or effect. They are evidence for review, not a cleanup decision.";
   }
   switch (key) {
@@ -741,6 +744,10 @@ function reasonImpact(reason: string): string {
       return "Deferred while the listing is temporarily missing, not evidence that the override is stale.";
     case "overrides retained for confirmed-gone listings":
       return "Overrides intentionally retained for listings confirmed gone. This is a retention signal, not a removal queue.";
+    case "overrides at rest":
+      return "Overrides whose product no shop in this build sells. They attach again when a remembered listing returns.";
+    case "dismissals at rest":
+      return "Reviewed answers whose dispute ended or whose product left the shops. A different dispute on the same field opens as a new case.";
     case "shadowed override routes":
       return "Override routes shadowed by another route, so these entries may have no visible effect.";
     case "qa_dismissed keys with no case":
@@ -788,6 +795,9 @@ function reasonAction(reason: string, count?: number | null, trend?: string | nu
   }
   if (count === 0 || trendKey === "resolved" || trendKey === "clear") {
     return "No removal is indicated for a zero, resolved or clear count. Recheck if the reason returns.";
+  }
+  if (key === "override fields · confirmed by its sources" || key === "overrides at rest" || key === "dismissals at rest") {
+    return "No action. Keep these records so the answer applies again by itself.";
   }
   if (key.startsWith("override fields · ")) {
     return "Review the field evidence with the override owner. Use a preview only and obtain owner approval before any archive, correction or reconnection.";

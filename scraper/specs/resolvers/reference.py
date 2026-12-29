@@ -37,7 +37,7 @@ from typing import NamedTuple
 
 from ...identity import part_number_key
 from .. import schema
-from ..merge import (TIER_OVERRIDE, TIER_REFERENCE, TIER_REFERENCE_FUZZY, Fact,
+from ..merge import (TIER_OVERRIDE, TIER_REFERENCE, TIER_REFERENCE_FUZZY, TIER_TITLE, TIER_VENDOR, Fact,
                      add_fact)
 from ..values import InvalidValue, coerce
 
@@ -768,7 +768,8 @@ _FUZZY_CATEGORY_FIELDS = {
 
 def reference_facts(category: str | None, row: dict,
                     confidence: float = 1.0,
-                    method: str | None = "exact-name") -> dict[str, list[Fact]]:
+                    method: str | None = "exact-name",
+                    known: dict[str, list[Fact]] | None = None) -> dict[str, list[Fact]]:
     """Coerce a reference row's specs into facts.
 
     An exact-name link is authoritative (Tier 0) for every field. A row found
@@ -793,4 +794,31 @@ def reference_facts(category: str | None, row: dict,
         add_fact(facts, field.name, Fact(value=typed, tier=tier,
                                          source=SOURCE_REFERENCE,
                                          confidence=confidence))
-    return facts
+    return facts if exact else _without_sibling_claims(category, facts, known or {})
+
+
+def _without_sibling_claims(category: str | None, facts: dict[str, list[Fact]],
+                            known: dict[str, list[Fact]]) -> dict[str, list[Fact]]:
+    """Drop the variant fields of a name-similar row that is a sibling SKU.
+
+    The dataset has "ARCTIC P14 PWM" but no P14 Pro, and "Noctua NF-A14x25 G2"
+    but no chromax.black. The listing's own speed or stated colour proves the
+    row is the sibling, so neither its disagreement nor the values it would
+    have filled (airflow, noise) say anything about this product.
+    """
+    def values(field: str, tier: float) -> list:
+        return [fact.value for fact in known.get(field) or [] if fact.tier == tier]
+
+    def fuzzy(field: str) -> list:
+        return [fact.value for fact in facts.get(field) or [] if fact.tier == TIER_REFERENCE_FUZZY]
+
+    dropped: set[str] = set()
+    if category == "case_fan":
+        speeds = values("rpm_max", TIER_VENDOR)
+        if speeds and any(all(abs(row - own) > 0.03 * own for own in speeds) for row in fuzzy("rpm_max")):
+            dropped |= _FUZZY_CATEGORY_FIELDS["case_fan"] - {"quantity"}
+    own_colour = set(map(str, values("color", TIER_VENDOR))) & set(map(str, values("color", TIER_TITLE)))
+    if own_colour and any(str(row) not in own_colour for row in fuzzy("color")):
+        dropped.add("color")
+    return {field: kept for field, rows in facts.items()
+            if (kept := [fact for fact in rows if field not in dropped or fact.tier != TIER_REFERENCE_FUZZY])}

@@ -497,11 +497,44 @@ def _emit_rpm_range(facts: dict, category: str, value, source: str) -> None:
         _emit(facts, category, name, high, source, 0.85)
 
 
+_GPU_AXIS_MM_RE = re.compile(
+    r"(?<![\d.A-WYZa-wyz])(?:(?P<axis>[WHD])\s*[=:]\s*)?(?P<mm>\d{2,3}(?:[.,]\d+)?)\s*(?:mm|מ\"מ|ממ)?"
+    r"(?=\s*(?:$|[,x×*|/]|[WHD]\s*[=:]))", re.I)
+
+
+_LONGEST_CARD_MM = 380
+
+
+def _gpu_length_mm(text: str) -> float | None:
+    """A card's length from its dimensions cell.
+
+    An explicit L wins. TMS and 1PC also print cards on the shelf's W/H/D
+    axes ("W=132 H=50 D=288mm") or as a bare vector ("120x52x297mm"), and
+    taking the first number published the 132 mm WIDTH as the length on 45
+    cards (Dec 2026), which let a 288 mm card pass a 200 mm case. A graphics
+    card is longest along its length, so with several axes the largest is
+    the length; a slot count ("W=2-slot") is not a dimension.
+    """
+    if match := _LENGTH_RE.search(text):
+        return float(match.group(1).replace(",", "."))
+    if re.search(r"\b(?:cm|inch(?:es)?|in)\b|ס\"מ|[\"″]\s*(?:x|×|$)", text, re.I):
+        return first_number(text)
+    found = list(_GPU_AXIS_MM_RE.finditer(text))
+    named = [match["axis"].upper() for match in found if match["axis"]]
+    if len(named) != len(set(named)):
+        # "D=292 H=117 D=413mm": one axis printed twice, so the largest may be
+        # the box. The first figure is the one the shop leads with.
+        return first_number(text)
+    axes = [float(match["mm"].replace(",", ".")) for match in found]
+    if len(axes) > 1:
+        # "290x124x490mm" is a 49.0 mm thick card with a lost point: nothing
+        # on sale is longer than the 360 mm flagships.
+        return max((mm for mm in axes if mm <= _LONGEST_CARD_MM), default=None)
+    return None if re.search(r"(?<!\w)[WHD]\s*[=:]", text, re.I) else first_number(text)
+
+
 def _emit_gpu_dimensions(facts: dict, category: str, value, source: str) -> None:
-    """'L=170mm W=69mm' -> length_mm (width has no field, so it is not read)."""
-    text = str(value or "")
-    match = _LENGTH_RE.search(text)
-    number = float(match.group(1).replace(",", ".")) if match else first_number(text)
+    number = _gpu_length_mm(str(value or ""))
     if number is not None:
         _emit(facts, category, "length_mm", number, source, 0.8)
 
@@ -1433,6 +1466,20 @@ def _emit_connector_count(facts: dict, category: str, field: str, value, source:
         _emit(facts, category, field, 0, source, 0.75)
         return
     evidence = {"label": field, "raw": value, "unit": "connectors"}
+    # Ivory lists each cable shape on its own ("1 חיבור CPU 8-pin, 1 חיבור CPU
+    # 4+4-pin", or one bullet per cable). The unit is the whole cell: reading
+    # only its head published half of the connectors.
+    parts = [part.strip() for part in re.split(r"[,•;\n]+", text) if part.strip()]
+    if len(parts) > 1 and all(re.search(r"חיבור", part) for part in parts):
+        counts = []
+        for part in parts:
+            if lead := re.match(r"(\d{1,2})\s*[x×]?\s*חיבור", part):
+                counts.append(int(lead[1]))
+            elif re.match(r"חיבור(?!י)", part):
+                counts.append(1)
+        if len(counts) == len(parts) and sum(counts) <= 24:
+            _emit(facts, category, field, sum(counts), source, 0.8, evidence=evidence)
+        return
     match = re.match(r"^(\d{1,2})(?:$|\s*[x×]\s*|\s+(?!VHPWR|V[- ]?2x6)(?=[A-Za-zא-ת]))",
                      text, re.I)
     if match and int(match.group(1)) <= 24:
@@ -2168,6 +2215,9 @@ def parse_cuts(category: str | None, cuts) -> dict[str, list[Fact]]:
         for key, value in mapping.items():
             if is_promo_label(value):
                 continue
+            if key == "cpu_power_connectors" and (counts := re.findall(r"(\d+)\s*x\s*CPU", str(value), re.I)):
+                # "1x CPU 8-pin ,1x CPU 4+4-pin" is two connectors.
+                value = sum(map(int, counts))
             _emit_by_key(facts, category or "", key, value, SOURCE_CUTS, 0.8)
     if category == "gpu":
         for field in ("dp_outputs", "hdmi_outputs"):
