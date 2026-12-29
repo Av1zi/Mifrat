@@ -10,6 +10,13 @@ Issues, pull requests and their attachments are public. Keep passwords, keys,
 private build links, admin screenshots and operational logs out of them.
 For a security concern, follow the [private reporting instructions](SECURITY.md).
 
+## Mark AI work with 🤖
+
+If AI found the problem or wrote any part of the report or fix, start the issue
+or pull request title with 🤖, for example `🤖 [Bug] Wrong price on a CPU` or
+`🤖 Fix the price filter`. AI work is welcome. Check it yourself before you
+submit it.
+
 ## Before editing
 
 Read the [project overview](PROJECT_OVERVIEW.md) and choose the relevant

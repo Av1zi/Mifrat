@@ -11,6 +11,15 @@ body:
         Write in Hebrew or English. This issue will be public.
         For security concerns, use the site's **Contact by email** link to arrange a private report.
         **Do not share** passwords, API keys, login tokens, links to private builds, or screenshots of admin screens. Redact personal details.
+  - type: dropdown
+    id: ai
+    attributes:
+      label: Did AI help find or write this report?
+      description: AI reports are welcome. If you pick yes, start the title with 🤖.
+      options:
+        - "No"
+        - "🤖 Yes"
+    validations: { required: true }
   - type: textarea
     id: observed
     attributes:
