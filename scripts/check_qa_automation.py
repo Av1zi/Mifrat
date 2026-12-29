@@ -1947,6 +1947,21 @@ class QaPreventionTests(unittest.TestCase):
                 "case", "max_cooler_height_mm", 159, "manufacturer", conflicts)
             self.assertEqual(resolved is not None, expected, unit)
 
+    def test_gpu_exact_hdmi_output_label_counts_plain_digits(self):
+        for raw, count in (("1", 1), ("2", 2), (" 2 ", 2)):
+            facts = parse_detail_specs("gpu", {"יציאות HDMI": raw})
+            value = facts["hdmi_outputs"][0].value
+            self.assertEqual(value, {"HDMI": count})
+            self.assertFalse(any(key.isdigit() for key in value))
+        facts = parse_detail_specs("gpu", {
+            "יציאות HDMI": " 2 ",
+            "יציאות תצוגה בכרטיס המסך": "2x HDMI 2.1b 3x DisplayPort 2.1b",
+        })
+        merged = merge_facts("gpu", facts)
+        self.assertEqual(merged.specs["hdmi_outputs"], {"HDMI": 2})
+        self.assertEqual(merged.specs["dp_outputs"], {"DisplayPort": 3})
+        self.assertFalse(any(key.isdigit() for key in merged.specs["hdmi_outputs"]))
+
     def test_ivory_gpu_filter_options_cannot_outvote_its_exact_port_count(self):
         listing = {"vendor_id": "ivory", "listing_key": "ivory:140366",
                    "vendor_meta": {"cuts": [8747, 8755, 8754, 8753]}}
@@ -1961,6 +1976,49 @@ class QaPreventionTests(unittest.TestCase):
         self.assertFalse(any(c.field == "dp_outputs" for c in merged.conflicts))
         mini = parse_detail_specs("gpu", {"יציאות תצוגה בכרטיס המסך": "4x Mini DisplayPort 1.4"})
         self.assertEqual(mini["dp_outputs"][0].value, {"Mini DisplayPort": 4})
+
+    def test_gpu_dedicated_hdmi_output_count_requires_an_explicit_count(self):
+        label = "יציאות HDMI"
+        general = "יציאות תצוגה בכרטיס המסך"
+
+        def hdmi_values(category, value, raw_label=label):
+            facts = parse_detail_specs(category, {raw_label: value})
+            return [claim.value for claim in facts.get("hdmi_outputs", [])]
+
+        cases = [(str(count), [{"HDMI": count}]) for count in range(1, 10)]
+        cases += [
+            (" 7 ", [{"HDMI": 7}]),
+            ("1x HDMI", [{"HDMI": 1}]),
+            ("2 × HDMI 2.1b", [{"HDMI": 2}]),
+            (1, []),
+            (None, []),
+            (["HDMI"], []),
+            (["HDMI", "DisplayPort"], []),
+            ("0", []),
+            ("10", []),
+            ("01", []),
+            ("1.4", []),
+            ("2.1", []),
+            ("HDMI 2.1", []),
+            ("one HDMI output", []),
+            ("1 HDMI output", []),
+            ("1-2", []),
+            ("1–2", []),
+            ("HDMI | DisplayPort", []),
+            ("١", []),
+        ]
+        for value, expected in cases:
+            self.assertEqual(hdmi_values("gpu", value), expected, value)
+
+        for category in ("motherboard", "case"):
+            self.assertEqual(hdmi_values(category, "1"), [], category)
+
+        self.assertEqual(
+            hdmi_values("gpu", "HDMI | DisplayPort", general), []
+        )
+        self.assertEqual(
+            hdmi_values("gpu", "1x HDMI 2.1", general), [{"HDMI": 1}]
+        )
 
     def test_rgb_controller_is_not_a_case_front_panel_port(self):
         facts = parse_detail_specs("case", {"יציאות קדמיות": "Earphone/Mic | USB Type-C | RGB Controller | USB 3.2"})

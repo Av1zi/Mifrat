@@ -2079,6 +2079,17 @@ def parse_detail_specs(category: str | None, detail_specs,
         if cat == "memory":
             _emit_memory_ecc(facts, cat, value, SOURCE_DETAIL)
         token = labels.translate_vendor_label(key, cat)
+        if cat == "gpu" and key == "יציאות HDMI" and token == "hdmi_outputs":
+            if not isinstance(value, str):
+                continue
+            match = re.fullmatch(
+                r"[ ]*([1-9])(?:[ ]*[xX×][ ]*HDMI(?:[ ][0-9]+(?:\.[0-9]+)?[a-z]?)?)?[ ]*",
+                value,
+                re.ASCII,
+            )
+            if match is None:
+                continue
+            value = {"HDMI": int(match.group(1))}
         if (cat == "psu" and labels.normalize_label(key) == "watt"
                 and isinstance(value, str)
                 and re.fullmatch(r"\s*[1-9][0-9]{2,3}\s*[Ww]\s*", value)):
