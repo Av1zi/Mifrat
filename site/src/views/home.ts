@@ -1,5 +1,5 @@
 import { loadMeta } from "../api";
-import { CATEGORY_ORDER, categoryLabel, homeCatsSub, t } from "../i18n";
+import { CATEGORY_ORDER, categoryLabel, homeCatsSub, homeHeroSub, t } from "../i18n";
 import { CATEGORY_ICONS, icon } from "../icons";
 import { bindSearch } from "../search";
 import { categoriesHash, categoryHash, navigate, searchHash } from "../state";
@@ -71,6 +71,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
   const locale = lang === "he" ? "he-IL" : "en-US";
   const cats = meta.categories.filter((c) => c.count > 0);
   const totalParts = cats.reduce((n, c) => n + c.count, 0);
+  const stores = Object.keys(meta.vendor_updated_at ?? {}).length;
   const order = CATEGORY_ORDER as readonly string[];
   const ordered = [...cats].sort((a, b) => {
     const ia = order.indexOf(a.id);
@@ -86,7 +87,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
       <div class="bleed__inner home-hero__inner">
         <div class="home-hero__copy">
           <h1>${t(lang, "homeHeroLine1")}<br>${t(lang, "homeHeroLine2")}</h1>
-          <p class="home-hero__sub">${t(lang, "homeHeroSub")}</p>
+          <p class="home-hero__sub">${homeHeroSub(lang, stores)}</p>
           <div class="home-hero__search" data-search>
             <label class="search-field search-field--hero">
               ${icon("search", 18)}
@@ -108,7 +109,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
       <header class="sec-head">
         <div>
           <h2 id="home-cats">${t(lang, "homeCatsTitle")}</h2>
-          <p>${homeCatsSub(lang, cats.length, totalParts.toLocaleString(locale), Object.keys(meta.vendor_updated_at ?? {}).length)}</p>
+          <p>${homeCatsSub(lang, cats.length, totalParts.toLocaleString(locale), stores)}</p>
         </div>
         <div class="sec-head__end">
           <a class="sec-head__link" href="${categoriesHash()}">${t(lang, "browseAllCategories")}</a>

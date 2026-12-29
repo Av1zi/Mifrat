@@ -258,7 +258,6 @@ const STRINGS = {
     metaCompareDesc: "השוואה צד לצד של מפרט ומחירים בין רכיבי מחשב.",
     metaSavedDesc: "רכיבי המחשב ששמרתם, עם המחיר העדכני ביותר.",
     details: "פרטים",
-    homeHeroSub: "אותו רכיב, חנויות שונות, מחירים שונים. אנחנו מראים לכם את הזול ביותר.",
     homeSearchPlaceholder: "חפשו מעבד, כרטיס מסך, לוח אם…",
     viewCards: "תצוגת כרטיסים",
     viewTable: "תצוגת טבלה",
@@ -612,7 +611,6 @@ const STRINGS = {
     metaCompareDesc: "Side-by-side specs and prices for PC parts.",
     metaSavedDesc: "The PC parts you saved, with their latest prices.",
     details: "Details",
-    homeHeroSub: "Same part, different stores, different prices. We show you the cheapest.",
     homeSearchPlaceholder: "Search a CPU, graphics card, motherboard…",
     viewCards: "Card view",
     viewTable: "Table view",
@@ -1100,6 +1098,15 @@ export function updatedText(lang: Lang, iso: string): string | null {
   if (dayKey(when) === dayKey(yesterday)) return lang === "he" ? `המחירים עודכנו אתמול ב-${time}` : `Prices updated yesterday at ${time}`;
   const date = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(when);
   return lang === "he" ? `המחירים עודכנו ב-${date}` : `Prices updated ${date}`;
+}
+
+/** Home intro: names how many stores have prices now, so it follows pauses and returns. */
+export function homeHeroSub(lang: Lang, stores: number): string {
+  const he = ["", "", "שתי חנויות", "שלוש חנויות", "ארבע חנויות", "חמש חנויות", "שש חנויות"];
+  const en = ["", "", "two stores", "three stores", "four stores", "five stores", "six stores"];
+  return lang === "he"
+    ? `אותו רכיב, ${he[stores] || "חנויות שונות"}, מחירים שונים. אנחנו מראים לכם את הזול ביותר.`
+    : `Same part, ${en[stores] || "different stores"}, different prices. We show you the cheapest.`;
 }
 
 export function homeCatsSub(lang: Lang, cats: number, parts: string, vendors: number = ACTIVE_VENDORS.length): string {

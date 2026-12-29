@@ -1,3 +1,4 @@
+import { homeHeroSub } from "../src/i18n";
 import { describe, expect, it } from "vitest";
 import {
   displayName,
@@ -182,5 +183,13 @@ describe("skuOf / displayName", () => {
     expect(displayName(product("mpn:cpu:abc", "unknown"))).toBe("abc");
     const p = product("x", "N/A", {}, { brand: "ASUS", model: "unknown" });
     expect(displayName(p)).toBe("ASUS");
+  });
+});
+
+describe("homeHeroSub", () => {
+  it("names the current number of stores and drops it when unknown", () => {
+    expect(homeHeroSub("en", 3)).toContain("three stores");
+    expect(homeHeroSub("he", 3)).toContain("שלוש חנויות");
+    expect(homeHeroSub("en", 0)).toContain("different stores");
   });
 });
