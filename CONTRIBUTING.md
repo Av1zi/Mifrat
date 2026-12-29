@@ -41,3 +41,12 @@ Never hand-merge generated JSON.
 
 In the pull request, list checks run, remaining risks and how to undo the
 change safely. Use synthetic examples or redacted public evidence.
+
+## Changes that need the owner's review
+
+A pull request from anyone but the owner that touches code, workflows,
+dependencies or catalog data gets a red **Owner review** status. This includes
+everything the home runner executes. It clears within about an hour after the
+owner approves the latest commit. New commits need a new approval. Automated
+pushes may only write generated data; anything else opens a security issue.
+The rules are in [`scripts/owner_review.py`](scripts/owner_review.py).

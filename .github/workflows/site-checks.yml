@@ -190,3 +190,4 @@ jobs:
           python -m unittest scripts.test_static_smoke
           python -m unittest scripts.test_launch_facets
           python -m unittest scripts.test_home_runner_trust
+          python -m unittest scripts.test_owner_review

@@ -12,6 +12,9 @@ rules:
   # Needed so normalize runs after scrape-cloud's GITHUB_TOKEN pushes (those
   # never fire on: push). Limited to main and same-repo runs, and the triggering
   # workflow only runs on schedule or manual dispatch.
+  # owner-review runs main's own script, reads only PR metadata and file names,
+  # and has no secrets or content write access.
   dangerous-triggers:
     ignore:
       - normalize-and-deploy.yml
+      - owner-review.yml
