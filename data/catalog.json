@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T00:26:23.345584+00:00",
+  "generated_at": "2026-12-29T00:45:43.869541+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1303240,7 +1303240,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "f4eed01f5a63b1a5b543c9c33f6f1882f522b80a",
+  "source_revision": "27dc52281584a9854b2188842155ab425c47910f",
   "qa_open_product_fields": [
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1313327,7 +1313327,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-28T23:46:29.674210+00:00",
+      "previous_generated_at": "2026-12-29T00:26:23.345584+00:00",
       "families": [
         {
           "category": "aio",
@@ -1313647,26 +1313647,6 @@
             "recurring": 2.58,
             "reopened": 5.15,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "case_fan",
-          "field": "model",
-          "applicable": 388,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.58
           }
         },
         {
@@ -1313991,66 +1313971,6 @@
         },
         {
           "category": "gpu",
-          "field": "color",
-          "applicable": 221,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.52
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "cooling",
-          "applicable": 221,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.52
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "fan_count",
-          "applicable": 216,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.63
-          }
-        },
-        {
-          "category": "gpu",
           "field": "interface",
           "applicable": 221,
           "audited": 0,
@@ -1314127,26 +1314047,6 @@
             "recurring": 13.57,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "model",
-          "applicable": 221,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.52
           }
         },
         {
