@@ -18,7 +18,9 @@
    and stop on blocks. Use fixtures for paused sources. Preserve snapshots,
    images and human decisions. Resolve generated conflicts in an isolated
    rebuild. Leave uncertain facts unknown and ambiguous matches for review.
-5. **Verify and hand off.** Run the applicable
+5. **Verify and hand off.** Follow the 🤖 title rule in
+   [Contributing](../CONTRIBUTING.md#mark-ai-work-with-).
+   Run the applicable
    [contribution checks](../CONTRIBUTING.md#verify-the-change). Review every
    changed path. Report the diff, tests, limitations and decisions that need
    owner review. Separate local results, CI status and served deployment.
