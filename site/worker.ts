@@ -26,7 +26,7 @@ import { countActivity, parseActivity } from "./activity-worker";
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
-import { rateLimitKey, readBodyCapped } from "./shared";
+import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
   canonicalizeListBuild,
@@ -103,6 +103,9 @@ const MAX_ROWS = 300000;
 const MAX_NEW_ROWS_PER_DAY = 10000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_POSTS_PER_IP_PER_MIN = 20;
+// Per address and UTC day, so one address cannot spend the site-wide caps above
+// or D1's daily writes. Generous, because phones often share an address.
+const MAX_PER_IP_PER_DAY = { lists: 500, visit: 500, activity: 600 };
 const ipHits = new Map<string, number[]>();
 
 // Insert-only rowid table: MAX(rowid) is the row count, and the row
@@ -167,6 +170,13 @@ async function isOverRateLimit(key: string, env: Env): Promise<boolean> {
     // Binding unavailable: the per-isolate limiter above still applied.
     return false;
   }
+}
+
+async function isOverDailyLimit(kind: keyof typeof MAX_PER_IP_PER_DAY, request: Request): Promise<boolean> {
+  const tally = await edgeTally(`${kind}:${rateLimitKey(clientIp(request))}`, DAY_MS, Date.now());
+  if (tally.count() >= MAX_PER_IP_PER_DAY[kind]) return true;
+  await tally.add();
+  return false;
 }
 
 function isJsonContentType(value: string | null): boolean {
@@ -248,6 +258,8 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
   if (isCrossSite(request, url)) {
     return json({ error: "cross-site request" }, 403);
   }
+  // The daily limit needs the edge cache; the app falls back to a long link.
+  if (isWorkersDev(url)) return json({ error: "short links are made on mifrat.me" }, 403);
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
   if (declaredLength > MAX_BODY_BYTES) {
     return json({ error: "bad body size" }, 413);
@@ -277,6 +289,11 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
 
   const validated = validateListBuild(parsed, VALID_SLOTS);
   if (!validated.ok) return json({ error: validated.error }, 400);
+
+  if (await isOverDailyLimit("lists", request)) {
+    recordAbuse();
+    return json({ error: "try again later" }, 429);
+  }
 
   const canonical = canonicalizeListBuild(validated.build, SLOT_ORDER);
   const canonicalJson = JSON.stringify(canonical);
@@ -416,6 +433,7 @@ async function handleCount<T>(
     value = null;
   }
   if (!value) return json({ error: `bad ${kind}` }, 400);
+  if (await isOverDailyLimit(kind, request)) return json({ error: "try again later" }, 429);
   try {
     await count(env.LISTS_DB as unknown as StatsDb, value, new Date());
   } catch (err) {

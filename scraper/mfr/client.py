@@ -33,8 +33,7 @@ USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
 # New fetchers say what they are (decision 2026-10-23): a spoofed Chrome string
 # with no browser behind it is what bot protection flags, and an honest client
 # is served by every site that is going to serve us at all.
-BOT_USER_AGENT = ("MifratSpecBot/1.0 (+https://github.com/Av1zi/Mifrat; "
-                  "ziv.avivi.28.11@gmail.com)")
+BOT_USER_AGENT = "MifratSpecBot/1.0 (+https://github.com/Av1zi/Mifrat)"
 HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
