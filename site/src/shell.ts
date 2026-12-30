@@ -64,6 +64,7 @@ function dropdown(
 ): Html {
   const value = options.find((o) => o.value === current)?.text;
   return html`<div class="select-menu" data-dropdown="${id}">
+    <span class="hdr-prefs__label" aria-hidden="true">${label}</span>
     <button type="button" class="select-menu__btn" id="${id}-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${value}" title="${label}">
       ${glyph}<span class="select-menu__value">${value}</span>${icon("chevron", 13)}
     </button>
@@ -134,6 +135,10 @@ function headerMarkup(state: ShellState): Html {
             data: { nav: "saved" },
             title: t(lang, "savedNav"),
           })}
+          <button class="btn btn--icon hdr-ctl prefs-btn" id="prefs-btn" type="button" title="${t(lang, "prefsToggle")}" aria-label="${t(lang, "prefsToggle")}" aria-expanded="false" aria-controls="hdr-prefs">
+            ${icon("sliders", 17)}
+          </button>
+          <div class="hdr-prefs" id="hdr-prefs">
           ${dropdown("region", t(lang, "regionToggle"), icon("sun", 15), region, [
             { value: "main", text: t(lang, "regionMain") },
             { value: "eilat", text: t(lang, "regionEilat") },
@@ -147,8 +152,9 @@ function headerMarkup(state: ShellState): Html {
             { value: "en", text: "English" },
           ])}
           <button class="btn btn--icon hdr-ctl" id="theme-toggle" type="button" title="${themeLabel}" aria-label="${themeLabel}">
-            ${icon(theme === "light" ? "moon" : "sun", 17)}
+            ${icon(theme === "light" ? "moon" : "sun", 17)}<span class="hdr-prefs__label" aria-hidden="true">${themeLabel}</span>
           </button>
+          </div>
         </div>
       </div>
     </div>
@@ -234,6 +240,14 @@ export function renderShell(app: HTMLElement, state: ShellState, handlers: Shell
   );
   document.getElementById("theme-toggle")!.addEventListener("click", () => {
     handlers.onTheme(state.theme === "light" ? "dark" : "light");
+  });
+
+  const prefsBtn = document.getElementById("prefs-btn")!;
+  prefsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const willOpen = prefsBtn.getAttribute("aria-expanded") !== "true";
+    closeMenus();
+    setPrefsOpen(willOpen);
   });
 
   const productsBtn = document.getElementById("products-btn")!;
@@ -328,6 +342,12 @@ function setMegaOpen(open: boolean): void {
   document.getElementById("products-btn")?.setAttribute("aria-expanded", open ? "true" : "false");
 }
 
+/** Phones: region, currency, language and theme sit in one panel; wider screens show them in the bar. */
+function setPrefsOpen(open: boolean): void {
+  document.getElementById("hdr-prefs")?.classList.toggle("is-open", open);
+  document.getElementById("prefs-btn")?.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
 let openDropdown: HTMLElement | null = null;
 
 function closeDropdown(root: HTMLElement): void {
@@ -341,6 +361,7 @@ function closeDropdown(root: HTMLElement): void {
 /** Closes the mega menu, search results and any open dropdown. */
 export function closeMenus(except?: EventTarget | null): void {
   setMegaOpen(false);
+  setPrefsOpen(false);
   closeSearchResults(except);
   if (openDropdown) closeDropdown(openDropdown);
 }
@@ -435,11 +456,14 @@ export function bindGlobalMenuClose(): void {
     if (!inHeader) closeMenus(target);
     else if (!target.closest("[data-search]")) closeSearchResults();
     if (openDropdown && !target.closest(".select-menu")) closeDropdown(openDropdown);
+    if (!target.closest(".hdr-prefs")) setPrefsOpen(false);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       const wasOpen = document.getElementById("mega-menu")?.classList.contains("is-open");
+      const prefsOpen = document.getElementById("prefs-btn")?.getAttribute("aria-expanded") === "true";
       closeMenus();
+      if (prefsOpen) document.getElementById("prefs-btn")?.focus();
       if (wasOpen) document.getElementById("products-btn")?.focus();
       return;
     }

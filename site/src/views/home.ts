@@ -2,7 +2,7 @@ import { loadMeta } from "../api";
 import { CATEGORY_ORDER, categoryLabel, homeCatsSub, homeHeroSub, t, vendorLabel } from "../i18n";
 import { CATEGORY_ICONS, icon } from "../icons";
 import { bindSearch } from "../search";
-import { categoriesHash, categoryHash, navigate, searchHash } from "../state";
+import { buildItemCount, categoriesHash, categoryHash, getStoredBuild, navigate, searchHash } from "../state";
 import { setPageTitle } from "../titles";
 import type { CategoryMeta, Currency, Lang } from "../types";
 import { html, mount, type Html } from "../ui/html";
@@ -93,7 +93,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
             <div class="search-results" data-search-results role="listbox" aria-live="polite" hidden></div>
           </div>
           <div class="home-hero__cta">
-            <a class="btn btn--primary btn--lg" href="#/build">${t(lang, "startBuild")}${icon("forward", 16)}</a>
+            <a class="btn btn--primary btn--lg" href="#/build">${t(lang, buildItemCount(getStoredBuild()) > 0 ? "continueBuild" : "startBuild")}${icon("forward", 16)}</a>
             <a class="btn btn--ghost btn--lg" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>
           </div>
           ${stores > 0

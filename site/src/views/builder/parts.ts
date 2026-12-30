@@ -16,6 +16,7 @@ import {
   type BuildMap,
 } from "../../state";
 import type { Currency, Lang, Product, Region } from "../../types";
+import { rememberedPartName, rememberPartNames } from "../../partNames";
 import { displayName } from "../../utils";
 
 /** Everything one builder page needs. Built once in index.ts, passed explicitly. */
@@ -83,7 +84,7 @@ export async function refreshParts(ctx: BuilderCtx): Promise<void> {
       for (const productId of ctx.build[slot.id] ?? []) {
         const match = await findProduct(slot.categories, productId);
         if (match) found.push(match);
-        else found.push({ unavailable: true, id: productId, name: t(ctx.lang, "partUnavailable"),
+        else found.push({ unavailable: true, id: productId, name: rememberedPartName(productId) ?? "",
           category: slot.categories[0], brand: null, model: null, vendor_count: 0,
           min_price: null, in_stock: false, offers: [] });
       }
@@ -93,6 +94,7 @@ export async function refreshParts(ctx: BuilderCtx): Promise<void> {
       }
     })
   );
+  rememberPartNames([...next.values()].flat().filter((p) => !p.unavailable).map((p) => [p.id, displayName(p)]));
   for (const key of Object.keys(ctx.build)) delete ctx.build[key];
   Object.assign(ctx.build, pruned);
   ctx.parts = next;
@@ -166,7 +168,7 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
   for (const slot of BUILD_SLOTS) {
     for (const product of ctx.parts.get(slot.id) ?? []) {
       if (product.unavailable) {
-        const unavailable = t(lang, "partUnavailable");
+        const unavailable = [product.name, t(lang, "partUnavailable")].filter(Boolean).join(" - ");
         lines.push(mode === "markdown" ? `**${slot.label[lang]}** | ${unavailable} | —` : `${slot.label[lang]}: ${unavailable}`);
         continue;
       }

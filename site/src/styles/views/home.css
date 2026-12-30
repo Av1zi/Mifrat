@@ -463,7 +463,8 @@
 }
 
 .dcard__price b {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-2xl);
+  line-height: 1.15;
 }
 
 .dcard__price s {

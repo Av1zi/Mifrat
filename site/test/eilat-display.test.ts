@@ -234,7 +234,7 @@ describe("Eilat price display", () => {
       "cpu:base",
       "Base CPU",
       { socket: "AM5" },
-      { brand: "AMD", category: "cpu" }
+      { brand: "AMD", category: "cpu", min_price: 1180, eilat_min_price: 1000 }
     );
     const other = product(
       "cpu:other",

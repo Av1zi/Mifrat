@@ -1,9 +1,11 @@
-import { t } from "../../i18n";
+import { newBuildBody, t } from "../../i18n";
 import { fetchListBuild, isValidListId } from "../../lists";
 import { icon } from "../../icons";
 import { getStoredBuild, removeFromBuild, savedHash, setOpenSharedBuild, type BuildMap } from "../../state";
+import { findSavedBuild } from "../../savedBuilds";
 import { setPageTitle } from "../../titles";
 import type { Currency, Lang } from "../../types";
+import { confirmDialog } from "../../ui/confirm";
 import { html, mount, type Html } from "../../ui/html";
 import { loadingState } from "../../ui/state";
 import { bindThumbs } from "../../ui/thumb";
@@ -56,8 +58,15 @@ function render(ctx: BuilderCtx): void {
   });
 
   const itemCount = Object.values(ctx.build).reduce((n, ids) => n + ids.length, 0);
-  ctx.container.querySelector('[data-role="start-new"]')?.addEventListener("click", () => {
+  ctx.container.querySelector('[data-role="start-new"]')?.addEventListener("click", async () => {
     if (itemCount === 0) return;
+    const sure = await confirmDialog({
+      title: t(lang, "newBuildAsk"),
+      body: newBuildBody(lang, itemCount, findSavedBuild(ctx.build) !== undefined),
+      confirm: t(lang, "newBuildConfirm"),
+      cancel: t(lang, "cancel"),
+    });
+    if (!sure) return;
     for (const key of Object.keys(ctx.build)) delete ctx.build[key];
     persist(ctx);
     void refreshParts(ctx).then(() => render(ctx));

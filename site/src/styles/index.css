@@ -23,6 +23,7 @@
 @import "./components/menu.css" layer(components);
 @import "./components/footer.css" layer(components);
 @import "./components/sheet.css" layer(components);
+@import "./components/confirm.css" layer(components);
 @import "./components/chart.css" layer(components);
 @import "./components/pick.css" layer(components);
 @import "./components/vendor.css" layer(components);

@@ -3,6 +3,7 @@ import { formatPrice } from "../../format";
 import { buildFootNote, pricedOf, t, vendorLabel } from "../../i18n";
 import { icon } from "../../icons";
 import { bestRegionOffer, effectivePrice, eilatMissingPriceLabel, eilatPrice, eilatStock, regionPrice } from "../../offers";
+import { partNumberOf } from "../../partNames";
 import { categoryHash, getRegion, MULTI_SLOTS, productHash } from "../../state";
 import type { Product, Region } from "../../types";
 import { dealChip } from "../../ui/deal";
@@ -58,12 +59,18 @@ function partSpecs(product: Product, lang: BuilderCtx["lang"]): Html[] {
     .map((text, i) => html`${i > 0 ? " · " : ""}<bdi>${text}</bdi>`);
 }
 
-function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: boolean): Html {
+function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: boolean, last: boolean): Html {
   const { lang } = ctx;
+  const more = last && MULTI_SLOTS.has(slot.id)
+    ? html`<a class="bt-more" href="${chooseHref(slot)}">${icon("plus", 13)}<span>${t(lang, "addAnother")}<span class="visually-hidden">: ${slot.label[lang]}</span></span></a>`
+    : "";
   if (product.unavailable) {
+    const partNo = partNumberOf(product.id);
     return html`<tr class="bt-row${first ? "" : " bt-row--extra"}">
       <th scope="row" class="bt-slot">${slot.label[lang]}</th>
-      <td class="bt-part"><div class="bt-part__in"><span class="bt-part__text"><b>${t(lang, "partUnavailable")}</b><span class="bt-part__sub" dir="auto">${product.id}</span></span>
+      <td class="bt-part"><div class="bt-part__in"><span class="bt-part__text">${product.name
+        ? html`<b dir="auto">${product.name}</b><span class="bt-part__sub">${t(lang, "partUnavailable")}</span>`
+        : html`<b>${t(lang, "partUnavailable")}</b>${partNo ? html`<span class="bt-part__sub">${t(lang, "skuLabel")}: <bdi>${partNo}</bdi></span>` : ""}`}</span>
         <a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${slot.choose[lang]}</a></div></td>
       <td class="bt-price">${emptyValue(lang)}</td><td class="bt-price bt-price--eilat"></td><td class="bt-store"></td><td class="bt-buy"></td>
       <td class="bt-x"><button type="button" class="x-btn" data-action="remove" data-slot="${slot.id}" data-id="${product.id}" aria-label="${t(lang, "removePart")}">${icon("trash", 16)}</button></td>
@@ -84,6 +91,7 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
       <span class="bt-part__text">
         <a class="bt-part__name" href="${href}" dir="auto">${name}</a>
         <span class="bt-part__sub">${specs.length > 0 ? specs : product.brand ?? ""}${inStock === true || price === null ? "" : html` <span class="row__out">· ${t(lang, inStock === null ? "eilatStockUnknown" : "outOfStock")}</span>`}</span>
+        ${more}
       </span>
     </div></td>
     ${priceTd(ctx, product, "main")}
@@ -106,12 +114,7 @@ function slotRows(ctx: BuilderCtx, slot: BuildSlot): Html {
       <td colspan="6" class="bt-choose"><a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${icon("plus", 15)}<span>${slot.choose[lang]}</span></a></td>
     </tr>`;
   }
-  return html`${list.map((p, i) => partRow(ctx, slot, p, i === 0))}${MULTI_SLOTS.has(slot.id)
-    ? html`<tr class="bt-row bt-row--more">
-        <th scope="row" class="bt-slot"><span class="visually-hidden">${label}</span></th>
-        <td colspan="6" class="bt-choose"><a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${icon("plus", 15)}<span>${t(lang, "addAdditionalLabel")} ${label}</span></a></td>
-      </tr>`
-    : ""}`;
+  return html`${list.map((p, i) => partRow(ctx, slot, p, i === 0, i === list.length - 1))}`;
 }
 
 /** The parts table: one row per picked part, a "choose" row per empty slot, the total in the foot. */

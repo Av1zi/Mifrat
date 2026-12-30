@@ -34,13 +34,12 @@ main:focus {
 
 .hdr-top__inner {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas:
-    "brand controls"
-    "search search";
+    "brand search controls";
   align-items: center;
   gap: var(--sp-3);
-  padding-block: var(--sp-3);
+  padding-block: var(--sp-2);
 }
 
 .brand {
@@ -161,15 +160,29 @@ main:focus {
   color: var(--ink-white);
 }
 
-/* Phones: one centered glyph per control, not an icon squeezed beside an
-   arrow. Match the saved/theme buttons and keep the existing listboxes. */
+.hdr-prefs {
+  display: contents;
+}
+
+.hdr-prefs__label,
+.prefs-btn {
+  display: none;
+}
+
+/* Phones: one row holds the brand, the search and two buttons. Region,
+   currency, language and theme open as a panel with their names spelled out. */
 @media (max-width: 639px) {
+  .hdr-top__inner {
+    gap: var(--sp-2);
+  }
+
   .site-controls {
+    position: relative;
     gap: var(--sp-1);
   }
 
-  .site-controls .hdr-ctl,
-  .site-controls .select-menu__btn {
+  .site-controls > .hdr-ctl {
+    display: inline-flex;
     justify-content: center;
     width: 2.5rem;
     min-width: 2.5rem;
@@ -178,25 +191,90 @@ main:focus {
     flex: none;
   }
 
-  .site-controls .ic {
+  .site-controls > .hdr-ctl .ic {
     width: 1.125rem;
     height: 1.125rem;
     flex: none;
   }
 
-  .site-controls .ic-chevron {
-    display: none;
-  }
-
-  .site-header .select-menu__btn[aria-expanded="true"] {
+  .prefs-btn[aria-expanded="true"] {
     background: var(--ink-600);
     border-color: var(--ink-accent);
     color: var(--ink-white);
   }
+
+  .hdr-prefs {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + var(--sp-2));
+    z-index: var(--z-dropdown);
+    display: none;
+    flex-direction: column;
+    gap: var(--sp-2);
+    width: 17rem;
+    padding: var(--sp-3);
+    background: var(--ink-900);
+    border: 1px solid var(--ink-line-2);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .hdr-prefs.is-open {
+    display: flex;
+  }
+
+  .hdr-prefs .select-menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 9rem;
+    align-items: center;
+    gap: var(--sp-2);
+  }
+
+  .hdr-prefs__label {
+    display: block;
+    color: var(--ink-text-2);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+  }
+
+  .hdr-prefs .select-menu__btn {
+    width: 100%;
+    min-height: 2.5rem;
+  }
+
+  .hdr-prefs .select-menu__btn .ic-chevron {
+    margin-inline-start: auto;
+  }
+
+  .hdr-prefs .select-menu__value {
+    display: inline;
+  }
+
+  .hdr-prefs .select-menu__list {
+    min-width: 9rem;
+  }
+
+  .hdr-prefs #theme-toggle {
+    gap: var(--sp-2);
+    width: 100%;
+    height: 2.5rem;
+  }
+
+  .hdr-prefs #theme-toggle .hdr-prefs__label {
+    color: inherit;
+  }
+
+  .brand__alt {
+    display: none;
+  }
+
+  .hdr-nav {
+    --hdr-nav-h: 2.5rem;
+  }
 }
 
-/* Keep the name and all five controls on the same row on narrow phones. */
-@media (max-width: 359px) {
+/* Narrow phones: the name stays, the mark gives its room to the search. */
+@media (max-width: 379px) {
   .hdr-top .brand__mark {
     display: none;
   }
@@ -342,8 +420,8 @@ main:focus {
     display: none;
   }
 
-  body:has(main > .catalog) .hdr-top__inner {
-    grid-template-areas: "brand controls";
+  body:has(main > .catalog) .site-controls {
+    grid-area: controls;
   }
 }
 

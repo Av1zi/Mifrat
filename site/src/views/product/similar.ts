@@ -1,5 +1,5 @@
 import { attributeLabel } from "../../i18n";
-import { formatSpecValue, specPriority, specValue, VARIANT_IDENTITY_KEYS } from "../../specs";
+import { formatSpecValue, specPriority, specValue } from "../../specs";
 import { eilatPrice, isEilatOnly, regionMinPrice } from "../../offers";
 import { getRegion, productHash } from "../../state";
 import type { Currency, Lang, Product } from "../../types";
@@ -7,31 +7,8 @@ import { html, type Html } from "../../ui/html";
 import { altPriceLine, priceCell } from "../../ui/price";
 import { initialsOf, thumb } from "../../ui/thumb";
 import { displayName } from "../../utils";
+import { similarProducts } from "./similarRank";
 import { NOISE_KEYS, normEcho, rawText } from "./text";
-
-function similarProducts(product: Product, all: Product[]): Product[] {
-  // Score only curated spec keys; identity keys weigh triple so
-  // same-chipset/socket/chip parts surface first.
-  const priority = specPriority(product.category);
-  const identity = new Set<string>(VARIANT_IDENTITY_KEYS[product.category] ?? []);
-  const scored: Array<{ p: Product; score: number }> = [];
-  for (const p of all) {
-    if (p.id === product.id) continue;
-    let score = 0;
-    if (p.brand && product.brand && p.brand === product.brand) score += 5;
-    for (const k of priority) {
-      if (NOISE_KEYS.has(k)) continue;
-      const value = rawText(specValue(product, k));
-      if (value !== "" && rawText(specValue(p, k)) === value) score += identity.has(k) ? 3 : 1;
-    }
-    scored.push({ p, score });
-  }
-  const region = getRegion();
-  const price = (p: Product): number => regionMinPrice(p, region) ?? Infinity;
-  scored.sort((a, b) => b.score - a.score || price(a.p) - price(b.p));
-  // Unrelated items must not fill every slot.
-  return scored.filter((s) => s.score >= 6).slice(0, 8).map((s) => s.p);
-}
 
 export function similarMarkup(
   product: Product,
@@ -40,7 +17,7 @@ export function similarMarkup(
   currency: Currency,
   echoOf: (s: string) => boolean
 ): Html | null {
-  const similar = similarProducts(product, products);
+  const similar = similarProducts(product, products, getRegion());
   if (similar.length === 0) return null;
 
   // Twins can share a display name ("Gigabyte GeForce RTX 5060 TI 8GB" x5):

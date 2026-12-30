@@ -303,6 +303,16 @@
   font-size: var(--fs-xs);
 }
 
+.bt-more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 3px;
+  margin-top: 3px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+}
+
 .build-table .bt-price {
   width: 1%;
   font-size: var(--fs-md);
@@ -352,7 +362,6 @@
   color: var(--text-2);
 }
 
-.bt-row--more > *,
 .bt-row--empty > * {
   padding-block: var(--sp-2);
 }
@@ -547,8 +556,7 @@
     font-size: var(--fs-xs);
   }
 
-  .bt-row--extra .bt-slot,
-  .bt-row--more .bt-slot {
+  .bt-row--extra .bt-slot {
     display: none;
   }
 
@@ -591,17 +599,9 @@
     grid-template-areas: "slot choose choose";
   }
 
-  .build-table .bt-row--more {
-    grid-template-areas: "choose choose choose";
-  }
-
   .bt-choose {
     grid-area: choose;
     justify-self: end;
-  }
-
-  .bt-row--more .bt-choose {
-    justify-self: start;
   }
 
   .build-table tfoot tr {
