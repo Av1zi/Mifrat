@@ -1,5 +1,8 @@
 import schedule from "../../../scraper/ksp_schedule.json";
 import type { Lang, SiteMeta } from "../types";
+import { t } from "../i18n";
+import { icon } from "../icons";
+import { readItem, writeItem } from "../storage";
 import { html, type Html } from "./html";
 
 export function kspNotice(
@@ -36,4 +39,30 @@ export function yahavNotice(lang: Lang, meta?: Pick<SiteMeta, "skipped_vendors">
   if (!meta?.skipped_vendors?.includes("yahav")) return html``;
   const message = lang === "he" ? "מחירי YahavPC אינם זמינים כרגע." : "YahavPC prices are currently unavailable.";
   return html`<aside class="vendor-notice" aria-label="YahavPC"><div class="bleed__inner">${message}</div></aside>`;
+}
+
+const DISMISSED_KEY = "mifrat:notice";
+
+type NoticeMeta = Pick<SiteMeta, "vendor_updated_at" | "skipped_vendors">;
+
+/** What the strip is about. A dismissal holds until this changes, such as another store dropping out. */
+function noticeKey(meta: NoticeMeta): string {
+  const skipped = (meta.skipped_vendors ?? []).filter((id) => id === "ksp" || id === "yahav").sort();
+  return [schedule.resume_after, ...skipped].join("|");
+}
+
+export function dismissNotice(key: string): void {
+  writeItem(DISMISSED_KEY, key);
+}
+
+/** Every store notice as one strip with one dismiss button; empty when dismissed. */
+export function vendorNotices(lang: Lang, meta?: NoticeMeta): Html {
+  const dismissed = readItem(DISMISSED_KEY);
+  // Until the catalog info loads there is no telling whether a dismissal still holds.
+  if (!meta) return dismissed === null ? kspNotice(lang) : html``;
+  const key = noticeKey(meta);
+  if (dismissed === key) return html``;
+  const lines = html`${kspNotice(lang, meta)}${yahavNotice(lang, meta)}`;
+  if (lines.value === "") return html``;
+  return html`<div class="vendor-notices">${lines}<div class="bleed__inner vendor-notices__bar"><button type="button" class="vendor-notices__close" data-dismiss-notice="${key}" aria-label="${t(lang, "noticeDismiss")}" title="${t(lang, "noticeDismiss")}">${icon("close", 16)}</button></div></div>`;
 }

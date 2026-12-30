@@ -20,6 +20,7 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
         <li><code>mifrat:build</code> טיוטת בנייה</li>
         <li><code>mifrat:theme</code> מצב בהיר או כהה</li>
         <li><code>mifrat:view</code> תצוגת רשימה</li>
+        <li><code>mifrat:notice</code> הודעת חנויות שהסתרתם</li>
         <li><code>mifrat:compare</code> מוצרים שסומנו להשוואה</li>
         <li><code>mifrat:saved</code> מוצרים שמורים</li>
         <li><code>mifrat:builds</code> רשימות חלקים שמורות</li>
@@ -40,6 +41,7 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
         <li><code>mifrat:build</code> build draft</li>
         <li><code>mifrat:theme</code> light or dark mode</li>
         <li><code>mifrat:view</code> list layout</li>
+        <li><code>mifrat:notice</code> store notice you dismissed</li>
         <li><code>mifrat:compare</code> parts marked for comparison</li>
         <li><code>mifrat:saved</code> saved parts</li>
         <li><code>mifrat:builds</code> saved parts lists</li>

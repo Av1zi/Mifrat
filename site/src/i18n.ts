@@ -309,6 +309,8 @@ const STRINGS = {
     eilatAvailabilityUnknown: "זמינות באילת לא ידועה",
     eilatStockUnknown: "מלאי באילת לא ידוע",
     eilatSubtotal: "סכום ביניים באילת",
+    eilatTotal: "סה״כ באילת",
+    noticeDismiss: "הסתרת ההודעה",
     subtotal: "סכום ביניים",
     regionToggle: "אזור מחירים",
     regionMain: "כל הארץ",
@@ -351,10 +353,10 @@ const STRINGS = {
     priceMinAria: "מחיר מינימום",
     priceMaxAria: "מחיר מקסימום",
     shareLinkAria: "קישור לשיתוף הבנייה",
-    createShortLink: "יצירת קישור קצר",
-    shortLinkNotice: "יצירת קישור קצר שומרת את רשימת החלקים בשרת לזמן בלתי מוגבל. כל מי שיש לו את הקישור יכול לפתוח אותו.",
-    shortLinkReady: "הקישור הקצר מוכן להעתקה.",
-    shortLinkFailed: "לא הצלחנו ליצור קישור קצר. אפשר להעתיק את הקישור המלא או לנסות שוב.",
+    shareLinkPending: "יוצר קישור קצר…",
+    shareLinkEmpty: "הוסיפו חלק כדי לקבל קישור",
+    shortLinkNotice: "הקישור שומר את רשימת החלקים בשרת שלנו. כל מי שיש לו את הקישור יכול לפתוח אותה.",
+    shortLinkFailed: "לא הצלחנו ליצור קישור קצר כרגע, אז זה הקישור המלא. הוא עובד באותה צורה.",
     buyHeaderLabel: "קנייה",
     quickAddStatus: "נוסף לבנייה",
     homePageTitle: "השוואת מחירי רכיבי מחשב",
@@ -571,6 +573,9 @@ const STRINGS = {
     noMatchFor: "לא מצאנו תוצאות עבור",
     noMatchFilters: "אין מוצרים שמתאימים לסינון",
     noMatchBody: "נסו מילים כלליות יותר, בדקו את האיות, או הסירו חלק מהמסננים.",
+    noneFitBuild: "אין כאן חלק שמתאים לכל הבנייה שלכם",
+    noneFitBuildBody: "כנראה שיש בבנייה חלקים שלא מתאימים זה לזה. אפשר לבדוק את בדיקות התאימות בבנייה, או להציג את כל החלקים.",
+    showAllParts: "הצגת כל החלקים",
     clearSearchFilters: "ניקוי החיפוש והסינון",
     productGoneTitle: "המוצר הזה כבר לא בקטלוג",
     productGoneBody: "ייתכן שהחנויות הפסיקו למכור אותו או שהקישור ישן. אפשר למצוא דגם דומה בקטגוריה.",
@@ -669,6 +674,8 @@ const STRINGS = {
     eilatAvailabilityUnknown: "Eilat availability unknown",
     eilatStockUnknown: "Eilat stock unknown",
     eilatSubtotal: "Eilat subtotal",
+    eilatTotal: "Eilat total",
+    noticeDismiss: "Dismiss this notice",
     subtotal: "Subtotal",
     regionToggle: "Price region",
     regionMain: "All Israel",
@@ -711,10 +718,10 @@ const STRINGS = {
     priceMinAria: "Minimum price",
     priceMaxAria: "Maximum price",
     shareLinkAria: "Share link for this build",
-    createShortLink: "Create short link",
-    shortLinkNotice: "Creating a short link stores your parts list on our server indefinitely. Anyone with the link can open it.",
-    shortLinkReady: "The short link is ready to copy.",
-    shortLinkFailed: "Couldn't create a short link. You can copy the full link or try again.",
+    shareLinkPending: "Creating a short link…",
+    shareLinkEmpty: "Add a part to get a link",
+    shortLinkNotice: "The link stores this parts list on our server. Anyone who has the link can open it.",
+    shortLinkFailed: "We couldn't make a short link right now, so this is the full one. It works the same way.",
     buyHeaderLabel: "Buy",
     quickAddStatus: "Added to build",
     homePageTitle: "Compare PC Part Prices in Israel",
@@ -873,7 +880,7 @@ const STRINGS = {
     storeHeading: "Store",
     buildEmptyNote: "No parts picked yet",
     detailsLink: "Details",
-    wattageEstimate: "Estimated draw",
+    wattageEstimate: "Estimated wattage",
     compareHeroSub: "Specs and prices side by side. The best value in each row is marked green.",
     compareAddProduct: "Add a part",
     compareUpTo: "Up to 4 parts",
@@ -931,6 +938,9 @@ const STRINGS = {
     noMatchFor: "No results for",
     noMatchFilters: "No parts match these filters",
     noMatchBody: "Try broader words, check the spelling, or remove some filters.",
+    noneFitBuild: "Nothing here fits your whole build",
+    noneFitBuildBody: "Some parts in your build probably don't fit each other. Look at the compatibility checks in the builder, or show all parts.",
+    showAllParts: "Show all parts",
     clearSearchFilters: "Clear search and filters",
     productGoneTitle: "This part is no longer in the catalog",
     productGoneBody: "The stores may have stopped selling it, or the link is old. You'll likely find a similar model in its category.",
@@ -1173,6 +1183,11 @@ export function showingText(lang: Lang, from: string, to: string, total: string)
 export function partsCount(lang: Lang, n: number): string {
   if (lang === "he") return n === 1 ? "רכיב אחד" : `${n} רכיבים`;
   return n === 1 ? "1 part" : `${n} parts`;
+}
+
+/** Under a builder total that leaves parts out: "5 of 8 parts priced". */
+export function pricedOf(lang: Lang, priced: number, all: number): string {
+  return lang === "he" ? `מחיר ל-${priced} מתוך ${all} רכיבים` : `${priced} of ${all} parts priced`;
 }
 
 /** Builder table foot: "8 parts · cheapest price per part, from 3 stores". */

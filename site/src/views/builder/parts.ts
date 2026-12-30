@@ -15,7 +15,7 @@ import {
   setStoredBuild,
   type BuildMap,
 } from "../../state";
-import type { Currency, Lang, Product } from "../../types";
+import type { Currency, Lang, Product, Region } from "../../types";
 import { displayName } from "../../utils";
 
 /** Everything one builder page needs. Built once in index.ts, passed explicitly. */
@@ -128,8 +128,7 @@ export function buildWatts(ctx: BuilderCtx): number {
   return watts;
 }
 
-export function buildPricing(ctx: BuilderCtx) {
-  const region = getRegion();
+export function buildPricing(ctx: BuilderCtx, region: Region = getRegion()) {
   let total = 0;
   let missing = 0;
   let priced = 0;

@@ -303,7 +303,7 @@ describe("POST /api/lists: growth caps", () => {
     const build = newBuild();
     const id = await created(await send(postBuild(build)));
     db.rows[0].created_at = OLD;
-    db.seed({ rowid: 50000, created_at: OLD });
+    db.seed({ rowid: 300000, created_at: OLD });
 
     const again = await send(postBuild(build));
     expect(again.status).toBe(200);
@@ -317,16 +317,16 @@ describe("POST /api/lists: growth caps", () => {
   it("lets a new build in one row below the lifetime cap", async () => {
     const { db, send } = setup();
     db.seed({ rowid: 1, created_at: OLD });
-    db.seed({ rowid: 49999, created_at: OLD });
+    db.seed({ rowid: 299999, created_at: OLD });
     await created(await send(postBuild(newBuild())));
   });
 
-  it("refuses a new build when the 2000th-newest row is under 24 h old", async () => {
+  it("refuses a new build when the 10000th-newest row is under 24 h old", async () => {
     const { db, send } = setup();
     const build = newBuild();
     const id = await created(await send(postBuild(build)));
     db.rows[0].created_at = new Date(Date.now() - HOUR).toISOString();
-    db.seed({ rowid: 2000, created_at: new Date().toISOString() });
+    db.seed({ rowid: 10000, created_at: new Date().toISOString() });
 
     expect((await send(postBuild(newBuild()))).status).toBe(429);
     const again = await send(postBuild(build));
@@ -334,10 +334,10 @@ describe("POST /api/lists: growth caps", () => {
     expect(await again.json()).toEqual({ id });
   });
 
-  it("lets a new build in when the 2000th-newest row is older than 24 h", async () => {
+  it("lets a new build in when the 10000th-newest row is older than 24 h", async () => {
     const { db, send } = setup();
     db.seed({ rowid: 1, created_at: new Date(Date.now() - 25 * HOUR).toISOString() });
-    db.seed({ rowid: 2000, created_at: new Date().toISOString() });
+    db.seed({ rowid: 10000, created_at: new Date().toISOString() });
     await created(await send(postBuild(newBuild())));
   });
 

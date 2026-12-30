@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
-import { mergeAliases } from "../src/popular";
+import { mergeAliases, POPULAR_ENABLED } from "../src/popular";
 import { countVisit as countBrowser, VISIT_KEY } from "../src/visit";
 import {
   countVisit,
@@ -180,17 +180,14 @@ describe("popular parts", () => {
     expect((await popularParts(db)).slots.cpu).toEqual({ builds: 0, parts: [] });
   });
 
-  it("is public, cacheable and read-only", async () => {
+  it("has no public endpoint or page while the feature is off", async () => {
     const { db } = database();
     const env = { LISTS_DB: db, ASSETS: { fetch } } as unknown as Env;
-    const get = (method: string) =>
-      worker.fetch(new Request("https://mifrat.me/api/popular", { method }), env, {
-        waitUntil() {},
-      });
-    const res = await get("GET");
-    expect(res.status).toBe(200);
-    expect(res.headers.get("cache-control")).toContain("s-maxage=3600");
-    expect((await get("POST")).status).toBe(405);
+    const res = await worker.fetch(new Request("https://mifrat.me/api/popular"), env, {
+      waitUntil() {},
+    });
+    expect(POPULAR_ENABLED).toBe(false);
+    expect(res.status).toBe(404);
   });
 
   it("folds a retired id into the product that replaced it", () => {

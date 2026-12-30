@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import schedule from "../../scraper/ksp_schedule.json";
-import { kspNotice, yahavNotice } from "../src/ui/vendorNotice";
+import { dismissNotice, kspNotice, vendorNotices, yahavNotice } from "../src/ui/vendorNotice";
 
 describe("KSP temporary notice", () => {
   it("shows both languages while KSP is paused", () => {
@@ -41,5 +41,20 @@ describe("YahavPC snapshot expiry notice", () => {
     );
     expect(yahavNotice("he", { skipped_vendors: ["yahav"] }).value).toContain("אינם זמינים כרגע");
     expect(yahavNotice("en", { skipped_vendors: [] }).value).toBe("");
+  });
+});
+
+describe("dismissing the store notice", () => {
+  it("hides the whole strip until another store drops out", () => {
+    const down = { skipped_vendors: ["ksp"] };
+    const strip = vendorNotices("en", down).value;
+    const key = /data-dismiss-notice="([^"]+)"/.exec(strip)?.[1] ?? "";
+    expect(strip).toContain("KSP prices are currently unavailable.");
+    dismissNotice(key);
+    expect(vendorNotices("en", down).value).toBe("");
+    expect(vendorNotices("he", down).value).toBe("");
+    // Before the catalog info loads, a dismissed strip does not flash back.
+    expect(vendorNotices("en").value).toBe("");
+    expect(vendorNotices("en", { skipped_vendors: ["ksp", "yahav"] }).value).toContain("YahavPC");
   });
 });
