@@ -93,9 +93,10 @@ jobs:
         # /web/builder/candidates JSON API plus /web/cat/428+356 for the
         # fan/HDD gap (2,214 rows total, verified 2026-10-13) and is
         # re-enabled here.
-        # YahavPC resumed 2026-12-30 after the 403 pause: requests now run
-        # through curl_cffi with a pinned Chrome TLS profile (spiders/yahav.py)
-        # instead of the plain-HTTP fingerprint that drew the 403s.
+        # YahavPC resumed 2026-12-30 after the 403 pause: the 403 is a
+        # Cloudflare JS challenge (cf-mitigated: challenge), not an IP block,
+        # so requests now run through the Playwright handler (spiders/yahav.py),
+        # which executes the challenge's JavaScript.
         # YahavPC onboarded 2026-10-14 on its builder API, then moved to
         # public product pages (sitemap discovery) 2026-12-19 after Cloudflare
         # challenged the canonical builder POST from Actions. Product pages
