@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:15:46.396101+00:00",
+  "generated_at": "2026-12-30T10:12:16.041340+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1295077,6 +1295077,7 @@
           "listing_count": 654,
           "priced_count": 642,
           "attempted_count": 654,
+          "checked_count": 642,
           "fresh_price_count": 642,
           "detail_matches": 642
         }
@@ -1300048,7 +1300049,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "0136b1cddc865086501d75aa3dfa71f882f0307d",
+  "source_revision": "213e74a2a4bc8549fd497dc87926b1b091366abe",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1318321,7 +1318322,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-29T23:46:44.534218+00:00",
+      "previous_generated_at": "2026-12-30T00:15:46.396101+00:00",
       "families": [
         {
           "category": "case",
@@ -1318386,8 +1318387,8 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 4,
-      "new_overrides_without_shipped_change": 10
+      "changed_evidence": 0,
+      "new_overrides_without_shipped_change": 0
     },
     "critical": []
   }
