@@ -1,3 +1,4 @@
+import { POPULAR_ENABLED } from "./popular";
 import { readItem, writeItem } from "./storage";
 import type { Currency, Lang, Region, SortKey } from "./types";
 
@@ -271,7 +272,7 @@ export function parseRoute(): Route {
     return { view: "drops" };
   }
 
-  if (path === "/popular" || path === "/popular/") {
+  if (POPULAR_ENABLED && (path === "/popular" || path === "/popular/")) {
     return { view: "popular" };
   }
 

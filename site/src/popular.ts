@@ -18,6 +18,14 @@ export interface VisitorStats {
   all: number;
 }
 
+/**
+ * Owner, 2026-12-30: hidden until there is enough data. Off means no menu link,
+ * no page and no public endpoint. Before turning it on: the builder now makes a
+ * short link by itself, so links no longer mean "shared on purpose"; rethink
+ * what is counted (POPULAR_SINCE) and describe it on the privacy page.
+ */
+export const POPULAR_ENABLED: boolean = false;
+
 /** Below this many builds in a slot, a ranking would be noise. */
 export const MIN_BUILDS_TO_RANK = 5;
 

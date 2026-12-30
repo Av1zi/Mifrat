@@ -2,7 +2,7 @@ import { isProductCompatibleWithBuild, slotForCategory } from "../../build";
 import { attributeLabel, showingText, t, vendorLabel, vendorsCount } from "../../i18n";
 import { icon } from "../../icons";
 import { bestRegionOffer, eilatMissingPriceLabel, eilatPrice, eilatStock, isEilatOnly, regionMinPrice, regionOffers, sortOffers } from "../../offers";
-import { addToBuild, categoriesHash, getRegion, getStoredBuild, productHash, setStoredBuild, type ListView } from "../../state";
+import { addToBuild, buildHash, categoriesHash, getRegion, getStoredBuild, productHash, setStoredBuild, type ListView } from "../../state";
 import { clearAllFilters } from "./filters";
 import type { Product, Region, SortKey } from "../../types";
 import { displayName, safeUrl } from "../../utils";
@@ -182,15 +182,29 @@ export function renderList(ctx: CategoryCtx, listEl: HTMLElement, filtered: Prod
   const visible = filtered.slice(0, (ctx.page + 1) * PAGE_SIZE);
   listEl.classList.remove("list--table");
   if (visible.length === 0) {
+    const { lang, targetSlotId: slot } = ctx;
+    // Parts in the build that conflict with each other can rule out a whole category: say so.
+    const buildHidesAll = ctx.compatOn && slot !== null && ctx.products.length > 0 &&
+      !ctx.products.some((p) => isProductCompatibleWithBuild(p, slot, ctx.build.first, ctx.build.items));
+    const clear = (label: string): Html => html`<button type="button" class="btn btn--primary" data-role="empty-clear">${label}</button>`;
     mount(
       listEl,
-      emptyBox({
-        icon: "search",
-        title: ctx.query.trim() ? html`${t(ctx.lang, "noMatchFor")} „<bdi>${ctx.query.trim()}</bdi>”` : t(ctx.lang, "noMatchFilters"),
-        body: t(ctx.lang, "noMatchBody"),
-        actions: html`<button type="button" class="btn btn--primary" data-role="empty-clear">${t(ctx.lang, "clearSearchFilters")}</button>
-          <a class="btn btn--ghost" href="${categoriesHash()}">${t(ctx.lang, "homeBrowseCta")}</a>`,
-      })
+      buildHidesAll
+        ? emptyBox({
+            icon: "alert",
+            tone: "warn",
+            title: t(lang, "noneFitBuild"),
+            body: t(lang, "noneFitBuildBody"),
+            actions: html`${clear(t(lang, "showAllParts"))}
+              <a class="btn btn--ghost" href="${buildHash(ctx.storedBuild)}">${t(lang, "builderNav")}</a>`,
+          })
+        : emptyBox({
+            icon: "search",
+            title: ctx.query.trim() ? html`${t(lang, "noMatchFor")} „<bdi>${ctx.query.trim()}</bdi>”` : t(lang, "noMatchFilters"),
+            body: t(lang, "noMatchBody"),
+            actions: html`${clear(t(lang, "clearSearchFilters"))}
+              <a class="btn btn--ghost" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>`,
+          })
     );
     return;
   }

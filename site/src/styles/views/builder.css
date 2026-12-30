@@ -41,29 +41,66 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.625rem;
-  padding: var(--sp-3);
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-4);
 }
 
+/* Link and its copy button are one control. */
 .build-share__link {
-  flex: 1 1 20rem;
+  display: flex;
+  flex: 0 1 32rem;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: 3px 3px 3px var(--sp-3);
   background: var(--surface-2);
-  border-color: var(--line);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-3);
+}
+
+.build-share__link:focus-within {
+  border-color: var(--focus);
+  box-shadow: var(--ring);
 }
 
 .build-share__link input {
+  flex: 1;
+  min-width: 0;
+  height: 2.125rem;
+  padding: 0;
+  background: none;
+  border: 0;
   color: var(--text);
   font-size: var(--fs-base);
   font-weight: var(--fw-semibold);
-  text-align: end;
+  text-align: left;
+  text-overflow: ellipsis;
 }
 
-.build-share__status {
-  padding: 0 var(--sp-3) var(--sp-3);
+.build-share__link input:focus {
+  outline: none;
 }
 
-.build-share__status:empty {
-  display: none;
+.build-share__link input::placeholder {
+  color: var(--text-3);
+  font-weight: var(--fw-regular);
+}
+
+.build-share__link .btn {
+  min-height: 2.125rem;
+  border-radius: 4px;
+}
+
+.build-share__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.build-share__note {
+  flex-basis: 100%;
 }
 
 .export-menu {
@@ -164,21 +201,33 @@
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--sp-2);
-  padding: 0.6875rem 1.125rem;
+  gap: var(--sp-2) var(--sp-3);
+  padding: var(--sp-3) var(--sp-5);
   background: var(--brand);
   color: var(--on-brand);
 }
 
+.build-status__draw {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  font-size: var(--fs-md);
+}
+
+.build-status__draw b {
+  font-size: var(--fs-xl);
+  line-height: 1.2;
+}
+
 .build-status__of {
-  font-size: var(--fs-xs);
+  font-size: var(--fs-base);
   font-weight: var(--fw-medium);
   opacity: 0.9;
 }
 
 .meter {
-  width: 6rem;
-  height: 0.5rem;
+  width: 10rem;
+  height: 0.625rem;
   overflow: hidden;
   border: 0;
   border-radius: var(--radius-pill);
@@ -206,7 +255,7 @@
 
 /* ---- parts table ---- */
 .build-table {
-  min-width: 52rem;
+  min-width: 58rem;
 }
 
 .build-table .bt-slot {
@@ -267,6 +316,27 @@
   font-weight: var(--fw-semibold);
 }
 
+.bt-price__label {
+  display: none;
+}
+
+/* On its own line, so the prices keep one straight edge. */
+.bt-price__deal {
+  display: block;
+  margin-top: 2px;
+  line-height: 1;
+}
+
+.build-table tbody .bt-price--eilat {
+  color: var(--brand-strong);
+}
+
+/* The region that is not selected in the header stays readable but quieter. */
+.build-table tbody .bt-price--alt {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+}
+
 .bt-store,
 .bt-buy,
 .bt-x {
@@ -304,14 +374,30 @@
   white-space: nowrap;
 }
 
-.bt-total span {
-  margin-inline-end: 0.625rem;
+.bt-total span,
+.bt-total small {
+  display: block;
   color: var(--text-3);
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
 }
 
 .bt-total b {
+  display: block;
+  line-height: 1.75rem;
   font-size: var(--fs-xl);
+}
+
+.bt-total--eilat b {
+  color: var(--brand-strong);
+}
+
+.bt-total--alt b {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+.build-table tfoot .bt-total {
+  vertical-align: top;
 }
 
 /* ---- split + checks cards ---- */
@@ -442,7 +528,8 @@
     grid-template-areas:
       "slot slot slot"
       "part part part"
-      "price buy x";
+      "price eilat eilat"
+      "buy buy x";
     align-items: center;
     gap: var(--sp-2);
     padding: var(--sp-3) var(--sp-4);
@@ -472,10 +559,20 @@
   .build-table .bt-price {
     grid-area: price;
     display: flex;
-    align-items: baseline;
-    gap: var(--sp-2);
+    flex-direction: column;
     width: auto;
     text-align: start;
+  }
+
+  .build-table .bt-price--eilat {
+    grid-area: eilat;
+  }
+
+  .bt-price__label {
+    display: block;
+    color: var(--text-3);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-regular);
   }
 
   .bt-store {
@@ -508,7 +605,9 @@
   }
 
   .build-table tfoot tr {
-    grid-template-areas: "note total total";
+    grid-template-areas:
+      "note note note"
+      "total eilat eilat";
     background: var(--surface-2);
   }
 
@@ -524,6 +623,11 @@
 
   .bt-total {
     grid-area: total;
+    text-align: start;
+  }
+
+  .bt-total--eilat {
+    grid-area: eilat;
   }
 
   .bt-foot-pad {
@@ -536,12 +640,34 @@
     flex: 1 1 100%;
   }
 
-  .build-share > .btn,
-  .build-share > .export-menu {
+  .build-share__link,
+  .build-share__actions {
+    flex: 1 1 100%;
+  }
+
+  .build-share__actions > .btn,
+  .build-share__actions > .export-menu {
     flex: 1 1 auto;
   }
 
-  .build-share > .export-menu > summary {
+  /* Room for the whole short link. */
+  .build-share__link svg {
+    display: none;
+  }
+
+  .build-share__link input {
+    font-size: var(--fs-sm);
+  }
+
+  .build-share__link .btn {
+    padding-inline: var(--sp-3);
+  }
+
+  .build-share__actions .btn {
+    padding-inline: 0.625rem;
+  }
+
+  .build-share__actions > .export-menu > summary {
     width: 100%;
   }
 }

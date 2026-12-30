@@ -58,7 +58,7 @@ export function statusMarkup(ctx: BuilderCtx, summary: Summary): Html {
     </a>
     ${watts > 0
       ? html`<span class="build-status__watts">
-          ${icon("bolt", 16)}<span>${t(lang, "wattageEstimate")}: <b class="num">${watts}W</b></span>
+          ${icon("bolt", 22)}<span class="build-status__draw"><span>${t(lang, "wattageEstimate")}</span><b class="num" dir="ltr">${watts}W</b></span>
           ${capacity !== null
             ? html`<progress class="meter${meterLevel}" max="${capacity}" value="${Math.min(watts, capacity)}" aria-label="${t(lang, "wattageShort")}"></progress><span class="build-status__of">${wattOf(lang, capacity)}</span>`
             : ""}

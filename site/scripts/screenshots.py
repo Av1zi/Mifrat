@@ -81,7 +81,6 @@ ROUTES = {
     "saved-empty": ("#/saved", None),
     "builder-empty": ("#/build", None),
     "builder-full": ("#/build", BUILD),
-    "popular": ("#/popular", None),
     "privacy": ("#/privacy", None),
     "terms": ("#/terms", None),
     "cookies": ("#/cookies", None),
@@ -289,7 +288,7 @@ def main() -> int:
                         errors: list[str] = []
                         page = ctx.new_page()
                         # The Worker answers this one; the static server has no API.
-                        page.route("**/api/popular", lambda r: r.fulfill(json={"slots": {}}))
+                        page.route("**/api/lists", lambda r: r.fulfill(json={"id": "aB3xQ9"}))
                         page.on(
                             "console",
                             lambda m, errors=errors: errors.append(m.text)

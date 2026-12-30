@@ -16,3 +16,39 @@
 .vendor-notice + .vendor-notice {
   padding-top: 0;
 }
+
+.vendor-notices {
+  position: relative;
+}
+
+/* The page gutter without the text: puts the button on the content's end edge. */
+.vendor-notices__bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+
+.vendor-notices .vendor-notice .bleed__inner {
+  padding-inline-end: calc(var(--gutter, 1rem) + 2.5rem);
+}
+
+.vendor-notices__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--warn);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.vendor-notices__close:hover {
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
+}

@@ -4,7 +4,7 @@
  * - POST /api/lists      store a build -> { id } (6-char /list/<id>)
  * - GET  /api/lists/:id  fetch a stored build -> { id, build }
  * - POST /api/visit      add one to the anonymous visitor count
- * - GET  /api/popular    parts used in the most shared builds
+ * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
  * - GET  /list/*          serve index.html so the SPA resolves the short id
  * - everything else       never reaches us (run_worker_first, see
  *                         wrangler.jsonc) — static assets serve directly.
@@ -22,6 +22,7 @@
 
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
+import { POPULAR_ENABLED } from "./src/popular";
 import { rateLimitKey, readBodyCapped } from "./shared";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
@@ -90,8 +91,11 @@ const MAX_VISIT_BYTES = 64;
 // limiter, then O(1) D1 growth caps for genuinely new builds. A zone WAF
 // rule can sit in front once a custom domain exists; these checks mean
 // one missing dashboard rule never means unbounded D1 growth.
-const MAX_ROWS = 50000;
-const MAX_NEW_ROWS_PER_DAY = 2000;
+// The builder makes a link for every build that settles, so the caps sit well
+// above real use yet inside D1's free plan (500 MB per database, 100,000 row
+// writes a day): a link takes about 1 KB and 3 row writes.
+const MAX_ROWS = 300000;
+const MAX_NEW_ROWS_PER_DAY = 10000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_POSTS_PER_IP_PER_MIN = 20;
 const ipHits = new Map<string, number[]>();
@@ -442,7 +446,7 @@ export default {
       if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
       return handleVisit(request, url, env);
     }
-    if (path === "/api/popular") {
+    if (POPULAR_ENABLED && path === "/api/popular") {
       if (request.method !== "GET") return json({ error: "method not allowed" }, 405);
       return handlePopular(url, env, ctx);
     }

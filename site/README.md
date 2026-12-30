@@ -99,9 +99,9 @@ credentials/session state are not.
 
 Permanent six-character `/list/<id>` links need a server-side lookup; the codec
 in `src/lists.ts` validates/canonicalizes builds and D1 stores insert-only
-snapshots. The builder sends the parts list to the API when the visitor selects
-**Create short link**. The full URL is generated in the browser and can be copied
-without creating a D1 record. API security covers same-origin JSON, body/id
+snapshots. The builder page makes the link by itself once a build stops changing
+for a few seconds, or at once when the visitor copies it; the full URL is the
+fallback when the API fails. API security covers same-origin JSON, body/id
 bounds, rate limiting, dedupe and daily/lifetime growth caps. Fixed short ids do not replace legacy
 long links or shorten product ids.
 
@@ -110,8 +110,8 @@ long links or shorten product ids.
 `stats-worker.ts` keeps aggregate counts only. `POST /api/visit` adds one to the
 day, month and all-time totals in `ops_meta`; the browser decides whether it was
 already counted from the date in `mifrat:visit`, so no identifier is sent. The
-console's Visitors tab shows the totals. `GET /api/popular` ranks parts across
-shared builds created since `POPULAR_SINCE`. If either changes what it collects,
+console's Visitors tab shows the totals. `GET /api/popular` (off, `POPULAR_ENABLED`
+in `src/popular.ts`) ranks parts across builds with a link. If either changes what it collects,
 update the privacy and cookie pages in both languages in the same change.
 
 To provision a new environment, from `site/` with the owner's Wrangler login:

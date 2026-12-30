@@ -43,59 +43,92 @@ function shortLinkFor(key: string, build: BuildMap): Promise<string> {
   return request;
 }
 
-export function shareCard(ctx: BuilderCtx): Html {
-  const { lang, build } = ctx;
-  const longUrl = `${appUrl()}${buildHash(build)}`;
-  const shortUrl = knownLinks.get(shareKey(build));
-  const empty = buildItemCount(build) === 0;
-  const saved = !empty && findSavedBuild(build) !== undefined;
-  return html`<div class="build-share">
-      <label class="search-field build-share__link">
-        ${icon("link", 16)}
-        <input class="ltr" data-role="share-link" type="text" readonly value="${shortUrl ?? longUrl}" aria-label="${t(lang, "shareLinkAria")}">
-      </label>
-      ${button({ label: t(lang, "copyLink"), icon: icon("copy", 16), variant: "primary", data: { role: "copy-link" }, disabled: empty })}
-      <button class="btn btn--ghost btn--md" type="button" data-role="create-short-link" aria-describedby="short-link-notice"${empty || shortUrl ? html` disabled` : ""}>${t(lang, "createShortLink")}</button>
-      ${button({ label: saved ? t(lang, "buildSaved") : t(lang, "saveBuild"), icon: icon(saved ? "check" : "save", 16), data: { role: "save-build" }, disabled: empty || saved, className: saved ? "is-done" : "" })}
-      ${button({ label: t(lang, "startNew"), icon: icon("plus", 16), data: { role: "start-new" }, disabled: empty })}
-      <details class="export-menu">
-        <summary class="btn btn--ghost" title="${t(lang, "exportTitle")}">${icon("file-text", 16)}<span>${t(lang, "exportTitle")}</span>${icon("chevron", 13)}</summary>
-        <div class="export-menu__list">
-          ${button({ label: t(lang, "copyMarkdown"), icon: icon("grid", 15), size: "sm", data: { role: "export-md" } })}
-          ${button({ label: t(lang, "copyText"), icon: icon("file-text", 15), size: "sm", data: { role: "export-text" } })}
-        </div>
-      </details>
-    </div>
-    <p id="short-link-notice" class="fineprint build-share__status">${t(lang, "shortLinkNotice")}</p>
-    <p class="fineprint build-share__status" data-role="short-status" role="status"></p>`;
+/**
+ * A build gets its short link by itself once it stops changing for this long,
+ * so picking part after part does not store every step in between.
+ */
+export const LINK_SETTLE_MS = 2500;
+
+function fullLink(build: BuildMap): string {
+  return `${appUrl()}${buildHash(build)}`;
 }
 
-async function copyText(text: string, btn: HTMLButtonElement, doneLabel: string): Promise<void> {
-  const original = btn.innerHTML;
-  const done = (): void => {
-    btn.classList.add("is-done");
-    btn.innerHTML = html`${icon("check", 15)}<span>${doneLabel}</span>`.value;
-    window.setTimeout(() => {
-      btn.classList.remove("is-done");
-      btn.innerHTML = original;
-    }, 1400);
-  };
+export function shareCard(ctx: BuilderCtx): Html {
+  const { lang, build } = ctx;
+  const empty = buildItemCount(build) === 0;
+  const shortUrl = empty ? "" : knownLinks.get(shareKey(build)) ?? "";
+  const saved = !empty && findSavedBuild(build) !== undefined;
+  // The link is Latin text: its row reads left to right in both languages.
+  return html`<div class="build-share">
+      <div class="build-share__link" dir="ltr">
+        ${icon("link", 16)}
+        <input data-role="share-link" type="text" readonly value="${shortUrl}" placeholder="${t(lang, empty ? "shareLinkEmpty" : "shareLinkPending")}" aria-label="${t(lang, "shareLinkAria")}" aria-describedby="share-note">
+        ${button({ label: t(lang, "copyLink"), icon: icon("copy", 16), variant: "primary", data: { role: "copy-link" }, disabled: empty })}
+      </div>
+      <div class="build-share__actions">
+        ${button({ label: saved ? t(lang, "buildSaved") : t(lang, "saveBuild"), icon: icon(saved ? "check" : "save", 16), data: { role: "save-build" }, disabled: empty || saved, className: saved ? "is-done" : "" })}
+        <details class="export-menu">
+          <summary class="btn btn--ghost btn--md">${icon("file-text", 16)}<span>${t(lang, "exportTitle")}</span>${icon("chevron", 13)}</summary>
+          <div class="export-menu__list">
+            ${button({ label: t(lang, "copyMarkdown"), icon: icon("grid", 15), size: "sm", data: { role: "export-md" } })}
+            ${button({ label: t(lang, "copyText"), icon: icon("file-text", 15), size: "sm", data: { role: "export-text" } })}
+          </div>
+        </details>
+        ${button({ label: t(lang, "startNew"), icon: icon("plus", 16), data: { role: "start-new" }, disabled: empty })}
+      </div>
+      <p id="share-note" class="fineprint build-share__note" data-role="share-note" role="status">${t(lang, "shortLinkNotice")}</p>
+    </div>`;
+}
+
+function copyWithTextarea(text: string): boolean {
+  const area = document.createElement("textarea");
+  area.value = text;
+  document.body.appendChild(area);
+  area.select();
+  let ok = false;
   try {
-    await navigator.clipboard.writeText(text);
-    done();
+    ok = document.execCommand("copy");
   } catch {
-    const area = document.createElement("textarea");
-    area.value = text;
-    document.body.appendChild(area);
-    area.select();
-    try {
-      document.execCommand("copy");
-      done();
-    } catch {
-      // Nothing more to try; the button simply does not flip to "copied".
-    }
-    area.remove();
+    // Nothing more to try; the button simply does not flip to "copied".
   }
+  area.remove();
+  return ok;
+}
+
+async function writeClipboard(text: string | Promise<string>): Promise<boolean> {
+  try {
+    if (typeof text !== "string" && typeof ClipboardItem !== "undefined") {
+      // Safari only allows a copy inside the click itself, so the link that is
+      // still being created goes in as a promise.
+      const blob = text.then((value) => new Blob([value], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob })]);
+    } else {
+      await navigator.clipboard.writeText(await text);
+    }
+    return true;
+  } catch {
+    const value = await text;
+    try {
+      await navigator.clipboard.writeText(value);
+      return true;
+    } catch {
+      return copyWithTextarea(value);
+    }
+  }
+}
+
+async function copyText(text: string | Promise<string>, btn: HTMLButtonElement, doneLabel: string): Promise<void> {
+  const original = btn.innerHTML;
+  btn.disabled = true;
+  const copied = await writeClipboard(text);
+  btn.disabled = false;
+  if (!copied) return;
+  btn.classList.add("is-done");
+  btn.innerHTML = html`${icon("check", 15)}<span>${doneLabel}</span>`.value;
+  window.setTimeout(() => {
+    btn.classList.remove("is-done");
+    btn.innerHTML = original;
+  }, 1400);
 }
 
 /** Wires copy/export buttons of a freshly rendered share card. */
@@ -134,26 +167,29 @@ export function bindShare(ctx: BuilderCtx): void {
     });
   }
   const input = root.querySelector<HTMLInputElement>('[data-role="share-link"]');
-  input?.addEventListener("click", () => input.select());
-  on("copy-link", (btn) => void copyText(input?.value ?? "", btn, t(lang, "linkCopied")));
-  on("create-short-link", (btn) => {
-    const status = root.querySelector('[data-role="short-status"]');
+  const key = shareKey(ctx.build);
+  /** The short link, or the full one when the server cannot make it. Never rejects. */
+  const link = (): Promise<string> => {
     const build = canonicalizeListBuild(ctx.build, SLOT_ORDER);
-    const key = JSON.stringify(build);
-    btn.disabled = true;
-    if (status) status.textContent = t(lang, "loading");
-    void shortLinkFor(key, build).then(
-      (url) => {
-        if (!btn.isConnected || shareKey(ctx.build) !== key) return;
-        if (input) input.value = url;
-        if (status) status.textContent = t(lang, "shortLinkReady");
-      },
-      () => {
-        if (!btn.isConnected || shareKey(ctx.build) !== key) return;
-        btn.disabled = false;
-        if (status) status.textContent = t(lang, "shortLinkFailed");
-      }
-    );
+    const full = fullLink(ctx.build);
+    const show = (url: string, failed: boolean): string => {
+      if (!input?.isConnected || shareKey(ctx.build) !== key) return url;
+      input.value = url;
+      const note = root.querySelector('[data-role="share-note"]');
+      if (note) note.textContent = t(lang, failed ? "shortLinkFailed" : "shortLinkNotice");
+      return url;
+    };
+    return shortLinkFor(key, build).then((url) => show(url, false), () => show(full, true));
+  };
+  if (buildItemCount(ctx.build) > 0 && !knownLinks.has(key)) {
+    window.setTimeout(() => {
+      if (input?.isConnected && shareKey(ctx.build) === key) void link();
+    }, LINK_SETTLE_MS);
+  }
+  input?.addEventListener("click", () => input.select());
+  on("copy-link", (btn) => {
+    if (buildItemCount(ctx.build) === 0) return;
+    void copyText(knownLinks.get(key) ?? link(), btn, t(lang, "linkCopied"));
   });
   on("export-md", (btn) => void copyText(exportLines(ctx, "markdown"), btn, t(lang, "markupTableCopied")));
   on("export-text", (btn) => void copyText(exportLines(ctx, "text"), btn, t(lang, "markupTextCopied")));
