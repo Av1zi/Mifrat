@@ -911,11 +911,29 @@ class YahavDetailSpider(scrapy.Spider):
     - Spec labels and values are plain Hebrew, e.g. "חלון צד: כולל" /
       "תאורה: ללא". Values are stored verbatim; translating them is
       labels.py's job, same as every other vendor's.
+
+    Same site and edge as the listing spider, so it shares its disguise:
+    curl_cffi with the pinned Chrome TLS profile via the name-scoped
+    YahavFingerprintMiddleware (same pattern as ksp_detail.py).
     """
 
     name = "yahav_detail"
     allowed_domains = ["yahavpc.co.il"]
-    custom_settings = {**CLOUD_DETAIL_SETTINGS}
+    custom_settings = {
+        **CLOUD_DETAIL_SETTINGS,
+        # Route both schemes through curl_cffi so no plain TLS handshake can
+        # leak (same as spiders/yahav.py and ksp_detail.py). The fingerprint
+        # middleware is shared with the listing spider via its
+        # spider.name.startswith(VENDOR_ID) guard.
+        "DOWNLOAD_HANDLERS": {
+            "http": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
+            "https": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
+        },
+        "DOWNLOADER_MIDDLEWARES": {
+            "scraper.spiders.yahav.YahavFingerprintMiddleware": 543,
+            "scraper.crawl_outcome.StopOnBlockMiddleware": 950,
+        },
+    }
 
     # "מק"ט" — the Hebrew catalogue-number label, printed as
     # "מק"ט: <SKU>". The gershayim between ק and ט is U+05F4.

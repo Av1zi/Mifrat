@@ -24,6 +24,17 @@ peripherals, UPSes, printers, cables and the rest of the store are skipped
 after reading the product's breadcrumb. Category pages are NOT fetched:
 Cloudflare challenges them, while product pages load normally.
 
+## Disguise (curl_cffi Chrome TLS)
+
+YahavPC sits behind Cloudflare. The cloud crawler's plain-HTTP TLS
+fingerprint was answered with repeated 403s (see decisions.md), while the
+same pages load from a residential IP. Every request now runs through
+`scrapy_curl_cffi` with a pinned Chrome TLS profile (`IMPERSONATE`), so the
+handshake looks like a real Chrome browser. One profile per run, no
+rotation: a 403 is a stop signal (StopOnBlockMiddleware), not a cue to
+probe other fingerprints. The browser-shaped UA and client hints below keep
+the request coherent with that TLS profile.
+
 ## Product page fields
 
 Verified against live public pages 2026-12-19 (`/product/11270` etc.):
@@ -73,13 +84,19 @@ from pathlib import Path
 import scrapy
 
 from scraper.items import ListingItem
-from scraper.settings import PLAIN_HTTP_SETTINGS
 
 VENDOR_ID = "yahav"
 SITE_BASE = "https://yahavpc.co.il"
 SITEMAP_URL = f"{SITE_BASE}/sitemap.xml"
 PRODUCT_URL = f"{SITE_BASE}/product/{{pid}}"
 IMAGE_URL = f"{SITE_BASE}/img/p/{{pid}}/g1.png"
+
+# Pin the TLS profile instead of the moving "chrome" alias (same discipline
+# as ksp.py). The cloud crawler's plain-HTTP fingerprint drew repeated 403s
+# while the same pages load from a residential IP; a pinned Chrome TLS
+# profile is the disguise lever. One profile per run, no rotation: a 403 is
+# a stop signal (StopOnBlockMiddleware), not a cue to probe other profiles.
+IMPERSONATE = "chrome146"
 
 # Project data/raw directory; module-relative so a scrapy crawl from any cwd
 # still finds the last installed snapshot.
@@ -186,11 +203,51 @@ def previous_product_ids(raw_dir=None):
     return set()
 
 
+class YahavFingerprintMiddleware:
+    """Attach the pinned Chrome TLS profile to every YahavPC request.
+
+    One profile per run: rotating fingerprints on a 403 would be probing the
+    WAF, which the home-IP exception forbids. A 403 is a stop signal
+    (StopOnBlockMiddleware), not a retry cue. The middleware is the right
+    place because scrapy_curl_cffi only engages curl_cffi when
+    ``curl_cffi_options`` is present in ``request.meta``, so every request
+    needs it (same pattern as ksp.py). The browser-shaped UA and headers
+    come from the global settings (Chrome/128, he-IL); an explicit UA
+    overrides the impersonate profile's default, keeping the request
+    coherent without inventing an unobserved browser build.
+    """
+
+    IMPERSONATE = IMPERSONATE
+
+    def __init__(self, crawler):
+        self.crawler = crawler
+
+    @classmethod
+    def from_crawler(cls, crawler):
+        return cls(crawler)
+
+    def process_request(self, request):
+        spider = self.crawler.spider
+        # yahav_detail shares the one fingerprint: same site, same edge.
+        if spider is None or not spider.name.startswith(VENDOR_ID):
+            return None
+        request.meta["curl_cffi_options"] = {"impersonate": self.IMPERSONATE}
+        return None
+
+
 class YahavSpider(scrapy.Spider):
     name = "yahav"
     custom_settings = {
-        **PLAIN_HTTP_SETTINGS,
-        "DOWNLOADER_MIDDLEWARES": {"scraper.crawl_outcome.StopOnBlockMiddleware": 950},
+        # Keep Playwright out of this spider and route both schemes through
+        # curl_cffi so no plain TLS handshake can leak (same as ksp.py).
+        "DOWNLOAD_HANDLERS": {
+            "http": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
+            "https": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
+        },
+        "DOWNLOADER_MIDDLEWARES": {
+            "scraper.spiders.yahav.YahavFingerprintMiddleware": 543,
+            "scraper.crawl_outcome.StopOnBlockMiddleware": 950,
+        },
         # A full public-catalog pass is ~2,500 product pages. The global 1.5s
         # delay would put it close to the 90-minute cloud job timeout, so use
         # a shorter randomized delay (0.375-1.125s at Scrapy's 0.5-1.5x
