@@ -25,11 +25,12 @@ import json
 import os
 from collections.abc import Callable
 from pathlib import Path
-from typing import Any
-
-import requests
+from typing import TYPE_CHECKING, Any
 
 from ..specs import schema
+
+if TYPE_CHECKING:
+    import requests
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CACHE_DIR = ROOT / "data" / "extract" / ".cache"
@@ -268,6 +269,9 @@ class Extractor:
         """POST with the shared 5xx / 429 policy; RateLimited when the provider
         should be skipped. `retry_after(reply)` -> (seconds|None, daily, detail)."""
         import time
+
+        # Here, not at the top: the publish job loads this module and installs nothing.
+        import requests
 
         self._pace(name, delay)
         reply: requests.Response | None = None
