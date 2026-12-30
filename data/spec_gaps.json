@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:54:02.103337+00:00",
+  "generated_at": "2026-12-30T21:54:16.355659+00:00",
   "gaps": [
     {
       "category": "case",
@@ -92,6 +92,26 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 28,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 28,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
+      ]
+    },
+    {
       "category": "motherboard",
       "label": "רמקולים",
       "count": 28,
@@ -99,26 +119,6 @@
         "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx",
         "model:motherboard:a-b860-gaming-rog-strix-wifi-atx",
         "model:motherboard:a-gaming-rog-strix-wifi-x870-atx"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 27,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 27,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
-        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
       ]
     },
     {
@@ -3553,16 +3553,6 @@
     },
     {
       "category": "storage",
-      "label": "יבואן",
-      "count": 3,
-      "products": [
-        "model:storage:0x4-pcie3-256gb-nvme-m22280",
-        "model:storage:2-256gb-5-sata3-ssd-256gb-25",
-        "model:storage:elite-gen4x4-mp600-1000gb-nvme-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "ממשק נתונים",
       "count": 3,
       "products": [
@@ -4481,7 +4471,7 @@
       "count": 2,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -4490,7 +4480,7 @@
       "count": 2,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -5823,6 +5813,15 @@
       "products": [
         "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280",
         "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "יבואן",
+      "count": 2,
+      "products": [
+        "model:storage:0x4-pcie3-256gb-nvme-m22280",
+        "model:storage:2-256gb-5-sata3-ssd-256gb-25"
       ]
     },
     {
@@ -7672,7 +7671,7 @@
       "label": "תושבת / ממשק חיבור",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7680,7 +7679,7 @@
       "label": "מערכת קירור",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7688,7 +7687,7 @@
       "label": "עיצוב",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7696,7 +7695,7 @@
       "label": "טכנולוגיות נוספות",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7704,7 +7703,7 @@
       "label": "מיסבים",
       "count": 1,
       "products": [
-        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {

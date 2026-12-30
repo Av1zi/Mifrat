@@ -1260,68 +1260,6 @@
     }
   },
   {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-nautilus-rs-360mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:149485",
-        "vendor": "ivory",
-        "vendor_sku": "CW-9060089-WW",
-        "title": "קירור נוזלי למעבד CORSAIR NAUTILUS 360 RS – גודל 360 מ''מ – צבע שחור",
-        "price": 369
-      }
-    ],
-    "model_code": "360-nautilus-rs",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "aio",
-    "product_id": "model:aio:360-nautilus-rs-360mm-black-rgb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:126585",
-        "vendor": "ivory",
-        "vendor_sku": "CW-9060093-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB 360mm בצבע שחור",
-        "price": 409
-      },
-      {
-        "listing_key": "tms:CW-9060093-WW",
-        "vendor": "tms",
-        "vendor_sku": "CW-9060093-WW",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB",
-        "price": 603
-      },
-      {
-        "listing_key": "1pc:222392",
-        "vendor": "1pc",
-        "vendor_sku": "222392",
-        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB שחור",
-        "price": 693
-      }
-    ],
-    "model_code": "360-nautilus-rs",
-    "manufacturer_pn": [
-      "CW9060093WW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
     "kind": "identity_merge",
     "category": "aio",
     "product_id": "model:aio:360-skeleton-360mm-black",
@@ -8344,6 +8282,51 @@
     "model_code": "b760m-gkd5-terminator-wifi"
   },
   {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:b760m-k-prime-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:146084",
+        "vendor": "1pc",
+        "vendor_sku": "90MB1FI0-M0EAY0",
+        "title": "לוח אם – ASUS Prime B760M-K",
+        "price": 699
+      },
+      {
+        "listing_key": "tms:90MB1FI0-M0EAY0",
+        "vendor": "tms",
+        "vendor_sku": "90MB1FI0-M0EAY0",
+        "title": "Asus PRIME B760M-K",
+        "price": 619
+      }
+    ],
+    "model_code": "b760m-k-prime",
+    "manufacturer_pn": [
+      "90MB1FI0M0EAY0"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:b760m-k-prime-microatx-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:88467",
+        "vendor": "ivory",
+        "vendor_sku": "90MB1FI0-M1EAY0",
+        "title": "לוח אם ASUS PRIME B760M-K 1700 DDR5 mATX",
+        "price": 499
+      }
+    ],
+    "model_code": "b760m-k-prime",
+    "manufacturer_pn": [
+      "90MB1FI0M1EAY0"
+    ]
+  },
+  {
     "kind": "identity_merge",
     "category": "motherboard",
     "product_id": "model:motherboard:b850m-esport-wifi6e-microatx",
@@ -12351,6 +12334,45 @@
     "model_code": "360-gaming-ice",
     "manufacturer_pn": [
       "GPGIGABYTEGME360I"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "aio",
+    "product_id": "model:aio:360-nautilus-rs-360mm-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:222392",
+        "vendor": "1pc",
+        "vendor_sku": "222392",
+        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB שחור",
+        "price": 693
+      },
+      {
+        "listing_key": "ivory:126585",
+        "vendor": "ivory",
+        "vendor_sku": "CW-9060093-WW",
+        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB 360mm בצבע שחור",
+        "price": 409
+      },
+      {
+        "listing_key": "tms:CW-9060093-WW",
+        "vendor": "tms",
+        "vendor_sku": "CW-9060093-WW",
+        "title": "קירור נוזלי למעבד Corsair NAUTILUS 360 RS ARGB",
+        "price": 603
+      }
+    ],
+    "model_code": "360-argb-nautilus-rs",
+    "manufacturer_pn": [
+      "CW9060093WW"
     ],
     "auto_resolved": true,
     "resolution": {

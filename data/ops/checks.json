@@ -1,7 +1,7 @@
 {
  "schema": 1,
- "generated_at": "2026-12-30T17:56:17+00:00",
- "night": "2026-12-30",
+ "generated_at": "2026-12-30T21:57:50+00:00",
+ "night": "2026-12-31",
  "suite": "publish",
  "escalate_nights": 3,
  "blocked": false,
@@ -12,7 +12,7 @@
    "title": "Spec schema <-> frontend drift",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -34,7 +34,7 @@
    "title": "Golden-fixture resolver self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -56,7 +56,7 @@
    "title": "Spec merge-layer rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -67,7 +67,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -78,7 +78,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.8,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.7,
+   "seconds": 5.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "Reviewed decisions survive shop churn; fixed parser bugs stay fixed",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -111,7 +111,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -122,7 +122,7 @@
    "title": "Identity reader fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -133,7 +133,7 @@
    "title": "Identity evidence survives variant splits",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -144,7 +144,7 @@
    "title": "Brand rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -155,7 +155,7 @@
    "title": "Repeated snapshot rows self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -177,7 +177,7 @@
    "title": "KSP listing-tag mapper",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -188,7 +188,7 @@
    "title": "KSP detail parser",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -199,7 +199,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.3,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "KSP delayed recovery and captured routes",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.8,
+   "seconds": 5.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -243,7 +243,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -254,7 +254,7 @@
    "title": "Population loss attribution",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -276,7 +276,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 1.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -287,7 +287,7 @@
    "title": "TMS Eilat stock reuse without duplicate calls",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -309,7 +309,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.0,
+   "seconds": 4.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -320,7 +320,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.1,
+   "seconds": 13.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -331,7 +331,7 @@
    "title": "Saved-page parsers",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "AI-extraction verifier and client",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -353,7 +353,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.3,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Spec invariants self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -386,7 +386,7 @@
    "title": "Photo pipeline rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 2.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -397,7 +397,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.6,
+   "seconds": 2.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -408,7 +408,7 @@
    "title": "Publish set rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -419,7 +419,7 @@
    "title": "Check levels and carry-over",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -441,7 +441,7 @@
    "title": "Nano KSP phase state and push recovery",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -452,7 +452,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 1.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -463,7 +463,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.5,
+   "seconds": 2.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -474,7 +474,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 14.3,
+   "seconds": 22.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -485,7 +485,7 @@
    "title": "Site is not a wall of placeholder covers",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -507,7 +507,7 @@
    "title": "Ops report files",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -518,7 +518,7 @@
    "title": "Publish set coherence",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -529,7 +529,7 @@
    "title": "Category reduction from source absences",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -540,7 +540,7 @@
    "title": "Spec golden fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 1.3,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -551,7 +551,7 @@
    "title": "Identity-merge invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.8,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -562,7 +562,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.7,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "One maker per product, every product branded",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 9.6,
+   "seconds": 16.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -595,7 +595,7 @@
    "title": "Extract store reach",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 1.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -604,12 +604,12 @@
    "name": "ledgers",
    "level": "quality",
    "title": "Ledgers point at live data",
-   "status": "pass",
-   "exit": 0,
-   "seconds": 26.0,
-   "since": null,
-   "nights": 0,
-   "detail": "",
+   "status": "warn",
+   "exit": 1,
+   "seconds": 39.7,
+   "since": "2026-12-30T21:57:50+00:00",
+   "nights": 1,
+   "detail": "  [info] last expired snapshot of paused sources: 1927 listings; matching manual groups and covers retained\n  manual products with no live listing          6 (budget 6)\n  blocked pairs naming a gone key               7 (budget 8)\n  Blocked pairs retained for gone listings     34 (reviewed retention)\n  qa_dismissed keys with no case                6 (budget 10)\n  Dismissals at rest                          283 (product off sale or dispute ended)\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1643 (budget 1700)\n  detail ledger drift                           0 (budget 40)\n  cover files no listing uses                 695 (budget 900)\n  [fail] override model:storage:ironwolf-st12000vn0008-12000gb-sata reaches no product\n[check-ledgers] 1 failure(s)",
    "reasons": [
     {
      "reason": "Blocked pairs retained for gone listings",
@@ -617,15 +617,15 @@
      "previous_count": 34,
      "trend": "persistent",
      "since": "2026-12-15T21:09:47+00:00",
-     "nights": 15
+     "nights": 16
     },
     {
      "reason": "Dismissals at rest",
-     "count": 284,
+     "count": 283,
      "previous_count": 284,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-29T23:03:50+00:00",
-     "nights": 1
+     "nights": 2
     },
     {
      "reason": "Override fields · confirmed by its sources",
@@ -633,23 +633,23 @@
      "previous_count": 35,
      "trend": "persistent",
      "since": "2026-12-29T23:03:50+00:00",
-     "nights": 1
+     "nights": 2
     },
     {
      "reason": "Override fields · unverified catalog-wide effect",
-     "count": 175,
+     "count": 176,
      "previous_count": 175,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19
+     "nights": 20
     },
     {
      "reason": "Overrides at rest",
-     "count": 21,
+     "count": 20,
      "previous_count": 21,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-29T23:03:50+00:00",
-     "nights": 1
+     "nights": 2
     },
     {
      "reason": "Overrides deferred for a paused source",
@@ -657,15 +657,15 @@
      "previous_count": 9,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19
+     "nights": 20
     },
     {
      "reason": "Overrides deferred for a temporarily missing listing",
-     "count": 3,
+     "count": 2,
      "previous_count": 3,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-30T00:17:57+00:00",
-     "nights": 1
+     "nights": 2
     },
     {
      "reason": "Overrides retained for confirmed-gone listings",
@@ -673,7 +673,7 @@
      "previous_count": 3,
      "trend": "persistent",
      "since": "2026-12-15T21:09:47+00:00",
-     "nights": 15
+     "nights": 16
     },
     {
      "reason": "Shadowed override routes",
@@ -681,32 +681,32 @@
      "previous_count": 2,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19
+     "nights": 20
     },
     {
      "reason": "Unreachable overrides",
-     "count": 0,
+     "count": 1,
      "previous_count": 0,
-     "trend": "clear",
-     "since": null,
-     "nights": 0
+     "trend": "new",
+     "since": "2026-12-30T21:57:50+00:00",
+     "nights": 1
     },
     {
      "reason": "blocked pairs naming a gone key",
-     "count": 6,
+     "count": 7,
      "previous_count": 6,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-21T23:06:07+00:00",
-     "nights": 9,
+     "nights": 10,
      "budget": 8
     },
     {
      "reason": "cover files no listing uses",
-     "count": 696,
+     "count": 695,
      "previous_count": 696,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19,
+     "nights": 20,
      "budget": 900
     },
     {
@@ -724,7 +724,7 @@
      "previous_count": 1643,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19,
+     "nights": 20,
      "budget": 1700
     },
     {
@@ -733,7 +733,7 @@
      "previous_count": 1,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19,
+     "nights": 20,
      "budget": 3
     },
     {
@@ -742,7 +742,7 @@
      "previous_count": 6,
      "trend": "persistent",
      "since": "2026-12-12T20:53:31+00:00",
-     "nights": 19,
+     "nights": 20,
      "budget": 6
     },
     {
@@ -751,7 +751,7 @@
      "previous_count": 6,
      "trend": "persistent",
      "since": "2026-12-15T22:22:04+00:00",
-     "nights": 15,
+     "nights": 16,
      "budget": 10
     }
    ]
@@ -762,7 +762,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 3.5,
+   "seconds": 6.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -773,7 +773,7 @@
    "title": "Spec coverage floors",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -784,7 +784,7 @@
    "title": "Spec invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -795,7 +795,7 @@
    "title": "Site image resolvability (2% budget)",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "since": null,
    "nights": 0,
    "detail": ""
