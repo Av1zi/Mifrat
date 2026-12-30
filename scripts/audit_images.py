@@ -56,6 +56,7 @@ CATALOG_PATH = REPO_ROOT / "data" / "catalog.json"
 THUMB_SUBDIR = "thumbs"
 
 from scraper.image_pixels import load_pixels, rgb_at  # noqa: E402
+from scraper.ops.registry import spider_of  # noqa: E402
 
 # A pixel counts as "background white" at or above this on every channel.
 # 240 rather than 255: vendor JPEGs compress a white studio backdrop to
@@ -213,7 +214,7 @@ def catalog_report(covers: dict[tuple[str, str], dict], sample: int) -> dict:
                 vendor = offer.get("vendor_id")
                 sku = str(offer.get("vendor_sku") or "")
                 break
-        vendor_folder = "onepc" if vendor in ("1pc", "onepc") else (vendor or "?")
+        vendor_folder = spider_of(vendor) or "?"
         metrics = covers.get((vendor_folder, f"{_stem(sku or '')}.webp"))
         category = str(product.get("category") or "?")
         bucket = by_category.setdefault(category, {"products": 0, "vendors": {}})

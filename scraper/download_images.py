@@ -37,27 +37,16 @@ import requests
 from PIL import Image
 from urllib3.util import parse_url
 
-try:
-    from scraper.image_urls import (
-        best_of,
-        candidate_urls,
-        is_probably_not_a_photo,
-        url_shape_score,
-    )
-except ImportError:
-    from image_urls import (  # type: ignore[no-redef]
-        best_of,
-        candidate_urls,
-        is_probably_not_a_photo,
-        url_shape_score,
-    )
+from scraper.image_urls import (
+    best_of,
+    candidate_urls,
+    is_probably_not_a_photo,
+    url_shape_score,
+)
 
-try:
-    from scraper.site_data import IMAGES_DIR, _assert_inside_images
-    from scraper.image_quality import DARK_SHARE, border_black_share, load_dark_cover_allowlist
-except ImportError:
-    from site_data import IMAGES_DIR, _assert_inside_images  # type: ignore[no-redef]
-    from image_quality import DARK_SHARE, border_black_share, load_dark_cover_allowlist  # type: ignore[no-redef]
+from scraper.ops.registry import collection_paused, spider_of
+from scraper.site_data import IMAGES_DIR, _assert_inside_images
+from scraper.image_quality import DARK_SHARE, border_black_share, load_dark_cover_allowlist
 
 # Oct 2026: JPEG q82 / 800px -> WebP q76 / 640px. A q75 WebP re-encode is
 # ~47% smaller at equal size; the 640 cap takes TMS's / Yahav's 800px files
@@ -344,9 +333,8 @@ LAST_HAD_ALPHA: bool = False
 
 
 def process_jsonl(jsonl_path: str, vendor: str) -> None:
-    from scraper.ops.registry import VENDORS
-    if vendor == "yahav" and VENDORS["yahav"].paused:
-        print("YahavPC image collection paused; no requests made")
+    if collection_paused(vendor):
+        print(f"{vendor} image collection paused; no requests made")
         return
     input_path = Path(jsonl_path)
     if not input_path.exists():
@@ -404,11 +392,6 @@ def process_jsonl(jsonl_path: str, vendor: str) -> None:
         print("No image file was saved for these — they are retried")
         print("automatically on the next run (files already on disk are")
         print("skipped, so only the missing ones are re-attempted).")
-
-
-def _vendor_folder(vendor_id: str) -> str:
-    """Same normalization as site_data._image_vendor_key: 1pc -> onepc."""
-    return "onepc" if vendor_id in ("1pc", "onepc") else (vendor_id or "")
 
 
 def _long_edge(path: Path) -> int | None:
@@ -475,10 +458,7 @@ def download_candidates(urls: list[str], dest_path: Path) -> bool:
 
 def dest_stem(sku: str) -> str:
     """Filename stem for a vendor SKU (site_data._safe_image_stem)."""
-    try:
-        from scraper.site_data import _safe_image_stem
-    except ImportError:
-        from site_data import _safe_image_stem  # type: ignore[no-redef]
+    from scraper.site_data import _safe_image_stem
     return _safe_image_stem(sku)
 
 
@@ -516,10 +496,7 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
     cue — abort the run after 2 in a row to protect the daily listing
     scrape, which matters far more than photos.
     """
-    try:
-        from scraper.site_data import _local_image_path
-    except ImportError:
-        from site_data import _local_image_path  # type: ignore[no-redef]
+    from scraper.site_data import _local_image_path
 
     catalog_path = Path("data/catalog.json")
     if not catalog_path.exists():
@@ -549,7 +526,6 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
                 return True
         return False
 
-    from scraper.ops.registry import VENDORS
 
     # One target per photoless product: prefer the offer behind the
     # product's current image_url (keeps catalog ↔ site choice stable),
@@ -561,8 +537,7 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
         if _has_photo(product):
             continue
         offers = [o for o in product.get("offers", []) or [] if _usable_offer(o)
-                  and not (_vendor_folder(str(o.get("vendor_id") or "")) == "yahav"
-                           and VENDORS["yahav"].paused)]
+                  and not collection_paused(o.get("vendor_id"))]
         if not offers:
             skipped_no_url += 1
             continue
@@ -575,7 +550,7 @@ def _backfill_from_catalog(limit: int = 200, vendors: list[str] | None = None,
             (o for o in offers if o.get("image_url") == current), offers[0]
         )
         vendor = str(chosen.get("vendor_id") or "")
-        folder = _vendor_folder(vendor)
+        folder = spider_of(vendor)
         # KSP's image host sits behind the same Cloudflare edge as its API;
         # the normalize workflow runs on a datacenter IP, so fetching KSP
         # covers there would 403 twice and abort the shared backfill. The
@@ -699,7 +674,7 @@ def _upgrade_low_res(limit: int = 0, vendors: list[str] | None = None,
             sku = str(offer.get("vendor_sku") or "").strip()
             if not url or not sku or not _has_basename(url):
                 continue
-            folder = _vendor_folder(str(offer.get("vendor_id") or ""))
+            folder = spider_of(offer.get("vendor_id"))
             if vendors and folder not in vendors:
                 continue
             dest = _dest_for(folder, sku)
@@ -838,20 +813,13 @@ class ImagePlan:
 
 
 def _cover_file(key: tuple[str, str]) -> Path:
-    try:
-        from scraper.site_data import IMAGES_DIR
-    except ImportError:
-        from site_data import IMAGES_DIR  # type: ignore[no-redef]
+    from scraper.site_data import IMAGES_DIR
     return IMAGES_DIR / key[0] / f"{key[1]}{COVER_EXT}"
 
 
 def build_image_plan(catalog: dict) -> ImagePlan:
-    try:
-        from scraper import site_data
-        from scraper.image_score import score_candidate
-    except ImportError:
-        import site_data  # type: ignore[no-redef]
-        from image_score import score_candidate  # type: ignore[no-redef]
+    from scraper import site_data
+    from scraper.image_score import score_candidate
     from urllib.parse import unquote
 
     plan = ImagePlan()
@@ -859,7 +827,7 @@ def build_image_plan(catalog: dict) -> ImagePlan:
         ordered: list[tuple[tuple[str, str], str, str]] = []
         seen: set[tuple[str, str]] = set()
         for vendor, sku, url in site_data._ordered_image_candidates(product):
-            key = (site_data._image_vendor_key(vendor), site_data._safe_image_stem(sku))
+            key = (spider_of(vendor), site_data._safe_image_stem(sku))
             if key in seen:
                 continue
             seen.add(key)

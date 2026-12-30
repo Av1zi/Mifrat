@@ -168,6 +168,7 @@ def _baseline_catalog() -> dict | None:
 # Order: the code checks first, so a code bug reads before its data symptoms.
 CHECKS: list[Check] = [
     # --- code: no nightly data, a failure is a bug -------------------------
+    Check("imports", CODE, "Every scraper module loads on its own", py("scripts/check_imports.py"), BOTH),
     Check("spec_sync", CODE, "Spec schema <-> frontend drift", py("scripts/check_spec_sync.py"), BOTH),
     Check("mfr_schema", CODE, "Manufacturer data at the schema version",
           py("scripts/migrate_mfr_schema.py", "--check"), BOTH),

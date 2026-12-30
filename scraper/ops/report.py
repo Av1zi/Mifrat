@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scraper.ops import lifecycle  # noqa: E402
-from scraper.ops.registry import VENDORS, as_json  # noqa: E402
+from scraper.ops.registry import VENDORS, as_json, spider_of  # noqa: E402
 from scraper.ops.snapshots import DAY_RE, load_crawls  # noqa: E402
 from scraper import eilat  # noqa: E402
 
@@ -100,7 +100,7 @@ def catalog_facts(catalog: dict) -> dict:
     """What the published catalog says about each vendor and itself."""
     per_vendor: dict[str, dict] = {}
     for row in catalog.get("listings") or []:
-        vendor = "onepc" if row.get("vendor_id") == "1pc" else str(row.get("vendor_id"))
+        vendor = spider_of(row.get("vendor_id"))
         entry = per_vendor.setdefault(vendor, {"listings": 0, "stale": 0, "last_seen": None})
         entry["listings"] += 1
         if row.get("stale"):
@@ -118,8 +118,7 @@ def catalog_facts(catalog: dict) -> dict:
         entry = detail.setdefault(cat, {"products": 0, "by_vendor": {}, "sellers": {"1": 0, "2": 0, "3+": 0},
                                         "in_stock": 0, "min_price": None, "max_price": None})
         entry["products"] += 1
-        vendors = {("onepc" if o.get("vendor_id") == "1pc" else str(o.get("vendor_id")))
-                   for o in product.get("offers") or []}
+        vendors = {spider_of(o.get("vendor_id")) for o in product.get("offers") or []}
         for v in vendors:
             entry["by_vendor"][v] = entry["by_vendor"].get(v, 0) + 1
         bucket = "3+" if len(vendors) >= 3 else str(max(1, len(vendors)))

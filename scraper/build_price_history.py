@@ -26,6 +26,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from scraper.ops.registry import spider_of
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = REPO_ROOT / "data" / "raw"
 HISTORY_DIR = REPO_ROOT / "data" / "site" / "history"
@@ -45,10 +47,6 @@ def is_conditional_offer(offer: dict) -> bool:
     """Mirror of `matching.is_conditional_offer` (kept import-light; the
     publish-set self-test pins the two together)."""
     return bool(offer.get("bundle_only"))
-
-
-def _norm_vendor(vendor_id: str | None) -> str:
-    return "onepc" if vendor_id in ("1pc", "onepc") else (vendor_id or "")
 
 
 def _snapshot_dates(limit: int = 120) -> list[str]:
@@ -108,7 +106,7 @@ def _load_snapshot_prices(
                         continue
                     if not isinstance(item, dict) or item.get("channel") == EILAT_CHANNEL:
                         continue
-                    vendor = _norm_vendor(item.get("vendor_id") or vendor_file)
+                    vendor = spider_of(item.get("vendor_id") or vendor_file)
                     price = item.get("price_ils")
                     if isinstance(price, str):
                         try:
@@ -137,7 +135,7 @@ def _offer_price(
     offer: dict,
     snapshots: dict[tuple[str, str], float | int | None],
 ) -> float | int | None:
-    vendor = _norm_vendor(offer.get("vendor_id"))
+    vendor = spider_of(offer.get("vendor_id"))
     sku = str(offer.get("vendor_sku") or "").strip()
     if sku and (vendor, f"sku:{sku}") in snapshots:
         return snapshots[(vendor, f"sku:{sku}")]
@@ -195,7 +193,7 @@ def _join_aliased_history(
             continue
         by_vendor: dict[str, list[dict]] = defaultdict(list)
         for o in offers:
-            by_vendor[_norm_vendor(o.get("vendor_id"))].append(o)
+            by_vendor[spider_of(o.get("vendor_id"))].append(o)
         conditional_only[str(product.get("product_id"))] = {
             vendor for vendor, own in by_vendor.items()
             if vendor and all(is_conditional_offer(o) for o in own)}
@@ -276,7 +274,7 @@ def build_price_history(
                 continue
             if has_plain and is_conditional_offer(offer):
                 continue
-            vendor = _norm_vendor(offer.get("vendor_id"))
+            vendor = spider_of(offer.get("vendor_id"))
             if not vendor or vendor in series:
                 continue
             points = [_offer_price(offer, per_date[d]) for d in dates]

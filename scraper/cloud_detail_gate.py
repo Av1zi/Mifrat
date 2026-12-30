@@ -6,12 +6,12 @@ import sys
 
 from scraper.eilat import _stamp
 from scraper.night import scrape_night
-from scraper.ops.registry import VENDORS
+from scraper.ops.registry import collection_paused
 from scripts.scrape_window import allowed, _now
 
 
 def eligible(vendor: str, now: datetime, root: Path = Path(".")) -> bool:
-    if vendor == "yahav" and VENDORS["yahav"].paused:
+    if collection_paused(vendor):
         return False
     if not allowed(now):
         return False

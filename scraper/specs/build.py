@@ -28,6 +28,11 @@ import json
 import re
 from dataclasses import replace
 
+from .. import qa_reporting
+from ..extract import store as extract_store
+from ..icecat import store as icecat_store
+from ..mfr import store as mfr_store
+from ..xref import store as xref_store
 from . import legacy, schema
 from . import text as text_module
 from . import witness
@@ -36,17 +41,6 @@ from .merge import TIER_MANUFACTURER, TIER_OVERRIDE, TIER_REFERENCE, Fact, _fact
 from .resolvers import reference, title_parse, vendor_struct, weak_vendor
 from .validate import cross_check, fill_derived, revalidate_derived
 
-try:  # scraper/mfr is a sibling package; absent only when specs/ runs standalone
-    from ..extract import store as extract_store
-    from ..icecat import store as icecat_store
-    from ..mfr import store as mfr_store
-    from ..xref import store as xref_store
-except ImportError:  # pragma: no cover
-    extract_store = icecat_store = mfr_store = xref_store = None
-try:
-    from .. import qa_reporting
-except ImportError:  # Script-path normalize
-    import qa_reporting  # type: ignore[no-redef]
 
 SOURCE_VERIFIED = "verified-answer"
 
@@ -395,31 +389,27 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
         # manufacturer spec: a vendor detail row can name the chip maker
         # (AMD/Intel) in that column, which would miss the board maker's page.
         join_brand = product.get("brand") or provisional.get("manufacturer")
-        if mfr_store is not None:
-            for key, value in mfr_store.facts_for(
-                    category, join_brand,
-                    provisional.get("part_numbers"), product.get("canonical_name")).items():
-                facts.setdefault(key, []).extend(value)
+        for key, value in mfr_store.facts_for(
+                category, join_brand,
+                provisional.get("part_numbers"), product.get("canonical_name")).items():
+            facts.setdefault(key, []).extend(value)
 
         # Tier 0.75 - the brand's sheet as Open Icecat syndicates it.
-        if icecat_store is not None:
-            for key, value in icecat_store.facts_for(
-                    category, join_brand,
-                    provisional.get("part_numbers")).items():
-                facts.setdefault(key, []).extend(value)
+        for key, value in icecat_store.facts_for(
+                category, join_brand,
+                provisional.get("part_numbers")).items():
+            facts.setdefault(key, []).extend(value)
 
         # Tier 1 - foreign retailers' spec tables (scraper/xref), exact MPN/EAN.
-        if xref_store is not None:
-            for key, value in xref_store.facts_for(
-                    category, join_brand,
-                    provisional.get("part_numbers")).items():
-                facts.setdefault(key, []).extend(value)
+        for key, value in xref_store.facts_for(
+                category, join_brand,
+                provisional.get("part_numbers")).items():
+            facts.setdefault(key, []).extend(value)
 
         # Tier 1.5 - verified AI extraction from this product's own listing text.
-        if extract_store is not None:
-            for key, value in extract_store.facts_for(
-                    product.get("product_id"), category, offers).items():
-                facts.setdefault(key, []).extend(value)
+        for key, value in extract_store.facts_for(
+                product.get("product_id"), category, offers).items():
+            facts.setdefault(key, []).extend(value)
 
         ref_info = {"matched": reference_row is not None, "method": method,
                     "score": round(score, 1) if score is not None else None,

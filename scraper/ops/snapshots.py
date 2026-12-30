@@ -23,7 +23,7 @@ from pathlib import Path
 
 from scraper.matching import _SAME_CRAWL_HOURS, listing_key, normalize_price
 from scraper.night import scrape_night
-from scraper.ops.registry import NIGHT_END_UTC_HOUR, NIGHT_START_UTC_HOUR, VENDORS
+from scraper.ops.registry import NIGHT_END_UTC_HOUR, NIGHT_START_UTC_HOUR, VENDORS, vendor_id_of
 from scraper.text_hygiene import clean_text
 
 # The fields listing_key / the report read. `url` is a link field, which
@@ -95,7 +95,7 @@ def _row(raw: dict) -> Row:
 
 def split_crawls(vendor: str, file_day: str, rows: list[dict]) -> list[Crawl]:
     """One vendor-day file's rows -> its crawls, oldest first."""
-    vendor_id = "1pc" if vendor == "onepc" else vendor
+    vendor_id = vendor_id_of(vendor)
     fallback = datetime.fromisoformat(file_day).replace(tzinfo=timezone.utc)
     stamped = []
     for raw in rows:

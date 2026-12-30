@@ -48,8 +48,30 @@ VENDORS: dict[str, Vendor] = {
     )
 }
 
-# Raw `vendor_id` -> spider name (1PC rows say "1pc", the file is onepc.jsonl).
-VENDOR_OF_ID = {"1pc": "onepc", "onepc": "onepc"}
+
+# 1PC is the one shop with two spellings: its rows and offers say "1pc"
+# (`vendor_id`), its spider, raw files and image folder say "onepc".
+# Convert only through these two.
+def spider_of(vendor_id: str | None) -> str:
+    """`vendor_id` on a row or offer -> spider / raw file / image folder name."""
+    vendor = str(vendor_id or "")
+    return "onepc" if vendor == "1pc" else vendor
+
+
+def vendor_id_of(spider: str | None) -> str:
+    """Spider / raw file / image folder name -> `vendor_id` on rows and offers."""
+    vendor = str(spider or "")
+    return "1pc" if vendor == "onepc" else vendor
+
+
+def collection_paused(vendor: str | None) -> bool:
+    """True while an owner-reviewed pause forbids requests to this vendor.
+
+    KSP is not covered here: its own schedule file decides when it may resume
+    (scraper/ksp_schedule.py), and its spiders check that themselves.
+    """
+    entry = VENDORS.get(spider_of(vendor))
+    return bool(entry and entry.paused and entry.id != "ksp")
 
 
 def min_counts() -> dict[str, int]:

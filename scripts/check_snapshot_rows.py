@@ -48,11 +48,11 @@ from scraper.matching import (  # noqa: E402
     listing_key,
     normalize_price,
 )
+from scraper.ops.registry import spider_of  # noqa: E402
 from scraper.text_hygiene import clean_tree  # noqa: E402
 
 RAW = ROOT / "data" / "raw"
 CATALOG = ROOT / "data" / "catalog.json"
-VENDOR_FILE = {"1pc": "onepc"}
 
 
 def _rows(path: Path) -> dict[str, list[dict]]:
@@ -104,7 +104,7 @@ def check_catalog(catalog: dict, failures: list[str], warnings: list[str]) -> in
         vendor = str(listing.get("vendor_id") or "")
         day = str(listing.get("last_seen") or "")
         if vendor and day:
-            by_file[RAW / day / f"{VENDOR_FILE.get(vendor, vendor)}.jsonl"].append(listing)
+            by_file[RAW / day / f"{spider_of(vendor)}.jsonl"].append(listing)
     checked = 0
     for path, listings in sorted(by_file.items()):
         if not path.exists():
@@ -148,7 +148,7 @@ def check_history(failures: list[str], warnings: list[str], seen: set[str]) -> i
     for date, items in sorted(targets.items()):
         index = per_date[date]
         for vendor_file, row in items:
-            vendor = build_price_history._norm_vendor(row.get("vendor_id") or vendor_file)
+            vendor = spider_of(row.get("vendor_id") or vendor_file)
             sku = str(row.get("vendor_sku") or "").strip()
             url = str(row.get("url") or "").strip()
             key = (vendor, f"sku:{sku}") if sku else (vendor, f"url:{url}")

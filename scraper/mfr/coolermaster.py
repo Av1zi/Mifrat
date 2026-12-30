@@ -122,7 +122,7 @@ _SIZE_PREFIX = re.compile(r"^\s*(?:\((\d{3})\)|(\d{3})\s*:)\s*(.*)$", re.S)
 
 def _codes(text) -> list[str]:
     """'Black: NR100-KNNN-S00, White: NR100-WNNN-S00' -> both part numbers."""
-    return _CODE_RE.findall(str(text or "").replace("​", ""))
+    return _CODE_RE.findall(str(text or "").replace("\u200b", ""))
 
 
 def _by_size(pairs) -> tuple[list, dict[int, list], dict[int, list[str]]]:
@@ -137,7 +137,7 @@ def _by_size(pairs) -> tuple[list, dict[int, list], dict[int, list[str]]]:
             # "360 Black: ELW-D36M-A21DA-R1, 240 LCD White: MLX-D24M-A25SZ-LW",
             # "(240 LCD Black) MLX-D24M-A25SZ-L1" (comma- or line-separated).
             for size, code in re.findall(r"\b(\d{3})\b[^:,|()]{0,30}[:)]\s*([A-Z0-9][A-Z0-9-]+)",
-                                         value.replace("​", "")):
+                                         value.replace("\u200b", "")):
                 codes.setdefault(int(size), []).extend(_codes(code))
             continue
         parts = [p for p in re.split(r"\s+\|\s+", value) if p.strip()]

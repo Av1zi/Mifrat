@@ -684,6 +684,49 @@ def check_reference_score_guards(c: Checks) -> None:
          "full containment still shortcuts (control)")
 
 
+def check_reference_pool(c: Checks) -> None:
+    """The indexed scorer (pcpartdb._Pool) must give what `_score` gives each
+    row: the row-by-row rule is the definition, the pool only skips work."""
+    from scraper.pcpartdb import _Pool, _norm_name, _score
+
+    names = ["GeForce RTX 4070", "GeForce RTX 4070 Ti", "GeForce RTX 4070 Ti SUPER",
+             "AMD Ryzen 7 7800X3D", "AMD Ryzen 7 7700X", "Intel Core i5-13600K",
+             "Corsair Vengeance LPX 32 GB", "Corsair Vengeance RGB 32 GB",
+             "Lian Li UNI FAN SL120 V2", "Noctua NH-D15 chromax.black", "4070", ""]
+    parts = [{"name": name, "cat": "any"} for name in names]
+    pool = _Pool(parts)
+    for query in [*names, "rtx 4070 ti", "ryzen 7800x3d", "7800x3d", "msi rtx 4070 ventus",
+                  "corsair vengeance 32gb ddr5", "black noctua cooler nh-d15", "i5"]:
+        wanted = _norm_name(query)
+        if not wanted:
+            continue
+        for threshold in (0.0, 75.0, 90.0):
+            row_by_row = {i: score for i, part in enumerate(parts)
+                          if part["name"] and (score := _score(wanted, part)) >= max(threshold, 0.01)}
+            pooled = {i: s for i, s in pool.scores(wanted, threshold).items() if s > 0}
+            c.eq(list(pooled.items()), list(row_by_row.items()),
+                 f"pool scores {query!r} at {threshold} like the row-by-row rule")
+
+
+def check_manufacturer_name_join(c: Checks) -> None:
+    """Both title regexes once held a literal backspace where \\b was meant,
+    so they matched nothing."""
+    from scraper.mfr import corsair, thermalright
+
+    assassin = {"slug": "peerless-assassin-120-se"}
+    c.eq(thermalright.match({"k": assassin}, {"canonical_name": "Thermalright Peerless Assassin 120 SE"}),
+         assassin, "the brand word is dropped before the slug is compared")
+    c.eq(thermalright.match({"k": assassin}, {"canonical_name": "Thermalright Phantom Spirit 120 SE"}),
+         None, "another cooler does not match (near miss)")
+
+    rs120 = {"url": "https://www.corsair.com/us/en/p/case-fans/x/rs120-pwm-fan", "path_category": "case-fans"}
+    group = next(k for k, v in corsair._PATH_CATEGORY.items() if v == "case-fans")
+    c.eq(corsair.match({"k": rs120}, {"category": group, "canonical_name": "Corsair RS120 PWM Fan 120 x 25"}),
+         rs120, "a size in the title is not a model number")
+    c.eq(corsair.match({"k": rs120}, {"category": group, "canonical_name": "Corsair RS140 PWM Fan 140 x 25"}),
+         None, "another fan does not match (near miss)")
+
+
 def main() -> int:
     checks = Checks()
     for group in (check_part_number_shape, check_model_prefers_a_name,
@@ -692,7 +735,8 @@ def main() -> int:
                   check_curated_tables, check_equality_helpers,
                   check_model_codes, check_yahav_bundle_title, check_psu_atx_revision,
                   check_storage_detail_note, check_values_coercion, check_derive_guards,
-                  check_reference_score_guards):
+                  check_reference_score_guards, check_reference_pool,
+                  check_manufacturer_name_join):
         group(checks)
 
     if checks.failures:

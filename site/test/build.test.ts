@@ -3,6 +3,7 @@ import {
   canConfirmFit,
   checkCompatibility,
   impliedFilterValues,
+  inferCpuSockets,
   isProductCompatibleWithBuild,
   knownPartWattage,
   numSpec,
@@ -56,6 +57,29 @@ describe("socket compatibility", () => {
     expect(codes({ cpu: ryzen, motherboard: am5Board })).toContain("socket");
     expect(codes({ cpu: core, motherboard: lgaBoard })).toEqual([]);
   });
+
+  it.each([
+    ["AMD Ryzen Threadripper PRO 9995WX", "STR5"],
+    ["AMD Ryzen Threadripper 7980X", "STR5"],
+    ["AMD Ryzen Threadripper PRO 5995WX", "SWRX8"],
+    ["AMD Ryzen Threadripper PRO 3995WX", "SWRX8"],
+    ["AMD Ryzen Threadripper 3970X", "STRX4"],
+    ["AMD Ryzen Threadripper 2990WX", "TR4"],
+    ["AMD Ryzen 5 PRO 5650G", "AM4"],
+    ["AMD Ryzen 7 8700G", "AM5"],
+    ["Intel Core Ultra 7 265K", "LGA1851"],
+    ["Intel Core i5-13600K", "LGA1700"],
+    ["Intel Core i7-10700K", "LGA1200"],
+    ["Intel Core i7-8700K", "LGA1151"],
+  ])("knows the socket of %s from its model number", (name, socket) => {
+    expect(inferCpuSockets(product("c", name, {}))).toEqual([socket]);
+  });
+
+  it.each(["Intel Core i9-10900X", "Intel Core i7-7820X", "Intel Core i7-6800K", "Intel Core Ultra 9 485K",
+    "AMD Ryzen Threadripper"])(
+    "leaves the socket of %s unknown instead of guessing", (name) => {
+      expect(inferCpuSockets(product("c", name, {}))).toEqual([]);
+    });
 
   it("infers the board socket from the chipset when no socket spec exists", () => {
     const board = product("b", "Gigabyte B550 AORUS ELITE");

@@ -22,10 +22,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-try:
-    from scraper import qa_reporting
-except ImportError:  # Script-path normalize
-    import qa_reporting  # type: ignore[no-redef]
+from scraper import qa_reporting
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/matching/decision_anchors.json"

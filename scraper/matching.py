@@ -33,51 +33,15 @@ try:
 except ImportError:
     fuzz = None
 
-# Photo picking (Sep 2026): which offer's image becomes the product cover was
-# previously "the first offer with any URL" — see scraper/image_score.py for
-# the scoring that replaced it.
-try:
-    from scraper.image_score import pick_image
-    from scraper.image_urls import candidate_urls
-except ImportError:
-    from image_score import pick_image  # type: ignore[no-redef]
-    from image_urls import candidate_urls  # type: ignore[no-redef]
-
-# The spec system owns attribute extraction (scraper/specs/). These names are
-# kept so the rest of this module reads exactly as before: extract_attributes()
-# now returns the DERIVED view of the typed spec sheet (specs/legacy.py).
-try:
-    from scraper import identity
-except ImportError:  # pragma: no cover - script-path invocation
-    import identity  # type: ignore[no-redef]
-
-try:
-    from scraper.specs.api import extract_attributes
-    from scraper.specs.witness import listing_title_packaging, part_number_packaging
-except ImportError:
-    from specs.api import extract_attributes
-    from specs.witness import listing_title_packaging, part_number_packaging
-
-# Optional: docyx/pc-part-dataset reference specs (Aug 2026, see
-# DECISIONS.md). Never required for the core pipeline — if it can't be
-# imported (or the index hasn't been built), Tier 0 is skipped with a loud warning
-# below skips itself entirely and the catalog builds exactly as before.
-# Reference specs (docyx/pc-part-dataset + PC Kombo) are merged into
-# `product["specs"]` by scraper/specs/build.py, which matches with a strict
-# per-category anchor cross-check. matching.py no longer attaches reference
-# data itself: a score-only fuzzy attach was exactly the wrong-spec risk the
-# spec overhaul removed.
-
-try:
-    from scraper.pckombo import find_by_mpn as _pckombo_find_by_mpn
-    from scraper.pckombo import load_index as _pckombo_load_index
-except ImportError:
-    try:
-        from pckombo import find_by_mpn as _pckombo_find_by_mpn
-        from pckombo import load_index as _pckombo_load_index
-    except ImportError:
-        _pckombo_find_by_mpn = None
-        _pckombo_load_index = None
+from scraper import identity
+from scraper.image_score import pick_image
+from scraper.image_urls import candidate_urls
+from scraper.pckombo import find_by_mpn as _pckombo_find_by_mpn
+from scraper.pckombo import load_index as _pckombo_load_index
+# extract_attributes() returns the derived view of the typed spec sheet
+# (specs/legacy.py). Reference specs are merged later, in specs/build.py.
+from scraper.specs.api import extract_attributes
+from scraper.specs.witness import listing_title_packaging, part_number_packaging
 
 
 HEBREW = re.compile(r"[\u0590-\u05FF]+")
@@ -1203,15 +1167,14 @@ def canonical_category(
     raw_title = str(title or "")
     title_clean = _clean(raw_title).lower()
 
-    # Manufacturer's exact accessory SKU, verified on its product page
-    # (JSON-LD sku FD-A-BRKT-001): 1PC wrongly labels the bracket as an SSD.
-    # Scoped to this code, never a generic substring guess about drive models.
-    if re.search(r"\bFD-A-BRKT-001\b", f"{raw_title} {sku}", re.I):
+    # Fractal's part numbers name the product group (FD-C case, FD-F fan,
+    # FD-A accessory), which beats a shop that files a bracket under SSDs.
+    if re.search(r"\bFD-A-[A-Z0-9]+-\d{3}\b", f"{raw_title} {sku}", re.I):
         return "accessories"
 
-    # Quadro Sync is a synchronization add-in board, not a GPU. Keep the
-    # match to the named board so cards that mention Sync compatibility stay GPUs.
-    if re.fullmatch(r"(?:(?:pny|nvidia)\s+)*quadro\s+sync\s+ii", title_clean):
+    # Quadro Sync is a synchronization add-in board, not a GPU. The title must
+    # be the board's name alone, so cards that mention Sync support stay GPUs.
+    if re.fullmatch(r"(?:(?:pny|nvidia)\s+)*quadro\s+sync(?:\s+ii)?", title_clean):
         return "accessories"
 
     # GPU holders / brackets / anti-sag stands are accessories, never GPUs —
@@ -5453,9 +5416,6 @@ def _drop_pckombo_vram_mismatch(specs: dict, row: dict) -> None:
 
 def enrich_products_with_pckombo(products: list[dict]) -> None:
     """Attach PC Kombo specs using exact MPN matches only."""
-    if _pckombo_find_by_mpn is None or _pckombo_load_index is None:
-        return
-
     try:
         _pckombo_load_index()
     except (OSError, ValueError) as exc:
@@ -5473,7 +5433,9 @@ def enrich_products_with_pckombo(products: list[dict]) -> None:
         mpns.update(
             value for value in [product.get("attributes", {}).get("mpn")] if value
         )
-        candidates = [(_pckombo_find_by_mpn(mpn), mpn) for mpn in mpns]
+        # Sorted: `max` keeps the first of equally full rows, so set order
+        # (random per process) must not choose between them.
+        candidates = [(_pckombo_find_by_mpn(mpn), mpn) for mpn in sorted(mpns, key=str)]
         rows: list[tuple[dict, Any]] = [
             (row, mpn) for row, mpn in candidates
             if row is not None and row.get("specs")

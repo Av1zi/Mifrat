@@ -30,6 +30,8 @@ def main():
         yahav_path = path.with_name("yahav.jsonl")
         yahav_path.write_text(json.dumps({**row, "vendor_id": "yahav"}), encoding="utf-8")
         assert eligible("yahav", now, root) == (not VENDORS["yahav"].paused)
+        with patch.dict(VENDORS, ivory=replace(VENDORS["ivory"], paused="test")):
+            assert not eligible("ivory", now, root), "a pause must hold for every vendor"
         assert not eligible("ivory", now.replace(hour=7), root)
         for stamp in ("2026-12-11T23:00:00+00:00", "2026-12-13T02:00:00+00:00", "invalid"):
             path.write_text(json.dumps({**row, "scraped_at": stamp}), encoding="utf-8")
@@ -75,15 +77,16 @@ if __name__ == "__main__":
     from scrapy.http import HtmlResponse
     from twisted.internet.defer import succeed
     from scraper import run_cloud_detail as runner
+    from scraper.ops.registry import VENDORS, collection_paused
     from scraper.eilat import ivory_catalog_id, ivory_detail_rows
     from scraper.items import DetailItem
     vendor, case = sys.argv[2:]
     requests = []
     # The transport fixtures still test the active code path after a pause.
-    if vendor == "yahav" and runner.VENDORS["yahav"].paused:
+    if collection_paused(vendor):
         with patch.object(runner, "CrawlerProcess", side_effect=AssertionError("network runner created")):
             assert runner.run(vendor) == 1
-        runner.VENDORS["yahav"] = replace(runner.VENDORS["yahav"], paused=None)
+        VENDORS[vendor] = replace(VENDORS[vendor], paused=None)
 
     class Handler:
         @classmethod

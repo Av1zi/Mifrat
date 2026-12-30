@@ -9,12 +9,8 @@ import subprocess
 from collections import Counter, defaultdict
 from pathlib import Path
 
-try:
-    from scraper.specs.merge import _SET_FIELDS, _eq_key, _model_key
-    from scraper.specs.report import case_id
-except ImportError:  # Script-path normalize
-    from specs.merge import _SET_FIELDS, _eq_key, _model_key
-    from specs.report import case_id
+from scraper.specs.merge import _SET_FIELDS, _eq_key, _model_key
+from scraper.specs.report import case_id
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT = ROOT / "tmp/qa-replay.json"
