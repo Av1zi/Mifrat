@@ -110,9 +110,16 @@ long links or shorten product ids.
 `stats-worker.ts` keeps aggregate counts only. `POST /api/visit` adds one to the
 day, month and all-time totals in `ops_meta`; the browser decides whether it was
 already counted from the date in `mifrat:visit`, so no identifier is sent. The
-console's Visitors tab shows the totals. `GET /api/popular` (off, `POPULAR_ENABLED`
-in `src/popular.ts`) ranks parts across builds with a link. If either changes what it collects,
-update the privacy and cookie pages in both languages in the same change.
+console's Metrics tab shows the totals. `GET /api/popular` (off, `POPULAR_ENABLED`
+in `src/popular.ts`) ranks parts across builds with a link.
+
+`activity-worker.ts` holds the Metrics tab's live, weekly, hot-part and hot-build
+counts, also as totals in `ops_meta` (key names in its header). `src/activity.ts`
+sends one `POST /api/activity` per 5 minutes while the page is visible, plus one
+on leaving when views are waiting; each part or link counts once per browser per
+day. View writes stop at 10,000 a day to leave D1 quota for build links, and the
+cron deletes live windows after 2 days and views after 90. If any of this changes
+what it collects, update the privacy and cookie pages in both languages in the same change.
 
 To provision a new environment, from `site/` with the owner's Wrangler login:
 

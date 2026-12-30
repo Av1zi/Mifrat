@@ -85,6 +85,10 @@ export const MAX_PRODUCT_ID_LENGTH = 200;
 // insert-only table.
 const PRODUCT_ID_RE = /^[A-Za-z0-9._:-]+$/;
 
+export function isValidProductId(id: string): boolean {
+  return id.length <= MAX_PRODUCT_ID_LENGTH && PRODUCT_ID_RE.test(id);
+}
+
 export type ValidateResult =
   | { ok: true; build: BuildMap }
   | { ok: false; error: string };

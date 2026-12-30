@@ -116,6 +116,9 @@ def main() -> int:
                     body = {"alerts": []}
                 elif path.endswith("/visitors"):
                     body = {"days": [], "months": [], "all": 0}
+                elif path.endswith("/activity"):
+                    hot = {"parts": [], "builds": []}
+                    body = {"now": 0, "live": [], "weeks": [], "capped": False, "week": hot, "month": hot}
                 elif path.endswith("/qa.json"):
                     body = QA
                 elif path.endswith("/spec_report.json"):
@@ -154,7 +157,7 @@ def main() -> int:
 
         for width in (320, 375, 768, 1280):
             for theme in ("light", "dark"):
-                for tab in ("tonight", "calendar", "new", "gone", "prices", "catalog", "log", "quality"):
+                for tab in ("tonight", "calendar", "new", "gone", "prices", "catalog", "log", "quality", "visitors"):
                     def route_check(page, calls, tab=tab):
                         open_page(page, "#" + tab)
                         assert page.locator('#main').inner_text().strip(), "empty screen"

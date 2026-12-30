@@ -9,8 +9,10 @@ import "@fontsource/ibm-plex-sans-hebrew/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import { applyStoredTheme, setTheme } from "../state";
 import { html, mount, type Html } from "../ui/html";
-import { loadAlerts, loadChanges, loadChecks, loadHidden, loadRuns, loadStatus, loadVisitors } from "./data";
-import { ago } from "./format";
+import { loadIndex, loadMeta } from "../api";
+import { loadActivity, loadAlerts, loadChanges, loadChecks, loadHidden, loadLiveNow, loadRuns, loadStatus, loadVisitors } from "./data";
+import { ago, n } from "./format";
+import { metricsView } from "./metrics";
 import { renderQa } from "../views/qa";
 import {
   calendarView,
@@ -20,13 +22,13 @@ import {
   newView,
   pricesView,
   tonightView,
-  visitorsView,
   type Data,
   type Filters,
 } from "./views";
 
 const TABS = [
   { id: "tonight", label: "Tonight" },
+  { id: "visitors", label: "Metrics" },
   { id: "calendar", label: "Calendar" },
   { id: "new", label: "New" },
   { id: "gone", label: "No longer sold" },
@@ -34,7 +36,6 @@ const TABS = [
   { id: "catalog", label: "Catalog" },
   { id: "quality", label: "Quality" },
   { id: "log", label: "Alerts & runs" },
-  { id: "visitors", label: "Visitors" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 const FILTERED: ReadonlySet<Tab> = new Set(["new", "gone", "prices"]);
@@ -165,7 +166,7 @@ function body(tab: Tab, f: Filters, now: Date): Html {
         <div id="quality-root"></div>
       </section>`;
     case "log": return logView(data, now);
-    case "visitors": return visitorsView(data, now);
+    case "visitors": return metricsView(data, now, f.days);
     default: return tonightView(data, now);
   }
 }
@@ -179,6 +180,7 @@ type Rebuild = { state: "idle" } | { state: "starting" } | { state: "running"; s
 let rebuild: Rebuild = { state: "idle" };
 const REBUILD_KEY = "mifrat:ops-rebuild";
 const POLL_MS = 20_000;
+const LIVE_REFRESH_MS = 60_000;
 const GIVE_UP_MS = 12 * 60_000;
 
 function saveRebuild(): void {
@@ -338,7 +340,7 @@ async function load(): Promise<void> {
   // Keep showing the current data while the new one loads.
   render();
   try {
-    const [status, changes, checks, runs, alerts, visitors, hidden] = await Promise.all([
+    const [status, changes, checks, runs, alerts, visitors, hidden, activity, index, meta] = await Promise.all([
       loadStatus(),
       loadChanges().catch(() => null),
       loadChecks(),
@@ -346,9 +348,12 @@ async function load(): Promise<void> {
       loadAlerts(),
       loadVisitors(),
       loadHidden(),
+      loadActivity(),
+      loadIndex().catch(() => null),
+      loadMeta().catch(() => null),
     ]);
     if (version !== loadVersion) return;
-    data = { status, changes, checks, runs, alerts, visitors, hidden };
+    data = { status, changes, checks, runs, alerts, visitors, hidden, activity, index, aliases: meta?.pid_aliases ?? {} };
   } catch (err) {
     if (version !== loadVersion) return;
     const message = err instanceof Error ? err.message : String(err);
@@ -359,7 +364,18 @@ async function load(): Promise<void> {
   render();
 }
 
+/** Updates the number in place: a full render would close open tables and tooltips. */
+async function refreshLive(): Promise<void> {
+  if (!data?.activity || document.visibilityState !== "visible" || parseHash().tab !== "visitors") return;
+  const now = await loadLiveNow();
+  if (now === null || !data?.activity) return;
+  data.activity.now = now;
+  const tile = document.getElementById("live-now");
+  if (tile) tile.textContent = n(now);
+}
+
 applyStoredTheme();
+window.setInterval(() => void refreshLive(), LIVE_REFRESH_MS);
 window.addEventListener("hashchange", render);
 // A rebuild started before a page reload keeps being waited for.
 try {

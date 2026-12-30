@@ -8,18 +8,17 @@ import { productHash } from "../state";
 import type { Product } from "../types";
 import { html, type Html } from "../ui/html";
 import { safeUrl } from "../utils";
-import type { VisitorStats } from "../popular";
+import type { MetricsData } from "./metrics";
 import type { AlertRow, RunRow } from "./data";
 import { ago, ilDateKey, ilDateTime, ilDay, ilTime, ils, n, pct } from "./format";
 
-export interface Data {
+export interface Data extends MetricsData {
   status: OpsStatus;
   changes: OpsChanges | null;
   /** data/ops/checks.json; null before the first run_checks.py publish. */
   checks: OpsChecks | null;
   runs: RunRow[] | null;
   alerts: AlertRow[] | null;
-  visitors: VisitorStats | null;
   /** Products in the category hidden from the public site. */
   hidden?: Product[] | null;
 }
@@ -922,36 +921,4 @@ export function logView(d: Data, now: Date): Html {
         <li><a href="#quality">Quality tab</a></li>
       </ul>
     </section>`;
-}
-
-// ---- Visitors --------------------------------------------------------------------
-
-export function visitorsView(d: Data, now: Date): Html {
-  const stats = d.visitors;
-  if (!stats) {
-    return html`<section class="panel"><h2 class="panel__title">Visitors</h2>
-      <p class="panel__lede">Not available here. The counts come from the Worker on the deployed site.</p></section>`;
-  }
-  const today = ilDateKey(now);
-  const count = (list: VisitorStats["days"], period: string) => list.find((r) => r.period === period)?.visitors ?? 0;
-  const table = (title: string, head: string, list: VisitorStats["days"]) => {
-    const max = Math.max(1, ...list.map((r) => r.visitors));
-    return html`<section class="panel">
-      <h2 class="panel__title">${title}</h2>
-      ${list.length ? html`<ul class="hbars" aria-label="${head}">${list.map((r) => html`<li class="hrow">
-        <span class="hrow__name">${r.period}</span>
-        <span class="hrow__bar">${bar([{ value: r.visitors, cls: "sbar__seg--ok", label: "visitors" }], max)}</span>
-        <span class="hrow__v">${n(r.visitors)}</span>
-      </li>`)}</ul>` : html`<p class="panel__lede">No visits counted yet.</p>`}
-    </section>`;
-  };
-  return html`
-    <section class="tiles">
-      <div class="tile"><span class="tile__v">${n(count(stats.days, today))}</span><span class="tile__k">unique browsers today</span></div>
-      <div class="tile"><span class="tile__v">${n(count(stats.months, today.slice(0, 7)))}</span><span class="tile__k">this month</span></div>
-      <div class="tile"><span class="tile__v">${n(stats.all)}</span><span class="tile__k">since counting began</span></div>
-    </section>
-    <p class="panel__lede">Each browser counts once per day, month and overall. One person on a phone and a PC counts twice, and clearing site data counts again. Browsers with Do Not Track or Global Privacy Control are left out.</p>
-    ${table("By day", "Unique browsers per day", stats.days)}
-    ${table("By month", "Unique browsers per month", stats.months)}`;
 }

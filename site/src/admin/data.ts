@@ -6,6 +6,7 @@
 import type { OpsChanges, OpsChecks, OpsStatus } from "../ops/types";
 import { CHECKS_SCHEMA, OPS_SCHEMA } from "../ops/types";
 import { HIDDEN_CATEGORY } from "../i18n";
+import type { ActivityStats } from "../activity";
 import type { VisitorStats } from "../popular";
 import type { Product } from "../types";
 
@@ -81,6 +82,25 @@ export async function loadVisitors(): Promise<VisitorStats | null> {
   try {
     const stats = await getJson<VisitorStats>("/api/admin/visitors");
     return Array.isArray(stats.days) && Array.isArray(stats.months) ? stats : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadActivity(): Promise<ActivityStats | null> {
+  try {
+    const stats = await getJson<ActivityStats>("/api/admin/activity");
+    return Array.isArray(stats.live) && Array.isArray(stats.weeks) && stats.week && stats.month ? stats : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Only the "on the site now" number, refreshed while the Metrics tab is open. */
+export async function loadLiveNow(): Promise<number | null> {
+  try {
+    const { now } = await getJson<{ now: number }>("/api/admin/activity?live=1");
+    return typeof now === "number" ? now : null;
   } catch {
     return null;
   }

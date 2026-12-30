@@ -4,6 +4,7 @@
  * - POST /api/lists      store a build -> { id } (6-char /list/<id>)
  * - GET  /api/lists/:id  fetch a stored build -> { id, build }
  * - POST /api/visit      add one to the anonymous visitor count
+ * - POST /api/activity   anonymous live, part-view and build-open counts
  * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
  * - GET  /list/*          serve index.html so the SPA resolves the short id
  * - everything else       never reaches us (run_worker_first, see
@@ -20,6 +21,7 @@
  * alert cron that sends phone pushes and the 10:00 daily scrape report.
  */
 
+import { countActivity, parseActivity } from "./activity-worker";
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
@@ -86,6 +88,8 @@ const VALID_SLOTS = new Set<string>(SLOT_ORDER);
 const MAX_BODY_BYTES = 8192;
 const ID_ATTEMPTS = 5;
 const MAX_VISIT_BYTES = 64;
+// Ten ids of up to 200 characters, plus the JSON around them.
+const MAX_ACTIVITY_BYTES = 4096;
 // Abuse guards, cheapest first: header checks, the LISTS_RATE_LIMITER
 // binding (approximate, per Cloudflare location) backed by a per-isolate
 // limiter, then O(1) D1 growth caps for genuinely new builds. A zone WAF
@@ -375,8 +379,16 @@ async function handleGet(
   return res;
 }
 
-/** The site's own page only; the count holds no address, id or page (stats-worker.ts). */
-async function handleVisit(request: Request, url: URL, env: Env): Promise<Response> {
+/** Anonymous counts from the site's own pages only; no address or visitor id is stored. */
+async function handleCount<T>(
+  request: Request,
+  url: URL,
+  env: Env,
+  kind: "visit" | "activity",
+  maxBytes: number,
+  parse: (input: unknown) => T | null,
+  count: (db: StatsDb, value: T, now: Date) => Promise<void>
+): Promise<Response> {
   if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
   if (!isJsonContentType(request.headers.get("content-type"))) {
     return json({ error: "content-type must be application/json" }, 415);
@@ -385,19 +397,19 @@ async function handleVisit(request: Request, url: URL, env: Env): Promise<Respon
   // The workers.dev address keeps its own browser storage: counting it too
   // would count the same browser twice.
   if (url.origin !== DEFAULT_ORIGIN) return new Response(null, { status: 204, headers: SECURITY_HEADERS });
-  if (await isOverRateLimit(`visit:${rateLimitKey(clientIp(request))}`, env)) {
+  if (await isOverRateLimit(`${kind}:${rateLimitKey(clientIp(request))}`, env)) {
     return json({ error: "try again later" }, 429);
   }
-  let visit: ReturnType<typeof parseVisit>;
+  let value: T | null;
   try {
-    const text = await readBodyCapped(request, MAX_VISIT_BYTES);
-    visit = text ? parseVisit(JSON.parse(text)) : null;
+    const text = await readBodyCapped(request, maxBytes);
+    value = text ? parse(JSON.parse(text)) : null;
   } catch {
-    visit = null;
+    value = null;
   }
-  if (!visit) return json({ error: "bad visit" }, 400);
+  if (!value) return json({ error: `bad ${kind}` }, 400);
   try {
-    await countVisit(env.LISTS_DB as unknown as StatsDb, visit, new Date());
+    await count(env.LISTS_DB as unknown as StatsDb, value, new Date());
   } catch {
     return json({ error: "storage unavailable" }, 500);
   }
@@ -444,7 +456,11 @@ export default {
 
     if (path === "/api/visit") {
       if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
-      return handleVisit(request, url, env);
+      return handleCount(request, url, env, "visit", MAX_VISIT_BYTES, parseVisit, countVisit);
+    }
+    if (path === "/api/activity") {
+      if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
+      return handleCount(request, url, env, "activity", MAX_ACTIVITY_BYTES, parseActivity, countActivity);
     }
     if (POPULAR_ENABLED && path === "/api/popular") {
       if (request.method !== "GET") return json({ error: "method not allowed" }, 405);
