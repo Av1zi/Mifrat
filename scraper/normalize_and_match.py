@@ -929,18 +929,21 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
         vendor_listings = by_vendor.get(vendor, [])
         inline = eilat.inline_rows(vendor, vendor_listings)
         attempted_ids: set[str] = set()
+        checked_ids: set[str] = set()
         detail = (eilat.ivory_detail_rows(RAW_DIR / "detail" / "ivory.jsonl",
-                                          vendor_listings, today, attempted_ids=attempted_ids)
+                                          vendor_listings, today,
+                                          attempted_ids=attempted_ids, checked_ids=checked_ids)
                   if vendor == "ivory" else {})
         found = find_latest_snapshot(source.spider, today)
         partial = _tms_partial_rows(source.spider, found[1] if found else None, today) if vendor == "tms" else []
         if found is None and not (inline or detail or partial):
             states[vendor] = {"state": eilat.MISSING, "last_seen": None}
             if vendor == "ivory":
-                if attempted_ids:
+                if attempted_ids or checked_ids:
                     states[vendor]["state"] = eilat.PARTIAL
                 states[vendor]["measurements"] = {
-                    "listing_count": len(vendor_listings), "attempted_count": len(attempted_ids), "priced_count": 0,
+                    "listing_count": len(vendor_listings), "attempted_count": len(attempted_ids),
+                    "checked_count": len(checked_ids), "priced_count": 0,
                     "fresh_price_count": 0, "detail_matches": 0,
                 }
             print(f"[info] {source.spider}: no Eilat snapshot in the last "
@@ -981,7 +984,8 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             seen_day=seen_day, snapshot_day=snapshot_date, paired=paired)
         # Detail prices count only after joining. Inline feeds can also
         # explicitly report absence, which is a complete observation.
-        observed = result.matched if detail else len(inline)
+        # An Ivory page that shows no Eilat price is likewise an answer.
+        observed = len(checked_ids) if vendor == "ivory" else result.matched if detail else len(inline)
         if partial or (not rows and (detail or inline) and observed < len(vendor_listings)):
             # Inline null/missing fields are unknown, unlike an explicitly
             # absent item in a verified separate Eilat catalog crawl.
@@ -991,7 +995,7 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
             priced = [listing for listing in vendor_listings if listing.get("eilat_price_ils") is not None]
             states[vendor]["measurements"] = {
                 "listing_count": len(vendor_listings), "priced_count": len(priced),
-                "attempted_count": len(attempted_ids),
+                "attempted_count": len(attempted_ids), "checked_count": len(checked_ids),
                 "fresh_price_count": sum(not listing.get("eilat_stale") for listing in priced),
                 "detail_matches": sum(latest.get(key) is row for key, row in detail.items()),
             }

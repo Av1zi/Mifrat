@@ -321,8 +321,9 @@ export function evaluate(status: OpsStatus, now: Date, live: LiveFacts = {}): Fi
     // A retired channel keeps its dated reason in status.json but is no
     // longer a nightly expectation, so it never raises a daily warning.
     if (!regular || channel.state === "no_store" || channel.dropped) continue;
-    // Older Ivory reports described a rotating batch. For a full nightly
-    // pass, cached prices must not hide unattempted listings.
+    // Older Ivory reports described a rotating batch without attempt counts.
+    // Current ones add `checked_count`: listings settled at their current
+    // regular price within the weekly recheck.
     const coverage = channel.measurements;
     if (vendor === "ivory" && !channel.paused && channel.state === "stale" &&
         coverage?.listing_count && coverage.listing_count === coverage.priced_count &&
@@ -332,7 +333,10 @@ export function evaluate(status: OpsStatus, now: Date, live: LiveFacts = {}): Fi
     if (channel.paused || (regular.state === "fresh" &&
         now.getTime() >= dueAt(regular.vendor, nightStart(now)).getTime() &&
         ["missing", "partial", "stale"].includes(channel.state))) {
-      const counts = vendor === "ivory" && coverage?.listing_count && coverage.attempted_count != null
+      const counts = vendor === "ivory" && coverage?.listing_count && coverage.checked_count != null
+        ? ` Eilat price settled for ${coverage.checked_count}/${coverage.listing_count} listings at their current` +
+          ` regular price; ${coverage.priced_count ?? 0} have one. Visited ${coverage.attempted_count ?? 0} pages this scrape night.`
+        : vendor === "ivory" && coverage?.listing_count && coverage.attempted_count != null
         ? ` Attempted ${coverage.attempted_count}/${coverage.listing_count} listings this scrape night.` +
           ` Verified ${coverage.fresh_price_count ?? 0}/${coverage.listing_count} Eilat prices this night` +
           ` and ${coverage.priced_count ?? 0}/${coverage.listing_count} within 72 hours.`

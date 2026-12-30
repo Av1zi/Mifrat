@@ -19,7 +19,7 @@ from scrapy.crawler import CrawlerProcess
 from scrapy.utils.project import get_project_settings
 from scraper.crawl_outcome import outcome, write_result
 from scraper.ops.registry import VENDORS
-from scraper.eilat import ivory_catalog_id, ivory_detail_queue, ivory_requested_id
+from scraper.eilat import NO_EILAT_PRICE, ivory_catalog_id, ivory_detail_queue, ivory_requested_id
 from scraper.spiders.detail_pages import IvoryDetailSpider, OnePcDetailSpider, YahavDetailSpider
 from scraper.make_detail_pending import _listing, _load_jsonl, _pending, _usable_specs
 
@@ -77,6 +77,12 @@ def run(vendor: str) -> int:
     stats = crawler.stats.get_stats() if crawler.stats else {}
     count = int(stats.get("item_scraped_count", 0))
     result = outcome(stats, count)
+    if result == "ok" and checks[NO_EILAT_PRICE] > max(10, count // 4):
+        # Normally about 2% of pages. A jump means the price markup moved, so
+        # do not let "no Eilat price" quietly empty the column.
+        print(f"[error] ivory Eilat: {checks[NO_EILAT_PRICE]}/{count} pages show no Eilat price; "
+              "check the page markup", file=sys.stderr)
+        result = "partial"
     if result == "ok" and ((spec_count and not usable) or checked_ids != expected_ids):
         result = "partial"
     write_result(f"{vendor}_detail", result, count)
