@@ -6,8 +6,12 @@
  *                      that identifies it is sent or stored.
  * - GET  /api/popular  how many shared builds use each part.
  *
- * Counts live in the existing `ops_meta` key/value table, so no migration is
- * needed: `visitors:day:2026-12-30`, `visitors:month:2026-12`, `visitors:all`.
+ * Counts live in the existing `ops_meta` key/value table, one row per day:
+ * `visitors:2026-12-30` = {"day":9,"month":4,"first":2}, where `month` and
+ * `first` are the visitors new that month and new ever. Month and all-time
+ * totals are sums of those, so a visit costs one row write (D1's free plan
+ * allows 100,000 a day). Rows from before 2026-12-31 (`visitors:day:<day>`,
+ * `visitors:month:<month>`, `visitors:all`) are added in when reading.
  */
 
 import { BUILD_SLOTS } from "./src/build";
@@ -35,9 +39,15 @@ export const MIN_BUILDS_PER_PART = 2;
 const MAX_PARTS_PER_SLOT = 40;
 const HISTORY_DAYS = 90;
 
-const ADD_ONE =
-  "INSERT INTO ops_meta (name, value) VALUES (?, '1') " +
-  "ON CONFLICT(name) DO UPDATE SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT)";
+const HISTORY_MONTHS = 24;
+
+const ADD_VISIT =
+  "INSERT INTO ops_meta (name, value) VALUES " +
+  "(?1, json_object('day', 1, 'month', CAST(?2 AS INTEGER), 'first', CAST(?3 AS INTEGER))) " +
+  "ON CONFLICT(name) DO UPDATE SET value = json_object(" +
+  "'day', json_extract(value, '$.day') + 1, " +
+  "'month', json_extract(value, '$.month') + CAST(?2 AS INTEGER), " +
+  "'first', json_extract(value, '$.first') + CAST(?3 AS INTEGER))";
 
 /** `{month, first}`: is this the browser's first visit this month / ever. */
 export function parseVisit(input: unknown): { month: boolean; first: boolean } | null {
@@ -52,29 +62,39 @@ export async function countVisit(
   now: Date
 ): Promise<void> {
   const { date } = israelParts(now);
-  const names = [`visitors:day:${date}`];
-  if (visit.month) names.push(`visitors:month:${date.slice(0, 7)}`);
-  if (visit.first) names.push("visitors:all");
-  for (const name of names) await db.prepare(ADD_ONE).bind(name).run();
+  await db
+    .prepare(ADD_VISIT)
+    .bind(`visitors:${date}`, visit.month ? 1 : 0, visit.first ? 1 : 0)
+    .run();
 }
 
 export async function visitorStats(db: StatsDb): Promise<VisitorStats> {
-  const list = async (kind: string, limit: number) => {
-    const prefix = `visitors:${kind}:`;
-    const { results } = await db
-      .prepare("SELECT name, value FROM ops_meta WHERE name LIKE ? ORDER BY name DESC LIMIT ?")
-      .bind(`${prefix}%`, limit)
-      .all<{ name: string; value: string }>();
-    return results.map((r) => ({ period: r.name.slice(prefix.length), visitors: Number(r.value) }));
-  };
-  const all = await db
-    .prepare("SELECT value FROM ops_meta WHERE name = 'visitors:all'")
-    .first<{ value: string }>();
-  return {
-    days: await list("day", HISTORY_DAYS),
-    months: await list("month", 24),
-    all: Number(all?.value ?? 0),
-  };
+  const { results } = await db
+    .prepare("SELECT name, value FROM ops_meta WHERE name LIKE 'visitors:%'")
+    .all<{ name: string; value: string }>();
+  const days = new Map<string, number>();
+  const months = new Map<string, number>();
+  let all = 0;
+  const add = (totals: Map<string, number>, period: string, n: number): void =>
+    void totals.set(period, (totals.get(period) ?? 0) + n);
+  for (const { name, value } of results) {
+    const [, kind, period] = name.split(":");
+    if (kind === "all") all += Number(value);
+    else if (kind === "day") add(days, period, Number(value));
+    else if (kind === "month") add(months, period, Number(value));
+    else {
+      const count = JSON.parse(value) as { day: number; month: number; first: number };
+      add(days, kind, count.day);
+      if (count.month > 0) add(months, kind.slice(0, 7), count.month);
+      all += count.first;
+    }
+  }
+  const newest = (totals: Map<string, number>, limit: number): VisitorStats["days"] =>
+    [...totals]
+      .map(([period, visitors]) => ({ period, visitors }))
+      .sort((a, b) => b.period.localeCompare(a.period))
+      .slice(0, limit);
+  return { days: newest(days, HISTORY_DAYS), months: newest(months, HISTORY_MONTHS), all };
 }
 
 const SLOTS = BUILD_SLOTS.map((s) => s.id).filter((id) => id !== "extras");

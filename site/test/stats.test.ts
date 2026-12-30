@@ -63,6 +63,34 @@ describe("visitor count", () => {
     });
   });
 
+  it("writes one row per visit and adds the counts from before 2026-12-31", async () => {
+    const { sqlite, db } = database();
+    const old = sqlite.prepare("INSERT INTO ops_meta (name, value) VALUES (?, ?)");
+    old.run("visitors:day:2026-12-30", "7");
+    old.run("visitors:day:2027-01-01", "1");
+    old.run("visitors:month:2026-12", "6");
+    old.run("visitors:all", "5");
+    old.run("daily_report", "2026-12-30");
+    await countVisit(db, { month: true, first: true }, NOW);
+    expect(
+      sqlite.prepare("SELECT value FROM ops_meta WHERE name = 'visitors:2027-01-01'").get()
+    ).toEqual({
+      value: '{"day":1,"month":1,"first":1}',
+    });
+    expect(sqlite.prepare("SELECT COUNT(*) AS n FROM ops_meta").get()).toEqual({ n: 6 });
+    expect(await visitorStats(db)).toEqual({
+      days: [
+        { period: "2027-01-01", visitors: 2 },
+        { period: "2026-12-30", visitors: 7 },
+      ],
+      months: [
+        { period: "2027-01", visitors: 1 },
+        { period: "2026-12", visitors: 6 },
+      ],
+      all: 6,
+    });
+  });
+
   it("accepts only the two flags", () => {
     expect(parseVisit({ month: true, first: false })).toEqual({ month: true, first: false });
     for (const bad of [null, [], {}, { month: 1, first: true }, "x"]) {
@@ -93,8 +121,8 @@ describe("visitor count", () => {
     // The workers.dev copy of the site is not counted.
     expect((await send("https://mifrat.avizi.workers.dev")).status).toBe(204);
     const rows = sqlite.prepare("SELECT name, value FROM ops_meta ORDER BY name").all();
-    expect(rows).toHaveLength(3);
-    expect(rows.every((r) => r.value === "1")).toBe(true);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].value).toBe('{"day":1,"month":1,"first":1}');
     expect(JSON.stringify(rows)).not.toMatch(/203\.0|secret-agent/);
   });
 });

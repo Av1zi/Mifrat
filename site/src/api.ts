@@ -61,8 +61,10 @@ function expandSpecs(category: string, specs: ProductSpecs | undefined): Product
 }
 
 let metaPromise: Promise<SiteMeta> | null = null;
+let aliasesPromise: Promise<Record<string, string>> | null = null;
 let indexPromise: Promise<IndexRow[]> | null = null;
 const categoryPromises = new Map<string, Promise<Product[]>>();
+/** Keyed by path under /data/site/history. */
 const historyPromises = new Map<string, Promise<PriceHistoryFile | null>>();
 
 export function loadMeta(): Promise<SiteMeta> {
@@ -82,6 +84,23 @@ export function loadMeta(): Promise<SiteMeta> {
   return metaPromise;
 }
 
+/**
+ * Retired product id -> the product that now holds its listings (§3.6). Saved
+ * builds and bookmarks outlive a catalog rework, so an unknown id is resolved
+ * through this map before it is treated as gone. scripts/copy-data.mjs takes it
+ * out of meta.json: every page loads that file, few ever need this one.
+ */
+export function loadAliases(): Promise<Record<string, string>> {
+  if (!aliasesPromise) {
+    const promise = fetchJson<Record<string, string>>(`${DATA_BASE}/aliases.json`);
+    aliasesPromise = promise;
+    promise.catch(() => {
+      if (aliasesPromise === promise) aliasesPromise = null;
+    });
+  }
+  return aliasesPromise;
+}
+
 export function loadQa(): Promise<QaFile> {
   // Read fresh on every call so an admin reload never reuses an earlier
   // session's sample. Failures still reject and can be retried.
@@ -93,16 +112,14 @@ export function loadQa(): Promise<QaFile> {
 
 /**
  * Resolve a retired product id to the product that now holds its listings
- * (data/site/meta.json `pid_aliases`, plan §3.6). Returns null when the id
- * was never aliased (a genuinely removed listing, or an older deploy with
- * no map). Chains are already collapsed by the scraper, but the loop stays
- * bounded in case an old file carries a cycle.
+ * (loadAliases). Returns null when the id was never aliased (a genuinely
+ * removed listing) or, unless `strict`, when the map did not load. Chains are
+ * already collapsed by the scraper, but the loop stays bounded in case an old
+ * file carries a cycle.
  */
 export async function resolveProductAlias(productId: string, strict = false): Promise<string | null> {
   try {
-    const meta = await loadMeta();
-    const aliases = meta.pid_aliases;
-    if (!aliases) return null;
+    const aliases = await loadAliases();
     let current = productId;
     const seen = new Set<string>([productId]);
     for (let hop = 0; hop < 8; hop += 1) {
@@ -192,18 +209,30 @@ export function loadCategory(category: string): Promise<Product[]> {
  * the product page simply hides the chart instead of erroring.
  */
 export function loadHistory(category: string): Promise<PriceHistoryFile | null> {
-  const cached = historyPromises.get(category);
+  return loadHistoryFile(category);
+}
+
+/**
+ * The last weeks of the same history, enough for the price-drop signals
+ * (scripts/split-data.mjs). A full history already on its way is reused.
+ */
+export function loadRecentHistory(category: string): Promise<PriceHistoryFile | null> {
+  return historyPromises.get(category) ?? loadHistoryFile(`recent/${category}`);
+}
+
+function loadHistoryFile(name: string): Promise<PriceHistoryFile | null> {
+  const cached = historyPromises.get(name);
   if (cached) return cached;
   // The in-flight promise is shared (price chart + price-drop badges ask at
   // the same time), but a miss is dropped so a deploy that publishes history
   // later, or a transient failure, is retried on the next page.
-  const promise = fetchJson<PriceHistoryFile>(`${DATA_BASE}/history/${category}.json`).catch(
+  const promise = fetchJson<PriceHistoryFile>(`${DATA_BASE}/history/${name}.json`).catch(
     () => null
   );
-  historyPromises.set(category, promise);
+  historyPromises.set(name, promise);
   void promise.then((file) => {
-    if (file === null && historyPromises.get(category) === promise) {
-      historyPromises.delete(category);
+    if (file === null && historyPromises.get(name) === promise) {
+      historyPromises.delete(name);
     }
   });
   return promise;

@@ -5,7 +5,8 @@
  * - GET  /api/lists/:id  fetch a stored build -> { id, build }
  * - POST /api/visit      add one to the anonymous visitor count
  * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
- * - GET  /list/*          serve index.html so the SPA resolves the short id
+ * - GET  /list/*          normally served by public/_redirects without reaching
+ *                         us; kept here so a missing rule cannot break links
  * - everything else       never reaches us (run_worker_first, see
  *                         wrangler.jsonc) — static assets serve directly.
  *
@@ -140,7 +141,8 @@ function clientIp(request: Request): string {
 function isRateLimited(key: string, now: number): boolean {
   const windowStart = now - 60_000;
   const hits = (ipHits.get(key) ?? []).filter((t) => t > windowStart);
-  hits.push(now);
+  // Over the limit the list stops growing, so a flood stays cheap to refuse.
+  if (hits.length <= MAX_POSTS_PER_IP_PER_MIN) hits.push(now);
   ipHits.set(key, hits);
   // Bound memory: drop stale entries opportunistically.
   if (ipHits.size > 5000) {
@@ -187,6 +189,12 @@ function json(data: unknown, status = 200, cacheImmutable = false): Response {
     headers["cache-control"] = "public, max-age=31536000, immutable";
   }
   return new Response(JSON.stringify(data), { status, headers });
+}
+
+/** The visitor gets a generic 500; the reason goes to the Workers logs. */
+function storageError(where: string, err: unknown): Response {
+  console.error(`[${where}] D1 failed:`, err instanceof Error ? err.message : String(err));
+  return json({ error: "storage unavailable" }, 500);
 }
 
 function plain(body: string, status: number): Response {
@@ -279,8 +287,8 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
       .bind(hash)
       .first<{ id: string }>();
     if (existing) return json({ id: existing.id }, 200);
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("lists lookup", err);
   }
 
   // Growth guards for new rows only: insert-only table with no TTL, so
@@ -299,8 +307,8 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
     ) {
       return json({ error: "try again later" }, 429);
     }
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("lists growth", err);
   }
 
   const nextByte = cryptoByte();
@@ -315,7 +323,7 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
         .run();
       return json({ id }, 201);
     } catch (err) {
-      if (!isUniqueViolation(err)) return json({ error: "storage unavailable" }, 500);
+      if (!isUniqueViolation(err)) return storageError("lists insert", err);
       if (
         err instanceof Error &&
         err.message.includes("lists.build_hash")
@@ -368,8 +376,8 @@ async function handleGet(
       .first<{ build: string }>();
     if (!row) return json({ error: "not found" }, 404);
     res = json({ id, build: JSON.parse(row.build) }, 200, true);
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("lists get", err);
   }
   if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
   return res;
@@ -398,8 +406,8 @@ async function handleVisit(request: Request, url: URL, env: Env): Promise<Respon
   if (!visit) return json({ error: "bad visit" }, 400);
   try {
     await countVisit(env.LISTS_DB as unknown as StatsDb, visit, new Date());
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("visit", err);
   }
   return new Response(null, { status: 204, headers: SECURITY_HEADERS });
 }
@@ -418,8 +426,8 @@ async function handlePopular(url: URL, env: Env, ctx: WorkerContext): Promise<Re
   let res: Response;
   try {
     res = json(await popularParts(env.LISTS_DB as unknown as StatsDb));
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("popular", err);
   }
   res.headers.set("cache-control", "public, max-age=600, s-maxage=3600");
   if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));

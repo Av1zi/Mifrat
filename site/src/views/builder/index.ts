@@ -1,5 +1,5 @@
 import { newBuildBody, t } from "../../i18n";
-import { fetchListBuild, isValidListId } from "../../lists";
+import { fetchListBuild, isValidListId, ListNotFoundError } from "../../lists";
 import { icon } from "../../icons";
 import { getStoredBuild, removeFromBuild, savedHash, setOpenSharedBuild, type BuildMap } from "../../state";
 import { findSavedBuild } from "../../savedBuilds";
@@ -7,7 +7,7 @@ import { setPageTitle } from "../../titles";
 import type { Currency, Lang } from "../../types";
 import { confirmDialog } from "../../ui/confirm";
 import { html, mount, type Html } from "../../ui/html";
-import { loadingState } from "../../ui/state";
+import { errorState, loadingState } from "../../ui/state";
 import { bindThumbs } from "../../ui/thumb";
 import { bindPageTabs, pageHero } from "../../ui/pageHero";
 import { cleanBuild, persist, refreshParts, type BuilderCtx } from "./parts";
@@ -161,8 +161,11 @@ export async function renderListRoute(
   let shared: BuildMap;
   try {
     shared = await fetchListBuild(listId);
-  } catch {
-    unknown();
+  } catch (err) {
+    // Only a 404 means the link is wrong. Anything else (offline, a busy or
+    // failing server) is worth a retry, and must not call a good link broken.
+    if (err instanceof ListNotFoundError) unknown();
+    else mount(container, errorState(lang, err));
     return;
   }
   await renderBuilder(container, lang, currency, shared, listId);
