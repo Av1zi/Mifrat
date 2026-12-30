@@ -3,7 +3,7 @@
 /images/*
   Cache-Control: public, max-age=31536000, immutable
 /data/site/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300
 /admin/*
   Cache-Control: private, no-store
   X-Robots-Tag: noindex, nofollow

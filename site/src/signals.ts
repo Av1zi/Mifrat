@@ -1,4 +1,4 @@
-import { loadHistory } from "./api";
+import { loadRecentHistory } from "./api";
 import type { PriceHistoryFile } from "./types";
 
 /**
@@ -27,7 +27,7 @@ const minDaysFor = (windowDays: number): number => Math.min(MIN_DAYS, Math.ceil(
 export const MIN_DROP_PCT = 5;
 const MIN_LOW_GAP = 0.02;
 /** A vendor missing from a snapshot keeps its last price for this many days. */
-const GAP_FILL_DAYS = 7;
+export const GAP_FILL_DAYS = 7;
 
 /** One vendor's prices over the window, short gaps carried forward, null where unknown. */
 function filledSeries(prices: Array<number | null>, from: number, end: number): Array<number | null> {
@@ -118,11 +118,11 @@ export function loadSignals(category: string, windowDays = SIGNAL_WINDOW_DAYS): 
   let promise = cache.get(key);
   if (!promise) {
     // A missing history file resolves empty here, but must not be cached as
-    // the final answer: loadHistory already evicts its own null, so evict
+    // the final answer: loadRecentHistory already evicts its own null, so evict
     // ours too and let the next call retry (transient failure or a deploy
     // that publishes history later). A file that loaded but simply carries
     // no signals IS cached.
-    const inner = loadHistory(category).then((file) =>
+    const inner = loadRecentHistory(category).then((file) =>
       file ? computeSignals(file, windowDays) : null
     );
     promise = inner.then((signals) => signals ?? new Map());

@@ -9,7 +9,7 @@ import "@fontsource/ibm-plex-sans-hebrew/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import { applyStoredTheme, setTheme } from "../state";
 import { html, mount, type Html } from "../ui/html";
-import { loadIndex, loadMeta } from "../api";
+import { loadAliases, loadIndex } from "../api";
 import { loadActivity, loadAlerts, loadChanges, loadChecks, loadHidden, loadLiveNow, loadRuns, loadStatus, loadVisitors } from "./data";
 import { ago, n } from "./format";
 import { metricsView } from "./metrics";
@@ -340,7 +340,7 @@ async function load(): Promise<void> {
   // Keep showing the current data while the new one loads.
   render();
   try {
-    const [status, changes, checks, runs, alerts, visitors, hidden, activity, index, meta] = await Promise.all([
+    const [status, changes, checks, runs, alerts, visitors, hidden, activity, index, aliases] = await Promise.all([
       loadStatus(),
       loadChanges().catch(() => null),
       loadChecks(),
@@ -350,10 +350,10 @@ async function load(): Promise<void> {
       loadHidden(),
       loadActivity(),
       loadIndex().catch(() => null),
-      loadMeta().catch(() => null),
+      loadAliases().catch(() => ({})),
     ]);
     if (version !== loadVersion) return;
-    data = { status, changes, checks, runs, alerts, visitors, hidden, activity, index, aliases: meta?.pid_aliases ?? {} };
+    data = { status, changes, checks, runs, alerts, visitors, hidden, activity, index, aliases };
   } catch (err) {
     if (version !== loadVersion) return;
     const message = err instanceof Error ? err.message : String(err);

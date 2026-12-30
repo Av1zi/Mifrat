@@ -35,7 +35,7 @@ it("respects explicit socket labels in both picker directions and the builder", 
 }, 30000);
 
 it("keeps builder prices aligned with both published regions and resolves retired IDs", () => {
-  const meta = catalog<SiteMeta>("meta");
+  const meta = catalog<SiteMeta & { pid_aliases?: Record<string, string> }>("meta");
   const ids = new Set<string>();
   const errors: string[] = [];
   for (const category of meta.categories) {

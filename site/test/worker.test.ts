@@ -423,6 +423,20 @@ describe("POST /api/lists: rate limiting", () => {
     expect(db.sql).toEqual([]);
   });
 
+  it("lets an address back in once its minute is over, even after a flood", async () => {
+    vi.useFakeTimers();
+    try {
+      const { send } = setup();
+      const ip = freshIp();
+      const flood = await statusesFrom(send, Array<string>(200).fill(ip));
+      expect(flood.filter((s) => s !== 429)).toHaveLength(20);
+      vi.advanceTimersByTime(60_001);
+      expect((await statusesFrom(send, [ip]))[0]).toBe(201);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("falls back to the in-memory limiter when the binding throws", async () => {
     const { send } = setup({
       async limit() {
@@ -560,6 +574,21 @@ describe("security headers", () => {
     const { send } = setup();
     expectSecurityHeaders(await send(postBuild(newBuild())));
     expectSecurityHeaders(await send(postBuild(newBuild(), { "content-type": "text/plain" })));
+  });
+
+  it("logs why storage failed, and tells the visitor only that it did", async () => {
+    const { env, send } = setup();
+    env.LISTS_DB = {
+      prepare() {
+        throw new Error("D1_ERROR: daily limit");
+      },
+    };
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    const res = await send(postBuild(newBuild()));
+    expect(res.status).toBe(500);
+    expect(await res.text()).not.toContain("daily limit");
+    expect(log).toHaveBeenCalledWith("[lists lookup] D1 failed:", "D1_ERROR: daily limit");
+    log.mockRestore();
   });
 
   it("are set on the /list/* SPA shell, which is index.html", async () => {
