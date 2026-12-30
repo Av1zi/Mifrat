@@ -96,11 +96,6 @@ def load_regular_eilat_stock(
     return {code: stock for code, stock in known.items() if code not in conflicts}
 
 
-def in_eilat_mode(response) -> bool:
-    classes = (response.css("body::attr(class)").get() or "").split()
-    return "eilat" in classes
-
-
 class TmsEilatSpider(TmsSpider):
     name = "tms_eilat"
     capture_eilat_stock = False

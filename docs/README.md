@@ -15,6 +15,8 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 | Understand the system and its boundaries | [Project overview](../PROJECT_OVERVIEW.md) |
 | Use the project's terms | [Glossary](../GLOSSARY.md) |
 | Change typed specs, source trust or schema | [Specs](../scraper/specs/README.md) |
+| Add a new shop | [Vendor scraper prompt](prompts/add-vendor-scraper.md) |
+| Learn from past data mistakes | [QA lessons](qa-lessons.md) |
 | Fetch manufacturer specs | [Manufacturer sources](../scraper/mfr/README.md) |
 | Use syndicated spec sheets | [Open Icecat](../scraper/icecat/README.md) |
 | Extract quoted facts with a model | [Verified extraction](../scraper/extract/README.md) |
@@ -40,6 +42,9 @@ private backup/history must remain local-only.
   release criteria for catalog accuracy. See the
   [first implementation replay](qa-resolution/2026-12-06-prevention-replay.md) and
   [remaining stages and final replay](qa-resolution/2026-12-07-prevention-completion.md).
+- [QA plan — Dec 12](qa-prevention-plan-2026-12-12.md): recovered proposal with
+  worked examples of wrong specs. Some of it has shipped since; check the code
+  before acting on it.
 - [Identity design](merge-identity-plan.md): shipped Nov 6 proposal. Later
   packaging, alias and evidence-connectivity refinements supersede parts of it;
   use the current overview and `scraper/identity.py` for present behaviour.

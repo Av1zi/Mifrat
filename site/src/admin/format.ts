@@ -5,7 +5,6 @@ const TZ = "Asia/Jerusalem";
 
 const timeFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hour12: false });
 const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, weekday: "short", day: "numeric", month: "short" });
-const shortDayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "numeric" });
 const dateKeyFmt = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" });
 
 export function ilTime(iso: string): string {
@@ -14,10 +13,6 @@ export function ilTime(iso: string): string {
 
 export function ilDay(iso: string): string {
   return dayFmt.format(new Date(iso));
-}
-
-export function ilShortDay(iso: string | Date): string {
-  return shortDayFmt.format(typeof iso === "string" ? new Date(iso) : iso);
 }
 
 /** Israel calendar date (YYYY-MM-DD) of an instant. */

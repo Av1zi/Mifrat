@@ -1,0 +1,200 @@
+[
+ {
+  "case_id": "spec_conflict|manual:storage:ksp-325683-tms-snv3s-2000g|series",
+  "record": {
+   "spec_conflict|manual:storage:ksp-325683-tms-snv3s-2000g|series": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:case:100r-mag-pano-pz-black|model",
+  "record": {
+   "spec_conflict|model:case:100r-mag-pano-pz-black|model": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:case:110r-forge-mag-black|model",
+  "record": {
+   "spec_conflict|model:case:110r-forge-mag-black|model": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:case:1m-performance-black|model",
+  "record": {
+   "spec_conflict|model:case:1m-performance-black|model": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:case:1m-performance-green|model",
+  "record": {
+   "spec_conflict|model:case:1m-performance-green|model": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:cpu:265-tray|base_clock_ghz",
+  "record": {
+   "spec_conflict|model:cpu:265-tray|base_clock_ghz": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:gpu:16g-16gd-5070-aero-gv-n507taero-oc-oc-rtx-ti-16gb|model",
+  "record": {
+   "spec_conflict|model:gpu:16g-16gd-5070-aero-gv-n507taero-oc-oc-rtx-ti-16gb|model": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb|length_mm",
+  "record": {
+   "spec_conflict|model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb|length_mm": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "spec_conflict|model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black|type",
+  "record": {
+   "spec_conflict|model:psu:1200t-gaming-l-loki-rog-sfx-1200w-black|type": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black|",
+  "record": {
+   "variant_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-black|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white|",
+  "record": {
+   "variant_conflict|model:aio:240-a-freezer-iii-liquid-pro-rgb-240mm-white|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:aio:420-a-freezer-iii-liquid-pro-rgb-420mm-white|",
+  "record": {
+   "variant_conflict|model:aio:420-a-freezer-iii-liquid-pro-rgb-420mm-white|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:cx700-black|",
+  "record": {
+   "variant_conflict|model:case:cx700-black|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:cx700-white|",
+  "record": {
+   "variant_conflict|model:case:cx700-white|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:glass-pa401-panel-proart-tempered-wood-black|",
+  "record": {
+   "variant_conflict|model:case:glass-pa401-panel-proart-tempered-wood-black|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:glass-pa401-panel-proart-tempered-wood|",
+  "record": {
+   "variant_conflict|model:case:glass-pa401-panel-proart-tempered-wood|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:metal-pa401-panel-proart-wood-black|",
+  "record": {
+   "variant_conflict|model:case:metal-pa401-panel-proart-wood-black|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:metal-pa401-panel-proart-wood|",
+  "record": {
+   "variant_conflict|model:case:metal-pa401-panel-proart-wood|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:pa602-proart-wood-black-2|",
+  "record": {
+   "variant_conflict|model:case:pa602-proart-wood-black-2|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:case:pa602-proart-wood-black|",
+  "record": {
+   "variant_conflict|model:case:pa602-proart-wood-black|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-grey-dimm|",
+  "record": {
+   "variant_conflict|model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-grey-dimm|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ },
+ {
+  "case_id": "variant_conflict|model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-grey-dimm|",
+  "record": {
+   "variant_conflict|model:memory:2x16gb-6000mt-cl38-s-vengeance-32gb-x2-6000mhz-cl38-rgb-grey-dimm|": true
+  },
+  "recovered_from": [
+   "stash@{13} (2026-12-01)"
+  ]
+ }
+]
