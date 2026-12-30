@@ -101,6 +101,7 @@ export interface OpsCatalog {
         measurements?: {
           listing_count?: number;
           attempted_count?: number;
+          checked_count?: number;
           priced_count?: number;
           fresh_price_count?: number;
           detail_matches?: number;

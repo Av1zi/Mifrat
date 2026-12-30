@@ -45,29 +45,35 @@ consumed. Further recovery needs a KSP-approved price source; see the
 
 **YahavPC is temporarily paused.** The cloud sitemap repeatedly returned HTTP 403. Listing and detail jobs and automatic Yahav cover downloads stay disabled; existing snapshots retain the normal 14-day validity window. No new source requests are authorized by the pause. Resume only after owner-reviewed recovery evidence and an explicit reversal of the pause across the registry and cloud matrices.
 
-**Ivory** checks every distinct catalog ID in the published nightly PC
-builder snapshot. The cloud detail job visits ordinary product pages one at
-a time, collecting pending specs first. Each visit also checks both prices.
-Previously missing and unchanged prices are checked again the next night.
+**Ivory** regular prices come from the nightly PC builder snapshot (13
+requests). The cloud detail job then visits an ordinary product page only
+when specs are pending, the item is new, its regular price changed, the last
+visit settled nothing, or its weekly recheck is due. Each ID has a fixed
+recheck night, so about a seventh of the catalog is visited per night. Each
+visit checks both prices. Named pages are opened directly, not via redirect.
 Primary and fallback share a vendor lock and one detail attempt per night.
 Both require an open window, a current listing snapshot and no recorded block.
 
 The builder supplies the regular price. A product page must match that
 price and catalog ID. On a redirect to a named Ivory page, both the Open
 Graph product URL and the purchase form ID must confirm the requested ID.
-The runner reports visits and price outcomes separately. A missing amount
-stays unknown and an incomplete set of prices still reports partial coverage.
-Prices expire after 72 hours. Branch stock stays unknown. The legacy Eilat
-category route stays disabled after the 2026-11-17 block.
+A verified page with a regular price and no Eilat price counts as checked
+and ships no Eilat price. Coverage is partial only while some listing has no
+settled answer at its current regular price. An unusual share of pages
+without an Eilat price fails the job, since that means the markup changed.
+Prices not rechecked for 7 nights ship as stale and expire after 10 days.
+Branch stock stays unknown. The legacy Eilat category route stays disabled
+after the 2026-11-17 block.
 
 **TMS** keeps its regional category view in the normal Nano job to discover
 actual regional prices and Eilat-only listings. The two passes publish a
-validated pair when both finish. The default stock mode compares explicit
-Eilat stock from regular pages with the direct regional results. An opt-in
-`MIFRAT_TMS_STOCK_MODE=reuse` skips whole widget POSTs only on fully covered
-pages, with matching code and SKU observations from the same run within
-30 minutes. Rotating controls keep using the direct widget. Nationwide stock
-never stands in for TMS branch stock.
+validated pair when both finish. By default the regional pass reuses explicit
+Eilat stock from the regular pages (41,891 comparisons, no differences) and
+skips whole widget POSTs on fully covered pages. Set
+`MIFRAT_TMS_STOCK_MODE=compare` to ask for every page again. Reuse needs
+matching code and SKU observations from the same run within 30 minutes.
+Rotating controls keep using the direct widget. Nationwide stock never
+stands in for TMS branch stock.
 
 ## Scraping rules
 

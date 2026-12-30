@@ -400,6 +400,20 @@ describe("findings", () => {
     expect(cached.map((f) => f.key)).toContain("eilat:ivory");
   });
 
+  it("reports how many Ivory listings still lack a settled Eilat answer", () => {
+    const ivory = {
+      state: "partial",
+      last_seen: "2026-11-12",
+      measurements: { listing_count: 654, checked_count: 650, priced_count: 640, fresh_price_count: 640, detail_matches: 640 },
+    };
+    const find = () =>
+      evaluate(status({}, { catalog: catalog({ eilat: { ivory } }) }), TEN_AM).find((f) => f.key === "eilat:ivory");
+    expect(find()?.detail).toContain("650/654");
+    expect(find()?.detail).toContain("640 have one");
+    ivory.state = "fresh";
+    expect(find()).toBeUndefined();
+  });
+
   it("accepts a full Ivory rotation only with a current batch and complete detail matches", () => {
     const ivory = {
       state: "stale",

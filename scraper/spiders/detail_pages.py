@@ -43,7 +43,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 from scrapy.exceptions import CloseSpider
-from scraper.eilat import IVORY_PAGE_ID_SOURCE, ivory_catalog_id, ivory_product_slug, plausible
+from scraper.eilat import IVORY_PAGE_ID_SOURCE, NO_EILAT_PRICE, ivory_catalog_id, ivory_product_slug, plausible
 from scraper.items import DetailItem  # add this to items.py — shape shown at bottom of file
 from scraper.image_urls import candidate_urls, is_probably_not_a_photo, photo_key
 from scraper.settings import PLAIN_HTTP_SETTINGS as NON_PLAYWRIGHT_DOWNLOAD_HANDLERS
@@ -233,22 +233,29 @@ def _ivory_page_id(response) -> str | None:
     return page_id
 
 
+def _shekels(field) -> int | None:
+    match = re.fullmatch(r"\s*([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)\s*₪?\s*", field.xpath("string(.)").get() or "")
+    return int(match[1].replace(",", "")) if match else None
+
+
 def _ivory_prices(response) -> tuple[dict[str, int] | None, str]:
-    """Read the two actual checkout prices from the product's own price box."""
+    """Read the two actual checkout prices from the product's own price box.
+
+    Some items show only a regular price (Ivory own-brand cases, sale items;
+    seen live on 85512, 2026-12-30). That is an answer, not a missed field.
+    """
     box = response.css("#pricetotalitemjs")
     if len(box) != 1:
         return None, "missing_price_box" if not box else "ambiguous_price_box"
     regional = box.css(".eilatprice_product #priceforeilat")
     regular = box.css(".print-actual-price")
+    if len(regular) == 1 and not box.css('[id*="eilat"], [class*="eilatprice"]'):
+        main = _shekels(regular)
+        return ({"regular_price_ils": main}, NO_EILAT_PRICE) if main else (None, "unreadable_price")
     if len(regional) != 1 or len(regular) != 1:
         return None, "missing_price_field" if not regional or not regular else "ambiguous_price_field"
 
-    def shekels(value: str) -> int | None:
-        match = re.fullmatch(r"\s*([0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)\s*₪?\s*", value)
-        return int(match[1].replace(",", "")) if match else None
-
-    main = shekels(regular.xpath("string(.)").get() or "")
-    eilat = shekels(regional.xpath("string(.)").get() or "")
+    main, eilat = _shekels(regular), _shekels(regional)
     if main is None or eilat is None or not (0 < eilat <= main):
         return None, "unreadable_price"
     if not plausible(eilat, main):
@@ -259,7 +266,8 @@ def _ivory_prices(response) -> tuple[dict[str, int] | None, str]:
 def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int] | None:
     if not catalog_id or _ivory_page_id(response) != catalog_id:
         return None
-    return _ivory_prices(response)[0]
+    prices, outcome = _ivory_prices(response)
+    return prices if outcome == "price_observed" else None
 
 
 def _ivory_check(meta, outcome, response_id=None):
@@ -291,7 +299,8 @@ class IvoryDetailSpider(scrapy.Spider):
         for entry in self.entries:
             refresh = bool(entry.get("price_refresh"))
             yield scrapy.Request(
-                url=entry["url"],
+                url=entry.get("visit_url") or entry["url"],
+                dont_filter="visit_url" in entry,
                 callback=self.parse_detail,
                 errback=self.price_failed,
                 priority=-1 if refresh else 0,
@@ -313,7 +322,7 @@ class IvoryDetailSpider(scrapy.Spider):
         if verified and seo_product_url:
             check["page_id_source"] = IVORY_PAGE_ID_SOURCE
         extra = {"ivory_eilat_check": check}
-        if observed:
+        if observed and "price_ils" in observed:
             extra["eilat_listing_price"] = observed
         # Older named pages can still supply specs without price evidence.
         specs_allowed = verified or (seo_product_url and response_id is None)

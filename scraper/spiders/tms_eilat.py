@@ -10,8 +10,10 @@ regular items were missing. So this spider reuses the TMS listing parser
 
 Stock: the Claris availability call TMS's own widget makes lists every
 branch; the Eilat branch's `inStock` is the Eilat stock (the regular spider
-reads the network-wide status). Compare explicit Eilat branch stock observed
-in the regular pass with direct results before opting into page-level reuse.
+reads the network-wide status). The regular pass already returns that Eilat
+branch stock, so fully covered pages skip the POST (default since 2026-12-30:
+41,891 comparisons over 18 nights, none differed). About a quarter of pages
+still ask directly as a control; MIFRAT_TMS_STOCK_MODE=compare asks for all.
 
 Home IP, same rules and headers as spiders/tms.py (robots obeyed; `?eilat=1`
 and `&page=N` are allowed). The first page of each category carries
@@ -107,7 +109,7 @@ class TmsEilatSpider(TmsSpider):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._regular_stock: dict[str, tuple[bool, datetime, str]] = {}
-        self._reuse = os.environ.get("MIFRAT_TMS_STOCK_MODE") == "reuse"
+        self._reuse = os.environ.get("MIFRAT_TMS_STOCK_MODE", "reuse") == "reuse"
         self._reused_pages = 0
 
     def _cached_availability(self, pending) -> dict[str, bool]:

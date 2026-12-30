@@ -73,37 +73,68 @@ def check_ivory_queue() -> None:
     from datetime import timedelta
 
     now = datetime(2026, 12, 19, 5, tzinfo=timezone.utc)
+    cycle = eilat.IVORY_RECHECK_NIGHTS
+    tonight = eilat.scrape_night(now).toordinal() % cycle
 
-    def listing(i):
-        return {"vendor_id": "ivory", "vendor_sku": str(i), "price_ils": 135,
+    def listing(i, price=135):
+        return {"vendor_id": "ivory", "vendor_sku": str(i), "price_ils": price,
                 "url": f"https://www.ivory.co.il/catalog.php?id={i}"}
 
-    def visit(i, age, outcome="price_observed"):
-        return {**listing(i), "scraped_at": (now - timedelta(hours=age)).isoformat(),
-                "extra": {"ivory_eilat_check": {"requested_catalog_id": str(i), "outcome": outcome}}}
+    def visit(i, age, outcome="price_observed", regular=135, url=None):
+        check = {"requested_catalog_id": str(i), "outcome": outcome, "listing_regular_price_ils": regular}
+        if url:
+            check.update(page_catalog_id=str(i), page_id_source=eilat.IVORY_PAGE_ID_SOURCE)
+        extra = {"ivory_eilat_check": check}
+        if outcome == "price_observed":
+            extra["eilat_listing_price"] = {"price_ils": 114, "regular_price_ils": regular}
+        return {**listing(i), **({"url": url} if url else {}),
+                "scraped_at": (now - timedelta(hours=age)).isoformat(), "extra": extra}
 
-    # More than two of the former 330-page batches. All of yesterday's
-    # results are eligible, including failures, redirects and unchanged prices.
-    rows = [listing(i) for i in range(1, 684)]
+    def ids(queue):
+        return {int(r["url"].split("=")[1]) for r in queue}
+
+    rows = [listing(i) for i in range(1, 701)]
     rows[1]["vendor_sku"] = rows[0]["vendor_sku"]  # shared barcode
-    details = [visit(i, 24) for i in range(1, 680)] + [
-        visit(680, 24, "redirect_unverified"), visit(681, 24, "missing_price_field"),
-        visit(682, 24, "request_failed")]
-    pending = [listing(4), listing(3), listing(4), listing(999)]
-    queue = eilat.ivory_detail_queue(rows + [rows[0]], details, pending, now)
-    expect("one visit per current catalog ID", (len(queue), len({r["url"] for r in queue})), (683, 683))
+    queue = eilat.ivory_detail_queue(rows + [rows[0]], [], [listing(4), listing(3), listing(4), listing(999)], now)
+    expect("with no history every current ID is visited once", (len(queue), len(ids(queue))), (700, 700))
     expect("only current pending specs come first, once",
            [r["vendor_sku"] for r in queue if not r.get("price_refresh")], ["4", "3"])
     expect("spec and price visits get the current regular price",
            {r["listing_regular_price_ils"] for r in queue}, {135})
-    expect("no stale pending URL or omitted current listing",
-           {r["url"] for r in queue} == {r["url"] for r in rows}, True)
-    today = [visit(4, 1), {**visit(680, 1, "redirect_unverified"),
-                          "url": "https://www.ivory.co.il/product.html"}, visit(681, 1, "request_failed")]
-    queued = eilat.ivory_detail_queue(rows, today + details + [visit(682, -1)], pending, now)
-    expect("no duplicate attempts in one scrape night, including pending specs",
-           {r["url"] for r in rows} - {r["url"] for r in queued},
-           {listing(i)["url"] for i in (4, 680, 681)})
+
+    rota = {i for i in range(1, 701) if i % cycle == tonight}
+    settled = [visit(i, 24) for i in range(1, 701)]
+    expect("unchanged prices only get their weekly recheck",
+           ids(eilat.ivory_detail_queue(rows, settled, [], now)), rota)
+    seen_nights = {i: 0 for i in range(1, 701)}
+    for day in range(cycle):
+        for i in ids(eilat.ivory_detail_queue(rows, settled, [], now + timedelta(days=day))):
+            seen_nights[i] += 1
+    expect("one full cycle reaches every ID", min(seen_nights.values()) >= 1, True)
+
+    a, b, c, d, e, f = [i for i in range(100, 120) if i % cycle != tonight][:6]
+    history = [r for r in settled if ivory_id(r) not in {a, b, c, d, e, f}] + [
+        visit(a, 24, "redirect_unverified"), visit(b, 24, "missing_price_field"),
+        visit(c, 24, "request_failed"), visit(d, 24, "no_eilat_price"),
+        visit(e, 24, regular=150), visit(f, 24 * cycle)]
+    due = ids(eilat.ivory_detail_queue(rows, history, [], now)) - rota
+    expect("unsettled, repriced and overdue IDs are visited; a settled 'no price' is not", due, {a, b, c, e, f})
+    expect("pending specs are visited whatever the price state",
+           ids(eilat.ivory_detail_queue(rows, settled, [listing(d)], now)) - rota, {d})
+    expect("no second attempt in one scrape night, including pending specs",
+           ids(eilat.ivory_detail_queue(rows, history + [visit(a, 1, "request_failed"), visit(d, 1)],
+                                        [listing(d)], now)) - rota, {b, c, e, f})
+
+    named = "https://www.ivory.co.il/some-product.html"
+    def target(history):
+        return [r.get("visit_url") for r in eilat.ivory_detail_queue([listing(a, 150)], history, [], now)]
+    expect("a named page is opened without its redirect", target([visit(a, 24, url=named)]), [named])
+    expect("after a failed visit the catalog ID is used again",
+           target([visit(a, 48, url=named), visit(a, 24, "request_failed")]), [None])
+
+
+def ivory_id(row) -> int:
+    return int(eilat.ivory_requested_id(row))
 
 
 def check_ivory_detail() -> None:
@@ -182,6 +213,14 @@ def check_ivory_detail() -> None:
     expect("empty ordinary spec page records price failure",
            empty["extra"]["ivory_eilat_check"]["outcome"], "missing_price_box")
     expect("Ivory wrong catalog ID rejected", ivory_detail_eilat_price(response(), "1"), None)
+    regular_only = markup.split(b'<div class="eilatprice ')[0] + b"</h3>"
+    unpriced = dict(next(IvoryDetailSpider().parse_detail(response(regular_only))))
+    expect("a page showing only a regular price is a settled answer",
+           (unpriced["extra"]["ivory_eilat_check"]["outcome"], "eilat_listing_price" in unpriced["extra"]),
+           ("no_eilat_price", False))
+    renamed = dict(next(IvoryDetailSpider().parse_detail(response(markup.replace(b"priceforeilat", b"other")))))
+    expect("Eilat markup we cannot read is not 'no Eilat price'",
+           renamed["extra"]["ivory_eilat_check"]["outcome"], "missing_price_field")
     expect("missing current price never uses unrelated amount",
            ivory_detail_eilat_price(response(markup.replace(b"priceforeilat", b"other")), catalog_id), None)
     expect("ambiguous Eilat amount rejected",
@@ -227,14 +266,22 @@ def check_ivory_detail() -> None:
              contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             new, states = _attach_eilat([main], {"ivory": {"stale": False}}, now)
             _, incomplete = _attach_eilat([main.copy(), sibling], {"ivory": {"stale": False}}, now)
+            none_here = {**unpriced, "url": sibling["url"], "scraped_at": detail["scraped_at"], "extra": {
+                "ivory_eilat_check": {"outcome": "no_eilat_price", "requested_catalog_id": "1",
+                                      "page_catalog_id": "1", "listing_regular_price_ils": 135}}}
+            put([detail, none_here])
+            _, settled = _attach_eilat([main.copy(), sibling], {"ivory": {"stale": False}}, now)
         expect("Ivory detail joins the normal offer", main.get("eilat_price_ils"), 114)
         expect("Ivory detail never guesses Eilat stock from regular stock", main.get("eilat_in_stock"), None)
         expect("same-night price is fresh at offer level", main.get("eilat_stale"), False)
         expect("all Ivory listings have current observed prices", states["ivory"]["state"], eilat.FRESH)
         expect("a missing sibling price keeps Ivory partial", incomplete["ivory"]["state"], eilat.PARTIAL)
+        expect("a page that shows no Eilat price completes coverage",
+               (settled["ivory"]["state"], settled["ivory"]["measurements"]["checked_count"],
+                settled["ivory"]["measurements"]["priced_count"]), (eilat.FRESH, 2, 1))
         expect("Ivory fresh coverage measurement survives site export",
                eilat.site_meta(states)["vendors"]["ivory"].get("measurements"),
-               {"listing_count": 1, "attempted_count": 1, "priced_count": 1,
+               {"listing_count": 1, "attempted_count": 1, "checked_count": 1, "priced_count": 1,
                 "fresh_price_count": 1, "detail_matches": 1})
         expect("an active partial Ivory source is not marked dropped",
                "dropped" in eilat.site_meta(incomplete)["vendors"]["ivory"], False)
@@ -252,15 +299,19 @@ def check_ivory_detail() -> None:
         put([detail])
         expect("changed regular price invalidates the observed pair",
                eilat.ivory_detail_rows(path, [{**main, "price_ils": 139}], now), {})
-        old = {**detail, "scraped_at": "2026-12-02T11:00:00+00:00"}
-        put([old])
-        prior = eilat.ivory_detail_rows(path, [main], now)[main["listing_key"]]
-        expect("a fresh regular crawl does not freshen older detail", prior["_eilat_stale"], True)
+        for day, stale in (("2026-12-02", False), ("2026-11-26", False), ("2026-11-25", True)):
+            put([{**detail, "scraped_at": f"{day}T11:00:00+00:00"}])
+            prior = eilat.ivory_detail_rows(path, [main], now)[main["listing_key"]]
+            expect(f"unchanged regular price vouches for a {day} visit within the recheck window",
+                   (prior["_eilat_stale"], prior["scraped_at"][:10]), (stale, day))
+        put([{**detail, "scraped_at": "2026-12-02T11:00:00+00:00"}])
+        aged = eilat.ivory_detail_rows(path, [{**main, "stale": True, "scraped_at": "2026-12-02T10:30:00+00:00"}], now)
+        expect("a stale regular listing cannot vouch for the pair", aged[main["listing_key"]]["_eilat_stale"], True)
         put([detail, {**detail, "extra": {}, "scraped_at": "2026-12-03T10:15:00+00:00"}])
         expect("newer detail without the regional field does not preserve price",
                eilat.ivory_detail_rows(path, [main], now), {})
-        put([{**detail, "scraped_at": "2026-11-29T11:00:00+00:00"}])
-        expect("detail older than three days expires", eilat.ivory_detail_rows(path, [main], now), {})
+        put([{**detail, "scraped_at": "2026-11-23T10:00:00+00:00"}])
+        expect("detail older than ten days expires", eilat.ivory_detail_rows(path, [main], now), {})
 
 
 def check_ksp() -> None:

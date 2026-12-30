@@ -46,7 +46,15 @@ except ImportError:
     from night import NIGHT_START_UTC_HOUR, scrape_night  # type: ignore[no-redef]
 
 EILAT_CHANNEL = "eilat"
-DETAIL_MAX_AGE = timedelta(days=3)
+# Ivory's Eilat price follows its regular price: across 9,225 repeat visits at
+# an unchanged regular price (2026-12-12 to 12-30) it never moved. One product
+# page visit therefore holds while the nightly builder price stays the same,
+# and every page is still visited at least once in this many nights.
+IVORY_RECHECK_NIGHTS = 7
+# Slack for missed nights; prices older than the recheck window ship as stale.
+DETAIL_MAX_AGE = timedelta(days=IVORY_RECHECK_NIGHTS + 3)
+# Verified product page with a regular price and no Eilat price beside it.
+NO_EILAT_PRICE = "no_eilat_price"
 IVORY_PAGE_ID_SOURCE = "og_url+iditem"
 
 
@@ -177,28 +185,76 @@ def ivory_detail_page_id(row: dict) -> str | None:
     return None
 
 
+def ivory_checked_regular(row: dict) -> int | None:
+    """Regular price at which this visit settled the Eilat question, else None."""
+    extra = row.get("extra")
+    if not isinstance(extra, dict):
+        return None
+    obs = extra.get("eilat_listing_price")
+    if isinstance(obs, dict):
+        regular, price = _price(obs.get("regular_price_ils")), _price(obs.get("price_ils"))
+        return regular if regular and price and plausible(price, regular) else None
+    check = extra.get("ivory_eilat_check")
+    if isinstance(check, dict) and check.get("outcome") == NO_EILAT_PRICE:
+        return _price(check.get("listing_regular_price_ils"))
+    return None
+
+
+def ivory_newest_visits(detail_rows: list[dict], now: datetime) -> dict[str, dict]:
+    """Newest identity-verified visit per catalog ID within DETAIL_MAX_AGE."""
+    return newest_rows(
+        [row for row in detail_rows if row.get("vendor_id") == "ivory"
+         and now - DETAIL_MAX_AGE <= _stamp(row) <= now and ivory_detail_page_id(row)],
+        ivory_detail_page_id)
+
+
+def ivory_recheck_due(catalog_id: str, seen: datetime, now: datetime) -> bool:
+    """Each ID has a fixed night in the cycle, so visits spread out evenly."""
+    night = scrape_night(now)
+    return ((night - scrape_night(seen)).days >= IVORY_RECHECK_NIGHTS
+            or int(catalog_id) % IVORY_RECHECK_NIGHTS == night.toordinal() % IVORY_RECHECK_NIGHTS)
+
+
 def ivory_detail_queue(
     listings: list[dict], detail_rows: list[dict], pending: list[dict], now: datetime,
 ) -> list[dict]:
-    """One visit per current catalog ID per night, with specs collected on the same visit.
+    """Current catalog IDs whose Eilat price needs a page visit tonight.
 
-    A missing field or unverifiable redirect counts as an attempt for this
-    night only. Never let old pending work widen the published listing set.
+    Visit when specs are pending, the item is new, its regular price changed,
+    the last visit settled nothing, or its weekly recheck is due. At most one
+    visit per ID per night, with specs collected on the same visit. Never let
+    old pending work widen the published listing set.
     """
     night = scrape_night(now)
     visited = {ivory_requested_id(row) for row in detail_rows
                if row.get("vendor_id") == "ivory" and (at := _stamp(row)) <= now
                and scrape_night(at) == night}
+    newest = ivory_newest_visits(detail_rows, now)
+    attempts = newest_rows([row for row in detail_rows if row.get("vendor_id") == "ivory" and _stamp(row) <= now],
+                           ivory_requested_id)
+    wanted = {ivory_catalog_id(str(spec.get("url") or "")) for spec in pending}
     current = {}
     for listing in listings:
         catalog_id = ivory_catalog_id(str(listing.get("url") or ""))
         if not catalog_id or not listing.get("vendor_sku"):
             raise ValueError("Ivory listing has no usable catalog ID or SKU")
-        if catalog_id not in visited:
-            current[catalog_id] = {
-                "vendor_sku": listing["vendor_sku"], "url": listing["url"],
-                "listing_regular_price_ils": _price(listing.get("price_ils")),
-            }
+        if catalog_id in visited:
+            continue
+        regular = _price(listing.get("price_ils"))
+        last = newest.get(catalog_id)
+        if (last and catalog_id not in wanted and regular is not None
+                and ivory_checked_regular(last) == regular
+                and not ivory_recheck_due(catalog_id, _stamp(last), now)):
+            continue
+        current[catalog_id] = {
+            "vendor_sku": listing["vendor_sku"], "url": listing["url"],
+            "listing_regular_price_ils": regular,
+        }
+        # catalog.php?id= redirects once Ivory names the page, costing a second
+        # request. Go straight to the named page; it must still prove the ID.
+        # After any later failed or unverified visit, go back to the ID.
+        if last and last is attempts.get(catalog_id) and ivory_product_slug(str(last.get("url") or "")):
+            current[catalog_id]["visit_url"] = last["url"]
 
     entries = []
     for spec in pending:
@@ -273,9 +329,14 @@ def inline_rows(vendor: str, listings: list[dict]) -> dict[str, dict]:
 
 
 def ivory_detail_rows(
-    path: Path, listings: list[dict], now: datetime, *, attempted_ids: set[str] | None = None,
+    path: Path, listings: list[dict], now: datetime, *,
+    attempted_ids: set[str] | None = None, checked_ids: set[str] | None = None,
 ) -> dict[str, dict]:
     """Join recent Eilat prices from ordinary Ivory product pages.
+
+    `attempted_ids` collects the IDs visited this night, whatever the outcome.
+    `checked_ids` collects the IDs settled at the current regular price within
+    the recheck window: an Eilat price, or a page that shows none.
 
     Only join the exact current catalog ID at the same regular price.
     A newer detail response lacking a price doesn't prove Eilat unavailability,
@@ -285,48 +346,44 @@ def ivory_detail_rows(
              and (catalog_id := ivory_catalog_id(str(row.get("url") or "")))}
     if not by_id or not path.exists():
         return {}
-    newest: dict[str, dict] = {}
+    rows = []
     with path.open(encoding="utf-8") as src:
         for line in src:
             try:
                 row = json.loads(line)
             except ValueError:
                 continue
-            if not isinstance(row, dict) or row.get("vendor_id") != "ivory":
+            if not isinstance(row, dict):
                 continue
-            stamp = _stamp(row)
-            if not (now - DETAIL_MAX_AGE <= stamp <= now):
-                continue
-            # Count the requested ID before verifying the destination. Even
-            # a failed request is an attempt, never a price or an absence.
-            if attempted_ids is not None and scrape_night(stamp) == scrape_night(now):
-                extra = row.get("extra")
-                if isinstance(extra, dict) and isinstance(extra.get("ivory_eilat_check"), dict):
-                    requested = ivory_requested_id(row)
-                    if requested and requested in by_id:
-                        attempted_ids.add(requested)
-            catalog_id = ivory_detail_page_id(row)
-            if not catalog_id or catalog_id not in by_id:
-                continue
-            if catalog_id not in newest or stamp >= _stamp(newest[catalog_id]):
-                newest[catalog_id] = row
+            rows.append(row)
+            if (attempted_ids is not None and row.get("vendor_id") == "ivory" and _stamp(row) <= now
+                    and scrape_night(_stamp(row)) == scrape_night(now)
+                    and (requested := ivory_requested_id(row)) in by_id):
+                attempted_ids.add(requested)
     out = {}
-    for catalog_id, detail in newest.items():
-        listing = by_id[catalog_id]
-        extra = detail.get("extra")
-        obs = extra.get("eilat_listing_price") if isinstance(extra, dict) else None
-        if not isinstance(obs, dict):
+    for catalog_id, detail in ivory_newest_visits(rows, now).items():
+        listing = by_id.get(catalog_id)
+        if listing is None:
             continue
         regular = _price(listing.get("price_ils"))
-        price = _price(obs.get("price_ils"))
-        if (regular is None or regular != _price(obs.get("regular_price_ils"))
-                or price is None or not plausible(price, regular)):
+        if regular is None or regular != ivory_checked_regular(detail):
+            continue
+        # The regular listing vouches for the pair each night it repeats the
+        # price; `scraped_at` keeps the day the Eilat price was really seen.
+        seen = scrape_night(_stamp(detail))
+        current = (scrape_night(now) - seen).days <= IVORY_RECHECK_NIGHTS
+        if checked_ids is not None and current:
+            checked_ids.add(catalog_id)
+        obs = detail["extra"].get("eilat_listing_price")
+        if not obs:
             continue
         key = str(listing["listing_key"])
+        confirmed = scrape_night(_stamp(listing)) if listing.get("scraped_at") else seen
         out[key] = {
-            "listing_key": key, "price_ils": price, "in_stock": None,
+            "listing_key": key, "price_ils": _price(obs["price_ils"]), "in_stock": None,
             "scraped_at": detail["scraped_at"], "_eilat_stock_unobserved": True,
-            "_eilat_stale": bool(listing.get("stale")) or scrape_night(_stamp(detail)) != scrape_night(now),
+            "_eilat_snapshot_night": (max(seen, confirmed) if current else seen).isoformat(),
+            "_eilat_stale": bool(listing.get("stale")) or not current,
         }
     return out
 

@@ -214,7 +214,7 @@ if __name__ == "__main__":
                 }
                 assert "eilat_listing_price" not in by_sku["1"], "a page with no price fabricated an observation"
                 assert by_sku["1"]["ivory_eilat_check"] == {
-                    "outcome": "missing_price_field",
+                    "outcome": "no_eilat_price",
                     "requested_catalog_id": "1", "page_catalog_id": "1",
                     "listing_regular_price_ils": 1000,
                 }
