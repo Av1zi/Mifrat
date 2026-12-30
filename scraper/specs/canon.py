@@ -439,6 +439,17 @@ def _canon_socket_token(raw: str) -> str:
     return text
 
 
+def _drop_parentheses(text: str) -> str:
+    """Replace each "(...)" with a space. A plain scan: the regex for this
+    retries from every "(" when none is closed."""
+    out: list[str] = []
+    pos = 0
+    while (start := text.find("(", pos)) >= 0 and (end := text.find(")", start)) >= 0:
+        out += (text[pos:start], " ")
+        pos = end + 1
+    return "".join(out) + text[pos:]
+
+
 def canon_socket(value) -> str:
     """One spelling per socket: 'AMD AM5 (LGA1718)' -> 'AM5', '1851' -> 'LGA1851'.
 
@@ -460,11 +471,11 @@ def canon_socket(value) -> str:
         # "2 x LGA2011" is a dual-socket board, a different slot than LGA2011.
         prefix = f"{count.group(1)} x "
         text = text[count.end():]
-    text = _SOCKET_FILLER_RE.sub(" ", re.sub(r"\([^)]*\)", " ", text))
+    text = _SOCKET_FILLER_RE.sub(" ", _drop_parentheses(text))
     text = re.sub(r"\s+", " ", text).strip()
     # "LGA2011-v3" / "LGA 2011 v3" / "LGA2011V3" are Intel's names for the
     # canonical LGA2011-3 (review 2, 2026-11-12: the v3 was dropped).
-    text = re.sub(r"\b(?:LGA\s?)?2011\s*-?\s*V3\b", "LGA2011-3", text)
+    text = re.sub(r"\b(?:LGA\s?)?2011 ?-? ?V3\b", "LGA2011-3", text)
     text = re.sub(r"\bLGA\s?115\s?X\b", "LGA115X", text)
     text = re.sub(r"\b115\s?X\b", "LGA115X", text)
     if re.search(r"\bLGA115X\b", text):
@@ -488,7 +499,7 @@ def canon_socket_list(value) -> list[str]:
     parts = [str(part) for part in value] if isinstance(value, (list, tuple)) else [str(value)]
     out: list[str] = []
     for part in parts:
-        for piece in re.split(r"\s*[/,;|]\s*|\s{2,}", part):
+        for piece in re.split(r"[/,;|]|\s\s", part):
             piece = piece.strip()
             if not piece:
                 continue
@@ -829,13 +840,13 @@ _CATEGORY_RULES = {
 }
 
 
-_POWER_PLUG_RE = re.compile(r"^\s*(\d{1,2})\s*[x×]\s*(\d{1,2})\s*-?\s*pin\s*$", re.I)
+_POWER_PLUG_RE = re.compile(r"^(\d{1,2}) ?[x×] ?(\d{1,2}) ?-? ?pin$", re.I)
 
 
 def canon_power_plug(value):
     """GPU power plug: '1x 8-pin' / '3 x 8-pin' / '1 x 16-pin' -> '1x8-pin', the
     spelling the direct rows ship, so one plug kind is one filter value."""
-    match = _POWER_PLUG_RE.match(str(value))
+    match = _POWER_PLUG_RE.match(" ".join(str(value).split()))
     if not match:
         return value
     return f"{int(match.group(1))}x{int(match.group(2))}-pin"

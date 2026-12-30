@@ -574,6 +574,15 @@ def check_values_coercion(c: Checks) -> None:
         else:
             c.ok(False, label, "accepted, want InvalidValue")
 
+    # Junk padding from a vendor page stays cheap (CodeQL py/polynomial-redos):
+    # the old patterns needed minutes for these.
+    from scraper.specs.canon import canon_power_plug, canon_socket
+    from scraper.specs.values import strip_unit
+    pad = "\t" * 50_000
+    c.eq(strip_unit(f"a{pad}!"), f"a{pad}!", "padded unit text unchanged")
+    c.eq(canon_power_plug(f"1x8{pad}!"), f"1x8{pad}!", "padded plug text unchanged")
+    c.eq(canon_socket("AM5 " + "(" * 50_000), "AM5", "unclosed parentheses")
+
     # Non-finite / overflow inputs drop as InvalidValue, never OverflowError.
     invalid(lambda: to_int(float("inf")), "to_int(inf) drops")
     invalid(lambda: to_int(float("nan")), "to_int(nan) drops")

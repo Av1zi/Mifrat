@@ -38,7 +38,7 @@ _FALSE = frozenset({"no", "n", "false", "0", "not included", "without", "nein", 
 # Strip a trailing unit token glued to a number ("155mm", "1.4V", "25.6 dB",
 # "6000MT/s", "2.5\""). The number itself comes first.
 _UNIT_TAIL = re.compile(
-    r"(?i)\s*(mm|cm|kg|gb|tb|mb|kb|ghz|mhz|khz|hz|rpm|dba|db|volts?|v|watts?|w|"
+    r"(?i)(mm|cm|kg|gb|tb|mb|kb|ghz|mhz|khz|hz|rpm|dba|db|volts?|v|watts?|w|"
     r"amps?|a|cfm|mmh2o|liters?|litres?|l|inch(es)?|in|ns|ms|mt/s|bps|gb/s|"
     r"dimm|slots?|pins?|ס[\"״]?מ|מ[\"״]?מ)\b\.?$"
 )
@@ -316,6 +316,10 @@ def looks_like_part_number(value) -> bool:
     return bool(_PART_NUMBER_LONG_RE.match(text))
 
 
+# Callers strip each piece and drop empties, so spaces need no matching here.
+_LIST_SPLIT_RE = re.compile(r"[,;|]|\s\s")
+
+
 def _split_list(value) -> list[str]:
     if isinstance(value, (list, tuple)):
         parts: list[str] = []
@@ -328,9 +332,9 @@ def _split_list(value) -> list[str]:
             # into a single cell ("ATX, Micro ATX, Mini ITX"); splitting
             # inside elements makes both spellings converge instead of
             # recording 500 phantom conflicts per run (Sep 2026).
-            parts.extend(re.split(r"\s*[,;|]\s*|\s{2,}", str(v)))
+            parts.extend(_LIST_SPLIT_RE.split(str(v)))
     else:
-        parts = re.split(r"\s*[,;|]\s*|\s{2,}", str(value))
+        parts = _LIST_SPLIT_RE.split(str(value))
     return [p.strip() for p in parts if p and p.strip()]
 
 
@@ -360,7 +364,7 @@ def to_dict_int(value) -> dict[str, int]:
                 continue
     else:
         for part in _split_list(value):
-            match = re.match(r"(?i)^(\d+)\s*x\s*(.+)$", part.strip())
+            match = re.match(r"(?i)^(\d+)\s*x\s*(\S.*)$", part.strip())
             if match:
                 out[match.group(2).strip()] = int(match.group(1))
                 continue
@@ -466,8 +470,8 @@ _UNIT_GROUP_BASE = {
     "frequency_hz": ("frequency", 1.0),
 }
 _UNIT_TOKEN_RE = re.compile(
-    r"^\s*(-?[\d][\d.,]*)\s*(kb|mb|gb|tb|kib|mib|gib|tib|mg|kg|mm|cm|ס[\"״]?מ|מ[\"״]?מ|"
-    r"inch|in|mv|kv|khz|mhz|ghz|hz|v|g|m)\s*\.?\s*$",
+    r"^(-?[\d][\d.,]*)\s*(kb|mb|gb|tb|kib|mib|gib|tib|mg|kg|mm|cm|ס[\"״]?מ|מ[\"״]?מ|"
+    r"inch|in|mv|kv|khz|mhz|ghz|hz|v|g|m)\s*\.?$",
     re.I,
 )
 
@@ -501,7 +505,7 @@ def _scaled_unit_value(value, field: FieldSpec) -> float | None:
     family ("512MB" on a gram field) is a wrong-unit claim: InvalidValue."""
     if not isinstance(value, str):
         return None
-    match = _UNIT_TOKEN_RE.match(value)
+    match = _UNIT_TOKEN_RE.match(value.strip())
     if not match:
         return None
     unit = match.group(2).lower().replace("״", '"')

@@ -356,7 +356,7 @@ with tempfile.TemporaryDirectory() as tmp:
     check("trust: A fails case.color", ("A", "case", "color") in runner._distrusted(), True)
     runner.TRUST.write_text(json.dumps({"model": "L", "prompt_version": runner.PROMPT_VERSION,
                                         "fields": {"memory.color": good}}), encoding="utf-8")
-    check("trust: legacy single-model file", runner.trusted_fields(), {("L", "memory", "color")})
+    check("trust: legacy single-model file", runner.trusted_fields() == {("L", "memory", "color")}, True)
 
 offline = client_module.Extractor(offline=True)
 check("offline miss asks nothing", offline.facts("aio", ["pump_rpm"], "not cached " * 20), None)

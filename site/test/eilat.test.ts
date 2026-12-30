@@ -129,23 +129,17 @@ describe("Eilat mode", () => {
 });
 
 describe("the small second price line", () => {
-  const text = (h: { value: string }): string =>
-    h.value
-      .replace(/<[^>]+>/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-
   it("regular mode shows the Eilat price", () => {
-    expect(text(altPriceLine(1180, 1000, false, "main", "ILS", "he"))).toContain("באילת");
-    expect(text(altPriceLine(1180, 1000, false, "main", "ILS", "he"))).toContain("1,000");
+    expect(altPriceLine(1180, 1000, false, "main", "ILS", "he").value).toContain("באילת");
+    expect(altPriceLine(1180, 1000, false, "main", "ILS", "he").value).toContain("1,000");
   });
 
   it("an Eilat-only part says so", () => {
-    expect(text(altPriceLine(null, 900, true, "main", "ILS", "he"))).toContain("באילת בלבד");
+    expect(altPriceLine(null, 900, true, "main", "ILS", "he").value).toContain("באילת בלבד");
   });
 
   it("Eilat mode shows the regular price", () => {
-    const line = text(altPriceLine(1180, 1000, false, "eilat", "ILS", "en"));
+    const line = altPriceLine(1180, 1000, false, "eilat", "ILS", "en").value;
     expect(line).toContain("Regular");
     expect(line).toContain("1,180");
   });
@@ -156,7 +150,7 @@ describe("the small second price line", () => {
   });
 
   it("not sold in Eilat keeps the regular price, muted", () => {
-    const line = text(notInEilatLine(1180, "ILS", "en"));
+    const line = notInEilatLine(1180, "ILS", "en").value;
     expect(line).toContain("Not sold in Eilat");
     expect(line).toContain("1,180");
   });
