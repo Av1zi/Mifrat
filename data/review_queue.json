@@ -9762,6 +9762,42 @@
   },
   {
     "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:cx700-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:171583",
+        "vendor": "1pc",
+        "vendor_sku": "CX700ARGB-W",
+        "title": "מארז מחשב Antec CX700 ARGB White",
+        "price": 417
+      },
+      {
+        "listing_key": "ivory:180962",
+        "vendor": "ivory",
+        "vendor_sku": "CX700-ARGB-WHITE",
+        "title": "מארז מחשב Antec CX700 ARGB בצבע לבן",
+        "price": 345
+      },
+      {
+        "listing_key": "tms:CX700ARGB-W",
+        "vendor": "tms",
+        "vendor_sku": "CX700ARGB-W",
+        "title": "מארז מחשב Antec CX700 ARGB White",
+        "price": 315
+      }
+    ],
+    "model_code": "argb-cx700",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
+  },
+  {
+    "kind": "split_candidate",
     "category": "storage",
     "product_id": "model:storage:0-4-nv3-500gb-pcie4-m22280",
     "vendor": "",
@@ -12720,84 +12756,6 @@
       "state": "auto_resolved",
       "rule": "distinct_products",
       "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:cx700-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171584",
-        "vendor": "1pc",
-        "vendor_sku": "CX700ARGB",
-        "title": "מארז מחשב Antec CX700 ARGB",
-        "price": 327
-      },
-      {
-        "listing_key": "ivory:180959",
-        "vendor": "ivory",
-        "vendor_sku": "CX700-ARGB-BLACK",
-        "title": "מארז מחשב Antec CX700 ARGB בצבע שחור",
-        "price": 345
-      },
-      {
-        "listing_key": "tms:CX700ARGB",
-        "vendor": "tms",
-        "vendor_sku": "CX700ARGB",
-        "title": "מארז מחשב Antec CX700 ARGB",
-        "price": 311
-      }
-    ],
-    "model_code": "argb-cx700",
-    "manufacturer_pn": [
-      "CX700ARGB"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:cx700-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:171583",
-        "vendor": "1pc",
-        "vendor_sku": "CX700ARGB-W",
-        "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 417
-      },
-      {
-        "listing_key": "ivory:180962",
-        "vendor": "ivory",
-        "vendor_sku": "CX700-ARGB-WHITE",
-        "title": "מארז מחשב Antec CX700 ARGB בצבע לבן",
-        "price": 345
-      },
-      {
-        "listing_key": "tms:CX700ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "CX700ARGB-W",
-        "title": "מארז מחשב Antec CX700 ARGB White",
-        "price": 315
-      }
-    ],
-    "model_code": "argb-cx700",
-    "manufacturer_pn": [
-      "CX700ARGBW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
     }
   },
   {
