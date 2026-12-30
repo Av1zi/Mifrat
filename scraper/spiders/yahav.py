@@ -117,7 +117,7 @@ _CHALLENGE_TIMEOUT_MS = 20000
 _MAX_CHALLENGE_RETRIES = 3
 
 
-def _wait_for_challenge(page):
+async def _wait_for_challenge(page):
     """Wait for Cloudflare's JS challenge to resolve on this page.
 
     page.goto() returns the initial 403 challenge page before the challenge
@@ -125,9 +125,14 @@ def _wait_for_challenge(page):
     product page. Waiting for the real breadcrumb gives the challenge time to
     solve. The timeout is swallowed so parse_product can judge the stale
     response (resolved challenge carries the real body under a stale 403).
+
+    Must be a coroutine: the scrapy-playwright handler awaits page methods via
+    _maybe_await (handler.py _apply_page_methods), so an async def is awaited
+    and the wait actually blocks until the challenge resolves or times out. A
+    sync function returning the coroutine would leave it unawaited (no-op).
     """
     try:
-        page.wait_for_selector("ol.breadcrumb", timeout=_CHALLENGE_TIMEOUT_MS)
+        await page.wait_for_selector("ol.breadcrumb", timeout=_CHALLENGE_TIMEOUT_MS)
     except Exception:
         pass
 
@@ -255,7 +260,13 @@ class YahavSpider(scrapy.Spider):
         "DOWNLOAD_DELAY": 0.75,
     }
     allowed_domains = ["yahavpc.co.il"]
-    handle_httpstatus_list = [404, 410]
+    # 403 must reach parse_product, not the errback: a Playwright product
+    # request can carry a stale 403 challenge status (the handler captures it
+    # at page.goto() time) even after the challenge JS solved and reloaded the
+    # page. parse_product judges the stale response (resolved challenge carries
+    # the real body under a stale 403) and retries against the shared context.
+    # Same shape as tms.py / plonter.py / ksp.py, which list the block codes.
+    handle_httpstatus_list = [403, 404, 410]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
