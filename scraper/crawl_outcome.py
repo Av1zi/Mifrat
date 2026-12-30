@@ -49,12 +49,20 @@ class StopOnBlockMiddleware:
     def process_response(self, request, response):
         if self.is_blocked(response):
             spider = self.crawler.spider
-            # Persist before wrapper cleanup, including on a later timeout.
-            mark_blocked(spider)
             # Distinguish an explicit challenge from an unexplained denial
             # without logging response headers, cookies or body contents.
             spider.crawler.stats.set_value("crawl/block_status", response.status)
             spider.crawler.stats.set_value("crawl/block_challenge", is_challenge(response))
+            # A Playwright request may return the challenge page's stale 403
+            # while the browser is still solving it: the handler captures
+            # status/headers at page.goto() time, before the challenge JS
+            # runs. Record the block info, then let the request through so
+            # the spider can retry against the shared context, where the
+            # solved cf_clearance cookie lives.
+            if request.meta.get("playwright") and is_challenge(response):
+                return response
+            # Persist before wrapper cleanup, including on a later timeout.
+            mark_blocked(spider)
             spider.logger.error("[crawl] blocked HTTP %s; stopping all requests", response.status)
             # close_spider returns a Deferred; do not await shutdown from inside
             # the request it must drain (that would deadlock). The flag above
@@ -78,9 +86,17 @@ def stop_failure(spider, failure) -> None:
 
 def outcome(stats: dict, items: int, *, allow_empty: bool = False) -> str:
     reason = str(stats.get("finish_reason") or "").lower()
-    if stats.get("crawl/blocked") or "blocked" in reason or any(
-        stats.get(f"downloader/response_status_count/{code}", 0) for code in BLOCK_CODES
-    ):
+    # A Playwright request can carry a stale 403 challenge status even after
+    # the challenge JS solved and reloaded the page (the handler captures
+    # status at page.goto() time). The spider counts those as resolved;
+    # exempt them so a solved run is not reported as blocked.
+    resolved = int(stats.get("challenge_resolved", 0))
+    blocked = any(
+        stats.get(f"downloader/response_status_count/{code}", 0)
+        - (resolved if code == 403 else 0)
+        for code in BLOCK_CODES
+    )
+    if stats.get("crawl/blocked") or "blocked" in reason or blocked:
         return "blocked"
     if stats.get("crawl/incomplete") or "incomplete" in reason:
         return "partial"

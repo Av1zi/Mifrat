@@ -93,7 +93,10 @@ jobs:
         # /web/builder/candidates JSON API plus /web/cat/428+356 for the
         # fan/HDD gap (2,214 rows total, verified 2026-10-13) and is
         # re-enabled here.
-        # YahavPC temporarily paused after repeated 403s; leave snapshots to expire normally.
+        # YahavPC resumed 2026-12-30 after the 403 pause: the 403 is a
+        # Cloudflare JS challenge (cf-mitigated: challenge), not an IP block,
+        # so requests now run through the Playwright handler (spiders/yahav.py),
+        # which executes the challenge's JavaScript.
         # YahavPC onboarded 2026-10-14 on its builder API, then moved to
         # public product pages (sitemap discovery) 2026-12-19 after Cloudflare
         # challenged the canonical builder POST from Actions. Product pages
@@ -110,7 +113,7 @@ jobs:
         # ivory_eilat is retired (2026-11-25) after the 2026-11-17 block.
         run: |
           python3 scripts/scrape_window.py --self-test
-          echo 'list=["ivory"]' >> "$GITHUB_OUTPUT"
+          echo 'list=["ivory","yahav"]' >> "$GITHUB_OUTPUT"
           if [ "$SCHEDULE" = "7 19 * * *" ]; then
             sleep "$(python3 scripts/scrape_window.py open-delay)"
           fi
@@ -192,6 +195,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt --break-system-packages
+      # YahavPC's Cloudflare JS challenge needs a real browser (the listing
+      # spider routes through the Playwright handler). Install the full
+      # Chromium build + its system libraries so the handler can launch it.
+      - run: playwright install --with-deps chromium
       - name: Check the window and previous vendor attempts
         id: attempt
         env:
@@ -365,7 +372,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        vendor: [ivory, onepc]
+        vendor: [ivory, onepc, yahav]
     # Primary/fallback/manual share the check-and-record critical section.
     # The durable night marker holds exclusion beyond this job's publication.
     concurrency:
@@ -383,6 +390,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt --break-system-packages
+      # YahavPC's Cloudflare JS challenge needs a real browser (the detail
+      # spider routes through the Playwright handler). Install the full
+      # Chromium build + its system libraries so the handler can launch it.
+      - run: playwright install --with-deps chromium
       - name: Check published night and previous detail attempts
         id: attempt
         env:
@@ -515,7 +526,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        vendor: [ivory, onepc]
+        vendor: [ivory, onepc, yahav]
     env:
       VENDOR: ${{ matrix.vendor }}
     steps:

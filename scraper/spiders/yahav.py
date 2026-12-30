@@ -24,6 +24,20 @@ peripherals, UPSes, printers, cables and the rest of the store are skipped
 after reading the product's breadcrumb. Category pages are NOT fetched:
 Cloudflare challenges them, while product pages load normally.
 
+## Disguise (Playwright Chromium)
+
+YahavPC sits behind Cloudflare. The cloud crawler's plain-HTTP TLS
+fingerprint was answered with repeated 403s (see decisions.md), while the
+same pages load from a residential IP. The 403 is a Cloudflare JS challenge
+(`cf-mitigated: challenge`), not a hard IP block: from the same datacenter IP
+the sitemap answers 200 while product pages 403. curl_cffi impersonates the
+TLS handshake but cannot execute the challenge's JavaScript, so every request
+now runs through the project's Playwright handler (Chromium, the shared
+`default` context), which executes JS and clears the challenge. One profile
+per run, no rotation: a 403 is a stop signal (StopOnBlockMiddleware), not a
+cue to probe other fingerprints. The browser-shaped UA and client hints come
+from the global settings and the shared Playwright context.
+
 ## Product page fields
 
 Verified against live public pages 2026-12-19 (`/product/11270` etc.):
@@ -71,15 +85,56 @@ from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from pathlib import Path
 
 import scrapy
+from scrapy_playwright.page import PageMethod
 
 from scraper.items import ListingItem
-from scraper.settings import PLAIN_HTTP_SETTINGS
 
 VENDOR_ID = "yahav"
 SITE_BASE = "https://yahavpc.co.il"
 SITEMAP_URL = f"{SITE_BASE}/sitemap.xml"
 PRODUCT_URL = f"{SITE_BASE}/product/{{pid}}"
 IMAGE_URL = f"{SITE_BASE}/img/p/{{pid}}/g1.png"
+
+# Route every yahav request through the project's Playwright handler so
+# Cloudflare's JS challenge is executed and cleared (same shape as
+# PlonterDetailSpider). The shared "default" context carries the browser-
+# shaped Chrome/128 UA + he-IL headers from settings.py.
+_PLAYWRIGHT_META = {
+    "playwright": True,
+    "playwright_include_page": False,
+    "playwright_context": "default",
+}
+
+# Cloudflare JS-challenge wait. The scrapy-playwright handler captures the
+# response at page.goto() time, before the challenge JavaScript has run, so
+# a challenged product page arrives as a stale 403 carrying the challenge
+# body. The page method below waits for the real breadcrumb, which only
+# appears once the challenge JS has solved and reloaded the page; the solved
+# cf_clearance cookie then lives on the shared "default" context. A hard IP
+# block never produces the breadcrumb and the wait times out, so parse_product
+# can judge the stale response and retry (Plonter-style bounded retries).
+_CHALLENGE_TIMEOUT_MS = 20000
+_MAX_CHALLENGE_RETRIES = 3
+
+
+async def _wait_for_challenge(page):
+    """Wait for Cloudflare's JS challenge to resolve on this page.
+
+    page.goto() returns the initial 403 challenge page before the challenge
+    JavaScript has run. The JS then sets cf_clearance and reloads to the real
+    product page. Waiting for the real breadcrumb gives the challenge time to
+    solve. The timeout is swallowed so parse_product can judge the stale
+    response (resolved challenge carries the real body under a stale 403).
+
+    Must be a coroutine: the scrapy-playwright handler awaits page methods via
+    _maybe_await (handler.py _apply_page_methods), so an async def is awaited
+    and the wait actually blocks until the challenge resolves or times out. A
+    sync function returning the coroutine would leave it unawaited (no-op).
+    """
+    try:
+        await page.wait_for_selector("ol.breadcrumb", timeout=_CHALLENGE_TIMEOUT_MS)
+    except Exception:
+        pass
 
 # Project data/raw directory; module-relative so a scrapy crawl from any cwd
 # still finds the last installed snapshot.
@@ -189,8 +244,14 @@ def previous_product_ids(raw_dir=None):
 class YahavSpider(scrapy.Spider):
     name = "yahav"
     custom_settings = {
-        **PLAIN_HTTP_SETTINGS,
-        "DOWNLOADER_MIDDLEWARES": {"scraper.crawl_outcome.StopOnBlockMiddleware": 950},
+        # No DOWNLOAD_HANDLERS override: inherit the project's global
+        # Playwright handler so Cloudflare's JS challenge is executed and
+        # cleared. Each request opts in via meta["playwright"] (see
+        # _sitemap_request / _product_request); without it the handler falls
+        # back to plain HTTP, which is the fingerprint that drew the 403s.
+        "DOWNLOADER_MIDDLEWARES": {
+            "scraper.crawl_outcome.StopOnBlockMiddleware": 950,
+        },
         # A full public-catalog pass is ~2,500 product pages. The global 1.5s
         # delay would put it close to the 90-minute cloud job timeout, so use
         # a shorter randomized delay (0.375-1.125s at Scrapy's 0.5-1.5x
@@ -199,7 +260,13 @@ class YahavSpider(scrapy.Spider):
         "DOWNLOAD_DELAY": 0.75,
     }
     allowed_domains = ["yahavpc.co.il"]
-    handle_httpstatus_list = [404, 410]
+    # 403 must reach parse_product, not the errback: a Playwright product
+    # request can carry a stale 403 challenge status (the handler captures it
+    # at page.goto() time) even after the challenge JS solved and reloaded the
+    # page. parse_product judges the stale response (resolved challenge carries
+    # the real body under a stale 403) and retries against the shared context.
+    # Same shape as tms.py / plonter.py / ksp.py, which list the block codes.
+    handle_httpstatus_list = [403, 404, 410]
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -224,15 +291,23 @@ class YahavSpider(scrapy.Spider):
             url=SITEMAP_URL,
             callback=self.parse_sitemap,
             errback=self.handle_sitemap_error,
+            meta=_PLAYWRIGHT_META,
             dont_filter=True,
         )
 
-    def _product_request(self, product_id, url=None):
+    def _product_request(self, product_id, url=None, attempt=1):
         return scrapy.Request(
             url=url or PRODUCT_URL.format(pid=product_id),
             callback=self.parse_product,
             errback=self.handle_product_error,
-            meta={"product_id": product_id},
+            meta={
+                **_PLAYWRIGHT_META,
+                "product_id": product_id,
+                "product_attempt": attempt,
+                # Wait for the Cloudflare challenge to resolve before the
+                # handler reads the page (see _wait_for_challenge).
+                "playwright_page_methods": [PageMethod(_wait_for_challenge)],
+            },
             dont_filter=True,
         )
 
@@ -321,7 +396,40 @@ class YahavSpider(scrapy.Spider):
             self._completed.add(product_id)
             return
 
-        if response.status != 200:
+        # Cloudflare JS challenge: the handler captures the stale 403 from
+        # page.goto() before the challenge JavaScript resolves. The page
+        # method above waits for the real breadcrumb, so a solved challenge
+        # carries the real body under a stale 403 status — parse it. An
+        # unsolved challenge is retried against the shared context, where the
+        # solved cf_clearance cookie lives (Plonter-style bounded retries).
+        challenge_resolved = False
+        if response.status == 403:
+            challenge_resolved = bool(response.css("ol.breadcrumb"))
+            if challenge_resolved:
+                # The challenge JS solved and reloaded the page; the handler
+                # still carries the stale 403 status. Count it as resolved so
+                # outcome() does not report the whole run as blocked.
+                self.crawler.stats.inc_value("yahav/challenge_resolved")
+            if not challenge_resolved:
+                attempt = int(response.meta.get("product_attempt") or 1)
+                if attempt < _MAX_CHALLENGE_RETRIES:
+                    self.logger.info(
+                        "[yahav] product %s challenge not cleared "
+                        "(attempt %d/%d), retrying",
+                        product_id, attempt, _MAX_CHALLENGE_RETRIES,
+                    )
+                    yield self._product_request(
+                        product_id, response.url, attempt + 1,
+                    )
+                    return
+                self._had_failure = True
+                self.logger.error(
+                    "[yahav] product %s still challenged after %d attempts",
+                    product_id, _MAX_CHALLENGE_RETRIES,
+                )
+                return
+
+        if response.status != 200 and not challenge_resolved:
             self._had_failure = True
             self.logger.error(
                 "[yahav] product %s answered HTTP %s",

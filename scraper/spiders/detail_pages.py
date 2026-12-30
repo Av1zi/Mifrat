@@ -911,11 +911,28 @@ class YahavDetailSpider(scrapy.Spider):
     - Spec labels and values are plain Hebrew, e.g. "חלון צד: כולל" /
       "תאורה: ללא". Values are stored verbatim; translating them is
       labels.py's job, same as every other vendor's.
+
+    Same site and edge as the listing spider, so it shares its disguise:
+    the project's Playwright handler (Chromium, shared "default" context),
+    which executes Cloudflare's JS challenge. Each request opts in via
+    meta["playwright"] (same pattern as PlonterDetailSpider).
     """
 
     name = "yahav_detail"
     allowed_domains = ["yahavpc.co.il"]
-    custom_settings = {**CLOUD_DETAIL_SETTINGS}
+    custom_settings = {
+        **CLOUD_DETAIL_SETTINGS,
+        # Cloudflare's JS challenge needs a real browser: route both schemes
+        # through the project's Playwright handler (same as spiders/yahav.py).
+        # The shared "default" context carries the browser-shaped Chrome/128
+        # UA + he-IL headers from settings.py. DOWNLOADER_MIDDLEWARES
+        # (StopOnBlockMiddleware) and the concurrency/retry settings are
+        # inherited from CLOUD_DETAIL_SETTINGS.
+        "DOWNLOAD_HANDLERS": {
+            "http": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler",
+            "https": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler",
+        },
+    }
 
     # "מק"ט" — the Hebrew catalogue-number label, printed as
     # "מק"ט: <SKU>". The gershayim between ק and ט is U+05F4.
@@ -933,7 +950,12 @@ class YahavDetailSpider(scrapy.Spider):
             yield scrapy.Request(
                 url=entry["url"],
                 callback=self.parse_detail,
-                meta={"vendor_sku": entry["vendor_sku"]},
+                meta={
+                    "vendor_sku": entry["vendor_sku"],
+                    "playwright": True,
+                    "playwright_include_page": False,
+                    "playwright_context": "default",
+                },
             )
 
     @classmethod

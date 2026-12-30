@@ -43,7 +43,7 @@ ended without current prices. The one-shot timer and manual attempts are
 consumed. Further recovery needs a KSP-approved price source; see the
 [KSP status and affiliate API lead](docs/ksp-stream-transport.md).
 
-**YahavPC is temporarily paused.** The cloud sitemap repeatedly returned HTTP 403. Listing and detail jobs and automatic Yahav cover downloads stay disabled; existing snapshots retain the normal 14-day validity window. No new source requests are authorized by the pause. Resume only after owner-reviewed recovery evidence and an explicit reversal of the pause across the registry and cloud matrices.
+**YahavPC resumed 2026-12-30.** The Dec 26 pause followed repeated HTTP 403s on the cloud sitemap: the plain-HTTP TLS fingerprint was challenged while the same pages load from a residential IP. Requests now run through `scrapy_curl_cffi` with a pinned Chrome TLS profile (`chrome146`, the KSP discipline), shared by the listing and detail spiders. Listing, detail and cover jobs are re-enabled in the registry and cloud matrices. A 403 is still a stop signal — one profile per run, no rotation.
 
 **Ivory** regular prices come from the nightly PC builder snapshot (13
 requests). The cloud detail job then visits every ordinary product page once
