@@ -5,7 +5,9 @@
 
 import type { OpsChanges, OpsChecks, OpsStatus } from "../ops/types";
 import { CHECKS_SCHEMA, OPS_SCHEMA } from "../ops/types";
+import { HIDDEN_CATEGORY } from "../i18n";
 import type { VisitorStats } from "../popular";
+import type { Product } from "../types";
 
 export interface RunRow {
   vendor: string;
@@ -50,6 +52,16 @@ export async function loadChecks(): Promise<OpsChecks | null> {
   try {
     const checks = await getJson<OpsChecks>("/admin/data/checks.json");
     return checks.schema === CHECKS_SCHEMA && Array.isArray(checks.checks) ? checks : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Products in the review bucket the public site hides; null when unavailable. */
+export async function loadHidden(): Promise<Product[] | null> {
+  try {
+    const products = await getJson<Product[]>(`/data/site/${HIDDEN_CATEGORY}.json`);
+    return Array.isArray(products) ? products : null;
   } catch {
     return null;
   }

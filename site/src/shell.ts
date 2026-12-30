@@ -38,7 +38,7 @@ const MEGA_TILES: Array<{ id: string; cats: string[] }> = [
 ];
 
 /** Smaller categories, listed beside the tiles. */
-const MEGA_SIDE = ["case_fan", "accessories", "other"];
+const MEGA_SIDE = ["case_fan", "accessories"];
 
 interface ShellState {
   lang: Lang;

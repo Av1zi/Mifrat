@@ -1,3 +1,4 @@
+import { HIDDEN_CATEGORY } from "./i18n";
 import { SPEC_FIELDS } from "./specSchema.generated";
 import type {
   IndexRow,
@@ -66,7 +67,11 @@ const historyPromises = new Map<string, Promise<PriceHistoryFile | null>>();
 
 export function loadMeta(): Promise<SiteMeta> {
   if (!metaPromise) {
-    const promise = fetchJson<SiteMeta>(`${DATA_BASE}/meta.json`);
+    const promise = fetchJson<SiteMeta>(`${DATA_BASE}/meta.json`).then((meta) =>
+      meta.categories
+        ? { ...meta, categories: meta.categories.filter((c) => c.id !== HIDDEN_CATEGORY) }
+        : meta
+    );
     metaPromise = promise;
     // Evict on failure (same pattern as loadIndex): one transient error must
     // not reject this loader for the rest of the session.
@@ -139,7 +144,9 @@ export function loadSpecReport(): Promise<SpecReport | null> {
  */
 export function loadIndex(): Promise<IndexRow[]> {
   if (!indexPromise) {
-    const promise = fetchJson<IndexRow[]>(`${DATA_BASE}/index.json`);
+    const promise = fetchJson<IndexRow[]>(`${DATA_BASE}/index.json`).then((rows) =>
+      rows.filter((row) => row[1] !== HIDDEN_CATEGORY)
+    );
     indexPromise = promise;
 
     // Same evict-on-failure as loadCategory: a transient failure must

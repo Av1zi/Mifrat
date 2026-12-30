@@ -9,7 +9,7 @@ import "@fontsource/ibm-plex-sans-hebrew/600.css";
 import "@fontsource/jetbrains-mono/400.css";
 import { applyStoredTheme, setTheme } from "../state";
 import { html, mount, type Html } from "../ui/html";
-import { loadAlerts, loadChanges, loadChecks, loadRuns, loadStatus, loadVisitors } from "./data";
+import { loadAlerts, loadChanges, loadChecks, loadHidden, loadRuns, loadStatus, loadVisitors } from "./data";
 import { ago } from "./format";
 import { renderQa } from "../views/qa";
 import {
@@ -338,16 +338,17 @@ async function load(): Promise<void> {
   // Keep showing the current data while the new one loads.
   render();
   try {
-    const [status, changes, checks, runs, alerts, visitors] = await Promise.all([
+    const [status, changes, checks, runs, alerts, visitors, hidden] = await Promise.all([
       loadStatus(),
       loadChanges().catch(() => null),
       loadChecks(),
       loadRuns(),
       loadAlerts(),
       loadVisitors(),
+      loadHidden(),
     ]);
     if (version !== loadVersion) return;
-    data = { status, changes, checks, runs, alerts, visitors };
+    data = { status, changes, checks, runs, alerts, visitors, hidden };
   } catch (err) {
     if (version !== loadVersion) return;
     const message = err instanceof Error ? err.message : String(err);

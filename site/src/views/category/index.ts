@@ -1,6 +1,6 @@
 import { loadCategory } from "../../api";
 import { BUILD_SLOTS, isProductCompatibleWithBuild, slotForCategory } from "../../build";
-import { categoryLabel, categoryMetaDesc, t } from "../../i18n";
+import { categoryLabel, categoryMetaDesc, HIDDEN_CATEGORY, t } from "../../i18n";
 import { pageHero } from "../../ui/pageHero";
 import { icon } from "../../icons";
 import {
@@ -49,6 +49,11 @@ export async function renderCategory(
   category: string,
   params: CategoryParams
 ): Promise<void> {
+  // Old links to the hidden review bucket land on the category list.
+  if (category === HIDDEN_CATEGORY) {
+    location.replace(categoriesHash());
+    return;
+  }
   mount(container, loadingState(lang));
 
   let all: Product[];

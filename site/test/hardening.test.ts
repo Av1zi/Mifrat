@@ -610,6 +610,26 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     await expect(api.loadQa()).resolves.toEqual({ cases: [{ kind: "spec_conflict" }] });
   });
 
+  it("keeps the review bucket out of public categories and search", async () => {
+    install({
+      files: {
+        "/data/site/meta.json": {
+          categories: [
+            { id: "cpu", count: 1 },
+            { id: "other", count: 2 },
+          ],
+        },
+        "/data/site/index.json": [
+          ["cpu:a", "cpu", 100, "AMD", "Ryzen"],
+          ["other:b", "other", null, "Supermicro", "Barebone"],
+        ],
+      },
+    });
+    const api = await import("../src/api");
+    expect((await api.loadMeta()).categories.map((c) => c.id)).toEqual(["cpu"]);
+    expect((await api.loadIndex()).map((row) => row[0])).toEqual(["cpu:a"]);
+  });
+
   it("loadSpecReport retries after an absent first fetch", async () => {
     const files: Record<string, unknown> = {};
     install({ files });
