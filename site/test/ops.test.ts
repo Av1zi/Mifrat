@@ -404,10 +404,18 @@ describe("findings", () => {
     const ivory = {
       state: "partial",
       last_seen: "2026-11-12",
-      measurements: { listing_count: 654, checked_count: 650, priced_count: 640, fresh_price_count: 640, detail_matches: 640 },
+      measurements: {
+        listing_count: 654,
+        checked_count: 650,
+        priced_count: 640,
+        fresh_price_count: 640,
+        detail_matches: 640,
+      },
     };
     const find = () =>
-      evaluate(status({}, { catalog: catalog({ eilat: { ivory } }) }), TEN_AM).find((f) => f.key === "eilat:ivory");
+      evaluate(status({}, { catalog: catalog({ eilat: { ivory } }) }), TEN_AM).find(
+        (f) => f.key === "eilat:ivory"
+      );
     expect(find()?.detail).toContain("650/654");
     expect(find()?.detail).toContain("640 have one");
     ivory.state = "fresh";
