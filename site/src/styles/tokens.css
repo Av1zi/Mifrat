@@ -37,6 +37,8 @@
   --warn-soft: #fcf0d8;
   --err: #b42318;
   --err-soft: #fdecec;
+  --err-line: #f0b4ae;
+  --on-err: #ffffff;
 
   /* Ink: the header, page heroes and footer stay dark in both themes. */
   --ink-900: #0b1322;
@@ -54,35 +56,25 @@
   --ink-accent: #5b8cff;
   --ink-live: #34c27a;
 
-  /* Home hero wash and its decoration. */
-  --hero-bg: #e4e8ef;
-  --hero-line: #cbd3e0;
-  --hero-deco: #2457d6;
+  /* Home hero. */
+  --hero-bg: #ffffff;
 
   /* Vendor identity: dots, monograms, chart series, split bars.
-     One hue family per store, none of them the brand cobalt, so a dot never
-     reads as "a link" and no two stores share a hue (TMS and KSP were both
-     blue). Pairs stay apart under deuteranopia/protanopia too: yahav and
-     ksp differ mostly in lightness, which those viewers still see. */
-  --v-tms: #be185d;
-  --v-onepc: #c2410c;
-  --v-ivory: #0f766e;
-  --v-yahav: #6b21a8;
-  --v-ksp: #0369a1;
+     Each is the main colour of the store's own logo, darkened where needed
+     to stay 3:1 on white. The store name is always beside the colour. */
+  --v-tms: #ee6300;
+  --v-onepc: #e01b22;
+  --v-ivory: #2a3682;
+  --v-yahav: #2b93c0;
+  --v-ksp: #c08000;
   --v-plonter: #4d7c0f;
   --v-other: #64748b;
-  --v-tms-soft: #faedf2;
-  --v-onepc-soft: #faf0ec;
-  --v-ivory-soft: #ecf4f3;
-  --v-yahav-soft: #f3edf8;
-  --v-ksp-soft: #ebf3f7;
-  --v-plonter-soft: #f1f5ec;
-  --v-other-soft: #eef1f5;
 
   /* Product photos are shot on white; keep their frame white in both themes. */
   --thumb-bg: #ffffff;
   --scrim: rgb(11 19 34 / 0.45);
   --focus: var(--brand);
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2371809b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   --focus-ring: #9db8ff;
 
   /* Price-history series without a vendor colour. */
@@ -135,13 +127,15 @@
   --radius-pill: 999px;
   --shadow-sm: 0 1px 2px rgb(14 22 38 / 0.06);
   --shadow: 0 1px 2px rgb(14 22 38 / 0.05), 0 6px 20px rgb(14 22 38 / 0.06);
-  --shadow-lift: 0 10px 24px rgb(36 87 214 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(14 22 38 / 0.05), 0 8px 20px rgb(14 22 38 / 0.08);
   --shadow-pop: 0 22px 48px rgb(11 19 34 / 0.22);
   --ring: 0 0 0 3px color-mix(in srgb, var(--focus) 24%, transparent);
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   /* ---- layout ---- */
-  --container: 1720px;
+  /* Pages use the window: side space stays near the gutter up to 2560px and
+     grows slowly on ultrawide screens. */
+  --container: max(2400px, 84vw);
   --container-narrow: 820px;
   --gutter: 1rem;
   --hdr-top-h: auto;
@@ -201,6 +195,8 @@
   --warn-soft: #33260f;
   --err: #f58f8a;
   --err-soft: #3b1b1a;
+  --err-line: #7a3633;
+  --on-err: #2a0a08;
 
   --ink-900: #060b15;
   --ink-800: #0b1322;
@@ -208,23 +204,14 @@
   --ink-600: #131d33;
 
   --hero-bg: #0e1729;
-  --hero-line: #1c2840;
-  --hero-deco: #6e95ff;
 
-  --v-tms: #f9a8d4;
-  --v-onepc: #fb923c;
-  --v-ivory: #14b8a6;
-  --v-yahav: #a78bfa;
-  --v-ksp: #7dd3fc;
+  --v-tms: #ff8533;
+  --v-onepc: #ff5a5f;
+  --v-ivory: #a5adff;
+  --v-yahav: #5ac2e3;
+  --v-ksp: #ffc21a;
   --v-plonter: #a3e635;
   --v-other: #94a3b8;
-  --v-tms-soft: #363146;
-  --v-onepc-soft: #362d2e;
-  --v-ivory-soft: #11333f;
-  --v-yahav-soft: #292c4c;
-  --v-ksp-soft: #22384c;
-  --v-plonter-soft: #283b2d;
-  --v-other-soft: #1b2741;
 
   --scrim: rgb(0 0 0 / 0.6);
   --focus-ring: #6e95ff;

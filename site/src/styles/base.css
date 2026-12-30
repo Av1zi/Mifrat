@@ -10,7 +10,16 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  font-size: 100%;
   scroll-padding-top: calc(var(--sticky-top) + var(--sp-6));
+}
+
+/* Large monitors: scale the whole interface (everything is in rem) a little,
+   so a 1440p or 4K window is not a laptop layout with small text. */
+@media (min-width: 2200px) {
+  html {
+    font-size: 112.5%;
+  }
 }
 
 body {

@@ -1,8 +1,8 @@
-import { slotForCategory } from "../../build";
+import { isProductCompatibleWithBuild, slotForCategory } from "../../build";
 import { attributeLabel, showingText, t, vendorLabel, vendorsCount } from "../../i18n";
 import { icon } from "../../icons";
 import { bestRegionOffer, eilatMissingPriceLabel, eilatPrice, eilatStock, isEilatOnly, regionMinPrice, regionOffers, sortOffers } from "../../offers";
-import { addToBuild, categoriesHash, getRegion, getStoredBuild, navigate, productHash, setStoredBuild, type ListView } from "../../state";
+import { addToBuild, categoriesHash, getRegion, getStoredBuild, productHash, setStoredBuild, type ListView } from "../../state";
 import { clearAllFilters } from "./filters";
 import type { Product, Region, SortKey } from "../../types";
 import { displayName, safeUrl } from "../../utils";
@@ -45,19 +45,23 @@ function storesMarkup(ctx: CategoryCtx, p: Product, popover = true): Html {
   </details>`;
 }
 
+/** "+ Add" for a list row; red with a tooltip when the part conflicts with the current build. */
 function actionMarkup(ctx: CategoryCtx, p: Product): Html {
   const { lang } = ctx;
-  if (ctx.pickSlot) {
-    return button({ label: t(lang, "addToBuild"), variant: "primary", size: "sm", data: { pickadd: p.id } });
-  }
-  if (!slotForCategory(p.category)) return html``;
+  const slotId = ctx.pickSlot?.id ?? slotForCategory(p.category)?.id;
+  if (!slotId) return html``;
+  // With the compatibility filter on, conflicting parts are not listed at all.
+  const conflict = !ctx.compatOn && ctx.build.items.length > 0 &&
+    !isProductCompatibleWithBuild(p, slotId, ctx.build.first, ctx.build.items);
+  const label = t(lang, "quickAdd");
+  const warning = t(lang, "addConflict");
   return button({
-    label: t(lang, "quickAdd"),
-    icon: icon("plus", 14),
-    variant: "primary",
+    label: conflict ? html`${label}<span class="add-btn__tip" aria-hidden="true">${warning}</span>` : label,
+    icon: icon(conflict ? "alert" : "plus", 15),
     size: "sm",
-    data: { quickadd: p.id },
-    ariaLabel: `${t(lang, "quickAdd")}: ${displayName(p)}`,
+    className: conflict ? "add-btn add-btn--warn" : "add-btn",
+    data: ctx.pickSlot ? { pickadd: p.id } : { quickadd: p.id },
+    ariaLabel: `${label}: ${displayName(p)}${conflict ? `. ${warning}` : ""}`,
   });
 }
 
@@ -109,7 +113,7 @@ function cardRow(ctx: CategoryCtx, p: Product): Html {
   const href = productHash(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
   const name = displayName(p);
   const chips = ctx.columns.map((f) => chipText(p, f, lang)).filter(Boolean);
-  return html`<article class="row${p.in_stock ? "" : " is-out"}" data-id="${p.id}" data-href="${href}">
+  return html`<article class="row${p.in_stock ? "" : " is-out"}" data-id="${p.id}">
     <a class="row__thumb" href="${href}" tabindex="-1" aria-hidden="true">${thumb(p.thumb ?? p.image, initialsOf(p.brand, p.name), "md")}</a>
     <div class="row__main">
       <div>${titleMarkup(p, href)}</div>
@@ -135,12 +139,12 @@ function tableRow(ctx: CategoryCtx, p: Product, region: Region): Html {
   const { lang, currency } = ctx;
   const href = productHash(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
   const eilatOffer = region === "main" ? bestRegionOffer(p, "eilat") : null;
-  return html`<tr class="list-row${p.in_stock ? "" : " is-out"}" data-id="${p.id}" data-href="${href}">
+  return html`<tr class="list-row${p.in_stock ? "" : " is-out"}" data-id="${p.id}">
     ${ctx.pickSlot ? "" : html`<td class="col-cmp">${compareCell(ctx, p)}</td>`}
     <td class="col-name"><div class="col-name__in"><a class="col-name__thumb" href="${href}" tabindex="-1" aria-hidden="true">${thumb(p.thumb ?? p.image, initialsOf(p.brand, p.name), "sm")}</a><span class="col-name__text">${titleMarkup(p, href)}${p.brand ? html`<span class="row__brand">${p.brand}</span>` : ""}</span></div></td>
     <td class="col-price">${priceBlock(ctx, p, region, "table")}</td>
     ${region === "main" ? html`<td class="col-price col-eilat-price">${eilatPriceCell(eilatOffer?.price ?? p.eilat_min_price, currency, lang, { only: isEilatOnly(p), stale: eilatOffer?.stale })}</td>` : ""}
-    ${ctx.columns.map((f) => html`<td class="col-spec">${specCell(specValue(p, f), lang)}</td>`)}
+    ${ctx.columns.map((f, i) => html`<td class="col-spec col-spec--${i + 1}">${specCell(specValue(p, f), lang)}</td>`)}
     <td class="col-stores">${vendorDots(vendorsOf(p, region))}</td>
     <td class="col-action"><div class="col-action__in">${actionMarkup(ctx, p)}${toolsMarkup(ctx, p)}</div></td>
   </tr>`;
@@ -156,12 +160,21 @@ function tableMarkup(ctx: CategoryCtx, rows: Product[]): Html {
       ${sortHeader(ctx, t(lang, "nameHeading"), "name", "name_desc")}
       ${sortHeader(ctx, mainPriceHeading, "price_asc", "price_desc", "col-price")}
       ${region === "main" ? html`<th scope="col" class="col-price col-eilat-price">${t(lang, "eilatPriceHeading")}</th>` : ""}
-      ${ctx.columns.map((f) => html`<th scope="col" class="col-spec" title="${attributeLabel(f, lang, ctx.category)}">${attributeLabel(f, lang, ctx.category)}</th>`)}
+      ${ctx.columns.map((f, i) => html`<th scope="col" class="col-spec col-spec--${i + 1}" title="${attributeLabel(f, lang, ctx.category)}">${attributeLabel(f, lang, ctx.category)}</th>`)}
       ${sortHeader(ctx, t(lang, "storesHeading"), "vendors_desc", "vendors_desc")}
       <th scope="col"><span class="visually-hidden">${t(lang, "buyHeaderLabel")}</span></th>
     </tr></thead>
     <tbody>${rows.map((p) => tableRow(ctx, p, region))}</tbody>
   </table></div>`;
+}
+
+/** Hides trailing spec columns until the table fits, so the price and the add button stay in view. */
+export function fitColumns(listEl: HTMLElement): void {
+  const wrap = listEl.querySelector<HTMLElement>(".table-wrap");
+  delete listEl.dataset.cols;
+  if (!wrap) return;
+  const total = wrap.querySelectorAll("thead .col-spec").length;
+  for (let n = total - 1; n >= 0 && wrap.scrollWidth > wrap.clientWidth; n--) listEl.dataset.cols = String(n);
 }
 
 /** Draws the current page of the filtered list in the active view. */
@@ -184,6 +197,7 @@ export function renderList(ctx: CategoryCtx, listEl: HTMLElement, filtered: Prod
   const asTable = ctx.view === "table" && tableAllowed;
   listEl.classList.toggle("list--table", asTable);
   mount(listEl, asTable ? tableMarkup(ctx, visible) : html`${visible.map((p) => cardRow(ctx, p))}`);
+  fitColumns(listEl);
   bindThumbs(listEl);
   syncPickControls();
 }
@@ -252,13 +266,7 @@ export function bindList(ctx: CategoryCtx, listEl: HTMLElement, actions: Categor
         quickEl.classList.remove("is-done");
         quickEl.innerHTML = original;
       }, 1300);
-      return;
     }
-
-    // Whole-row click navigates; links, buttons and the stores popover keep their own behaviour.
-    if (target.closest("a, button, summary, details, input, label")) return;
-    const row = target.closest<HTMLElement>("[data-href]");
-    if (row?.dataset.href) navigate(row.dataset.href);
   });
 
   // One open stores popover at a time.

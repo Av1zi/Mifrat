@@ -23,6 +23,7 @@
 
 .acc > summary::after {
   content: "";
+  margin-inline: auto 0.125rem;
   width: 0.5rem;
   height: 0.5rem;
   flex: none;
@@ -37,7 +38,6 @@
 }
 
 .acc__meta {
-  margin-inline-start: auto;
   color: var(--text-3);
   font-size: var(--fs-xs);
   font-weight: var(--fw-regular);

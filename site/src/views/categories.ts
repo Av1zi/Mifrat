@@ -38,7 +38,7 @@ export async function renderCategories(
       lang,
       crumbs: [{ label: t(lang, "allCategoriesTitle") }],
       title: t(lang, "allCategoriesTitle"),
-      sub: homeCatsSub(lang, cats.length, cats.reduce((n, c) => n + c.count, 0).toLocaleString(lang === "he" ? "he-IL" : "en-US")),
+      sub: homeCatsSub(lang, cats.length, cats.reduce((n, c) => n + c.count, 0).toLocaleString(lang === "he" ? "he-IL" : "en-US"), Object.keys(meta.vendor_updated_at ?? {}).length || undefined),
     })}
     <div class="cat-grid">${cats.map((c) => categoryTile(c, currency, lang))}</div>`
   );

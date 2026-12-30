@@ -39,7 +39,7 @@ import {
 } from "./filters";
 import { bindMobileSheet } from "./mobileSheet";
 import { pickBannerMarkup } from "./picker";
-import { bindList, pagerMarkup, renderList } from "./table";
+import { bindList, fitColumns, pagerMarkup, renderList } from "./table";
 import { bindStickyControls, bindToolbar, buildCardMarkup, toolbarMarkup, updateResultsBar } from "./toolbar";
 
 export async function renderCategory(
@@ -227,6 +227,7 @@ export async function renderCategory(
   window.addEventListener("scroll", onScroll, { passive: true });
   const resize = new ResizeObserver(() => {
     if (tableFits() !== lastFits) actions.redrawList();
+    else fitColumns(listEl);
   });
   resize.observe(listEl);
 
@@ -240,6 +241,8 @@ export async function renderCategory(
 
   actions.rebuildRail();
   actions.redrawList();
+  // Text is wider or narrower once the web font replaces the fallback.
+  void document.fonts?.ready.then(() => fitColumns(listEl));
 
   // Price-drop badges arrive after the first paint; a missing history file just means none.
   void loadSignals(category).then((signals) => {

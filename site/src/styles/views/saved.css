@@ -96,13 +96,12 @@
   padding: 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .pcard:hover {
   border-color: var(--brand);
   box-shadow: var(--shadow-lift);
-  transform: translateY(-2px);
 }
 
 .pcard__heart {

@@ -93,6 +93,10 @@
 }
 
 .buybox__where {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: var(--sp-2);
   color: var(--text-2);
   font-size: var(--fs-base);
 }
@@ -124,19 +128,13 @@
   background: var(--ok-solid);
   color: var(--on-ok);
   font-weight: var(--fw-bold);
-  box-shadow: var(--shadow-sm), inset 0 -2px 0 rgb(0 0 0 / 0.14);
-  transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: background 0.15s;
 }
 
 .buy-cta:hover {
   background: var(--ok-solid-hover);
   color: var(--on-ok);
   text-decoration: none;
-  box-shadow: 0 6px 16px rgb(10 122 74 / 0.3);
-}
-
-.buy-cta:active {
-  transform: translateY(1px);
 }
 
 /* Bundle-only: still a link to the store, but muted — the part cannot be
@@ -145,14 +143,12 @@
   border: 1px dashed var(--line-strong);
   background: var(--surface-3);
   color: var(--text-3);
-  box-shadow: none;
 }
 
 .buy-cta--bundle:hover {
   border-color: var(--text-3);
   background: var(--surface-3);
   color: var(--text-2);
-  box-shadow: none;
 }
 
 .buy-cta__text {
@@ -229,6 +225,15 @@
 @container offers (width >= 640px) {
   .offers-table--two-prices :is(th, td) {
     padding-inline: var(--sp-3);
+  }
+
+  /* The outer columns line up with the card's title and footnote. */
+  .offers-table :is(th, td):first-child {
+    padding-inline-start: 1.25rem;
+  }
+
+  .offers-table :is(th, td):last-child {
+    padding-inline-end: 1.25rem;
   }
 }
 

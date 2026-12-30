@@ -47,13 +47,12 @@
 
 /* Hover-lift for linked cards (categories, drops, saved). */
 .card--lift {
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .card--lift:hover {
   border-color: var(--brand);
   box-shadow: var(--shadow-lift);
-  transform: translateY(-2px);
 }
 
 @media (min-width: 640px) {

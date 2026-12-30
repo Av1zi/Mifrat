@@ -153,14 +153,13 @@
   border-radius: var(--radius-lg);
   color: var(--text);
   font-weight: var(--fw-semibold);
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s;
 }
 
 .qtile:hover {
   border-color: var(--brand);
   color: var(--text);
   text-decoration: none;
-  transform: translateY(-2px);
   box-shadow: var(--shadow-lift);
 }
 

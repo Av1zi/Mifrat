@@ -3,6 +3,16 @@
   background: var(--warn-soft);
   color: var(--warn);
   font-size: var(--fs-sm);
-  line-height: var(--lh-base);
+  line-height: 1.25rem;
   border-block-end: 1px solid var(--line-soft);
+}
+
+/* Two notices read as one strip. */
+.vendor-notice:has(+ .vendor-notice) {
+  padding-bottom: 0;
+  border-block-end: 0;
+}
+
+.vendor-notice + .vendor-notice {
+  padding-top: 0;
 }
