@@ -3,7 +3,7 @@ import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import { mergeAliases, POPULAR_ENABLED } from "../src/popular";
-import { countVisit as countBrowser, VISIT_KEY } from "../src/visit";
+import { countVisit as countBrowser, isTestBrowser, VISIT_KEY } from "../src/visit";
 import {
   countVisit,
   parseVisit,
@@ -57,9 +57,10 @@ describe("visitor count", () => {
     await countVisit(db, { month: true, first: false }, NOW);
     await countVisit(db, { month: false, first: false }, NOW);
     expect(await visitorStats(db)).toEqual({
-      days: [{ period: "2027-01-01", visitors: 3 }],
+      days: [{ period: "2027-01-01", visitors: 3, fresh: 1 }],
       months: [{ period: "2027-01", visitors: 2 }],
       all: 1,
+      firstWeek: { period: "2026-12-27", visitors: 1 },
     });
   });
 
@@ -80,15 +81,34 @@ describe("visitor count", () => {
     expect(sqlite.prepare("SELECT COUNT(*) AS n FROM ops_meta").get()).toEqual({ n: 6 });
     expect(await visitorStats(db)).toEqual({
       days: [
-        { period: "2027-01-01", visitors: 2 },
-        { period: "2026-12-30", visitors: 7 },
+        { period: "2027-01-01", visitors: 2, fresh: 1 },
+        { period: "2026-12-30", visitors: 7, fresh: 5 },
       ],
       months: [
         { period: "2027-01", visitors: 1 },
         { period: "2026-12", visitors: 6 },
       ],
       all: 6,
+      firstWeek: { period: "2026-12-27", visitors: 6 },
     });
+  });
+
+  it("works out new visitors for the days before they were stored", async () => {
+    const { sqlite, db } = database();
+    const old = sqlite.prepare("INSERT INTO ops_meta (name, value) VALUES (?, ?)");
+    old.run("visitors:day:2026-12-29", "3");
+    old.run("visitors:day:2026-12-30", "9");
+    old.run("visitors:all", "10");
+    old.run("visitors:2026-12-30", '{"day":4,"month":3,"first":2}');
+    old.run("visitors:2027-01-03", '{"day":5,"month":5,"first":4}');
+    const stats = await visitorStats(db);
+    expect(stats.days).toEqual([
+      { period: "2027-01-03", visitors: 5, fresh: 4 },
+      { period: "2026-12-30", visitors: 13, fresh: 9 },
+      { period: "2026-12-29", visitors: 3, fresh: 3 },
+    ]);
+    expect(stats.all).toBe(16);
+    expect(stats.firstWeek).toEqual({ period: "2026-12-27", visitors: 12 });
   });
 
   it("accepts only the two flags", () => {
@@ -128,6 +148,15 @@ describe("visitor count", () => {
 });
 
 describe("counting in the browser", () => {
+  it("knows the browsers Claude checks the site with", () => {
+    const chrome =
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/143.0.0.0 Safari/537.36";
+    expect(isTestBrowser(chrome)).toBe(false);
+    expect(isTestBrowser(chrome.replace("Chrome/", "Claude/1.2 Chrome/"))).toBe(true);
+    expect(isTestBrowser(`${chrome} Electron/39.1.0`)).toBe(true);
+    expect(isTestBrowser(chrome.replace("Chrome/", "HeadlessChrome/"))).toBe(true);
+  });
+
   function browser(stored: string | null, status = 204) {
     const data = new Map(stored === null ? [] : [[VISIT_KEY, stored]]);
     const sent: unknown[] = [];

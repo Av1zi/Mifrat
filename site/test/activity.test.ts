@@ -15,6 +15,7 @@ import {
   average,
   axisTop,
   daySeries,
+  mergeFirstWeek,
   metricsView,
   rankParts,
   weeklyAverage,
@@ -247,9 +248,9 @@ describe("activity in the browser", () => {
 
 describe("metrics tab", () => {
   const days = [
-    { period: "2026-12-30", visitors: 1 },
-    { period: "2026-12-29", visitors: 10 },
-    { period: "2026-12-27", visitors: 20 },
+    { period: "2026-12-30", visitors: 1, fresh: 0 },
+    { period: "2026-12-29", visitors: 10, fresh: 4 },
+    { period: "2026-12-27", visitors: 20, fresh: 20 },
   ];
 
   it("counts a missing day as zero, but not the days before counting began", () => {
@@ -271,12 +272,29 @@ describe("metrics tab", () => {
     expect(weeklyAverage(weeks.slice(0, 1), "2026-12-30")).toBeNull();
   });
 
+  it("replaces the first week's short count with its real total", () => {
+    const first = { period: "2026-12-27", visitors: 22 };
+    const next = { period: "2027-01-03", visitors: 30 };
+    expect(mergeFirstWeek([next, { ...first, visitors: 11 }], first)).toEqual([next, first]);
+    expect(mergeFirstWeek([], first)).toEqual([first]);
+    expect(mergeFirstWeek([next], null)).toEqual([next]);
+  });
+
+  it("splits a day into new and returning devices, and offers to leave this browser out", () => {
+    const markup = metricsView(data, NOW, 7).value;
+    expect(markup).toContain("10 visitors, Returning 6, New 4");
+    expect(markup).toContain("Don&#39;t count this browser");
+    expect(metricsView({ ...data, ignored: true }, NOW, 7).value).toContain(
+      "This browser is not counted."
+    );
+  });
+
   it("rounds the axis up", () => {
     expect([0, 4, 7, 13, 101].map(axisTop)).toEqual([4, 4, 8, 20, 150]);
   });
 
   const data: MetricsData = {
-    visitors: { days, months: [], all: 31 },
+    visitors: { days, months: [], all: 24, firstWeek: null },
     activity: {
       now: 3,
       live: [],

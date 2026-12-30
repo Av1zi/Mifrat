@@ -13,6 +13,8 @@ import { loadAliases, loadIndex } from "../api";
 import { loadActivity, loadAlerts, loadChanges, loadChecks, loadHidden, loadLiveNow, loadRuns, loadStatus, loadVisitors } from "./data";
 import { ago, n } from "./format";
 import { metricsView } from "./metrics";
+import { readItem, writeItem } from "../storage";
+import { IGNORE_KEY } from "../visit";
 import { renderQa } from "../views/qa";
 import {
   calendarView,
@@ -166,7 +168,7 @@ function body(tab: Tab, f: Filters, now: Date): Html {
         <div id="quality-root"></div>
       </section>`;
     case "log": return logView(data, now);
-    case "visitors": return metricsView(data, now, f.days);
+    case "visitors": return metricsView({ ...data, ignored: readItem(IGNORE_KEY) === "1" }, now, f.days);
     default: return tonightView(data, now);
   }
 }
@@ -301,6 +303,11 @@ function bind(tab: Tab): void {
   document.getElementById("theme")?.addEventListener("click", () => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
     render();
+  });
+  document.getElementById("ignore-me")?.addEventListener("click", () => {
+    writeItem(IGNORE_KEY, readItem(IGNORE_KEY) === "1" ? "0" : "1");
+    render();
+    document.getElementById("ignore-me")?.focus();
   });
   const form = document.getElementById("filters") as HTMLFormElement | null;
   if (!form) return;
