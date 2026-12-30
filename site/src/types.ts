@@ -267,12 +267,6 @@ export interface SiteMeta {
   generated_at: string;
   skipped_vendors: string[];
   categories: CategoryMeta[];
-  /**
-   * Retired product id -> the product that now holds its listings (§3.6).
-   * Saved builds are insert-only and bookmarks outlive a catalog rework, so
-   * an unknown id is resolved through this map before it is treated as gone.
-   */
-  pid_aliases?: Record<string, string>;
   /** Per-vendor Eilat data state; absent on deploys before Eilat prices. */
   eilat?: { vendors: Record<string, { state: EilatVendorState; last_seen: string | null }> };
 }

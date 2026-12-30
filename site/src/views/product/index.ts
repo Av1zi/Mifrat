@@ -1,4 +1,5 @@
 import { loadCategory, loadIndex, loadMeta, resolveProductAlias } from "../../api";
+import { notePartView } from "../../activity";
 import { regionPrice } from "../../offers";
 import { slotForCategory } from "../../build";
 import { categoryLabel, productMetaDesc, t } from "../../i18n";
@@ -67,6 +68,8 @@ export async function renderProduct(
     );
     return;
   }
+
+  notePartView(product.id);
 
   // Vendors with no Eilat branch, named under the Eilat offers table.
   const vendors = siteMeta.status === "fulfilled" ? siteMeta.value.eilat?.vendors : undefined;

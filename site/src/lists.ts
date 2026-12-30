@@ -85,6 +85,10 @@ export const MAX_PRODUCT_ID_LENGTH = 200;
 // insert-only table.
 const PRODUCT_ID_RE = /^[A-Za-z0-9._:-]+$/;
 
+export function isValidProductId(id: string): boolean {
+  return id.length <= MAX_PRODUCT_ID_LENGTH && PRODUCT_ID_RE.test(id);
+}
+
 export type ValidateResult =
   | { ok: true; build: BuildMap }
   | { ok: false; error: string };
@@ -183,12 +187,16 @@ async function readError(res: Response): Promise<string> {
   return res.statusText || `HTTP ${res.status}`;
 }
 
+/** A stalled connection must end in the fallback, not an endless spinner. */
+const API_TIMEOUT_MS = 15000;
+
 /** POST the build, resolve with the short id (deduped server-side). */
 export async function createListLink(build: BuildMap): Promise<string> {
   const res = await fetch("/api/lists", {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(build),
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(await readError(res));
   const body = (await res.json()) as { id?: unknown };
@@ -200,7 +208,9 @@ export async function createListLink(build: BuildMap): Promise<string> {
 
 /** GET the stored build for a short id. Throws ListNotFoundError on 404. */
 export async function fetchListBuild(id: string): Promise<BuildMap> {
-  const res = await fetch(`/api/lists/${encodeURIComponent(id)}`);
+  const res = await fetch(`/api/lists/${encodeURIComponent(id)}`, {
+    signal: AbortSignal.timeout(API_TIMEOUT_MS),
+  });
   if (res.status === 404) throw new ListNotFoundError(id);
   if (!res.ok) throw new Error(await readError(res));
   const body = (await res.json()) as { build?: unknown };

@@ -6,7 +6,8 @@
  *
  * Storage: the existing `mifrat-lists` D1 database (binding LISTS_DB), tables `ops_alerts` (one row per open/closed finding key),
  * `ops_runs` (Nano run reports) and `ops_meta` (daily-report date, abuse
- * window, visitor counts from stats-worker.ts). See migrations/0002_ops.sql. All writes are bounded: one upsert
+ * window, visitor counts from stats-worker.ts, activity counts from
+ * activity-worker.ts). See migrations/0002_ops.sql. All writes are bounded: one upsert
  * per changed finding per cron tick, one row per Nano run (pruned at 60
  * days), never per visitor request.
  *
@@ -18,6 +19,7 @@
  * console login; without it /admin/ stays locked).
  */
 
+import { activityStats, liveNow, pruneActivity } from "./activity-worker";
 import { rateLimitKey, readBodyCapped } from "./shared";
 import { visitorStats } from "./stats-worker";
 import { dailyReport, type PushMessage } from "./src/ops/report";
@@ -378,6 +380,11 @@ export async function runCron(env: OpsEnv, now: Date, fetcher: typeof fetch = fe
     } catch {
       // Retention is best-effort.
     }
+    try {
+      await pruneActivity(env.LISTS_DB, now);
+    } catch {
+      // Retention is best-effort.
+    }
   }
   return { findings, sent: [], report };
 }
@@ -588,7 +595,7 @@ async function handleRebuild(request: Request, env: OpsEnv, fetcher: typeof fetc
   return json({ ok: true, started_at: new Date(now).toISOString() }, 202);
 }
 
-/** /api/admin/{runs,alerts} (GET) and /api/admin/rebuild (POST), same password as the page. */
+/** /api/admin/{runs,alerts,visitors,activity} (GET) and /api/admin/rebuild (POST), same password as the page. */
 export async function handleAdmin(path: string, request: Request, env: OpsEnv, fetcher: typeof fetch = fetch): Promise<Response> {
   if (path === "/api/admin/rebuild") {
     if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -607,6 +614,11 @@ export async function handleAdmin(path: string, request: Request, env: OpsEnv, f
     return json({ runs: results });
   }
   if (path === "/api/admin/visitors") return json(await visitorStats(env.LISTS_DB));
+  if (path === "/api/admin/activity") {
+    const now = new Date();
+    const liveOnly = new URL(request.url).searchParams.has("live");
+    return json(liveOnly ? { now: await liveNow(env.LISTS_DB, now) } : await activityStats(env.LISTS_DB, now));
+  }
   if (path === "/api/admin/alerts") {
     const { results } = await env.LISTS_DB.prepare(
       "SELECT key, severity, title, detail, opened_at, last_push, closed_at FROM ops_alerts " +

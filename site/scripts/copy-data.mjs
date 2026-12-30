@@ -23,6 +23,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } fr
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { collectImageRefs, isInsideDir } from "./image-refs.mjs";
+import { recentHistory, splitMeta } from "./split-data.mjs";
 
 let sharp = null;
 try {
@@ -68,13 +69,18 @@ console.log(`[copy-data] copied ${src} -> ${dest}`);
 
 // The pipeline omits histories with no price series. Serve an empty history
 // for those catalog categories so their charts and drop lookups don't fetch a 404.
-const meta = JSON.parse(readFileSync(path.join(dest, "meta.json"), "utf8"));
+const { meta, aliases } = splitMeta(JSON.parse(readFileSync(path.join(dest, "meta.json"), "utf8")));
+writeFileSync(path.join(dest, "meta.json"), JSON.stringify(meta));
+writeFileSync(path.join(dest, "aliases.json"), JSON.stringify(aliases));
 const historyDest = path.join(dest, "history");
-mkdirSync(historyDest, { recursive: true });
+const recentDest = path.join(historyDest, "recent");
+mkdirSync(recentDest, { recursive: true });
 for (const { id } of meta.categories ?? []) {
   if (typeof id !== "string" || !/^[a-z][a-z0-9_-]*$/.test(id)) continue;
   const file = path.join(historyDest, `${id}.json`);
   if (!existsSync(file)) writeFileSync(file, '{"dates":[]}\n', { flag: "wx" });
+  const history = JSON.parse(readFileSync(file, "utf8"));
+  writeFileSync(path.join(recentDest, `${id}.json`), JSON.stringify(recentHistory(history)));
 }
 
 // Scrape-console data (scraper/ops/report.py, scripts/run_checks.py): status,

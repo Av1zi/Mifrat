@@ -5,6 +5,7 @@ import "@fontsource/ibm-plex-sans-hebrew/600.css";
 import "@fontsource/ibm-plex-sans-hebrew/700.css";
 import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
+import { startActivity } from "./activity";
 import { ensureFxRate } from "./format";
 import { categoryLabel, t } from "./i18n";
 import { bindGlobalMenuClose, closeMenus, renderShell, syncNav } from "./shell";
@@ -180,5 +181,6 @@ window.addEventListener("hashchange", () => {
 // FX is opt-in: only USD display needs the frankfurter rate, so ILS-default
 // visitors make zero third-party requests on load.
 if (currency === "USD") void ensureFxRate();
+startActivity();
 renderApp();
 countThisVisit();

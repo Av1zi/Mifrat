@@ -21,7 +21,9 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
       <p>עמוד הבנייה יוצר קישור קצר באופן אוטומטי לכל מפרט שמוצג בו ויש בו לפחות חלק אחד. לשם כך הדפדפן שולח את מזהי המוצרים ואת שיבוצם במפרט, כמה שניות אחרי השינוי האחרון או בלחיצה על העתקת הקישור. אנחנו שומרים ב-Cloudflare D1 את הרשימה, מזהה הקישור, מועד היצירה וערך גיבוב לזיהוי רשימות זהות. כל מי שיש לו את הקישור יכול לפתוח אותו. הרשומה נשמרת ללא מועד תפוגה ואין באתר אפשרות למחוק קישור קצר. איננו שומרים עם הרשימה מידע על מי שיצר אותה.</p>
 
       <h2>סטטיסטיקה אנונימית</h2>
-      <p>אנחנו סופרים כמה דפדפנים מבקרים באתר ביום, בחודש ובסך הכל, כדי לדעת אם האתר בשימוש ולשפר אותו. הדפדפן שומר את תאריך היום האחרון שבו נספר, ושולח לשרת רק אם זה הביקור הראשון בחודש ואם זה הביקור הראשון בכלל. בשרת נשמרים מספרים מצטברים בלבד, בלי מזהה, כתובת IP, כתובת העמוד או פרטי מכשיר. כתובת ה-IP משמשת לרגע להגבלת קצב ואינה נשמרת עם הספירה. דפדפנים ששולחים אות <span dir="ltr">Do Not Track</span> או <span dir="ltr">Global Privacy Control</span> אינם נספרים.</p>
+      <p>אנחנו סופרים כמה דפדפנים מבקרים באתר ביום, בחודש ובסך הכל, כדי לדעת אם האתר בשימוש ולשפר אותו. הדפדפן שומר את תאריך היום האחרון שבו נספר, ושולח לשרת רק אם זה הביקור הראשון בחודש ואם זה הביקור הראשון בכלל. </p>
+      <p>אנחנו סופרים גם כמה דפדפנים פתוחים באתר באותו זמן, כמה מבקרים בשבוע, אילו עמודי מוצר נצפים ואילו קישורי מפרט קצרים נפתחים. כל עוד העמוד מוצג, הדפדפן שולח דיווח לכל היותר פעם בחמש דקות, ודיווח נוסף כשעוזבים את העמוד אם נצפו בו מוצרים או קישורים שעוד לא דווחו. הדיווח כולל את מזהי המוצרים והקישורים שנצפו ואם זה הדיווח הראשון בשבוע. כדי לספור כל מוצר או קישור פעם אחת ביום, הדפדפן שומר אצלו את רשימת הפריטים שכבר נספרו באותו יום.</p>
+      <p>בשרת נשמרים מספרים מצטברים בלבד: כמה דפדפנים ביקרו, וכמה צפו בכל מוצר או פתחו כל קישור בכל יום. איננו שומרים איתם מזהה מבקר, כתובת IP או פרטי מכשיר, ולא רושמים אילו פריטים נצפו יחד. ספירות הצפיות נמחקות אחרי כ-90 יום, והספירה של מי שנמצא באתר אחרי כיומיים. מספרי המבקרים נשמרים ללא מועד תפוגה. כתובת ה-IP משמשת לרגע להגבלת קצב ואינה נשמרת עם הספירה. דפדפנים ששולחים אות <span dir="ltr">Do Not Track</span> או <span dir="ltr">Global Privacy Control</span> אינם נספרים.</p>
       <p>איננו משתמשים בנתונים לפרסום, לבניית פרופיל או למכירה.</p>
 
       <h2>פניות במייל</h2>
@@ -29,7 +31,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
 
       <h2>אירוח וספקי שירות</h2>
       <ul>
-        <li><b>Cloudflare.</b> מספקת אירוח ואבטחה ומעבדת את כתובת ה-IP ונתוני הבקשה לצורך מסירת האתר, הגנה משימוש לרעה ואבחון תקלות. השרת משתמש בכתובת ה-IP להגבלת קצב של יצירת קישורים קצרים ושל ספירת ביקורים. בקשות שמגיעות לשרת עשויות להירשם ביומני תפעול, לרבות כתובת העמוד ונתוני הבקשה.</li>
+        <li><b>Cloudflare.</b> מספקת אירוח ואבטחה ומעבדת את כתובת ה-IP ונתוני הבקשה לצורך מסירת האתר, הגנה משימוש לרעה ואבחון תקלות. השרת משתמש בכתובת ה-IP להגבלת קצב של יצירת קישורים קצרים ושל הסטטיסטיקה האנונימית. בקשות שמגיעות לשרת עשויות להירשם ביומני תפעול, לרבות כתובת העמוד ונתוני הבקשה.</li>
         <li><b>שער חליפין.</b> בתצוגת דולר הדפדפן מבקש שער מ-<code>api.frankfurter.dev</code>. הספק מקבל את כתובת ה-IP ונתוני החיבור הדרושים למענה, והשער נשמר בדפדפן לשימוש חוזר.</li>
         <li><b>קישורים לאתרים אחרים.</b> כפתורי הקנייה מעבירים לאתרי הספקים. כשפותחים אתר חיצוני, הטיפול במידע שם כפוף למדיניות שלו.</li>
       </ul>
@@ -48,7 +50,9 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
       <p>The builder page makes a short link automatically for any build shown on it that has at least one part. To do that, your browser sends the product IDs and their slots a few seconds after your last change, or when you copy the link. We store the parts list, link ID, creation time and a hash used to recognize identical lists in Cloudflare D1. Anyone with the link can open it. The record has no expiry and the site has no option to delete a short link. We store nothing with the list about who made it.</p>
 
       <h2>Anonymous statistics</h2>
-      <p>We count how many browsers visit the site per day, per month and overall, to know whether it is used and to improve it. Your browser keeps the date of the last day it was counted, and tells our server only whether this is its first visit of the month and its first visit ever. The server keeps totals only, with no identifier, IP address, page address or device details. Your IP address is used momentarily for rate limiting and is not stored with the count. Browsers that send a Do Not Track or Global Privacy Control signal are not counted.</p>
+      <p>We count how many browsers visit the site per day, per month and overall, to know whether it is used and to improve it. Your browser keeps the date of the last day it was counted, and tells our server only whether this is its first visit of the month and its first visit ever.</p>
+      <p>We also count how many browsers have the site open at the same time, how many visit per week, which part pages are viewed and which short build links are opened. While the page is visible, your browser sends a report at most once every five minutes, plus one when you leave the page if it showed parts or links not reported yet. A report holds the IDs of the parts and links viewed and whether it is this browser's first report of the week. To count each part or link once a day, your browser keeps its own list of what was already counted that day.</p>
+      <p>The server keeps totals only: how many browsers visited, and how many viewed each part or opened each link on each day. We store no visitor identifier, IP address or device details with them, and do not record which items were viewed together. View counts are deleted after about 90 days, and the count of browsers on the site after about two days. Visitor totals have no expiry. Your IP address is used momentarily for rate limiting and is not stored with the count. Browsers that send a Do Not Track or Global Privacy Control signal are not counted.</p>
       <p>We do not use this data for advertising or profiling, and we do not sell it.</p>
 
       <h2>Contact by email</h2>
@@ -56,7 +60,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
 
       <h2>Hosting and service providers</h2>
       <ul>
-        <li><b>Cloudflare.</b> Cloudflare provides hosting and security and processes your IP address and request data to deliver the site, prevent abuse and diagnose issues. Our server uses your IP address to rate-limit short-link creation and visit counting. Requests that reach the server can appear in operational logs, including the page address and request data.</li>
+        <li><b>Cloudflare.</b> Cloudflare provides hosting and security and processes your IP address and request data to deliver the site, prevent abuse and diagnose issues. Our server uses your IP address to rate-limit short-link creation and the anonymous statistics. Requests that reach the server can appear in operational logs, including the page address and request data.</li>
         <li><b>Exchange rate.</b> In USD mode, your browser requests an exchange rate from <code>api.frankfurter.dev</code>. The provider receives your IP address and the connection data needed to respond. The rate is kept in the browser for reuse.</li>
         <li><b>External links.</b> Buy buttons open vendor sites. When you open an external site, its own privacy policy applies there.</li>
       </ul>

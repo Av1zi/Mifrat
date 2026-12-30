@@ -1,4 +1,4 @@
-import { loadCategory, loadMeta } from "../api";
+import { loadAliases, loadCategory } from "../api";
 import { BUILD_SLOTS } from "../build";
 import { formatPrice } from "../format";
 import { popularBasis, popularShare, t } from "../i18n";
@@ -28,7 +28,7 @@ async function rank(data: PopularData, slotId: string): Promise<Ranked[]> {
   const parts = data.slots[slotId]?.parts ?? [];
   if (parts.length === 0) return [];
   const [aliases, ...lists] = await Promise.all([
-    loadMeta().then((meta) => meta.pid_aliases ?? {}),
+    loadAliases(),
     ...slot.categories.map((id) => loadCategory(id)),
   ]);
   const products = new Map(lists.flat().map((p) => [p.id, p]));

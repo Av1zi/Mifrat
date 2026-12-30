@@ -4,8 +4,10 @@
  * - POST /api/lists      store a build -> { id } (6-char /list/<id>)
  * - GET  /api/lists/:id  fetch a stored build -> { id, build }
  * - POST /api/visit      add one to the anonymous visitor count
+ * - POST /api/activity   anonymous live, part-view and build-open counts
  * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
- * - GET  /list/*          serve index.html so the SPA resolves the short id
+ * - GET  /list/*          normally served by public/_redirects without reaching
+ *                         us; kept here so a missing rule cannot break links
  * - everything else       never reaches us (run_worker_first, see
  *                         wrangler.jsonc) — static assets serve directly.
  *
@@ -20,6 +22,7 @@
  * alert cron that sends phone pushes and the 10:00 daily scrape report.
  */
 
+import { countActivity, parseActivity } from "./activity-worker";
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
@@ -86,6 +89,8 @@ const VALID_SLOTS = new Set<string>(SLOT_ORDER);
 const MAX_BODY_BYTES = 8192;
 const ID_ATTEMPTS = 5;
 const MAX_VISIT_BYTES = 64;
+// Ten ids of up to 200 characters, plus the JSON around them.
+const MAX_ACTIVITY_BYTES = 4096;
 // Abuse guards, cheapest first: header checks, the LISTS_RATE_LIMITER
 // binding (approximate, per Cloudflare location) backed by a per-isolate
 // limiter, then O(1) D1 growth caps for genuinely new builds. A zone WAF
@@ -140,7 +145,8 @@ function clientIp(request: Request): string {
 function isRateLimited(key: string, now: number): boolean {
   const windowStart = now - 60_000;
   const hits = (ipHits.get(key) ?? []).filter((t) => t > windowStart);
-  hits.push(now);
+  // Over the limit the list stops growing, so a flood stays cheap to refuse.
+  if (hits.length <= MAX_POSTS_PER_IP_PER_MIN) hits.push(now);
   ipHits.set(key, hits);
   // Bound memory: drop stale entries opportunistically.
   if (ipHits.size > 5000) {
@@ -187,6 +193,12 @@ function json(data: unknown, status = 200, cacheImmutable = false): Response {
     headers["cache-control"] = "public, max-age=31536000, immutable";
   }
   return new Response(JSON.stringify(data), { status, headers });
+}
+
+/** The visitor gets a generic 500; the reason goes to the Workers logs. */
+function storageError(where: string, err: unknown): Response {
+  console.error(`[${where}] D1 failed:`, err instanceof Error ? err.message : String(err));
+  return json({ error: "storage unavailable" }, 500);
 }
 
 function plain(body: string, status: number): Response {
@@ -279,8 +291,8 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
       .bind(hash)
       .first<{ id: string }>();
     if (existing) return json({ id: existing.id }, 200);
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("lists lookup", err);
   }
 
   // Growth guards for new rows only: insert-only table with no TTL, so
@@ -299,8 +311,8 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
     ) {
       return json({ error: "try again later" }, 429);
     }
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("lists growth", err);
   }
 
   const nextByte = cryptoByte();
@@ -315,7 +327,7 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
         .run();
       return json({ id }, 201);
     } catch (err) {
-      if (!isUniqueViolation(err)) return json({ error: "storage unavailable" }, 500);
+      if (!isUniqueViolation(err)) return storageError("lists insert", err);
       if (
         err instanceof Error &&
         err.message.includes("lists.build_hash")
@@ -368,15 +380,23 @@ async function handleGet(
       .first<{ build: string }>();
     if (!row) return json({ error: "not found" }, 404);
     res = json({ id, build: JSON.parse(row.build) }, 200, true);
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("lists get", err);
   }
   if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
   return res;
 }
 
-/** The site's own page only; the count holds no address, id or page (stats-worker.ts). */
-async function handleVisit(request: Request, url: URL, env: Env): Promise<Response> {
+/** Anonymous counts from the site's own pages only; no address or visitor id is stored. */
+async function handleCount<T>(
+  request: Request,
+  url: URL,
+  env: Env,
+  kind: "visit" | "activity",
+  maxBytes: number,
+  parse: (input: unknown) => T | null,
+  count: (db: StatsDb, value: T, now: Date) => Promise<void>
+): Promise<Response> {
   if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
   if (!isJsonContentType(request.headers.get("content-type"))) {
     return json({ error: "content-type must be application/json" }, 415);
@@ -385,21 +405,21 @@ async function handleVisit(request: Request, url: URL, env: Env): Promise<Respon
   // The workers.dev address keeps its own browser storage: counting it too
   // would count the same browser twice.
   if (url.origin !== DEFAULT_ORIGIN) return new Response(null, { status: 204, headers: SECURITY_HEADERS });
-  if (await isOverRateLimit(`visit:${rateLimitKey(clientIp(request))}`, env)) {
+  if (await isOverRateLimit(`${kind}:${rateLimitKey(clientIp(request))}`, env)) {
     return json({ error: "try again later" }, 429);
   }
-  let visit: ReturnType<typeof parseVisit>;
+  let value: T | null;
   try {
-    const text = await readBodyCapped(request, MAX_VISIT_BYTES);
-    visit = text ? parseVisit(JSON.parse(text)) : null;
+    const text = await readBodyCapped(request, maxBytes);
+    value = text ? parse(JSON.parse(text)) : null;
   } catch {
-    visit = null;
+    value = null;
   }
-  if (!visit) return json({ error: "bad visit" }, 400);
+  if (!value) return json({ error: `bad ${kind}` }, 400);
   try {
-    await countVisit(env.LISTS_DB as unknown as StatsDb, visit, new Date());
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+    await count(env.LISTS_DB as unknown as StatsDb, value, new Date());
+  } catch (err) {
+    return storageError(kind, err);
   }
   return new Response(null, { status: 204, headers: SECURITY_HEADERS });
 }
@@ -418,8 +438,8 @@ async function handlePopular(url: URL, env: Env, ctx: WorkerContext): Promise<Re
   let res: Response;
   try {
     res = json(await popularParts(env.LISTS_DB as unknown as StatsDb));
-  } catch {
-    return json({ error: "storage unavailable" }, 500);
+  } catch (err) {
+    return storageError("popular", err);
   }
   res.headers.set("cache-control", "public, max-age=600, s-maxage=3600");
   if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
@@ -444,7 +464,11 @@ export default {
 
     if (path === "/api/visit") {
       if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
-      return handleVisit(request, url, env);
+      return handleCount(request, url, env, "visit", MAX_VISIT_BYTES, parseVisit, countVisit);
+    }
+    if (path === "/api/activity") {
+      if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
+      return handleCount(request, url, env, "activity", MAX_ACTIVITY_BYTES, parseActivity, countActivity);
     }
     if (POPULAR_ENABLED && path === "/api/popular") {
       if (request.method !== "GET") return json({ error: "method not allowed" }, 405);

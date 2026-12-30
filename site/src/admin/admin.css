@@ -790,6 +790,129 @@
   .hrow__v { grid-area: v; text-align: end; font-variant-numeric: tabular-nums; }
   .hrow__note { grid-area: note; color: var(--text-3); font-size: var(--fs-xs); }
 
+  /* ---- metrics ---- */
+  .colchart {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-2);
+    margin-top: var(--sp-4);
+  }
+
+  .colchart__axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Centre each number on its own gridline. */
+    margin-block: -0.5lh;
+    height: calc(11rem + 1lh);
+    color: var(--text-3);
+    font-size: var(--fs-xs);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .colchart__plot {
+    position: relative;
+    display: flex;
+    height: 11rem;
+    border-bottom: 1px solid var(--line-strong);
+    background: linear-gradient(var(--line-soft), var(--line-soft)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--line-soft), var(--line-soft)) 0 50% / 100% 1px no-repeat;
+  }
+
+  .colchart__col {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .colchart__bar {
+    width: calc(100% - 2px);
+    max-width: 1.5rem;
+    border-radius: 4px 4px 0 0;
+    background: var(--brand);
+  }
+
+  .colchart__col:hover .colchart__bar,
+  .colchart__col:focus-visible .colchart__bar { background: var(--brand-strong); }
+
+  .colchart__tip {
+    position: absolute;
+    z-index: 2;
+    bottom: 100%;
+    inset-inline-start: 0;
+    display: none;
+    width: max-content;
+    max-width: 13rem;
+    padding: var(--sp-1) var(--sp-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: var(--fs-xs);
+    pointer-events: none;
+  }
+
+  .colchart__col--end .colchart__tip { inset-inline: auto 0; }
+  .colchart__col:hover .colchart__tip,
+  .colchart__col:focus-visible .colchart__tip { display: block; }
+
+  .colchart__line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .colchart__line polyline {
+    fill: none;
+    stroke: var(--text-2);
+    stroke-width: 2px;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .colchart__ticks {
+    display: flex;
+    grid-column: 2;
+    color: var(--text-3);
+    font-size: var(--fs-xs);
+  }
+
+  .colchart__ticks span {
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  /* The newest label would spill out of the panel if it were centred. */
+  .colchart__ticks span:last-child { justify-content: flex-end; }
+
+  .colchart__key { background: var(--brand); }
+
+  .colchart__linekey {
+    display: inline-block;
+    width: 1rem;
+    height: 2px;
+    background: var(--text-2);
+  }
+
+  .metrics__period { display: flex; gap: var(--sp-2); }
+  .metrics__period [aria-current] { border-color: var(--brand); color: var(--brand); }
+  .metrics__how { margin-top: var(--sp-3); }
+
+  .metrics__tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+    gap: var(--sp-4);
+    align-items: start;
+  }
+
   .ccards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));

@@ -2,6 +2,7 @@
  * Anonymous visitor count. The browser keeps one date, the last day it was
  * counted, and sends only whether this is its first visit of the month and
  * its first ever. No id, page address, referrer or device details are sent.
+ * Activity while the site is open is counted separately (activity.ts).
  */
 
 export const VISIT_KEY = "mifrat:visit";
@@ -51,9 +52,14 @@ export async function countVisit({ storage, fetch, skip, now }: VisitEnv): Promi
   }
 }
 
-export function countThisVisit(): void {
+/** Do Not Track or Global Privacy Control is on, or the browser is automated. */
+export function optedOut(): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  const skip = nav.globalPrivacyControl === true || nav.doNotTrack === "1" || nav.webdriver === true;
+  return nav.globalPrivacyControl === true || nav.doNotTrack === "1" || nav.webdriver === true;
+}
+
+export function countThisVisit(): void {
+  const skip = optedOut();
   try {
     void countVisit({ storage: localStorage, fetch: fetch.bind(globalThis), skip, now: new Date() });
   } catch {

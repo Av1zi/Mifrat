@@ -25,6 +25,11 @@ Do not regenerate a production catalog just to start the frontend.
 - Fetch same-origin category JSON lazily; schema metadata is generated from
   `scraper/specs/schema.py`, not discovered by the UI. New public fields need
   `scraper/site_data.py`'s trimming allowlist.
+- `scripts/split-data.mjs` splits two files at build time: the retired-id map
+  leaves `meta.json` for `aliases.json`, and `history/recent/` holds the weeks the
+  price-drop signals read. `data/site/` itself keeps its format.
+- Browsers may reuse catalog JSON for 5 minutes, then revalidate it (a 304 costs
+  nothing), so a visitor never sees yesterday's prices after a deploy.
 - Vendor images are local white-composited WebP; thumbnails are build-derived,
   never committed. The UI does not hotlink vendor hosts.
 - In regular mode, category and vendor tables have a separate Eilat price
@@ -88,8 +93,11 @@ Cloudflare Workers Builds deploys every `main` push, code or data. Dashboard
 root directory is `site`; `site/wrangler.jsonc` is the **only** config. Run
 Wrangler from `site/`, never add a shadow root config.
 
-Static assets serve directly; Worker-first routes include `/api/*`, `/list/*`
-and `/admin` + `/admin/*`. The operations cron runs every half hour. Public
+Static assets serve directly, and `public/_redirects` serves the app for
+`/list/*` the same way. Only `/api/*`, `/admin` and `/admin/*` run the Worker, which
+the free plan limits to 100,000 requests a day (D1: 100,000 row writes a day).
+Browsing keeps working if either runs out. Do not add a route or a per-view write
+that every visitor triggers without recounting this. The operations cron runs every half hour. Public
 browsing needs no credential; private admin/event ingestion/notifications need
 Worker secrets, described in [operations](../docs/ops-alerts.md). The Worker
 stays locked without `ADMIN_PASSWORD`. Resource identifiers in config are public;
@@ -108,11 +116,19 @@ long links or shorten product ids.
 ## Site statistics
 
 `stats-worker.ts` keeps aggregate counts only. `POST /api/visit` adds one to the
-day, month and all-time totals in `ops_meta`; the browser decides whether it was
-already counted from the date in `mifrat:visit`, so no identifier is sent. The
-console's Visitors tab shows the totals. `GET /api/popular` (off, `POPULAR_ENABLED`
-in `src/popular.ts`) ranks parts across builds with a link. If either changes what it collects,
-update the privacy and cookie pages in both languages in the same change.
+day's row in `ops_meta`; month and all-time totals are sums of those rows. The
+browser decides whether it was already counted from the date in `mifrat:visit`,
+so no identifier is sent. The console's Metrics tab shows the totals.
+`GET /api/popular` (off, `POPULAR_ENABLED` in `src/popular.ts`) ranks parts
+across builds with a link.
+
+`activity-worker.ts` holds the Metrics tab's live, weekly, hot-part and hot-build
+counts, also as totals in `ops_meta` (key names in its header). `src/activity.ts`
+sends one `POST /api/activity` per 5 minutes while the page is visible, plus one
+on leaving when views are waiting; each part or link counts once per browser per
+day. View writes stop at 10,000 a day to leave D1 quota for build links, and the
+cron deletes live windows after 2 days and views after 90. If any of this changes
+what it collects, update the privacy and cookie pages in both languages in the same change.
 
 To provision a new environment, from `site/` with the owner's Wrangler login:
 
