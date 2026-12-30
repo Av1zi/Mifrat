@@ -12,7 +12,7 @@ the storefront/HAR/sample payload first.
 ## Target vendor (fill in before sending)
 
 - **Vendor ID (`<vendor>`):** `...` (lowercase ASCII slug, e.g. `yahav`, `tms`)
-- **Display label & monogram:** `...` (e.g. `YahavPC`, `YH`)
+- **Display label & logo:** `...` (e.g. `YahavPC`, a small square `.webp`)
 - **Domain:** `...` (e.g. `example.co.il`)
 - **Host environment:** `cloud` (GitHub Actions) or `home` (Nano, residential IP)
 - **Eilat branch:** `none` (add to `NO_EILAT_STORE`) or `separate` / `inline`
@@ -34,7 +34,7 @@ the storefront/HAR/sample payload first.
 5. [scraper/settings.py](../../scraper/settings.py) — `TWISTED_REACTOR`, `PLAIN_HTTP_SETTINGS`, global Playwright default.
 6. [scraper/crawl_outcome.py](../../scraper/crawl_outcome.py) — `StopOnBlockMiddleware`, `stop_failure`, `outcome`.
 7. Nearest reference spider:
-   - JSON PC-builder API (cloud): [scraper/spiders/yahav.py](../../scraper/spiders/yahav.py)
+   - Sitemap + public product pages (Yahav; collection is paused): [scraper/spiders/yahav.py](../../scraper/spiders/yahav.py)
    - JSON PC-builder API (cloud, shared categories): [scraper/spiders/ivory.py](../../scraper/spiders/ivory.py)
    - Mixed JSON API + HTML categories + challenge detection (home): [scraper/spiders/onepc.py](../../scraper/spiders/onepc.py)
    - HTML storefront + stock widget + `robots.txt` (home): [scraper/spiders/tms.py](../../scraper/spiders/tms.py)
@@ -213,8 +213,8 @@ To include it in the catalog, ops console, site UI, and CI/Nano schedules, wire 
 
 ### 2. Frontend UI (`site/`)
 - [site/src/i18n.ts](../../site/src/i18n.ts): Add `"<vendor>"` to `ACTIVE_VENDORS` and `<vendor>: "<Label>"` to `VENDOR_LABELS`.
-- [site/src/ui/vendor.ts](../../site/src/ui/vendor.ts): Add `"<vendor>"` to `KNOWN` and `<vendor>: "<MONO>"` to `MONOGRAMS`.
-- [site/src/styles/tokens.css](../../site/src/styles/tokens.css) & [site/src/styles/components/vendor.css](../../site/src/styles/components/vendor.css): Add light/dark `--v-<vendor>` and `--v-<vendor>-soft` tokens plus `.vdot--<vendor>` and `.vmono--<vendor>`.
+- [site/src/ui/vendor.ts](../../site/src/ui/vendor.ts): Add `"<vendor>"` to `KNOWN`, put the logo in `site/src/assets/vendors/<vendor>.webp`, import it and add it to `LOGOS`. Without a logo the first three letters of the label are shown.
+- [site/src/styles/tokens.css](../../site/src/styles/tokens.css) & [site/src/styles/components/vendor.css](../../site/src/styles/components/vendor.css): Add light/dark `--v-<vendor>` and `--v-<vendor>-soft` tokens plus `.vdot--<vendor>`.
 
 ### 3. Scheduling & detail enrichment (optional)
 - **Cloud vendor:** Add `"<vendor>"` to the `list` output in `.github/workflows/scrape-cloud.yml`.
