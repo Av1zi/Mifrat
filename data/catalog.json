@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T10:12:16.041340+00:00",
+  "generated_at": "2026-12-30T15:17:03.768338+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1011503,7 +1011503,7 @@
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "memory_max_gb": "override",
         "memory_speeds": "vendor",
-        "color": "reference",
+        "color": "override",
         "bios": "catalog",
         "thunderbolt_ports": "derived:motherboard.no_thunderbolt_in_rich_table"
       }
@@ -1086357,7 +1086357,7 @@
         "socket": "reference",
         "chipset": "vendor",
         "form_factor": "reference",
-        "color": "reference",
+        "color": "override",
         "storage_interface": "vendor",
         "m2_slots": "vendor",
         "usb_ports": "vendor",
@@ -1089536,7 +1089536,7 @@
         "memory_type": "vendor",
         "socket": "reference",
         "chipset": "vendor",
-        "color": "reference",
+        "color": "override",
         "memory_speeds": "vendor",
         "memory_max_gb": "reference",
         "ethernet": "vendor",
@@ -1300049,7 +1300049,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "213e74a2a4bc8549fd497dc87926b1b091366abe",
+  "source_revision": "3acc5e2f3bd350438373e0b144d0150cffca22ea",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1308780,20 +1308780,7 @@
       }
     }
   },
-  "qa_open_product_fields": [
-    [
-      "model:motherboard:ax-b650-eagle-atx",
-      "color"
-    ],
-    [
-      "model:motherboard:b850m-force-wifi6e-microatx",
-      "color"
-    ],
-    [
-      "model:motherboard:b850m-gaming-wifi6e-microatx",
-      "color"
-    ]
-  ],
+  "qa_open_product_fields": [],
   "qa_closed_evidence": [
     [
       "case:antec:df700-flux",
@@ -1312937,6 +1312924,11 @@
     ],
     [
       "model:motherboard:ax-b650-eagle-atx",
+      "color",
+      "4acf844105e922a85e6af75efce08ce94f8a69e4b532ed1e6478777f634e256d"
+    ],
+    [
+      "model:motherboard:ax-b650-eagle-atx",
       "memory_max_gb",
       "22d026d1e1e0ba6231b171c87a93843ae267bc7afc5ae980b7bfc429d81c5fbb"
     ],
@@ -1313187,6 +1313179,11 @@
     ],
     [
       "model:motherboard:b850m-force-wifi6e-microatx",
+      "color",
+      "4b66fa727871d3a49a8d64205aa2b22a9a0536f1f0096bd525ad1b92240d02dd"
+    ],
+    [
+      "model:motherboard:b850m-force-wifi6e-microatx",
       "wireless",
       "afef97b4f440f8cdc08b32c9eee09967b8e294a18e6c2d0f3095170e2e33f2f8"
     ],
@@ -1313204,6 +1313201,11 @@
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
       "m2_slots",
       "09c26d8a5385727503c42ce73edfe7d9634d4befe7b3847d3a4c820ffaf77feb"
+    ],
+    [
+      "model:motherboard:b850m-gaming-wifi6e-microatx",
+      "color",
+      "ebc36ae16095381f8a8f47741d7baeca80975711c661a89c8ee0f4696ec9f709"
     ],
     [
       "model:motherboard:b850m-gaming-wifi6e-microatx",
@@ -1315299,6 +1315301,11 @@
     ],
     [
       "model:motherboard:ax-b650-eagle-atx",
+      "color",
+      "b80c5d41c7b87e892a8176e1f91c12e21b4abffdb4a6ad164df76e6a9f6abb76"
+    ],
+    [
+      "model:motherboard:ax-b650-eagle-atx",
       "memory_max_gb",
       "51e8ea280b44e16934d4d611901f3d3afc41789840acdff81942c2f65009cd52"
     ],
@@ -1315459,6 +1315466,11 @@
     ],
     [
       "model:motherboard:b850m-force-wifi6e-microatx",
+      "color",
+      "0e1d3655039c9700157b8f58e5b19a76a1a09ebbbd3b328ae9e26e3f954a4adc"
+    ],
+    [
+      "model:motherboard:b850m-force-wifi6e-microatx",
       "wireless",
       "7d36ee126b95294ae9ce9caeb059488632b23b54d51531fa214ea6d5424e71f5"
     ],
@@ -1315471,6 +1315483,11 @@
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
       "m2_slots",
       "26a6ce94f8d2ece150a6caa06e71f7d032764e0638a47b58e868257bb3dea578"
+    ],
+    [
+      "model:motherboard:b850m-gaming-wifi6e-microatx",
+      "color",
+      "0cb48a4f4750475d8007a56f3da050cf212fc0d0b6fe036162ac268c7c7e34fa"
     ],
     [
       "model:motherboard:b850m-gaming-wifi6e-microatx",
@@ -1316001,7 +1316018,7 @@
     },
     "distinct_disagreements": 5292,
     "distinct_product_fields": 4429,
-    "open_product_fields": 3,
+    "open_product_fields": 0,
     "audit_only_spec_comparisons": 4016,
     "audit_only_by_reason": {
       "calculated_volume": 6,
@@ -1316045,13 +1316062,9 @@
       "wrong_brand_filter": 23
     },
     "confirmed_wrong_shipped": 0,
-    "open_total": 3,
-    "open_by_kind": {
-      "spec_conflict": 3
-    },
-    "sampled_open_by_kind": {
-      "spec_conflict": 2
-    },
+    "open_total": 0,
+    "open_by_kind": {},
+    "sampled_open_by_kind": {},
     "reopened_reviews": 5,
     "legacy_unverified": 643,
     "by_scope": [
@@ -1317474,14 +1317487,7 @@
         "category": "motherboard",
         "field": "color",
         "disposition": "fixed",
-        "count": 1
-      },
-      {
-        "kind": "spec_conflict",
-        "category": "motherboard",
-        "field": "color",
-        "disposition": "open",
-        "count": 3
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1318303,15 +1318309,7 @@
         "count": 16
       }
     ],
-    "open_fields": [
-      {
-        "category": "motherboard",
-        "field": "color",
-        "decisions": 3,
-        "applicable": 510,
-        "per_1000": 5.88
-      }
-    ],
+    "open_fields": [],
     "audit": {
       "published_decisions": 2,
       "wrong_published": 0,
@@ -1318322,7 +1318320,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-30T00:15:46.396101+00:00",
+      "previous_generated_at": "2026-12-30T10:12:16.041340+00:00",
       "families": [
         {
           "category": "case",
@@ -1318363,32 +1318361,12 @@
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
-        },
-        {
-          "category": "motherboard",
-          "field": "color",
-          "applicable": 510,
-          "audited": 0,
-          "counts": {
-            "open": 3,
-            "new": 0,
-            "recurring": 3,
-            "reopened": 0,
-            "newly_unknown": 0
-          },
-          "per_1000": {
-            "open": 5.88,
-            "new": 0.0,
-            "recurring": 5.88,
-            "reopened": 0.0,
-            "newly_unknown": 0.0
-          }
         }
       ]
     },
     "decision_changes": {
       "changed_evidence": 0,
-      "new_overrides_without_shipped_change": 0
+      "new_overrides_without_shipped_change": 3
     },
     "critical": []
   }
