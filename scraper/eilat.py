@@ -40,10 +40,7 @@ import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-try:
-    from scraper.night import NIGHT_START_UTC_HOUR, scrape_night
-except ImportError:
-    from night import NIGHT_START_UTC_HOUR, scrape_night  # type: ignore[no-redef]
+from scraper.night import NIGHT_START_UTC_HOUR, scrape_night
 
 EILAT_CHANNEL = "eilat"
 # Ivory's Eilat price follows its regular price: across 9,225 repeat visits at
@@ -485,8 +482,8 @@ def attach(vendor: str, listings: list[dict], eilat_rows: dict[str, dict], *,
             # sort or total, and draws no history line.
             only["price_ils"] = None
             only["in_stock"] = False
-            for field in ("price_promo_ils", "price_was_ils", "promo_kind", "promo_text_raw"):
-                only.pop(field, None)
+            for name in ("price_promo_ils", "price_was_ils", "promo_kind", "promo_text_raw"):
+                only.pop(name, None)
             only["last_seen"] = row.get("_eilat_snapshot_night") or snapshot_day
             only["seen_day"] = only["eilat_last_seen"]
             only["stale"] = only["eilat_stale"]

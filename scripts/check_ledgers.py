@@ -48,10 +48,10 @@ from scraper.make_detail_pending import (  # noqa: E402
     _detail_key, _ivory_spec_keys_with_legacy, _usable_spec_keys, accepts_detail_specs, detail_sku,
 )
 from scraper.ops.lifecycle import replay  # noqa: E402
-from scraper.ops.registry import VENDORS, VENDOR_OF_ID  # noqa: E402
+from scraper.ops.registry import VENDORS, spider_of  # noqa: E402
 from scraper.ops.report import WINDOW_DAYS  # noqa: E402
 from scraper.ops.snapshots import DAY_RE, Crawl, load_crawls, read_rows, split_crawls  # noqa: E402
-from scraper.site_data import _image_vendor_key, _safe_image_stem, follow_aliases  # noqa: E402
+from scraper.site_data import _safe_image_stem, follow_aliases  # noqa: E402
 from scraper.specs.resolvers import reference  # noqa: E402
 from scripts.ledger_budgets import BUDGETS  # noqa: E402
 
@@ -575,7 +575,7 @@ def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
     live_keys = (row.get("listing_key") or "" for row in catalog.get("listings") or [])
     for key in chain(source_keys, live_keys):
         vendor = key.split(":", 1)[0]
-        candidates.discard(VENDOR_OF_ID.get(vendor, vendor))
+        candidates.discard(spider_of(vendor))
     days = sorted((p for p in raw.iterdir() if p.is_dir() and DAY_RE.fullmatch(p.name)
                    and p.name <= night.isoformat()), reverse=True)
     cutoff = night - timedelta(days=ABSENT_DAYS)
@@ -602,7 +602,7 @@ def _expired_paused_listings(catalog: dict, raw: Path) -> PausedListings:
                 for key, row in latest.items.items():
                     result.keys.add(key)
                     for sku in {str(row.sku)} | pages.get(str(row.sku), set()) if row.sku else ():
-                        result.covers.add(f"{_image_vendor_key(vendor)}/{_safe_image_stem(sku)}.webp")
+                        result.covers.add(f"{spider_of(vendor)}/{_safe_image_stem(sku)}.webp")
                         result.codes.add(re.sub(r"[^A-Z0-9]", "", sku.upper()))
             break
     return result
@@ -766,7 +766,7 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
                              (qa or {}).get("cases") or [], catalog.get("pid_aliases"))
     out["qa_dismissed keys with no case"], out[RESTING_DISMISSALS] = split_resting(stale, catalog)
 
-    images = [(_image_vendor_key(e.get("vendor_id")), str(e.get("image_url") or ""))
+    images = [(spider_of(e.get("vendor_id")), str(e.get("image_url") or ""))
               for e in catalog.get("listings") or []]
     out["image blocklist entries matching nothing"] = [
         item for item in (_read(MATCHING / "image_blocklist.json", {}).get("blocked") or [])
@@ -826,7 +826,7 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     out["detail ledger drift"] = drift
 
     used = paused.covers | {
-        f"{_image_vendor_key(e.get('vendor_id'))}/{_safe_image_stem(str(e['vendor_sku']))}.webp"
+        f"{spider_of(e.get('vendor_id'))}/{_safe_image_stem(str(e['vendor_sku']))}.webp"
         for e in catalog.get("listings") or [] if e.get("vendor_sku")
     }
     out["cover files no listing uses"] = sorted(

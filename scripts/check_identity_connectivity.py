@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from scraper.matching import match_listings
+from scraper.grouping import match_listings
 from check_identity_merge import FAILURES, check_i1
 
 
@@ -58,6 +58,27 @@ def main() -> int:
             print(f"[identity-connectivity] FAIL {label} must still connect")
             return 1
     print("[identity-connectivity] pass - surviving model/part-number bridges still join")
+
+    # Barcodes can chain: once B has moved onto A, a third listing that shares
+    # B's other barcode must follow it there, not land on B's retired id and
+    # drop out of the catalog.
+    def boxed(vendor, sku, **barcodes):
+        return {"vendor_id": vendor, "vendor_sku": sku, "listing_key": f"{vendor}:{sku}",
+                "category_normalized": "other_part", "title_raw": f"part from {vendor}",
+                "attributes": barcodes}
+
+    chain = [boxed("aa", "x1", ean="4711377001168"),
+             boxed("bb", "x2", ean="4711377001168", upc="0761345100908"),
+             boxed("cc", "x3", upc="0761345100908"),
+             boxed("dd", "x4", ean="5030917290220")]
+    with TemporaryDirectory() as tmp:
+        manual = Path(tmp) / "manual.json"
+        manual.write_text('{"products": [], "blocked_pairs": []}', encoding="utf-8")
+        products = match_listings(chain, manual_path=manual)["products"]
+    if sorted(len(p["offers"]) for p in products) != [1, 3]:
+        print(f"[identity-connectivity] FAIL chained barcodes gave {[len(p['offers']) for p in products]} offers")
+        return 1
+    print("[identity-connectivity] pass - chained barcodes keep every offer")
     return 0
 
 

@@ -551,10 +551,7 @@ def override_facts(category: str | None, entry: dict) -> dict[str, list[Fact]]:
 
 def _reference_module():
     """scraper.pcpartdb, imported lazily (it is optional enrichment)."""
-    try:
-        from scraper import pcpartdb
-    except ImportError:  # pragma: no cover - direct-module execution
-        import pcpartdb  # type: ignore
+    from scraper import pcpartdb
 
     return pcpartdb
 

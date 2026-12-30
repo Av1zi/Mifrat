@@ -145,6 +145,8 @@ const SOCKET_TOKENS = [
 const CHIPSET_SOCKET: Record<string, string> = {
   // AMD AM4
   A320: "AM4",
+  B350: "AM4",
+  X370: "AM4",
   B450: "AM4",
   X470: "AM4",
   A520: "AM4",
@@ -179,12 +181,16 @@ const CHIPSET_SOCKET: Record<string, string> = {
   Z490: "LGA1200",
   B460: "LGA1200",
   H470: "LGA1200",
+  H410: "LGA1200",
+  H510: "LGA1200",
   B560: "LGA1200",
   H570: "LGA1200",
   Z590: "LGA1200",
 
   // Intel LGA1151
   Z390: "LGA1151",
+  H370: "LGA1151",
+  B365: "LGA1151",
   B360: "LGA1151",
   H310: "LGA1151",
   Z370: "LGA1151",
@@ -196,8 +202,13 @@ const CHIPSET_SOCKET: Record<string, string> = {
   B150: "LGA1151",
   H110: "LGA1151",
 
-  // HEDT / older
+  // HEDT / workstation
   X299: "LGA2066",
+  X399: "TR4",
+  TRX40: "STRX4",
+  WRX80: "SWRX8",
+  TRX50: "STR5",
+  WRX90: "STR5",
 };
 
 const CHIPSET_TOKENS = Object.keys(CHIPSET_SOCKET).sort(
@@ -260,24 +271,27 @@ function socketTokensFromSpec(p: Product, fields: string[]): string[] {
   return unique(values);
 }
 
-function inferCpuSockets(p: Product): string[] {
+/** Socket from the model number, for a CPU whose sheet and title name none.
+A series this doesn't know stays unknown. */
+export function inferCpuSockets(p: Product): string[] {
   const text = `${p.brand ?? ""} ${p.model ?? ""} ${p.name}`.toUpperCase();
 
   if (text.includes("THREADRIPPER")) {
-    const m = text.match(/THREADRIPPER\s?(?:\d\s?)?(\d{4})/);
-    if (m) {
-      const first = m[1][0];
+    const m = text.match(/THREADRIPPER\s*(?:PRO\s*)?(\d)\d{3}(W?)/);
+    if (!m) return [];
+    // PRO models end in WX, except the 2000 series (2990WX), which has no PRO.
+    const pro = m[2] === "W";
 
-      if (first === "7") return ["STR5"];
-      if (first === "5") return ["STRX4"];
-      if (first === "3") return ["TR4"];
-    }
+    if (m[1] === "9" || m[1] === "7") return ["STR5"];
+    if (m[1] === "5") return ["SWRX8"];
+    if (m[1] === "3") return [pro ? "SWRX8" : "STRX4"];
+    if (m[1] === "2" || m[1] === "1") return ["TR4"];
 
     return [];
   }
 
   if (text.includes("RYZEN")) {
-    const m = text.match(/RYZEN\s?(?:\d\s?)?(\d{4})/);
+    const m = text.match(/RYZEN\s?(?:\d\s?)?(?:PRO\s?)?(\d{4})/);
     if (m) {
       const first = m[1][0];
 
@@ -289,18 +303,19 @@ function inferCpuSockets(p: Product): string[] {
   }
 
   if (text.includes("CORE ULTRA")) {
-    return ["LGA1851"];
+    // Series 2 desktop only: later Core Ultra desktop chips change socket.
+    return /CORE ULTRA\s?\d\s?2\d\d/.test(text) ? ["LGA1851"] : [];
   }
 
-  const intel = text.match(/I[3579][- ]?(\d{2})\d{3}/);
+  // Generation = the digits before the last three: 8700 -> 8, 13600 -> 13.
+  // X models (7820X, 10900X) are workstation chips on another socket.
+  const intel = text.match(/I[3579][- ]?(\d{1,2})\d{3}(?![\dX])/);
   if (intel) {
     const gen = parseInt(intel[1], 10);
 
     if (gen >= 12 && gen <= 14) return ["LGA1700"];
     if (gen === 10 || gen === 11) return ["LGA1200"];
-    if (gen >= 6 && gen <= 9) return ["LGA1151"];
-    if (gen === 4 || gen === 5) return ["LGA1150"];
-    if (gen === 2 || gen === 3) return ["LGA1155"];
+    if (gen >= 7 && gen <= 9) return ["LGA1151"];
   }
 
   return [];

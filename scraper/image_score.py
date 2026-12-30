@@ -40,6 +40,7 @@ import json
 from pathlib import Path
 
 from scraper.image_urls import is_probably_not_a_photo, url_shape_score
+from scraper.ops.registry import spider_of
 
 PRIORITY_PATH = Path("data/matching/image_vendor_priority.json")
 BLOCKLIST_PATH = Path("data/matching/image_blocklist.json")
@@ -59,9 +60,6 @@ BLOCKLIST_PATH = Path("data/matching/image_blocklist.json")
 # larger detail gallery is WAF-blocked), so it should win only when no other
 # vendor has a photo. Mirrors the committed table.
 DEFAULT_ORDER = ("tms", "yahav", "onepc", "ivory", "plonter", "ksp")
-
-# Vendor ids on offers use "1pc"; image folders use "onepc".
-_VENDOR_FOLDER = {"1pc": "onepc", "onepc": "onepc"}
 
 _KIND_BONUS = {
     "detail": 3.0,         # detail-page main image (og:image)
@@ -106,10 +104,6 @@ TILE_EDGE = 300
 
 _priority_cache: dict | None = None
 _blocklist_cache: list | None = None
-
-
-def vendor_folder(vendor_id: str | None) -> str:
-    return _VENDOR_FOLDER.get(str(vendor_id or ""), str(vendor_id or ""))
 
 
 def blocklist(reload: bool = False) -> list[tuple[str, str]]:
@@ -192,7 +186,7 @@ def score_candidate(candidate: dict, *, category: str = "",
         return -100.0
     score = _SHAPE_WEIGHT * shape
 
-    vendor = vendor_folder(candidate.get("vendor"))
+    vendor = spider_of(candidate.get("vendor"))
     if vendor:
         for blocked_vendor, fragment in blocklist():
             if vendor == blocked_vendor and fragment in url:

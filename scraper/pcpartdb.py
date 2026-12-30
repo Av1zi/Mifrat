@@ -19,9 +19,9 @@ import urllib.request
 from pathlib import Path
 
 try:
-    from rapidfuzz import fuzz
+    from rapidfuzz import fuzz, process
 except ImportError:
-    fuzz = None
+    fuzz = process = None
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -409,8 +409,22 @@ def _tokens(value: str) -> set[str]:
     return set(value.split())
 
 
+def _search_name(part: dict) -> str:
+    return part.get("search_name") or _norm_name(part.get("name"))
+
+
+# Unmatched query tokens ("ti" in "rtx 4070 ti" against a plain 4070 row)
+# must block the model-token shortcut: the model token alone would tie a Ti
+# with its plain sibling at 95. These chip-family words are the only extras
+# it allows.
+_FAMILY_WORDS = frozenset({"geforce", "radeon", "amd", "intel", "nvidia", "rtx", "gtx", "rx"})
+# Partial ratio can help with longer cleaned titles, but can also overmatch
+# short junk, so only longer queries use it.
+_PARTIAL_RATIO_MIN_CHARS = 12
+
+
 def _score(query_norm: str, part: dict) -> float:
-    name_norm = part.get("search_name") or _norm_name(part.get("name"))
+    name_norm = _search_name(part)
 
     if not query_norm or not name_norm:
         return 0.0
@@ -434,10 +448,6 @@ def _score(query_norm: str, part: dict) -> float:
         if _MODEL_TOKEN_RE.match(token)
     }
 
-    # Unmatched query tokens ("ti" in "rtx 4070 ti" against a plain 4070 row)
-    # must block the shortcut: the model token alone would tie a Ti with its
-    # plain sibling at 95. Chip-family words are the only allowed extras.
-    _FAMILY_WORDS = {"geforce", "radeon", "amd", "intel", "nvidia", "rtx", "gtx", "rx"}
     if (model_tokens and model_tokens <= name_tokens
             and (query_tokens - name_tokens) <= _FAMILY_WORDS):
         return 95.0
@@ -450,12 +460,64 @@ def _score(query_norm: str, part: dict) -> float:
         fuzz.token_sort_ratio(query_norm, name_norm),
     )
 
-    # Partial ratio can help with longer cleaned titles, but can also
-    # overmatch short junk, so only use it for longer queries.
-    if len(query_norm) >= 12:
+    if len(query_norm) >= _PARTIAL_RATIO_MIN_CHARS:
         score = max(score, fuzz.partial_ratio(query_norm, name_norm))
 
     return float(score)
+
+
+class _Pool:
+    """One category's rows, prepared for scoring a query against all of them.
+
+    `scores` returns exactly what `_score` gives each row, for the rows that
+    reach the threshold: `check_reference_pool` in scripts/check_spec_merge.py
+    holds the two together. Scoring row by row took two thirds of a catalog
+    build.
+    """
+
+    def __init__(self, parts: list[dict]):
+        self.parts = parts
+        self.names = [_search_name(part) for part in parts]
+        self.rows_with: dict[str, set[int]] = {}
+        for row, name in enumerate(self.names):
+            for token in _tokens(name):
+                self.rows_with.setdefault(token, set()).add(row)
+
+    def _with_all(self, tokens: set[str]) -> set[int]:
+        found = [self.rows_with.get(token, set()) for token in tokens]
+        return set.intersection(*found) if found else set()
+
+    def scores(self, query_norm: str, threshold: float) -> dict[int, float]:
+        """Row number -> score, in row order."""
+        best: dict[int, float] = {}
+        scorers = [fuzz.token_set_ratio, fuzz.token_sort_ratio]
+        if len(query_norm) >= _PARTIAL_RATIO_MIN_CHARS:
+            scorers.append(fuzz.partial_ratio)
+        for scorer in scorers:
+            for _, score, row in process.extract(query_norm, self.names, scorer=scorer,
+                                                 score_cutoff=threshold, limit=None):
+                best[row] = max(score, best.get(row, 0.0))
+        # The fixed scores replace the fuzzy one, weakest rule first.
+        tokens = _tokens(query_norm)
+        model_tokens = {token for token in tokens if _MODEL_TOKEN_RE.match(token)}
+        for row in self._with_all(model_tokens):
+            if tokens - _tokens(self.names[row]) <= _FAMILY_WORDS:
+                best[row] = 95.0
+        if len(tokens) >= 2:
+            best.update(dict.fromkeys(self._with_all(tokens), 98.0))
+        best.update((row, 100.0) for row in self._with_all(tokens) if self.names[row] == query_norm)
+        return {row: best[row] for row in sorted(best) if self.names[row] and best[row] >= threshold}
+
+
+_POOLS: dict[str | None, _Pool] = {}
+
+
+def _pool(category: str | None) -> _Pool:
+    if category not in _POOLS:
+        parts = load_index()["parts"]
+        _POOLS[category] = _Pool([part for part in parts if part["cat"] == category]
+                                 if category else parts)
+    return _POOLS[category]
 
 
 def find_matches(
@@ -471,29 +533,19 @@ def find_matches(
     if not query_norm:
         return []
 
-    index = load_index()
-    pool = index["parts"]
-
-    if category:
-        pool = [part for part in pool if part["cat"] == category]
-
+    pool = _pool(category)
     scored: list[tuple[float, dict]] = []
     seen: set[tuple] = set()
 
-    for part in pool:
-        score = _score(query_norm, part)
-        if score < threshold:
-            continue
-
+    for row, score in pool.scores(query_norm, threshold).items():
+        part = pool.parts[row]
         dedupe_key = (
             part["cat"],
-            part.get("search_name") or _norm_name(part.get("name")),
+            pool.names[row],
             json.dumps(part.get("specs", {}), sort_keys=True, ensure_ascii=False),
         )
-
         if dedupe_key in seen:
             continue
-
         seen.add(dedupe_key)
         scored.append((score, part))
 

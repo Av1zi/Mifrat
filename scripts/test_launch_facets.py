@@ -47,6 +47,21 @@ class LaunchFacetAuditReasonTests(unittest.TestCase):
     def test_storage_interface_with_matching_m2_form_factor_is_compatible(self):
         self.assertEqual(self._reason(), "compatible_storage")
 
+    def test_module_designation_names_no_pcie_generation(self):
+        self.assertEqual(
+            self._reason(final_value="PCIe Gen 5.0 x4", kept_value="PCIe Gen 5.0 x4"),
+            "compatible_storage",
+        )
+
+    def test_other_module_sizes_follow_the_same_rule(self):
+        self.assertEqual(
+            self._reason(dropped_value="M.2 2230 (S3-M)", form_factor="M.2-2230"),
+            "compatible_storage",
+        )
+
+    def test_kept_value_that_is_not_the_final_one_keeps_conflict_open(self):
+        self.assertIsNone(self._reason(final_value="PCIe Gen 5.0 x4"))
+
     def test_unobserved_extra_suffix_keeps_conflict_open(self):
         self.assertIsNone(
             self._reason(dropped_value="M.2 2280 (S3-M) PCIe Gen 4.0 x4")
@@ -87,14 +102,6 @@ class LaunchFacetAuditReasonTests(unittest.TestCase):
 
     def test_missing_independent_form_factor_keeps_conflict_open(self):
         self.assertIsNone(self._reason(form_factor=None))
-
-    def test_different_generation_keeps_conflict_open(self):
-        self.assertIsNone(
-            self._reason(
-                final_value="PCIe Gen 5.0 x4",
-                kept_value="PCIe Gen 5.0 x4",
-            )
-        )
 
     def test_explicit_other_bus_keeps_conflict_open(self):
         self.assertIsNone(

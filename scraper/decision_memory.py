@@ -19,13 +19,9 @@ the catalog carried it.
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
-try:
-    from scraper import qa_reporting
-except ImportError:  # Script-path normalize
-    import qa_reporting  # type: ignore[no-redef]
+from scraper import qa_reporting
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "data/matching/decision_anchors.json"
@@ -145,7 +141,3 @@ def outdated(memory: dict | None, catalog: dict, dismissed: frozenset[str]) -> f
         if not same:
             changed.update({key, f"{kind}|{product['product_id']}|{extra}"})
     return frozenset(changed)
-
-
-def write_seed(payload: dict) -> None:
-    SEED.write_text(json.dumps(payload, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")

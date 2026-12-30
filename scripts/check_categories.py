@@ -110,6 +110,9 @@ LISTINGS = [
     ("case", "Antec P20C Tempered Glass panel only", "accessories"),
     # Bracket and controller are is-a words in the classifier too (README I).
     ("storage", "Fractal Design FD-A-BRKT-001 HDD bracket", "accessories"),
+    # Fractal's FD-A codes are accessories; its FD-C codes are cases.
+    ("storage", "כונן SSD Fractal Design FD-A-TRAY-002", "accessories"),
+    ("case", "מארז Fractal Design FD-C-TOR1A-01", "case"),
     ("case_fans", "Corsair iCUE Commander CORE XT fan controller", "accessories"),
     ("case_fans", "Lian Li UNI FAN SL120 V2 3-pack with controller", "case_fan"),
 ]

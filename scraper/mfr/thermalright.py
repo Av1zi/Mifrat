@@ -39,7 +39,7 @@ def match(entries_by_key: dict[str, dict], product: dict) -> dict | None:
         if entry:
             return entry
     # Whole-token prefix: "TL C12CG" must not match the slug "tl-c12c".
-    words = re.findall(r"[a-z0-9]+", re.sub(r"(?i)thermalright", " ",
+    words = re.findall(r"[a-z0-9]+", re.sub(r"(?i)\bthermalright\b", " ",
                                            str(product.get("canonical_name") or "")).lower())
     best, tie = None, False
     for entry in entries_by_key.values():

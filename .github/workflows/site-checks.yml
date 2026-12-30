@@ -18,6 +18,7 @@ on:
       - 'site/**'
       - 'scraper/identity.py'
       - 'scraper/identity_review.py'
+      - 'scraper/grouping.py'
       - 'scraper/matching.py'
       - 'scraper/specs/**'
       - 'requirements.txt'

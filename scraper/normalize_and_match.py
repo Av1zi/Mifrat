@@ -26,66 +26,47 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-# Script-path invocation (`python scraper/normalize_and_match.py`, used by
-# normalize-and-deploy.yml) puts scraper/ — not the repo root — on sys.path,
-# so `from scraper...` fails and the fallback below loads site_data as a
-# top-level module. Insert the repo root so the absolute imports work from
-# both entrypoints (`python scraper/...` and `python -m scraper....`).
+# `python scraper/normalize_and_match.py` (normalize-and-deploy.yml) puts
+# scraper/ on sys.path, not the repo root the absolute imports need.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-try:
-    from scraper.matching import (
-        apply_bundle_mpn,
-        dedupe_enriched_listings,
-        enrich_listing,
-        find_cross_product_twin_cases,
-        find_duplicate_vendor_cases,
-        find_naming_conflict_cases,
-        flag_identity_collisions,
-        flag_title_axis_conflicts,
-        listing_key,
-        match_listings,
-        match_text,
-        mpn_affix_related,
-        name_from_attributes,
-        prefer_longer_mpn,
-        suggest_fuzzy_matches,
-    )
-    from scraper.specs import build_product_specs, extract_attributes, schema
-    from scraper.site_data import _write_json_atomic, collect_qa, write_site_data
-    from scraper.build_price_history import build_price_history
-    from scraper.image_urls import best_of, candidate_urls
-    from scraper.text_hygiene import clean_tree
-    from scraper.night import STALE_LOOKBACK_DAYS, scrape_night
-    from scraper import decision_memory, eilat, qa_reporting
-    from scraper import identity
-except ImportError:
-    from matching import (
-        apply_bundle_mpn,
-        dedupe_enriched_listings,
-        enrich_listing,
-        find_cross_product_twin_cases,
-        find_duplicate_vendor_cases,
-        find_naming_conflict_cases,
-        flag_title_axis_conflicts,
-        listing_key,
-        match_listings,
-        match_text,
-        mpn_affix_related,
-        name_from_attributes,
-        prefer_longer_mpn,
-        suggest_fuzzy_matches,
-    )
-    from specs import build_product_specs, extract_attributes, schema
-    from site_data import _write_json_atomic, collect_qa, write_site_data
-    from image_urls import best_of, candidate_urls  # type: ignore[no-redef]
-    from build_price_history import build_price_history
-    from text_hygiene import clean_tree  # type: ignore[no-redef]
-    from night import STALE_LOOKBACK_DAYS, scrape_night  # type: ignore[no-redef]
-    import decision_memory  # type: ignore[no-redef]
-    import qa_reporting  # type: ignore[no-redef]
-    import eilat  # type: ignore[no-redef]
-    import identity  # type: ignore[no-redef]
+from scraper import decision_memory, eilat, identity, qa_reporting
+from scraper.build_price_history import build_price_history
+from scraper.extract import store as extract_store
+from scraper.grouping import match_listings
+from scraper.identity_review import candidates as identity_review_candidates
+from scraper.image_urls import best_of, candidate_urls
+from scraper.matching import (
+    apply_bundle_mpn,
+    dedupe_enriched_listings,
+    enrich_listing,
+    find_cross_product_twin_cases,
+    find_duplicate_vendor_cases,
+    find_naming_conflict_cases,
+    flag_identity_collisions,
+    flag_title_axis_conflicts,
+    listing_key,
+    match_text,
+    mpn_affix_related,
+    name_from_attributes,
+    prefer_longer_mpn,
+    suggest_fuzzy_matches,
+)
+from scraper.night import STALE_LOOKBACK_DAYS, scrape_night
+from scraper.ops.registry import spider_of, vendor_id_of
+from scraper.qa_metrics import add_metrics
+from scraper.site_data import (
+    _load_qa_dismissed,
+    _write_json_atomic,
+    collect_qa,
+    follow_aliases,
+    write_site_data,
+)
+from scraper.specs import schema
+from scraper.specs.api import build_product_specs, extract_attributes
+from scraper.specs.override_audit import OverrideAudit
+from scraper.specs.resolution import reopen_uncertain
+from scraper.text_hygiene import clean_tree
 
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -106,12 +87,6 @@ VENDOR_SPIDER_NAMES = ["tms", "onepc", "ivory", "yahav", "ksp"]
 # part number as extra.mpn, which fills `mpn` but never replaces the uin.
 # Matching already refuses pure-numeric MPNs, so a uin cannot merge products.
 NUMERIC_ID_VENDORS = {"onepc", "yahav", "ksp"}
-
-# Supports either onepc.jsonl or 1pc.jsonl.
-VENDOR_FILE_ALIASES = {
-    "onepc": ["onepc", "1pc"],
-    "1pc": ["1pc", "onepc"],
-}
 
 try:
     from zoneinfo import ZoneInfo
@@ -159,17 +134,14 @@ def find_latest_snapshot(vendor_spider_name: str, today: datetime):
     tomorrow's UTC date after 21:00 UTC: a crawl that started then sits in
     that folder.
     """
-    base_names = VENDOR_FILE_ALIASES.get(vendor_spider_name, [vendor_spider_name])
     newest = datetime.combine(scrape_night(today), datetime.min.time(), tzinfo=timezone.utc)
 
     for offset in range(STALE_LOOKBACK_DAYS + 1):
         day = newest - timedelta(days=offset)
         day_str = _date_str(day)
-
-        for name in base_names:
-            candidate = RAW_DIR / day_str / f"{name}.jsonl"
-            if candidate.exists():
-                return candidate, day_str
+        candidate = RAW_DIR / day_str / f"{vendor_spider_name}.jsonl"
+        if candidate.exists():
+            return candidate, day_str
 
     return None
 
@@ -600,9 +572,8 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
     ivory_skus = Counter(str(e.get("vendor_sku") or "").strip() for e in enriched
                          if e.get("vendor_id") == "ivory")
     for vendor in vendors:
-        norm = "onepc" if vendor in ("1pc", "onepc") else vendor
-        vendor_key = norm
-        path = RAW_DIR / "detail" / f"{norm}.jsonl"
+        vendor_key = spider_of(vendor)
+        path = RAW_DIR / "detail" / f"{vendor_key}.jsonl"
         if not path.exists():
             continue
         with path.open(encoding="utf-8") as f:
@@ -660,7 +631,7 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
         if not sku:
             continue
         vendor_id = e.get("vendor_id")
-        vendor_key = "onepc" if vendor_id in ("1pc", "onepc") else str(vendor_id or "")
+        vendor_key = spider_of(vendor_id)
         key = (vendor_key, sku)
         if vendor_key == "ivory":
             catalog_id = eilat.ivory_catalog_id(str(e.get("url") or ""))
@@ -702,11 +673,8 @@ def _merge_detail_specs(enriched: list[dict]) -> list[dict]:
                 # ("189654 Intel…") so packaging codes in the real SKU
                 # (C225FT=Tray) were invisible to the parsers. Rebuild the
                 # match text and re-extract so _packaging_from_codes sees it.
-                try:
-                    e["match_text"] = match_text(e)
-                    _reextract_attributes(e)
-                except Exception:
-                    pass
+                e["match_text"] = match_text(e)
+                _reextract_attributes(e)
         if key in detail_index:
             meta = e.setdefault("vendor_meta", {})
             meta["detail_specs"] = detail_index[key]
@@ -1012,7 +980,29 @@ def _attach_eilat(enriched: list[dict], main_state: dict[str, dict],
     return eilat_only, states
 
 
-def build_catalog(today: datetime, *, override_audit=None, overrides: dict | None = None):
+def read_previous_catalog(path: Path | None = None) -> dict | None:
+    """The last build's catalog, or None on a first build.
+
+    It carries the retired-id aliases and the decision memory, so a damaged
+    file stops the build: treating it as a first build would publish a catalog
+    that has forgotten both.
+    """
+    path = OUTPUT_PATH if path is None else path
+    if not path.exists():
+        return None
+    try:
+        catalog = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise SystemExit(f"[error] {path} is damaged ({exc}); restore it from git before rebuilding") from exc
+    if not isinstance(catalog, dict):
+        raise SystemExit(f"[error] {path} is not a catalog; restore it from git before rebuilding")
+    return catalog
+
+
+def build_catalog(today: datetime, *, previous: dict | None = None, override_audit=None,
+                  overrides: dict | None = None):
+    """(catalog, review queue, spec report) of this build; `previous` defaults to
+    the catalog on disk."""
     all_listings = []
     source_listing_keys = set()
     skipped_vendors = []
@@ -1047,7 +1037,7 @@ def build_catalog(today: datetime, *, override_audit=None, overrides: dict | Non
         listings = [r for r in listings if r.get("channel") in (None, "main")]
 
         seen_day, is_stale = _snapshot_freshness(listings, snapshot_date, today)
-        main_state["1pc" if vendor_spider_name == "onepc" else vendor_spider_name] = {
+        main_state[vendor_id_of(vendor_spider_name)] = {
             "stale": is_stale, "snapshot_date": snapshot_date}
         if vendor_spider_name == "tms":
             main_state["tms"]["tms_run"] = eilat.tms_run_id(listings)
@@ -1061,9 +1051,7 @@ def build_catalog(today: datetime, *, override_audit=None, overrides: dict | Non
             listing["stale"] = is_stale
 
             if not listing.get("vendor_id"):
-                listing["vendor_id"] = (
-                    "1pc" if vendor_spider_name == "onepc" else vendor_spider_name
-                )
+                listing["vendor_id"] = vendor_id_of(vendor_spider_name)
 
         level = "warn" if is_stale else "ok"
         print(
@@ -1086,17 +1074,12 @@ def build_catalog(today: datetime, *, override_audit=None, overrides: dict | Non
 
     # The last build's listing -> pid map, so a split keeps the bare pid on
     # the part that held it (pid stability, review 2 2026-11-12).
-    previous_assignments: dict[str, str] = {}
-    previous_catalog = None
-    try:
-        with open(OUTPUT_PATH, encoding="utf-8") as previous_file:
-            previous_catalog = json.load(previous_file)
-            for row in previous_catalog.get("listings") or []:
-                if row.get("listing_key") and row.get("product_id"):
-                    previous_assignments[str(row["listing_key"])] = str(row["product_id"])
-    except (OSError, ValueError):
-        previous_assignments = {}
-        previous_catalog = None
+    if previous is None:
+        previous = read_previous_catalog()
+    previous_assignments = {
+        str(row["listing_key"]): str(row["product_id"])
+        for row in (previous or {}).get("listings") or []
+        if row.get("listing_key") and row.get("product_id")}
     match_result = match_listings(enriched, manual_path=MANUAL_PATH,
                                   previous_assignments=previous_assignments)
 
@@ -1112,19 +1095,14 @@ def build_catalog(today: datetime, *, override_audit=None, overrides: dict | Non
     # first build. The same resolver still refuses ambiguous split holders.
     alias_catalog = {"products": match_result["products"], "listings": enriched,
                      "pid_aliases": match_result.get("pid_aliases") or {}}
-    _carry_pid_aliases(alias_catalog, previous_catalog)
+    _carry_pid_aliases(alias_catalog, previous)
     match_result["pid_aliases"] = alias_catalog["pid_aliases"]
-    previous_catalog = None
 
     # Specs: merge every offer's typed facts with the Tier-0 reference data,
     # manual overrides and cross-field validation, then re-derive the legacy
     # `attributes` view from the merged sheet (scraper/specs/). Products end
     # up with `specs` (fixed key set, nulls included) + `spec_sources`.
     # Pid-keyed stores read THIS run's renames too (audit K follow-up).
-    try:
-        from scraper.extract import store as extract_store
-    except ImportError:  # script-path run
-        from extract import store as extract_store  # type: ignore[no-redef]
     extract_store.set_run_aliases(match_result.get("pid_aliases"))
     spec_report = build_product_specs(match_result["products"], enriched, overrides=overrides,
                                       capture=override_audit.capture if override_audit is not None else None)
@@ -1156,12 +1134,9 @@ def build_catalog(today: datetime, *, override_audit=None, overrides: dict | Non
     # public #/qa page (see site_data.write_site_data). Naming-conflict
     # cases (tier-4c flags) ride along the same way, as do the identity
     # decisions from the identity tier (plan §3.5).
-    try:
-        review_queue = list(review_queue) + find_duplicate_vendor_cases(
-            match_result["products"]
-        ) + find_naming_conflict_cases(match_result["products"])
-    except Exception:
-        pass
+    review_queue = (list(review_queue)
+                    + find_duplicate_vendor_cases(match_result["products"])
+                    + find_naming_conflict_cases(match_result["products"]))
 
     identity_cases = _collect_identity_cases(match_result["products"], enriched, original_identity, alias_map)
     review_queue = list(review_queue) + identity_cases
@@ -1187,8 +1162,6 @@ def build_catalog(today: datetime, *, override_audit=None, overrides: dict | Non
     source_revision = os.environ.get("MIFRAT_CATALOG_SOURCE_REV")
     if source_revision:
         catalog["source_revision"] = source_revision
-    from scraper.site_data import _load_qa_dismissed, follow_aliases
-    from scraper.specs.resolution import reopen_uncertain
     dismissed = follow_aliases(_load_qa_dismissed(), catalog.get("pid_aliases"))
     settled = qa_reporting.settled_identity(identity_cases, catalog, qa_reporting.read_decisions())
     reopen_uncertain(spec_report, [case for case in identity_cases if id(case) not in settled], dismissed)
@@ -1226,7 +1199,6 @@ def _collect_identity_cases(products: list[dict], enriched: list[dict], original
     identity_cases += find_cross_product_twin_cases(products)
     # Titles of one product stating two colours / lighting / GPU chips (A2).
     identity_cases += flag_title_axis_conflicts(products, identity_cases)
-    from scraper.identity_review import candidates as identity_review_candidates
     identity_cases += identity_review_candidates(enriched, MANUAL_PATH)
     return identity_cases
 
@@ -1302,21 +1274,20 @@ def main():
         pass
     today = datetime.now(timezone.utc)
 
-    from scraper.specs.override_audit import OverrideAudit
-    from scraper.site_data import _load_qa_dismissed, follow_aliases
     input_hashes = qa_reporting.input_hashes()
     override_audit = OverrideAudit()
-    catalog, review_queue, spec_report = build_catalog(today, override_audit=override_audit)
+    previous = read_previous_catalog()
+    catalog, review_queue, spec_report = build_catalog(today, previous=previous,
+                                                       override_audit=override_audit)
 
-    # Resolve earlier builds' product ids before anything is written: the
-    # previous catalog is still on disk at this point (§3.6).
-    previous = None
-    if OUTPUT_PATH.exists():
-        try:
-            with open(OUTPUT_PATH, encoding="utf-8") as previous_file:
-                previous = json.load(previous_file)
-        except (OSError, json.JSONDecodeError):
-            previous = None
+    # Zero listings across every vendor means the whole pipeline is broken.
+    # Stop before anything is written: the catalog on disk holds the aliases
+    # and decision memory the next build needs.
+    if not catalog["listings"]:
+        print("[error] zero listings across all vendors — failing the job", file=sys.stderr)
+        sys.exit(1)
+
+    # Resolve earlier builds' product ids (§3.6).
     _carry_pid_aliases(catalog, previous)
 
     catalog["source_revision"] = qa_reporting.source_revision()
@@ -1328,7 +1299,6 @@ def main():
                                                         dismissed=_load_qa_dismissed())
     override_effects = override_audit.compare(catalog, qa_result, spec_report, dismissed,
                                               decisions, _finalize_override_candidate)
-    from scraper.qa_metrics import add_metrics
     trend_baseline = qa_reporting.published_trend_baseline(previous, catalog["source_revision"])
     add_metrics(qa_result, catalog, trend_baseline, spec_report, override_effects=override_effects)
     catalog["qa_summary"] = qa_result["summary"]
@@ -1336,40 +1306,24 @@ def main():
     DATA_DIR.mkdir(exist_ok=True)
     MANUAL_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(catalog, f, ensure_ascii=False, indent=2)
-
-    with open(REVIEW_PATH, "w", encoding="utf-8") as f:
-        json.dump(review_queue, f, ensure_ascii=False, indent=2)
+    _write_json_atomic(OUTPUT_PATH, catalog, indent=2)
+    _write_json_atomic(REVIEW_PATH, review_queue, indent=2)
 
     # Visible evidence queue for scraper/specs/labels.py: every vendor detail
     # label that mapped to no schema field, grouped by category with a count
     # and sample product ids. Read by `python -m scraper.specs.report_gaps`.
-    with open(DATA_DIR / "spec_gaps.json", "w", encoding="utf-8") as f:
-        gaps = (spec_report or {}).get("label_gaps") or []
-        json.dump(
+    _write_json_atomic(DATA_DIR / "spec_gaps.json", {
+        "generated_at": today.isoformat(),
+        "gaps": [
             {
-                "generated_at": today.isoformat(),
-                "gaps": [
-                    {
-                        "category": gap.get("category"),
-                        "label": gap.get("label"),
-                        "count": gap.get("count"),
-                        "products": (gap.get("products") or [])[:3],
-                    }
-                    for gap in gaps
-                ],
-            },
-            f,
-            ensure_ascii=False,
-            indent=2,
-        )
-
-    # Count-check: zero listings across every vendor means the whole
-    # pipeline is broken, so fail loudly rather than commit an empty catalog.
-    if not catalog["listings"]:
-        print("[error] zero listings across all vendors — failing the job", file=sys.stderr)
-        sys.exit(1)
+                "category": gap.get("category"),
+                "label": gap.get("label"),
+                "count": gap.get("count"),
+                "products": (gap.get("products") or [])[:3],
+            }
+            for gap in spec_report.get("label_gaps") or []
+        ],
+    }, indent=2)
 
     print(
         f"[ok] wrote {len(catalog['listings'])} listings, "

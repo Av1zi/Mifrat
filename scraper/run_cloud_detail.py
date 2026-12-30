@@ -18,7 +18,7 @@ from scrapy import signals
 from scrapy.crawler import CrawlerProcess
 from scrapy.utils.project import get_project_settings
 from scraper.crawl_outcome import outcome, write_result
-from scraper.ops.registry import VENDORS
+from scraper.ops.registry import collection_paused
 from scraper.eilat import NO_EILAT_PRICE, ivory_catalog_id, ivory_detail_queue, ivory_requested_id
 from scraper.spiders.detail_pages import IvoryDetailSpider, OnePcDetailSpider, YahavDetailSpider
 from scraper.make_detail_pending import _listing, _load_jsonl, _pending, _usable_specs
@@ -27,8 +27,8 @@ SPIDERS = {"ivory": IvoryDetailSpider, "onepc": OnePcDetailSpider, "yahav": Yaha
 
 
 def run(vendor: str) -> int:
-    if vendor == "yahav" and VENDORS["yahav"].paused:
-        print("[error] YahavPC detail paused; no requests made", file=sys.stderr)
+    if collection_paused(vendor):
+        print(f"[error] {vendor} detail paused; no requests made", file=sys.stderr)
         return 1
     pending = _pending(vendor)
     entries = json.loads(pending.read_text(encoding="utf-8")) if pending.exists() else []

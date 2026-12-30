@@ -24,7 +24,9 @@ both relevant CI suites. Record each separately shipped behavior delta in local 
 could not save them. Raising the short-link input limit to 200 kept the same
 character allowlist and all existing product ids.
 
-## 1. Grouping ledger
+## 1. Grouping ledger (module done 2026-12-30: `scraper/grouping.py`)
+
+Still open: aliases for the part-number, barcode and model-code merges.
 
 One module owns listing membership, reverse index, metadata, moves, releases,
 retirements and alias resolution from current retirements plus prior listing

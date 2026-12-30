@@ -27,6 +27,11 @@ from .resolution import (CASE_CLEARANCES, FAN_FIELDS, case_clearance_resolution,
 from .validate import NO_SERIES_CLAIM, SERIES_GENERIC, storage_series_words
 from .values import looks_like_part_number
 
+# "M.2 2280 (S3-M)": card size, component sides and height, connector key M.
+_M2_MODULE = re.compile(r"M\.2 (\d{4,5}) \([SD]\d-M\)")
+# Boards on these chipsets route their USB-C DisplayPort output through USB4.
+_USB4_CHIPSETS = re.compile(r"(?:x870e?|b850|b860|z890|b760)\b")
+
 CORE_FIELDS = ("socket", "chipset", "memory_type", "wattage_w", "form_factor")
 
 
@@ -1166,15 +1171,16 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
 
     if (category == "storage" and field == "interface"
             and not review_required and not identity_uncertain
-            and final_value == "PCIe Gen 4.0 x4"
-            and kept.get("value") == "PCIe Gen 4.0 x4"
-            and dropped.get("value") == "M.2 2280 (S3-M)"
+            and kept.get("value") == final_value
+            and re.fullmatch(r"PCIe Gen \d\.0 x4", str(final_value))
+            and (module := _M2_MODULE.fullmatch(str(dropped.get("value") or "")))
             and kept.get("source") == "vendor:detail"
             and dropped.get("source") == "vendor:detail"
             and isinstance(kept.get("listing_key"), str) and kept["listing_key"]
             and kept["listing_key"] == dropped.get("listing_key")
-            and (specs or {}).get("form_factor") == "M.2-2280"):
-        # Same-listing vendor facts: the connector designation is not an interface conflict.
+            and (specs or {}).get("form_factor") == f"M.2-{module[1]}"):
+        # The same listing's M.2 module designation (card size, component
+        # sides, key) says nothing about the bus, so it can't contradict it.
         return "compatible_storage"
     if reason := _compatible_description(category, field, final_value, dropped.get("value")):
         return reason
@@ -1291,8 +1297,7 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             alt_evidence = bool(
                 re.search(r"usb[ -]?4|type-c|thunderbolt",
                           str((specs or {}).get("usb_ports") or ""), re.I)
-                or re.match(r"(?:x870e?|b850|b860|z890|b760)\b",
-                            str((specs or {}).get("chipset") or "").casefold()))
+                or _USB4_CHIPSETS.match(str((specs or {}).get("chipset") or "").casefold()))
             if (facet_kinds == final_kinds | {"usb-c"} and alt_evidence):
                 # The filter's extra Type-C facet is the board's own rear
                 # USB4/Thunderbolt port, which carries DisplayPort.
@@ -1330,8 +1335,7 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
         alt_evidence = bool(
             re.search(r"usb[ -]?4|thunderbolt|display\s*port\s+alt|dp[ -]?alt",
                       str((specs or {}).get("usb_ports") or ""), re.I)
-            or re.match(r"(?:x870e?|b850|b860|z890|b760)\b",
-                        str((specs or {}).get("chipset") or "").casefold())
+            or _USB4_CHIPSETS.match(str((specs or {}).get("chipset") or "").casefold())
             or re.search(r"display\s*port\s+alt|dp[ -]?alt",
                          f"{final_value} {dropped.get('value') or ''}", re.I))
         if alt_evidence and kept_counts and dropped_counts:

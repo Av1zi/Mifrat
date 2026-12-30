@@ -42,12 +42,9 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
-try:
-    from scraper.eilat import ivory_requested_id
-    from scraper.text_hygiene import clean_text
-except ModuleNotFoundError:
-    from eilat import ivory_requested_id
-    from text_hygiene import clean_text
+from scraper.eilat import ivory_requested_id
+from scraper.ops.registry import spider_of
+from scraper.text_hygiene import clean_text
 
 # Plonter dropped 2026-09-29 (see decisions.md) — no new plonter detail is
 # queued or marked. Explicit `plonter` args still work (no validation against
@@ -56,29 +53,15 @@ except ModuleNotFoundError:
 # KSP (home IP) is queued only by name from nano/run_ksp_detail.sh, never by
 # the no-argument default the cloud job could reach.
 VENDORS = ["onepc", "ivory", "tms", "yahav"]
-VENDOR_ALIASES = {
-    "onepc": ["onepc", "1pc"],
-    "1pc": ["1pc", "onepc"],
-}
-
-
-def _normalize_vendor(v: str) -> str:
-    return "onepc" if v in {"1pc", "onepc"} else v
-
-
-def _candidate_names(v: str) -> list[str]:
-    v = _normalize_vendor(v)
-    return VENDOR_ALIASES.get(v, [v])
 
 
 def _latest_listing_path(v: str) -> Path:
-    names = _candidate_names(v)
-    flat = Path(f"data/raw/{_normalize_vendor(v)}.jsonl")
+    name = f"{spider_of(v)}.jsonl"
+    flat = Path("data/raw") / name
     if flat.exists():
         return flat
 
     raw_root = Path("data/raw")
-    newest = None
     for child in sorted(raw_root.glob("*"), reverse=True):
         if not child.is_dir():
             continue
@@ -88,14 +71,10 @@ def _latest_listing_path(v: str) -> Path:
         # silently producing 0 pending for every vendor.
         if child.name == "detail":
             continue
-        for name in names:
-            candidate = child / f"{name}.jsonl"
-            if candidate.exists():
-                newest = candidate
-                break
-        if newest:
-            break
-    return newest or flat
+        candidate = child / name
+        if candidate.exists():
+            return candidate
+    return flat
 
 
 def _listing(v):
@@ -103,20 +82,20 @@ def _listing(v):
 
 
 def _pending(v):
-    v = _normalize_vendor(v)
+    v = spider_of(v)
     return Path(f"data/detail_pending/{v}.json")
 
 
 def _ledger(v):
-    v = _normalize_vendor(v)
+    v = spider_of(v)
     return Path(f"data/detail_scraped/{v}.json")
 
 def _detail(v):
-    v = _normalize_vendor(v)
+    v = spider_of(v)
     return Path(f"data/raw/detail/{v}.jsonl")
 
 def _image(v, sku):
-    v = _normalize_vendor(v)
+    v = spider_of(v)
     return Path(f"data/images/{v}/{sku}.webp")
 
 def _load_jsonl(path: Path) -> list:
@@ -174,7 +153,7 @@ def _core_gap_priorities() -> dict[tuple[str, str], int]:
             for offer in product.get("offers") or []:
                 if not isinstance(offer, dict) or not offer.get("url"):
                     continue
-                vendor = _normalize_vendor(str(offer.get("vendor") or ""))
+                vendor = spider_of(str(offer.get("vendor") or ""))
                 if vendor:
                     priorities[(vendor, str(offer["url"]))] = score
     return priorities
@@ -310,7 +289,7 @@ def make(vendors: list, limit: int | None) -> None:
                 continue
             if marked:
                 requeued += 1
-            score = priorities.get((_normalize_vendor(v), str(url)), 0)
+            score = priorities.get((spider_of(v), str(url)), 0)
             pending.append((score, {"vendor_sku": sku, "url": url}))
         pending.sort(key=lambda entry: -entry[0])
         if limit:

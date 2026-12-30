@@ -92,7 +92,7 @@ def match(entries_by_key: dict[str, dict], product: dict) -> dict | None:
     group = _PATH_CATEGORY.get(str(product.get("category") or ""))
     if group is None:
         return None
-    model, colours = _tokens(re.sub(r"(\d+)\s*x\s*(\d+)", " ", str(product.get("canonical_name") or "")))
+    model, colours = _tokens(re.sub(r"\b(\d+)\s*x\s*(\d+)", " ", str(product.get("canonical_name") or "")))
     if len(model) < 1 or not any(any(c.isdigit() for c in t) for t in model):
         return None
     found = []

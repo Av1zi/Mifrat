@@ -43,7 +43,8 @@ These links cross files or languages, so searching for a name can miss them.
 
 `data/catalog.json` is about 48 MB, and `data/` holds thousands of snapshots and
 images. Query them with a short script, and exclude `data/` from searches.
-`scraper/matching.py` is over 7,000 lines: search for the function first.
+`scraper/matching.py` is over 6,000 lines: search for the function first. Which
+listings become one product is decided in `scraper/grouping.py`.
 `docs/archive/`, `docs/audits/` and `docs/qa-resolution/` are history, not instructions.
 
 Generated, so never edit or merge by hand: `data/catalog.json`, `data/site/`, `data/ops/`.

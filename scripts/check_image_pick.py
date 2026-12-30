@@ -370,7 +370,7 @@ def check_dark_skip(c: Checks) -> None:
 
         original = site_data.IMAGES_DIR
         site_data.IMAGES_DIR = images
-        site_data._DARK_CACHE.clear()
+        site_data._cover_thumbnail.cache_clear()
         try:
             c.ok(site_data._url_is_dark("/images/tms/D.webp"),
                  "a black tile reads dark")
@@ -419,7 +419,7 @@ def check_dark_skip(c: Checks) -> None:
                  "an only-dark product still shows its cover, never initials")
         finally:
             site_data.IMAGES_DIR = original
-            site_data._DARK_CACHE.clear()
+            site_data._cover_thumbnail.cache_clear()
 
 
 def check_alpha_flatten(c: Checks) -> None:
@@ -536,7 +536,7 @@ def check_image_plan(c: Checks) -> None:
         }
         original = site_data.IMAGES_DIR
         site_data.IMAGES_DIR = images
-        site_data._DARK_CACHE.clear()
+        site_data._cover_thumbnail.cache_clear()
         try:
             plan = build_image_plan({"products": [product]})
             c.eq(plan.wanted, {("tms", "A")}, "the wanted cover is the stored pick")
@@ -549,7 +549,7 @@ def check_image_plan(c: Checks) -> None:
                  "a pruned file is known-but-unwanted, so the daily job skips it")
         finally:
             site_data.IMAGES_DIR = original
-            site_data._DARK_CACHE.clear()
+            site_data._cover_thumbnail.cache_clear()
 
 
 def check_priority_file(c: Checks) -> None:

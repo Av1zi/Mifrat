@@ -7,10 +7,7 @@ from pathlib import Path
 
 from PIL import Image
 
-try:
-    from scraper.image_pixels import load_pixels, rgb_at
-except ImportError:
-    from image_pixels import load_pixels, rgb_at  # type: ignore[no-redef]
+from scraper.image_pixels import load_pixels, rgb_at
 
 DARK_COVER_ALLOWLIST = Path(__file__).resolve().parent.parent / "data" / "matching" / "image_dark_ok.json"
 

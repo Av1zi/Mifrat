@@ -335,7 +335,8 @@ class UnknownColourTests(unittest.TestCase):
                          [('color', 'Black', 'White')])
 
     def test_samsung_colour_follows_the_1pc_title(self):
-        from scraper.matching import enrich_listing, match_listings
+        from scraper.grouping import match_listings
+        from scraper.matching import enrich_listing
 
         tms = {
             'vendor_id': 'tms', 'vendor_sku': 'D432G3200SA3RD', 'category_guess': 'ram',
@@ -2060,6 +2061,7 @@ class QaPreventionTests(unittest.TestCase):
         from scraper.matching import canonical_category
 
         self.assertEqual(canonical_category("gpu", "PNY NVIDIA Quadro Sync II"), "accessories")
+        self.assertEqual(canonical_category("gpu", "NVIDIA Quadro Sync"), "accessories")
         self.assertEqual(canonical_category("gpu", "PNY NVIDIA RTX A6000 GPU compatible with Quadro Sync II"), "gpu")
 
     def test_closed_cpu_split_needs_own_title_and_maker_number_on_both_sides(self):
