@@ -73,7 +73,20 @@ def check_ivory_queue() -> None:
     from datetime import timedelta
 
     now = datetime(2026, 12, 19, 5, tzinfo=timezone.utc)
-    cycle = eilat.IVORY_RECHECK_NIGHTS
+    expect("every Ivory page is visited nightly (owner: accuracy first)", eilat.IVORY_RECHECK_NIGHTS, 1)
+    with patch.object(eilat, "IVORY_RECHECK_NIGHTS", 7), patch.object(eilat, "DETAIL_MAX_AGE", timedelta(days=10)):
+        check_ivory_rotation(now, 7)
+    row = {"vendor_id": "ivory", "vendor_sku": "1", "price_ils": 135, "url": "https://www.ivory.co.il/catalog.php?id=1"}
+    yesterday = {**row, "scraped_at": (now - timedelta(hours=24)).isoformat(),
+                 "extra": {"eilat_listing_price": {"price_ils": 114, "regular_price_ils": 135},
+                           "ivory_eilat_check": {"requested_catalog_id": "1", "outcome": "price_observed"}}}
+    expect("an unchanged price checked last night is checked again tonight",
+           len(eilat.ivory_detail_queue([row], [yesterday], [], now)), 1)
+
+
+def check_ivory_rotation(now, cycle) -> None:
+    from datetime import timedelta
+
     tonight = eilat.scrape_night(now).toordinal() % cycle
 
     def listing(i, price=135):
@@ -299,10 +312,10 @@ def check_ivory_detail() -> None:
         put([detail])
         expect("changed regular price invalidates the observed pair",
                eilat.ivory_detail_rows(path, [{**main, "price_ils": 139}], now), {})
-        for day, stale in (("2026-12-02", False), ("2026-11-26", False), ("2026-11-25", True)):
+        for day, stale in (("2026-12-02", False), ("2026-12-01", True)):
             put([{**detail, "scraped_at": f"{day}T11:00:00+00:00"}])
             prior = eilat.ivory_detail_rows(path, [main], now)[main["listing_key"]]
-            expect(f"unchanged regular price vouches for a {day} visit within the recheck window",
+            expect(f"a {day} visit is current only within the recheck window",
                    (prior["_eilat_stale"], prior["scraped_at"][:10]), (stale, day))
         put([{**detail, "scraped_at": "2026-12-02T11:00:00+00:00"}])
         aged = eilat.ivory_detail_rows(path, [{**main, "stale": True, "scraped_at": "2026-12-02T10:30:00+00:00"}], now)
@@ -310,8 +323,8 @@ def check_ivory_detail() -> None:
         put([detail, {**detail, "extra": {}, "scraped_at": "2026-12-03T10:15:00+00:00"}])
         expect("newer detail without the regional field does not preserve price",
                eilat.ivory_detail_rows(path, [main], now), {})
-        put([{**detail, "scraped_at": "2026-11-23T10:00:00+00:00"}])
-        expect("detail older than ten days expires", eilat.ivory_detail_rows(path, [main], now), {})
+        put([{**detail, "scraped_at": "2026-11-29T10:00:00+00:00"}])
+        expect("detail older than four days expires", eilat.ivory_detail_rows(path, [main], now), {})
 
 
 def check_ksp() -> None:
