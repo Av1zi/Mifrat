@@ -69,21 +69,15 @@ const OUTCOMES = new Set(["ok", "blocked", "failed", "partial"]);
 // the counter of whichever isolate runs it, so it is a lower bound; a real
 // flood hits every isolate and shows up anyway.
 let abuseHits = 0;
-let abuseSince = Date.now();
 
 export function recordAbuse(): void {
   abuseHits++;
 }
 
-export function takeAbuseHits(now = Date.now()): number {
+export function takeAbuseHits(): number {
   const n = abuseHits;
   abuseHits = 0;
-  abuseSince = now;
   return n;
-}
-
-export function abuseWindowStart(): number {
-  return abuseSince;
 }
 
 // ---- helpers -----------------------------------------------------------------

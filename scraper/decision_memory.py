@@ -14,7 +14,7 @@ set now spread over several products has no single successor and stays
 detached, which `scripts/check_ledgers.py` reports as a failure.
 
 `data/matching/decision_anchors.json` seeds the memory for ids retired before
-the catalog carried it (`scripts/seed_decision_anchors.py`).
+the catalog carried it.
 """
 
 from __future__ import annotations

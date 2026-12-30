@@ -289,7 +289,6 @@ const STRINGS = {
     inStockOnly: "במלאי בלבד",
     sortLabel: "מיון",
     sortPriceAsc: "מחיר: מהזול ליקר",
-    sortPriceDesc: "מחיר: מהיקר לזול",
     sortPriceAscShort: "הזול ביותר",
     sortPriceDescShort: "היקר ביותר",
     sortVendorsDesc: "הכי הרבה חנויות",
@@ -413,9 +412,6 @@ const STRINGS = {
     contactByEmail: "יצירת קשר במייל",
     disclaimer:
       "המחירים נאספים אוטומטית מדי יום מאתרי הספקים. הקישורים מובילים לאתר הספק לרכישה - מפרט אינו מוכר דבר בעצמו.",
-    qaTitle: "בקרת איכות",
-    qaEmpty: "אין רישומים כפולים בבדיקה כרגע.",
-    qaHeading: "בקרת איכות הקטלוג",
     qaKindDuplicate: "רישום כפול",
     qaKindNaming: "סתירת שמות",
     qaKindCore: "חסרי מפרט ליבה",
@@ -658,7 +654,6 @@ const STRINGS = {
     inStockOnly: "In stock only",
     sortLabel: "Sort",
     sortPriceAsc: "Price: low to high",
-    sortPriceDesc: "Price: high to low",
     sortPriceAscShort: "Lowest price",
     sortPriceDescShort: "Highest price",
     sortVendorsDesc: "Most vendors",
@@ -782,9 +777,6 @@ const STRINGS = {
     contactByEmail: "Contact by email",
     disclaimer:
       "Prices are scraped daily from each vendor's site. Links go to the vendor to buy. Mifrat doesn't sell anything itself.",
-    qaTitle: "Quality Review",
-    qaEmpty: "No duplicate listings under review right now.",
-    qaHeading: "Catalog quality review",
     qaKindDuplicate: "Duplicate listing",
     qaKindNaming: "Naming conflict",
     qaKindCore: "Missing core specs",
@@ -977,10 +969,6 @@ type StringKey = keyof (typeof STRINGS)["he"];
 
 export function t(lang: Lang, key: StringKey): string {
   return STRINGS[lang][key];
-}
-
-export function resultsCount(lang: Lang, n: number): string {
-  return lang === "he" ? `${n} תוצאות` : `${n} results`;
 }
 
 export function compareCount(lang: Lang, n: number, max: number): string {

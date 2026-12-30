@@ -141,11 +141,6 @@
     font-size: var(--fs-lg);
   }
 
-  .panel__sub {
-    margin: var(--sp-4) 0 var(--sp-2);
-    font-size: var(--fs-md);
-  }
-
   .panel__lede {
     max-width: 75ch;
     margin: calc(-1 * var(--sp-2)) 0 var(--sp-3);
@@ -179,11 +174,6 @@
 
   .kv__v {
     font-weight: var(--fw-semibold);
-  }
-
-  .grid2 {
-    display: grid;
-    gap: var(--sp-4);
   }
 
   .up { color: var(--ok); }
@@ -538,49 +528,7 @@
     opacity: 0.6;
   }
 
-  /* ---- calendar ---- */
-  .cal {
-    border-collapse: separate;
-    border-spacing: 3px;
-    font-size: var(--fs-xs);
-  }
-
-  .cal th[scope="row"] {
-    position: sticky;
-    inset-inline-start: 0;
-    z-index: 1;
-    padding-inline: var(--sp-4) var(--sp-3);
-    background: var(--surface);
-    font-size: var(--fs-sm);
-    text-align: start;
-    white-space: nowrap;
-  }
-
-  .cal__day {
-    min-width: 2.5rem;
-    color: var(--text-3);
-    font-weight: var(--fw-regular);
-    white-space: nowrap;
-  }
-
-  .cal__day.is-today {
-    color: var(--text);
-    font-weight: var(--fw-semibold);
-  }
-
-  .cal__cell,
-  .cal__swatch {
-    height: 2rem;
-    border-radius: var(--radius-sm);
-    text-align: center;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .cal__cell--ok { background: var(--ok-soft); color: var(--ok); }
-  .cal__cell--partial { background: var(--warn-soft); color: var(--warn); }
-  .cal__cell--double { background: var(--warn-soft); color: var(--warn); box-shadow: inset 0 0 0 2px var(--warn); }
-  .cal__cell--none { background: var(--err-soft); }
-
+  /* ---- calendar legend ---- */
   .legend {
     display: flex;
     flex-wrap: wrap;
@@ -600,6 +548,7 @@
     display: inline-block;
     width: 1rem;
     height: 1rem;
+    border-radius: var(--radius-sm);
   }
 
   /* ---- month calendar ---- */
@@ -976,10 +925,6 @@
   }
 
   @media (min-width: 1024px) {
-    .grid2 {
-      grid-template-columns: 1fr 1fr;
-    }
-
     .panel {
       padding: 1.25rem;
     }

@@ -45,16 +45,6 @@
   line-height: 1.6;
 }
 
-/* Hover-lift for linked cards (categories, drops, saved). */
-.card--lift {
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.card--lift:hover {
-  border-color: var(--brand);
-  box-shadow: var(--shadow-lift);
-}
-
 @media (min-width: 640px) {
   .card {
     padding: 1.25rem;

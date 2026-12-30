@@ -45,8 +45,7 @@ except ImportError:
 
 # The spec system owns attribute extraction (scraper/specs/). These names are
 # kept so the rest of this module reads exactly as before: extract_attributes()
-# now returns the DERIVED view of the typed spec sheet (specs/legacy.py), and
-# the two canonicalization helpers moved with it.
+# now returns the DERIVED view of the typed spec sheet (specs/legacy.py).
 try:
     from scraper import identity
 except ImportError:  # pragma: no cover - script-path invocation
@@ -54,13 +53,9 @@ except ImportError:  # pragma: no cover - script-path invocation
 
 try:
     from scraper.specs.api import extract_attributes
-    from scraper.specs.api import canonicalize_filter_values as _canonicalize_filter_values
-    from scraper.specs.api import unify_duplicate_attributes as _unify_duplicate_attributes
     from scraper.specs.witness import listing_title_packaging, part_number_packaging
 except ImportError:
     from specs.api import extract_attributes
-    from specs.api import canonicalize_filter_values as _canonicalize_filter_values
-    from specs.api import unify_duplicate_attributes as _unify_duplicate_attributes
     from specs.witness import listing_title_packaging, part_number_packaging
 
 # Optional: docyx/pc-part-dataset reference specs (Aug 2026, see

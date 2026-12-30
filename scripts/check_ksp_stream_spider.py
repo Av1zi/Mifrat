@@ -227,7 +227,6 @@ if __name__ == "__main__":
         raise SystemExit(main())
     from scrapy.crawler import CrawlerProcess
     from twisted.internet.defer import succeed
-    from scrapy.utils.project import get_project_settings
     from scraper import run_spider
     from scraper.spiders import ksp as original, ksp_stream as transport
     fixture = json.loads(FIXTURE.read_text(encoding="utf-8"))
