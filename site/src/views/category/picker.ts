@@ -1,4 +1,4 @@
-import { categoryLabel, t } from "../../i18n";
+import { categoryLabel, HIDDEN_CATEGORY, t } from "../../i18n";
 import {
   addToBuild,
   buildHash,
@@ -21,7 +21,7 @@ export function pickBannerMarkup(ctx: CategoryCtx): Html {
   return html`<div class="pick-banner">
     <span class="pick-banner__label">${slot.label[lang]}</span>
     ${slot.categories.length > 1
-      ? html`<nav class="pick-banner__tabs">${slot.categories.map(
+      ? html`<nav class="pick-banner__tabs">${slot.categories.filter((id) => id !== HIDDEN_CATEGORY).map(
           (id) => html`<a class="${id === ctx.category ? "is-active" : ""}" href="${categoryHash(id, { pick: slot.id })}">${categoryLabel(id, lang)}</a>`
         )}</nav>`
       : ""}

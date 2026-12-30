@@ -3,6 +3,9 @@
 
 import { allVendorHealth, dueAt, evaluate, nightStart, SEVERITY_RANK, type Finding, type NanoRun, type VendorHealth } from "../ops/rules";
 import type { OpsAbsent, OpsChanges, OpsChecks, OpsCrawl, OpsEvent, OpsStatus } from "../ops/types";
+import { HIDDEN_CATEGORY } from "../i18n";
+import { productHash } from "../state";
+import type { Product } from "../types";
 import { html, type Html } from "../ui/html";
 import { safeUrl } from "../utils";
 import type { VisitorStats } from "../popular";
@@ -17,6 +20,8 @@ export interface Data {
   runs: RunRow[] | null;
   alerts: AlertRow[] | null;
   visitors: VisitorStats | null;
+  /** Products in the category hidden from the public site. */
+  hidden?: Product[] | null;
 }
 
 export interface Filters {
@@ -625,7 +630,7 @@ export function catalogView(d: Data): Html {
   const maxCat = Math.max(1, ...cats.map(([, v]) => v));
   const catCards = cats.map(([id, count]) => {
     const c = detail[id];
-    const warn = id === "other" && count > 25;
+    const warn = id === HIDDEN_CATEGORY && count > 25;
     return html`<article class="ccard${warn ? " ccard--warn" : ""}">
       <header class="ccard__head">
         <h3>${categoryName(id)}</h3>
@@ -647,6 +652,11 @@ export function catalogView(d: Data): Html {
       ${warn ? html`<p class="warn ccard__price">Should stay near-empty: the classifier needs a rule.</p>` : ""}
     </article>`;
   });
+
+  const hiddenRows = (d.hidden ?? []).map((p) => html`<li>
+    <a href="${`/${productHash(p.category, p.id)}`}" target="_blank" rel="noopener noreferrer">${p.name}</a>
+    · ${p.offers.map((o, i) => html`${i ? ", " : ""}${link(o.url, vendorLabel(d.status, o.vendor))}`)}
+    · ${p.min_price != null ? ils(p.min_price) : "no price"}</li>`);
 
   const audit = cat.qa_summary?.audit;
   const trends = cat.qa_summary?.trends;
@@ -673,6 +683,13 @@ export function catalogView(d: Data): Html {
       <h2 class="panel__title">Categories</h2>
       <p class="panel__lede">The grey bar is the category's size. "Sold by" is how many vendors offer each product: the darker the bar, the more parts a visitor can actually compare.</p>
       <div class="ccards">${catCards}</div>
+    </section>
+    <section class="panel">
+      <h2 class="panel__title">Hidden from the site: Other (uncategorized)</h2>
+      <p class="panel__lede">Products the classifier could not place. Visitors do not see them in categories, menus or search.</p>
+      ${d.hidden == null
+        ? html`<p class="panel__lede">The product list did not load.</p>`
+        : hiddenRows.length ? html`<ul class="hbars">${hiddenRows}</ul>` : html`<p class="panel__lede">Nothing here right now.</p>`}
     </section>
     ${checksPanel(d.checks)}
     <section class="panel">

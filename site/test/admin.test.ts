@@ -9,6 +9,7 @@ import type {
   OpsStatus,
 } from "../src/ops/types";
 import {
+  catalogView,
   calendarView,
   checksPanel,
   goneView,
@@ -19,6 +20,7 @@ import {
   type Data,
   type Filters,
 } from "../src/admin/views";
+import type { Product } from "../src/types";
 
 const NOW = new Date("2026-11-19T12:00:00Z");
 
@@ -120,6 +122,22 @@ function calendar(d: Data, now = NOW, month = "2026-11", day = ""): string {
 function selectedNight(markup: string, day: string): string {
   return markup.match(new RegExp(`<a[^>]*day=${day}[^>]*>(.*?)</a>`, "s"))?.[1] ?? "";
 }
+
+describe("admin catalog hidden bucket", () => {
+  it("lists the products the public site hides", () => {
+    const product = {
+      id: "other:tms:x",
+      name: "Supermicro Barebone",
+      category: "other",
+      min_price: null,
+      offers: [{ vendor: "ksp", url: "https://example.com/x", price: null }],
+    } as unknown as Product;
+    const markup = catalogView(data({ hidden: [product] })).value;
+    expect(markup).toContain("Supermicro Barebone");
+    expect(markup).toContain("https://example.com/x");
+    expect(catalogView(data({ hidden: [] })).value).toContain("Nothing here right now.");
+  });
+});
 
 describe("admin calendar", () => {
   it("groups crawls by the shared 21:00 UTC night, including late daytime starts", () => {

@@ -15,8 +15,13 @@ export const CATEGORY_ORDER = [
   "case_fan",
   "cpu_cooler",
   "accessories",
-  "other",
 ] as const;
+
+/**
+ * The pipeline's review bucket for listings it could not classify. Kept out of
+ * every public list and of search; the admin Catalog tab shows what is in it.
+ */
+export const HIDDEN_CATEGORY = "other";
 
 const CATEGORY_LABELS: Record<string, { he: string; en: string }> = {
   cpu: { he: "מעבדים", en: "Processors" },
