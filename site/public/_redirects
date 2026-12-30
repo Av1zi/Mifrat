@@ -1,0 +1,5 @@
+# Short build links open the app. Served as a static file, so opening one never
+# spends a Worker request. The destination is "/" because Cloudflare rejects
+# "/index.html" here as a loop.
+/list / 200
+/list/* / 200

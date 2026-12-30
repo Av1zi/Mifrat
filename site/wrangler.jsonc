@@ -11,8 +11,10 @@
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	// Public-site previews omit production bindings and secrets.
 	"previews": {},
-	// Worker entrypoint: short build-link API + /list/* SPA fallback.
-	// Static assets still serve directly; only these routes invoke the Worker.
+	// Worker entrypoint: short build-link API, visitor count and admin.
+	// Everything a visitor browses is a static asset: free, unlimited and
+	// independent of the Worker's 100,000 requests a day on the free plan.
+	// Keep it that way: /list/* is a rewrite in public/_redirects, not a route.
 	"main": "./worker.ts",
 	"observability": {
 		"enabled": true
@@ -25,7 +27,6 @@
 		"binding": "ASSETS",
 		"run_worker_first": [
 			"/api/*",
-			"/list/*",
 			// Scrape console: the Worker checks ADMIN_PASSWORD before serving it.
 			"/admin",
 			"/admin/*"

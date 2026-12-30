@@ -103,6 +103,7 @@ function install(
     documentElement: { lang: "en", dataset: {} },
     body: { classList: { toggle() {} } },
     getElementById: () => null,
+    head: { querySelector: () => ({ setAttribute() {} }) },
     addEventListener() {},
     removeEventListener() {},
   });
@@ -273,7 +274,7 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
       storage: memStorage({
         "mifrat:build": JSON.stringify({ cpu: ["cpu:gone"], gpu: ["gpu:theirs"] }),
       }),
-      files: { ...CATALOG, "/data/site/meta.json": { pid_aliases: {} } },
+      files: { ...CATALOG, "/data/site/aliases.json": {} },
     });
     const { cleanBuild, refreshParts } = await import("../src/views/builder/parts");
     const { getStoredBuild } = await import("../src/state");
@@ -292,7 +293,7 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     const env = install({
       storage: memStorage({ "mifrat:build": DRAFT }),
       pathname: "/list/aB3xQ9",
-      files: { ...CATALOG, "/data/site/meta.json": { pid_aliases: {} } },
+      files: { ...CATALOG, "/data/site/aliases.json": {} },
     });
     const { cleanBuild, refreshParts, exportLines } = await import("../src/views/builder/parts");
     const { slotsMarkup } = await import("../src/views/builder/slots");
@@ -347,6 +348,28 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     expect(env.storage.getItem("mifrat:build")).toBe(DRAFT);
     expect(env.replaced).toEqual([]);
     expect(env.requests.filter((r) => r.method === "POST")).toEqual([]);
+  });
+
+  it("calls a link broken only when the server says it does not exist", async () => {
+    install({ pathname: "/list/aB3xQ9" });
+    const { renderListRoute } = await import("../src/views/builder");
+    const open = async (status: number): Promise<string> => {
+      setGlobal("fetch", async () => ({
+        ok: false,
+        status,
+        statusText: "",
+        json: async () => ({}),
+      }));
+      const container = fakeEl();
+      await renderListRoute(container as unknown as HTMLElement, "en", "ILS", "aB3xQ9");
+      return container.innerHTML;
+    };
+    expect(await open(404)).toContain("broken__main");
+    for (const status of [429, 500, 503]) {
+      const page = await open(status);
+      expect(page).toContain('data-action="reload"');
+      expect(page).not.toContain("broken__main");
+    }
   });
 
   it("a slot pick started from a shared build applies to it, not to the draft", async () => {
@@ -611,9 +634,9 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     const api = await import("../src/api");
     await expect(api.loadMeta()).rejects.toThrow();
     await expect(api.loadQa()).rejects.toThrow();
-    files["/data/site/meta.json"] = { pid_aliases: {} };
+    files["/data/site/meta.json"] = { generated_at: "2026-12-10" };
     files["/admin/data/qa.json"] = { cases: [] };
-    await expect(api.loadMeta()).resolves.toEqual({ pid_aliases: {} });
+    await expect(api.loadMeta()).resolves.toEqual({ generated_at: "2026-12-10" });
     await expect(api.loadQa()).resolves.toEqual({ cases: [] });
     files["/admin/data/qa.json"] = { cases: [{ kind: "spec_conflict" }] };
     await expect(api.loadQa()).resolves.toEqual({ cases: [{ kind: "spec_conflict" }] });
@@ -656,7 +679,7 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     const { loadSignals } = await import("../src/signals");
     expect((await loadSignals("cpu")).size).toBe(0);
     const dates = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, "0")}`);
-    files["/data/site/history/cpu.json"] = {
+    files["/data/site/history/recent/cpu.json"] = {
       dates,
       "cpu:drop": { v: { tms: [...Array(29).fill(200), 100] } },
     };
@@ -668,7 +691,7 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     const aliases: Record<string, string> = { ok1: "ok2", ok2: "live" };
     for (let i = 0; i < 10; i++) aliases[`a${i}`] = `a${i + 1}`;
     Object.assign(aliases, { cyc1: "cyc2", cyc2: "cyc3", cyc3: "cyc2" });
-    install({ files: { "/data/site/meta.json": { pid_aliases: aliases } } });
+    install({ files: { "/data/site/aliases.json": aliases } });
     const { resolveProductAlias } = await import("../src/api");
     await expect(resolveProductAlias("ok1")).resolves.toBe("live");
     await expect(resolveProductAlias("cyc1")).resolves.toBeNull();
@@ -681,7 +704,7 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
       const env = install({
         hash: "#/p/other/retired?pick=cooler",
         files: {
-          "/data/site/meta.json": { pid_aliases: { retired: "successor" } },
+          "/data/site/aliases.json": { retired: "successor" },
           "/data/site/index.json": [["successor", "cpu_cooler"]],
           ...(hasCategory ? { "/data/site/other.json": [] } : {}),
         },
