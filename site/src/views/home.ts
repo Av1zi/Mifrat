@@ -1,5 +1,5 @@
 import { loadMeta } from "../api";
-import { CATEGORY_ORDER, categoryLabel, homeCatsSub, homeHeroSub, t } from "../i18n";
+import { CATEGORY_ORDER, categoryLabel, homeCatsSub, homeHeroSub, t, vendorLabel } from "../i18n";
 import { CATEGORY_ICONS, icon } from "../icons";
 import { bindSearch } from "../search";
 import { categoriesHash, categoryHash, navigate, searchHash } from "../state";
@@ -7,16 +7,10 @@ import { setPageTitle } from "../titles";
 import type { CategoryMeta, Currency, Lang } from "../types";
 import { html, mount, type Html } from "../ui/html";
 import { errorState, loadingState } from "../ui/state";
+import { vendorLogo } from "../ui/vendor";
 import { safeImageUrl } from "../utils";
 import { fillDropsStrip } from "./drops";
 import { fillHomeBuild, homeBuildSkeleton } from "./homeBuild";
-
-/** Decorative circuit rings behind the hero (pure SVG, no request). */
-const HERO_DECO = html`<svg class="home-hero__deco" viewBox="0 0 640 796" fill="none" aria-hidden="true" focusable="false">
-  <g stroke="currentColor" stroke-width="2" opacity="0.18"><circle cx="520" cy="400" r="120"/><circle cx="520" cy="400" r="200"/><circle cx="520" cy="400" r="280"/><circle cx="520" cy="400" r="360"/></g>
-  <g stroke="currentColor" stroke-width="2" opacity="0.22"><path d="M520 400H640M520 400V0M520 400L300 180M520 400L300 620"/><rect x="460" y="340" width="120" height="120" rx="14" fill="currentColor" fill-opacity="0.08"/></g>
-  <g fill="currentColor" opacity="0.3"><circle cx="300" cy="180" r="8"/><circle cx="300" cy="620" r="8"/><circle cx="520" cy="40" r="8"/><circle cx="620" cy="400" r="8"/></g>
-</svg>`;
 
 function catCard(cat: CategoryMeta, lang: Lang): Html {
   const cover = safeImageUrl(cat.cover);
@@ -42,6 +36,8 @@ function bindRail(root: HTMLElement): void {
     // scrollLeft runs negative in RTL; compare magnitudes.
     const max = rail.scrollWidth - rail.clientWidth;
     const pos = Math.abs(rail.scrollLeft);
+    // Everything fits (wide monitors): nothing to page through.
+    prev.hidden = next.hidden = max <= 2;
     prev.disabled = pos <= 2;
     next.disabled = pos >= max - 2;
   };
@@ -71,7 +67,8 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
   const locale = lang === "he" ? "he-IL" : "en-US";
   const cats = meta.categories.filter((c) => c.count > 0);
   const totalParts = cats.reduce((n, c) => n + c.count, 0);
-  const stores = Object.keys(meta.vendor_updated_at ?? {}).length;
+  const storeIds = Object.keys(meta.vendor_updated_at ?? {});
+  const stores = storeIds.length;
   const order = CATEGORY_ORDER as readonly string[];
   const ordered = [...cats].sort((a, b) => {
     const ia = order.indexOf(a.id);
@@ -83,7 +80,6 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
     container,
     html`
     <section class="bleed home-hero">
-      ${HERO_DECO}
       <div class="bleed__inner home-hero__inner">
         <div class="home-hero__copy">
           <h1>${t(lang, "homeHeroLine1")}<br>${t(lang, "homeHeroLine2")}</h1>
@@ -92,14 +88,20 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
             <label class="search-field search-field--hero">
               ${icon("search", 18)}
               <input data-search-input type="search" placeholder="${t(lang, "homeSearchPlaceholder")}" autocomplete="off" aria-label="${t(lang, "searchLabel")}" role="combobox" aria-expanded="false" aria-autocomplete="list">
-              <button type="button" class="btn btn--primary" data-role="hero-search">${t(lang, "searchButton")}</button>
+              <button type="button" class="btn btn--dark" data-role="hero-search">${t(lang, "searchButton")}</button>
             </label>
             <div class="search-results" data-search-results role="listbox" aria-live="polite" hidden></div>
           </div>
           <div class="home-hero__cta">
-            <a class="btn btn--dark btn--lg" href="#/build">${t(lang, "startBuild")}${icon("forward", 16)}</a>
-            <a class="btn btn--outline btn--lg" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>
+            <a class="btn btn--primary btn--lg" href="#/build">${t(lang, "startBuild")}${icon("forward", 16)}</a>
+            <a class="btn btn--ghost btn--lg" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>
           </div>
+          ${stores > 0
+            ? html`<div class="home-stores">
+                <span id="home-stores-label">${t(lang, "homeStoresLabel")}</span>
+                <ul aria-labelledby="home-stores-label">${storeIds.map((id) => html`<li>${vendorLogo(id)}<span class="visually-hidden">${vendorLabel(id)}</span></li>`)}</ul>
+              </div>`
+            : ""}
         </div>
         <div class="home-build card" data-role="home-build">${homeBuildSkeleton(lang)}</div>
       </div>

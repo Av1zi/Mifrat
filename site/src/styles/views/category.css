@@ -220,6 +220,8 @@
 .list-head__count span {
   color: var(--text-3);
   font-size: var(--fs-sm);
+  /* Whole pixels: a fractional height left a dark seam under the sticky bar in Chrome. */
+  line-height: 1.25rem;
 }
 
 .toolbar {
@@ -457,13 +459,11 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s;
 }
 
 .row:hover {
-  border-color: var(--brand-line);
-  box-shadow: var(--shadow);
+  border-color: var(--line-strong);
 }
 
 .row__thumb {
@@ -727,10 +727,6 @@
   color: var(--brand-strong);
 }
 
-.list-table .list-row {
-  cursor: pointer;
-}
-
 .list-table .list-row:hover > td {
   background: var(--surface-hover);
 }
@@ -783,9 +779,11 @@
 }
 
 .list-table .col-spec {
-  color: var(--text-2);
-  font-size: var(--fs-sm);
   white-space: nowrap;
+}
+
+.list-table td.col-spec {
+  color: var(--text-2);
 }
 
 .list-table .col-stores {
@@ -808,6 +806,8 @@
 }
 
 .list-table .col-price .signals {
+  flex-direction: column;
+  align-items: flex-end;
   margin-top: 2px;
 }
 
@@ -883,7 +883,16 @@
   }
 }
 
-@media (min-width: 1440px) {
+/* The table must fit its column so the add button is never off to the side:
+   table.ts sets data-cols to how many spec columns there is room for. */
+.list[data-cols="3"] .col-spec--4,
+.list[data-cols="2"] :is(.col-spec--3, .col-spec--4),
+.list[data-cols="1"] :is(.col-spec--2, .col-spec--3, .col-spec--4),
+.list[data-cols="0"] .col-spec {
+  display: none;
+}
+
+@media (min-width: 1680px) {
   .list-table th,
   .list-table td {
     padding-inline: var(--sp-4);
@@ -894,7 +903,6 @@
 /* The catalog pages are the data-dense ones: let them run wider than the
    rest of the site (the hero band uses the same variable, so it lines up). */
 main:has(> .catalog) {
-  --container: 2400px;
   --rail-w: 19rem;
 }
 
@@ -907,7 +915,7 @@ main:has(> .catalog) {
 }
 
 .list-table .col-name {
-  min-width: 18rem;
+  min-width: 16rem;
 }
 
 .col-name__thumb .thumb {
@@ -919,7 +927,7 @@ main:has(> .catalog) {
   font-size: var(--fs-md);
 }
 
-.list-table .col-spec {
+.list-table td.col-spec {
   font-size: var(--fs-base);
 }
 

@@ -11,6 +11,31 @@
   scroll-margin-top: calc(var(--sticky-top) + var(--sp-4));
 }
 
+/* Wide screens: the store split and the checks sit beside the parts table
+   instead of under it, so the extra width is used. */
+@media (min-width: 1600px) {
+  .builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    align-items: start;
+  }
+
+  .builder > * {
+    grid-column: 1 / -1;
+  }
+
+  .builder > .build-table-card {
+    grid-column: 1;
+  }
+
+  .builder > .builder__cards {
+    position: sticky;
+    top: calc(var(--sticky-top) + var(--sp-4));
+    grid-column: 2;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ---- share + verdict bar ---- */
 .build-share {
   display: flex;
@@ -34,7 +59,7 @@
 }
 
 .build-share__status {
-  padding: 0 var(--sp-3);
+  padding: 0 var(--sp-3) var(--sp-3);
 }
 
 .build-share__status:empty {
@@ -196,7 +221,7 @@
   font-size: var(--fs-xs);
 }
 
-.bt-part {
+.bt-part__in {
   display: flex;
   align-items: center;
   gap: var(--sp-3);
@@ -389,7 +414,7 @@
   color: var(--err);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 900px) and (max-width: 1599px) {
   .builder__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -465,12 +490,11 @@
     grid-area: x;
   }
 
-  .bt-row--empty,
-  .bt-row--more {
+  .build-table .bt-row--empty {
     grid-template-areas: "slot choose choose";
   }
 
-  .bt-row--more {
+  .build-table .bt-row--more {
     grid-template-areas: "choose choose choose";
   }
 
@@ -489,6 +513,8 @@
   }
 
   .build-table tfoot td {
+    padding-block: 0;
+    border: 0;
     background: none;
   }
 
@@ -506,6 +532,10 @@
 }
 
 @media (max-width: 639px) {
+  .build-status__watts {
+    flex: 1 1 100%;
+  }
+
   .build-share > .btn,
   .build-share > .export-menu {
     flex: 1 1 auto;

@@ -273,6 +273,11 @@ main:focus {
   transition: color 0.15s, border-color 0.15s;
 }
 
+/* The first label lines up with the logo and the page content below it. */
+.nav-link:first-child {
+  margin-inline-start: -0.875rem;
+}
+
 .nav-link:hover {
   color: var(--ink-white);
   text-decoration: none;
@@ -318,6 +323,10 @@ main:focus {
     gap: 6px;
     padding: 0 0.625rem;
     font-size: var(--fs-sm);
+  }
+
+  .nav-link:first-child {
+    margin-inline-start: -0.625rem;
   }
 
   .nav-link > .ic {

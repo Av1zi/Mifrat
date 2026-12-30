@@ -11,7 +11,17 @@
 
 .select {
   width: auto;
-  padding-inline-end: var(--sp-2);
+  padding-inline-end: 2rem;
+  background-image: var(--select-arrow);
+  background-position: right 0.75rem center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem;
+  cursor: pointer;
+  appearance: none;
+}
+
+[dir="rtl"] .select {
+  background-position: left 0.75rem center;
 }
 
 .input::placeholder {

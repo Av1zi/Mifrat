@@ -31,8 +31,8 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
   if (product.unavailable) {
     return html`<tr class="bt-row${first ? "" : " bt-row--extra"}">
       <th scope="row" class="bt-slot">${slot.label[lang]}</th>
-      <td class="bt-part"><span class="bt-part__text"><b>${t(lang, "partUnavailable")}</b><span class="bt-part__sub" dir="auto">${product.id}</span></span>
-        <a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${slot.choose[lang]}</a></td>
+      <td class="bt-part"><div class="bt-part__in"><span class="bt-part__text"><b>${t(lang, "partUnavailable")}</b><span class="bt-part__sub" dir="auto">${product.id}</span></span>
+        <a class="btn btn--subtle btn--sm" href="${chooseHref(slot)}">${slot.choose[lang]}</a></div></td>
       <td class="bt-price">${emptyValue(lang)}</td><td class="bt-store"></td><td class="bt-buy"></td>
       <td class="bt-x"><button type="button" class="x-btn" data-action="remove" data-slot="${slot.id}" data-id="${product.id}" aria-label="${t(lang, "removePart")}">${icon("trash", 16)}</button></td>
     </tr>`;
@@ -47,13 +47,13 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
   const specs = partSpecs(product, lang);
   return html`<tr class="bt-row${first ? "" : " bt-row--extra"}">
     <th scope="row" class="bt-slot">${first ? html`<a href="${chooseHref(slot)}">${slot.label[lang]}</a>` : html`<span class="visually-hidden">${slot.label[lang]}</span>`}</th>
-    <td class="bt-part">
+    <td class="bt-part"><div class="bt-part__in">
       <a class="bt-part__thumb" href="${href}" tabindex="-1" aria-hidden="true">${thumb(product.thumb ?? product.image, initialsOf(product.brand, product.name), "sm")}</a>
       <span class="bt-part__text">
         <a class="bt-part__name" href="${href}" dir="auto">${name}</a>
         <span class="bt-part__sub">${specs.length > 0 ? specs : product.brand ?? ""}${inStock === true || price === null ? "" : html` <span class="row__out">· ${t(lang, inStock === null ? "eilatStockUnknown" : "outOfStock")}</span>`}</span>
       </span>
-    </td>
+    </div></td>
     <td class="bt-price">${price !== null
       ? html`${formatPrice(price, currency, lang)} ${dealChip(offer, currency, lang, { alignEnd: true })}${altPriceLine(effectivePrice(product), eilatPrice(product), isEilatOnly(product), region, currency, lang)}`
       : region === "eilat"

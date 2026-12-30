@@ -26,7 +26,7 @@ import { html, type Html } from "../../ui/html";
 import { compareButton, saveButton } from "../../ui/pick";
 import { altPriceLine, eilatPriceCell, notInEilatLine, positivePrice, priceCell, stalePriceTag } from "../../ui/price";
 import { initialsOf, thumb } from "../../ui/thumb";
-import { vendorMono } from "../../ui/vendor";
+import { vendorLogo } from "../../ui/vendor";
 
 function stockLine(inStock: boolean | null, lang: Lang): Html {
   if (inStock === null) return html`<span class="stock">${t(lang, "eilatStockUnknown")}</span>`;
@@ -61,7 +61,7 @@ export function buyBoxMarkup(
         <p class="buybox__label">${t(lang, "cheapest")}${region === "eilat" ? html` · ${t(lang, "regionEilat")}` : ""}</p>
         <div class="buybox__price">
           ${wasPrice(offer, currency, lang)}${priceCell(price, currency, lang, "lg")}
-          ${offer && price !== null ? html`<span class="buybox__where">${t(lang, "atVendor")} ${vendorLabel(offer.vendor)}</span>` : ""}
+          ${offer && price !== null ? html`<span class="buybox__where">${t(lang, "atVendor")} ${vendorLabel(offer.vendor)}${vendorLogo(offer.vendor)}</span>` : ""}
           ${stalePriceTag(offer?.stale, lang)}
           ${price !== null ? dealChip(offer, currency, lang) : ""}
           ${region === "eilat" && price === null
@@ -143,7 +143,7 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
     const seen = lastSeenText(lang, offer.last_seen);
     const original = originalOf?.get(offerKey(offer));
     return html`<tr class="${isBest ? "is-best" : offer.in_stock ? "" : "is-out"}">
-      <th scope="row"><span class="offer-store">${vendorMono(offer.vendor)}<b>${vendorLabel(offer.vendor)}</b></span></th>
+      <th scope="row"><span class="offer-store">${vendorLogo(offer.vendor)}<b>${vendorLabel(offer.vendor)}</b></span></th>
       <td><span class="offer-price">${wasPrice(offer, currency, lang)}${priceCell(price, currency, lang)}${isBest && offers.length > 1 ? chip(t(lang, "cheapest"), { tone: "ok" }) : ""}${price !== null ? dealChip(offer, currency, lang) : ""}${original ? altPriceLine(original.price, original.eilat_price, original.eilat_only === true, region, currency, lang) : ""}</span></td>
       ${showEilatColumn ? html`<td class="col-eilat-price">
         <span class="offer-mobile-label" aria-hidden="true">${eilatHeading}</span>
