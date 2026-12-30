@@ -913,25 +913,24 @@ class YahavDetailSpider(scrapy.Spider):
       labels.py's job, same as every other vendor's.
 
     Same site and edge as the listing spider, so it shares its disguise:
-    curl_cffi with the pinned Chrome TLS profile via the name-scoped
-    YahavFingerprintMiddleware (same pattern as ksp_detail.py).
+    the project's Playwright handler (Chromium, shared "default" context),
+    which executes Cloudflare's JS challenge. Each request opts in via
+    meta["playwright"] (same pattern as PlonterDetailSpider).
     """
 
     name = "yahav_detail"
     allowed_domains = ["yahavpc.co.il"]
     custom_settings = {
         **CLOUD_DETAIL_SETTINGS,
-        # Route both schemes through curl_cffi so no plain TLS handshake can
-        # leak (same as spiders/yahav.py and ksp_detail.py). The fingerprint
-        # middleware is shared with the listing spider via its
-        # spider.name.startswith(VENDOR_ID) guard.
+        # Cloudflare's JS challenge needs a real browser: route both schemes
+        # through the project's Playwright handler (same as spiders/yahav.py).
+        # The shared "default" context carries the browser-shaped Chrome/128
+        # UA + he-IL headers from settings.py. DOWNLOADER_MIDDLEWARES
+        # (StopOnBlockMiddleware) and the concurrency/retry settings are
+        # inherited from CLOUD_DETAIL_SETTINGS.
         "DOWNLOAD_HANDLERS": {
-            "http": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
-            "https": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
-        },
-        "DOWNLOADER_MIDDLEWARES": {
-            "scraper.spiders.yahav.YahavFingerprintMiddleware": 543,
-            "scraper.crawl_outcome.StopOnBlockMiddleware": 950,
+            "http": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler",
+            "https": "scrapy_playwright.handler.ScrapyPlaywrightDownloadHandler",
         },
     }
 
@@ -951,7 +950,12 @@ class YahavDetailSpider(scrapy.Spider):
             yield scrapy.Request(
                 url=entry["url"],
                 callback=self.parse_detail,
-                meta={"vendor_sku": entry["vendor_sku"]},
+                meta={
+                    "vendor_sku": entry["vendor_sku"],
+                    "playwright": True,
+                    "playwright_include_page": False,
+                    "playwright_context": "default",
+                },
             )
 
     @classmethod

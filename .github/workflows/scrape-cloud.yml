@@ -194,6 +194,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt --break-system-packages
+      # YahavPC's Cloudflare JS challenge needs a real browser (the listing
+      # spider routes through the Playwright handler). Install the full
+      # Chromium build + its system libraries so the handler can launch it.
+      - run: playwright install --with-deps chromium
       - name: Check the window and previous vendor attempts
         id: attempt
         env:
@@ -385,6 +389,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt --break-system-packages
+      # YahavPC's Cloudflare JS challenge needs a real browser (the detail
+      # spider routes through the Playwright handler). Install the full
+      # Chromium build + its system libraries so the handler can launch it.
+      - run: playwright install --with-deps chromium
       - name: Check published night and previous detail attempts
         id: attempt
         env:

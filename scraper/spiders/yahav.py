@@ -24,16 +24,19 @@ peripherals, UPSes, printers, cables and the rest of the store are skipped
 after reading the product's breadcrumb. Category pages are NOT fetched:
 Cloudflare challenges them, while product pages load normally.
 
-## Disguise (curl_cffi Chrome TLS)
+## Disguise (Playwright Chromium)
 
 YahavPC sits behind Cloudflare. The cloud crawler's plain-HTTP TLS
 fingerprint was answered with repeated 403s (see decisions.md), while the
-same pages load from a residential IP. Every request now runs through
-`scrapy_curl_cffi` with a pinned Chrome TLS profile (`IMPERSONATE`), so the
-handshake looks like a real Chrome browser. One profile per run, no
-rotation: a 403 is a stop signal (StopOnBlockMiddleware), not a cue to
-probe other fingerprints. The browser-shaped UA and client hints below keep
-the request coherent with that TLS profile.
+same pages load from a residential IP. The 403 is a Cloudflare JS challenge
+(`cf-mitigated: challenge`), not a hard IP block: from the same datacenter IP
+the sitemap answers 200 while product pages 403. curl_cffi impersonates the
+TLS handshake but cannot execute the challenge's JavaScript, so every request
+now runs through the project's Playwright handler (Chromium, the shared
+`default` context), which executes JS and clears the challenge. One profile
+per run, no rotation: a 403 is a stop signal (StopOnBlockMiddleware), not a
+cue to probe other fingerprints. The browser-shaped UA and client hints come
+from the global settings and the shared Playwright context.
 
 ## Product page fields
 
@@ -91,12 +94,15 @@ SITEMAP_URL = f"{SITE_BASE}/sitemap.xml"
 PRODUCT_URL = f"{SITE_BASE}/product/{{pid}}"
 IMAGE_URL = f"{SITE_BASE}/img/p/{{pid}}/g1.png"
 
-# Pin the TLS profile instead of the moving "chrome" alias (same discipline
-# as ksp.py). The cloud crawler's plain-HTTP fingerprint drew repeated 403s
-# while the same pages load from a residential IP; a pinned Chrome TLS
-# profile is the disguise lever. One profile per run, no rotation: a 403 is
-# a stop signal (StopOnBlockMiddleware), not a cue to probe other profiles.
-IMPERSONATE = "chrome146"
+# Route every yahav request through the project's Playwright handler so
+# Cloudflare's JS challenge is executed and cleared (same shape as
+# PlonterDetailSpider). The shared "default" context carries the browser-
+# shaped Chrome/128 UA + he-IL headers from settings.py.
+_PLAYWRIGHT_META = {
+    "playwright": True,
+    "playwright_include_page": False,
+    "playwright_context": "default",
+}
 
 # Project data/raw directory; module-relative so a scrapy crawl from any cwd
 # still finds the last installed snapshot.
@@ -203,49 +209,15 @@ def previous_product_ids(raw_dir=None):
     return set()
 
 
-class YahavFingerprintMiddleware:
-    """Attach the pinned Chrome TLS profile to every YahavPC request.
-
-    One profile per run: rotating fingerprints on a 403 would be probing the
-    WAF, which the home-IP exception forbids. A 403 is a stop signal
-    (StopOnBlockMiddleware), not a retry cue. The middleware is the right
-    place because scrapy_curl_cffi only engages curl_cffi when
-    ``curl_cffi_options`` is present in ``request.meta``, so every request
-    needs it (same pattern as ksp.py). The browser-shaped UA and headers
-    come from the global settings (Chrome/128, he-IL); an explicit UA
-    overrides the impersonate profile's default, keeping the request
-    coherent without inventing an unobserved browser build.
-    """
-
-    IMPERSONATE = IMPERSONATE
-
-    def __init__(self, crawler):
-        self.crawler = crawler
-
-    @classmethod
-    def from_crawler(cls, crawler):
-        return cls(crawler)
-
-    def process_request(self, request):
-        spider = self.crawler.spider
-        # yahav_detail shares the one fingerprint: same site, same edge.
-        if spider is None or not spider.name.startswith(VENDOR_ID):
-            return None
-        request.meta["curl_cffi_options"] = {"impersonate": self.IMPERSONATE}
-        return None
-
-
 class YahavSpider(scrapy.Spider):
     name = "yahav"
     custom_settings = {
-        # Keep Playwright out of this spider and route both schemes through
-        # curl_cffi so no plain TLS handshake can leak (same as ksp.py).
-        "DOWNLOAD_HANDLERS": {
-            "http": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
-            "https": "scrapy_curl_cffi.handlers.CurlCffiDownloadHandler",
-        },
+        # No DOWNLOAD_HANDLERS override: inherit the project's global
+        # Playwright handler so Cloudflare's JS challenge is executed and
+        # cleared. Each request opts in via meta["playwright"] (see
+        # _sitemap_request / _product_request); without it the handler falls
+        # back to plain HTTP, which is the fingerprint that drew the 403s.
         "DOWNLOADER_MIDDLEWARES": {
-            "scraper.spiders.yahav.YahavFingerprintMiddleware": 543,
             "scraper.crawl_outcome.StopOnBlockMiddleware": 950,
         },
         # A full public-catalog pass is ~2,500 product pages. The global 1.5s
@@ -281,6 +253,7 @@ class YahavSpider(scrapy.Spider):
             url=SITEMAP_URL,
             callback=self.parse_sitemap,
             errback=self.handle_sitemap_error,
+            meta=_PLAYWRIGHT_META,
             dont_filter=True,
         )
 
@@ -289,7 +262,7 @@ class YahavSpider(scrapy.Spider):
             url=url or PRODUCT_URL.format(pid=product_id),
             callback=self.parse_product,
             errback=self.handle_product_error,
-            meta={"product_id": product_id},
+            meta={**_PLAYWRIGHT_META, "product_id": product_id},
             dont_filter=True,
         )
 
