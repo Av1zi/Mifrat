@@ -225,6 +225,10 @@
     "model:storage:0-4-nv3-500gb-pcie4-m22280": [
       "1pc:188292",
       "ivory:107884"
+    ],
+    "model:motherboard:b850m-force-wifi6e-microatx": [
+      "1pc:207705",
+      "tms:GB850MFORCEWIFI6E"
     ]
   },
   "products": {
@@ -761,7 +765,8 @@
       "form_factor": "ATX"
     },
     "model:motherboard:b850m-force-wifi6e-microatx": {
-      "wireless": "Wi-Fi 6E"
+      "wireless": "Wi-Fi 6E",
+      "color": "Silver / Orange"
     },
     "model:psu:gp-p650g-p650g-650w": {
       "efficiency": "80+ Gold"
@@ -1140,7 +1145,8 @@
       "expansion_slots": "PCIe 4.0 x16 | PCIe 3.0 x16 (x4 mode) | PCIe 3.0 x1"
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
-      "wireless": "Wi-Fi 6E"
+      "wireless": "Wi-Fi 6E",
+      "color": "Silver / White"
     },
     "model:cooler_air:77-l12sx77-nh-77mm-120mm": {
       "height_mm": 77
@@ -1228,7 +1234,8 @@
       "socket": "SP5"
     },
     "model:motherboard:ax-b650-eagle-atx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "color": "Gray / Black"
     },
     "model:case:cx700-elite-rgb-white": {
       "lighting": "RGB"
@@ -1352,6 +1359,14 @@
         "unit": "text",
         "conditions": "MSI official datasheet checked 2026-12-30: Wi-Fi 6E Solution, Bluetooth 5.3.",
         "reason": "The earlier citation was a Gigabyte ATX board. The MSI datasheet for this board states Wi-Fi 6E."
+      },
+      "color": {
+        "source": "https://1pc.co.il/media/catalog/v1/b4b7e0f640ea5c522324df0a9ad367b29f4dce647d6856a22d59abaf790db464.webp",
+        "variant": "MSI B850M GAMING PLUS WIFI6E",
+        "label": "product photo",
+        "unit": "text",
+        "conditions": "Product photo viewed 2026-12-30: silver and white heatsinks on a light board. Visual check, not a manufacturer statement.",
+        "reason": "1PC says Black. No manufacturer source found states the colour."
       }
     },
     "model:cooler_air:d15-g2-nh-170mm-140mm-brown": {
@@ -1688,6 +1703,14 @@
         "unit": "GB",
         "conditions": "Gigabyte official specifications checked 2026-12-30: up to 256 GB (64 GB single DIMM).",
         "reason": "Reference said 192. Gigabyte states 256 GB."
+      },
+      "color": {
+        "source": "https://tms.co.il/image/catalog/products/GB650EAGLEAX/4WOVVb3dnK.jpg",
+        "variant": "Gigabyte B650 EAGLE AX",
+        "label": "product photo",
+        "unit": "text",
+        "conditions": "Product photo viewed 2026-12-30: gray heatsinks on a black board. Visual check, not a manufacturer statement.",
+        "reason": "Ivory says Black / Silver. No manufacturer source found states the colour."
       }
     },
     "model:case:cx700-elite-rgb-white": {
@@ -1838,6 +1861,16 @@
         "unit": "MB/s",
         "conditions": "Kingston datasheet checked 2026-12-30: 500GB 5,000/3,000MB/s; 1TB 6,000/4,000MB/s.",
         "reason": "write_speed_mbs: Ivory states 3000, 1PC states the 1TB figure 4000."
+      }
+    },
+    "model:motherboard:b850m-force-wifi6e-microatx": {
+      "color": {
+        "source": "https://tms.co.il/image/catalog/products/GB850MFORCEWIFI6E/DHaz2Fm5EL.jpg",
+        "variant": "Gigabyte B850M FORCE WIFI6E",
+        "label": "product photo",
+        "unit": "text",
+        "conditions": "Product photo viewed 2026-12-30: silver heatsinks with orange accents. Visual check, not a manufacturer statement.",
+        "reason": "1PC says Black. No manufacturer source found states the colour."
       }
     }
   }
