@@ -18,6 +18,7 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
         <li><code>mifrat:currency</code> מטבע</li>
         <li><code>mifrat:region</code> תצוגת מחירים רגילה או אילת</li>
         <li><code>mifrat:build</code> טיוטת בנייה</li>
+        <li><code>mifrat:part-names</code> שמות החלקים שבבנייה, למקרה שחלק יורד מהקטלוג</li>
         <li><code>mifrat:theme</code> מצב בהיר או כהה</li>
         <li><code>mifrat:view</code> תצוגת רשימה</li>
         <li><code>mifrat:notice</code> הודעת חנויות שהסתרתם</li>
@@ -39,6 +40,7 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
         <li><code>mifrat:currency</code> currency</li>
         <li><code>mifrat:region</code> regular or Eilat price view</li>
         <li><code>mifrat:build</code> build draft</li>
+        <li><code>mifrat:part-names</code> names of the parts in your build, in case one leaves the catalog</li>
         <li><code>mifrat:theme</code> light or dark mode</li>
         <li><code>mifrat:view</code> list layout</li>
         <li><code>mifrat:notice</code> store notice you dismissed</li>

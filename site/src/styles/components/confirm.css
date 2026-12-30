@@ -1,0 +1,45 @@
+.confirm {
+  width: min(26rem, calc(100vw - 2 * var(--sp-4)));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+  color: var(--text);
+}
+
+.confirm::backdrop {
+  background: var(--scrim);
+}
+
+.confirm__in {
+  padding: var(--sp-5);
+}
+
+.confirm h2 {
+  font-size: var(--fs-lg);
+}
+
+.confirm p {
+  margin-top: var(--sp-2);
+  color: var(--text-2);
+}
+
+.confirm__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-5);
+}
+
+.btn--danger {
+  background: var(--err);
+  border-color: var(--err);
+  color: var(--on-err);
+}
+
+.btn--danger:hover {
+  background: color-mix(in srgb, var(--err) 86%, var(--text));
+  color: var(--on-err);
+}

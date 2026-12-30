@@ -311,6 +311,7 @@ const STRINGS = {
     eilatSubtotal: "סכום ביניים באילת",
     eilatTotal: "סה״כ באילת",
     noticeDismiss: "הסתרת ההודעה",
+    prefsToggle: "הגדרות תצוגה",
     subtotal: "סכום ביניים",
     regionToggle: "אזור מחירים",
     regionMain: "כל הארץ",
@@ -335,7 +336,7 @@ const STRINGS = {
     markupTableCopied: "הטבלה הועתקה!",
     markupTextCopied: "הטקסט הועתק!",
     markdownItem: "פריט",
-    addAdditionalLabel: "הוספת",
+    addAnother: "הוספת עוד",
     compatNoteTitle: "הערת תאימות:",
     compatIncomplete: "חסרים נתונים לאימות חלק מהבדיקות. יש לבדוק את המפרטים לפני הקנייה.",
     compatNoteBody: "הבדיקות מבוססות על מפרטים זמינים. יש לוודא מרווחים פיזיים והתאמת חלקים לפני הקנייה.",
@@ -366,6 +367,7 @@ const STRINGS = {
     themeDark: "מצב כהה",
     themeLight: "מצב בהיר",
     startBuild: "התחילו לבנות",
+    continueBuild: "המשיכו בבנייה שלכם",
     loading: "טוען…",
     loadError: "שגיאה בטעינת הנתונים. נסו לרענן את הדף.",
     sourceLinkLabel: "קוד המקור בגיטהאב",
@@ -392,6 +394,8 @@ const STRINGS = {
     copyMarkdown: "העתקה כטבלה",
     copyText: "העתקה כטקסט",
     startNew: "בנייה חדשה",
+    newBuildAsk: "להתחיל בנייה חדשה?",
+    newBuildConfirm: "ניקוי והתחלה מחדש",
     showMore: "הצג עוד",
     showLess: "הצג פחות",
     quickAdd: "הוספה",
@@ -676,6 +680,7 @@ const STRINGS = {
     eilatSubtotal: "Eilat subtotal",
     eilatTotal: "Eilat total",
     noticeDismiss: "Dismiss this notice",
+    prefsToggle: "Display settings",
     subtotal: "Subtotal",
     regionToggle: "Price region",
     regionMain: "All Israel",
@@ -700,7 +705,7 @@ const STRINGS = {
     markupTableCopied: "Table copied!",
     markupTextCopied: "Text copied!",
     markdownItem: "Item",
-    addAdditionalLabel: "Add Additional",
+    addAnother: "Add another",
     compatNoteTitle: "Compatibility note:",
     compatIncomplete: "Some checks could not be verified with the available specifications.",
     compatNoteBody: "Checks use available specifications. Verify physical clearances and fit before buying.",
@@ -731,6 +736,7 @@ const STRINGS = {
     themeDark: "Dark mode",
     themeLight: "Light mode",
     startBuild: "Start Your Build",
+    continueBuild: "Continue Your Build",
     loading: "Loading…",
     loadError: "Couldn't load data. Try refreshing the page.",
     sourceLinkLabel: "Source on GitHub",
@@ -757,6 +763,8 @@ const STRINGS = {
     copyMarkdown: "Copy as table",
     copyText: "Copy as text",
     startNew: "New build",
+    newBuildAsk: "Start a new build?",
+    newBuildConfirm: "Clear and start new",
     showMore: "Show more",
     showLess: "Show less",
     quickAdd: "Add",
@@ -1188,6 +1196,16 @@ export function partsCount(lang: Lang, n: number): string {
 /** Under a builder total that leaves parts out: "5 of 8 parts priced". */
 export function pricedOf(lang: Lang, priced: number, all: number): string {
   return lang === "he" ? `מחיר ל-${priced} מתוך ${all} רכיבים` : `${priced} of ${all} parts priced`;
+}
+
+/** What clearing the build does, in the "New build" question. */
+export function newBuildBody(lang: Lang, parts: number, saved: boolean): string {
+  if (lang === "he") {
+    const gone = parts === 1 ? "הרכיב שבחרתם יוסר מהבנייה." : `כל ${parts} הרכיבים שבחרתם יוסרו מהבנייה.`;
+    return `${gone} ${saved ? "העותק ששמרתם יישאר בשמורים." : "כדי לא לאבד אותה, שמרו אותה קודם."}`;
+  }
+  const gone = parts === 1 ? "The part you picked will be removed." : `All ${parts} parts you picked will be removed.`;
+  return `${gone} ${saved ? "Your saved copy stays in Saved." : "To keep this build, save it first."}`;
 }
 
 /** Builder table foot: "8 parts · cheapest price per part, from 3 stores". */

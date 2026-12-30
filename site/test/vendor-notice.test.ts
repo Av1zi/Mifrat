@@ -44,6 +44,16 @@ describe("YahavPC snapshot expiry notice", () => {
   });
 });
 
+describe("both stores missing", () => {
+  it("says it once, in one line", () => {
+    const meta = { skipped_vendors: ["ksp", "yahav"] };
+    const en = vendorNotices("en", meta).value;
+    expect(en).toContain("KSP and YahavPC prices are currently unavailable.");
+    expect(en.match(/<aside/g)).toHaveLength(1);
+    expect(vendorNotices("he", meta).value).toContain("מחירי KSP ו־YahavPC אינם זמינים כרגע.");
+  });
+});
+
 describe("dismissing the store notice", () => {
   it("hides the whole strip until another store drops out", () => {
     const down = { skipped_vendors: ["ksp"] };

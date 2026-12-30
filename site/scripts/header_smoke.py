@@ -39,6 +39,7 @@ def main() -> int:
                             tag = f"{route}/{lang}/{theme}/{width}"
                             context = browser.new_context(viewport={"width": width, "height": 812})
                             page = context.new_page()
+                            page.set_default_timeout(5000)
                             errors: list[str] = []
                             page.on("pageerror", lambda error, errors=errors: errors.append(str(error)))
                             try:
@@ -50,7 +51,8 @@ def main() -> int:
                                 page.locator("main > *").first.wait_for()
                                 page.evaluate("document.fonts.ready")
                                 layout = page.evaluate("""() => {
-                                    const controls = [...document.querySelectorAll('.site-controls > *')];
+                                    const controls = [...document.querySelectorAll('.site-controls > .hdr-ctl, .hdr-prefs > *')]
+                                        .filter(el => el.getClientRects().length);
                                     const brand = document.querySelector('.hdr-top .brand').getBoundingClientRect();
                                     return {
                                         overflow: document.documentElement.scrollWidth - innerWidth,
@@ -75,8 +77,11 @@ def main() -> int:
                                     };
                                 }""")
                                 assert layout["overflow"] <= 1, f"horizontal overflow: {layout['overflow']}px"
-                                assert len(layout["controls"]) == 5, "missing header control"
-                                assert layout["valuesVisible"] == (width >= 900), "desktop label breakpoint changed"
+                                assert len(layout["controls"]) == (2 if width < 640 else 5), "missing header control"
+                                if width < 640:
+                                    header = page.locator(".site-header").bounding_box()
+                                    assert header and header["height"] <= 104, f"phone header is {header['height']}px tall"
+                                assert layout["valuesVisible"] == (width >= 900 or width < 640), "control label breakpoint changed"
                                 for control in layout["controls"]:
                                     assert control["name"], "control has no accessible name"
                                     assert not control["overlapsBrand"], "control overlaps brand"
@@ -97,6 +102,10 @@ def main() -> int:
 
                                 if args.out and width == 375 and route == "#/":
                                     page.screenshot(path=str(args.out / f"after-{lang}-{theme}.png"))
+                                if width < 640:
+                                    page.locator("#prefs-btn").click()
+                                    panel = page.locator("#hdr-prefs").bounding_box()
+                                    assert panel and panel["x"] >= 0 and panel["x"] + panel["width"] <= width, "settings panel outside viewport"
                                 for dropdown in ("region", "currency", "lang"):
                                     button = page.locator(f"#{dropdown}-btn")
                                     menu = page.locator(f'[data-dropdown="{dropdown}"] [role="listbox"]')
@@ -106,9 +115,13 @@ def main() -> int:
                                     assert page.locator('.select-menu [role="listbox"]:visible').count() == 1, "two open menus"
                                     menu_rect = menu.bounding_box()
                                     assert menu_rect and menu_rect["x"] >= 0 and menu_rect["x"] + menu_rect["width"] <= width, "menu outside viewport"
+                                    if width < 640:  # the open list covers the next row of the panel
+                                        button.press("Escape")
                                 if args.out and width == 375 and route == "#/":
                                     page.screenshot(path=str(args.out / f"after-{lang}-{theme}-open.png"))
                                 page.keyboard.press("Escape")
+                                if width < 640:
+                                    page.locator("#prefs-btn").click()
                                 assert page.locator('.select-menu [role="listbox"]:visible').count() == 0, "Escape does not close menu"
 
                                 # Exercise a real selection using the keyboard in both directions.

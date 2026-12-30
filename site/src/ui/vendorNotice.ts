@@ -62,7 +62,11 @@ export function vendorNotices(lang: Lang, meta?: NoticeMeta): Html {
   if (!meta) return dismissed === null ? kspNotice(lang) : html``;
   const key = noticeKey(meta);
   if (dismissed === key) return html``;
-  const lines = html`${kspNotice(lang, meta)}${yahavNotice(lang, meta)}`;
+  // Both simply missing: one short line instead of two. A planned restart date keeps its own line.
+  const both = ["ksp", "yahav"].every((id) => meta.skipped_vendors?.includes(id)) && Date.parse(schedule.resume_after) <= Date.now();
+  const lines = both
+    ? html`<aside class="vendor-notice" aria-label="KSP, YahavPC"><div class="bleed__inner">${lang === "he" ? "מחירי KSP ו־YahavPC אינם זמינים כרגע." : "KSP and YahavPC prices are currently unavailable."}</div></aside>`
+    : html`${kspNotice(lang, meta)}${yahavNotice(lang, meta)}`;
   if (lines.value === "") return html``;
   return html`<div class="vendor-notices">${lines}<div class="bleed__inner vendor-notices__bar"><button type="button" class="vendor-notices__close" data-dismiss-notice="${key}" aria-label="${t(lang, "noticeDismiss")}" title="${t(lang, "noticeDismiss")}">${icon("close", 16)}</button></div></div>`;
 }

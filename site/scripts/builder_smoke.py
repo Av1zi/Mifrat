@@ -34,7 +34,7 @@ def main():
                 page.goto(base + "#/build?" + missing)
                 page.reload()
                 expect(page.locator(".bt-part__text b")).to_be_visible()
-                expect(page.locator('.bt-part__sub[dir="auto"]')).to_have_text(drive["id"])
+                expect(page.locator(".build-table")).not_to_contain_text(drive["id"])
                 assert page.evaluate(stored) == draft
                 page.goto(base + "#/build?" + urlencode({"cpu": cpu["id"]}))
                 page.locator('.bt-choose a[href*="pick=motherboard"]').click()
@@ -60,12 +60,21 @@ def main():
                 page.locator('[data-action="remove"]').first.click()
                 expect(page.locator(".bt-part__name")).to_have_count(1)
                 assert page.evaluate(stored) == {"storage": [drive["id"]]}
+                expect(page.locator(".bt-more")).to_have_count(1)
+                page.locator('[data-role="start-new"]').click()
+                page.locator('[data-role="confirm-no"]').click()
+                expect(page.locator("dialog")).to_have_count(0)
+                assert page.evaluate(stored) == {"storage": [drive["id"]]}
+                page.locator('[data-role="start-new"]').click()
+                page.locator('[data-role="confirm-yes"]').click()
+                expect(page.locator(".bt-part__name")).to_have_count(0)
+                assert page.evaluate(stored) == {}
                 page.close()
             browser.close()
     finally:
         server.shutdown()
         server.server_close()
-    print("Builder shared picks, reload, draft, repeated SSD, save and remove passed (he/mobile, en/desktop)")
+    print("Builder shared picks, reload, draft, repeated SSD, save, remove and new-build question passed (he/mobile, en/desktop)")
 
 
 if __name__ == "__main__":

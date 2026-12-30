@@ -111,7 +111,7 @@ export function dropCard(pick: DropPick, lang: Lang, currency: Currency, decorat
           >${savingText(lang, formatPrice(Math.max(0, signal.typical - now), currency, lang))}</span
         >
       </div>
-      <a class="btn btn--primary btn--block dcard__cta" href="${href}" ${tab}
+      <a class="btn btn--subtle btn--block dcard__cta" href="${href}" ${tab}
         >${t(lang, "allPrices")}${icon("forward", 15)}</a
       >
     </div>
