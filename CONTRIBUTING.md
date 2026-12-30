@@ -21,7 +21,7 @@ submit it.
 
 Read the [project overview](PROJECT_OVERVIEW.md) and choose the relevant
 [component guide](docs/README.md). If using a coding assistant, give it the
-[public agent guide](docs/AI_GUIDE.md). Work on a branch and link one focused
+[agent guide](AGENTS.md). Work on a branch and link one focused
 pull request to the issue.
 
 Request maintainer review for changes to home-runner code, including its
