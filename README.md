@@ -46,11 +46,11 @@ consumed. Further recovery needs a KSP-approved price source; see the
 **YahavPC is temporarily paused.** The cloud sitemap repeatedly returned HTTP 403. Listing and detail jobs and automatic Yahav cover downloads stay disabled; existing snapshots retain the normal 14-day validity window. No new source requests are authorized by the pause. Resume only after owner-reviewed recovery evidence and an explicit reversal of the pause across the registry and cloud matrices.
 
 **Ivory** regular prices come from the nightly PC builder snapshot (13
-requests). The cloud detail job then visits an ordinary product page only
-when specs are pending, the item is new, its regular price changed, the last
-visit settled nothing, or its weekly recheck is due. Each ID has a fixed
-recheck night, so about a seventh of the catalog is visited per night. Each
-visit checks both prices. Named pages are opened directly, not via redirect.
+requests). The cloud detail job then visits every ordinary product page once
+per night, because only that page shows when Ivory removes an Eilat price.
+`IVORY_RECHECK_NIGHTS` can spread the visits over more nights at that cost.
+Each visit checks both prices and collects pending specs. Named pages are
+opened directly, not via redirect, which saves a request per named page.
 Primary and fallback share a vendor lock and one detail attempt per night.
 Both require an open window, a current listing snapshot and no recorded block.
 
@@ -60,10 +60,10 @@ Graph product URL and the purchase form ID must confirm the requested ID.
 A verified page with a regular price and no Eilat price counts as checked
 and ships no Eilat price. Coverage is partial only while some listing has no
 settled answer at its current regular price. An unusual share of pages
-without an Eilat price fails the job, since that means the markup changed.
-Prices not rechecked for 7 nights ship as stale and expire after 10 days.
-Branch stock stays unknown. The legacy Eilat category route stays disabled
-after the 2026-11-17 block.
+without an Eilat price fails the job, since that means the markup changed. A
+price from an earlier night than last night ships as stale and expires after
+4 days. Branch stock stays unknown. The legacy Eilat category route stays
+disabled after the 2026-11-17 block.
 
 **TMS** keeps its regional category view in the normal Nano job to discover
 actual regional prices and Eilat-only listings. The two passes publish a

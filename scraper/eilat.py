@@ -47,10 +47,12 @@ except ImportError:
 
 EILAT_CHANNEL = "eilat"
 # Ivory's Eilat price follows its regular price: across 9,225 repeat visits at
-# an unchanged regular price (2026-12-12 to 12-30) it never moved. One product
-# page visit therefore holds while the nightly builder price stays the same,
-# and every page is still visited at least once in this many nights.
-IVORY_RECHECK_NIGHTS = 7
+# an unchanged regular price (2026-12-12 to 12-30) it never moved. But Ivory
+# sometimes removes it (about once in three nights), and only the product page
+# shows that. Owner, 2026-12-30: accuracy comes before fewer requests, so every
+# page is visited every night. A higher value visits each page once per that
+# many nights and lets a removed Eilat price stay up that much longer.
+IVORY_RECHECK_NIGHTS = 1
 # Slack for missed nights; prices older than the recheck window ship as stale.
 DETAIL_MAX_AGE = timedelta(days=IVORY_RECHECK_NIGHTS + 3)
 # Verified product page with a regular price and no Eilat price beside it.
