@@ -75,11 +75,15 @@ describe("socket compatibility", () => {
     expect(inferCpuSockets(product("c", name, {}))).toEqual([socket]);
   });
 
-  it.each(["Intel Core i9-10900X", "Intel Core i7-7820X", "Intel Core i7-6800K", "Intel Core Ultra 9 485K",
-    "AMD Ryzen Threadripper"])(
-    "leaves the socket of %s unknown instead of guessing", (name) => {
-      expect(inferCpuSockets(product("c", name, {}))).toEqual([]);
-    });
+  it.each([
+    "Intel Core i9-10900X",
+    "Intel Core i7-7820X",
+    "Intel Core i7-6800K",
+    "Intel Core Ultra 9 485K",
+    "AMD Ryzen Threadripper",
+  ])("leaves the socket of %s unknown instead of guessing", (name) => {
+    expect(inferCpuSockets(product("c", name, {}))).toEqual([]);
+  });
 
   it("infers the board socket from the chipset when no socket spec exists", () => {
     const board = product("b", "Gigabyte B550 AORUS ELITE");

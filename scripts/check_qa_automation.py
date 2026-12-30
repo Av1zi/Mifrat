@@ -335,7 +335,8 @@ class UnknownColourTests(unittest.TestCase):
                          [('color', 'Black', 'White')])
 
     def test_samsung_colour_follows_the_1pc_title(self):
-        from scraper.matching import enrich_listing, match_listings
+        from scraper.grouping import match_listings
+        from scraper.matching import enrich_listing
 
         tms = {
             'vendor_id': 'tms', 'vendor_sku': 'D432G3200SA3RD', 'category_guess': 'ram',

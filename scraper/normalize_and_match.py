@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from scraper import decision_memory, eilat, identity, qa_reporting
 from scraper.build_price_history import build_price_history
 from scraper.extract import store as extract_store
+from scraper.grouping import match_listings
 from scraper.identity_review import candidates as identity_review_candidates
 from scraper.image_urls import best_of, candidate_urls
 from scraper.matching import (
@@ -45,7 +46,6 @@ from scraper.matching import (
     flag_identity_collisions,
     flag_title_axis_conflicts,
     listing_key,
-    match_listings,
     match_text,
     mpn_affix_related,
     name_from_attributes,

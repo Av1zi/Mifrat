@@ -540,7 +540,7 @@ def check_site_row() -> None:
 def check_matching() -> None:
     """End to end through the matcher: an Eilat-only item becomes a product
     (or an offer) of its own and never moves a regular price."""
-    from scraper.matching import match_listings
+    from scraper.grouping import match_listings
 
     def reg(vendor: str, sku: str, price: int) -> dict:
         e = enrich_listing({"vendor_id": vendor, "vendor_sku": sku, "url": f"https://{vendor}.example/{sku}",

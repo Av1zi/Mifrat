@@ -14,7 +14,7 @@ from scraper.specs import labels, schema
 from scraper.specs.values import parse_range
 from scraper.specs.resolvers.vendor_struct import _emit_rpm_range
 from scraper.specs.validate import validate_fact
-from scraper.matching import match_listings
+from scraper.grouping import match_listings
 from scraper import identity
 
 def read(rel):return json.loads((SNAP/rel).read_text(encoding='utf-8-sig'))

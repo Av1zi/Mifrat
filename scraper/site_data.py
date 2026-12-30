@@ -20,6 +20,7 @@ import os
 import tempfile
 import time
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import quote, unquote
 
@@ -189,9 +190,27 @@ def _local_image_path(vendor_id: str | None, vendor_sku: str | None,
 # visible until backfilled (see download_images --from-catalog).
 _DROPPED_REMOTES: list[str] = []
 
-# Per-file dark-backdrop verdicts, so a shared cover is sampled once per
-# normalize run instead of once per product that references it.
-_DARK_CACHE: dict[str, bool] = {}
+@lru_cache(maxsize=None)
+def _cover_thumbnail(path: Path):
+    """(width / height, 64x64 RGB copy) of a cover, or None when it can't be
+    read. Decoded once per run: the dark check and the tile score both ask."""
+    if _PILImage is None or not path.is_file():
+        return None
+    try:
+        with _PILImage.open(path) as im:
+            width, height = im.size
+            return (width / height if height else 1.0), im.convert("RGB").resize((64, 64))
+    except (OSError, ValueError, SyntaxError) as exc:
+        print(f"[images] unreadable cover {path}: {exc}")
+        return None
+
+
+def _border_pixels(thumbnail, depth: int) -> list[tuple[int, int, int]]:
+    """The outermost `depth` pixels of all four sides."""
+    px = load_pixels(thumbnail)
+    width, height = thumbnail.size
+    return [rgb_at(px, x, y) for x in range(width) for y in range(height)
+            if min(x, y, width - 1 - x, height - 1 - y) < depth]
 
 
 def _url_is_dark(url: str | None) -> bool:
@@ -204,33 +223,11 @@ def _url_is_dark(url: str | None) -> bool:
     """
     if not url or not url.startswith("/images/"):
         return False
-    if url in _DARK_CACHE:
-        return _DARK_CACHE[url]
-    dark = False
-    try:
-        rel = unquote(url[len("/images/"):])
-        path = IMAGES_DIR / rel
-        if _PILImage is not None and path.is_file():
-            with _PILImage.open(path) as im:
-                small = im.convert("RGB").resize((64, 64))
-                px = load_pixels(small)
-                total = 0
-                count = 0
-                for x in range(64):
-                    for y in list(range(4)) + list(range(60, 64)):
-                        r, g, b = rgb_at(px, x, y)
-                        total += r + g + b
-                        count += 1
-                for y in range(4, 60):
-                    for x in list(range(4)) + list(range(60, 64)):
-                        r, g, b = rgb_at(px, x, y)
-                        total += r + g + b
-                        count += 1
-                dark = (total / count / 3) < DARK_BORDER_LUM if count else False
-    except Exception:
-        dark = False
-    _DARK_CACHE[url] = dark
-    return dark
+    cover = _cover_thumbnail(IMAGES_DIR / unquote(url[len("/images/"):]))
+    if cover is None:
+        return False
+    border = _border_pixels(cover[1], 4)
+    return sum(map(sum, border)) / len(border) / 3 < DARK_BORDER_LUM
 
 
 def _ordered_image_candidates(product: dict) -> list[tuple[str, str, str]]:
@@ -350,8 +347,6 @@ _HERO_BRANDS: dict[str, frozenset[str]] = {
     "cpu_cooler": frozenset({"noctua", "be quiet!", "cooler master", "deepcool", "thermalright", "arctic", "corsair", "nzxt", "lian li"}),
 }
 
-_COVER_QUALITY_CACHE: dict[str, float] = {}
-
 
 def _is_hero_brand(category: str, brand: str | None) -> bool:
     name = (brand or "").strip().lower()
@@ -367,35 +362,14 @@ def _cover_quality(path: Path) -> float:
     backdrop (composited on white by flatten_on_white), which reads well as a
     small menu tile. Fail-open to 0 for an unreadable file.
     """
-    key = str(path)
-    if key in _COVER_QUALITY_CACHE:
-        return _COVER_QUALITY_CACHE[key]
-    score = 0.0
-    try:
-        if _PILImage is not None and path.is_file():
-            with _PILImage.open(path) as im:
-                width, height = im.size
-                aspect = (width / height) if height else 1.0
-                square = 1.0 - min(abs(aspect - 1.0), 1.0)
-                small = im.convert("RGB").resize((64, 64))
-                px = load_pixels(small)
-                white = total = 0
-                for x in range(64):
-                    for y in list(range(3)) + list(range(61, 64)):
-                        r, g, b = rgb_at(px, x, y)
-                        total += 1
-                        white += 1 if min(r, g, b) >= 232 else 0
-                for y in range(3, 61):
-                    for x in list(range(3)) + list(range(61, 64)):
-                        r, g, b = rgb_at(px, x, y)
-                        total += 1
-                        white += 1 if min(r, g, b) >= 232 else 0
-                border = white / total if total else 0.0
-                score = 0.5 * square + 0.5 * border
-    except Exception:
-        score = 0.0
-    _COVER_QUALITY_CACHE[key] = score
-    return score
+    cover = _cover_thumbnail(path)
+    if cover is None:
+        return 0.0
+    aspect, thumbnail = cover
+    square = 1.0 - min(abs(aspect - 1.0), 1.0)
+    border = _border_pixels(thumbnail, 3)
+    white = sum(min(pixel) >= 232 for pixel in border) / len(border)
+    return 0.5 * square + 0.5 * white
 
 
 def _cover_score(product: dict, category: str, price_p70: int | None) -> float:

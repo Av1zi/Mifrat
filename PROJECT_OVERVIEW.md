@@ -26,7 +26,7 @@ vendor; Plonter is unscheduled. Spiders are independent of their runner.
 | Change | Start here |
 |---|---|
 | Capture or scheduling | `scraper/spiders/`, `nano/`, `.github/workflows/` |
-| Catalog orchestration, grouping | `scraper/normalize_and_match.py`, `scraper/matching.py`, `scraper/identity.py` |
+| Catalog orchestration, grouping | `scraper/normalize_and_match.py`, `scraper/matching.py` (what one listing says), `scraper/grouping.py` (which listings are one product), `scraper/identity.py` |
 | Spec facts and source joins | `scraper/specs/`, `scraper/{mfr,icecat,extract,xref}/` |
 | Public projection and UI | `scraper/site_data.py`, `site/` (Vite + TypeScript, Worker, migrations) |
 | Checks and operations | `scripts/run_checks.py`, `scraper/ops/`, `site/src/ops/` |

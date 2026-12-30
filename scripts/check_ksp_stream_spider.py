@@ -99,7 +99,8 @@ def main():
         assert rows[0]["price_ils"] == 351, "live regular price not used"
     assert rows[0]["vendor_meta"]["stream_eilat_price"] == 296
     assert spider._pending_categories == 0
-    from scraper.matching import enrich_listing, match_listings
+    from scraper.grouping import match_listings
+    from scraper.matching import enrich_listing
     enriched = [enrich_listing(dict(row)) for row in rows]
     matched = match_listings(enriched)
     offers = [offer for product in matched["products"] for offer in product["offers"]]
