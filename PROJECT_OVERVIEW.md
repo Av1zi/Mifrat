@@ -12,11 +12,29 @@ Worker + D1 handle shared build links and private operations.
 
 ## 2. Big picture — capture, merge, serve
 
-```text
-vendor spiders → data/raw/<night>/<vendor>.jsonl → normalize and match
-               → catalog + public JSON + price history + ops report
-               → main push → Cloudflare Workers Builds → static site
+```mermaid
+flowchart TD
+  nano["Home Nano: TMS, 1PC<br/>nano/"] --> spiders
+  cloud["GitHub Actions: Ivory<br/>scrape-cloud.yml"] --> spiders
+  spiders["Spiders<br/>scraper/spiders/"] --> raw[("Snapshots<br/>data/raw/")]
+  raw --> normalize["Normalize<br/>normalize_and_match.py"]
+  decisions[("Human decisions<br/>data/matching/, data/specs/")] --> normalize
+  sources["Spec sources<br/>mfr, icecat, extract, xref"] --> normalize
+  normalize --> match["Group listings<br/>matching.py, identity.py"]
+  normalize --> specs["Merge specs<br/>scraper/specs/"]
+  match --> catalog[("data/catalog.json")]
+  specs --> catalog
+  catalog --> trim["Trim for the site<br/>site_data.py"] --> public[("data/site/")]
+  raw --> ops["Crawl report and checks<br/>scraper/ops/, run_checks.py"] --> opsdata[("data/ops/")]
+  specs -- "schema.py generates<br/>specSchema.generated.ts" --> site
+  public --> site["Static site<br/>site/src/"]
+  opsdata --> worker
+  site --> worker["Cloudflare Worker<br/>site/worker.ts, ops-worker.ts"]
+  worker <--> d1[("D1: build links, ops events, counts")]
 ```
+
+Every push to `main` makes Cloudflare build and deploy the site.
+[AGENTS.md](AGENTS.md#if-you-change-this-also-change-that) lists what must change together.
 
 Ivory/YahavPC run in Actions; TMS/1PC use the home Nano. KSP is a paused home
 vendor; Plonter is unscheduled. Spiders are independent of their runner.

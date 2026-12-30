@@ -7,7 +7,7 @@ database. Worker + D1 provide short build links and private operations.
 
 ## Docs
 
-- [Contributing](CONTRIBUTING.md) and [public agent guide](docs/AI_GUIDE.md) — scope changes, verify them and report problems.
+- [Contributing](CONTRIBUTING.md) and [agent guide](AGENTS.md) — scope changes, verify them and report problems.
 - [Documentation map](docs/README.md) — choose the guide for your task.
 - [Project overview](PROJECT_OVERVIEW.md) — data flow and system boundaries.
 - [Glossary](GLOSSARY.md) — listing, product, offer and other domain terms.
@@ -15,9 +15,9 @@ database. Worker + D1 provide short build links and private operations.
   [Nano](nano/NANO_README.md) — component development and setup.
 - [Operations](docs/ops-alerts.md) — private console and daily phone report.
 
-Local-only, gitignored `AGENTS.md` and `decisions.md` hold agent instructions
-and current binding decisions. They and their private history are not public
-documentation. Dated audits and [archived references](docs/archive/2026-11-22/README.md)
+Coding agents load [AGENTS.md](AGENTS.md) on their own. The owner's local,
+gitignored `decisions.md` holds current binding decisions. It and its private
+history are not public documentation. Dated audits and [archived references](docs/archive/2026-11-22/README.md)
 are evidence, not current run instructions.
 
 ## Pipeline and current source status

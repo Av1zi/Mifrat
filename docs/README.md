@@ -8,7 +8,7 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 | Task | Read |
 |---|---|
 | Report an issue or submit a pull request | [Contributing](../CONTRIBUTING.md) |
-| Scope work for a coding assistant | [Public agent guide](AI_GUIDE.md) |
+| Scope work for a coding assistant | [Agent guide](../AGENTS.md) |
 | Check launch progress or resume a task | [Launch tracker](https://github.com/Av1zi/Mifrat/issues/61) and [local verification](../PROJECT_OVERVIEW.md#11-how-to-verify-changes) |
 | Run the launch preflight checklist | [Launch preflight](launch-preflight.md) |
 | Start here; run locally; check scraping permission | [Root README](../README.md) |
@@ -28,9 +28,9 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 | Investigate the paused KSP transport | [KSP stream status](ksp-stream-transport.md) |
 | Understand KSP detail ingestion | [KSP detail](ksp-detail-plan.md) |
 
-Local-only `AGENTS.md` gives agent operating instructions; `decisions.md` holds
-current binding decisions and open constraints. Both are gitignored. Their
-private backup/history must remain local-only.
+[AGENTS.md](../AGENTS.md) gives agents their instructions. The owner's gitignored
+`decisions.md` holds current binding decisions and open constraints. It and its
+private history must remain local-only.
 
 ## Plans and evidence
 
@@ -76,4 +76,4 @@ private backup/history must remain local-only.
   needs the value to explain a safety rule or a runnable procedure.
 - Split only for a distinct task. A new file should remove a real reading
   burden, not merely move a wall of text elsewhere.
-- After moving content, verify the pointers and preserve unique evidence.
+- After moving content, run `python scripts/check_doc_links.py` and preserve unique evidence.
