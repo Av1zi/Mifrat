@@ -100,6 +100,9 @@ function data(extra: Partial<Data> = {}): Data {
     runs: null,
     alerts: null,
     visitors: null,
+    activity: null,
+    index: null,
+    aliases: {},
     ...extra,
   };
 }

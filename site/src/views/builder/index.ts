@@ -1,3 +1,4 @@
+import { noteBuildView } from "../../activity";
 import { newBuildBody, t } from "../../i18n";
 import { fetchListBuild, isValidListId, ListNotFoundError } from "../../lists";
 import { icon } from "../../icons";
@@ -168,5 +169,6 @@ export async function renderListRoute(
     else mount(container, errorState(lang, err));
     return;
   }
+  noteBuildView(listId);
   await renderBuilder(container, lang, currency, shared, listId);
 }
