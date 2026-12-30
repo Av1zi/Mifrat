@@ -92,7 +92,7 @@ export function dropCard(pick: DropPick, lang: Lang, currency: Currency, decorat
   return html`<article class="card dcard" ${decorative ? html` aria-hidden="true"` : ""}>
     <span class="dtag"><span dir="ltr">↓ ${signal.dropPct}%</span></span>
     ${decorative ? "" : html`<span class="dcard__save">${saveButtonRef(partRef(product, name), lang)}</span>`}
-    <a class="dcard__img" href="${href}" ${tab} aria-hidden="true"
+    <a class="dcard__img" href="${href}" tabindex="-1" aria-hidden="true"
       >${thumb(product.image ?? product.thumb, initialsOf(product.brand, product.name), "lg")}</a
     >
     <div class="dcard__body">

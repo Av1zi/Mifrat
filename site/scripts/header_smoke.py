@@ -120,6 +120,8 @@ def main() -> int:
                                 expected_lang = "en" if lang == "he" else "he"
                                 page.wait_for_function("lang => document.documentElement.lang === lang", arg=expected_lang)
                                 assert page.locator(f'[data-dropdown="lang"] [data-value="{expected_lang}"]').get_attribute("aria-selected") == "true"
+                                expected_name = "Language: English" if expected_lang == "en" else "שפה: עברית"
+                                assert page.locator("#lang-btn").get_attribute("aria-label") == expected_name, "language button name"
                                 if route == "#/c/cpu":
                                     page.keyboard.press("Tab")
                                     assert page.evaluate(

@@ -114,6 +114,8 @@ def main() -> int:
                     body = {"runs": []}
                 elif path.endswith("/alerts"):
                     body = {"alerts": []}
+                elif path.endswith("/visitors"):
+                    body = {"days": [], "months": [], "all": 0}
                 elif path.endswith("/qa.json"):
                     body = QA
                 elif path.endswith("/spec_report.json"):

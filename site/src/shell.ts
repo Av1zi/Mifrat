@@ -61,9 +61,10 @@ function dropdown(
   current: string,
   options: Array<{ value: string; text: string }>
 ): Html {
+  const value = options.find((o) => o.value === current)?.text;
   return html`<div class="select-menu" data-dropdown="${id}">
-    <button type="button" class="select-menu__btn" id="${id}-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}" title="${label}">
-      ${glyph}<span class="select-menu__value">${options.find((o) => o.value === current)?.text}</span>${icon("chevron", 13)}
+    <button type="button" class="select-menu__btn" id="${id}-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="${label}: ${value}" title="${label}">
+      ${glyph}<span class="select-menu__value">${value}</span>${icon("chevron", 13)}
     </button>
     <ul class="select-menu__list" role="listbox" aria-label="${label}" hidden>
       ${options.map((o) => html`<li role="option" data-value="${o.value}" aria-selected="${o.value === current ? "true" : "false"}">${o.text}</li>`)}

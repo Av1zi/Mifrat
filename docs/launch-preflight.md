@@ -3,9 +3,9 @@
 Proposed rollout. Verify each item before launch. This checklist does not assert that checks ran or that the site meets a legal standard.
 
 ## PR and push checks
-- [ ] Keep the empty `pull_request` trigger so every PR, including docs-only changes, starts `site-checks`.
-- [ ] Confirm the stable status context is `Mifrat PR checks`. It requires `workflows`, `site` and `specs` to succeed.
-- [ ] Leave push path triggers unchanged. Site and data paths remain covered.
+- [x] Keep the empty `pull_request` trigger so every PR, including docs-only changes, starts `site-checks`.
+- [x] Confirm the stable status context is `Mifrat PR checks`. It requires `workflows`, `site` and `specs` to succeed.
+- [x] Leave push path triggers unchanged. Site and data paths remain covered.
 - [ ] Do not require checks on `main` until data-only automation is checked. Direct pushes have no guaranteed PR-only status context.
 - [ ] Use a disposable repository and make no live changes. Open a docs-only PR and PRs for a site change, a pipeline change and a workflow change. Confirm each starts checks and reports on the latest commit.
 - [ ] Add an intentional failing dependency in the disposable repository. Confirm `Mifrat PR checks` fails. Do not add a blanket bypass.
@@ -15,13 +15,13 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 ## Origin, indexing and metadata
 - [x] Canonical and social metadata use `https://mifrat.me`. Hash routes such as `#/p/...` are not sent to servers and generally are not indexed as separate pages.
 - [x] The public domain is `mifrat.me`. If it changes, update canonical, `og:url`, `og:image`, `twitter:image`, the `robots.txt` sitemap URL and the sitemap generator default or `SITE_ORIGIN` together.
-- [ ] Check that generated sitemap, robots and page metadata agree on one origin.
+- [x] Check that generated sitemap, robots and page metadata agree on one origin.
 
 ## Product facts and policy pages
-- [ ] Check Hebrew and English privacy, cookies and accessibility pages against actual behavior. Make no legal or compliance claims.
-- [ ] Verify browser storage keys and clearing. Verify short links use shared D1 storage, anyone with the link can open them, records have no expiry or deletion option, the full link avoids a server record, and rate limiting and operational logs match the text.
+- [x] Check Hebrew and English privacy, cookies and accessibility pages against actual behavior. Make no legal or compliance claims.
+- [x] Verify browser storage keys and clearing. Verify short links use shared D1 storage, anyone with the link can open them, records have no expiry or deletion option, the full link avoids a server record, and rate limiting and operational logs match the text.
 - [ ] Verify Cloudflare hosting, Frankfurter USD rates, Proton email, the contact address and external vendor links match deployment.
-- [ ] Manually check accessibility features including the skip link, themes, keyboard use and small screens before publishing claims.
+- [x] Manually check accessibility features including the skip link, themes, keyboard use and small screens before publishing claims.
 
 ## Read-only launch tools
 

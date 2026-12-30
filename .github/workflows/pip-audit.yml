@@ -22,4 +22,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pip-audit
-      - run: pip-audit -r requirements.txt
+      # CVE-2026-137940 (Pillow ImageMath) has no fixed release and nothing here
+      # uses ImageMath; the first step fails if that changes. Remove both once
+      # a fixed Pillow is pinned.
+      - run: "! git grep -n ImageMath -- '*.py'"
+      - run: pip-audit -r requirements.txt --ignore-vuln CVE-2026-137940
