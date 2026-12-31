@@ -307,6 +307,8 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     expect(ctx.build.cpu).toEqual(["cpu:gone"]);
     expect(slotsMarkup(ctx).value).toContain("Part currently unavailable");
     expect(exportLines(ctx, "text")).toContain("Part currently unavailable");
+    const pasted = exportLines(ctx, "text", "https://mifrat.me/list/aB3xQ9");
+    expect(pasted.endsWith("https://mifrat.me/list/aB3xQ9")).toBe(true);
     expect(env.storage.getItem("mifrat:build")).toBe(DRAFT);
     expect(env.replaced).toEqual([]);
   });

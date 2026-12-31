@@ -250,8 +250,14 @@ export function bindShare(ctx: BuilderCtx): void {
     if (buildItemCount(ctx.build) === 0) return;
     void copyText(knownLinks.get(key) ?? link(), btn, t(lang, "linkCopied"));
   });
-  on("export-md", (btn) => void copyText(exportLines(ctx, "markdown"), btn, t(lang, "markupTableCopied")));
-  on("export-text", (btn) => void copyText(exportLines(ctx, "text"), btn, t(lang, "markupTextCopied")));
+  /** The parts list with the build's link under it, so a pasted build leads back here. */
+  const exported = (mode: "markdown" | "text"): string | Promise<string> => {
+    if (buildItemCount(ctx.build) === 0) return exportLines(ctx, mode);
+    const known = knownLinks.get(key);
+    return known ? exportLines(ctx, mode, known) : link().then((url) => exportLines(ctx, mode, url));
+  };
+  on("export-md", (btn) => void copyText(exported("markdown"), btn, t(lang, "markupTableCopied")));
+  on("export-text", (btn) => void copyText(exported("text"), btn, t(lang, "markupTextCopied")));
   on("save-build", (btn) => {
     if (buildItemCount(ctx.build) === 0) return;
     saveBuild(ctx.build);

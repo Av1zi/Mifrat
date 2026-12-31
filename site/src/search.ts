@@ -3,7 +3,7 @@ import { categoryLabel, t } from "./i18n";
 import { bestRegionOffer, eilatPrice, isEilatOnly, regionMinPrice } from "./offers";
 import { getRegion, navigate, productHash, searchHash } from "./state";
 import type { Currency, IndexRow, Lang, Product } from "./types";
-import { displayName, normSearch, searchScore, searchTokens } from "./utils";
+import { displayName, fixTypos, normSearch, searchScore, searchTokens } from "./utils";
 import { html, mount, type Html } from "./ui/html";
 import { initialsOf, thumb } from "./ui/thumb";
 import { altPriceLine, priceCell } from "./ui/price";
@@ -66,7 +66,7 @@ function hitMarkup(
   return html`<a class="search-hit" role="option" aria-selected="false" href="${productHash(category, id)}">
     ${thumb(imageSrc, initialsOf(brand, name), "sm")}
     <span class="search-hit__name">${name}<span class="search-hit__cat">${categoryLabel(category, box.lang)}</span></span>
-    <span class="search-hit__prices">${priceCell(price, box.currency, box.lang)}${bundle ? t(box.lang, "bundleOnlyCta") : ""}${alternate}</span>
+    <span class="search-hit__prices">${priceCell(price, box.currency, box.lang)}${bundle ? html`<span class="search-hit__bundle">${t(box.lang, "bundleOnlyCta")}</span>` : ""}${alternate}</span>
   </a>`;
 }
 
@@ -103,6 +103,13 @@ export async function searchIndex(lang: Lang, query: string, limit = Infinity): 
   const index = await ensureIndex(lang);
   const tokens = searchTokens(query);
   if (tokens.length === 0) return [];
+  const found = rankHits(index, tokens);
+  // Spelling is only corrected when the words as typed find nothing.
+  const hits = found.length > 0 ? found : rankHits(index, fixTypos(tokens, index.map((entry) => entry.haystack)));
+  return hits.slice(0, limit).map((entry) => entry.row);
+}
+
+function rankHits(index: IndexHit[], tokens: string[]): IndexHit[] {
   return index
     .map((entry) => ({
       entry,
@@ -120,8 +127,7 @@ export async function searchIndex(lang: Lang, query: string, limit = Infinity): 
         a.entry.nameHay.length - b.entry.nameHay.length ||
         a.entry.nameHay.localeCompare(b.entry.nameHay)
     )
-    .slice(0, limit)
-    .map((candidate) => candidate.entry.row);
+    .map((candidate) => candidate.entry);
 }
 
 /** "See all results" row at the foot of the dropdown. */

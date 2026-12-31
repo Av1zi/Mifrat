@@ -78,6 +78,12 @@
   text-align: end;
 }
 
+.search-hit__bundle {
+  display: block;
+  color: var(--text-2);
+  font-size: var(--fs-xs);
+}
+
 /* The single empty-value look. */
 .empty-val {
   color: var(--text-3);

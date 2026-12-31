@@ -129,7 +129,7 @@ export function slotsMarkup(ctx: BuilderCtx): Html {
         <th scope="col" class="bt-slot">${t(lang, "componentHeading")}</th>
         <th scope="col">${t(lang, "selectionHeading")}</th>
         <th scope="col" class="bt-price">${t(lang, "priceHeading")}</th>
-        <th scope="col" class="bt-price bt-price--eilat">${t(lang, "eilatPriceHeading")}</th>
+        <th scope="col" class="bt-price bt-price--eilat" title="${t(lang, "eilatNote")}">${t(lang, "eilatPriceHeading")}</th>
         <th scope="col" class="bt-store">${t(lang, "storeHeading")}</th>
         <th scope="col"><span class="visually-hidden">${t(lang, "buyHeaderLabel")}</span></th>
         <th scope="col"><span class="visually-hidden">${t(lang, "removePart")}</span></th>
@@ -142,5 +142,6 @@ export function slotsMarkup(ctx: BuilderCtx): Html {
         <td colspan="3" class="bt-foot-pad"></td>
       </tr></tfoot>
     </table></div>
+    ${items.some((p) => eilatPrice(p) !== null) ? html`<p class="card__foot">${t(lang, "eilatNote")}</p>` : ""}
   </section>`;
 }
