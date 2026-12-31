@@ -1,39 +1,6 @@
 [
   {
     "score": 100,
-    "category": "cpu",
-    "brand": "Intel",
-    "listing_a": "1pc:189655",
-    "listing_b": "tms:C245KFT",
-    "title_a": "מעבד Intel Core Ultra 5 245KF תושבת 1851",
-    "title_b": "Intel Core Ultra 5 245KF / 1851 Tray",
-    "match_text_a": "C245KFT Intel Core Ultra 5 245KF 1851",
-    "match_text_b": "C245KFT Intel Core Ultra 5 245KF / 1851 Tray"
-  },
-  {
-    "score": 100,
-    "category": "cpu",
-    "brand": "Intel",
-    "listing_a": "1pc:189658",
-    "listing_b": "tms:C265KFT",
-    "title_a": "מעבד Intel Core Ultra 7 265KF תושבת 1851",
-    "title_b": "Intel Core Ultra 7 265KF / 1851 Tray",
-    "match_text_a": "C265KFT Intel Core Ultra 7 265KF 1851",
-    "match_text_b": "C265KFT Intel Core Ultra 7 265KF / 1851 Tray"
-  },
-  {
-    "score": 100,
-    "category": "cpu",
-    "brand": "Intel",
-    "listing_a": "1pc:189994",
-    "listing_b": "tms:C245KT",
-    "title_a": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-    "title_b": "Intel Core Ultra 5 245K / 1851 Tray",
-    "match_text_a": "C245KT Intel Core Ultra 5 245K 1851",
-    "match_text_b": "C245KT Intel Core Ultra 5 245K / 1851 Tray"
-  },
-  {
-    "score": 100,
     "category": "case",
     "brand": "Antec",
     "listing_a": "ivory:160786",
@@ -53,28 +20,6 @@
     "title_b": "AMD FirePro 2270 1GB PCI-E X16",
     "match_text_a": "100-505849 AMD FirePro GL 2270 1GB PCI-E X16",
     "match_text_b": "100-505849 AMD FirePro 2270 1GB PCI-E X16"
-  },
-  {
-    "score": 97,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "1pc:222408",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB לבן",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "222408 Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 97,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222418",
-    "listing_b": "1pc:222419",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB שחור",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "match_text_a": "222418 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
   },
   {
     "score": 95,
@@ -176,83 +121,6 @@
     "match_text_b": "100-000001406 AMD Ryzen 5 9500F AM5 Tray"
   },
   {
-    "score": 89,
-    "category": "cpu",
-    "brand": "Intel",
-    "listing_a": "1pc:121974",
-    "listing_b": "tms:C2400ST-P",
-    "title_a": "מעבד Intel Core i5-2400S C2400ST-P — משומש (PULL)",
-    "title_b": "Intel Core i5-2400S / 1155 Tray - Pull משומש",
-    "match_text_a": "C2400ST-P Intel Core i5-2400S C2400ST-P (PULL)",
-    "match_text_b": "C2400ST-P Intel Core i5-2400S / 1155 Tray - Pull"
-  },
-  {
-    "score": 89,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:214252",
-    "listing_b": "1pc:222407",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "match_text_a": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium",
-    "match_text_b": "222407 Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 89,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:214253",
-    "listing_b": "1pc:222407",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "match_text_a": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB Premium",
-    "match_text_b": "222407 Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 89,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "ivory:157417",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע שחור",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 89,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "ivory:157423",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע לבן",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 89,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "tms:CC-9011326-WW",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - Black",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB Premium - Black"
-  },
-  {
-    "score": 89,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "tms:CC-9011327-WW",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
-  },
-  {
     "score": 88,
     "category": "cpu",
     "brand": "AMD",
@@ -262,149 +130,6 @@
     "title_b": "AMD Ryzen 5 5600GT AM4 Tray",
     "match_text_a": "100-000001491 AMD Ryzen 5 8500G AM5 Tray",
     "match_text_b": "100-000001488 AMD Ryzen 5 5600GT AM4 Tray"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:188426",
-    "listing_b": "1pc:222419",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "match_text_a": "CC-9011297-WW Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:214252",
-    "listing_b": "1pc:222419",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "match_text_a": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium",
-    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:214253",
-    "listing_b": "1pc:222419",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "match_text_a": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB Premium",
-    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "1pc:222418",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB שחור",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "222418 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222407",
-    "listing_b": "1pc:222419",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "match_text_a": "222407 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222408",
-    "listing_b": "1pc:222419",
-    "title_a": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "match_text_a": "222408 Corsair FRAME 4000D LCD RS ARGB",
-    "match_text_b": "222419 Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "ivory:157417",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע שחור",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "ivory:157423",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע לבן",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "ivory:160657",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB – צבע שחור",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011296-WW Corsair FRAME 4000D RS ARGB"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "tms:CC-9011296-WW",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB Modular Black",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011296-WW Corsair FRAME 4000D RS ARGB Modular Black"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "tms:CC-9011297-WW",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D RS ARGB Modular White",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011297-WW Corsair FRAME 4000D RS ARGB Modular White"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "tms:CC-9011326-WW",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - Black",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011326-WW Corsair FRAME 4000D LCD RS ARGB Premium - Black"
-  },
-  {
-    "score": 88,
-    "category": "case",
-    "brand": "Corsair",
-    "listing_a": "1pc:222419",
-    "listing_b": "tms:CC-9011327-WW",
-    "title_a": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-    "title_b": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - White",
-    "match_text_a": "222419 Corsair FRAME 4000D RS ARGB",
-    "match_text_b": "CC-9011327-WW Corsair FRAME 4000D LCD RS ARGB Premium - White"
   },
   {
     "score": 88,
@@ -540,6 +265,28 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "manual:case:1pc-222407-ksp-448641",
+    "category": "case",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222407",
+        "vendor_sku": "222407",
+        "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+        "price": 1298
+      },
+      {
+        "listing_key": "1pc:214253",
+        "vendor_sku": "CC-9011326-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
+        "price": 1592,
+        "alias_of": "1pc:222407"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
     "category": "cpu",
     "vendor": "1pc",
@@ -557,6 +304,28 @@
         "title": "מעבד Intel Core i5 14600K / 1700 Tray",
         "price": 1089,
         "alias_of": "1pc:199729"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "manual:cpu:1pc-189657-tms-c265kt",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:171972",
+        "vendor_sku": "AT8076806412",
+        "title": "מעבד Intel Core Ultra 7 265K 5.5GHz 30MB Cache S1851 - Tray",
+        "price": 1262
+      },
+      {
+        "listing_key": "1pc:189657",
+        "vendor_sku": "C265KT",
+        "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
+        "price": 2076,
+        "alias_of": "1pc:171972"
       }
     ]
   },
@@ -738,7 +507,29 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:case:4000d-frame-lcd-premium-rs-white",
+    "product_id": "model:case:3500x-white",
+    "category": "case",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222387",
+        "vendor_sku": "222387",
+        "title": "מארז מחשב Corsair 3500X Mid-Tower לבן",
+        "price": 439
+      },
+      {
+        "listing_key": "1pc:188425",
+        "vendor_sku": "CC-9011277-WW",
+        "title": "מארז מחשב Corsair 3500X בצבע לבן",
+        "price": 450,
+        "alias_of": "1pc:222387"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:case:4000d-argb-frame-lcd-rs-white",
     "category": "case",
     "vendor": "1pc",
     "collapsed": false,
@@ -781,6 +572,71 @@
   },
   {
     "kind": "duplicate_vendor",
+    "product_id": "model:case:4000d-frame-modular-rs-white",
+    "category": "case",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222419",
+        "vendor_sku": "222419",
+        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
+        "price": 468
+      },
+      {
+        "listing_key": "1pc:188426",
+        "vendor_sku": "CC-9011297-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
+        "price": 573,
+        "alias_of": "1pc:222419"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:case:4000d-frame-white",
+    "category": "case",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222415",
+        "vendor_sku": "222415",
+        "title": "מארז מחשב Corsair FRAME 4000D - Mid-Tower לבן",
+        "price": 439
+      },
+      {
+        "listing_key": "1pc:188431",
+        "vendor_sku": "CC-9011291-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D מודולרי בצבע לבן",
+        "price": 529,
+        "alias_of": "1pc:222415"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black",
+    "category": "cooler_air",
+    "vendor": "1pc",
+    "collapsed": false,
+    "offers": [
+      {
+        "listing_key": "1pc:102394",
+        "vendor_sku": "NH-CH-D15",
+        "title": "noctua NH-D15 chromax.black CPU COOLER NH-CH-D15",
+        "price": 525
+      },
+      {
+        "listing_key": "1pc:75977",
+        "vendor_sku": "NH-D15CH-BK",
+        "title": "מאוורר CPU Noctua NH-D15 chromax.black דגם NH-D15CH-BK",
+        "price": 543
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
     "product_id": "model:cpu:14900kf-tray",
     "category": "cpu",
     "vendor": "1pc",
@@ -798,6 +654,72 @@
         "title": "מעבד Intel Core i9 14900KF / 1700 Tray",
         "price": 2379,
         "alias_of": "1pc:199721"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:cpu:245k-tray",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:171974",
+        "vendor_sku": "AT807680640F",
+        "title": "מעבד Intel Core Ultra 5 245K 5.2GHz 24MB Cache S1851 - Tray",
+        "price": 824
+      },
+      {
+        "listing_key": "1pc:189994",
+        "vendor_sku": "C245KT",
+        "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
+        "price": 1023,
+        "alias_of": "1pc:171974"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:cpu:245kf-tray",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:171975",
+        "vendor_sku": "AT8076806414",
+        "title": "מעבד Intel Core Ultra 5 245KF 5.2GHz 24MB Cache S1851 - Tray",
+        "price": 817
+      },
+      {
+        "listing_key": "1pc:189655",
+        "vendor_sku": "C245KFT",
+        "title": "מעבד Intel Core Ultra 5 245KF תושבת 1851",
+        "price": 952,
+        "alias_of": "1pc:171975"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:cpu:265kf-tray",
+    "category": "cpu",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:171978",
+        "vendor_sku": "AT8076806410",
+        "title": "מעבד Intel Core Ultra 7 265KF 5.5GHz 30MB Cache S1851 - Tray",
+        "price": 1223
+      },
+      {
+        "listing_key": "1pc:189658",
+        "vendor_sku": "C265KFT",
+        "title": "מעבד Intel Core Ultra 7 265KF תושבת 1851",
+        "price": 1522,
+        "alias_of": "1pc:171978"
       }
     ]
   },
@@ -825,28 +747,6 @@
   },
   {
     "kind": "duplicate_vendor",
-    "product_id": "model:cpu:corei712700f",
-    "category": "cpu",
-    "vendor": "1pc",
-    "collapsed": true,
-    "offers": [
-      {
-        "listing_key": "1pc:116096",
-        "vendor_sku": "C12700FT",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1293
-      },
-      {
-        "listing_key": "1pc:109579",
-        "vendor_sku": "C12700FB",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1316,
-        "alias_of": "1pc:116096"
-      }
-    ]
-  },
-  {
-    "kind": "duplicate_vendor",
     "product_id": "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
     "category": "gpu",
     "vendor": "1pc",
@@ -864,6 +764,27 @@
         "title": "כרטיס מסך Gigabyte RX 9070 XT GAMING OC 16G GV-R9070XTGAMING-OC-16GD",
         "price": 5410,
         "alias_of": "1pc:183298"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:motherboard:aorus-b760m-elite-wifi6e-microatx",
+    "category": "motherboard",
+    "vendor": "1pc",
+    "collapsed": false,
+    "offers": [
+      {
+        "listing_key": "1pc:222947",
+        "vendor_sku": "B760M A E WF6E GEN5",
+        "title": "לוח אם Gigabyte B760M AORUS ELITE WIFI6E GEN5 (B760M A E WF6E GEN5) שחור",
+        "price": 768
+      },
+      {
+        "listing_key": "1pc:206538",
+        "vendor_sku": "GB760MAORUSELITEWFEG5",
+        "title": "לוח אם Gigabyte B760M AORUS ELITE WIFI6E GEN5",
+        "price": 935
       }
     ]
   },
@@ -952,6 +873,28 @@
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
         "price": 3174,
         "alias_of": "1pc:216257"
+      }
+    ]
+  },
+  {
+    "kind": "duplicate_vendor",
+    "product_id": "model:storage:5100-optimus-500gb-pcie4-m22280",
+    "category": "storage",
+    "vendor": "1pc",
+    "collapsed": true,
+    "offers": [
+      {
+        "listing_key": "1pc:222538",
+        "vendor_sku": "SDSP51500GAN-000E0",
+        "title": "כונן SSD SanDisk Optimus 5100 500GB M.2 NVMe, SDSP51500GAN-000E0",
+        "price": 499
+      },
+      {
+        "listing_key": "1pc:222329",
+        "vendor_sku": "222329",
+        "title": "כונן SSD SanDisk Optimus 5100 NVMe 500GB",
+        "price": 508,
+        "alias_of": "1pc:222538"
       }
     ]
   },
@@ -2039,75 +1982,6 @@
       "rule": "distinct_products",
       "reason": "one_shop_sells_both_part_numbers"
     }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:4000d-frame-modular-rs-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:188426",
-        "vendor": "1pc",
-        "vendor_sku": "CC-9011297-WW",
-        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
-        "price": 573
-      },
-      {
-        "listing_key": "tms:CC-9011297-WW",
-        "vendor": "tms",
-        "vendor_sku": "CC-9011297-WW",
-        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB Modular White",
-        "price": 498
-      }
-    ],
-    "model_code": "4000d-frame-modular-rs",
-    "manufacturer_pn": [
-      "CC9011297WW"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:4000d-frame-modular-rs-white-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:222419",
-        "vendor": "1pc",
-        "vendor_sku": "222419",
-        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
-        "price": 468
-      }
-    ],
-    "model_code": "4000d-frame-modular-rs",
-    "manufacturer_pn": []
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:4000d-frame-modular-rs-white-3",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:206382",
-        "vendor": "1pc",
-        "vendor_sku": "CC-9011313-WW",
-        "title": "מארז מחשב Corsair FRAME 4000D RS Modular White בצבע לבן",
-        "price": 509
-      },
-      {
-        "listing_key": "tms:CC-9011313-WW",
-        "vendor": "tms",
-        "vendor_sku": "CC-9011313-WW",
-        "title": "מארז מחשב Corsair FRAME 4000D RS Modular White צבע לבן",
-        "price": 444
-      }
-    ],
-    "model_code": "4000d-frame-modular-rs",
-    "manufacturer_pn": [
-      "CC9011313WW"
-    ]
   },
   {
     "kind": "identity_merge",
@@ -5184,171 +5058,6 @@
   {
     "kind": "identity_merge",
     "category": "cooler_air",
-    "product_id": "model:cooler_air:cooler-cpu-d15-nh-170mm-140mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:33191",
-        "vendor": "1pc",
-        "vendor_sku": "NH-D15",
-        "title": "מקרר מעבד NOCTUA NH-D15 בצבע חום",
-        "price": 502
-      },
-      {
-        "listing_key": "tms:NH-D15",
-        "vendor": "tms",
-        "vendor_sku": "NH-D15",
-        "title": "Noctua NH-D15 CPU Cooler",
-        "price": 430
-      }
-    ],
-    "model_code": "cooler-cpu-d15-nh"
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:digital-f620-pro-155mm-120mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:F620DIGITALPRO-W",
-        "vendor": "tms",
-        "vendor_sku": "F620DIGITALPRO-W",
-        "title": "Antec F620 Digital Pro מצנן מעבד לבן",
-        "price": 179
-      }
-    ],
-    "model_code": "digital-f620-pro",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:digital-f620-pro-155mm-120mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:F620DIGITALPRO",
-        "vendor": "tms",
-        "vendor_sku": "F620DIGITALPRO",
-        "title": "קירור למעבד Antec F620 Digital Pro",
-        "price": 175
-      }
-    ],
-    "model_code": "digital-f620-pro",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:f400-155mm-120mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:F400ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "F400ARGB-W",
-        "title": "Antec F400 ARGB מצנן מעבד לבן",
-        "price": 96
-      }
-    ],
-    "model_code": "f400",
-    "manufacturer_pn": [
-      "F400ARGBW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:f400-155mm-120mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:F400ARGB",
-        "vendor": "tms",
-        "vendor_sku": "F400ARGB",
-        "title": "Antec F400 ARGB מצנן מעבד",
-        "price": 87
-      }
-    ],
-    "model_code": "f400",
-    "manufacturer_pn": [
-      "F400ARGB"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:f600-150mm-120mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:F600ARGB-W",
-        "vendor": "tms",
-        "vendor_sku": "F600ARGB-W",
-        "title": "Antec F600 ARGB מצנן מעבד לבן",
-        "price": 127
-      }
-    ],
-    "model_code": "f600",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:f600-150mm-120mm",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:F600ARGB",
-        "vendor": "tms",
-        "vendor_sku": "F600ARGB",
-        "title": "Antec F600 ARGB מצנן מעבד",
-        "price": 122
-      }
-    ],
-    "model_code": "f600",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cooler_air",
     "product_id": "model:cooler_air:nh-p1-160mm-black",
     "vendor": "",
     "offers": [
@@ -5640,7 +5349,7 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
-    "product_id": "model:cpu:corei712700f",
+    "product_id": "model:cpu:12700f-tray",
     "vendor": "",
     "offers": [
       {
@@ -5650,22 +5359,6 @@
         "title": "מעבד Intel Core i7 12700F צבע שחור",
         "price": 1293
       },
-      {
-        "listing_key": "ivory:43099",
-        "vendor": "ivory",
-        "vendor_sku": "I7-12700FB",
-        "title": "מעבד אינטל Intel Core i7-12700F | דור 12 Alder Lake | ללא ליבה גרפית | אריזת Box",
-        "price": 1249
-      }
-    ],
-    "model_code": "12700f"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:12700f-tray",
-    "vendor": "",
-    "offers": [
       {
         "listing_key": "tms:C12700FT",
         "vendor": "tms",
@@ -6025,6 +5718,35 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
+    "product_id": "model:cpu:2130-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:121965",
+        "vendor": "1pc",
+        "vendor_sku": "C2130T-P",
+        "title": "מעבד Intel Core i3-2130 C2130T-P — משומש (PULL)",
+        "price": 107
+      },
+      {
+        "listing_key": "tms:C2130T-P",
+        "vendor": "tms",
+        "vendor_sku": "C2130T-P",
+        "title": "Intel Core i3 2130 / 1155 Tray - Pull משומש",
+        "price": 90
+      }
+    ],
+    "model_code": "2130",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
     "product_id": "model:cpu:225-tray",
     "vendor": "",
     "offers": [
@@ -6087,6 +5809,35 @@
       }
     ],
     "model_code": "225f",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:2400s-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:121974",
+        "vendor": "1pc",
+        "vendor_sku": "C2400ST-P",
+        "title": "מעבד Intel Core i5-2400S C2400ST-P — משומש (PULL)",
+        "price": 149
+      },
+      {
+        "listing_key": "tms:C2400ST-P",
+        "vendor": "tms",
+        "vendor_sku": "C2400ST-P",
+        "title": "Intel Core i5-2400S / 1155 Tray - Pull משומש",
+        "price": 130
+      }
+    ],
+    "model_code": "2400s",
     "auto_resolved": true,
     "resolution": {
       "state": "auto_resolved",
@@ -6379,6 +6130,35 @@
   {
     "kind": "identity_merge",
     "category": "cpu",
+    "product_id": "model:cpu:3470-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:121972",
+        "vendor": "1pc",
+        "vendor_sku": "C3470T-P",
+        "title": "מעבד Intel Core i5-3470 C3470T-P — משומש (PULL)",
+        "price": 267
+      },
+      {
+        "listing_key": "tms:C3470T-P",
+        "vendor": "tms",
+        "vendor_sku": "C3470T-P",
+        "title": "Core i5 3470 With Graphics Tray - Pull משומש",
+        "price": 242
+      }
+    ],
+    "model_code": "3470",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
     "product_id": "model:cpu:3500-tray",
     "vendor": "",
     "offers": [
@@ -6599,6 +6379,35 @@
     ],
     "model_code": "5800x3d",
     "manufacturer_pn": []
+  },
+  {
+    "kind": "identity_merge",
+    "category": "cpu",
+    "product_id": "model:cpu:7500-tray",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:134718",
+        "vendor": "1pc",
+        "vendor_sku": "C7500T-P",
+        "title": "מעבד Intel Core i5-7500 C7500T-P — משומש (PULL)",
+        "price": 428
+      },
+      {
+        "listing_key": "tms:C7500T-P",
+        "vendor": "tms",
+        "vendor_sku": "C7500T-P",
+        "title": "Intel Core i5 7500 / 1151 Tray Pull",
+        "price": 404
+      }
+    ],
+    "model_code": "7500",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "same_part",
+      "reason": "exact_processor_and_packaging"
+    }
   },
   {
     "kind": "identity_merge",
@@ -7863,7 +7672,7 @@
   {
     "kind": "variant_conflict",
     "category": "memory",
-    "product_id": "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey-dimm",
+    "product_id": "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-grey-dimm",
     "vendor": "",
     "offers": [
       {
@@ -7874,11 +7683,11 @@
         "price": 556
       },
       {
-        "listing_key": "1pc:222244",
+        "listing_key": "1pc:222243",
         "vendor": "1pc",
-        "vendor_sku": "222244",
-        "title": "זיכרון למחשב נייח GeIL ORION RGB DDR4 16GB (2x8GB) 3200 CL16 אפור",
-        "price": 641
+        "vendor_sku": "222243",
+        "title": "זיכרון למחשב נייח GeIL ORION DDR4 16GB (2x8GB) 3200 CL16 אפור",
+        "price": 608
       }
     ],
     "model_code": "2x8gb-3200-cl16-orion",
@@ -9785,26 +9594,243 @@
   },
   {
     "kind": "split_candidate",
-    "category": "cpu",
-    "product_id": "model:cpu:265k-tray",
+    "category": "case",
+    "product_id": "model:case:cx300-black",
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:189657",
+        "listing_key": "1pc:176905",
         "vendor": "1pc",
-        "vendor_sku": "C265KT",
-        "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2076
+        "vendor_sku": "CX300ARGB-W",
+        "title": "מארז מחשב Antec CX300 ARGB בצבע לבן",
+        "price": 293
       },
       {
-        "listing_key": "tms:C265KT",
+        "listing_key": "ivory:153115",
+        "vendor": "ivory",
+        "vendor_sku": "CX300-ARGB-WHITE",
+        "title": "מארז מחשב Antec CX300 ARGB – צבע לבן",
+        "price": 299
+      },
+      {
+        "listing_key": "tms:CX300ARGB-W",
         "vendor": "tms",
-        "vendor_sku": "C265KT",
-        "title": "Intel Core Ultra 7 265K / 1851 Tray",
-        "price": 1320
+        "vendor_sku": "CX300ARGB-W",
+        "title": "מארז מחשב Antec CX300 ARGB White",
+        "price": 251
       }
     ],
-    "model_code": "265k"
+    "model_code": "argb-cx300",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
+  },
+  {
+    "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:3500x-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:188425",
+        "vendor": "1pc",
+        "vendor_sku": "CC-9011277-WW",
+        "title": "מארז מחשב Corsair 3500X בצבע לבן",
+        "price": 450
+      },
+      {
+        "listing_key": "1pc:222387",
+        "vendor": "1pc",
+        "vendor_sku": "222387",
+        "title": "מארז מחשב Corsair 3500X Mid-Tower לבן",
+        "price": 439
+      },
+      {
+        "listing_key": "ivory:126546",
+        "vendor": "ivory",
+        "vendor_sku": "CC-9011277-WW",
+        "title": "מארז מחשב Corsair 3500X Mid Tower E-ATX בצבע לבן",
+        "price": 395
+      },
+      {
+        "listing_key": "tms:CC-9011277-WW",
+        "vendor": "tms",
+        "vendor_sku": "CC-9011277-WW",
+        "title": "מארז מחשב Corsair 3500X White",
+        "price": 395
+      }
+    ],
+    "model_code": "3500x"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:4000d-frame-modular-rs-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:188426",
+        "vendor": "1pc",
+        "vendor_sku": "CC-9011297-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB מודולרי בצבע לבן",
+        "price": 573
+      },
+      {
+        "listing_key": "1pc:222419",
+        "vendor": "1pc",
+        "vendor_sku": "222419",
+        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB לבן",
+        "price": 468
+      },
+      {
+        "listing_key": "tms:CC-9011297-WW",
+        "vendor": "tms",
+        "vendor_sku": "CC-9011297-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D RS ARGB Modular White",
+        "price": 498
+      }
+    ],
+    "model_code": "4000d-argb-frame-rs",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
+  },
+  {
+    "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:4000d-frame-modular-rs-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:206382",
+        "vendor": "1pc",
+        "vendor_sku": "CC-9011313-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D RS Modular White בצבע לבן",
+        "price": 509
+      },
+      {
+        "listing_key": "tms:CC-9011313-WW",
+        "vendor": "tms",
+        "vendor_sku": "CC-9011313-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D RS Modular White צבע לבן",
+        "price": 444
+      }
+    ],
+    "model_code": "4000d-frame-modular-rs",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
+  },
+  {
+    "kind": "split_candidate",
+    "category": "motherboard",
+    "product_id": "model:motherboard:challenger-h810m-k-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207679",
+        "vendor": "1pc",
+        "vendor_sku": "MS-CHA-H810M-K-WIFI",
+        "title": "לוח אם MAXSUN Challenger H810M-K WIFI MS-CHA-H810M-K-WIFI",
+        "price": 418
+      },
+      {
+        "listing_key": "ivory:140963",
+        "vendor": "ivory",
+        "vendor_sku": "MS-CL-H810MK-WF",
+        "title": "לוח אם MAXSUN Challenger H810M-K WIFI6 1851 mATX",
+        "price": 449
+      },
+      {
+        "listing_key": "tms:MS-CHA-H810M-K-WIFI",
+        "vendor": "tms",
+        "vendor_sku": "MS-CHA-H810M-K-WIFI",
+        "title": "MAXSUN Challenger H810M-K WIFI",
+        "price": 391
+      }
+    ],
+    "model_code": "cha-challenger-h810m-h810m-k-k-ms-wifi-wifi"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:4000d-argb-frame-lcd-rs-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:214253",
+        "vendor": "1pc",
+        "vendor_sku": "CC-9011326-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium",
+        "price": 1592
+      },
+      {
+        "listing_key": "1pc:222407",
+        "vendor": "1pc",
+        "vendor_sku": "222407",
+        "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB שחור",
+        "price": 1298
+      },
+      {
+        "listing_key": "ivory:157417",
+        "vendor": "ivory",
+        "vendor_sku": "CC-9011326-WW",
+        "title": "מארז מחשב עם מסך מגע Corsair FRAME 4000D LCD RS ARGB – צבע שחור",
+        "price": 1149
+      },
+      {
+        "listing_key": "tms:CC-9011326-WW",
+        "vendor": "tms",
+        "vendor_sku": "CC-9011326-WW",
+        "title": "מארז מחשב Corsair FRAME 4000D LCD RS ARGB Premium - Black",
+        "price": 1350
+      }
+    ],
+    "model_code": "4000d-argb-frame-lcd-rs",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
+  },
+  {
+    "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:v100r-vector-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:214747",
+        "vendor": "1pc",
+        "vendor_sku": "V100RMIX",
+        "title": "מארז מחשב Lian-Li Vector V100R Mini",
+        "price": 377
+      },
+      {
+        "listing_key": "tms:V100RMIX",
+        "vendor": "tms",
+        "vendor_sku": "V100RMIX",
+        "title": "מארז מחשב Lian-Li Vector V100R Mini Black",
+        "price": 292
+      }
+    ],
+    "model_code": "v100r-vector",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "split_candidate",
@@ -9837,6 +9863,42 @@
   },
   {
     "kind": "split_candidate",
+    "category": "case",
+    "product_id": "model:case:m-o11-vision-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:218346",
+        "vendor": "1pc",
+        "vendor_sku": "O11VMW",
+        "title": "מארז Lian-Li O11 Vision-M בצבע לבן",
+        "price": 353
+      },
+      {
+        "listing_key": "ivory:162142",
+        "vendor": "ivory",
+        "vendor_sku": "O11VMX-WHITE",
+        "title": "מארז מחשב ליאן לי Lian Li O11 Vision-M – צבע לבן",
+        "price": 355
+      },
+      {
+        "listing_key": "tms:O11VMW",
+        "vendor": "tms",
+        "vendor_sku": "O11VMW",
+        "title": "Lian-Li O11 Vision-M White Case",
+        "price": 357
+      }
+    ],
+    "model_code": "case-m-o11-vision",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
+  },
+  {
+    "kind": "split_candidate",
     "category": "aio",
     "product_id": "model:aio:360-ultra-360mm",
     "vendor": "",
@@ -9857,6 +9919,42 @@
       }
     ],
     "model_code": "360-ultra"
+  },
+  {
+    "kind": "split_candidate",
+    "category": "storage",
+    "product_id": "model:storage:5100-optimus-1000gb-pciegen40-m22280",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:222329",
+        "vendor": "1pc",
+        "vendor_sku": "222329",
+        "title": "כונן SSD SanDisk Optimus 5100 NVMe 500GB",
+        "price": 508
+      },
+      {
+        "listing_key": "1pc:222538",
+        "vendor": "1pc",
+        "vendor_sku": "SDSP51500GAN-000E0",
+        "title": "כונן SSD SanDisk Optimus 5100 500GB M.2 NVMe, SDSP51500GAN-000E0",
+        "price": 499
+      },
+      {
+        "listing_key": "ivory:173740",
+        "vendor": "ivory",
+        "vendor_sku": "SDSP51500GAN-000E0",
+        "title": "כונן SANDISK Optimus 5100 NVMe SSD – נפח 500GB",
+        "price": 369
+      }
+    ],
+    "model_code": "500gb-5100-nvme-optimus",
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "every_listing_states_another_variant"
+    }
   },
   {
     "kind": "split_candidate",
@@ -10243,13 +10341,6 @@
         "price": 1316
       },
       {
-        "listing_key": "1pc:116096",
-        "vendor": "1pc",
-        "vendor_sku": "C12700FT",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1293
-      },
-      {
         "listing_key": "ivory:43099",
         "vendor": "ivory",
         "vendor_sku": "I7-12700FB",
@@ -10275,6 +10366,31 @@
       }
     ],
     "model_code": "1-ft-performance"
+  },
+  {
+    "kind": "packaging_conflict",
+    "category": "cpu",
+    "product_id": "model:cpu:corei712700f",
+    "vendor": "1pc",
+    "offers": [
+      {
+        "listing_key": "1pc:109579",
+        "vendor": "1pc",
+        "vendor_sku": "C12700FB",
+        "title": "מעבד Intel Core i7 12700F צבע שחור",
+        "price": 1316
+      },
+      {
+        "listing_key": "1pc:116096",
+        "vendor": "1pc",
+        "vendor_sku": "C12700FT",
+        "title": "מעבד Intel Core i7 12700F צבע שחור",
+        "price": 1293
+      }
+    ],
+    "model_code": "12700f",
+    "resolved": false,
+    "reason": "price/spec tags disagree"
   },
   {
     "kind": "packaging_conflict",
@@ -10337,106 +10453,6 @@
       "reason": "explicit_box_and_tray_titles",
       "rule": "distinct_cpu_packages"
     }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:245k-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:171974",
-        "vendor": "1pc",
-        "vendor_sku": "AT807680640F",
-        "title": "מעבד Intel Core Ultra 5 245K 5.2GHz 24MB Cache S1851 - Tray",
-        "price": 824
-      },
-      {
-        "listing_key": "1pc:189994",
-        "vendor": "1pc",
-        "vendor_sku": "C245KT",
-        "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 1023
-      }
-    ],
-    "model_code": "245k",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:245kf-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:171975",
-        "vendor": "1pc",
-        "vendor_sku": "AT8076806414",
-        "title": "מעבד Intel Core Ultra 5 245KF 5.2GHz 24MB Cache S1851 - Tray",
-        "price": 817
-      },
-      {
-        "listing_key": "1pc:189655",
-        "vendor": "1pc",
-        "vendor_sku": "C245KFT",
-        "title": "מעבד Intel Core Ultra 5 245KF תושבת 1851",
-        "price": 952
-      }
-    ],
-    "model_code": "245kf",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:265k-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:171972",
-        "vendor": "1pc",
-        "vendor_sku": "AT8076806412",
-        "title": "מעבד Intel Core Ultra 7 265K 5.5GHz 30MB Cache S1851 - Tray",
-        "price": 1262
-      },
-      {
-        "listing_key": "1pc:189657",
-        "vendor": "1pc",
-        "vendor_sku": "C265KT",
-        "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2076
-      }
-    ],
-    "model_code": "265k",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:265kf-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:171978",
-        "vendor": "1pc",
-        "vendor_sku": "AT8076806410",
-        "title": "מעבד Intel Core Ultra 7 265KF 5.5GHz 30MB Cache S1851 - Tray",
-        "price": 1223
-      },
-      {
-        "listing_key": "1pc:189658",
-        "vendor": "1pc",
-        "vendor_sku": "C265KFT",
-        "title": "מעבד Intel Core Ultra 7 265KF תושבת 1851",
-        "price": 1522
-      }
-    ],
-    "model_code": "265kf",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
   },
   {
     "kind": "packaging_conflict",
@@ -11303,27 +11319,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "manual:cpu:1pc-105172-tms-c6700t",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:105172",
-        "vendor": "1pc",
-        "vendor_sku": "C6700T",
-        "title": "מעבד Intel Core i7 6700 צבע ללא",
-        "price": 1341
-      }
-    ],
-    "model_code": "6700",
-    "resolved": false,
-    "reason": "1pc:105172: no packaging stated: Box by default (retailer code C6700T not read as packaging)",
-    "packaging_basis": {
-      "1pc:105172": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "manual:cpu:1pc-107265-tms-a10-9700t",
     "vendor": "",
     "offers": [
@@ -11340,174 +11335,6 @@
     "reason": "1pc:107265: no packaging stated: Box by default",
     "packaging_basis": {
       "1pc:107265": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-107271-tms-c9100tt",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:107271",
-        "vendor": "1pc",
-        "vendor_sku": "C9100TT",
-        "title": "מעבד Intel Core i3 9100T צבע שחור",
-        "price": 331
-      }
-    ],
-    "model_code": "9100t",
-    "resolved": false,
-    "reason": "1pc:107271: no packaging stated: Box by default (retailer code C9100TT not read as packaging)",
-    "packaging_basis": {
-      "1pc:107271": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-108836-tms-c12900kt",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:108836",
-        "vendor": "1pc",
-        "vendor_sku": "C12900KT",
-        "title": "מעבד Intel Core i9 12900K צבע שחור",
-        "price": 1815
-      }
-    ],
-    "model_code": "12900k",
-    "resolved": false,
-    "reason": "1pc:108836: no packaging stated: Box by default (retailer code C12900KT not read as packaging)",
-    "packaging_basis": {
-      "1pc:108836": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-121569-tms-c12900kft",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121569",
-        "vendor": "1pc",
-        "vendor_sku": "C12900KFT",
-        "title": "מעבד Intel Core i9 12900KF צבע שחור",
-        "price": 1718
-      }
-    ],
-    "model_code": "12900kf",
-    "resolved": false,
-    "reason": "1pc:121569: no packaging stated: Box by default (retailer code C12900KFT not read as packaging)",
-    "packaging_basis": {
-      "1pc:121569": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-121958-tms-c3240t-p",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121958",
-        "vendor": "1pc",
-        "vendor_sku": "C3240T-P",
-        "title": "מעבד Intel Core i3-3240 C3240T-P — משומש (PULL)",
-        "price": 224
-      }
-    ],
-    "model_code": "3240",
-    "resolved": false,
-    "reason": "1pc:121958: no packaging stated: Box by default (retailer code C3240T-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:121958": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-121961-tms-c4170t-p",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121961",
-        "vendor": "1pc",
-        "vendor_sku": "C4170T-P",
-        "title": "מעבד Intel Core i3-4170 C4170T-P — משומש (PULL)",
-        "price": 264
-      }
-    ],
-    "model_code": "4170",
-    "resolved": false,
-    "reason": "1pc:121961: no packaging stated: Box by default (retailer code C4170T-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:121961": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-121962-tms-c7400t-p",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121962",
-        "vendor": "1pc",
-        "vendor_sku": "C7400T-P",
-        "title": "מעבד Intel Core i5-7400 C7400T-P — משומש (PULL)",
-        "price": 466
-      }
-    ],
-    "model_code": "7400",
-    "resolved": false,
-    "reason": "1pc:121962: no packaging stated: Box by default (retailer code C7400T-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:121962": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-121966-tms-c6700tt",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121966",
-        "vendor": "1pc",
-        "vendor_sku": "C6700TT",
-        "title": "מעבד Intel Core i7 6700T 35W צבע כסף",
-        "price": 633
-      }
-    ],
-    "model_code": "6700t",
-    "resolved": false,
-    "reason": "1pc:121966: no packaging stated: Box by default (retailer code C6700TT not read as packaging)",
-    "packaging_basis": {
-      "1pc:121966": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-126898-tms-c13700kt",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:126898",
-        "vendor": "1pc",
-        "vendor_sku": "C13700KT",
-        "title": "מעבד אינטל Core i7 13700K צבע כסף",
-        "price": 1598
-      }
-    ],
-    "model_code": "13700k",
-    "resolved": false,
-    "reason": "1pc:126898: no packaging stated: Box by default (retailer code C13700KT not read as packaging)",
-    "packaging_basis": {
-      "1pc:126898": "default"
     }
   },
   {
@@ -11537,27 +11364,6 @@
     "packaging_basis": {
       "1pc:152181": "title_over_attribute",
       "1pc:199729": "title_over_attribute"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-189657-tms-c265kt",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189657",
-        "vendor": "1pc",
-        "vendor_sku": "C265KT",
-        "title": "מעבד Intel Core Ultra 7 265K בתושבת 1851",
-        "price": 2076
-      }
-    ],
-    "model_code": "265k",
-    "resolved": false,
-    "reason": "1pc:189657: no packaging stated: Box by default (retailer code C265KT not read as packaging)",
-    "packaging_basis": {
-      "1pc:189657": "default"
     }
   },
   {
@@ -11613,48 +11419,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "manual:cpu:1pc-32633-tms-c7100t",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:32633",
-        "vendor": "1pc",
-        "vendor_sku": "C7100T",
-        "title": "מעבד Intel Core i3 7100 צבע כסף",
-        "price": 329
-      }
-    ],
-    "model_code": "7100",
-    "resolved": false,
-    "reason": "1pc:32633: no packaging stated: Box by default (retailer code C7100T not read as packaging)",
-    "packaging_basis": {
-      "1pc:32633": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "manual:cpu:1pc-67263-tms-c9700ft",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:67263",
-        "vendor": "1pc",
-        "vendor_sku": "C9700FT",
-        "title": "מעבד Intel Core i7 9700F צבע כסף",
-        "price": 743
-      }
-    ],
-    "model_code": "9700f",
-    "resolved": false,
-    "reason": "1pc:67263: no packaging stated: Box by default (retailer code C9700FT not read as packaging)",
-    "packaging_basis": {
-      "1pc:67263": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:14900kf-tray",
     "vendor": "",
     "offers": [
@@ -11676,174 +11440,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:2100",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:C2100T-P",
-        "vendor": "tms",
-        "vendor_sku": "C2100T-P",
-        "title": "מעבד Intel Core i3 2100 1155",
-        "price": 90
-      }
-    ],
-    "model_code": "2100",
-    "resolved": false,
-    "reason": "tms:C2100T-P: no packaging stated: Box by default (retailer code C2100T-P not read as packaging)",
-    "packaging_basis": {
-      "tms:C2100T-P": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:2130",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121965",
-        "vendor": "1pc",
-        "vendor_sku": "C2130T-P",
-        "title": "מעבד Intel Core i3-2130 C2130T-P — משומש (PULL)",
-        "price": 107
-      }
-    ],
-    "model_code": "2130",
-    "resolved": false,
-    "reason": "1pc:121965: no packaging stated: Box by default (retailer code C2130T-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:121965": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:2400s",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121974",
-        "vendor": "1pc",
-        "vendor_sku": "C2400ST-P",
-        "title": "מעבד Intel Core i5-2400S C2400ST-P — משומש (PULL)",
-        "price": 149
-      }
-    ],
-    "model_code": "2400s",
-    "resolved": false,
-    "reason": "1pc:121974: no packaging stated: Box by default (retailer code C2400ST-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:121974": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:245k",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189994",
-        "vendor": "1pc",
-        "vendor_sku": "C245KT",
-        "title": "מעבד Intel Core Ultra 5 245K בתושבת 1851",
-        "price": 1023
-      }
-    ],
-    "model_code": "245k",
-    "resolved": false,
-    "reason": "1pc:189994: no packaging stated: Box by default (retailer code C245KT not read as packaging)",
-    "packaging_basis": {
-      "1pc:189994": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:245kf",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189655",
-        "vendor": "1pc",
-        "vendor_sku": "C245KFT",
-        "title": "מעבד Intel Core Ultra 5 245KF תושבת 1851",
-        "price": 952
-      }
-    ],
-    "model_code": "245kf",
-    "resolved": false,
-    "reason": "1pc:189655: no packaging stated: Box by default (retailer code C245KFT not read as packaging)",
-    "packaging_basis": {
-      "1pc:189655": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:265kf",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:189658",
-        "vendor": "1pc",
-        "vendor_sku": "C265KFT",
-        "title": "מעבד Intel Core Ultra 7 265KF תושבת 1851",
-        "price": 1522
-      }
-    ],
-    "model_code": "265kf",
-    "resolved": false,
-    "reason": "1pc:189658: no packaging stated: Box by default (retailer code C265KFT not read as packaging)",
-    "packaging_basis": {
-      "1pc:189658": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:3470",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121972",
-        "vendor": "1pc",
-        "vendor_sku": "C3470T-P",
-        "title": "מעבד Intel Core i5-3470 C3470T-P — משומש (PULL)",
-        "price": 267
-      }
-    ],
-    "model_code": "3470",
-    "resolved": false,
-    "reason": "1pc:121972: no packaging stated: Box by default (retailer code C3470T-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:121972": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:7500",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:134718",
-        "vendor": "1pc",
-        "vendor_sku": "C7500T-P",
-        "title": "מעבד Intel Core i5-7500 C7500T-P — משומש (PULL)",
-        "price": 428
-      }
-    ],
-    "model_code": "7500",
-    "resolved": false,
-    "reason": "1pc:134718: no packaging stated: Box by default (retailer code C7500T-P not read as packaging)",
-    "packaging_basis": {
-      "1pc:134718": "default"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:corei712700f",
     "vendor": "",
     "offers": [
@@ -11853,21 +11449,13 @@
         "vendor_sku": "C12700FB",
         "title": "מעבד Intel Core i7 12700F צבע שחור",
         "price": 1316
-      },
-      {
-        "listing_key": "1pc:116096",
-        "vendor": "1pc",
-        "vendor_sku": "C12700FT",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1293
       }
     ],
     "model_code": "12700f",
     "resolved": false,
-    "reason": "1pc:109579: no packaging stated: Box by default (retailer code C12700FB not read as packaging); 1pc:116096: no packaging stated: Box by default (retailer code C12700FT not read as packaging)",
+    "reason": "1pc:109579: no packaging stated: Box by default (retailer code C12700FB not read as packaging)",
     "packaging_basis": {
-      "1pc:109579": "default",
-      "1pc:116096": "default"
+      "1pc:109579": "default"
     }
   },
   {
@@ -11889,27 +11477,6 @@
     "reason": "1pc:152189: the title beats its own vendor attribute",
     "packaging_basis": {
       "1pc:152189": "title_over_attribute"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:g2030",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:121973",
-        "vendor": "1pc",
-        "vendor_sku": "G2030T-P",
-        "title": "מעבד Intel Pentium G2030 G2030T-P — משומש (PULL)",
-        "price": 107
-      }
-    ],
-    "model_code": "g2030",
-    "resolved": false,
-    "reason": "1pc:121973: no packaging stated: Box by default",
-    "packaging_basis": {
-      "1pc:121973": "default"
     }
   },
   {
@@ -12388,160 +11955,6 @@
     "manufacturer_pn": [
       "CW9060095WW"
     ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:2800x-argb-r-rs-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:176272",
-        "vendor": "ivory",
-        "vendor_sku": "CC-9011347-WW",
-        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX שחור",
-        "price": 289
-      }
-    ],
-    "model_code": "2800x-argb-r-rs",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:2800x-r-rs-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221844",
-        "vendor": "1pc",
-        "vendor_sku": "221844",
-        "title": "מארז מחשב דגם 2800X RS-R ARGB Micro-ATX בצבע לבן מבית CORSAIR",
-        "price": 297
-      }
-    ],
-    "model_code": "2800x-r-rs",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:2800x-argb-r-rs-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:176278",
-        "vendor": "ivory",
-        "vendor_sku": "CC-9011348-WW",
-        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX לבן",
-        "price": 289
-      }
-    ],
-    "model_code": "2800x-argb-r-rs",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:2800x-r-rs-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:221842",
-        "vendor": "1pc",
-        "vendor_sku": "221842",
-        "title": "מארז מחשב דגם 2800X RS-R ARGB Micro-ATX בצבע שחור מבית CORSAIR",
-        "price": 297
-      }
-    ],
-    "model_code": "2800x-r-rs",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:argb-cx300-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:174946",
-        "vendor": "1pc",
-        "vendor_sku": "CX300ARGB",
-        "title": "מארז מחשב Antec CX300 ARGB בצבע שחור",
-        "price": 299
-      },
-      {
-        "listing_key": "ivory:153112",
-        "vendor": "ivory",
-        "vendor_sku": "CX300-ARGB-BLACK",
-        "title": "מארז מחשב Antec CX300 ARGB – צבע שחור",
-        "price": 299
-      },
-      {
-        "listing_key": "tms:CX300ARGB",
-        "vendor": "tms",
-        "vendor_sku": "CX300ARGB",
-        "title": "מארז מחשב Antec CX300 ARGB",
-        "price": 251
-      }
-    ],
-    "model_code": "argb-cx300",
-    "manufacturer_pn": [
-      "CX300ARGB"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case",
-    "product_id": "model:case:argb-cx300-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:153115",
-        "vendor": "ivory",
-        "vendor_sku": "CX300-ARGB-WHITE",
-        "title": "מארז מחשב Antec CX300 ARGB – צבע לבן",
-        "price": 299
-      }
-    ],
-    "model_code": "argb-cx300",
-    "manufacturer_pn": [],
     "auto_resolved": true,
     "resolution": {
       "state": "auto_resolved",
@@ -13889,52 +13302,6 @@
   },
   {
     "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:360-argb-matrix-omni-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:223513",
-        "vendor": "1pc",
-        "vendor_sku": "223513",
-        "title": "קירור למעבד Antec OMNI MATRIX 360 ARGB שחור",
-        "price": 249
-      }
-    ],
-    "model_code": "360-argb-matrix-omni",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cooler_air",
-    "product_id": "model:cooler_air:360-matrix-omni-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:223475",
-        "vendor": "1pc",
-        "vendor_sku": "223475",
-        "title": "קירור למעבד ANTEC Omni Matrix 360 ARGB לבן",
-        "price": 255
-      }
-    ],
-    "model_code": "360-matrix-omni",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "every_listing_states_another_variant"
-    }
-  },
-  {
-    "kind": "variant_conflict",
     "category": "gpu",
     "product_id": "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
     "vendor": "",
@@ -14401,70 +13768,6 @@
     "model_code": "aorus-elite-wifi7-x870",
     "manufacturer_pn": [
       "GX870AORUSELITEWIFI"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-elite-ice-wifi7-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207716",
-        "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSELITEWIFI7I",
-        "title": "לוח אם Gigabyte X870E AORUS ELITE WiFi7 ICE",
-        "price": 1387
-      },
-      {
-        "listing_key": "tms:GX870EAORUSELITEWIFI7I",
-        "vendor": "tms",
-        "vendor_sku": "GX870EAORUSELITEWIFI7I",
-        "title": "Gigabyte X870E AORUS ELITE WiFi7 ICE",
-        "price": 1346
-      }
-    ],
-    "model_code": "aorus-elite-ice-wifi7-x870e",
-    "manufacturer_pn": [
-      "GX870EAORUSELITEWIFI7I"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "motherboard",
-    "product_id": "model:motherboard:aorus-elite-wifi7-x870e-atx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:170329",
-        "vendor": "1pc",
-        "vendor_sku": "GX870EAORUSELITEWIFI7",
-        "title": "לוח אם Gigabyte X870E AORUS ELITE WIFI7",
-        "price": 1387
-      },
-      {
-        "listing_key": "tms:GX870EAORUSELITEWIFI7",
-        "vendor": "tms",
-        "vendor_sku": "GX870EAORUSELITEWIFI7",
-        "title": "Gigabyte X870E AORUS ELITE WiFi7",
-        "price": 1346
-      }
-    ],
-    "model_code": "aorus-elite-wifi7-x870e",
-    "manufacturer_pn": [
-      "GX870EAORUSELITEWIFI7"
     ],
     "auto_resolved": true,
     "resolution": {
@@ -15374,7 +14677,7 @@
   {
     "kind": "identity_merge",
     "category": "case",
-    "product_id": "model:case:4000d-frame-lcd-premium-rs-white",
+    "product_id": "model:case:4000d-argb-frame-lcd-rs-white",
     "vendor": "",
     "offers": [
       {
@@ -15414,93 +14717,5 @@
         "white"
       ]
     }
-  },
-  {
-    "kind": "identity_review",
-    "review_id": "2800x-black",
-    "relation": "possible_duplicate",
-    "product_id": "model:case:2800x-argb-r-rs-black",
-    "product_ids": [
-      "model:case:2800x-argb-r-rs-black",
-      "model:case:2800x-r-rs-black"
-    ],
-    "category": "case",
-    "reason": "Matching Corsair 2800X RS-R ARGB Black descriptions. Only Ivory states CC-9011347-WW.",
-    "critical": false,
-    "offers": [
-      {
-        "listing_key": "ivory:176272",
-        "vendor_sku": "CC-9011347-WW",
-        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX שחור",
-        "price": 289,
-        "listed_mpn": "CC-9011347-WW",
-        "printed_model_code": null,
-        "axes": {
-          "type": "smalltower",
-          "color": "black",
-          "rackmount": null
-        },
-        "curated_product": null
-      },
-      {
-        "listing_key": "1pc:221842",
-        "vendor_sku": "221842",
-        "title": "מארז מחשב דגם 2800X RS-R ARGB Micro-ATX בצבע שחור מבית CORSAIR",
-        "price": 297,
-        "listed_mpn": null,
-        "printed_model_code": null,
-        "axes": {
-          "type": "atx",
-          "color": "black",
-          "rackmount": null
-        },
-        "curated_product": null
-      }
-    ],
-    "blocked_pairs": []
-  },
-  {
-    "kind": "identity_review",
-    "review_id": "2800x-white",
-    "relation": "possible_duplicate",
-    "product_id": "model:case:2800x-argb-r-rs-white",
-    "product_ids": [
-      "model:case:2800x-argb-r-rs-white",
-      "model:case:2800x-r-rs-white"
-    ],
-    "category": "case",
-    "reason": "Matching Corsair 2800X RS-R ARGB White descriptions. Only Ivory states CC-9011348-WW.",
-    "critical": false,
-    "offers": [
-      {
-        "listing_key": "ivory:176278",
-        "vendor_sku": "CC-9011348-WW",
-        "title": "מארז מחשב Corsair 2800X RS-R ARGB mATX לבן",
-        "price": 289,
-        "listed_mpn": "CC-9011348-WW",
-        "printed_model_code": null,
-        "axes": {
-          "type": "smalltower",
-          "color": "white",
-          "rackmount": null
-        },
-        "curated_product": null
-      },
-      {
-        "listing_key": "1pc:221844",
-        "vendor_sku": "221844",
-        "title": "מארז מחשב דגם 2800X RS-R ARGB Micro-ATX בצבע לבן מבית CORSAIR",
-        "price": 297,
-        "listed_mpn": null,
-        "printed_model_code": null,
-        "axes": {
-          "type": "atx",
-          "color": "white",
-          "rackmount": null
-        },
-        "curated_product": null
-      }
-    ],
-    "blocked_pairs": []
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T08:03:49.591460+00:00",
+  "generated_at": "2026-12-31T10:52:30.267225+00:00",
   "gaps": [
     {
       "category": "case",
@@ -128,7 +128,7 @@
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
-        "model:cpu:225"
+        "manual:cpu:1pc-189657-tms-c265kt"
       ]
     },
     {
@@ -357,8 +357,8 @@
       "count": 15,
       "products": [
         "manual:cpu:1pc-152181-1pc-199729-tms-c14600kt-yahav-8753",
-        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755",
-        "model:cpu:14700f-tray"
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755"
       ]
     },
     {
@@ -812,6 +812,26 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "סוג זכרון",
+      "count": 11,
+      "products": [
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:14900ks-tray",
+        "model:cpu:245k-tray"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "יכולות AI",
+      "count": 11,
+      "products": [
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:225",
+        "model:cpu:225-tray"
+      ]
+    },
+    {
       "category": "aio",
       "label": "אורח חיים",
       "count": 11,
@@ -829,26 +849,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "סוג זכרון",
-      "count": 11,
-      "products": [
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray",
-        "model:cpu:245kf-tray"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "יכולות AI",
-      "count": 11,
-      "products": [
-        "model:cpu:225",
-        "model:cpu:225-tray",
-        "model:cpu:225f-tray"
       ]
     },
     {
@@ -1347,8 +1347,8 @@
       "count": 7,
       "products": [
         "manual:cpu:1pc-126898-tms-c13700kt",
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray"
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:14900ks-tray"
       ]
     },
     {
@@ -1496,8 +1496,8 @@
       "label": "זיכרון",
       "count": 7,
       "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
         "model:motherboard:am5-b-b840m-pro-microatx",
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx",
         "model:motherboard:b-h810m-pro-wifi6e-microatx"
       ]
     },
@@ -1529,6 +1529,16 @@
         "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-black",
         "model:psu:1-3-ngdp-850w",
         "model:psu:650w-80-ar-gold-650w"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "ממשק",
+      "count": 6,
+      "products": [
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:245kf-tray",
+        "model:cpu:250kplus-tray"
       ]
     },
     {
@@ -1659,16 +1669,6 @@
         "model:cooler_air:0761345400817-f400-black",
         "model:cooler_air:0761345400824-f400-white",
         "model:cooler_air:0761345400831-f600-black"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "ממשק",
-      "count": 6,
-      "products": [
-        "model:cpu:245kf-tray",
-        "model:cpu:250kplus-tray",
-        "model:cpu:265k-tray"
       ]
     },
     {
@@ -1843,26 +1843,6 @@
     },
     {
       "category": "motherboard",
-      "label": "אחסון",
-      "count": 5,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
-        "model:motherboard:b850-gaming-max-plus-wifi-atx",
-        "model:motherboard:e-h810m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מידות",
-      "count": 5,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
-        "model:motherboard:b850-gaming-max-plus-wifi-atx",
-        "model:motherboard:e-h810m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מחברי USB 3.2 Gen 1 (3.1 Gen 1)",
       "count": 5,
       "products": [
@@ -1922,6 +1902,26 @@
       ]
     },
     {
+      "category": "motherboard",
+      "label": "אחסון",
+      "count": 5,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx",
+        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מידות",
+      "count": 5,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx",
+        "model:motherboard:b850-gaming-max-plus-wifi-atx",
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
       "category": "psu",
       "label": "מאוורר",
       "count": 5,
@@ -1977,8 +1977,8 @@
       "count": 5,
       "products": [
         "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280",
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:990-heatsink-pro-1000gb-m2-m22280"
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280"
       ]
     },
     {
@@ -2029,6 +2029,16 @@
         "manual:aio:1pc-172761-1pc-222385",
         "model:aio:b60t-bk-cpu-lcd",
         "model:aio:b60t-cpu-lcd-wh"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "רזולוציה",
+      "count": 4,
+      "products": [
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:12700f-tray",
+        "model:cpu:245k-tray"
       ]
     },
     {
@@ -2089,16 +2099,6 @@
         "model:cooler_air:0761345400848-argb-f600-white-white",
         "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
         "model:cooler_air:aa13-corefrozr-mag-white"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "רזולוציה",
-      "count": 4,
-      "products": [
-        "model:cpu:245k-tray",
-        "model:cpu:265k-tray",
-        "model:cpu:285k-tray"
       ]
     },
     {
@@ -2443,6 +2443,16 @@
     },
     {
       "category": "storage",
+      "label": "גובה",
+      "count": 4,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "טמפרטורת פעולה",
       "count": 4,
       "products": [
@@ -2472,13 +2482,13 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "גובה",
-      "count": 4,
+      "category": "cpu",
+      "label": "כרטיס גרפי",
+      "count": 3,
       "products": [
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:245k-tray",
+        "model:cpu:8500g-tray-ryzen5"
       ]
     },
     {
@@ -2499,6 +2509,16 @@
         "model:aio:360-360-aorus-aorus-elite-elite-gp-360mm-multi",
         "model:aio:aura-gl240-lite-240mm",
         "model:aio:aura-gl360-lite-360mm"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מידות הרדיאטור",
+      "count": 3,
+      "products": [
+        "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black",
+        "model:aio:360-matrix-omni-360mm-black",
+        "model:aio:360-matrix-omni-360mm-white"
       ]
     },
     {
@@ -2763,16 +2783,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "תושבות מעבד",
-      "count": 3,
-      "products": [
-        "model:cooler_air:360-matrix-omni-white",
-        "model:cooler_air:aa13-corefrozr-mag-white",
-        "model:cooler_air:ak620-ak620-bkadmn-digital-gjd-r-se-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "מידות",
       "count": 3,
       "products": [
@@ -2789,16 +2799,6 @@
         "model:cpu:10100-tray",
         "model:cpu:11400f-tray",
         "model:cpu:13900k"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "כרטיס גרפי",
-      "count": 3,
-      "products": [
-        "model:cpu:245k-tray",
-        "model:cpu:265k-tray",
-        "model:cpu:8500g-tray-ryzen5"
       ]
     },
     {
@@ -3473,6 +3473,36 @@
     },
     {
       "category": "storage",
+      "label": "רוחב",
+      "count": 3,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "עומק",
+      "count": 3,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
+        "model:storage:m461-spatium-1000gb-pciexpress40"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מק\"ט יצרן",
+      "count": 3,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
+        "model:storage:sa53p-3840gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "ממשק נתונים",
       "count": 3,
       "products": [
@@ -3563,36 +3593,6 @@
     },
     {
       "category": "storage",
-      "label": "רוחב",
-      "count": 3,
-      "products": [
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "עומק",
-      "count": 3,
-      "products": [
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:m461-spatium-1000gb-pciexpress40"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מק\"ט יצרן",
-      "count": 3,
-      "products": [
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:c715-cras-1000gb-nvme",
-        "model:storage:sa53p-3840gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "תצורה",
       "count": 3,
       "products": [
@@ -3622,11 +3622,38 @@
     },
     {
       "category": "aio",
+      "label": "תושבות AMD",
+      "count": 2,
+      "products": [
+        "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black",
+        "model:aio:360-matrix-omni-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תושבות Intel",
+      "count": 2,
+      "products": [
+        "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black",
+        "model:aio:360-matrix-omni-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
       "label": "מעבד",
       "count": 2,
       "products": [
         "model:aio:360-chione-e4-wh-360mm-white",
         "model:aio:coreliquid-e360-mag-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מהירות המשאבה",
+      "count": 2,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-black",
+        "model:aio:360-matrix-omni-360mm-white"
       ]
     },
     {
@@ -3973,24 +4000,6 @@
     },
     {
       "category": "cooler_air",
-      "label": "תושבות Intel",
-      "count": 2,
-      "products": [
-        "model:cooler_air:0761345400848-argb-f600-white-white",
-        "model:cooler_air:360-argb-matrix-omni-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "תושבות AMD",
-      "count": 2,
-      "products": [
-        "model:cooler_air:0761345400848-argb-f600-white-white",
-        "model:cooler_air:360-argb-matrix-omni-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
       "label": "יכולת קירור מדורגת",
       "count": 2,
       "products": [
@@ -4023,24 +4032,6 @@
       "products": [
         "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black",
         "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מהירות המשאבה",
-      "count": 2,
-      "products": [
-        "model:cooler_air:360-argb-matrix-omni-black",
-        "model:cooler_air:360-matrix-omni-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מידות הרדיאטור",
-      "count": 2,
-      "products": [
-        "model:cooler_air:360-argb-matrix-omni-black",
-        "model:cooler_air:360-matrix-omni-white"
       ]
     },
     {
@@ -4095,6 +4086,15 @@
       "products": [
         "model:cooler_air:410-boreas-e1-120mm-black",
         "model:cooler_air:410-boreas-e1-wh-120mm-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תושבות מעבד",
+      "count": 2,
+      "products": [
+        "model:cooler_air:aa13-corefrozr-mag-white",
+        "model:cooler_air:ak620-ak620-bkadmn-digital-gjd-r-se-black"
       ]
     },
     {
@@ -4837,24 +4837,6 @@
     },
     {
       "category": "motherboard",
-      "label": "USB אחורי",
-      "count": 2,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
-        "model:motherboard:e-h810m-pro-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מחברי תאורה",
-      "count": 2,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
-        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "מספר חורי ההתקנה",
       "count": 2,
       "products": [
@@ -5220,6 +5202,24 @@
       "products": [
         "model:motherboard:am5-b-b840m-pro-microatx",
         "model:motherboard:b-h810m-pro-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "USB אחורי",
+      "count": 2,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx",
+        "model:motherboard:e-h810m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי תאורה",
+      "count": 2,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx",
+        "model:motherboard:b850-ii-mag-max-tomahawk-wifi-atx"
       ]
     },
     {
@@ -5746,6 +5746,24 @@
     },
     {
       "category": "storage",
+      "label": "קבוצת נפח",
+      "count": 2,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה מקסימלית ב- MB/s",
+      "count": 2,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
+        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "יבואן",
       "count": 2,
       "products": [
@@ -5778,24 +5796,6 @@
       "products": [
         "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
         "model:storage:512gqn-sd250-sd250-500gb-sata-25"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "קבוצת נפח",
-      "count": 2,
-      "products": [
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה מקסימלית ב- MB/s",
-      "count": 2,
-      "products": [
-        "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
-        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {
@@ -5985,6 +5985,14 @@
       "products": [
         "other:tms:tms-sys-420gp-tnr",
         "other:tms:tms-sys-740gp-tnrt"
+      ]
+    },
+    {
+      "category": "cpu",
+      "label": "קצב רענון",
+      "count": 1,
+      "products": [
+        "manual:cpu:1pc-189657-tms-c265kt"
       ]
     },
     {
@@ -6245,23 +6253,7 @@
     },
     {
       "category": "aio",
-      "label": "תושבות AMD",
-      "count": 1,
-      "products": [
-        "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
       "label": "מאווררי הרדיאטור",
-      "count": 1,
-      "products": [
-        "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "תושבות Intel",
       "count": 1,
       "products": [
         "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black"
@@ -6286,14 +6278,6 @@
     {
       "category": "aio",
       "label": "גודל הרדיאטור",
-      "count": 1,
-      "products": [
-        "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black"
-      ]
-    },
-    {
-      "category": "aio",
-      "label": "מידות הרדיאטור",
       "count": 1,
       "products": [
         "model:aio:360-4-a18pa-core-d36m-inch-lcd-masterliquid-mlx-rl-360mm-black"
@@ -6345,6 +6329,78 @@
       "count": 1,
       "products": [
         "model:aio:360-kraken-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "משקל נטו",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מהירות המאוורר",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מידות מכלול המאווררים",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "בקרת מאוורר",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-black"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "תושבות מעבד",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "זרימת אוויר של המאוורר",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מידות המשאבה",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "סיווג הרדיאטור",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-white"
+      ]
+    },
+    {
+      "category": "aio",
+      "label": "מכלול המאווררים",
+      "count": 1,
+      "products": [
+        "model:aio:360-matrix-omni-360mm-white"
       ]
     },
     {
@@ -6845,6 +6901,22 @@
     },
     {
       "category": "cooler_air",
+      "label": "תושבות Intel",
+      "count": 1,
+      "products": [
+        "model:cooler_air:0761345400848-argb-f600-white-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
+      "label": "תושבות AMD",
+      "count": 1,
+      "products": [
+        "model:cooler_air:0761345400848-argb-f600-white-white"
+      ]
+    },
+    {
+      "category": "cooler_air",
       "label": "דירוג TDP",
       "count": 1,
       "products": [
@@ -6857,70 +6929,6 @@
       "count": 1,
       "products": [
         "model:cooler_air:3-lx-pro-pure-rock-155mm-120mm-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "משקל נטו",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-argb-matrix-omni-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מהירות המאוורר",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-argb-matrix-omni-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מידות מכלול המאווררים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-argb-matrix-omni-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "בקרת מאוורר",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-argb-matrix-omni-black"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "זרימת אוויר של המאוורר",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-matrix-omni-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מידות המשאבה",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-matrix-omni-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "סיווג הרדיאטור",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-matrix-omni-white"
-      ]
-    },
-    {
-      "category": "cooler_air",
-      "label": "מכלול המאווררים",
-      "count": 1,
-      "products": [
-        "model:cooler_air:360-matrix-omni-white"
       ]
     },
     {
@@ -7073,14 +7081,6 @@
       "count": 1,
       "products": [
         "model:cpu:13900k"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "קצב רענון",
-      "count": 1,
-      "products": [
-        "model:cpu:265k-tray"
       ]
     },
     {
@@ -8421,94 +8421,6 @@
     },
     {
       "category": "motherboard",
-      "label": "דגם / קוד יצרן",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מעבדים תואמים",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "פעולת ECC",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "RAID SATA",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "רשת קווית",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "רשת אלחוטית",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מחברי USB פנימיים",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מחברי מתח",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מחברי מאווררים",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "מחברים נוספים",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
-      "label": "תכונות BIOS",
-      "count": 1,
-      "products": [
-        "model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx"
-      ]
-    },
-    {
-      "category": "motherboard",
       "label": "נפח הזיכרון הפנימי המרבי",
       "count": 1,
       "products": [
@@ -8745,6 +8657,94 @@
       "count": 1,
       "products": [
         "model:motherboard:am5-b-b840m-pro-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "דגם / קוד יצרן",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מעבדים תואמים",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "פעולת ECC",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "RAID SATA",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "רשת קווית",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "רשת אלחוטית",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי USB פנימיים",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי מתח",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברי מאווררים",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "מחברים נוספים",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
+      ]
+    },
+    {
+      "category": "motherboard",
+      "label": "תכונות BIOS",
+      "count": 1,
+      "products": [
+        "model:motherboard:aorus-b760m-elite-wifi6e-microatx"
       ]
     },
     {
@@ -10549,6 +10549,14 @@
     },
     {
       "category": "storage",
+      "label": "מהירות כתיבה מקסימלית ב-MB/s",
+      "count": 1,
+      "products": [
+        "model:storage:0-3-c715-cras-1000gb-pcie3-m22280"
+      ]
+    },
+    {
+      "category": "storage",
       "label": "קריאה מרבית",
       "count": 1,
       "products": [
@@ -10825,14 +10833,6 @@
       "count": 1,
       "products": [
         "model:storage:990-pro-1000gb-nvme-m2"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה מקסימלית ב-MB/s",
-      "count": 1,
-      "products": [
-        "model:storage:c715-cras-1000gb-nvme"
       ]
     },
     {

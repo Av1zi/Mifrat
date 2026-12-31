@@ -23,7 +23,7 @@
 "1pc:101247":"model:memory:3200mhz-32gb-ddr4-ram-32gb-3200mhz",
 "1pc:101268":"mpn:memory:ld4au016gb3200gsst",
 "1pc:101387":"model:case_fan:12st3b-3-3-cooler-fan-st120-120mm-3-rgb-black",
-"1pc:102394":"model:cooler_air:black-ch-chromax-cooler-cpu-d15-d15-nh-nh-black",
+"1pc:102394":"model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black",
 "1pc:102408":"model:psu:apfc-atom-atom-b650-650w",
 "1pc:102669":"model:gpu:3070-8gd-geforce-gv-n307tgaming-oc-rtx-ti-8gb",
 "1pc:102820":"model:cpu:10105f-tray",
@@ -136,7 +136,7 @@
 "1pc:113540":"model:aio:flux-pl360-360mm-black",
 "1pc:113544":"model:case_fan:12-co-f12-pst-pwm-120mm-black",
 "1pc:114753":"model:cpu:12600kf-tray",
-"1pc:116096":"model:cpu:corei712700f",
+"1pc:116096":"model:cpu:12700f-tray",
 "1pc:121569":"manual:cpu:1pc-121569-tms-c12900kft",
 "1pc:121876":"model:case:dp502-flux-white",
 "1pc:121935":"model:case_fan:140-140mm-black",
@@ -144,11 +144,11 @@
 "1pc:121958":"manual:cpu:1pc-121958-tms-c3240t-p",
 "1pc:121961":"manual:cpu:1pc-121961-tms-c4170t-p",
 "1pc:121962":"manual:cpu:1pc-121962-tms-c7400t-p",
-"1pc:121965":"model:cpu:2130",
+"1pc:121965":"model:cpu:2130-tray",
 "1pc:121966":"manual:cpu:1pc-121966-tms-c6700tt",
-"1pc:121972":"model:cpu:3470",
-"1pc:121973":"model:cpu:g2030",
-"1pc:121974":"model:cpu:2400s",
+"1pc:121972":"model:cpu:3470-tray",
+"1pc:121973":"model:cpu:g2030-tray",
+"1pc:121974":"model:cpu:2400s-tray",
 "1pc:121983":"model:aio:ml360-sub-zero-360mm-black",
 "1pc:122135":"model:case:500-h500-haf-kgnn-s00-black",
 "1pc:122136":"model:case:1x120mm-2x200mm-500-haf-mid-tower-white",
@@ -240,7 +240,7 @@
 "1pc:133074":"model:cpu:13900f",
 "1pc:133258":"model:case:500-base-bgw35-case-pure-window-white",
 "1pc:133260":"other:1pc:1pc-133260",
-"1pc:134718":"model:cpu:7500",
+"1pc:134718":"model:cpu:7500-tray",
 "1pc:134768":"model:motherboard:b760-ds3h-atx-ddr4",
 "1pc:135906":"model:case_fan:a4x20-dc12v-fan-nf-pwm-40mm",
 "1pc:135933":"model:motherboard:ax-b760-ds3h-atx",
@@ -758,10 +758,10 @@
 "1pc:171816":"model:cooler_air:d15-g2-nh-170mm-140mm-brown",
 "1pc:171817":"model:cooler_air:chromax-cooler-cpu-d12l-nh-145mm-black",
 "1pc:171970":"model:cpu:285k-tray",
-"1pc:171972":"model:cpu:265k-tray",
+"1pc:171972":"manual:cpu:1pc-189657-tms-c265kt",
 "1pc:171974":"model:cpu:245k-tray",
 "1pc:171975":"model:cpu:245kf-tray",
-"1pc:171977":"model:cpu:265kf",
+"1pc:171977":"model:cpu:265kf-tray",
 "1pc:171978":"model:cpu:265kf-tray",
 "1pc:171981":"model:motherboard:p-prime-wifi-z890-atx",
 "1pc:171982":"model:motherboard:p-p-prime-prime-z890-z890-atx",
@@ -864,7 +864,7 @@
 "1pc:174943":"model:case:c8-curve-wood-blackbrown",
 "1pc:174944":"model:case:cx500m-white",
 "1pc:174945":"model:case:cx500m-black",
-"1pc:174946":"model:case:argb-cx300-black",
+"1pc:174946":"model:case:cx300-black",
 "1pc:174949":"model:motherboard:b760m-gaming-ii-tuf-microatx",
 "1pc:174950":"model:motherboard:b760m-gaming-ii-tuf-wifi-microatx",
 "1pc:174952":"model:motherboard:b760m-prime-microatx",
@@ -1157,13 +1157,13 @@
 "1pc:189598":"model:aio:420-chione-e4-420mm-black",
 "1pc:189653":"model:cpu:225-tray",
 "1pc:189654":"model:cpu:225f-tray",
-"1pc:189655":"model:cpu:245kf",
+"1pc:189655":"model:cpu:245kf-tray",
 "1pc:189656":"model:cpu:265-tray",
 "1pc:189657":"manual:cpu:1pc-189657-tms-c265kt",
-"1pc:189658":"model:cpu:265kf",
+"1pc:189658":"model:cpu:265kf-tray",
 "1pc:189659":"model:cpu:285-tray",
 "1pc:189660":"model:cpu:285k-tray",
-"1pc:189994":"model:cpu:245k",
+"1pc:189994":"model:cpu:245k-tray",
 "1pc:190001":"model:psu:1-3-rm1000x-1000w",
 "1pc:190004":"mpn:gpu:n5070212d7195064n",
 "1pc:190006":"mpn:gpu:ne75080019t2gb2031a",
@@ -1639,7 +1639,7 @@
 "1pc:207997":"model:case:dynamic-flow-o11-v2-black",
 "1pc:207998":"model:case:dynamic-o11-v2-black",
 "1pc:207999":"model:case:dynamic-flow-o11-v2-white",
-"1pc:208000":"model:case:v100r-vector-black-midtower",
+"1pc:208000":"model:case:v100r-vector-black",
 "1pc:208001":"model:case_fan:120mm-black-cl-fan-uni-wireless-120mm-rgb-black",
 "1pc:208002":"model:case:v100r-vector-white",
 "1pc:208003":"model:case_fan:120mm-blade-cl-fan-reverse-uni-wireless-120mm-rgb-white",
@@ -1884,8 +1884,8 @@
 "1pc:214249":"model:case:p7-s-black",
 "1pc:214250":"model:case:3500x-icue-link-lx-r-white",
 "1pc:214251":"model:case:3500x-icue-link-lx-r-black",
-"1pc:214252":"model:case:4000d-frame-lcd-premium-rs-white",
-"1pc:214253":"model:case:4000d-frame-lcd-premium-rs-black",
+"1pc:214252":"model:case:4000d-argb-frame-lcd-rs-white",
+"1pc:214253":"manual:case:1pc-222407-ksp-448641",
 "1pc:214254":"model:case:5400-air-chamber-icue-link-lx-r-rgb-triple-white",
 "1pc:214255":"model:case:5400-air-chamber-icue-link-lx-r-rgb-triple-black",
 "1pc:214256":"model:cooler_air:a35-cooler-cpu-frgb-130mm-120mm",
@@ -1917,7 +1917,7 @@
 "1pc:214643":"model:case:aura-elite-gc107-black",
 "1pc:214712":"model:case:ax1000-lite-black",
 "1pc:214713":"model:case:cx-mirror-white-white",
-"1pc:214747":"model:case:v100r-vector-black",
+"1pc:214747":"model:case:v100r-vector-mini-black",
 "1pc:214748":"model:case:v100-vector-black",
 "1pc:214749":"model:psu:sfx-sp850p-850w-black",
 "1pc:214750":"model:psu:sfx-sp850p-850w-white",
@@ -1952,7 +1952,7 @@
 "1pc:214843":"model:aio:360-elite-kraken-360mm-black",
 "1pc:214844":"model:aio:360-elite-kraken-360mm-white",
 "1pc:214846":"model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-2-black",
-"1pc:214847":"model:case_fan:140-a14x25r-black-chromax-g2-nf-pwm-140mm-black",
+"1pc:214847":"model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black",
 "1pc:214848":"model:case_fan:140-a14x25-black-chromax-g2-nf-pwm-140mm-black",
 "1pc:214849":"model:case_fan:120-3-vision-120mm-3-rgb-black",
 "1pc:214851":"model:cpu:8500g-tray",
@@ -2367,7 +2367,7 @@
 "1pc:221536":"model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
 "1pc:221537":"model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-white",
 "1pc:221538":"model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
-"1pc:221784":"case:1pc:1pc-221784",
+"1pc:221784":"model:case:3500x-mid-tower",
 "1pc:221790":"model:aio:240-nautilus-rs-240mm-black-rgb",
 "1pc:221793":"model:aio:240-nautilus-rs-240mm-white",
 "1pc:221795":"model:aio:360-nautilus-rs-360mm-white",
@@ -2381,8 +2381,8 @@
 "1pc:222240":"model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm",
 "1pc:222241":"model:memory:1x8gb-3200-cl22-pristine-8gb-x1-3200mhz-cl22-black-dimm",
 "1pc:222242":"model:memory:1x16gb-3200-cl22-pristine-16gb-x1-3200mhz-cl22-black-dimm",
-"1pc:222243":"memory:1pc:1pc-222243",
-"1pc:222244":"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey-dimm",
+"1pc:222243":"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-grey-dimm",
+"1pc:222244":"memory:1pc:1pc-222244",
 "1pc:222245":"memory:1pc:1pc-222245",
 "1pc:222274":"model:memory:8g-8gb-d4es03-ddr4-ram-8gb",
 "1pc:222323":"model:storage:1tb-e10-1000gb",
@@ -2391,7 +2391,7 @@
 "1pc:222326":"model:storage:1tb-7100-gx-nvme-optimus-1000gb-nvme",
 "1pc:222327":"model:storage:1tb-7100m-gx-nvme-optimus-1000gb-nvme",
 "1pc:222328":"model:storage:2tb-5100-nvme-optimus-2000gb-nvme",
-"1pc:222329":"model:storage:500gb-5100-nvme-optimus-500gb-nvme",
+"1pc:222329":"model:storage:5100-optimus-500gb-pcie4-m22280",
 "1pc:222343":"model:storage:4tb-purple-4000gb",
 "1pc:222368":"model:memory:16gb-3200mhz-c16-ddr4-rgb-rs-vengeance-16gb-3200mhz-rgb",
 "1pc:222371":"manual:psu:1pc-222371-ivory-113511",
@@ -2406,7 +2406,7 @@
 "1pc:222384":"manual:aio:1pc-172763-1pc-222384",
 "1pc:222385":"manual:aio:1pc-172761-1pc-222385",
 "1pc:222386":"manual:aio:1pc-206395-1pc-222386",
-"1pc:222387":"model:case:3500x-mid-tower-white",
+"1pc:222387":"model:case:3500x-white",
 "1pc:222389":"model:psu:750w-fully-modular-rm750e-rme-series-750w-full-white",
 "1pc:222390":"model:psu:850w-fully-modular-rm850e-rme-series-850w-full-white",
 "1pc:222391":"model:aio:360-nautilus-rs-360mm-black",
@@ -2420,13 +2420,13 @@
 "1pc:222402":"model:psu:1200w-fully-modular-rm1200e-rme-series-1200w-full",
 "1pc:222403":"model:case_fan:icue-icue-link-link-qx140-rgb-140mm-rgb-white",
 "1pc:222407":"manual:case:1pc-222407-ksp-448641",
-"1pc:222408":"model:case:4000d-frame-lcd-premium-rs-white",
+"1pc:222408":"model:case:4000d-argb-frame-lcd-rs-white",
 "1pc:222411":"model:aio:360-icue-lcd-link-rx-titan-360mm-black",
 "1pc:222414":"case:1pc:1pc-222414",
-"1pc:222415":"model:case:4000d-frame-mid-tower-white",
+"1pc:222415":"model:case:4000d-frame-white",
 "1pc:222416":"model:psu:650w-rm650e-rme-series-650w",
 "1pc:222418":"model:case:4000d-frame-modular-rs-black",
-"1pc:222419":"model:case:4000d-frame-modular-rs-white-2",
+"1pc:222419":"model:case:4000d-frame-modular-rs-white",
 "1pc:222421":"model:case_fan:120mm-3-argb-pcs-pwm-r-rs120-120mm-3-rgb-black",
 "1pc:222422":"model:case_fan:120mm-3-argb-pcs-pwm-r-rs120-120mm-3-rgb-white",
 "1pc:222423":"model:psu:1200w-fully-hx1200i-modular-platinum-1200w-full",
@@ -2497,7 +2497,7 @@
 "1pc:222839":"model:memory:2-cmh32gx5m2b6000c30-32gb-cl30-rgb-black",
 "1pc:222840":"model:memory:2-cmp32gx5m2b6400c32-32gb-cl32-rgb-black",
 "1pc:222843":"model:storage:c715-cras-512gb-nvme",
-"1pc:222848":"model:storage:c715-cras-1000gb-nvme",
+"1pc:222848":"model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
 "1pc:222849":"model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280",
 "1pc:222852":"model:case:0-0-10236-761345",
 "1pc:222853":"model:case:3x120mm-atx-fixed-itx-micro-mini-mini-rgb-rgb-series-support-tower-vcx-vcx10m-black",
@@ -2525,7 +2525,7 @@
 "1pc:222875":"model:psu:afbp-k001-mps-nbwo-2000w",
 "1pc:222924":"model:gpu:a400-pny-rtx-4gb",
 "1pc:222925":"model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm",
-"1pc:222947":"model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx",
+"1pc:222947":"model:motherboard:aorus-b760m-elite-wifi6e-microatx",
 "1pc:222948":"model:psu:elite-1200-mpw-c001-afag-bwo",
 "1pc:222978":"model:memory:ad4u3200316g22-premier-sgn-16gb-x1-cl22-green-dimm",
 "1pc:222983":"model:psu:a1000gl-mag-pcie5-white",
@@ -2584,7 +2584,7 @@
 "1pc:223447":"model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
 "1pc:223448":"model:motherboard:b550-eagle-x-atx",
 "1pc:223474":"model:cooler_air:0-0-10913-761345-a400i",
-"1pc:223475":"model:cooler_air:360-matrix-omni-white",
+"1pc:223475":"model:aio:360-matrix-omni-360mm-white",
 "1pc:223476":"model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm",
 "1pc:223479":"model:cpu:threadripper7980x-tray",
 "1pc:223480":"model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb",
@@ -2606,7 +2606,7 @@
 "1pc:223496":"model:cpu:2535-tray",
 "1pc:223497":"model:memory:16grs-3200c22s-dimm-f4-ripjaws-so-16gb-x1-3200mhz-cl22-sodimm",
 "1pc:223498":"model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
-"1pc:223513":"model:cooler_air:360-argb-matrix-omni-black",
+"1pc:223513":"model:aio:360-matrix-omni-360mm-black",
 "1pc:223523":"model:gpu:730-geforce-gt-4gb",
 "1pc:223581":"model:memory:k4a8g085wr-u16gb32-16gb-black-dimm",
 "1pc:223582":"model:memory:hmcg88agbua081n-sk-32gb-green-dimm",
@@ -2941,7 +2941,7 @@
 "ivory:110677":"model:motherboard:h-h610m-v3-microatx",
 "ivory:110727":"model:motherboard:b550m-k-prime-microatx",
 "ivory:111449":"model:case:argb-c8-black",
-"ivory:112283":"model:case_fan:140-a14x25r-g2-g2-nf-pwm-140mm-1-brown",
+"ivory:112283":"model:case_fan:a14x25r-fan-g2-nf-pwm-140mm",
 "ivory:112285":"model:cooler_air:d15-g2-nh-170mm-140mm-brown",
 "ivory:112289":"model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm",
 "ivory:112679":"model:cooler_air:bk036-168mm-120mm-black",
@@ -2956,7 +2956,7 @@
 "ivory:112909":"model:psu:1-1000-3-focus-gx-v4-1000w-full-black",
 "ivory:112965":"model:motherboard:h610m-k-prime-microatx",
 "ivory:113155":"mpn:case:cmt192w",
-"ivory:113305":"model:cpu:265k-tray",
+"ivory:113305":"manual:cpu:1pc-189657-tms-c265kt",
 "ivory:113309":"model:cpu:285k-tray",
 "ivory:113311":"model:cpu:285k",
 "ivory:113313":"model:motherboard:plus-prime-wifi-z890m-atx",
@@ -3228,9 +3228,9 @@
 "ivory:140435":"model:gpu:5070-geforce-phoenix-rtx-s-ti-16gb",
 "ivory:140657":"model:motherboard:apex-crosshair-rog-x870e-atx",
 "ivory:140660":"model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx",
-"ivory:140963":"model:motherboard:challenger-h810m-k-microatx",
+"ivory:140963":"model:motherboard:cha-challenger-h810m-h810m-k-k-ms-wifi-wifi-microatx",
 "ivory:140966":"model:motherboard:esport-gank-h810m-wifi-microatx",
-"ivory:14180":"model:cooler_air:140-d15-nh-170mm-140mm-brown",
+"ivory:14180":"model:cooler_air:cooler-cpu-d15-nh-170mm-140mm",
 "ivory:141806":"model:aio:240-aqua-argb-black-elite-v6-240mm-black",
 "ivory:141809":"model:aio:240-aqua-argb-elite-v6-white-240mm-white",
 "ivory:141812":"model:aio:360-aqua-argb-black-elite-v6-360mm-black",
@@ -3353,8 +3353,8 @@
 "ivory:152749":"model:memory:32-kf556c36bbe2-32gb-5600mhz-cl36-black",
 "ivory:152767":"model:storage:green-wd-wds500g5g0a-500gb-sata-25inch",
 "ivory:153016":"model:storage:hdwt860uzsva-s300-6000gb-sata",
-"ivory:153112":"model:case:argb-cx300-black",
-"ivory:153115":"model:case:argb-cx300-white",
+"ivory:153112":"model:case:cx300-black",
+"ivory:153115":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "ivory:153142":"model:case:argb-omnyx-black",
 "ivory:153145":"model:case:argb-omnyx-white",
 "ivory:153946":"model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -3416,13 +3416,13 @@
 "ivory:157399":"model:case:5000d-frame-rs-white",
 "ivory:157402":"model:case:3500x-r-rs-black",
 "ivory:157405":"model:case:3500x-r-rs-white",
-"ivory:157417":"model:case:4000d-frame-lcd-premium-rs-black",
-"ivory:157423":"model:case:4000d-frame-lcd-premium-rs-white",
+"ivory:157417":"manual:case:1pc-222407-ksp-448641",
+"ivory:157423":"model:case:4000d-argb-frame-lcd-rs-white",
 "ivory:157516":"mpn:case:cfv235visionw",
-"ivory:158056":"model:case_fan:140-a14x25r-g2-nf-pp-pull-push-pwm-sx2-140mm-2-brown",
+"ivory:158056":"model:case_fan:2xfans-a14x25r-g2-nf-pp-pwm-sx2-140mm-2",
 "ivory:158068":"model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black",
 "ivory:158071":"model:case_fan:140-a14x25r-black-chromax-g2-g2-nf-pwm-140mm-2-black",
-"ivory:158143":"model:case_fan:120-4-a12x25-g2-nf-pwm-120mm-2-brown",
+"ivory:158143":"model:case_fan:a12x25-fan-g2-nf-pp-pwm-sx2-120mm",
 "ivory:159523":"model:motherboard:gaming-plus-wifi-x870e-atx",
 "ivory:159634":"model:motherboard:b850m-p-pro-wifi-microatx",
 "ivory:159646":"mpn:gpu:ne75070s19k9gb2050t",
@@ -3509,7 +3509,7 @@
 "ivory:162082":"model:motherboard:b850-gaming-plus-wifi6e-atx",
 "ivory:162085":"model:motherboard:am5-b-b840m-pro-microatx",
 "ivory:162139":"model:case:m-o11-vision-black",
-"ivory:162142":"model:case:m-o11-vision-white-midtower",
+"ivory:162142":"model:case:m-o11-vision-white",
 "ivory:162145":"model:case:inf-v150-vector-black",
 "ivory:162571":"model:memory:3200mt-amd-cl16-d35-expo-gammix-s-xpg-32gb-3200mhz-cl16-black",
 "ivory:162718":"model:gpu:5060-dual-gddr7-oc-rtx-8gb",
@@ -3553,7 +3553,7 @@
 "ivory:167554":"model:aio:24-240-lc1-nl-240mm-blackbrown",
 "ivory:167557":"model:aio:36-360-lc1-nl-360mm-blackbrown",
 "ivory:167560":"model:aio:42-420-lc1-nl-420mm-blackbrown",
-"ivory:167563":"model:case_fan:120-4-a12x25-black-chromax-g2-nf-pwm-120mm-1-black",
+"ivory:167563":"model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black",
 "ivory:167566":"model:case_fan:120-a12x25-g2-nf-pp-pull-push-pwm-sx2-120mm-2-black",
 "ivory:167569":"mpn:case:fnt1zz10022",
 "ivory:167722":"model:cooler_air:36-freezer-s-156mm-120mm-blacksilver",
@@ -3649,8 +3649,8 @@
 "ivory:175555":"manual:gpu:1pc-199758-ivory-175555-tms-r9060xtgamingoc16gd-yahav-10631",
 "ivory:175558":"model:gpu:9060-gddr6-reaper-rx-xt-16gb",
 "ivory:175675":"model:storage:512gb-fa100-512gb-pciegen30-m22280-2",
-"ivory:176272":"model:case:2800x-argb-r-rs-black",
-"ivory:176278":"model:case:2800x-argb-r-rs-white",
+"ivory:176272":"model:case:2800x-r-rs-black",
+"ivory:176278":"model:case:2800x-r-rs-white",
 "ivory:176281":"model:case:airflow-rs-warthog-black",
 "ivory:176284":"model:case:airflow-rs-warthog-green",
 "ivory:176410":"mpn:motherboard:gbh610mhv3d4p",
@@ -3705,14 +3705,14 @@
 "ivory:180085":"model:memory:rgb-vengeance-32gb-6000mhz-cl40-rgb-grey",
 "ivory:180091":"model:memory:2x16gb-32gb-6000mt-cl32-cmk32gx5m2b6000z32-ddr5-s-vengeance-32gb-x2-6000mhz-cl32-grey",
 "ivory:180094":"model:memory:2x16gb-32gb-6000mt-cl32-cmk32gx5m2b6000z32w-ddr5-s-vengeance-32gb-x2-6000mhz-cl32-white",
-"ivory:180121":"model:motherboard:1-2-aorus-elite-ice-rev-wifi7-x870e-atx",
+"ivory:180121":"model:motherboard:aorus-elite-ice-wifi7-x870e-atx",
 "ivory:180169":"model:memory:cl40-elite-ted516g4800c4001-16gb-x1-4800mhz-cl40-black",
 "ivory:180253":"model:gpu:32gb-5090-astral-gddr7-geforce-oc-rog-rtx-32gb",
 "ivory:180256":"model:storage:0-3-c715-cras-1000gb-pcie3-m22280",
 "ivory:180497":"model:motherboard:b550m-pro-vdh-wifi-microatx",
 "ivory:180560":"model:storage:hdwt720uzsva-s300-2000gb-sata",
-"ivory:180587":"model:storage:7100-gx-optimus-1000gb-pciegen40x4-m22280",
-"ivory:180590":"model:storage:7100-gx-optimus-2000gb-pciegen40x4-m22280",
+"ivory:180587":"model:storage:1tb-7100-gx-nvme-optimus-1000gb-nvme",
+"ivory:180590":"model:storage:2tb-7100-gx-nvme-optimus-2000gb-nvme",
 "ivory:180593":"model:storage:8100-gx-optimus-pro-1000gb-pciegen50x4-m22280",
 "ivory:180596":"model:storage:8100-gx-optimus-pro-2000gb-pciegen50x4-m22280",
 "ivory:180617":"model:psu:cx550-550w-no-white",
@@ -3767,8 +3767,8 @@
 "ivory:25215":"model:storage:960g-a400-sa400s37-960gb-sata-25inch",
 "ivory:27045":"model:storage:256mb-2tb-barracuda-hdd-sata3-2000gb-sata-35",
 "ivory:30398":"model:cpu:3200g",
-"ivory:31784":"model:cooler_air:black-chromax-d15-nh-170mm-140mm-black",
-"ivory:31811":"model:cooler_air:120-black-chromax-nh-ram-u12s-158mm-120mm-black",
+"ivory:31784":"model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black",
+"ivory:31811":"model:cooler_air:black-chromax-cooler-cpu-nh-u12s-160mm-120mm-black",
 "ivory:32776":"model:psu:s12iii-500w-no-black",
 "ivory:32777":"model:psu:s12iii-550w-black",
 "ivory:32778":"model:psu:s12iii-650w-no-black",
@@ -3788,7 +3788,7 @@
 "ivory:39983":"model:cpu:5700g",
 "ivory:40030":"model:cooler_air:pure-rock-slim-2-bk030-135mm-92mm-black",
 "ivory:40326":"model:psu:450-h3-450w-no-black",
-"ivory:42676":"model:cooler_air:120-black-chromax-nh-u12a-158mm-120mm-black",
+"ivory:42676":"model:cooler_air:black-chromax-nh-u12a-160mm-120mm-black",
 "ivory:42702":"model:gpu:2gd5-4h-730-geforce-gt-gt730-sl-2gb",
 "ivory:43029":"mpn:case:df800f",
 "ivory:43060":"mpn:memory:kf556c40bb16",
@@ -3804,7 +3804,7 @@
 "ivory:45329":"model:cpu:corei512400f-tray",
 "ivory:45386":"mpn:memory:kf556c40bba16",
 "ivory:45398":"mpn:memory:kf552c40bba32",
-"ivory:46352":"model:cooler_air:120-nh-ram-redux-u12s-158mm-120mm-brown",
+"ivory:46352":"model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm",
 "ivory:57128":"model:motherboard:p-prime-wifi-z790-atx",
 "ivory:57251":"model:cpu:7600x",
 "ivory:57254":"model:cpu:7700x",
@@ -3876,7 +3876,7 @@
 "ivory:84816":"model:cpu:7600",
 "ivory:84822":"mpn:cpu:100100000590box",
 "ivory:84984":"model:cooler_air:110-92-black-chromax-d9l-nh-110mm-92mm-black",
-"ivory:84987":"model:cooler_air:120-140-nh-ram-u12a-158mm-120mm-brown",
+"ivory:84987":"model:cooler_air:cooler-cpu-nh-u12a-160mm-120mm",
 "ivory:85068":"model:case_fan:140-a14-black-chromax-nf-pwm-swap-140mm-1-black",
 "ivory:85071":"model:case_fan:120-black-chromax-f12-nf-pwm-swap-120mm-1-black",
 "ivory:85182":"model:cpu:7700-tray",
@@ -4258,11 +4258,11 @@
 "ksp:338414":"manual:motherboard:ksp-338414-yahav-10002",
 "ksp:339676":"model:motherboard:aorus-pro-x870e-atx",
 "ksp:339680":"model:motherboard:am5-ddr5-eagle-wifi7-x870-atx",
-"ksp:340388":"model:cpu:245k",
+"ksp:340388":"model:cpu:245k-tray",
 "ksp:340399":"model:cpu:245k-tray",
-"ksp:340400":"model:cpu:245kf",
+"ksp:340400":"model:cpu:245kf-tray",
 "ksp:340404":"model:cpu:245kf-tray",
-"ksp:340422":"model:cpu:265kf",
+"ksp:340422":"model:cpu:265kf-tray",
 "ksp:340427":"model:cpu:265kf-tray",
 "ksp:340436":"model:cpu:285k-tray",
 "ksp:340474":"model:case_fan:max-p8-80mm-black",
@@ -4729,7 +4729,7 @@
 "ksp:448109":"model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-polar-radeon-rx-xt-16gb",
 "ksp:448160":"model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
 "ksp:448641":"manual:case:1pc-222407-ksp-448641",
-"ksp:448674":"model:case:4000d-frame-lcd-premium-rs-white",
+"ksp:448674":"model:case:4000d-argb-frame-lcd-rs-white",
 "ksp:451282":"model:psu:hx1000i-shift-1000w-full-black",
 "ksp:451298":"model:psu:rm1000x-shift-1000w-full-black",
 "ksp:451321":"model:psu:fully-modular-rm850x-shift-850w-full-black",
@@ -4906,7 +4906,7 @@
 "ksp:492056":"model:storage:ai-s300-surveillance-8000gb-sata-35",
 "ksp:492602":"model:case:9011340-cc-ww",
 "ksp:492605":"model:case:9011340-cc-ww",
-"ksp:492608":"model:case:2800x-argb-r-rs-black",
+"ksp:492608":"model:case:2800x-r-rs-black",
 "ksp:493613":"model:psu:atom-g850-12cm-850w",
 "ksp:493648":"model:memory:2-cmh32gx5m2b6000c30-32gb-cl30-rgb-black",
 "ksp:493649":"model:memory:0-2x16gb-3-6000-cl30-vengeance-xmp-32gb-x2-6000mhz-cl30-rgb-white",
@@ -5572,7 +5572,7 @@
 "plonter:BX80768225F":"model:cpu:225f",
 "plonter:BX80768235":"mpn:cpu:bx80768235",
 "plonter:BX80768245K":"model:cpu:intelgraphics",
-"plonter:BX80768245KF":"model:cpu:245kf",
+"plonter:BX80768245KF":"model:cpu:245kf-tray",
 "plonter:BX80768250K":"mpn:cpu:bx80768250k",
 "plonter:BX80768250KF":"mpn:cpu:bx80768250kf",
 "plonter:BX80768265F":"mpn:cpu:bx80768265f",
@@ -5636,11 +5636,11 @@
 "plonter:CC-9011319-WW":"model:case:5400-air-argb-chamber-r-rs-triple-white",
 "plonter:CC-9011322-WW":"model:case:3500x-r-rs-black",
 "plonter:CC-9011323-WW":"model:case:3500x-r-rs-white",
-"plonter:CC-9011326-WW":"model:case:4000d-frame-lcd-premium-rs-black",
-"plonter:CC-9011327-WW":"model:case:4000d-frame-lcd-premium-rs-white",
+"plonter:CC-9011326-WW":"manual:case:1pc-222407-ksp-448641",
+"plonter:CC-9011327-WW":"model:case:4000d-argb-frame-lcd-rs-white",
 "plonter:CC-9011344-WW":"model:case:3200d-argb-rs-black",
-"plonter:CC-9011347-WW":"model:case:2800x-argb-r-rs-black",
-"plonter:CC-9011348-WW":"model:case:2800x-argb-r-rs-white",
+"plonter:CC-9011347-WW":"model:case:2800x-r-rs-black",
+"plonter:CC-9011348-WW":"model:case:2800x-r-rs-white",
 "plonter:CC-9011349-WW":"model:case:9011349-cc-ww",
 "plonter:CC-9011350-WW":"model:case:9011350-cc-ww",
 "plonter:CD8067303409000":"mpn:cpu:cd8067303409000-tray",
@@ -5898,7 +5898,7 @@
 "plonter:CX-Mirror-White":"sku:case:cxmirrorwhite",
 "plonter:CX200M-RGB-ELITE":"mpn:case:cx200mrgbelite",
 "plonter:CX200M-RGB-ELITE-WHITE":"mpn:case:cx200mrgbelitewhite",
-"plonter:CX300-ARGB":"model:case:argb-cx300-black",
+"plonter:CX300-ARGB":"model:case:cx300-black",
 "plonter:CX300-White-ARGB":"mpn:case:cx300whiteargb",
 "plonter:CX300M-ARGB":"mpn:case:cx300margb",
 "plonter:CX300M-RGB":"mpn:case:cx300mrgb",
@@ -7842,7 +7842,7 @@
 "tms:AFB1212SH":"model:case_fan:0-12v-4-80a-cooling-fan-pin-pwm-120mm-black",
 "tms:AFB250-ETH12EX":"model:motherboard:afb250-eth12ex-mining-motherboard",
 "tms:AFHM65-ETH8EX":"model:motherboard:afhm65-eth8ex-mining-motherboard",
-"tms:AIPROR970032G-B":"model:gpu:32g-ai-b-gddr6-pro-r9700-radeon-32gb",
+"tms:AIPROR970032G-B":"model:gpu:ai-gddr6-pro-r9700-radeon-32gb",
 "tms:AK-B760MEG-DDR4":"model:motherboard:ak-ak-b760-b760m-b760meg-eg-microatx",
 "tms:AK-H110MEG":"model:motherboard:ak-eg-h110m-microatx",
 "tms:AK-H510MEG":"model:motherboard:ak-eg-h510m-microatx",
@@ -8029,7 +8029,7 @@
 "tms:C14900KST":"model:cpu:14900ks-tray",
 "tms:C14900KT":"model:cpu:corei914900k-tray",
 "tms:C14900T":"model:cpu:14900-tray",
-"tms:C2100T-P":"model:cpu:2100",
+"tms:C2100T-P":"model:cpu:2100-tray",
 "tms:C2130T-P":"model:cpu:2130-tray",
 "tms:C225FB":"model:cpu:225f",
 "tms:C225FT":"model:cpu:225f-tray",
@@ -8134,8 +8134,8 @@
 "tms:CC-9011323-WW":"model:case:3500x-r-rs-white",
 "tms:CC-9011324-WW":"model:case:3500x-icue-link-lx-r-black",
 "tms:CC-9011325-WW":"model:case:3500x-icue-link-lx-r-white",
-"tms:CC-9011326-WW":"model:case:4000d-frame-lcd-premium-rs-black",
-"tms:CC-9011327-WW":"model:case:4000d-frame-lcd-premium-rs-white",
+"tms:CC-9011326-WW":"manual:case:1pc-222407-ksp-448641",
+"tms:CC-9011327-WW":"model:case:4000d-argb-frame-lcd-rs-white",
 "tms:CC-H51FW-01":"model:case:flow-h5-white",
 "tms:CC-H61FW-R1":"model:case:cc-flow-h6-h61fw-r1-white",
 "tms:CD8068904571901":"model:cpu:8360y-tray",
@@ -8467,7 +8467,7 @@
 "tms:CW-9061056-WW":"model:aio:360-ii-nautilus-rs-360mm-black-2",
 "tms:CX200MARGB":"model:case:cx200m-black",
 "tms:CX200MRGBELITEW":"model:case:cx200m-cx200mrgbelitew-elite-black",
-"tms:CX300ARGB":"model:case:argb-cx300-black",
+"tms:CX300ARGB":"model:case:cx300-black",
 "tms:CX300ARGB-W":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "tms:CX300MRGB":"model:case:cx300m-black",
 "tms:CX500MARGB":"model:case:cx500m-black",
@@ -8549,12 +8549,12 @@
 "tms:F4-3600C16D-32GTZRC":"model:memory:0-2-2x16gb-3600-cl16-trident-xmp-z-32gb-x2-3600mhz-cl16-rgb-black",
 "tms:F4-3600C18D-16GTZRX":"model:memory:16gtzrx-2x8gb-3600c18d-f4-trident-z-16gb-x2-3600mhz-cl18-rgb-black",
 "tms:F4-3600C18D-32GTZR":"model:memory:2x16gb-3600-cl18-trident-z-32gb-x2-3600mhz-cl18-rgb-black",
-"tms:F400ARGB":"model:cooler_air:f400-155mm-120mm",
-"tms:F400ARGB-W":"model:cooler_air:f400-155mm-120mm-white",
-"tms:F600ARGB":"model:cooler_air:f600-150mm-120mm",
-"tms:F600ARGB-W":"model:cooler_air:f600-150mm-120mm-white",
-"tms:F620DIGITALPRO":"model:cooler_air:digital-f620-pro-155mm-120mm",
-"tms:F620DIGITALPRO-W":"model:cooler_air:digital-f620-pro-155mm-120mm-white",
+"tms:F400ARGB":"model:cooler_air:0761345400817-f400-black",
+"tms:F400ARGB-W":"model:cooler_air:0761345400824-f400-white",
+"tms:F600ARGB":"model:cooler_air:0761345400831-f600-black",
+"tms:F600ARGB-W":"model:cooler_air:0761345400848-argb-f600-white-white",
+"tms:F620DIGITALPRO":"model:cooler_air:0761345400855-digital-f620-pro-black",
+"tms:F620DIGITALPRO-W":"model:cooler_air:0761345400862-digital-f620-pro-white",
 "tms:FB12DS-6-BK":"model:cooler_air:6-cooler-cpu-fb12ds-160mm-120mm-black",
 "tms:FB12DS-6-WH":"model:cooler_air:6-cooler-cpu-fb12ds-160mm-120mm-white",
 "tms:FB12S-6-BK":"model:cooler_air:6-cooler-cpu-fb12s-155mm-120mm-black",
@@ -8651,7 +8651,7 @@
 "tms:GA620MH":"model:motherboard:a620m-h-microatx",
 "tms:GA620MS2H":"model:motherboard:a620m-s2h-microatx",
 "tms:GAMSG532GB5600C38ADC":"model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey",
-"tms:GAOG416GB3200C16BDC":"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey-dimm",
+"tms:GAOG416GB3200C16BDC":"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-grey-dimm",
 "tms:GAOG432GB3200C16BDC":"model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey",
 "tms:GAOSG416GB3200C16BDC":"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey",
 "tms:GAOSG432GB3200C16BDC":"model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-rgb-grey",
@@ -8664,7 +8664,7 @@
 "tms:GAVG516GB6000C36CSC":"model:memory:6000-amd-cl36-orion-v-16gb-x1-6000mhz-cl36-grey",
 "tms:GAVG532GB6000C36CDC":"model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-grey",
 "tms:GAVSG516GB6000C36CSC":"model:memory:6000-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm",
-"tms:GAVSG532GB5600C38ADC":"model:memory:orion-rgb-v-32gb-x2-5600mhz-cl38-rgb-grey",
+"tms:GAVSG532GB5600C38ADC":"model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey",
 "tms:GAVSG532GB6000C36CDC":"model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey",
 "tms:GB-C102G":"model:case:c102-c102g-gb-black",
 "tms:GB-C102GI":"model:case:c102-ice-white",
@@ -9198,7 +9198,7 @@
 "tms:MS-MODT-230HD4WIFI":"model:motherboard:230h-d4-modt-wifi-microatx",
 "tms:MS-TER-B650MWIFI6":"model:motherboard:b650m-terminator-wifi6-microatx",
 "tms:MS-TER-B650MWIFIICE":"model:motherboard:b650m-ice-terminator-wifi-microatx",
-"tms:MS-TER-B760BKB-D5-WIFI":"model:motherboard:b760bkb-d5-terminator-wiifi-miniitx",
+"tms:MS-TER-B760BKB-D5-WIFI":"model:motherboard:b760bkb-d5-terminator-wifi-miniitx",
 "tms:MS-TER-B760M-GKD5-WIFI":"model:motherboard:b760m-gkd5-terminator-wifi-microatx",
 "tms:MS-TER-B760MD4V2":"model:motherboard:b760m-d4-terminator-v2-microatx",
 "tms:MS-TER-B760MD4WIFI6EV2":"model:motherboard:b760m-d4-terminator-v2-wifi6e-microatx",
@@ -9265,7 +9265,7 @@
 "tms:N5060WF2OC8GD":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
 "tms:N506TAEROOC16GD":"model:gpu:16g-16gd-5060-aero-geforce-gv-n506taero-oc-oc-rtx-ti-16gb",
 "tms:N506TAEROOC8GD":"model:gpu:5060-8gd-aero-geforce-gv-n506taero-oc-rtx-ti-8gb",
-"tms:N506TEAGLEMAXOC16GD":"model:gpu:16g-5060-eagle-geforce-gv-max-n506teaglemax-oc-rtx-ti-16gb",
+"tms:N506TEAGLEMAXOC16GD":"model:gpu:16g-5060-eagle-geforce-max-oc-rtx-ti-16gb",
 "tms:N506TEAGLEMAXOC8GD":"model:gpu:5060-8gd-gv-n506teaglemax-oc-rtx-ti-8gb",
 "tms:N506TEAGLEOC16GD":"model:gpu:16g-16gd-5060-eagle-geforce-gv-n506teagle-oc-oc-rtx-ti-16gb",
 "tms:N506TEAGLEOC8GD":"model:gpu:5060-8g-eagle-geforce-oc-rtx-ti-8gb",
@@ -9781,12 +9781,12 @@
 "tms:ULTRA360ARGB-W":"manual:aio:1pc-221407-tms-ultra360argb-w",
 "tms:UV6-BK-2FC7R-1FC7":"model:case:1fc7-2fc7r-bk-uv6-uv6-black",
 "tms:V100MIX":"model:case:v100-vector-black",
-"tms:V100RMIX":"model:case:v100r-vector-black",
+"tms:V100RMIX":"model:case:v100r-vector-mini-black",
 "tms:V100RW":"model:case:v100r-vector-white",
-"tms:V100RX":"model:case:v100r-vector-black-midtower",
+"tms:V100RX":"model:case:v100r-vector-black",
 "tms:V150INFX":"model:case:case-infinity-pc-v150-vector-black",
-"tms:V531-092R":"model:gpu:3x-5070-geforce-oc-rtx-ti-ventus-16gb",
-"tms:V535-005R":"model:gpu:16g-2x-5060-oc-rtx-ti-ventus-16gb",
+"tms:V531-092R":"model:gpu:16g-3x-5070-oc-rtx-ti-ventus-16gb",
+"tms:V535-005R":"model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
 "tms:VCG50608DFXPB1":"model:gpu:5060-dual-fan-rtx-8gb",
 "tms:VCG50608DFXPB1-O":"model:gpu:1xhdmi-3xdp-5060-8gb-dual-fan-gddr7-geforce-oc-rtx-8gb",
 "tms:VCG5060T16DFXPB1-O":"model:gpu:5060-dual-fan-oc-rtx-ti-16gb",
@@ -10038,7 +10038,7 @@
 "yahav:10538":"model:case:3500x-white",
 "yahav:10542":"model:case:4000d-frame-mid-tower-black",
 "yahav:10543":"model:case:4000d-frame-modular-rs-black",
-"yahav:10544":"model:case:4000d-frame-mid-tower-white",
+"yahav:10544":"model:case:4000d-frame-white",
 "yahav:10545":"model:case:4000d-frame-modular-rs-white",
 "yahav:10552":"model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb",
 "yahav:10554":"model:gpu:16g-16gd-5060-aero-geforce-gv-n506taero-oc-oc-rtx-ti-16gb",
@@ -10171,7 +10171,7 @@
 "yahav:10958":"model:cpu:9985wx",
 "yahav:10966":"model:aio:240-nautilus-rs-240mm-white",
 "yahav:10967":"model:case:v100r-vector-white",
-"yahav:10968":"model:case:v100r-vector-black-midtower",
+"yahav:10968":"model:case:v100r-vector-mini-black",
 "yahav:10969":"case:lian-li:o11-dynamic-mini-v2-white",
 "yahav:10970":"model:case:dynamic-o11-v2-black",
 "yahav:10971":"model:case:dynamic-flow-o11-v2-black",
@@ -10308,7 +10308,7 @@
 "yahav:11448":"model:psu:sfx-sp1000p-1000w-white",
 "yahav:11449":"model:aio:360-elite-kraken-360mm-black",
 "yahav:11450":"model:aio:360-elite-kraken-360mm-white",
-"yahav:11454":"model:case_fan:140-a14x25r-black-chromax-g2-nf-pwm-140mm-black",
+"yahav:11454":"model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black",
 "yahav:11457":"model:storage:2280-5-t710-2000gb-m2pcie-m22280",
 "yahav:11458":"model:storage:2280-5-t710-2000gb-m2pcie-m22280",
 "yahav:11459":"mpn:gpu:4711377301541",
@@ -10324,11 +10324,11 @@
 "yahav:11474":"model:case:7x120mm-argb-argb-case-chamber-dual-fans-gaming-glass-mid-pc-tempered-tower-u580",
 "yahav:11475":"model:psu:aorus-elite-modular-p850w-850w",
 "yahav:11480":"model:case_fan:3xfans-lcd-sl-uni-wireless-120mm-3-rgb-white",
-"yahav:11482":"model:case:4000d-frame-lcd-premium-rs-black",
-"yahav:11483":"model:case:4000d-frame-lcd-premium-rs-white",
+"yahav:11482":"manual:case:1pc-222407-ksp-448641",
+"yahav:11483":"model:case:4000d-argb-frame-lcd-rs-white",
 "yahav:11489":"mpn:gpu:geforcertx508016ggamingtriooc",
 "yahav:11493":"model:gpu:16g-16gd-5080-aorus-geforce-gv-n5080aorusx-rtx-w-waterforce-xtreme-16gb",
-"yahav:11496":"model:cpu:265k-tray",
+"yahav:11496":"manual:cpu:1pc-189657-tms-c265kt",
 "yahav:11497":"model:cpu:250kplus-tray",
 "yahav:11499":"mpn:motherboard:b650emaxgamingwifiwpc",
 "yahav:115":"mpn:accessories:mgxzoswn15mr1",
@@ -10476,7 +10476,7 @@
 "yahav:11789":"model:memory:3-32gbx2-6000mhz-64gb-beast-certified-cl30-ddr5-expo-fury-rgb-xmp-64gb-6000mhz-cl30-rgb",
 "yahav:11792":"model:memory:2x16gb-cl46-desktop-dr5-udimm-32gb-x2-5600mhz-cl46-black-dimm",
 "yahav:11793":"model:motherboard:1851-1xdisplayport-atx-ax-b860m-ddr5-gaming-lga-max-micro-wifi-microatx",
-"yahav:11797":"model:cooler_air:f600-150mm-120mm",
+"yahav:11797":"model:cooler_air:0761345400831-f600-black",
 "yahav:11798":"model:cooler_air:120mm-1700rpm-220w-6-63cfm-argb-effect-f600-heat-infinity-mirror-pipes-tdp-white-120mm-white",
 "yahav:11801":"model:gpu:16gb-1xhdmi-3xdp-5060ti-dual-fan-gddr7-geforce-rtx-16gb",
 "yahav:11805":"model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-rgb-white",
@@ -10891,7 +10891,7 @@
 "yahav:9566":"model:case_fan:icue-link-rgb-rx120-120mm-3-rgb-white",
 "yahav:9567":"model:case_fan:icue-link-rgb-rx140-140mm-1-rgb-white",
 "yahav:9568":"model:case_fan:icue-link-rgb-rx140-140mm-2-rgb-white",
-"yahav:9572":"model:case:argb-cx300-black",
+"yahav:9572":"model:case:cx300-black",
 "yahav:9573":"manual:case:1pc-176905-tms-cx300argb-w-yahav-9573",
 "yahav:9577":"mpn:accessories:cc8900548",
 "yahav:9580":"model:case:4x120mm-duoface-mid-pro-tower-black",
@@ -10978,7 +10978,7 @@
 "yahav:9962":"model:case:3x120mm-cx-cx600m-series-tower-trio-black",
 "yahav:9963":"model:case:3x120mm-cx-cx600m-series-tower-trio-white",
 "yahav:9965":"model:cpu:245kf-tray",
-"yahav:9966":"model:cpu:245kf",
+"yahav:9966":"model:cpu:245kf-tray",
 "yahav:9967":"model:cpu:245k-tray",
 "yahav:9969":"model:cpu:265kf-tray",
 "yahav:9971":"model:cpu:270kplus-tray",
@@ -11219,10 +11219,6 @@
 "MSI MAG Coreliquid A13 360mm White",
 "aio"
 ],
-"case:1pc:1pc-221784":[
-"Corsair 3500X",
-"case"
-],
 "case:1pc:1pc-222414":[
 "Corsair Frame 4000D Black",
 "case"
@@ -11424,7 +11420,7 @@
 "case"
 ],
 "manual:case:1pc-176905-tms-cx300argb-w-yahav-9573":[
-"Antec CX300 ARGB White (CX300ARGB-W)",
+"Antec CX300 ARGB White",
 "case"
 ],
 "manual:case:1pc-222407-ksp-448641":[
@@ -11468,15 +11464,15 @@
 "cpu"
 ],
 "manual:cpu:1pc-121958-tms-c3240t-p":[
-"Intel Core i3 3240 Tray",
+"Intel Core i3 3240 Tray (Used)",
 "cpu"
 ],
 "manual:cpu:1pc-121961-tms-c4170t-p":[
-"Intel Core i3 4170 Tray",
+"Intel Core i3 4170 Tray (Used)",
 "cpu"
 ],
 "manual:cpu:1pc-121962-tms-c7400t-p":[
-"Intel Core i5 7400 Tray",
+"Intel Core i5 7400 Tray (Used)",
 "cpu"
 ],
 "manual:cpu:1pc-121966-tms-c6700tt":[
@@ -11492,7 +11488,7 @@
 "cpu"
 ],
 "manual:cpu:1pc-189657-tms-c265kt":[
-"Intel Core Ultra 7 265K Tray (C265KT)",
+"Intel Core Ultra 7 265K Tray",
 "cpu"
 ],
 "manual:cpu:1pc-199732-tms-c14600kft-yahav-8755":[
@@ -11556,11 +11552,11 @@
 "psu"
 ],
 "manual:storage:1pc-174980-ivory-107886":[
-"Kingston NV3 SNV3S 1TB NVMe Gen4 M.2-2280",
+"Kingston NV3 1TB NVMe Gen4 M.2-2280 (SNV3S-1000G)",
 "storage"
 ],
 "manual:storage:1pc-222482-tms-wds200t4g0e-00cps0":[
-"WD Green SN3000 M.2 NVMe SSD 2TB",
+"WD Green SN3000 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "manual:storage:ivory-177031-ksp-235486":[
@@ -11587,8 +11583,8 @@
 "GeIL 32GB DDR5 (2x16GB) 6000MHz CL36",
 "memory"
 ],
-"memory:1pc:1pc-222243":[
-"GeIL 16GB DDR4 (2x8GB) 3200MHz CL16",
+"memory:1pc:1pc-222244":[
+"GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16",
 "memory"
 ],
 "memory:1pc:1pc-222245":[
@@ -12680,7 +12676,7 @@
 "aio"
 ],
 "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black":[
-"Corsair H100I Elite Capellix XT White 240mm ARGB Black",
+"Corsair H100I Elite Capellix XT White 240mm ARGB",
 "aio"
 ],
 "model:aio:capellix-elite-h150i-icue-xt-360mm":[
@@ -12708,7 +12704,7 @@
 "aio"
 ],
 "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2":[
-"Coolleo Tulong Warrior W360 White 360mm ARGB Black",
+"Coolleo Tulong Warrior W360 White 360mm ARGB",
 "aio"
 ],
 "model:aio:coolermaster-liquid-mirror-ml360-tr4-360mm-black":[
@@ -13243,14 +13239,6 @@
 "Corsair 2500X White",
 "case"
 ],
-"model:case:2800x-argb-r-rs-black":[
-"Corsair 2800X RS R ARGB mATX (CC-9011347-WW)",
-"case"
-],
-"model:case:2800x-argb-r-rs-white":[
-"Corsair 2800X RS R ARGB mATX (CC-9011348-WW)",
-"case"
-],
 "model:case:2800x-r-rs-black":[
 "Corsair 2800X RS-R ARGB Black",
 "case"
@@ -13419,8 +13407,8 @@
 "Corsair 3500X LX-R RGB Icue White",
 "case"
 ],
-"model:case:3500x-mid-tower-white":[
-"Corsair 3500X White",
+"model:case:3500x-mid-tower":[
+"Corsair 3500X",
 "case"
 ],
 "model:case:3500x-r-rs-black":[
@@ -13432,7 +13420,7 @@
 "case"
 ],
 "model:case:3500x-white":[
-"Corsair 3500X White (CC-9011277-WW)",
+"Corsair 3500X White",
 "case"
 ],
 "model:case:360-4u-chassis-rackmount-rm45-server":[
@@ -13575,20 +13563,12 @@
 "Antec VSK4000B U3",
 "case"
 ],
-"model:case:4000d-frame-lcd-premium-rs-black":[
-"Corsair Frame 4000D LCD RS Black (CC-9011326-WW)",
-"case"
-],
-"model:case:4000d-frame-lcd-premium-rs-white":[
+"model:case:4000d-argb-frame-lcd-rs-white":[
 "Corsair Frame 4000D LCD RS White",
 "case"
 ],
 "model:case:4000d-frame-mid-tower-black":[
 "Corsair Frame 4000D Black",
-"case"
-],
-"model:case:4000d-frame-mid-tower-white":[
-"Corsair Frame 4000D White",
 "case"
 ],
 "model:case:4000d-frame-modular-rs-black":[
@@ -13600,10 +13580,6 @@
 "case"
 ],
 "model:case:4000d-frame-modular-rs-white":[
-"Corsair Frame 4000D RS ARGB White (CC-9011297-WW)",
-"case"
-],
-"model:case:4000d-frame-modular-rs-white-2":[
 "Corsair Frame 4000D RS ARGB White",
 "case"
 ],
@@ -13612,7 +13588,7 @@
 "case"
 ],
 "model:case:4000d-frame-white":[
-"Corsair Frame 4000D White (CC-9011291-WW)",
+"Corsair Frame 4000D White",
 "case"
 ],
 "model:case:4000x-icue-mid-series-tower-white":[
@@ -14016,7 +13992,7 @@
 "case"
 ],
 "model:case:700-evo-haf-white":[
-"Cooler Master HAF 700 EVO Titanium",
+"Cooler Master HAF 700 EVO White",
 "case"
 ],
 "model:case:700-haf-black":[
@@ -14443,14 +14419,6 @@
 "ASUS GR801 ROG Cronox ARGB White",
 "case"
 ],
-"model:case:argb-cx300-black":[
-"Antec CX300 ARGB Black",
-"case"
-],
-"model:case:argb-cx300-white":[
-"Antec CX300 ARGB White (CX300-ARGB-WHITE)",
-"case"
-],
 "model:case:argb-cx600m-wood-black":[
 "Antec CX600M Wood ARGB Black",
 "case"
@@ -14744,7 +14712,7 @@
 "case"
 ],
 "model:case:bw-cs-y60-black":[
-"HYTE Y60 Hyte Black",
+"HYTE Y60 Black White",
 "case"
 ],
 "model:case:c102-c102g-gb-black":[
@@ -14784,11 +14752,11 @@
 "case"
 ],
 "model:case:c5-curve-white":[
-"Antec C5 Curve ARGB White (0-761345-10225-4)",
+"Antec C5 Curve ARGB Black",
 "case"
 ],
 "model:case:c5-curve-white-2":[
-"Antec C5 Curve ARGB White (0-761345-10226-1)",
+"Antec C5 Curve ARGB White",
 "case"
 ],
 "model:case:c500-ice-panoramic-stealth-white":[
@@ -14968,11 +14936,11 @@
 "case"
 ],
 "model:case:cs-ww-y40-white":[
-"HYTE Y40 Hyte White",
+"HYTE Y40 White",
 "case"
 ],
 "model:case:cs-ww-y60-white":[
-"HYTE Y60 Hyte White",
+"HYTE Y60 White",
 "case"
 ],
 "model:case:cs-ww-y70tti-white":[
@@ -14997,6 +14965,10 @@
 ],
 "model:case:cx200m-elite-rgb-black":[
 "Antec CX200M RGB Elite Black",
+"case"
+],
+"model:case:cx300-black":[
+"Antec CX300 ARGB Black",
 "case"
 ],
 "model:case:cx300m-black":[
@@ -15296,11 +15268,7 @@
 "case"
 ],
 "model:case:m-o11-vision-white":[
-"Lian Li O11 Vision-M White (O11VMW)",
-"case"
-],
-"model:case:m-o11-vision-white-midtower":[
-"Lian Li O11 Vision-M White (O11VMX-WHITE)",
+"Lian Li O11 Vision-M White",
 "case"
 ],
 "model:case:m10-tl-black":[
@@ -15608,11 +15576,11 @@
 "case"
 ],
 "model:case:v100r-vector-black":[
-"Lian Li Vector V100R Black (V100RMIX)",
+"Lian Li Vector V100R Black",
 "case"
 ],
-"model:case:v100r-vector-black-midtower":[
-"Lian Li Vector V100R Black (V100RX)",
+"model:case:v100r-vector-mini-black":[
+"Lian Li Vector V100R Mini Black",
 "case"
 ],
 "model:case:v100r-vector-white":[
@@ -15692,11 +15660,11 @@
 "case_fan"
 ],
 "model:case_fan:1-12-3-za-120mm-3-rgb-black":[
-"Jonsbo ZA-360W 120mm PWM ARGB Black",
+"Jonsbo ZA-360W 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:1-12-3-za-120mm-3-rgb-white":[
-"Jonsbo ZA-360W 120mm PWM ARGB White",
+"Jonsbo ZA-360W 120mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:1-120-2-3-3-argb-c-controller-fan-in-pack-prizm-120mm-3-rgb-black":[
@@ -15744,7 +15712,7 @@
 "case_fan"
 ],
 "model:case_fan:12-fan-sl-uni-wireless-120mm-1-rgb-black-2":[
-"Lian Li UNI SL Wireless 120mm PWM ARGB Black",
+"Lian Li UNI SL Wireless 120mm PWM ARGB Black (12SLLCD1W1B)",
 "case_fan"
 ],
 "model:case_fan:12-fan-tl-uni-wireless-120mm-1-rgb-white":[
@@ -15812,7 +15780,7 @@
 "case_fan"
 ],
 "model:case_fan:120-3-vision-120mm-3-rgb-black":[
-"Antec Vision 120 ARGB 3x",
+"Antec Vision 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:120-3x-fans-nova-pwm-120mm-3-black":[
@@ -15825,14 +15793,6 @@
 ],
 "model:case_fan:120-3xfans-air-nexus-pwm-120mm-3-rgb-white":[
 "SilverStone AIR Nexus 3XFANS 120mm PWM ARGB x3 White",
-"case_fan"
-],
-"model:case_fan:120-4-a12x25-black-chromax-g2-nf-pwm-120mm-1-black":[
-"Noctua NF-A12X25 G2 Chromax.black 120mm PWM Black (FNT1-FN1-0131)",
-"case_fan"
-],
-"model:case_fan:120-4-a12x25-g2-nf-pwm-120mm-2-brown":[
-"Noctua NF-A12X25 G2 120mm PWM Brown (FNT1-FN1-0124)",
 "case_fan"
 ],
 "model:case_fan:120-5-5-prizm-120mm-5-rgb":[
@@ -15868,7 +15828,7 @@
 "case_fan"
 ],
 "model:case_fan:120-fans-orbit-x3-120mm-3-rgb-black":[
-"Antec Orbit 120 ARGB x3",
+"Antec Orbit 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:120-fhl120-pwm-120mm-black":[
@@ -15876,7 +15836,7 @@
 "case_fan"
 ],
 "model:case_fan:120-icue-link-lx120-r-120mm-3-rgb-black":[
-"Corsair LX120-R 120mm PWM RGB Black (CO-9051050-WW)",
+"Corsair LX120-R 120mm PWM RGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:120-icue-link-max-rx120-120mm-1-rgb-black":[
@@ -15956,15 +15916,15 @@
 "case_fan"
 ],
 "model:case_fan:120mm-12rsl1w1b-black-fan-reverse-sl-uni-wireless-120mm-1-rgb-black":[
-"Lian Li UNI SL Wireless 120mm Reverse Black",
+"Lian Li UNI SL Wireless 120mm PWM ARGB Black (12RSL1W1B)",
 "case_fan"
 ],
 "model:case_fan:120mm-12rsllcd1w1w-fan-lcd-reverse-sl-uni-white-wireless-120mm-rgb-white":[
-"Lian Li UNI SL Wireless 120mm LCD White",
+"Lian Li UNI SL Wireless Reverse 120mm LCD White",
 "case_fan"
 ],
 "model:case_fan:120mm-12rslv21w-1w-cooler-fan-reverse-sl120v2-uni-white-120mm-rgb-white":[
-"Lian Li Cooler SL120V2-1W UNI 120mm ARGB White",
+"Lian Li Cooler SL120V2-1W UNI Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-12slin3w-3-3w-cooler-fan-inf-sl-slin120-uf-uni-white-120mm-3-rgb-white":[
@@ -16028,35 +15988,35 @@
 "case_fan"
 ],
 "model:case_fan:120mm-3-argb-pcs-rs120-120mm-3-rgb":[
-"Corsair RS120 PCS 120mm ARGB",
+"Corsair RS120 PCS 120mm ARGB x3",
 "case_fan"
 ],
 "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-black":[
-"Lian Li UNI SL-INF LCD 120mm Black (12RSLIND1F3B)",
+"Lian Li UNI SL-INF LCD Reverse 120mm x3 Black",
 "case_fan"
 ],
 "model:case_fan:120mm-3-blade-fan-flex-inf-lcd-pack-reverse-sl-uni-120mm-3-rgb-white":[
-"Lian Li UNI SL-INF LCD 120mm White (12RSLIND1F3W)",
+"Lian Li UNI SL-INF LCD Reverse 120mm x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-black":[
-"Lian Li UNI SL-INF Flex 120mm ARGB Black (12RSLIN1F3B)",
+"Lian Li UNI SL-INF Flex Reverse 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:120mm-3-blade-fan-flex-inf-pack-reverse-sl-uni-120mm-3-rgb-white":[
-"Lian Li UNI SL-INF Flex 120mm ARGB White (12RSLIN1F3W)",
+"Lian Li UNI SL-INF Flex Reverse 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni-120mm-3-rgb-black":[
-"Lian Li UNI TL LCD 120mm Black (12RTLLCD1F3B)",
+"Lian Li UNI TL LCD Reverse 120mm x3 Black",
 "case_fan"
 ],
 "model:case_fan:120mm-3-blade-fan-flex-lcd-pack-reverse-tl-uni-120mm-3-rgb-white":[
-"Lian Li UNI TL LCD 120mm White (12RTLLCD1F3W)",
+"Lian Li UNI TL LCD Reverse 120mm x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-3-icue-link-pcs-rgb-rx120-120mm-3-rgb-white":[
-"Corsair RX120 PCS 120mm RGB White",
+"Corsair RX120 PCS 120mm RGB x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-3-led-levitation-magnetic-ml120-premium-pwm-rgb-120mm-rgb":[
@@ -16076,7 +16036,7 @@
 "case_fan"
 ],
 "model:case_fan:120mm-a12x25-black-chromax-fan-g2-nf-pp-pwm-sx2-120mm-black":[
-"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Black",
+"Noctua NF-A12X25 G2 SX2-PP 120mm PWM x2 Black",
 "case_fan"
 ],
 "model:case_fan:120mm-air-blue-high-led-pressure-series-sp120-static-120mm-rgb-blue":[
@@ -16100,11 +16060,11 @@
 "case_fan"
 ],
 "model:case_fan:120mm-black-cl-fan-fans-reverse-uni-wireless-x3-120mm-3-rgb-black":[
-"Lian Li UNI CL Wireless 120mm ARGB x3 Black (12RCL1W3B)",
+"Lian Li UNI CL Wireless Reverse 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:120mm-black-cl-fan-uni-wireless-120mm-rgb-black":[
-"Lian Li UNI CL Wireless 120mm ARGB Black (12CL1W1B)",
+"Lian Li UNI CL Wireless 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-black-fan-120mm-black":[
@@ -16120,51 +16080,51 @@
 "case_fan"
 ],
 "model:case_fan:120mm-blade-cl-fan-reverse-uni-wireless-120mm-rgb-black":[
-"Lian Li UNI CL Wireless 120mm ARGB Black (12RCL1W1B)",
+"Lian Li UNI CL Wireless Reverse 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-cl-fan-reverse-uni-wireless-120mm-rgb-white":[
-"Lian Li UNI CL Wireless 120mm ARGB White",
+"Lian Li UNI CL Wireless Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-rgb-black":[
-"Lian Li UNI SL-INF LCD 120mm Black (12RSLIND1F1B)",
+"Lian Li UNI SL-INF LCD Reverse 120mm Black",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-inf-lcd-reverse-sl-uni-120mm-rgb-white":[
-"Lian Li UNI SL-INF LCD 120mm White (12RSLIND1F1W)",
+"Lian Li UNI SL-INF LCD Reverse 120mm White",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-rgb-black":[
-"Lian Li UNI SL-INF Flex 120mm ARGB Black (12RSLIN1F1B)",
+"Lian Li UNI SL-INF Flex Reverse 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-inf-reverse-sl-uni-120mm-rgb-white":[
-"Lian Li UNI SL-INF Flex 120mm ARGB White (12RSLIN1F1W)",
+"Lian Li UNI SL-INF Flex Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-lcd-reverse-tl-uni-120mm-rgb-black":[
-"Lian Li UNI TL LCD 120mm Black (12RTLLCD1F1B)",
+"Lian Li UNI TL LCD Reverse 120mm Black",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-lcd-reverse-tl-uni-120mm-rgb-white":[
-"Lian Li UNI TL LCD 120mm White (12RTLLCD1F1W)",
+"Lian Li UNI TL LCD Reverse 120mm White",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-reverse-sl-uni-120mm-rgb-black":[
-"Lian Li UNI SL Flex 120mm ARGB Black (12RSL1F1B)",
+"Lian Li UNI SL Flex Reverse 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-reverse-sl-uni-120mm-rgb-black-2":[
-"Lian Li UNI SL Flex 120mm ARGB Black (12RSL1F1W)",
+"Lian Li UNI SL Flex Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-reverse-tl-uni-120mm-rgb-black":[
-"Lian Li UNI TL Flex 120mm ARGB Black (12RTL1F1B)",
+"Lian Li UNI TL Flex Reverse 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-blade-fan-flex-reverse-tl-uni-120mm-rgb-white":[
-"Lian Li UNI TL Flex 120mm ARGB White (12RTL1F1W)",
+"Lian Li UNI TL Flex Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-blue-fan-led-oem-120mm-rgb-blue":[
@@ -16172,11 +16132,11 @@
 "case_fan"
 ],
 "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-black":[
-"Lian Li 120mm UNI CL FLEX Reverse (12RCL1F1B)",
+"Lian Li UNI CL Flex Reverse 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-cl-fan-flex-reverse-uni-120mm-rgb-white":[
-"Lian Li 120mm UNI CL FLEX Reverse (12RCL1F1W)",
+"Lian Li UNI CL Flex Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-cl-fan-flex-uni-120mm-rgb-black":[
@@ -16192,35 +16152,35 @@
 "case_fan"
 ],
 "model:case_fan:120mm-dual-led-light-lighting-ll120-loop-node-pro-pwm-rgb-rgb-120mm-rgb-white":[
-"Corsair LL120 Dual Light 120mm PWM ARGB White",
+"Corsair LL120 Dual Light 120mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-inf-lcd-sl-uni-120mm-rgb-black":[
-"Lian Li 120mm UNI SL INF LCD FLEX (12SLIND1F1B)",
+"Lian Li UNI SL-INF LCD 120mm Black",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-inf-lcd-sl-uni-120mm-rgb-white":[
-"Lian Li 120mm UNI SL INF LCD FLEX (12SLIND1F1W)",
+"Lian Li UNI SL-INF LCD 120mm White",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-inf-sl-uni-120mm-rgb-black":[
-"Lian Li UNI SL-INF Flex 120mm ARGB Black (12SLIN1F1B)",
+"Lian Li UNI SL-INF Flex 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-inf-sl-uni-120mm-rgb-white":[
-"Lian Li UNI SL-INF Flex 120mm ARGB White (12SLIN1F1W)",
+"Lian Li UNI SL-INF Flex 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-lcd-tl-uni-120mm-rgb-black":[
-"Lian Li 120mm UNI TL LCD FLEX (12TLLCD1F1B)",
+"Lian Li UNI TL LCD 120mm Black",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-lcd-tl-uni-120mm-rgb-white":[
-"Lian Li 120mm UNI TL LCD FLEX (12TLLCD1F1W)",
+"Lian Li UNI TL LCD 120mm White",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-sl-uni-120mm-rgb-black":[
-"Lian Li UNI SL Flex 120mm ARGB Black (12SL1F1B)",
+"Lian Li UNI SL Flex 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-sl-uni-120mm-rgb-white":[
@@ -16228,11 +16188,11 @@
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-tl-uni-120mm-rgb-black":[
-"Lian Li UNI TL Flex 120mm ARGB Black (12TL1F1B)",
+"Lian Li UNI TL Flex 120mm ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-flex-tl-uni-120mm-rgb-white":[
-"Lian Li UNI TL Flex 120mm ARGB White (12TL1F1W)",
+"Lian Li UNI TL Flex 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-fan-green-led-oem-120mm-rgb-green":[
@@ -16256,11 +16216,11 @@
 "case_fan"
 ],
 "model:case_fan:120mm-fan-reverse-sl-uni-white-wireless-120mm-rgb-white":[
-"Lian Li UNI SL Wireless 120mm ARGB White",
+"Lian Li UNI SL Wireless Reverse 120mm ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-fans-lcd-reverse-sl-uni-white-wireless-x3-120mm-3-rgb-white":[
-"Lian Li UNI SL Wireless 120mm PWM LCD x3 White (12RSLLCD1W3W)",
+"Lian Li UNI SL Wireless Reverse 120mm PWM LCD x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-fcb-rgb-vortex-120mm-rgb":[
@@ -16288,19 +16248,19 @@
 "case_fan"
 ],
 "model:case_fan:120mm-light-lx-pack-pwm-triple-white-wings-120mm-3-rgb-white":[
-"be quiet! Light Wings LX 120mm PWM ARGB White (BL122)",
+"be quiet! Light Wings LX 120mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:120mm-light-lx-pack-pwm-triple-wings-120mm-3-rgb-black":[
-"be quiet! Light Wings LX 120mm PWM ARGB Black",
+"be quiet! Light Wings LX 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-black":[
-"be quiet! Light Wings LX 120mm PWM Reverse",
+"be quiet! Light Wings LX Reverse 120mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-white":[
-"be quiet! Light Wings LX 120mm PWM ARGB White (BL133)",
+"be quiet! Light Wings LX Reverse 120mm PWM ARGB White",
 "case_fan"
 ],
 "model:case_fan:120mm-light-pwm-wings-120mm-rgb-black":[
@@ -16308,7 +16268,7 @@
 "case_fan"
 ],
 "model:case_fan:120mm-megacool-pack-single-120mm-1-black":[
-"Super Flower Megacool 120mm Single Pack",
+"Super Flower Megacool SF-PF121-BK 120mm Black",
 "case_fan"
 ],
 "model:case_fan:120mm-rgb-rx120-120mm-rgb-black":[
@@ -16360,11 +16320,11 @@
 "case_fan"
 ],
 "model:case_fan:12sl1w3b-3xfans-sl-uni-wireless-120mm-3-rgb-black":[
-"Lian Li UNI SL Wireless Black 120mm 3xFans",
+"Lian Li UNI SL Wireless 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:12st3b-3-3-cooler-fan-st120-120mm-3-rgb-black":[
-"Lian Li Cooler ST120-3 120mm ARGB Black",
+"Lian Li Cooler ST120-3 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:12tl1w1b-black-fan-led-tl120-uni-wireless-120mm-rgb-black":[
@@ -16372,11 +16332,11 @@
 "case_fan"
 ],
 "model:case_fan:12tl1w3b-1black-3xfans-led-tl120-uni-wireless-120mm-3-rgb-black":[
-"Lian Li TL120 UNI Wireless LED 1Black 3xFans",
+"Lian Li TL120 UNI Wireless 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:12tl1w3w-3xfans-led-tl120-uni-white-wireless-120mm-3-rgb-white":[
-"Lian Li TL120 UNI Wireless LED White 3xFans",
+"Lian Li TL120 UNI Wireless 120mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:14-3-dynamic-140mm-rgb-black":[
@@ -16396,7 +16356,7 @@
 "case_fan"
 ],
 "model:case_fan:140-9050096-co-core-corsairi-cue-lighting-node-pro-rgb-sp140-ww-140mm-rgb-black":[
-"Corsair Corsairi CUE SP140 140mm ARGB Black",
+"Corsair iCUE SP140 RGB Pro 140mm ARGB x2 Black",
 "case_fan"
 ],
 "model:case_fan:140-a14-black-chromax-nf-pwm-swap-140mm-1-black":[
@@ -16404,11 +16364,11 @@
 "case_fan"
 ],
 "model:case_fan:140-a14-black-chromax-nf-pwm-swap-140mm-1-black-2":[
-"Noctua NF-A14 Chromax.black.swap 140mm PWM Black (FNT1-FN1-0073-02P)",
+"Noctua NF-A14 Chromax.black.swap 140mm PWM Black (FNT1-FN1-0073-02P) (Refurbished)",
 "case_fan"
 ],
 "model:case_fan:140-a14x25-black-chromax-g2-nf-pp-pwm-sx2-140mm-2-black":[
-"Noctua NF-A14X25 G2 SX2-PP 140mm PWM Black",
+"Noctua NF-A14X25 G2 SX2-PP 140mm PWM x2 Black",
 "case_fan"
 ],
 "model:case_fan:140-a14x25-black-chromax-g2-nf-pwm-140mm-black":[
@@ -16416,19 +16376,7 @@
 "case_fan"
 ],
 "model:case_fan:140-a14x25r-black-chromax-g2-g2-nf-pwm-140mm-2-black":[
-"Noctua NF-A14X25R G2 Chromax.black 140mm PWM Black (FNT1-FN1-0129)",
-"case_fan"
-],
-"model:case_fan:140-a14x25r-black-chromax-g2-nf-pwm-140mm-black":[
-"Noctua NF-A14X25R G2 Chromax.black 140mm PWM Black (NF-A14X25RG2PWMCH.BK)",
-"case_fan"
-],
-"model:case_fan:140-a14x25r-g2-g2-nf-pwm-140mm-1-brown":[
-"Noctua NF-A14X25R G2 140mm PWM Brown (FNT1-FN1-0115)",
-"case_fan"
-],
-"model:case_fan:140-a14x25r-g2-nf-pp-pull-push-pwm-sx2-140mm-2-brown":[
-"Noctua NF-A14X25R G2 SX2-PP 140mm PWM Brown (FNT1-FN1-0116)",
+"Noctua NF-A14X25R G2 Chromax.black 140mm PWM x2 Black",
 "case_fan"
 ],
 "model:case_fan:140-aorus-fan-retail-single-140mm-1-rgb":[
@@ -16456,7 +16404,7 @@
 "case_fan"
 ],
 "model:case_fan:140-lighting-ll140-node-pro-140mm-rgb-black":[
-"Corsair LL140 RGB 140mm PWM Lighting Node PRO",
+"Corsair LL140 Lighting Node 140mm PWM ARGB x2 Black",
 "case_fan"
 ],
 "model:case_fan:140mm-1500-a15-bk-black-ch-chromax-fan-nf-pwm-rpm-s-swap-140mm-blackredbluewhitegreenyellow":[
@@ -16464,7 +16412,7 @@
 "case_fan"
 ],
 "model:case_fan:140mm-apeed-high-light-pack-pwm-triple-white-wings-140mm-3-rgb-white":[
-"be quiet! Light Wings High-Apeed 140mm PWM ARGB White",
+"be quiet! Light Wings High-Speed 140mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:140mm-argb-fan-pwm-tq-tranquil-140mm-rgb-black":[
@@ -16480,7 +16428,7 @@
 "case_fan"
 ],
 "model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black":[
-"be quiet! Light Wings LX 140mm PWM ARGB Black (BL126)",
+"be quiet! Light Wings LX 140mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:140mm-high-light-pwm-speed-wings-140mm-rgb-black":[
@@ -16488,7 +16436,7 @@
 "case_fan"
 ],
 "model:case_fan:140mm-light-lx-pack-pwm-triple-wings-140mm-3-rgb-black":[
-"be quiet! Light Wings LX 140mm PWM ARGB Black (BL127)",
+"be quiet! Light Wings LX 140mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-black":[
@@ -16592,11 +16540,11 @@
 "case_fan"
 ],
 "model:case_fan:2-fan-icue-pwm-ql140-single-140mm-2-rgb-black":[
-"Corsair QL140 140mm PWM ARGB Black (CO-9050100-WW)",
+"Corsair QL140 140mm PWM ARGB x2 Black",
 "case_fan"
 ],
 "model:case_fan:2-fan-masterfan-sf240r-120mm-2-rgb-black":[
-"Cooler Master Masterfan SF240R 120mm PWM ARGB Black",
+"Cooler Master Masterfan SF240R 120mm PWM ARGB x2 Black",
 "case_fan"
 ],
 "model:case_fan:2-shadow-wings-140mm-white":[
@@ -16608,7 +16556,7 @@
 "case_fan"
 ],
 "model:case_fan:2000-a14-fan-ip67-ippc-nf-140mm-black":[
-"Noctua NF A14 IPPC IP67 140mm",
+"Noctua NF-A14IPPC-2000 IP67 140mm Black",
 "case_fan"
 ],
 "model:case_fan:2000-a14ippc-nf-140mm-blackbrown":[
@@ -16648,7 +16596,7 @@
 "case_fan"
 ],
 "model:case_fan:2xfans-a14x25r-g2-nf-pp-pwm-sx2-140mm-2":[
-"Noctua NF-A14X25R G2 SX2-PP 140mm PWM Brown (NF-A14X25RG2PWMSX2-PP)",
+"Noctua NF-A14X25R G2 SX2-PP 140mm PWM x2 Brown",
 "case_fan"
 ],
 "model:case_fan:3-3-hs-pure-pwm-wings-120mm-3-black":[
@@ -16668,19 +16616,19 @@
 "case_fan"
 ],
 "model:case_fan:3-3-pure-pwm-reverse-wings-120mm-3-white":[
-"be quiet! Pure Wings Reverse 120mm PWM White",
+"be quiet! Pure Wings Reverse 120mm PWM x3 White",
 "case_fan"
 ],
 "model:case_fan:3-3-pure-pwm-wings-120mm-3-black":[
-"be quiet! Pure Wings 120mm PWM Black",
+"be quiet! Pure Wings 120mm PWM x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-3-pure-pwm-wings-140mm-3-black":[
-"be quiet! Pure Wings 140mm PWM Black",
+"be quiet! Pure Wings 140mm PWM x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-3p-bk-megacool-pf121-sf-120mm-3-black":[
-"Super Flower Megacool SF-PF121-BK 3P 120mm Black",
+"Super Flower Megacool SF-PF121-BK 3P 120mm x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-3x120mm-ar120-digital-led-pack-pwm-rgb-support-120mm-3-rgb":[
@@ -16732,7 +16680,7 @@
 "case_fan"
 ],
 "model:case_fan:3-al120v2-cooler-fan-uni-120mm-3-rgb-white":[
-"Lian Li Cooler AL120V2-3W UNI 120mm ARGB White",
+"Lian Li Cooler AL120V2-3W UNI 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-bl065-pwm-silent-wings-140mm-black":[
@@ -16752,19 +16700,19 @@
 "case_fan"
 ],
 "model:case_fan:3-blade-fan-flex-reverse-sl-uni-120mm-3-rgb-black":[
-"Lian Li UNI SL Flex 120mm ARGB x3 Black (12RSL1F3B)",
+"Lian Li UNI SL Flex Reverse 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-blade-fan-flex-reverse-sl-uni-120mm-3-rgb-white":[
-"Lian Li UNI SL Flex 120mm ARGB x3 White (12RSL1F3W)",
+"Lian Li UNI SL Flex Reverse 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-blade-fan-flex-reverse-tl-uni-120mm-3-rgb-black":[
-"Lian Li UNI TL Flex 120mm ARGB Black (12RTL1F3B)",
+"Lian Li UNI TL Flex Reverse 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-blade-fan-flex-reverse-tl-uni-120mm-3-rgb-white":[
-"Lian Li UNI TL Flex 120mm ARGB White (12RTL1F3W)",
+"Lian Li UNI TL Flex Reverse 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-cl-fan-fans-reverse-uni-wireless-x3-120mm-3-rgb-white":[
@@ -16772,15 +16720,15 @@
 "case_fan"
 ],
 "model:case_fan:3-cl-fan-flex-reverse-uni-120mm-3-rgb-black":[
-"Lian Li UNI CL Flex 120mm ARGB x3 Black (12RCL1F3B)",
+"Lian Li UNI CL Flex Reverse 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-cl-fan-flex-reverse-uni-120mm-3-rgb-white":[
-"Lian Li 120mm UNI CL FLEX Reverse 3",
+"Lian Li UNI CL Flex Reverse 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-cl-fan-flex-uni-120mm-3-rgb-black":[
-"Lian Li UNI CL Flex 120mm ARGB x3 Black (12CL1F3B)",
+"Lian Li UNI CL Flex 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-cl-fan-flex-uni-120mm-3-rgb-white":[
@@ -16796,11 +16744,11 @@
 "case_fan"
 ],
 "model:case_fan:3-cooler-fan-p28-p28120-uni-120mm-3-white":[
-"Lian Li Cooler 120mm P28 3W UNI White 3",
+"Lian Li Cooler P28-3W P28120-3W 120mm x3 White",
 "case_fan"
 ],
 "model:case_fan:3-d12tf-duo-f120-fans-rf-triple-w1-120mm-3-rgb-white":[
-"NZXT F120 RGB DUO Triple Pack White 3",
+"NZXT F120 DUO RF-D12TF-W1 120mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-eurux-gr120-reverse-rog-120mm-3-rgb-black":[
@@ -16828,43 +16776,43 @@
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-inf-lcd-sl-uni-120mm-3-rgb-black":[
-"Lian Li UNI SL-INF LCD 120mm Black (12SLIND1F3B)",
+"Lian Li UNI SL-INF LCD 120mm x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-inf-lcd-sl-uni-120mm-3-rgb-white":[
-"Lian Li UNI SL-INF LCD 120mm White (12SLIND1F3W)",
+"Lian Li UNI SL-INF LCD 120mm x3 White",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-inf-sl-uni-120mm-3-rgb-black":[
-"Lian Li 120mm UNI SL INF FLEX 3 Pack (12SLIN1F3B)",
+"Lian Li UNI SL-INF Flex 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-inf-sl-uni-120mm-3-rgb-white":[
-"Lian Li 120mm UNI SL INF FLEX 3 Pack (12SLIN1F3W)",
+"Lian Li UNI SL-INF Flex 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-lcd-tl-uni-120mm-3-rgb-black":[
-"Lian Li UNI TL LCD 120mm Black (12TLLCD1F3B)",
+"Lian Li UNI TL LCD 120mm x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-lcd-tl-uni-120mm-3-rgb-white":[
-"Lian Li UNI TL LCD 120mm White (12TLLCD1F3W)",
+"Lian Li UNI TL LCD 120mm x3 White",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-sl-uni-120mm-3-rgb-black":[
-"Lian Li UNI SL Flex 120mm ARGB x3 Black (12SL1F3B)",
+"Lian Li UNI SL Flex 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-sl-uni-120mm-3-rgb-white":[
-"Lian Li UNI SL Flex 120mm ARGB x3 White (12SL1F3W)",
+"Lian Li UNI SL Flex 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-tl-uni-120mm-3-rgb-black":[
-"Lian Li 120mm UNI TL FLEX 3 Pack (12TL1F3B)",
+"Lian Li UNI TL Flex 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-fan-flex-tl-uni-120mm-3-rgb-white":[
-"Lian Li 120mm UNI TL FLEX 3 Pack (12TL1F3W)",
+"Lian Li UNI TL Flex 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:3-fan-icue-pwm-ql120-single-120mm-3-rgb-black":[
@@ -16872,7 +16820,7 @@
 "case_fan"
 ],
 "model:case_fan:3-fan-masterfan-sf360r-120mm-3-rgb-black":[
-"Cooler Master Masterfan SF360R 120mm ARGB Black",
+"CoolerMaster MasterFan SF360R ARGB 3",
 "case_fan"
 ],
 "model:case_fan:3-fan-molex-optional-or-pin-120mm-white":[
@@ -16912,19 +16860,19 @@
 "case_fan"
 ],
 "model:case_fan:3-light-pwm-wings-120mm-3-rgb-black":[
-"be quiet! Light Wings 120mm PWM 3 Pack",
+"be quiet! Light Wings 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-light-pwm-wings-120mm-3-rgb-white":[
-"be quiet! Light Wings 120mm PWM ARGB White (BL100)",
+"be quiet! Light Wings 120mm PWM ARGB x3 White (BL100)",
 "case_fan"
 ],
 "model:case_fan:3-light-pwm-wings-120mm-3-rgb-white-2":[
-"be quiet! Light Wings 120mm PWM ARGB White (BL101)",
+"be quiet! Light Wings 120mm PWM ARGB x3 White (BL101)",
 "case_fan"
 ],
 "model:case_fan:3-light-pwm-wings-140mm-3-rgb-black":[
-"be quiet! Light Wings 140mm PWM High Speed 3 Pack",
+"be quiet! Light Wings High-Speed 140mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:3-light-pwm-wings-140mm-rgb-black":[
@@ -17028,7 +16976,7 @@
 "case_fan"
 ],
 "model:case_fan:3xfans-lcd-sl-uni-wireless-120mm-3-rgb-white":[
-"Lian Li UNI SL Wireless 120mm PWM LCD x3 White (12SLLCD1W3W)",
+"Lian Li UNI SL Wireless 120mm PWM LCD x3 White",
 "case_fan"
 ],
 "model:case_fan:3xfans-pwm-r-reverse-rs120-120mm-3-rgb-black":[
@@ -17096,7 +17044,7 @@
 "case_fan"
 ],
 "model:case_fan:80-fan-sickleflow-80mm-black":[
-"CoolerMaster SickleFlow 80",
+"Cooler Master Sickleflow 80mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:800-fan-nf-s12a-uln-120mm-whitebrown":[
@@ -17120,7 +17068,7 @@
 "case_fan"
 ],
 "model:case_fan:9050099-co-icue-ql140-ww-140mm-1-rgb-black":[
-"Corsair QL140 140mm PWM ARGB Black (CO-9050099-WW)",
+"Corsair QL140 140mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:9050100-co-ww-140mm-2-rgb-white":[
@@ -17196,7 +17144,7 @@
 "case_fan"
 ],
 "model:case_fan:9051061-black-co-expansion-frame-icue-ii-link-pwm-rgb-rx360-unified-ww-120mm-3-rgb-black":[
-"Corsair RX360 II Unified 120mm PWM ARGB Black (CO-9051061-WW)",
+"Corsair RX360 II Unified 120mm PWM ARGB x3 Black (CO-9051061-WW)",
 "case_fan"
 ],
 "model:case_fan:9051075-co-ww-120mm-1-black":[
@@ -17320,7 +17268,7 @@
 "case_fan"
 ],
 "model:case_fan:a12x25-black-chromax-fan-g2-nf-pwm-120mm-black":[
-"Noctua NF-A12X25 G2 Chromax.black 120mm PWM Black (NF-A12X25G2PWMCH.BK)",
+"Noctua NF-A12X25 G2 Chromax.black 120mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:a12x25-chromax-fan-nf-pwm-swap-120mm-black":[
@@ -17328,11 +17276,11 @@
 "case_fan"
 ],
 "model:case_fan:a12x25-fan-g2-ls-nf-pwm-120mm":[
-"Noctua NF-A12X25 G2 120mm PWM",
+"Noctua NF-A12X25 G2 120mm PWM Brown (NF-A12X25G2LS-PWM)",
 "case_fan"
 ],
 "model:case_fan:a12x25-fan-g2-nf-pp-pwm-sx2-120mm":[
-"Noctua NF-A12X25 G2 SX2-PP 120mm PWM Brown",
+"Noctua NF-A12X25 G2 120mm PWM x2 Brown",
 "case_fan"
 ],
 "model:case_fan:a12x25-fan-g2-nf-pwm-120mm":[
@@ -17348,15 +17296,15 @@
 "case_fan"
 ],
 "model:case_fan:a14x25-fan-g2-nf-pwm-140mm":[
-"Noctua NF A14X25 G2 PWM 140mm",
+"Noctua NF-A14X25G2PWM 140mm PWM",
 "case_fan"
 ],
 "model:case_fan:a14x25r-black-chromax-g2-nf-pwm-140mm-1-black":[
-"Noctua NF-A14X25R G2 Chromax.black 140mm PWM Black (FNT1-FN1-0128)",
+"Noctua NF-A14X25R G2 Chromax.black 140mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:a14x25r-fan-g2-nf-pwm-140mm":[
-"Noctua NF-A14X25R G2 140mm PWM Brown (NF-A14X25RG2PWM)",
+"Noctua NF-A14X25R G2 140mm PWM Brown",
 "case_fan"
 ],
 "model:case_fan:a15-black-chromax-hs-nf-pwm-swap-140mm-black":[
@@ -17432,7 +17380,7 @@
 "case_fan"
 ],
 "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black":[
-"be quiet! Light Wings LX BL120 120mm PWM",
+"be quiet! Light Wings LX 120mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:black-chromax-nf-pwm-s12a-swap-120mm-black":[
@@ -17456,7 +17404,7 @@
 "case_fan"
 ],
 "model:case_fan:c120r-fans-reverse-x3-120mm-3-rgb-black":[
-"Antec C120R ARGB x3 Reverse",
+"Antec C120R 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:c120r-fans-reverse-x3-120mm-3-rgb-white":[
@@ -17468,7 +17416,7 @@
 "case_fan"
 ],
 "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-black":[
-"Lian Li UNI CL Wireless 120mm ARGB x3 Black (12CL1W3B)",
+"Lian Li UNI CL Wireless 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:cl-fan-fans-uni-wireless-x3-120mm-3-rgb-white":[
@@ -17524,11 +17472,11 @@
 "case_fan"
 ],
 "model:case_fan:dual-fans-pwm-rs140-140mm-rgb-black":[
-"Corsair RS140 140mm PWM ARGB Black (CO-9050183-WW)",
+"Corsair RS140 140mm PWM ARGB x2 Black",
 "case_fan"
 ],
 "model:case_fan:dual-fans-pwm-rs140-140mm-rgb-white":[
-"Corsair RS140 140mm PWM ARGB White (CO-9050187-WW)",
+"Corsair RS140 140mm PWM ARGB x2 White",
 "case_fan"
 ],
 "model:case_fan:dual-led-light-ll120-loop-pwm-120mm-rgb-white":[
@@ -17540,7 +17488,7 @@
 "case_fan"
 ],
 "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2":[
-"Corsair ML140 Elite Premium 140mm PWM ARGB White",
+"Corsair ML140 Elite Premium 140mm PWM ARGB x2 White",
 "case_fan"
 ],
 "model:case_fan:elite-icue-performance-pwm-sp140-140mm-rgb-black":[
@@ -17632,7 +17580,7 @@
 "case_fan"
 ],
 "model:case_fan:fan-h14-140mm-black":[
-"HAVN H14 140mm Black (PGW-AC-HVN-018)",
+"HAVN H14 140mm Black",
 "case_fan"
 ],
 "model:case_fan:fan-h14-140mm-white":[
@@ -17640,7 +17588,7 @@
 "case_fan"
 ],
 "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-black":[
-"Corsair LX120-R 120mm PWM RGB Black (CO-9051049-WW)",
+"Corsair LX120-R 120mm PWM RGB Black",
 "case_fan"
 ],
 "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-white":[
@@ -17696,11 +17644,11 @@
 "case_fan"
 ],
 "model:case_fan:fan-pwm-rs140-140mm-rgb-black":[
-"Corsair RS140 140mm PWM ARGB Black (CO-9050182-WW)",
+"Corsair RS140 140mm PWM ARGB Black",
 "case_fan"
 ],
 "model:case_fan:fan-pwm-rs140-140mm-rgb-white":[
-"Corsair RS140 140mm PWM ARGB White (CO-9050186-WW)",
+"Corsair RS140 140mm PWM ARGB White",
 "case_fan"
 ],
 "model:case_fan:fan-single-sl120-uni-v2-120mm-1-rgb-white":[
@@ -17720,7 +17668,7 @@
 "case_fan"
 ],
 "model:case_fan:fans-h14-triple-x3-140mm-3-black":[
-"HAVN H14 140mm Black (PGW-AC-HVN-025)",
+"HAVN H14 140mm x3 Black",
 "case_fan"
 ],
 "model:case_fan:fans-h14-triple-x3-140mm-3-white":[
@@ -17740,7 +17688,7 @@
 "case_fan"
 ],
 "model:case_fan:fans-reverse-sl-uni-wireless-x3-120mm-3-rgb-white":[
-"Lian Li UNI SL Wireless 120mm PWM x3 White",
+"Lian Li UNI SL Wireless Reverse 120mm PWM x3 White",
 "case_fan"
 ],
 "model:case_fan:fh7r-pwm-120mm-rgb-black":[
@@ -17748,23 +17696,23 @@
 "case_fan"
 ],
 "model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-black":[
-"Corsair RX360 II Unified 120mm PWM ARGB Black (CO-9051059-WW)",
+"Corsair RX360 II Unified 120mm PWM ARGB x3 Black (CO-9051059-WW)",
 "case_fan"
 ],
 "model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white":[
-"Corsair RX360 II Unified 120mm PWM ARGB White (CO-9051060-WW)",
+"Corsair RX360 II Unified 120mm PWM ARGB x3 White (CO-9051060-WW)",
 "case_fan"
 ],
 "model:case_fan:frame-icue-ii-link-pwm-rx360-unified-120mm-3-rgb-white-2":[
-"Corsair RX360 II Unified 120mm PWM ARGB White (CO-9051062-WW)",
+"Corsair RX360 II Unified 120mm PWM ARGB x3 White (CO-9051062-WW)",
 "case_fan"
 ],
 "model:case_fan:frame-ii-pwm-rs360-unified-120mm-3-rgb-black":[
-"Corsair RS360 II 120mm PWM ARGB Black",
+"Corsair RS360 II 120mm PWM ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:frame-ii-pwm-rs360-unified-120mm-3-rgb-white":[
-"Corsair RS360 II 120mm PWM ARGB White",
+"Corsair RS360 II 120mm PWM ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:frame-lx360-r-unified-120mm-3-rgb-black":[
@@ -17776,11 +17724,11 @@
 "case_fan"
 ],
 "model:case_fan:frame-lx360-unified-120mm-3-rgb-black":[
-"Corsair LX360 120mm ARGB Black",
+"Corsair LX360 120mm ARGB x3 Black",
 "case_fan"
 ],
 "model:case_fan:frame-lx360-unified-120mm-3-rgb-white":[
-"Corsair LX360 120mm ARGB White",
+"Corsair LX360 120mm ARGB x3 White",
 "case_fan"
 ],
 "model:case_fan:gaming-reverse-tr120-tuf-120mm-rgb-black":[
@@ -17888,7 +17836,7 @@
 "case_fan"
 ],
 "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black-2":[
-"Corsair ML140 PRO Lighting 140mm PWM RGB Black",
+"Corsair ML140 PRO Lighting 140mm PWM RGB x2 Black",
 "case_fan"
 ],
 "model:case_fan:ln-p12-pro-120mm-black":[
@@ -18056,7 +18004,7 @@
 "cooler_air"
 ],
 "model:cooler_air:0761345400862-digital-f620-pro-white":[
-"Antec F620 Digital PRO White (0761345400862)",
+"Antec F620 Digital PRO White",
 "cooler_air"
 ],
 "model:cooler_air:1-ak700-ak700-bknnmn-digital-gjd-nyx-r-black":[
@@ -18143,10 +18091,6 @@
 "Thermalright Assassin Spirit 120 EVO White 120mm ARGB",
 "cooler_air"
 ],
-"model:cooler_air:120-140-nh-ram-u12a-158mm-120mm-brown":[
-"Noctua NH-U12A RAM Brown",
-"cooler_air"
-],
 "model:cooler_air:120-argb-assassin-max-peerless-vision-white-164mm-120mm-white":[
 "Thermalright Peerless Assassin 120 Vision MAX ARGB White",
 "cooler_air"
@@ -18171,14 +18115,6 @@
 "Thermalright Peerless Assassin 120 SE V3 Black",
 "cooler_air"
 ],
-"model:cooler_air:120-black-chromax-nh-ram-u12s-158mm-120mm-black":[
-"Noctua NH-U12S Chromax.black RAM Black",
-"cooler_air"
-],
-"model:cooler_air:120-black-chromax-nh-u12a-158mm-120mm-black":[
-"Noctua NH-U12A Chromax.black (FNT1-CL1-0053-02)",
-"cooler_air"
-],
 "model:cooler_air:120-black-digital-knight-royal-162mm-120mm-black":[
 "Thermalright Royal Knight 120 Digital Black ARGB",
 "cooler_air"
@@ -18201,10 +18137,6 @@
 ],
 "model:cooler_air:120-knight-royal-white-156mm-120mm-white":[
 "Thermalright Royal Knight 120 White 2",
-"cooler_air"
-],
-"model:cooler_air:120-nh-ram-redux-u12s-158mm-120mm-brown":[
-"Noctua NH-U12S Redux RAM Brown",
 "cooler_air"
 ],
 "model:cooler_air:120-phantom-se-spirit-tdp-120mm":[
@@ -18241,10 +18173,6 @@
 ],
 "model:cooler_air:140-black-phantom-spirit-157mm-120mm-black":[
 "Thermalright Phantom Spirit 140 Black",
-"cooler_air"
-],
-"model:cooler_air:140-d15-nh-170mm-140mm-brown":[
-"Noctua NH-D15 Brown (FNT1-CL1-0010-02)",
 "cooler_air"
 ],
 "model:cooler_air:140-phantom-spirit-157mm-120mm-blacksilver":[
@@ -18517,14 +18445,6 @@
 ],
 "model:cooler_air:36-freezer-s-black":[
 "ARCTIC Freezer 36-S Black",
-"cooler_air"
-],
-"model:cooler_air:360-argb-matrix-omni-black":[
-"Antec Omni Matrix 360 ARGB Black",
-"cooler_air"
-],
-"model:cooler_air:360-matrix-omni-white":[
-"Antec Omni Matrix 360 ARGB White",
 "cooler_air"
 ],
 "model:cooler_air:3647-dx-nh-u12s-160mm-120mm":[
@@ -18852,7 +18772,7 @@
 "cooler_air"
 ],
 "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black":[
-"Noctua NH-D15 Chromax.black NH-D15CH-BK Black",
+"Noctua NH-D15 Chromax.black",
 "cooler_air"
 ],
 "model:cooler_air:bk-black-cl-cooler-cpu-etian-ff135-ff135-pure-135mm-120mm-black":[
@@ -18903,20 +18823,12 @@
 "Jonsbo CC90 Black",
 "cooler_air"
 ],
-"model:cooler_air:black-ch-chromax-cooler-cpu-d15-d15-nh-nh-black":[
-"Noctua NH-D15 Chromax.black NH-CH-D15 Black",
-"cooler_air"
-],
 "model:cooler_air:black-chromax-cooler-cpu-d15-g2-nh-165mm-140mm-black":[
 "Noctua NH-D15 G2 Chromax.black",
 "cooler_air"
 ],
 "model:cooler_air:black-chromax-cooler-cpu-nh-u12s-160mm-120mm-black":[
 "Noctua NH-U12S Chromax.black",
-"cooler_air"
-],
-"model:cooler_air:black-chromax-d15-nh-170mm-140mm-black":[
-"Noctua NH-D15 Chromax.black",
 "cooler_air"
 ],
 "model:cooler_air:black-chromax-d15s-nh-160mm-140mm-black":[
@@ -18928,7 +18840,7 @@
 "cooler_air"
 ],
 "model:cooler_air:black-chromax-nh-u12a-160mm-120mm-black":[
-"Noctua NH-U12A Chromax.black (NH-U12ACH.BK)",
+"Noctua NH-U12A Chromax.black",
 "cooler_air"
 ],
 "model:cooler_air:blizzard-coolermaster-t2-140mm-92mm":[
@@ -19020,7 +18932,7 @@
 "cooler_air"
 ],
 "model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm":[
-"Noctua NH-U12S Redux Gray",
+"Noctua NH-U12S Redux Brown",
 "cooler_air"
 ],
 "model:cooler_air:cooler-cpu-nh-u12a-160mm-120mm":[
@@ -19065,30 +18977,6 @@
 ],
 "model:cooler_air:dig-p50i-150mm-120mm":[
 "Coolleo P50I DIG ARGB",
-"cooler_air"
-],
-"model:cooler_air:digital-f620-pro-155mm-120mm":[
-"Antec F620 Digital PRO",
-"cooler_air"
-],
-"model:cooler_air:digital-f620-pro-155mm-120mm-white":[
-"Antec F620 Digital PRO White (F620DIGITALPRO-W)",
-"cooler_air"
-],
-"model:cooler_air:f400-155mm-120mm":[
-"Antec F400 ARGB",
-"cooler_air"
-],
-"model:cooler_air:f400-155mm-120mm-white":[
-"Antec F400 ARGB White",
-"cooler_air"
-],
-"model:cooler_air:f600-150mm-120mm":[
-"Antec F600 ARGB",
-"cooler_air"
-],
-"model:cooler_air:f600-150mm-120mm-white":[
-"Antec F600 ARGB White",
 "cooler_air"
 ],
 "model:cooler_air:g200p-masterair-40mm-92mm-black":[
@@ -19359,16 +19247,12 @@
 "Intel Core i9 14900KS Tray",
 "cpu"
 ],
-"model:cpu:2100":[
-"Intel Core i3 2100",
-"cpu"
-],
-"model:cpu:2130":[
-"Intel Core i3 2130",
+"model:cpu:2100-tray":[
+"Intel Core i3 2100 Tray",
 "cpu"
 ],
 "model:cpu:2130-tray":[
-"Intel Core i3 2130 Tray",
+"Intel Core i3 2130 Tray (Used)",
 "cpu"
 ],
 "model:cpu:225":[
@@ -19391,28 +19275,16 @@
 "Intel Core Ultra 5 235 Tray",
 "cpu"
 ],
-"model:cpu:2400s":[
-"Intel Core i5 2400S",
-"cpu"
-],
 "model:cpu:2400s-tray":[
-"Intel Core i5 2400S Tray",
+"Intel Core i5 2400S Tray (Used)",
 "cpu"
 ],
 "model:cpu:245-tray":[
 "Intel Core Ultra 5 245 Tray",
 "cpu"
 ],
-"model:cpu:245k":[
-"Intel Core Ultra 5 245K",
-"cpu"
-],
 "model:cpu:245k-tray":[
 "Intel Core Ultra 5 245K Tray",
-"cpu"
-],
-"model:cpu:245kf":[
-"Intel Core Ultra 5 245KF",
 "cpu"
 ],
 "model:cpu:245kf-tray":[
@@ -19453,14 +19325,6 @@
 ],
 "model:cpu:265f-tray":[
 "Intel Core Ultra 7 265F Tray",
-"cpu"
-],
-"model:cpu:265k-tray":[
-"Intel Core Ultra 7 265K Tray (AT8076806412)",
-"cpu"
-],
-"model:cpu:265kf":[
-"Intel Core Ultra 7 265KF",
 "cpu"
 ],
 "model:cpu:265kf-tray":[
@@ -19515,12 +19379,8 @@
 "Intel Xeon W7 3465X Tray",
 "cpu"
 ],
-"model:cpu:3470":[
-"Intel Core i5 3470",
-"cpu"
-],
 "model:cpu:3470-tray":[
-"Intel Core i5 3470 Tray",
+"Intel Core i5 3470 Tray (Used)",
 "cpu"
 ],
 "model:cpu:3475x-tray":[
@@ -19564,7 +19424,7 @@
 "cpu"
 ],
 "model:cpu:4590-tray":[
-"Intel Core i5 4590 Tray",
+"Intel Core i5 4590 Tray (Used)",
 "cpu"
 ],
 "model:cpu:5215":[
@@ -19663,10 +19523,6 @@
 "AMD EPYC 7402P",
 "cpu"
 ],
-"model:cpu:7500":[
-"Intel Core i5 7500",
-"cpu"
-],
 "model:cpu:7500-tray":[
 "Intel Core i5 7500 Tray",
 "cpu"
@@ -19684,7 +19540,7 @@
 "cpu"
 ],
 "model:cpu:7600-tray":[
-"Intel Core i5 7600 Tray",
+"Intel Core i5 7600 Tray (Used)",
 "cpu"
 ],
 "model:cpu:7600x":[
@@ -19983,12 +19839,8 @@
 "AMD EPYC 9755 Tray",
 "cpu"
 ],
-"model:cpu:g2030":[
-"Intel Pentium G2030",
-"cpu"
-],
 "model:cpu:g2030-tray":[
-"Intel Pentium G2030 Tray",
+"Intel Pentium G2030 Tray (Used)",
 "cpu"
 ],
 "model:cpu:intelgraphics":[
@@ -20356,15 +20208,11 @@
 "gpu"
 ],
 "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb":[
-"MSI Ventus 2X GeForce RTX 5060 Ti 16GB (4711377334471)",
-"gpu"
-],
-"model:gpu:16g-2x-5060-oc-rtx-ti-ventus-16gb":[
-"MSI Ventus 2X GeForce RTX 5060 Ti 16GB (V535-005R)",
+"MSI Ventus 2X GeForce RTX 5060 Ti 16GB",
 "gpu"
 ],
 "model:gpu:16g-3x-5070-oc-rtx-ti-ventus-16gb":[
-"MSI Ventus 3X GeForce RTX 5070 Ti 16GB (4711377301589)",
+"MSI Ventus 3X GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb":[
@@ -20377,10 +20225,6 @@
 ],
 "model:gpu:16g-3x-5080-oc-rtx-shadow-16gb":[
 "MSI Shadow GeForce RTX 5080 16GB",
-"gpu"
-],
-"model:gpu:16g-5060-eagle-geforce-gv-max-n506teaglemax-oc-rtx-ti-16gb":[
-"Gigabyte Eagle GeForce RTX 5060 Ti 16GB (N506TEAGLEMAXOC16GD)",
 "gpu"
 ],
 "model:gpu:16g-5060-eagle-geforce-max-oc-rtx-ti-16gb":[
@@ -20612,7 +20456,7 @@
 "gpu"
 ],
 "model:gpu:2000-ada-card-gddr6-graphic-rtx-16gb":[
-"NVIDIA GeForce RTX 2000 ADA 16GB",
+"NVIDIA RTX 2000 ADA 16GB",
 "gpu"
 ],
 "model:gpu:2000-blackwell-pro-rtx-16gb":[
@@ -20620,7 +20464,7 @@
 "gpu"
 ],
 "model:gpu:20g-a4500-gddr6-rtx-20gb":[
-"PNY GeForce RTX A4500 20GB PCIE OEM",
+"PNY RTX A4500 20GB PCIE OEM",
 "gpu"
 ],
 "model:gpu:2270-512m-amd-ex1-firepro-pci":[
@@ -20807,10 +20651,6 @@
 "MSI Suprim GeForce RTX 5090 32GB",
 "gpu"
 ],
-"model:gpu:32g-ai-b-gddr6-pro-r9700-radeon-32gb":[
-"PowerColor Radeon AI PRO R9700 32GB",
-"gpu"
-],
 "model:gpu:32gb-32gd-ai-ai-gddr6-gv-pro-r9700-r9700ai-radeon-top-top-32gb":[
 "Gigabyte Radeon AI PRO R9700 32GB",
 "gpu"
@@ -20836,7 +20676,7 @@
 "gpu"
 ],
 "model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb":[
-"NVIDIA RTX PRO 5580 Ada 48GB BULK",
+"NVIDIA RTX 5880 ADA 48GB BULK",
 "gpu"
 ],
 "model:gpu:3x-5060-8g-oc-rtx-ti-ventus-8gb":[
@@ -20845,10 +20685,6 @@
 ],
 "model:gpu:3x-5070-gddr7-oc-rtx-ti-ventus-16gb":[
 "MSI Ventus 3X GeForce RTX 5070 Ti 16GB",
-"gpu"
-],
-"model:gpu:3x-5070-geforce-oc-rtx-ti-ventus-16gb":[
-"MSI Ventus 3X GeForce RTX 5070 Ti 16GB (V531-092R)",
 "gpu"
 ],
 "model:gpu:3x-5080-gddr7-oc-rtx-ventus-16gb":[
@@ -20888,7 +20724,7 @@
 "gpu"
 ],
 "model:gpu:5000-ada-card-graphics-rtx-32gb":[
-"NVIDIA GeForce RTX 5000 ADA 32GB",
+"NVIDIA RTX 5000 ADA 32GB",
 "gpu"
 ],
 "model:gpu:5000-blackwell-pro-rtx-48gb":[
@@ -21388,11 +21224,11 @@
 "gpu"
 ],
 "model:gpu:a2000-gddr6-rtx-6gb":[
-"PNY GeForce RTX A2000 6GB",
+"PNY RTX A2000 6GB",
 "gpu"
 ],
 "model:gpu:a400-gddr6-rtx-4gb":[
-"NVIDIA GeForce RTX A400 4GB",
+"NVIDIA RTX A400 4GB",
 "gpu"
 ],
 "model:gpu:a400-pny-rtx-4gb":[
@@ -21400,11 +21236,11 @@
 "gpu"
 ],
 "model:gpu:a6000-gddr6-rtx-48gb":[
-"Leadtek GeForce RTX A6000 48GB",
+"Leadtek RTX A6000 48GB",
 "gpu"
 ],
 "model:gpu:ai-gddr6-pro-r9700-radeon-32gb":[
-"PowerColor Radeon R9 700 32GB",
+"PowerColor Radeon AI PRO R9700 32GB",
 "gpu"
 ],
 "model:gpu:ai-pro-r9700-radeon-32gb":[
@@ -21488,7 +21324,7 @@
 "gpu"
 ],
 "model:gpu:sb-vcnrtx2000ada-16gb":[
-"PNY RTX 2000 Ada 16GB ECC",
+"PNY RTX 2000 ADA 16GB ECC",
 "gpu"
 ],
 "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white":[
@@ -21692,7 +21528,7 @@
 "memory"
 ],
 "model:memory:0-2x16gb-3-6400-cl32-vengeance-xmp-32gb-x2-6400mhz-cl32-rgb-black-dimm":[
-"Corsair Vengeance RGB 16X2 DDR5 32GB (2x16GB) 6400MHz CL32",
+"Corsair Vengeance 16X2 DDR5 32GB (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:0-2x16gb-3-6400-cl36-vengeance-xmp-32gb-x2-6400mhz-cl36-rgb-black":[
@@ -21936,7 +21772,7 @@
 "memory"
 ],
 "model:memory:1-16gb-16gb-5600-cl40-cmk16gx5m1d5600z40-ddr5-vengeance-16gb-5600mhz-cl40-grey-dimm":[
-"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40 (CMK16GX5M1D5600Z40)",
+"Corsair Vengeance 16GB DDR5 (1x16GB) 5600MHz CL40",
 "memory"
 ],
 "model:memory:1-16gb-16gb-6000-cl38-cmk16gx5m1d6000z38-ddr5-vengeance-16gb-6000mhz-cl38-grey-dimm":[
@@ -21956,7 +21792,7 @@
 "memory"
 ],
 "model:memory:1024x16-3200-ad4s320016g22-dimm-sgn-so-16gb-3200mhz-black-sodimm":[
-"ADATA 16GB DDR4 (1x16GB) 3200MHz (AD4S320016G22-SGN)",
+"ADATA 16GB DDR4 (1x16GB) 3200MHz CL22 (AD4S320016G22-SGN)",
 "memory"
 ],
 "model:memory:16-kf432c16bb-16gb-x1-3200mhz-cl16-dimm":[
@@ -22112,7 +21948,7 @@
 "memory"
 ],
 "model:memory:16gb-5600mhz-ddr5-dimm-so-16gb-5600mhz-sodimm":[
-"ADATA 16GB DDR5 5600MHz",
+"ADATA 16GB DDR5 (1x16GB) 5600MHz (AD5S560016G-S)",
 "memory"
 ],
 "model:memory:16gb-5600mhz-ddr5-sodimm-16gb-x1-5600mhz-cl46-sodimm":[
@@ -22120,11 +21956,11 @@
 "memory"
 ],
 "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black":[
-"Corsair Vengeance RGB 5600MT DDR5 16GB (1x16GB) 5600MT/s CL40 (CMK16GX5M1D5600C40)",
+"Corsair Vengeance 5600MT DDR5 16GB (1x16GB) 5600MT/s CL40 (CMK16GX5M1D5600C40)",
 "memory"
 ],
 "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40w-ddr5-s-vengeance-16gb-5600mhz-cl40-white":[
-"Corsair Vengeance RGB 5600MT DDR5 16GB (1x16GB) 5600MT/s CL40 (CMK16GX5M1D5600C40W)",
+"Corsair Vengeance 5600MT DDR5 16GB (1x16GB) 5600MT/s CL40 (CMK16GX5M1D5600C40W)",
 "memory"
 ],
 "model:memory:16gb-6000mhz-amd-cl38-ddr5-expo-intel-nox-pack-rgb-single-support-xmp-16gb-6000mhz-cl38-rgb-black":[
@@ -22132,15 +21968,15 @@
 "memory"
 ],
 "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm":[
-"ADATA RGB 16GB DDR5 6000MHz (AX5U6000C3016G-SLABRBK)",
+"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
 "memory"
 ],
 "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm":[
-"ADATA RGB 16GB DDR5 6000MHz (AX5U6000C3016G-SLABRWH)",
+"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
 "memory"
 ],
 "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm":[
-"ADATA RGB 16GB DDR5 6000MHz (AX5U6000C4816G-SLABRWH)",
+"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL48",
 "memory"
 ],
 "model:memory:16gb-6000mhz-cl38-ddr5-delta-force-rgb-t-16gb-6000mhz-cl38-rgb-black":[
@@ -22152,7 +21988,7 @@
 "memory"
 ],
 "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm":[
-"ADATA RGB 16GB DDR5 6400MHz",
+"ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SLABRBK)",
 "memory"
 ],
 "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6400mhz-rgb-white-dimm":[
@@ -22232,7 +22068,7 @@
 "memory"
 ],
 "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-8400mhz-rgb-silver-dimm":[
-"ADATA RGB 48GB DDR5 8400MHz",
+"ADATA RGB 48GB DDR5 (2x24GB) 9200MHz CL42",
 "memory"
 ],
 "model:memory:2-32-kf564c32bweak2-32gb-cl32-rgb-black":[
@@ -22240,7 +22076,7 @@
 "memory"
 ],
 "model:memory:2-32-kf568c34bbek2-32gb-cl34-black":[
-"Kingston DDR5 32GB KF568C34BBEK2 32",
+"Kingston 32GB DDR5 (2x16GB) 6800MHz CL34",
 "memory"
 ],
 "model:memory:2-32-kf568c34bweak2-32gb-cl34-rgb-black":[
@@ -22256,7 +22092,7 @@
 "memory"
 ],
 "model:memory:2-60a300g-kd5agua80-32gb-cl30":[
-"KLEVV DDR5 32GB KD5AGUA80 60A300G",
+"Klevv 32GB DDR5 6000MHz CL30",
 "memory"
 ],
 "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black":[
@@ -22268,23 +22104,23 @@
 "memory"
 ],
 "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-rgb-grey":[
-"Corsair VENGEANCE RGB DDR5 32GB (CMH32GX5M2D6000Z38)",
+"Corsair Vengeance RGB 32GB DDR5 (2x16GB) 6000MHz CL38 (CMH32GX5M2D6000Z38)",
 "memory"
 ],
 "model:memory:2-cmh32gx5m2d6000z38w-vengeance-32gb-rgb-white":[
-"Corsair VENGEANCE RGB DDR5 32GB (CMH32GX5M2D6000Z38W)",
+"Corsair Vengeance RGB 32GB DDR5 (2x16GB) 6000MHz CL38 (CMH32GX5M2D6000Z38W)",
 "memory"
 ],
 "model:memory:2-cmk32gx5m2b6400z32-32gb-cl32-grey":[
-"Corsair DDR5 32GB",
+"Corsair 32GB DDR5 (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:2-cmk32gx5m2d5600z40-vengeance-32gb-x2-grey":[
-"Corsair VENGEANCE DDR5 32 GB (CMK32GX5M2D5600Z40)",
+"Corsair Vengeance 32GB DDR5 (2x16GB) 5600MHz CL40 (CMK32GX5M2D5600Z40)",
 "memory"
 ],
 "model:memory:2-cmk32gx5m2d5600z40w-vengeance-32gb-x2-white":[
-"Corsair VENGEANCE DDR5 32 GB (CMK32GX5M2D5600Z40W)",
+"Corsair Vengeance 32GB DDR5 (2x16GB) 5600MHz CL40 (CMK32GX5M2D5600Z40W)",
 "memory"
 ],
 "model:memory:2-cmk32gx5m2d6000z38-vengeance-32gb-grey":[
@@ -22304,7 +22140,7 @@
 "memory"
 ],
 "model:memory:2-cp2k16g64c32u5w-32gb-cl32-white":[
-"Crucial DDR5 32GB",
+"Crucial 32GB DDR5 (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:2-ntswd5p60dp-32gb-cl38-white":[
@@ -22428,7 +22264,7 @@
 "memory"
 ],
 "model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2":[
-"PATRIOT VIPER XTREME 5 DDR5 32GB PATRIOT",
+"Patriot Viper DDR5 32GB (2x16GB) 8200MHz CL38",
 "memory"
 ],
 "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey":[
@@ -22436,7 +22272,7 @@
 "memory"
 ],
 "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey":[
-"GeIL ARGB 32GB DDR5 (2x16GB) 5600MHz CL38",
+"GeIL ARGB 32GB DDR5 (2x16GB) 5600MHz CL38 (GAVSG532GB5600C38ADC)",
 "memory"
 ],
 "model:memory:2x16gb-5600mt-cl30-fit-s-v-32gb-x2-5600mhz-cl30-white":[
@@ -22811,12 +22647,12 @@
 "G.Skill Aegis DDR4 3000MT DDR4 16GB (2x8GB) 3000MT/s CL16",
 "memory"
 ],
-"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey":[
-"GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16 (GAOSG416GB3200C16BDC)",
+"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-grey-dimm":[
+"GeIL 16GB DDR4 (2x8GB) 3200MHz CL16",
 "memory"
 ],
-"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey-dimm":[
-"GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16 (GAOG416GB3200C16BDC)",
+"model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey":[
+"GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16 (GAOSG416GB3200C16BDC)",
 "memory"
 ],
 "model:memory:2x8gb-5200mt-cl40-s-vengeance-16gb-x2-5200mhz-cl40-rgb-grey-dimm":[
@@ -23008,7 +22844,7 @@
 "memory"
 ],
 "model:memory:3200-dimm-u-8gb-3200mhz-dimm":[
-"ADATA 8GB DDR4 3200MHz (AD4U32008G22-SGN)",
+"ADATA 8GB DDR4 (1x8GB) 3200MHz CL22 (AD4U32008G22-SGN)",
 "memory"
 ],
 "model:memory:3200-ecc-lrdimm-reg-128gb-x1-3200mhz":[
@@ -23096,11 +22932,11 @@
 "memory"
 ],
 "model:memory:32n2200-bulk-kd48gu880-standard-8gb-dimm":[
-"KLEVV Standard DDR4 8GB KD48GU880 32N2200 Bulk",
+"Klevv 8GB DDR4 3200MHz CL22",
 "memory"
 ],
 "model:memory:32n220a-kd4agu880-standard-16gb-x1-cl22-black-dimm":[
-"KLEVV Standard DDR4 16 GB KD4AGU880 32N220A",
+"Klevv 16GB DDR4 (1x16GB) 3200MHz CL22",
 "memory"
 ],
 "model:memory:32n220a-kd4bgua80-klevv-32gb":[
@@ -23156,7 +22992,7 @@
 "memory"
 ],
 "model:memory:4800mhz-8gb-ddr5-dimm-so-8gb-4800mhz-black-sodimm":[
-"ADATA 8GB DDR5 4800MHz",
+"ADATA 8GB DDR5 (1x8GB) 4800MHz",
 "memory"
 ],
 "model:memory:4x128gb-512gb-6000-cl38-ddr5-dimm-expo-oc-r-workstation-512gb-x4-6000mhz-cl38-dimm":[
@@ -23216,7 +23052,7 @@
 "memory"
 ],
 "model:memory:5600-cl40-vengeance-16gb-x1-5600mhz-cl40-rgb-black":[
-"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40 (CMH16GX5M1B5600C40)",
+"Corsair Vengeance RGB 16GB DDR5 (1x16GB) 5600MHz CL40",
 "memory"
 ],
 "model:memory:5600-cl46-dimm-so-16gb-5600mhz-cl46-dimm":[
@@ -23252,7 +23088,7 @@
 "memory"
 ],
 "model:memory:56g4600-kd5bgua80-standard-udimm-32gb-x1":[
-"KLEVV Standard DDR5 32 GB UDIMM KD5BGUA80 56G4600",
+"Klevv 32GB DDR5 (1x32GB) 5600MHz CL46",
 "memory"
 ],
 "model:memory:6000-amd-cl36-orion-v-16gb-x1-6000mhz-cl36-grey":[
@@ -23448,7 +23284,7 @@
 "memory"
 ],
 "model:memory:ad4s320032g22-dimm-sgn-so-32gb-3200mhz-sodimm":[
-"ADATA 32GB DDR4 (1x32GB) 3200MHz (AD4S320032G22-SGN)",
+"ADATA 32GB DDR4 (1x32GB) 3200MHz CL22 (AD4S320032G22-SGN)",
 "memory"
 ],
 "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm":[
@@ -23456,11 +23292,11 @@
 "memory"
 ],
 "model:memory:ad4s32008g22-dimm-sgn-so-8gb-3200mhz-sodimm":[
-"ADATA 8GB DDR4 3200MHz (AD4S32008G22-SGN)",
+"ADATA 8GB DDR4 (1x8GB) 3200MHz CL22 (AD4S32008G22-SGN)",
 "memory"
 ],
 "model:memory:ad4u320016g22-dimm-sgn-u-16gb-3200mhz-dimm":[
-"ADATA 16GB DDR4 (1x16GB) 3200MHz (AD4U320016G22-SGN)",
+"ADATA 16GB DDR4 (1x16GB) 3200MHz CL22 (AD4U320016G22-SGN)",
 "memory"
 ],
 "model:memory:ad4u3200316g22-premier-sgn-16gb-x1-cl22-green-dimm":[
@@ -23468,11 +23304,11 @@
 "memory"
 ],
 "model:memory:ad4u320032g22-dimm-sgn-u-32gb-dimm":[
-"ADATA 32GB DDR4 (1x32GB) 3200MHz (AD4U320032G22-SGN)",
+"ADATA 32GB DDR4 (1x32GB) 3200MHz CL22 (AD4U320032G22-SGN)",
 "memory"
 ],
 "model:memory:ad4u320038g22-premier-sgn-8gb-cl22-dimm":[
-"ADATA 8GB DDR4 (1x8GB) 3200MHz CL22",
+"ADATA 8GB DDR4 (1x8GB) 3200MHz CL22 (AD4U320038G22-SGN)",
 "memory"
 ],
 "model:memory:ad4u32008g22-sgn-8gb-3200mhz-cl22-dimm":[
@@ -23480,7 +23316,7 @@
 "memory"
 ],
 "model:memory:ad5cs640032g-csodimm-s-32gb-sodimm":[
-"ADATA DDR5 32GB CSODIMM AD5CS640032G S",
+"ADATA 32GB DDR5 (1x32GB) 6400MHz",
 "memory"
 ],
 "model:memory:ad5s480016g-dimm-s-so-16gb-4800mhz-sodimm":[
@@ -23508,7 +23344,7 @@
 "memory"
 ],
 "model:memory:ad5u560016g-dimm-s-u-16gb-5600mhz-dimm":[
-"ADATA 16GB DDR5 (1x16GB) 5600MHz",
+"ADATA 16GB DDR5 (1x16GB) 5600MHz (AD5U560016G-S)",
 "memory"
 ],
 "model:memory:ad5u560032g-dimm-s-u-32gb-5600mhz-dimm":[
@@ -23540,7 +23376,7 @@
 "memory"
 ],
 "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32",
+"ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SAMRBK)",
 "memory"
 ],
 "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm":[
@@ -23552,19 +23388,19 @@
 "memory"
 ],
 "model:memory:ax4u32008g16a-d35g-sbkd35g-spectrix-xpg-8gb-rgb-black-dimm":[
-"ADATA XPG SPECTRIX D35G RGB DDR4 8GB AX4U32008G16A SBKD35G",
+"ADATA Spectrix D35G RGB D35G DDR4 8GB (1x8GB) 3200MHz CL16 (AX4U32008G16A-SBKD35G)",
 "memory"
 ],
 "model:memory:ax4u32008g16a-d35g-spectrix-swhd35g-xpg-8gb-rgb-white-dimm":[
-"ADATA Spectrix D35G RGB D35G DDR4 8GB (1x8GB) 3200MHz CL16",
+"ADATA Spectrix D35G RGB D35G DDR4 8GB (1x8GB) 3200MHz CL16 (AX4U32008G16A-SWHD35G)",
 "memory"
 ],
 "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm":[
-"ADATA RGB 32GB DDR5 6000MHz (AX5U6000C3032G-CLARBK)",
+"ADATA RGB 32GB DDR5 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
 "memory"
 ],
 "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm":[
-"ADATA RGB 32GB DDR5 6000MHz (AX5U6000C3032G-CLARWH)",
+"ADATA RGB 32GB DDR5 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
 "memory"
 ],
 "model:memory:ax5u6000c3616g-blade-lancer-slabrbk-xpg-16gb-rgb-black-dimm":[
@@ -23576,11 +23412,11 @@
 "memory"
 ],
 "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm":[
-"ADATA RGB 32GB DDR5 6400MHz",
+"ADATA RGB 32GB DDR5 6400MHz CL32",
 "memory"
 ],
 "model:memory:ax5u6400c3232g-clarwh-dimm-lancer-u-32gb-6400mhz-rgb-white-dimm":[
-"ADATA RGB 32GB DDR5 (1x32GB) 6400MHz",
+"ADATA RGB 32GB DDR5 (1x32GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:b3200gsst-ld4as032g-32gb-3200mhz-sodimm":[
@@ -23771,10 +23607,6 @@
 "G.Skill Trident RGB DDR4 32GB (2x16GB) 3600MHz CL18",
 "memory"
 ],
-"model:memory:orion-rgb-v-32gb-x2-5600mhz-cl38-rgb-grey":[
-"GeILDDR5 32GB 5600 CL38 ORION V RGB AMD Edition",
-"memory"
-],
 "model:memory:overclocking-pro-32gb-x2-6400mhz-cl32-black":[
 "Crucial 32GB DDR5 (2x16GB) 6400MHz CL32 (CP2K16G64C32U5B)",
 "memory"
@@ -23804,7 +23636,7 @@
 "memory"
 ],
 "model:memory:rgb-vengeance-32gb-6000mhz-cl40-rgb-grey":[
-"Corsair Vengeance RGB 6000MT DDR5 32GB 6000MT/s CL40",
+"Corsair Vengeance RGB 6000MT DDR5 32GB (1x32GB) 6000MT/s CL40",
 "memory"
 ],
 "model:memory:rgb-vengeance-32gb-x2-6000mhz-cl30-grey-dimm":[
@@ -23896,11 +23728,7 @@
 "motherboard"
 ],
 "model:motherboard:0-2-h610m-k-microatx":[
-"Gigabyte H610M K",
-"motherboard"
-],
-"model:motherboard:1-2-aorus-elite-ice-rev-wifi7-x870e-atx":[
-"Gigabyte X870E Aorus Elite ICE WIFI7",
+"Gigabyte H610M K DDR4",
 "motherboard"
 ],
 "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx":[
@@ -23928,7 +23756,7 @@
 "motherboard"
 ],
 "model:motherboard:1700-a-atx-b760-b760m-intel-lga-micro-prime-wifi-microatx":[
-"ASUS Prime B760M-A LGA Micro WIFI6",
+"ASUS Prime B760M-A LGA WIFI6",
 "motherboard"
 ],
 "model:motherboard:1700-atx-b760-ddr4-displayport-fi-hdmi-lga-p-pro-wi-atx":[
@@ -24148,7 +23976,7 @@
 "motherboard"
 ],
 "model:motherboard:2-5g-challenger-h610itx-miniitx":[
-"Maxsun Challenger H610ITX 2.5G",
+"Maxsun Challenger H610ITX 2.5G DDR4",
 "motherboard"
 ],
 "model:motherboard:20-20-am5-crosshair-rog-x870e-eatx":[
@@ -24224,7 +24052,7 @@
 "motherboard"
 ],
 "model:motherboard:666-h610m-wifi6-microatx":[
-"Maxsun H610M ARGB WIFI6",
+"Maxsun H610M ARGB WIFI6 DDR4",
 "motherboard"
 ],
 "model:motherboard:6e-b760m-d5-terminator-v2-wifi-microatx":[
@@ -24289,10 +24117,6 @@
 ],
 "model:motherboard:a-am5-gaming-neo-rog-strix-wifi7-x870e-atx":[
 "ASUS ROG Strix X870E-A Gaming WIFI7",
-"motherboard"
-],
-"model:motherboard:a-aorus-b760m-b760m-e-elite-wf6e-wifi6e-microatx":[
-"Gigabyte B760M Aorus Elite GEN5 WIFI6E (B760M A E WF6E GEN5)",
 "motherboard"
 ],
 "model:motherboard:a-b550-gaming-rog-strix-atx":[
@@ -24616,7 +24440,7 @@
 "motherboard"
 ],
 "model:motherboard:ak-ak-b760-b760m-b760meg-eg-microatx":[
-"ARKTEK AK-B760M EG",
+"ARKTEK AK-B760M EG DDR4",
 "motherboard"
 ],
 "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx":[
@@ -24632,7 +24456,7 @@
 "motherboard"
 ],
 "model:motherboard:ak-eg-h610m-h610meg-vs-vs-microatx":[
-"ARKTEK H610M EG VS",
+"ARKTEK H610M EG VS DDR4",
 "motherboard"
 ],
 "model:motherboard:am4-amd-b550-b550m-k-prime-microatx":[
@@ -24808,7 +24632,7 @@
 "motherboard"
 ],
 "model:motherboard:aorus-b760m-elite-wifi6e-microatx":[
-"Gigabyte B760M Aorus Elite GEN5 WIFI6E (GB760MAORUSELITEWFEG5)",
+"Gigabyte B760M Aorus Elite GEN5 WIFI6E",
 "motherboard"
 ],
 "model:motherboard:aorus-b840m-elite-wifi6e-microatx":[
@@ -24852,7 +24676,7 @@
 "motherboard"
 ],
 "model:motherboard:aorus-b850m-stealth-microatx":[
-"Gigabyte B850M Aorus Stealth WIFI6E",
+"Gigabyte B850M Aorus Stealth WIFI7",
 "motherboard"
 ],
 "model:motherboard:aorus-b860-elite-ice-wifi7-atx":[
@@ -24880,7 +24704,7 @@
 "motherboard"
 ],
 "model:motherboard:aorus-elite-ice-wifi7-x870e-atx":[
-"Gigabyte X870E Aorus Elite ICE WIFI7 (GX870EAORUSELITEWIFI7I)",
+"Gigabyte X870E Aorus Elite ICE WIFI7",
 "motherboard"
 ],
 "model:motherboard:aorus-elite-ice-wifi7-z890":[
@@ -25032,7 +24856,7 @@
 "motherboard"
 ],
 "model:motherboard:ax-b650-gaming-v2-x-atx":[
-"Gigabyte B650 Gaming X AX",
+"Gigabyte B650 Gaming X AX V2",
 "motherboard"
 ],
 "model:motherboard:ax-b650-ud-atx":[
@@ -25096,11 +24920,11 @@
 "motherboard"
 ],
 "model:motherboard:b550-eagle-atx":[
-"Gigabyte GB550EAGLE",
+"Gigabyte B550 Eagle",
 "motherboard"
 ],
 "model:motherboard:b550-eagle-wifi6-atx":[
-"Gigabyte GB550EAGLEWIFI6",
+"Gigabyte B550 Eagle WIFI6",
 "motherboard"
 ],
 "model:motherboard:b550-eagle-wifi6e-x-atx":[
@@ -25120,7 +24944,7 @@
 "motherboard"
 ],
 "model:motherboard:b550-gaming-gb550gamingxv2-v2-x-atx":[
-"Gigabyte B550 Gaming X",
+"Gigabyte B550 Gaming X V2",
 "motherboard"
 ],
 "model:motherboard:b550-gaming-ii-tuf-wifi-atx":[
@@ -25212,7 +25036,7 @@
 "motherboard"
 ],
 "model:motherboard:b650-eagle-atx":[
-"Gigabyte GB650EAGLE",
+"Gigabyte B650 Eagle",
 "motherboard"
 ],
 "model:motherboard:b650-gaming-tuf-atx":[
@@ -25232,11 +25056,11 @@
 "motherboard"
 ],
 "model:motherboard:b650e-eagle-atx":[
-"Gigabyte GB650EEAGLE",
+"Gigabyte B650E Eagle",
 "motherboard"
 ],
 "model:motherboard:b650e-eagle-wifi6e-atx":[
-"Gigabyte GB650EEAGLEWIFI6E",
+"Gigabyte B650E Eagle WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b650e-f-gaming-rog-strix-wifi-atx":[
@@ -25264,7 +25088,7 @@
 "motherboard"
 ],
 "model:motherboard:b650m-challenger-ice-v2-wifi-microatx":[
-"Maxsun Challenger B650M ICE WIFI6",
+"Maxsun Challenger B650M ICE V2 WIFI6",
 "motherboard"
 ],
 "model:motherboard:b650m-challenger-k-microatx":[
@@ -25276,11 +25100,11 @@
 "motherboard"
 ],
 "model:motherboard:b650m-challenger-v2-microatx":[
-"Maxsun Challenger B650M",
+"Maxsun Challenger B650M V2",
 "motherboard"
 ],
 "model:motherboard:b650m-challenger-v2-wifi-microatx":[
-"Maxsun Challenger B650M WIFI6",
+"Maxsun Challenger B650M V2 WIFI6",
 "motherboard"
 ],
 "model:motherboard:b650m-d3hp-microatx":[
@@ -25344,7 +25168,7 @@
 "motherboard"
 ],
 "model:motherboard:b660m-gaming-ice-wifi-microatx":[
-"Maxsun B660M Gaming ICE WiFi",
+"Maxsun B660M Gaming ICE WiFi DDR4",
 "motherboard"
 ],
 "model:motherboard:b760-creator-proart-atx":[
@@ -25380,11 +25204,11 @@
 "motherboard"
 ],
 "model:motherboard:b760-ds3h-atx-2":[
-"Gigabyte GB760DS3H",
+"Gigabyte B760 DS3H",
 "motherboard"
 ],
 "model:motherboard:b760-ds3h-atx-ddr4":[
-"Gigabyte GB760DS3HDDR4",
+"Gigabyte B760 DS3H DDR4",
 "motherboard"
 ],
 "model:motherboard:b760-ds3h-wifi6e-atx":[
@@ -25420,11 +25244,11 @@
 "motherboard"
 ],
 "model:motherboard:b760-gaming-x-atx":[
-"Gigabyte B760 Gaming X GEN5 (GB760GAMINGXD4GEN5)",
+"Gigabyte B760 Gaming X GEN5 DDR4",
 "motherboard"
 ],
 "model:motherboard:b760-gaming-x-atx-ddr5":[
-"Gigabyte B760 Gaming X GEN5 (GB760GAMINGXGEN5)",
+"Gigabyte B760 Gaming X GEN5",
 "motherboard"
 ],
 "model:motherboard:b760-plus-prime-atx":[
@@ -25437,10 +25261,6 @@
 ],
 "model:motherboard:b760bkb-d5-terminator-wifi-miniitx":[
 "Maxsun Terminator B760BKB D5 WiFi",
-"motherboard"
-],
-"model:motherboard:b760bkb-d5-terminator-wiifi-miniitx":[
-"Maxsun Terminator B760BKB D5 Wiifi WiFi",
 "motherboard"
 ],
 "model:motherboard:b760itx-challenger-d5-wifi-miniitx":[
@@ -25468,19 +25288,19 @@
 "motherboard"
 ],
 "model:motherboard:b760m-challenger-f-microatx":[
-"Maxsun Challenger B760M-F",
+"Maxsun Challenger B760M-F DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-challenger-f-wifi-microatx":[
-"Maxsun Challenger B760M-F WiFi",
+"Maxsun Challenger B760M-F WiFi DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-challenger-h-microatx":[
-"Maxsun Challenger B760M-H",
+"Maxsun Challenger B760M-H DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-challenger-h-wifi-microatx":[
-"Maxsun Challenger B760M-H WIFI6",
+"Maxsun Challenger B760M-H WIFI6 DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-d3hp-lga1700-wifi6-microatx":[
@@ -25488,11 +25308,11 @@
 "motherboard"
 ],
 "model:motherboard:b760m-d3hp-microatx":[
-"Gigabyte B760M D3HP (GB760MD3HP)",
+"Gigabyte B760M D3HP",
 "motherboard"
 ],
 "model:motherboard:b760m-d3hp-microatx-ddr4":[
-"Gigabyte B760M D3HP (GB760MD3HPDDR4)",
+"Gigabyte B760M D3HP DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-d4-k-prime-microatx":[
@@ -25504,7 +25324,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-d4-terminator-v2-microatx":[
-"Maxsun Terminator B760M D4",
+"Maxsun Terminator B760M D4 V2",
 "motherboard"
 ],
 "model:motherboard:b760m-d4-terminator-v2-wifi-microatx":[
@@ -25516,11 +25336,11 @@
 "motherboard"
 ],
 "model:motherboard:b760m-d5-terminator-v2-wifi-microatx":[
-"Maxsun Terminator B760M D5 WiFi",
+"Maxsun Terminator B760M D5 V2 WiFi",
 "motherboard"
 ],
 "model:motherboard:b760m-d5l-milestone-v2-microatx":[
-"Maxsun Milestone B760M D5L",
+"Maxsun Milestone B760M D5L V2",
 "motherboard"
 ],
 "model:motherboard:b760m-ddr4-p-pro-microatx":[
@@ -25532,7 +25352,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-ds3h-microatx":[
-"Gigabyte B760M DS3H",
+"Gigabyte B760M DS3H DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-ds3h-microatx-ddr5":[
@@ -25548,7 +25368,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-e-pro-microatx":[
-"MSI PRO B760M-E",
+"MSI PRO B760M-E DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-f-prime-wifi-microatx":[
@@ -25556,11 +25376,11 @@
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-gank-v2-wifi-microatx":[
-"Maxsun B760M Gaming Gank WIFI6",
+"Maxsun B760M Gaming Gank V2 WIFI6",
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-ice-wifi-microatx":[
-"Maxsun B760M Gaming ICE WiFi",
+"Maxsun B760M Gaming ICE WiFi DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-ii-tuf-microatx":[
@@ -25584,7 +25404,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-wifi-microatx-ddr4":[
-"Gigabyte B760M Gaming Plus WiFi",
+"Gigabyte B760M Gaming Plus WiFi DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-wifi6e-x-microatx":[
@@ -25592,7 +25412,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-x-microatx":[
-"Gigabyte B760M Gaming X GEN5",
+"Gigabyte B760M Gaming X GEN5 DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-gkd5-ice-terminator-atx":[
@@ -25604,7 +25424,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-h-microatx":[
-"Gigabyte B760M H",
+"Gigabyte B760M H DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-h-v2-microatx":[
@@ -25632,7 +25452,7 @@
 "motherboard"
 ],
 "model:motherboard:b840-eagle-wifi6e-atx":[
-"Gigabyte GB840EAGLEWIFI6E",
+"Gigabyte B840 Eagle WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b840-gaming-plus-wifi-atx":[
@@ -25712,7 +25532,7 @@
 "motherboard"
 ],
 "model:motherboard:b850-eagle-wifi6e-atx":[
-"Gigabyte GB850EAGLEWIFI6E",
+"Gigabyte B850 Eagle WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b850-edge-mpg-ti-wifi-atx":[
@@ -25764,7 +25584,7 @@
 "motherboard"
 ],
 "model:motherboard:b850-gaming-wifi6-atx":[
-"Gigabyte GB850GAMINGWIFI6",
+"Gigabyte B850 Gaming WIFI6",
 "motherboard"
 ],
 "model:motherboard:b850-gaming-wifi6e-x-atx":[
@@ -25952,7 +25772,7 @@
 "motherboard"
 ],
 "model:motherboard:b860-ds3h-atx":[
-"Gigabyte GB860DS3H",
+"Gigabyte B860 DS3H",
 "motherboard"
 ],
 "model:motherboard:b860-ds3h-lga1851-microatx":[
@@ -25960,11 +25780,11 @@
 "motherboard"
 ],
 "model:motherboard:b860-ds3h-wifi6e-atx":[
-"Gigabyte GB860DS3HWIFI6E",
+"Gigabyte B860 DS3H WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b860-eagle-wifi6e-atx":[
-"Gigabyte GB860EAGLEWIFI6E",
+"Gigabyte B860 Eagle WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b860-f-gaming-rog-strix-wifi-atx":[
@@ -26056,7 +25876,7 @@
 "motherboard"
 ],
 "model:motherboard:b860m-eagle-v2-microatx":[
-"Gigabyte B860M Eagle",
+"Gigabyte B860M Eagle V2",
 "motherboard"
 ],
 "model:motherboard:b860m-esport-gank-wifi-microatx":[
@@ -26124,11 +25944,11 @@
 "motherboard"
 ],
 "model:motherboard:cha-challenger-h810m-h810m-k-k-ms-wifi-wifi-microatx":[
-"Maxsun Challenger H810M-K WIFI6 (MS-CHA-H810M-K-WIFI)",
+"Maxsun Challenger H810M-K WIFI6",
 "motherboard"
 ],
 "model:motherboard:challenger-d-h610m-microatx":[
-"Maxsun Challenger H610M-D",
+"Maxsun Challenger H610M-D DDR4",
 "motherboard"
 ],
 "model:motherboard:challenger-f-h810m-microatx":[
@@ -26136,7 +25956,7 @@
 "motherboard"
 ],
 "model:motherboard:challenger-h-h610m-v1-microatx":[
-"Maxsun Challenger H610M-H",
+"Maxsun Challenger H610M-H V1 DDR4",
 "motherboard"
 ],
 "model:motherboard:challenger-h-h610m-v1-wifi-microatx":[
@@ -26144,7 +25964,7 @@
 "motherboard"
 ],
 "model:motherboard:challenger-h610m-r-v2-microatx":[
-"Maxsun Challenger H610M-R",
+"Maxsun Challenger H610M-R V2 DDR4",
 "motherboard"
 ],
 "model:motherboard:challenger-h810itx-wifi-miniitx":[
@@ -26152,7 +25972,7 @@
 "motherboard"
 ],
 "model:motherboard:challenger-h810m-k-microatx":[
-"Maxsun Challenger H810M-K WIFI6 (MS-CHA-H810M-K)",
+"Maxsun Challenger H810M-K",
 "motherboard"
 ],
 "model:motherboard:challenger-h810m-lga1851-ms-r-microatx":[
@@ -26196,7 +26016,7 @@
 "motherboard"
 ],
 "model:motherboard:d-z790-atx":[
-"Gigabyte GZ790D",
+"Gigabyte Z790 D",
 "motherboard"
 ],
 "model:motherboard:d-z890-atx":[
@@ -26204,11 +26024,11 @@
 "motherboard"
 ],
 "model:motherboard:d3w-h610m-microatx":[
-"Gigabyte H610M D3W (GH610MD3W)",
+"Gigabyte H610M D3W",
 "motherboard"
 ],
 "model:motherboard:d3w-h610m-microatx-ddr4":[
-"Gigabyte H610M D3W (GH610MD3WDDR4)",
+"Gigabyte H610M D3W DDR4",
 "motherboard"
 ],
 "model:motherboard:d3w-h610m-wifi6-microatx":[
@@ -26216,15 +26036,15 @@
 "motherboard"
 ],
 "model:motherboard:d4-h610m-k-prime-microatx":[
-"ASUS Prime H610M-K D4 Micro",
+"ASUS Prime H610M-K D4",
 "motherboard"
 ],
 "model:motherboard:ddr4-e-h610m-pro-microatx":[
-"MSI PRO H610M-E (7D48-001R)",
+"MSI PRO H610M-E DDR4",
 "motherboard"
 ],
 "model:motherboard:ddr4-g-h610m-pro-microatx":[
-"MSI PRO H610M-G",
+"MSI PRO H610M-G DDR4",
 "motherboard"
 ],
 "model:motherboard:ddr4-h610m-ii-pro-s-microatx":[
@@ -26240,7 +26060,7 @@
 "motherboard"
 ],
 "model:motherboard:ds3h-z690m-microatx":[
-"Gigabyte Z690M DS3H",
+"Gigabyte Z690M DS3H DDR4",
 "motherboard"
 ],
 "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx":[
@@ -26260,7 +26080,7 @@
 "motherboard"
 ],
 "model:motherboard:e-h610m-pro-microatx":[
-"MSI PRO H610M-E (4711377125147)",
+"MSI PRO H610M-E",
 "motherboard"
 ],
 "model:motherboard:e-h810m-pro-microatx":[
@@ -26272,15 +26092,15 @@
 "motherboard"
 ],
 "model:motherboard:eagle-wifi7-x870-atx":[
-"Gigabyte GX870EAGLEWIFI7",
+"Gigabyte X870 Eagle WIFI7",
 "motherboard"
 ],
 "model:motherboard:eagle-wifi7-x870e-atx":[
-"Gigabyte GX870EEAGLEWIFI7",
+"Gigabyte X870E Eagle WIFI7",
 "motherboard"
 ],
 "model:motherboard:eagle-wifi7-z890":[
-"Gigabyte GZ890EAGLEWIFI7",
+"Gigabyte Z890 Eagle WIFI7",
 "motherboard"
 ],
 "model:motherboard:eagle-wifi7-z890-atx":[
@@ -26288,11 +26108,11 @@
 "motherboard"
 ],
 "model:motherboard:eagle-z790-atx":[
-"Gigabyte GZ790EAGLE",
+"Gigabyte Z790 Eagle",
 "motherboard"
 ],
 "model:motherboard:eagle-z890":[
-"Gigabyte GZ890EAGLE",
+"Gigabyte Z890 Eagle",
 "motherboard"
 ],
 "model:motherboard:eagle-z890-atx":[
@@ -26328,7 +26148,7 @@
 "motherboard"
 ],
 "model:motherboard:esport-ice-wifi-z890m-microatx":[
-"Maxsun MS ES Z890M WF Icep WIFI6",
+"Maxsun MS ES Z890M WF Icep WIFI6 (Refurbished)",
 "motherboard"
 ],
 "model:motherboard:evo-pro-s-wifi-x870e-atx":[
@@ -26440,11 +26260,11 @@
 "motherboard"
 ],
 "model:motherboard:gaming-wifi6-x870-atx":[
-"Gigabyte GX870GAMINGWIFI6",
+"Gigabyte X870 Gaming WIFI6",
 "motherboard"
 ],
 "model:motherboard:gaming-wifi6e-z890-atx":[
-"MSI Z890 GAMING WIFI6E ATX",
+"MSI Z890 Gaming WIFI6E",
 "motherboard"
 ],
 "model:motherboard:gaming-wifi7-x-x870-atx":[
@@ -26484,7 +26304,7 @@
 "motherboard"
 ],
 "model:motherboard:h-h610m-v3-microatx":[
-"Gigabyte H610M H V3",
+"Gigabyte H610M H V3 DDR4",
 "motherboard"
 ],
 "model:motherboard:h-h810m-microatx":[
@@ -26520,11 +26340,11 @@
 "motherboard"
 ],
 "model:motherboard:h610i-miniitx-ddr4":[
-"Gigabyte GH610IDDR4",
+"Gigabyte H610I DDR4",
 "motherboard"
 ],
 "model:motherboard:h610m-ii-pro-s-microatx":[
-"MSI PRO H610M-S II",
+"MSI PRO H610M-S II DDR4",
 "motherboard"
 ],
 "model:motherboard:h610m-k-lga1700-microatx-prime-microatx":[
@@ -26544,7 +26364,7 @@
 "motherboard"
 ],
 "model:motherboard:h610m-s2h-v3-microatx":[
-"Gigabyte H610M S2H V3",
+"Gigabyte H610M S2H V3 DDR4",
 "motherboard"
 ],
 "model:motherboard:h810i-pro-wifi-miniitx":[
@@ -26568,7 +26388,7 @@
 "motherboard"
 ],
 "model:motherboard:ib75-ma5-retail-microatx":[
-"AFOX IB75 MA5",
+"AFOX IB75-MA5",
 "motherboard"
 ],
 "model:motherboard:icraft-pacific-z890-atx":[
@@ -26576,7 +26396,7 @@
 "motherboard"
 ],
 "model:motherboard:icraft-v2-wifi-z790itx-miniitx":[
-"Maxsun Icraft Z790ITX WIFI6",
+"Maxsun Icraft Z790ITX V2 WIFI6",
 "motherboard"
 ],
 "model:motherboard:icraft-vertex-z890-atx":[
@@ -26656,7 +26476,7 @@
 "motherboard"
 ],
 "model:motherboard:o-x10dai-eatx":[
-"Supermicro X10DAI O",
+"Supermicro C612 X10DAI-O",
 "motherboard"
 ],
 "model:motherboard:p-p-prime-prime-z890-z890-atx":[
@@ -26720,7 +26540,7 @@
 "motherboard"
 ],
 "model:motherboard:ud-wifi6e-z890-atx":[
-"Gigabyte GZ890UDWIFI6E",
+"Gigabyte Z890 UD WIFI6E",
 "motherboard"
 ],
 "model:motherboard:z790-gaming-wifi-lga1700-atx":[
@@ -26968,7 +26788,7 @@
 "psu"
 ],
 "model:psu:1-3-750w-atx-core-gx-white-750w-full-white":[
-"Seasonic Core GX 3.1 750W 80 PLUS Platinum White",
+"Seasonic Core GX 3.1 750W 80 PLUS Gold White",
 "psu"
 ],
 "model:psu:1-3-750w-atx-focus-gx-white-750w-full-white":[
@@ -28016,7 +27836,7 @@
 "psu"
 ],
 "model:psu:fully-modular-rm750x-shift-750w-full-black":[
-"Corsair RM750X Shift 750W 80 PLUS Gold Black",
+"Corsair RM750X Shift 750W 80 PLUS Gold White",
 "psu"
 ],
 "model:psu:fully-modular-rm850x-shift-850w-full-black":[
@@ -28232,7 +28052,7 @@
 "storage"
 ],
 "model:storage:0-1tcs-2280-4-900-900p-legend-pro-sleg-1000gb-pcie4-m22280":[
-"ADATA Legend PRO Sleg-900P-1TCS 1TB NVMe Gen4 M.2",
+"ADATA Legend 900 PRO 1TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:0-2-2tb-4-m-nv5000-pcie-ssd-2000gb-pciegen4x4-m22280":[
@@ -28240,7 +28060,7 @@
 "storage"
 ],
 "model:storage:0-2-3-7300-pro-u-x4-7680gb-u2-25":[
-"SSD Micron 7300 PRO 7.68TB U.2 PCIe 3.0 x4 NVMe",
+"Crucial Micron 7300 PRO U.2 7680GB NVMe Gen3 2.5\"",
 "storage"
 ],
 "model:storage:0-2-4-m-m452-nvme-pcie-spatium-500gb-pcie4-m22280":[
@@ -28248,7 +28068,7 @@
 "storage"
 ],
 "model:storage:0-2-cssd-f4000gbmp700pnh-mp700-pro-x4-4000gb-nvme-m22280":[
-"Corsair MP700 PRO X4 4TB NVMe Gen5 M.2-2280",
+"Corsair MP700 PRO 4TB NVMe Gen5 M.2-2280 (CSSD-F4000GBMP700PNH)",
 "storage"
 ],
 "model:storage:0-2230-4-500g-nv3-snv3sm3-500gb-pcie4-m22230":[
@@ -28280,7 +28100,7 @@
 "storage"
 ],
 "model:storage:0-2280-4-bulk-nv3-1000gb-nvme-m22280":[
-"Kingston NV3 1TB NVMe Gen4 M.2-2280",
+"Kingston NV3 1TB NVMe Gen4 M.2-2280 (SNV3S-1000G-B)",
 "storage"
 ],
 "model:storage:0-2280-4-e100-1000gb-nvme-m22280":[
@@ -28316,7 +28136,7 @@
 "storage"
 ],
 "model:storage:0-3-nm610-pro-500gb-nvme-m22280":[
-"SSD Lexar NM610PRO 500GB M.2 2280",
+"Lexar NM610 PRO 500GB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:0-4-4000g-fury-renegade-sfyrdk-4000gb-pcie4-m22280":[
@@ -28364,7 +28184,7 @@
 "storage"
 ],
 "model:storage:0-4-nv3-500gb-pcie4-m22280":[
-"Kingston 500GB NVMe Gen4 M.2",
+"Kingston NV3 500GB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:0-4-p400-p400vp1tbm28h-v4-1000gb-pciecard-m22280":[
@@ -28380,39 +28200,39 @@
 "storage"
 ],
 "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280":[
-"WD Blue SN5100 NVMe SSD 1TB PCIe Gen 4.0",
+"Western Digital 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280":[
-"Samsung SSD 1TB 9100 PRO PCIe 5.0 NVMe M.2",
+"Samsung 9100 PRO 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-1000gb-nvme-m22280":[
-"Samsung PRO 1TB NVMe Gen5 M.2",
+"Samsung 9100 PRO Heatsink 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-2000gb-m2pcie-m22280":[
-"Samsung PRO 2TB NVMe Gen5 M.2",
+"Samsung 9100 PRO Heatsink 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-2000gb-nvme-m22280":[
-"Samsung SSD 2TB 9100 PRO PCIe 5.0 NVMe M.2",
+"Samsung 9100 PRO 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-4000gb-m22280-m22280":[
-"Samsung SSD 4TB 9100 PRO PCIe 5.0 NVMe M.2",
+"Samsung 9100 PRO 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-4000gb-usb-m22280":[
-"Samsung PRO 4TB NVMe Gen5 M.2",
+"Samsung 9100 PRO Heatsink 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-8000gb-m2pcie-m22280":[
-"Samsung PRO 8TB NVMe Gen5 M.2",
+"Samsung 9100 PRO 8TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-9100-pro-8000gb-pciecard-m22280":[
-"Samsung 9100 PRO 8TB SSD PCIe 5.0 NVMe M.2",
+"Samsung 9100 PRO Heatsink 8TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:0-5-elite-gen5x4-mp700-4000gb-m2pcie-m22280":[
@@ -28460,19 +28280,19 @@
 "storage"
 ],
 "model:storage:0x4-2242-mp700-pcie5-2000gb-m2pcie-m22242":[
-"Corsair MP700 MICRO 2TB PCIe5.0x4 NVMe M.2 2242 SSD",
+"Corsair MP700 Micro 2TB NVMe Gen5 M.2 2242",
 "storage"
 ],
 "model:storage:0x4-nm300a-pcie3-1000gb-m2pcie-m22280":[
-"MAXSUN NM300A 1TB PCIe3.0x4 NVMe M.2 SSD",
+"Maxsun NM300A 1TB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:0x4-nm300a-pcie3-512gb-m2pcie-m22280":[
-"MAXSUN NM300A 512GB PCIe3.0x4 NVMe M.2 SSD",
+"Maxsun NM300A 512GB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:0x4-pcie3-256gb-nvme-m22280":[
-"MAXSUN 256GB PCIe3.0x4 NVMe M.2 SSD",
+"Maxsun 256GB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:1-2280-3-3d-3x4-ai198-tlc-1000gb-pcie3-m22280":[
@@ -28500,7 +28320,7 @@
 "storage"
 ],
 "model:storage:1000gcs-860-860-legend-sleg-1000gb-pciegen4x4-m22280":[
-"ADATA Legend 1TB NVMe Gen4 M.2",
+"ADATA Legend 860 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:1000gn-sd250-sd250-1000gb-sata-25":[
@@ -28508,7 +28328,7 @@
 "storage"
 ],
 "model:storage:1000gqn-sd250-sd250-1000gb-sata-25":[
-"AFOX SD250 III 1TB SATA SSD 2.5\"",
+"AFOX SD250 1TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:1024gb-1tb-2-7200mb-basic-exceria-gen4-m-nvme-series-ssd-1000gb-pciem2-m2":[
@@ -28516,11 +28336,11 @@
 "storage"
 ],
 "model:storage:10k-6g-sas-900gb-sas-25":[
-"Seagate 16MB 900GB 2.5\" Hdd",
+"Seagate 900GB 2.5\" Hdd",
 "storage"
 ],
 "model:storage:10tb-iii-sata-10000gb-sata-35":[
-"Seagate 256MB Exos 7E10 Enterprise 10TB 3.5\" Hdd",
+"Seagate Exos 7E10 Enterprise 10TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:124de-2-25-4x-5-5-6-bpu-gbps-hdd-hot-rack-sas-sata-ss-ssd-swap-to-sata-25":[
@@ -28552,15 +28372,15 @@
 "storage"
 ],
 "model:storage:16tb-256mb-7200-enterprise-exos-sata3-16000gb-sata-35":[
-"Seagate III 7200RPM 256MB 16TB 3.5\" Hdd",
+"Seagate 16TB 3.5\" Hdd (ST16000NM000J)",
 "storage"
 ],
 "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35":[
-"Seagate III 512MB 16TB 3.5\" Hdd",
+"Seagate 16TB 3.5\" Hdd (ST16000DM001)",
 "storage"
 ],
 "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280":[
-"SSD XPG GAMMIX S60 1TB AGAMMIXS60 1T CS",
+"ADATA XPG Gammix S60 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:1t-agammixs70b-blade-cs-gammix-s70-1000gb-pciegen4x4":[
@@ -28568,35 +28388,35 @@
 "storage"
 ],
 "model:storage:1t92q-asu630ss-r-su630-1920gb-sata-25":[
-"ADATA SU630 1.92TB ASU630SS-1T92Q-R 1920GB SATA SSD 2.5\"",
+"ADATA SU630 1920GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:1tb-1tci-980-980p-mars-pro-smar-xpg-1000gb-nvme":[
-"ADATA XPG Mars PRO Smar-980P-1TCI 1TB NVMe Gen5 Ssd",
+"ADATA XPG Mars 980 PRO 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280":[
-"Lexar Professional NM1090 PRO X4 1TB NVMe Gen5 M.2-2280",
+"Lexar NM1090 PRO 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:1tb-2-5-iii-sata-ssd-x8-1000gb-sata-25":[
-"MAXSUN 1TB 2.5 SATA3 SSD",
+"Maxsun X8 1TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:1tb-256mb-5400-hdd-sata3-skyhawk-1000gb-sata-35":[
-"Seagate Skyhawk III 256MB 1TB 3.5\" Hdd",
+"Seagate Skyhawk 1TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:1tb-49367-vi7000-1000gb-nvme-m22280":[
-"Verbatim PS5 1TB NVMe Gen4 M.2",
+"Verbatim PS5 Heatsink 1TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:1tb-7100-gx-nvme-optimus-1000gb-nvme":[
-"SanDisk Optimus GX 1TB NVMe M.2-2280",
+"SanDisk Optimus GX 7100 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:1tb-7100m-gx-nvme-optimus-1000gb-nvme":[
-"SanDisk Optimus GX 7100M 1TB NVMe Ssd",
+"SanDisk Optimus GX 7100M 1TB NVMe M.2-2280",
 "storage"
 ],
 "model:storage:1tb-e10-1000gb":[
@@ -28608,11 +28428,11 @@
 "storage"
 ],
 "model:storage:1tb-m450-spatium-v1-1000gb-pcie4":[
-"MSI Spatium M450 V1 1TB NVMe Ssd",
+"MSI Spatium M450 V1 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:1tcs-710-710-aleg-legend-1000gb-pciegen3x4":[
-"ADATA Legend Aleg-710-1TCS 1TB NVMe Gen3 Ssd",
+"ADATA Legend 710 1TB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:1tcs-960-960-aleg-legend-1000gb-pciegen4x4-m22280":[
@@ -28620,7 +28440,7 @@
 "storage"
 ],
 "model:storage:1tr-ault-su680-su680-1000gb-sata":[
-"ADATA SU680 Ault-SU680-1TR 1TB SATA SSD 2.5\"",
+"ADATA SU680 1TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:2-2-3-pocket-usb-2000gb-usb-m2":[
@@ -28724,15 +28544,15 @@
 "storage"
 ],
 "model:storage:2-m-nm790-1000gb-pciegen4x4-m22280":[
-"Lexar SSD LNM 790 1TB M.2 NVMe High Speed PCIe Gen4X4",
+"Lexar LNM-790 High Speed 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2-m-nvme-pcie-vi3000-1000gb-pciexpressgen3singleportx4lanes-m2":[
-"Verbatim VI3000 1TB NVMe Gen3 M.2",
+"Verbatim VI3000 1TB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:2-m-nvme-pcie-vi3000-2000gb-pciexpressgen3singleportx4lanes-m2":[
-"Verbatim VI3000 2TB NVMe Gen3 M.2",
+"Verbatim VI3000 2TB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:2-m-nvme-pcie-vi3000-256gb-nvme-m2":[
@@ -28740,7 +28560,7 @@
 "storage"
 ],
 "model:storage:2-m-nvme-pcie-vi3000-512gb-nvme-m2":[
-"Verbatim VI3000 512GB NVMe M.2",
+"Verbatim VI3000 512GB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:2-m-nvme-pcie-vi5000-2000gb-pciexpressgen4singleportx4lanes-m2":[
@@ -28748,19 +28568,19 @@
 "storage"
 ],
 "model:storage:2-m-nvme-pcie-vi5000-512gb-pciexpressgen4singleportx4lanes-m22280":[
-"Verbatim VI5000 512GB NVMe Gen4 M.2",
+"Verbatim VI5000 512GB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2000gcs-860-860-legend-sleg-2000gb-pciegen4x4-m22280":[
-"ADATA Legend 2TB NVMe Gen4 M.2",
+"ADATA Legend 860 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:22110-7450-pro-960gb-m2pcie-m222110":[
-"Micron 960GB SSD M.2 22110 7450 PRO NVMe",
+"Crucial Micron M.2-22110 7450 PRO 960GB NVMe Gen4 M.2 22110",
 "storage"
 ],
 "model:storage:22110-983dct-1920gb-nvme-m222110":[
-"Samsung SSD 1.92TB 983DCT M.2 NVMe",
+"Samsung 983DCT 1920GB NVMe Gen3 M.2 22110",
 "storage"
 ],
 "model:storage:2230-310s-x4-1000gb-pcie4-m22230":[
@@ -28776,7 +28596,7 @@
 "storage"
 ],
 "model:storage:2230-vp4000-2000gb-gen4x4-m22230":[
-"SSD Patriot VP4000 Mini M.2 2230 2TB",
+"Patriot VP4000 Mini 2TB NVMe Gen4 M.2 2230",
 "storage"
 ],
 "model:storage:2242-410s-ts2tmte410s-x4-2000gb-pcie4-m22242":[
@@ -28820,7 +28640,7 @@
 "storage"
 ],
 "model:storage:2280-300-512gqn-me-me300-512gb-nvme-m22280":[
-"AFOX ME300 ME-300-512GQN 512GB NVMe M.2-2280",
+"AFOX ME300 512GB NVMe M.2-2280",
 "storage"
 ],
 "model:storage:2280-5-cs2341-playstation-1000gb-nvme-m22280":[
@@ -28828,15 +28648,15 @@
 "storage"
 ],
 "model:storage:2280-5-t710-1000gb-pciegen50-m22280":[
-"Crucial T710 1TB NVMe Gen5 M.2-2280",
+"Crucial T710 Heatsink 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:2280-5-t710-2000gb-m2pcie-m22280":[
-"Crucial T710 2TB NVMe Gen5 M.2-2280 (CT2000T710SSD8)",
+"Crucial T710 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:2280-5-t710-2000gb-pciegen50-m22280":[
-"Crucial T710 2TB NVMe Gen5 M.2-2280 (CT2000T710SSD5)",
+"Crucial T710 Heatsink 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:2280-790-gen4x4-lnq-lnq790x512g-rnnng-512gb-pciegen4x4-m22280":[
@@ -28852,7 +28672,7 @@
 "storage"
 ],
 "model:storage:2280-990-mz-v9v1t0bw-1000gb-nvme-m22280":[
-"SSD Samsung 990 1TB M.2 2280 MZ",
+"Samsung 1TB NVMe M.2-2280",
 "storage"
 ],
 "model:storage:2280-990-pro-1000gb-nvme-m22280":[
@@ -28872,11 +28692,11 @@
 "storage"
 ],
 "model:storage:2280-ct1000p510ssd5-p510-1000gb-m2pcie-m22280":[
-"Crucial P510 1TB NVMe Gen5 M.2-2280 (CT1000P510SSD5)",
+"Crucial P510 Heatsink 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:2280-ct1000p510ssd8-p510-1000gb-pcie5-m22280":[
-"Crucial P510 1TB NVMe Gen5 M.2-2280 (CT1000P510SSD8)",
+"Crucial P510 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:2280-ct2000e100ssd8-e100-sak-2000gb-nvme-m22280":[
@@ -28892,15 +28712,15 @@
 "storage"
 ],
 "model:storage:2280-gen3x4-lnm610p002t-nm610pro-rnnng-2000gb-nvme-m22280":[
-"SSD Lexar NM610PRO 2TB M.2 2280 PCIe Gen3X4",
+"Lexar NM610 PRO 2TB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:2280-gen4x4-nq780-1000gb-nvme-m22280":[
-"Lexar NQ780 GEN4X4 1TB NVMe Gen4 M.2-2280",
+"Lexar NQ780 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2280-gen4x4-nq780-512gb-nvme-m22280":[
-"Lexar NQ780 GEN4X4 512GB NVMe Gen4 M.2-2280",
+"Lexar NQ780 512GB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2280-green-sn3000-1000gb-nvme-m22280":[
@@ -28956,7 +28776,7 @@
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-12000gb-sata-35":[
-"Seagate 256MB NAS Ironwolf PRO 12TB 3.5\" Hdd",
+"Seagate NAS Ironwolf PRO 12TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-28000gb-sata-35":[
@@ -28972,15 +28792,15 @@
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-st2000vn003-2000gb-sata":[
-"Seagate NAS Ironwolf ST2000VN003 2TB 3.5\"",
+"Seagate NAS Ironwolf 2TB 3.5\"",
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-st4000vn006-4000gb-sata":[
-"Seagate Ironwolf NAS ST4000VN006 4TB 3.5\" Hdd",
+"Seagate Ironwolf NAS 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-nas-purple-wd-12000gb-sata-35":[
-"Western Digital WD122PURP 12TB \"3.5 Hdd",
+"Western Digital WD Purple PRO 12TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-nas-purple-wd-22000gb-sata-35":[
@@ -28988,11 +28808,11 @@
 "storage"
 ],
 "model:storage:24-7-nas-red-wd-8000gb-sata-35":[
-"Western Digital WD RED PRO III 8TB 3.5\" Hdd",
+"Western Digital WD Red PRO 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-purple-video-wd-4000gb-sata-35":[
-"WD 4TB 5400 128MB 3.5 SATA3 Purple HDD",
+"Western Digital WD Purple 4TB 3.5\" Hdd (WD44PURZ)",
 "storage"
 ],
 "model:storage:24tb-512mb-7200-hdd-ironwolf-nas-pro-sata3-24000gb-sata-35":[
@@ -29008,23 +28828,23 @@
 "storage"
 ],
 "model:storage:256gb-re100-256gb-sata-25inch":[
-"Acer III 256GB SATA SSD 2.5-inch",
+"Acer 256GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:256gr-ault-su680-su680-256gb-sata":[
-"ADATA SU680 Ault-SU680-256GR 256GB SATA SSD 2.5\"",
+"ADATA SU680 256GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:256mb-2tb-3-5-5400-hdd-sata3-skyhawk-2000gb-sata-35":[
-"Seagate 2TB 256MB 5400 SATA3 3.5 SkyHawk HDD",
+"Seagate Skyhawk 2TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-2tb-barracuda-hdd-sata3-2000gb-sata-35":[
-"Seagate 256MB Barracuda 2TB 3.5\" Hdd",
+"Seagate Barracuda 2TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35":[
-"Seagate HDD 4TB 5400 256MB 3.5 SATA3 SkyHawk",
+"Seagate Skyhawk 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-3-5-6tb-iii-sata-skyhawk-6000gb-sata-35":[
@@ -29036,7 +28856,7 @@
 "storage"
 ],
 "model:storage:256mb-3-5-7200-8tb-enterprise-gold-hdd-sata3-wd-8000gb-sata-35":[
-"Western Digital Gold III 8TB 3.5\" Hdd",
+"Western Digital WD Gold 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-3-5-8tb-iii-sata-skyhawk-8000gb-sata-35":[
@@ -29048,11 +28868,11 @@
 "storage"
 ],
 "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35":[
-"Seagate III 256MB 4TB 3.5\" Hdd",
+"Seagate 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35":[
-"Seagate 6TB 256MB SATA3 Skyhawk HDD",
+"Seagate Skyhawk 6TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-6tb-iii-ironwolf-nas-sata-6000gb-sata-35":[
@@ -29064,11 +28884,11 @@
 "storage"
 ],
 "model:storage:256mb-7200-7e10-8tb-enterprise-exos-sata3-8000gb-sata-35":[
-"Seagate 256MB Exos 7E10 Enterprise 8TB 3.5\" Hdd",
+"Seagate Exos 7E10 Enterprise 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35":[
-"Seagate III 256MB 8TB 3.5\" Hdd",
+"Seagate 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-8tb-iii-purple-sata-surveillance-8000gb-sata-35":[
@@ -29076,15 +28896,15 @@
 "storage"
 ],
 "model:storage:2az18abyy-3-68tb-7-7400-mtfdkcb7t6tdz-nvme-pro-ssd-u-7680gb-pciegen4x4-25":[
-"Micron 7.68TB 7400 PRO NVMe U.3 SSD",
+"Crucial Micron 7400 PRO U.3 7680GB NVMe Gen4 2.5\"",
 "storage"
 ],
 "model:storage:2t-agammixs60-cs-gammix-s60-2000gb-pciegen4x4-m22280":[
-"SSD XPG GAMMIX S60 2TB AGAMMIXS60 2T CS",
+"ADATA XPG Gammix S60 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2t-agammixs70b-blade-cs-gammix-s70-2000gb-pciegen4x4-m22280":[
-"SSD XPG GAMMIX S70 BLADE 2TB AGAMMIXS70B 2T CS",
+"ADATA XPG Gammix S70 Blade 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2t00-g26-sdssde30-2000gb-usb":[
@@ -29092,27 +28912,27 @@
 "storage"
 ],
 "model:storage:2tb-2tci-980-980p-mars-pro-smar-xpg-2000gb-nvme":[
-"ADATA XPG Mars PRO Smar-980P-2TCI 2TB NVMe Gen5 Ssd",
+"ADATA XPG Mars 980 PRO 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:2tb-49368-vi7000-2000gb-nvme-m22280":[
-"Verbatim PS5 2TB NVMe Gen4 M.2",
+"Verbatim PS5 Heatsink 2TB NVMe Gen4 M.2",
 "storage"
 ],
 "model:storage:2tb-5100-nvme-optimus-2000gb-nvme":[
-"SanDisk Optimus 2TB NVMe M.2-2280",
+"SanDisk Optimus 5100 2TB NVMe M.2-2280",
 "storage"
 ],
 "model:storage:2tb-7100-gx-nvme-optimus-2000gb-nvme":[
-"SanDisk Optimus GX 2TB NVMe M.2-2280",
+"SanDisk Optimus GX 7100 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:2tcs-710-710-aleg-legend-2000gb-pciegen3x4":[
-"ADATA Legend Aleg-710-2TCS 2TB NVMe Gen3 Ssd",
+"ADATA Legend 710 2TB NVMe Gen3 M.2",
 "storage"
 ],
 "model:storage:2tcs-960-960-aleg-legend-2000gb-pciegen4x4-m22280":[
-"SSD ADATA LEGEND 960 2TB ALEG 960 2TCS",
+"ADATA Legend 960 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:32261-usb-m2":[
@@ -29128,7 +28948,7 @@
 "storage"
 ],
 "model:storage:480g-a400-sa400s37-480gb-sata-25inch":[
-"SSD Kingston A400 480GB SATA3 7",
+"Kingston A400 480GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:4m2g5-cst-x16-x4-pciex16-m22242m22260m22280":[
@@ -29136,7 +28956,7 @@
 "storage"
 ],
 "model:storage:4tb-8100-gx-nvme-optimus-pro-4000gb-nvme":[
-"SanDisk Optimus GX PRO 4TB NVMe M.2-2280",
+"SanDisk Optimus GX PRO 8100 4TB NVMe M.2-2280",
 "storage"
 ],
 "model:storage:4tb-purple-4000gb":[
@@ -29144,7 +28964,7 @@
 "storage"
 ],
 "model:storage:4tcs-960-960-aleg-legend-4000gb-pciegen4x4":[
-"ADATA Legend Aleg-960-4TCS 4TB NVMe Gen4 Ssd",
+"ADATA Legend 960 4TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:4xb7a82290-max-thinksystem-960gb-serialataiii-25":[
@@ -29171,20 +28991,16 @@
 "SanDisk Sdssda-500G-G28 500GB SATA SSD 2.5-inch",
 "storage"
 ],
-"model:storage:500gb-5100-nvme-optimus-500gb-nvme":[
-"SanDisk Optimus 500GB NVMe M.2-2280",
-"storage"
-],
 "model:storage:500gb-m450-spatium-v1-500gb-pcie4":[
-"MSI Spatium M450 V1 500GB NVMe Ssd",
+"MSI Spatium M450 V1 500GB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:5100-optimus-1000gb-pciegen40-m22280":[
-"SanDisk 1TB NVMe Gen4 M.2-2280 (SDSP51100TAN-000E0)",
+"SanDisk Optimus 5100 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:5100-optimus-500gb-pcie4-m22280":[
-"SanDisk Optimus 500GB NVMe Gen4 M.2-2280",
+"SanDisk Optimus 5100 500GB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:512e-enterprise-mg-series-10000gb-sata-35":[
@@ -29192,7 +29008,7 @@
 "storage"
 ],
 "model:storage:512gb-fa100-512gb-pciegen30-m22280":[
-"Acer GEN 512GB NVMe Gen3 M.2-2280",
+"Acer 512GB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:512gb-fa100-512gb-pciegen30-m22280-2":[
@@ -29200,19 +29016,19 @@
 "storage"
 ],
 "model:storage:512gcs-710-710-aleg-legend-512gb-pciegen3x4-m22280":[
-"SSD ADATA LEGEND 710 ALEG 710 512GCS",
+"ADATA Legend 710 512GB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:512gqn-sd250-sd250-500gb-sata-25":[
-"AFOX SD250 III SD250-512GQN 500GB SATA SSD 2.5\"",
+"AFOX SD250 512GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:512gr-ault-su680-su680-512gb-sata":[
-"ADATA SU680 Ault-SU680-512GR 512GB SATA SSD 2.5\"",
+"ADATA SU680 512GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:512rb-lns100-lns100-512gb-sata-25":[
-"Lexar LNS100-512RB 512GB SATA SSD 2.5\"",
+"Lexar LNS100 512GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:710-legend-1000gb-m22280":[
@@ -29221,14 +29037,6 @@
 ],
 "model:storage:710-legend-2000gb-m22280":[
 "ADATA Legend 2TB M.2-2280 Ssd",
-"storage"
-],
-"model:storage:7100-gx-optimus-1000gb-pciegen40x4-m22280":[
-"SanDisk 1TB NVMe Gen4 M.2-2280 (SDSP71100TAN-000E0)",
-"storage"
-],
-"model:storage:7100-gx-optimus-2000gb-pciegen40x4-m22280":[
-"SanDisk 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:750-series-400gb-pciex4-pciecard":[
@@ -29244,31 +29052,31 @@
 "storage"
 ],
 "model:storage:790-lnm-2000gb-pciegen4x4-m22280":[
-"SSD Lexar LNM 790 2TB M.2 NVMe",
+"Lexar LNM-790 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:8100-gx-optimus-pro-1000gb-pciegen50x4-m22280":[
-"SanDisk 1TB NVMe Gen5 M.2-2280",
+"SanDisk Optimus GX PRO 8100 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:8100-gx-optimus-pro-2000gb-pciegen50x4-m22280":[
-"SanDisk 2TB NVMe Gen5 M.2-2280",
+"SanDisk Optimus GX PRO 8100 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:870-evo-2000gb-sata-25inch":[
-"Samsung EVO III 2TB SATA SSD 2.5-inch",
+"Samsung 870 EVO 2TB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:870-evo-250gb-sata-25inch":[
-"Samsung EVO III 250GB SATA SSD 2.5-inch",
+"Samsung 870 EVO 250GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:870-evo-500gb-sata-25inch":[
-"Samsung EVO III 500GB SATA SSD 2.5-inch",
+"Samsung 870 EVO 500GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:8tb-pro-purple-smart-video-wd-8000gb":[
-"Western Digital WD Purple PRO Smart 8TB 3.5\"",
+"Western Digital WD Purple PRO 8TB 3.5\"",
 "storage"
 ],
 "model:storage:960-legend-1000gb-m22280":[
@@ -29288,7 +29096,7 @@
 "storage"
 ],
 "model:storage:960g-a400-sa400s37-960gb-sata-25inch":[
-"Kingston A400 SA400S37/960G 960GB SSD",
+"Kingston A400 SA400S37 960GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:960gb-s270-spatium-960gb-sata":[
@@ -29304,11 +29112,11 @@
 "storage"
 ],
 "model:storage:990-evo-1000gb-pcie4-m22280":[
-"Samsung EVO Plus 1TB NVMe Gen5 M.2",
+"Samsung 990 EVO Plus 1TB NVMe Gen5 M.2",
 "storage"
 ],
 "model:storage:990-evo-2000gb-pcie4-m22280":[
-"Samsung EVO Plus 2TB NVMe Gen5 M.2",
+"Samsung 990 EVO Plus 2TB NVMe Gen5 M.2",
 "storage"
 ],
 "model:storage:990-evo-4000gb-pcie4-m22280":[
@@ -29316,23 +29124,23 @@
 "storage"
 ],
 "model:storage:990-heatsink-pro-1000gb-m2-m22280":[
-"Samsung SSD 1TB 990 PRO NVMe M.2 (MZ-V9P1T0CW)",
+"Samsung 990 PRO Heatsink 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:990-heatsink-pro-4000gb-m2pcie-m22280":[
-"Samsung SSD 4TB 990 PRO NVMe M.2 (MZ-V9P4T0CW)",
+"Samsung 990 PRO Heatsink 4TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:990-pro-1000gb-nvme-m2":[
-"Samsung SSD 1TB 990 PRO NVMe M.2 (MZ-V9P1T0BW)",
+"Samsung 990 PRO 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:990-pro-2000gb-m2pcie-m22280":[
-"Samsung SSD 2TB 990 PRO NVMe M.2",
+"Samsung 990 PRO 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:990-pro-4000gb-m2-m22280":[
-"Samsung SSD 4TB 990 PRO NVMe M.2 (MZ-V9P4T0BW)",
+"Samsung 990 PRO 4TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:a400-256gb-sata-25":[
@@ -29340,7 +29148,7 @@
 "storage"
 ],
 "model:storage:a58-ace-sp001tbss3a58a25-1000gb-sata-25":[
-"Silicon Power ACE A58 III SP001TBSS3A58A25 1TB SATA SSD 2.5\"",
+"Silicon Power ACE A58 1TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:ai-s300-surveillance-8000gb-sata-35":[
@@ -29348,11 +29156,11 @@
 "storage"
 ],
 "model:storage:ai-skyhawk-10000gb-sata-35":[
-"Seagate 256MB Skyhawk AI 10TB 3.5\" Hdd",
+"Seagate Skyhawk AI 10TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ai-skyhawk-12000gb-sata-35":[
-"Seagate Skyhawk III 7200RPM 512MB 12TB 3.5\" Hdd",
+"Seagate Skyhawk 12TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ai-skyhawk-16000gb-sata-35":[
@@ -29360,15 +29168,15 @@
 "storage"
 ],
 "model:storage:ai-skyhawk-20000gb-sata-35":[
-"Seagate Skyhawk 7200RPM 256MB 20TB 3.5\" Hdd",
+"Seagate Skyhawk 20TB 3.5\" Hdd (ST20000VE002)",
 "storage"
 ],
 "model:storage:ai-skyhawk-20000gb-sata-35-2":[
-"Seagate Skyhawk 7200RPM 512MB 20TB 3.5\" Hdd",
+"Seagate Skyhawk 20TB 3.5\" Hdd (ST20000VE003)",
 "storage"
 ],
 "model:storage:ai-skyhawk-8000gb-sata-35":[
-"Seagate Skyhawk 7200RPM 256MB 8TB 3.5\" Hdd",
+"Seagate Skyhawk 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ai238-1000gb-sata-25":[
@@ -29384,23 +29192,23 @@
 "storage"
 ],
 "model:storage:air-cooler-mp700-pcie5x4-pro-1000gb-m2pcie-m22280":[
-"Corsair SSD 1TB MP700 PRO NVMe PCIe5x4 M.2",
+"Corsair MP700 PRO 1TB NVMe Gen5 M.2-2280 (CSSD-F1000GBMP700PRO)",
 "storage"
 ],
 "model:storage:air-cooler-mp700-pcie5x4-pro-2000gb-m2pcie-m22280":[
-"Corsair SSD 2TB MP700 PRO NVMe PCIE5x4 M.2 (CSSD-F2000GBMP700PRO)",
+"Corsair MP700 PRO 2TB NVMe Gen5 M.2",
 "storage"
 ],
 "model:storage:air-cooler-mp700-pcie5x4-pro-4000gb-pcie5-m22280":[
-"Corsair SSD 4TB MP700 PRO NVMe PCIE5x4 M.2",
+"Corsair MP700 PRO 4TB NVMe Gen5 M.2-2280 (CSSD-F4000GBMP700PRO)",
 "storage"
 ],
 "model:storage:ap2tbas2280p4u-x4-2000gb-m2pcie-m22280":[
-"Apacer X4 2TB NVMe Gen3 M.2-2280",
+"Apacer 2TB NVMe Gen3 M.2-2280",
 "storage"
 ],
 "model:storage:black-sn7100-wd-1000gb-pciegen40-m22280":[
-"SanDisk 1TB NVMe Gen4 M.2-2280 (WDS100T4X0E)",
+"SanDisk 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:black-sn850p-wd-2000gb-pciegen4x4-m22280":[
@@ -29408,35 +29216,31 @@
 "storage"
 ],
 "model:storage:blue-wd-2000gb-sata-25":[
-"Western Digital Blue III 2TB 2.5\" Hdd",
+"Western Digital WD Blue 2TB 2.5\" Hdd",
 "storage"
 ],
 "model:storage:blue-wd-2000gb-sata-35":[
-"WD 2TB SATA3 256MB 7200rpm Blue",
+"Western Digital WD Blue 2TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:blue-wd-4000gb-sata-35":[
-"WD 4TB 256MB 5400 3.5 SATA3 Blue HDD",
+"Western Digital WD Blue 4TB 3.5\" Hdd (WD40EZAX)",
 "storage"
 ],
 "model:storage:blue-wd-4000gb-sata-35-2":[
-"WD 4TB 128MB 5400 3.5 SATA3 Blue HDD",
+"Western Digital WD Blue 4TB 3.5\" Hdd (WD40EZZX)",
 "storage"
 ],
 "model:storage:blue-wd-6000gb-sata-35":[
-"WD 6TB 256MB 5400 3.5 SATA3 Blue HDD",
+"Western Digital WD Blue 6TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:blue-wd-8000gb-sata-35":[
-"WD 8TB 256MB 5640 3.5 SATA3 Blue HDD",
+"Western Digital WD Blue 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:bulk-s300-surveillance-4000gb-sata-35":[
 "Toshiba S300 Surveillance 256MB 5400RPM 4TB 3.5'' Hdd",
-"storage"
-],
-"model:storage:c715-cras-1000gb-nvme":[
-"Klevv K01TBM2SP0-C7T 1TB NVMe Ssd",
 "storage"
 ],
 "model:storage:c715-cras-512gb-nvme":[
@@ -29444,23 +29248,23 @@
 "storage"
 ],
 "model:storage:cache-dc-hc320-ultrastar-8000gb-sata-35":[
-"Western Digital Ultrastar DC 8TB 3.5\" Hdd",
+"Western Digital Ultrastar DC HC320 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:cache-n300-12000gb-sata-35":[
-"Toshiba N300 III 512MB 12TB 3.5\" Hdd",
+"Toshiba N300 12TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:cache-n300-20000gb-sata-35":[
-"Toshiba N300 III 512MB 20TB 3.5\" Hdd",
+"Toshiba N300 20TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:cache-n300-pro-16000gb-sata-35":[
-"Toshiba N300 PRO III 512MB 16TB 3.5\" Hdd",
+"Toshiba N300 PRO 16TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:cache-n300-pro-18000gb-sata-35":[
-"Toshiba N300 PRO III 512MB 18TB 3.5\" Hdd",
+"Toshiba N300 PRO 18TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:cooling-mc1-pro-nvme-m2":[
@@ -29472,11 +29276,11 @@
 "storage"
 ],
 "model:storage:cssd-f2000gbmp700pnh-mp700-pcie5x4-pnh-2000gb-m2pcie-m22280":[
-"Corsair SSD 2TB MP700 PRO NVMe PCIE5x4 M.2 (CSSD-F2000GBMP700PNH)",
+"Corsair MP700 PNH 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:ct1000t705ssd5-t705-1000gb-nvme-m22280":[
-"Crucial T705 CT1000T705SSD5 1TB NVMe Gen5 M.2-2280",
+"Crucial T705 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:cx2-1000gb-sata-25inch":[
@@ -29484,11 +29288,11 @@
 "storage"
 ],
 "model:storage:cx2-256gb-sata-25inch":[
-"Team Group CX2 III 256GB SATA SSD 2.5-inch",
+"Team Group CX2 256GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:cx2-512gb-sata-25inch":[
-"Team Group CX2 III 512GB SATA SSD 2.5-inch",
+"Team Group CX2 512GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:d3-s4520-solidigm-7680gb-sata-25":[
@@ -29500,7 +29304,7 @@
 "storage"
 ],
 "model:storage:dc-enterprise-sn840-ultrastar-wd-7680gb-u2-25":[
-"WD Ultrastar DC SN840 7.68TB NVMe 2.5 Enterprise SSD",
+"Western Digital WD Ultrastar DC SN840 7680GB NVMe Gen3 2.5\"",
 "storage"
 ],
 "model:storage:dc-hc520-se-ultrastar-wd-12000gb-sata-35":[
@@ -29508,11 +29312,11 @@
 "storage"
 ],
 "model:storage:dc-hc550-ultrastar-16000gb-sata-35":[
-"WD Ultrastar DC HC550 16TB 7200 512MB SATA3",
+"Western Digital Ultrastar DC HC550 16TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:dc-hc580-ultrastar-24000gb-sata-35":[
-"Western Digital Ultrastar DC 24TB 3.5\" Hdd",
+"Western Digital Ultrastar DC HC580 24TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:dc-hc695-ultrastar-26000gb-sata-35":[
@@ -29528,19 +29332,19 @@
 "storage"
 ],
 "model:storage:elite-gen5x4-mp700-1000gb-pcie5-m22280":[
-"Corsair SSD 1TB MP700 ELITE NVMe Gen5x4 M.2",
+"Corsair MP700 Elite Heatsink 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:elite-gen5x4-mp700-2000gb-pcie5-m22280":[
-"Corsair SSD 2TB MP700 ELITE NVMe Gen5x4 M.2",
+"Corsair MP700 Elite Heatsink 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:elite-gen5x4-mp700-4000gb-m2pcie-m22280":[
-"Corsair MP700 ELITE 4TB Gen5 x4 NVMe M.2 SSD",
+"Corsair MP700 Elite Heatsink 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:enterprise-exos-28000gb-sata-35":[
-"Seagate 512MB Exos M Enterprise 28TB 3.5\" Hdd",
+"Seagate Exos M Enterprise 28TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-30000gb-sata-35":[
@@ -29552,19 +29356,19 @@
 "storage"
 ],
 "model:storage:enterprise-exos-x-16000gb-sata-35":[
-"Seagate III 7200RPM 512MB 16TB 3.5\" Hdd",
+"Seagate 16TB 3.5\" Hdd (ST16000NM002H)",
 "storage"
 ],
 "model:storage:enterprise-exos-x-20000gb-sata-35":[
-"Seagate 256MB Exos X20 Enterprise 20TB 3.5\" Hdd",
+"Seagate Exos X20 Enterprise 20TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-x-22000gb-sata-35":[
-"Seagate 512MB Exos X22 Enterprise 22TB 3.5\" Hdd",
+"Seagate Exos X22 Enterprise 22TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-x-24000gb-sata-35":[
-"Seagate 512MB Exos X24 Enterprise 24TB 3.5\" Hdd",
+"Seagate Exos X24 Enterprise 24TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-gold-wd-10000gb-sata-35":[
@@ -29572,7 +29376,7 @@
 "storage"
 ],
 "model:storage:enterprise-pm893-sed-8000gb-sata-25":[
-"Samsung 7.68TB PM893 SED Enterprise 8TB SATA SSD 2.5\"",
+"Samsung PM893 SED Enterprise 7680GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:exceria-g3-2000gb-pciegen40-m22280":[
@@ -29588,11 +29392,11 @@
 "storage"
 ],
 "model:storage:exceria-ltc10z480gg8-480gb-sata-25inch":[
-"KIOXIA EXCERIA SSD 480GB SATA",
+"KIOXIA 480GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:exceria-ltc10z960gg8-960gb-sata-25inch":[
-"KIOXIA EXCERIA SSD 960GB SATA",
+"KIOXIA 960GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:exos-enterprise-st6000nm019b-seagate-6000gb":[
@@ -29600,7 +29404,7 @@
 "storage"
 ],
 "model:storage:exos-x-18000gb-sata-35":[
-"Seagate III 7200RPM 256MB 18TB 3.5\" Hdd",
+"Seagate 18TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:fury-renegade-g5-5-0-2000gb-pcie5-m22280":[
@@ -29616,15 +29420,15 @@
 "storage"
 ],
 "model:storage:gen5x4-mp700-pro-1000gb-pciegen5-m22280":[
-"Corsair SSD 1TB MP700 PRO NVMe Gen5x4 M.2",
+"Corsair MP700 PRO 1TB NVMe Gen5 M.2-2280 (CSSD-F1000GBMP700PNH)",
 "storage"
 ],
 "model:storage:gen5x4-mp700-pro-se-2000gb-pciegen5-m22280":[
-"Corsair SSD 2TB MP700 PRO SE NVMe Gen5x4 M.2",
+"Corsair MP700 PRO SE 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:gen5x4-mp700-pro-se-4000gb-m2-m22280":[
-"Corsair 4.0TB MP700 PRO SE 4TB NVMe Gen5 M.2-2280",
+"Corsair MP700 PRO SE 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:gp-gstfs31256gtnd-256gb-sata-25":[
@@ -29648,15 +29452,15 @@
 "storage"
 ],
 "model:storage:hdwt720uzsva-s300-2000gb-sata":[
-"Toshiba HDWT720UZSVA 2TB 3.5\"",
+"Toshiba 2TB 3.5\"",
 "storage"
 ],
 "model:storage:hdwt840uzsva-s300-4000gb-sata":[
-"Toshiba HDWT840UZSVA 4TB 3.5\"",
+"Toshiba 4TB 3.5\"",
 "storage"
 ],
 "model:storage:hdwt860uzsva-s300-6000gb-sata":[
-"Toshiba HDWT860UZSVA 6TB 3.5\"",
+"Toshiba 6TB 3.5\"",
 "storage"
 ],
 "model:storage:iii-sata-vi550-2000gb-sata-25":[
@@ -29668,11 +29472,11 @@
 "storage"
 ],
 "model:storage:internal-vi7000g-1000gb-nvme-m2":[
-"Verbatim VI7000G Internal 1TB NVMe M.2",
+"Verbatim VI7000G Internal 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:ironwolf-nas-st6000vn006-6000gb-sata":[
-"Seagate Ironwolf NAS ST6000VN006 6TB 3.5\" Hdd",
+"Seagate Ironwolf NAS 6TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ironwolf-st10000vn000-10000gb-sata":[
@@ -29684,7 +29488,7 @@
 "storage"
 ],
 "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280":[
-"SSD Patriot VP4300 Lite 2TB M.2 PCIe Gen4 x4",
+"Patriot VP4300 Lite 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:lite-vp4300-vp4300l4tbm28h-x4-4000gb-gen4x4-m22280":[
@@ -29692,7 +29496,7 @@
 "storage"
 ],
 "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280":[
-"SSD Patriot VP4300 Lite 1TB M.2 PCIe Gen4 x4",
+"Patriot VP4300 Lite 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:lnm620-lnm620x256g-pcie3-rnnng-256gb-pcie3-m2":[
@@ -29708,11 +29512,11 @@
 "storage"
 ],
 "model:storage:lnq100x002t-nq100-rnnng-2000gb-sata-25":[
-"SSD Lexar NQ100 2TB",
+"Lexar NQ100 2TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:lns100-1000gb-sata-25":[
-"Lexar NS100 III 1TB SATA SSD 2.5\"",
+"Lexar NS100 1TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:lpx-mp600-pro-4000gb-m2pcie-m22280":[
@@ -29724,7 +29528,7 @@
 "storage"
 ],
 "model:storage:m461-spatium-1000gb-pciexpress40":[
-"MSI Spatium M461 1TB Ssd",
+"MSI Spatium M461 1TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:mp600-pcie4-pro-x4-4000gb-m2pcie-m22280":[
@@ -29756,7 +29560,7 @@
 "storage"
 ],
 "model:storage:ns100-2000gb-sata-25":[
-"Lexar NS100 III 2TB SATA SSD 2.5\"",
+"Lexar NS100 2TB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:nv3-s-series-1000gb-pciem2-m2":[
@@ -29764,7 +29568,7 @@
 "storage"
 ],
 "model:storage:p210-512gb-sata-25":[
-"Patriot P210 P210S512G25 512GB SATA SSD 2.5\"",
+"Patriot P210 512GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:pcie4-vi5000-1000gb-pciexpressgen4singleportx4lanes-m2":[
@@ -29784,7 +29588,7 @@
 "storage"
 ],
 "model:storage:purple-wd-10000gb-sata-35":[
-"Western Digital WD102PURP 10TB \"3.5 Hdd",
+"Western Digital WD Purple PRO 10TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:purple-wd-18000gb-sata-35":[
@@ -29796,19 +29600,19 @@
 "storage"
 ],
 "model:storage:purple-wd-4000gb-sata-35":[
-"Western Digital Purple III 4TB 3.5\" Hdd",
+"Western Digital WD Purple 4TB 3.5\" Hdd (WD43PURZ)",
 "storage"
 ],
 "model:storage:purple-wd-6000gb-sata-35":[
-"WD HDD 6TB 5400 256MB 3.5 SATA3 Purple",
+"Western Digital WD Purple 6TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:purple-wd-8000gb-sata-35":[
-"WD 8TB 256MB 5640 3.5 SATA3 Purple HDD",
+"Western Digital WD Purple 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:red-wd-4000gb-sata-35":[
-"Western Digital RED III 4TB 3.5\" Hdd",
+"Western Digital WD RED 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:s3-vi550-1000gb-sata-25":[
@@ -29832,7 +29636,7 @@
 "storage"
 ],
 "model:storage:sa53p-3840gb-sata-25":[
-"Phison Pascari SA53P 3.84TB III 3840GB SATA SSD 2.5\"",
+"Phison Pascari SA53P 3840GB SATA SSD 2.5\"",
 "storage"
 ],
 "model:storage:skyhawk-st8000vx010-surveillance-8000gb-sata":[
@@ -29888,11 +29692,11 @@
 "storage"
 ],
 "model:storage:t705-4000gb-nvme-m22280":[
-"Crucial T705 4TB NVMe Gen5 M.2-2280 (CT4000T705SSD3)",
+"Crucial T705 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:t705-4000gb-nvme-m22280-2":[
-"Crucial T705 4TB NVMe Gen5 M.2-2280 (CT4000T705SSD5)",
+"Crucial T705 Heatsink 4TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:vi3000-1000gb-nvme-m22280":[
@@ -29924,27 +29728,27 @@
 "storage"
 ],
 "model:storage:wd11purz-1000gb-sata":[
-"Western Digital WD Purple WD11PURZ 1TB 3.5\"",
+"Western Digital WD Purple 1TB 3.5\"",
 "storage"
 ],
 "model:storage:wd20earz-2000gb-sata":[
-"Western Digital WD20EARZ 2TB 3.5\"",
+"Western Digital 2TB 3.5\"",
 "storage"
 ],
 "model:storage:wd23purz-2000gb-sata":[
-"Western Digital WD Purple WD23PURZ 2TB 3.5\"",
+"Western Digital WD Purple 2TB 3.5\"",
 "storage"
 ],
 "model:storage:wd34purz-3000gb-sata":[
-"Western Digital WD Purple WD34PURZ 3TB 3.5\"",
+"Western Digital WD Purple 3TB 3.5\"",
 "storage"
 ],
 "model:storage:wd40efpx-4000gb-sata":[
-"Western Digital WD40EFPX 4TB 3.5\"",
+"Western Digital WD Red Plus 4TB 3.5\" (WD40EFPX)",
 "storage"
 ],
 "model:storage:wd40efzz-4000gb-sata":[
-"Western Digital WD RED Plus NAS 4TB 3.5\"",
+"Western Digital WD Red Plus 4TB 3.5\" (WD40EFZZ)",
 "storage"
 ],
 "model:storage:wd60efpx-6000gb-sata":[
@@ -29952,7 +29756,7 @@
 "storage"
 ],
 "model:storage:x300-8000gb-sata-35":[
-"Toshiba X300 512MB 8TB 3.5\" Hdd",
+"Toshiba X300 8TB 3.5\" Hdd",
 "storage"
 ],
 "motherboard:asus:b860m-max-gaming-ax":[
