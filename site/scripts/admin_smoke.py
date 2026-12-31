@@ -64,6 +64,15 @@ SPEC_REPORT = {
 }
 
 
+REPORTS = [
+    {"id": "2026-11-19T10:00:00.000Z:0a1b2c3d", "at": "2026-11-19T10:00:00.000Z", "kind": "spec",
+     "product": LONG_PRODUCT_ID, "category": "memory", "field": "cas_latency", "shown": "", "fix": "30",
+     "source": "https://example.com/" + "long-address/" * 12, "note": "On the box"},
+    {"id": "2026-11-18T10:00:00.000Z:0a1b2c3e", "at": "2026-11-18T10:00:00.000Z", "kind": "bug",
+     "note": "The menu does not open", "page": "/#/build", "device": "390x844 · he", "done": NOW},
+]
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format: str, *args: object) -> None:
         pass
@@ -116,6 +125,8 @@ def main() -> int:
                     body = {"alerts": []}
                 elif path.endswith("/visitors"):
                     body = {"days": [], "months": [], "all": 0}
+                elif path.endswith("/reports"):
+                    body = {"reports": REPORTS}
                 elif path.endswith("/activity"):
                     hot = {"parts": [], "builds": []}
                     body = {"now": 0, "live": [], "weeks": [], "capped": False, "week": hot, "month": hot}
@@ -157,7 +168,7 @@ def main() -> int:
 
         for width in (320, 375, 768, 1280):
             for theme in ("light", "dark"):
-                for tab in ("tonight", "calendar", "new", "gone", "prices", "catalog", "log", "quality", "visitors"):
+                for tab in ("tonight", "calendar", "new", "gone", "prices", "catalog", "log", "quality", "visitors", "reports"):
                     def route_check(page, calls, tab=tab):
                         open_page(page, "#" + tab)
                         assert page.locator('#main').inner_text().strip(), "empty screen"

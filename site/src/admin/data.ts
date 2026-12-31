@@ -8,6 +8,7 @@ import { CHECKS_SCHEMA, OPS_SCHEMA } from "../ops/types";
 import { HIDDEN_CATEGORY } from "../i18n";
 import type { ActivityStats } from "../activity";
 import type { VisitorStats } from "../popular";
+import type { StoredReport } from "../report";
 import type { Product } from "../types";
 
 export interface RunRow {
@@ -75,6 +76,30 @@ export async function loadRuns(): Promise<RunRow[] | null> {
     return Array.isArray(runs) ? runs : null;
   } catch {
     return null;
+  }
+}
+
+/** Visitor reports, open ones first; null when unavailable. */
+export async function loadReports(): Promise<StoredReport[] | null> {
+  try {
+    const { reports } = await getJson<{ reports: StoredReport[] }>("/api/admin/reports");
+    return Array.isArray(reports) ? reports : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function markReport(id: string, done: boolean): Promise<boolean> {
+  try {
+    const res = await fetch("/api/admin/reports", {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id, done }),
+    });
+    return res.ok;
+  } catch {
+    return false;
   }
 }
 

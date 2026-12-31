@@ -1,8 +1,11 @@
 import { attributeLabel, specGroupLabel, t } from "../../i18n";
 import { displaySpecFields, formatSpecValue, specApplies, specValue } from "../../specs";
+import { icon } from "../../icons";
 import type { Lang, Product } from "../../types";
+import { button } from "../../ui/button";
 import { card } from "../../ui/card";
 import { html, type Html } from "../../ui/html";
+import { specFlag } from "../../ui/reportDialog";
 import { specCell } from "../../ui/spec";
 
 /**
@@ -36,12 +39,15 @@ export function specsCard(product: Product, lang: Lang, categoryProducts?: Produ
     return html`<details class="acc"${known > 0 ? html` open` : ""}>
       <summary>${specGroupLabel(group, lang)}<span class="acc__meta">${known} / ${fields.length}</span></summary>
       <dl class="acc__body spec-list">
-        ${fields.map(
-          (f) => html`<div class="spec-row"><dt>${attributeLabel(f.name, lang, product.category)}</dt><dd>${specCell(specValue(product, f.name), lang)}</dd></div>`
-        )}
+        ${fields.map((f) => {
+          const label = attributeLabel(f.name, lang, product.category);
+          return html`<div class="spec-row"><dt>${label}</dt><dd>${specCell(specValue(product, f.name), lang)}${specFlag(f.name, label, lang)}</dd></div>`;
+        })}
       </dl>
     </details>`;
   });
 
-  return card(html`${sections}`, { title: t(lang, "specsHeading"), className: "specs", id: "pdp-specs" });
+  const report = html`<p class="specs__report">${t(lang, "reportSpecAsk")}
+    ${button({ label: t(lang, "reportSpecButton"), icon: icon("flag", 15), size: "sm", data: { "report-spec": "" } })}</p>`;
+  return card(html`${sections}${report}`, { title: t(lang, "specsHeading"), className: "specs", id: "pdp-specs" });
 }

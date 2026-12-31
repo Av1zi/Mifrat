@@ -19,6 +19,7 @@ and secrets). No secret ever goes into git or a GitHub workflow.
     stock), the quality queue
   - Header: **Reload** fetches the newest deployed report; **Rebuild report**
     regenerates it from the latest scrapes (needs `GH_DISPATCH_TOKEN`)
+  - Reports: wrong specs and bugs sent by visitors, with a Done button
   - Alerts & runs
 - **A daily scrape report at 10:00 Israel time**, one line per vendor. It is
   silent when every line is ✅ and buzzes once when anything is ⚠️ or ❌.

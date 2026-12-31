@@ -5,6 +5,7 @@
  * - GET  /api/lists/:id  fetch a stored build -> { id, build }
  * - POST /api/visit      add one to the anonymous visitor count
  * - POST /api/activity   anonymous live, part-view and build-open counts
+ * - POST /api/report     a visitor's report of a wrong spec or a bug
  * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
  * - GET  /list/:id        the app, with the build's own link preview (preview-worker.ts)
  * - GET  /api/preview/:id.jpg  the picture of that preview
@@ -28,6 +29,7 @@ import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse,
 import { POPULAR_ENABLED } from "./src/popular";
 import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
 import { buildFacts, findParts, listPage, pictureVersion, previewImage } from "./preview-worker";
+import { parseReport, saveReport } from "./report-worker";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
   canonicalizeListBuild,
@@ -93,6 +95,8 @@ const ID_ATTEMPTS = 5;
 const MAX_VISIT_BYTES = 64;
 // Ten ids of up to 200 characters, plus the JSON around them.
 const MAX_ACTIVITY_BYTES = 4096;
+// Every field at its limit in Hebrew, two bytes a letter.
+const MAX_REPORT_BYTES = 8192;
 // Abuse guards, cheapest first: header checks, the LISTS_RATE_LIMITER
 // binding (approximate, per Cloudflare location) backed by a per-isolate
 // limiter, then O(1) D1 growth caps for genuinely new builds. A zone WAF
@@ -107,7 +111,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_POSTS_PER_IP_PER_MIN = 20;
 // Per address and UTC day, so one address cannot spend the site-wide caps above
 // or D1's daily writes. Generous, because phones often share an address.
-const MAX_PER_IP_PER_DAY = { lists: 500, visit: 500, activity: 600 };
+const MAX_PER_IP_PER_DAY = { lists: 500, visit: 500, activity: 600, report: 30 };
 const ipHits = new Map<string, number[]>();
 
 // Insert-only rowid table: MAX(rowid) is the row count, and the row
@@ -489,15 +493,18 @@ async function handlePreviewImage(file: string, url: URL, env: Env, ctx: WorkerC
   return new Response(null, { status: 302, headers: { ...SECURITY_HEADERS, location: "/og-image.png", "cache-control": "no-store" } });
 }
 
-/** Anonymous counts from the site's own pages only; no address or visitor id is stored. */
+/**
+ * Anonymous counts and reports from the site's own pages only; no address or
+ * visitor id is stored. `store` answers false when a site-wide limit is reached.
+ */
 async function handleCount<T>(
   request: Request,
   url: URL,
   env: Env,
-  kind: "visit" | "activity",
+  kind: "visit" | "activity" | "report",
   maxBytes: number,
   parse: (input: unknown) => T | null,
-  count: (db: StatsDb, value: T, now: Date) => Promise<void>
+  store: (db: StatsDb, value: T, now: Date) => Promise<void | boolean>
 ): Promise<Response> {
   if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
   if (!isJsonContentType(request.headers.get("content-type"))) {
@@ -506,6 +513,8 @@ async function handleCount<T>(
   if (isCrossSite(request, url)) return json({ error: "cross-site request" }, 403);
   // The workers.dev address keeps its own browser storage: counting it too
   // would count the same browser twice.
+  // A report must not look sent when it was not.
+  if (url.origin !== DEFAULT_ORIGIN && kind === "report") return json({ error: "reports are sent on mifrat.me" }, 403);
   if (url.origin !== DEFAULT_ORIGIN) return new Response(null, { status: 204, headers: SECURITY_HEADERS });
   if (await isOverRateLimit(`${kind}:${rateLimitKey(clientIp(request))}`, env)) {
     return tooMany(60);
@@ -520,7 +529,8 @@ async function handleCount<T>(
   if (!value) return json({ error: `bad ${kind}` }, 400);
   if (await isOverDailyLimit(kind, request)) return tooMany(secondsToUtcMidnight());
   try {
-    await count(env.LISTS_DB as unknown as StatsDb, value, new Date());
+    const stored = await store(env.LISTS_DB as unknown as StatsDb, value, new Date());
+    if (stored === false) return tooMany(secondsToUtcMidnight());
   } catch (err) {
     return storageError(kind, err);
   }
@@ -572,6 +582,10 @@ export default {
     if (path === "/api/activity") {
       if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
       return handleCount(request, url, env, "activity", MAX_ACTIVITY_BYTES, parseActivity, countActivity);
+    }
+    if (path === "/api/report") {
+      if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
+      return handleCount(request, url, env, "report", MAX_REPORT_BYTES, parseReport, saveReport);
     }
     if (POPULAR_ENABLED && path === "/api/popular") {
       if (request.method !== "GET") return json({ error: "method not allowed" }, 405);

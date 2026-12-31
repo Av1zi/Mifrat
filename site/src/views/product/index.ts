@@ -11,6 +11,7 @@ import { loadSignals } from "../../signals";
 import { setPageTitle } from "../../titles";
 import { card } from "../../ui/card";
 import { bindPageTabs, pageHero } from "../../ui/pageHero";
+import { reportSpec } from "../../ui/reportDialog";
 import { syncPickControls } from "../../ui/pick";
 import { signalBadges } from "../../ui/signal";
 import { html, mount } from "../../ui/html";
@@ -143,6 +144,10 @@ export async function renderProduct(
   bindThumbs(container);
   syncPickControls();
   bindBuyBar(container);
+  container.querySelector("#pdp-specs")?.addEventListener("click", (e) => {
+    const flag = (e.target as HTMLElement).closest<HTMLElement>("[data-report-spec]");
+    if (flag) reportSpec(product, lang, flag.dataset.reportSpec);
+  });
 
   const add = container.querySelector<HTMLButtonElement>("#pdp-add");
   if (add && slot) {

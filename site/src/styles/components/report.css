@@ -1,0 +1,57 @@
+/* Report dialogs. Built on .confirm. */
+.report {
+  width: min(30rem, calc(100vw - 2 * var(--sp-4)));
+  max-height: calc(100dvh - 2 * var(--sp-4));
+  overflow-y: auto;
+}
+
+.report__field {
+  display: grid;
+  gap: var(--sp-1);
+  margin-top: var(--sp-4);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+}
+
+/* 16px: iPhones zoom the page when a smaller field is focused. */
+.report__field .input,
+.report__field .select {
+  width: 100%;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  font-weight: var(--fw-regular);
+}
+
+.report__field .report__note {
+  padding-block: var(--sp-2);
+  resize: vertical;
+}
+
+.report .report__shown,
+.report .report__hint {
+  font-size: var(--fs-sm);
+}
+
+.report .report__hint {
+  color: var(--text-3);
+}
+
+.report .report__error {
+  color: var(--err);
+  font-size: var(--fs-sm);
+}
+
+.report__sent {
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.report__sent summary {
+  padding-block: var(--sp-1);
+  cursor: pointer;
+}
+
+.report__sent p {
+  overflow-wrap: anywhere;
+  text-align: start;
+}
