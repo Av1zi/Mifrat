@@ -135,7 +135,9 @@ describe("search normalisation and scoring", () => {
     const card = row("PNY GeForce RTX 5070 12GB");
     expect(searchScore(searchTokens("rtx5070"), card)).toBeGreaterThanOrEqual(0);
     expect(searchScore(searchTokens("rtx5080"), card)).toBe(-1);
-    expect(searchScore(searchTokens("i514600kf"), row("Intel Core i5 14600KF Tray"))).toBeGreaterThanOrEqual(0);
+    expect(
+      searchScore(searchTokens("i514600kf"), row("Intel Core i5 14600KF Tray"))
+    ).toBeGreaterThanOrEqual(0);
   });
 
   it("reads Hebrew brand names", () => {

@@ -56,7 +56,11 @@ describe("Eilat price display", () => {
   it("names the shop next to each price in the copied parts list", async () => {
     const { exportLines } = await import("../src/views/builder/parts");
     vi.stubGlobal("location", { origin: "https://mifrat.me", pathname: "/" });
-    const ctx = { lang: "he", currency: "ILS", parts: new Map([["cpu", [p]]]) } as unknown as BuilderCtx;
+    const ctx = {
+      lang: "he",
+      currency: "ILS",
+      parts: new Map([["cpu", [p]]]),
+    } as unknown as BuilderCtx;
     expect(exportLines(ctx, "text").split("\n")[0]).toMatch(/ @ TMS$/);
     vi.unstubAllGlobals();
   });
