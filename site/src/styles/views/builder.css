@@ -41,15 +41,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
   gap: var(--sp-2) var(--sp-4);
   padding: var(--sp-4);
 }
 
-/* Link and its copy button are one control. */
+/* Link and its copy button are one control, as wide as a short link needs:
+   the buttons follow it directly, so no gap opens on wide screens. */
 .build-share__link {
   display: flex;
-  flex: 1 1 32rem;
+  flex: 0 1 26rem;
   align-items: center;
   gap: var(--sp-2);
   min-width: 0;
@@ -104,8 +104,9 @@
   gap: var(--sp-2);
 }
 
+/* Beside the buttons where it fits, otherwise on its own line. */
 .build-share__note {
-  flex-basis: 100%;
+  flex: 1 1 18rem;
 }
 
 .export-menu {
