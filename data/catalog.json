@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T14:23:44.547664+00:00",
+  "generated_at": "2026-12-31T15:10:18.350325+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -450179,9 +450179,9 @@
         "fan_size": 120,
         "fan_count": 2,
         "fans": 2,
-        "sockets": "AM5",
-        "socket_compat": "AM5",
-        "socket": "AM5",
+        "sockets": "LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "White",
@@ -450288,6 +450288,9 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
+          "LGA1700",
+          "LGA1851",
+          "AM4",
           "AM5"
         ],
         "connectors": null,
@@ -450298,7 +450301,7 @@
         "color": "catalog",
         "radiator_size_mm": "reference",
         "fan_size_mm": "catalog",
-        "sockets": "vendor",
+        "sockets": "override",
         "fan_count": "catalog",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -457887,9 +457890,9 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "LGA1851",
-        "socket_compat": "LGA1851",
-        "socket": "LGA1851",
+        "sockets": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB"
       },
@@ -458075,14 +458078,19 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
-          "LGA1851"
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
+          "AM4",
+          "AM5"
         ],
         "connectors": null,
         "lighting": "ARGB",
         "color": null
       },
       "spec_sources": {
-        "sockets": "vendor",
+        "sockets": "override",
         "radiator_size_mm": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -458735,9 +458743,9 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "LGA1851",
-        "socket_compat": "LGA1851",
-        "socket": "LGA1851",
+        "sockets": "LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "Black",
@@ -458844,7 +458852,10 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
-          "LGA1851"
+          "LGA1700",
+          "LGA1851",
+          "AM4",
+          "AM5"
         ],
         "connectors": null,
         "lighting": "ARGB",
@@ -458853,7 +458864,7 @@
       "spec_sources": {
         "radiator_size_mm": "reference",
         "fan_size_mm": "catalog",
-        "sockets": "vendor",
+        "sockets": "override",
         "fan_count": "catalog",
         "lighting": "vendor",
         "model": "vendor",
@@ -458887,9 +458898,9 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "LGA1851",
-        "socket_compat": "LGA1851",
-        "socket": "LGA1851",
+        "sockets": "LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "White",
@@ -458996,7 +459007,10 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
-          "LGA1851"
+          "LGA1700",
+          "LGA1851",
+          "AM4",
+          "AM5"
         ],
         "connectors": null,
         "lighting": "ARGB",
@@ -459006,7 +459020,7 @@
         "color": "catalog",
         "radiator_size_mm": "reference",
         "fan_size_mm": "catalog",
-        "sockets": "vendor",
+        "sockets": "override",
         "fan_count": "catalog",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -477234,9 +477248,9 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "AM4, AM5",
-        "socket_compat": "AM4, AM5",
-        "socket": "AM4, AM5",
+        "sockets": "LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "Black",
@@ -477396,6 +477410,8 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
+          "LGA1700",
+          "LGA1851",
           "AM4",
           "AM5"
         ],
@@ -477404,7 +477420,7 @@
         "color": "Black"
       },
       "spec_sources": {
-        "sockets": "vendor",
+        "sockets": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -478194,9 +478210,9 @@
         "fan_size": 140,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "AM5",
-        "socket_compat": "AM5",
-        "socket": "AM5",
+        "sockets": "LGA1700, AM5",
+        "socket_compat": "LGA1700, AM5",
+        "socket": "LGA1700, AM5",
         "lighting": "3 pin",
         "led": "3 pin",
         "color": "Black",
@@ -478303,6 +478319,7 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
+          "LGA1700",
           "AM5"
         ],
         "connectors": null,
@@ -478313,7 +478330,7 @@
         "color": "vendor",
         "radiator_size_mm": "vendor",
         "fan_size_mm": "vendor",
-        "sockets": "vendor",
+        "sockets": "override",
         "fan_count": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -478346,9 +478363,9 @@
         "fan_size": 140,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "AM5",
-        "socket_compat": "AM5",
-        "socket": "AM5",
+        "sockets": "LGA1700, AM5",
+        "socket_compat": "LGA1700, AM5",
+        "socket": "LGA1700, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "White",
@@ -478455,6 +478472,7 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
+          "LGA1700",
           "AM5"
         ],
         "connectors": null,
@@ -478465,7 +478483,7 @@
         "color": "vendor",
         "radiator_size_mm": "vendor",
         "fan_size_mm": "vendor",
-        "sockets": "vendor",
+        "sockets": "override",
         "fan_count": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -480760,9 +480778,9 @@
         "fans": 2,
         "noise_db": 33.0,
         "noise_level": "33.0 dB",
-        "sockets": "LGA1851",
-        "socket_compat": "LGA1851",
-        "socket": "LGA1851",
+        "sockets": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
         "lighting": "RGB",
         "led": "RGB"
       },
@@ -480859,7 +480877,12 @@
         "noise_db": 33.0,
         "airflow_cfm": null,
         "sockets": [
-          "LGA1851"
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
+          "AM4",
+          "AM5"
         ],
         "connectors": null,
         "lighting": "RGB",
@@ -480868,7 +480891,7 @@
       "spec_sources": {
         "noise_db": "vendor",
         "model": "vendor",
-        "sockets": "vendor",
+        "sockets": "override",
         "radiator_size_mm": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -483623,9 +483646,9 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "LGA1700, AM5",
-        "socket_compat": "LGA1700, AM5",
-        "socket": "LGA1700, AM5",
+        "sockets": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "Black",
@@ -483722,7 +483745,11 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
+          "LGA115X",
+          "LGA1200",
           "LGA1700",
+          "LGA1851",
+          "AM4",
           "AM5"
         ],
         "connectors": null,
@@ -483737,7 +483764,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "color": "catalog",
-        "sockets": "extracted",
+        "sockets": "override",
         "lighting": "extracted"
       }
     },
@@ -483766,9 +483793,9 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
-        "sockets": "LGA1700, AM5",
-        "socket_compat": "LGA1700, AM5",
-        "socket": "LGA1700, AM5",
+        "sockets": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
         "lighting": "ARGB",
         "led": "ARGB",
         "color": "White",
@@ -483869,7 +483896,11 @@
         "noise_db": null,
         "airflow_cfm": null,
         "sockets": [
+          "LGA115X",
+          "LGA1200",
           "LGA1700",
+          "LGA1851",
+          "AM4",
           "AM5"
         ],
         "connectors": null,
@@ -483884,7 +483915,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "sockets": "extracted",
+        "sockets": "override",
         "lighting": "extracted"
       }
     },
@@ -580163,9 +580194,9 @@
         "psu_included": "Not included",
         "power_supply": "Not included",
         "psu": "Not included",
-        "mb_form_factors": "Mini ITX",
-        "supported_mb_form_factors": "Mini ITX",
-        "motherboard_support": "Mini ITX",
+        "mb_form_factors": "ATX, Micro ATX, Mini ITX",
+        "supported_mb_form_factors": "ATX, Micro ATX, Mini ITX",
+        "motherboard_support": "ATX, Micro ATX, Mini ITX",
         "max_gpu_length_mm": 408,
         "maximum_video_card_length": "408mm",
         "gpu_max_length_mm": 408,
@@ -580565,6 +580596,8 @@
         "side_panel": "Windowed",
         "psu_included": "Not included",
         "mb_form_factors": [
+          "ATX",
+          "Micro ATX",
           "Mini ITX"
         ],
         "max_gpu_length_mm": 408,
@@ -580597,7 +580630,7 @@
       "spec_sources": {
         "color": "vendor",
         "type": "vendor",
-        "mb_form_factors": "vendor",
+        "mb_form_factors": "override",
         "expansion_slots": "vendor",
         "front_usb": "vendor",
         "max_cooler_height_mm": "manufacturer",
@@ -717566,9 +717599,9 @@
         "noise_level": "24.8 dB",
         "height_mm": 168,
         "cooler_height_mm": 168,
-        "sockets": "AM4, AM5",
-        "socket_compat": "AM4, AM5",
-        "socket": "AM4, AM5",
+        "sockets": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket_compat": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
+        "socket": "LGA115X, LGA1200, LGA1700, LGA1851, AM4, AM5",
         "tdp_w": 230,
         "tdp": "230W",
         "cooling_capacity_w": 230,
@@ -717734,6 +717767,10 @@
         "airflow_cfm": null,
         "height_mm": 168,
         "sockets": [
+          "LGA115X",
+          "LGA1200",
+          "LGA1700",
+          "LGA1851",
           "AM4",
           "AM5"
         ],
@@ -717747,7 +717784,7 @@
         "height_mm": "override",
         "fan_size_mm": "vendor",
         "tdp_w": "vendor",
-        "sockets": "vendor",
+        "sockets": "override",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
@@ -821278,9 +821315,6 @@
         "tdp_w": 285,
         "tdp": "285W",
         "power_consumption": 285,
-        "recommended_psu_w": 285,
-        "minimum_psu_w": 285,
-        "psu_requirement_w": 285,
         "cooling": "Air",
         "cooler_type": "Air",
         "length": "267 mm"
@@ -821451,7 +821485,7 @@
         "max_resolution": null,
         "length_mm": 267,
         "tdp_w": 285,
-        "recommended_psu_w": 285,
+        "recommended_psu_w": null,
         "cooling": "Air",
         "fan_count": null,
         "external_power": null,
@@ -821469,7 +821503,6 @@
         "directx": "vendor",
         "opengl": "vendor",
         "interface": "vendor",
-        "recommended_psu_w": "vendor",
         "cooling": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -838294,9 +838327,9 @@
         "length_mm": 200,
         "gpu_length_mm": 200,
         "card_length_mm": 200,
-        "recommended_psu_w": 150,
-        "minimum_psu_w": 150,
-        "psu_requirement_w": 150,
+        "recommended_psu_w": 450,
+        "minimum_psu_w": 450,
+        "psu_requirement_w": 450,
         "cooling": "Air",
         "cooler_type": "Air",
         "fan_count": 2,
@@ -838487,7 +838520,7 @@
         "max_resolution": "7680x4320",
         "length_mm": 200,
         "tdp_w": null,
-        "recommended_psu_w": 150,
+        "recommended_psu_w": 450,
         "cooling": "Air",
         "fan_count": 2,
         "external_power": [
@@ -838510,11 +838543,11 @@
         "opengl": "vendor",
         "interface": "vendor",
         "external_power": "vendor",
-        "recommended_psu_w": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
         "chip_manufacturer": "derived:gpu.chipset_maker",
+        "recommended_psu_w": "derived:gpu.chipset_table",
         "max_resolution": "derived:gpu.chipset_table",
         "fan_count": "derived:gpu.board_line_table",
         "cooling": "derived:gpu.fans_mean_air"
@@ -1295039,7 +1295072,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "8336858e003488e428b4ad24b9c72e625a356557",
+  "source_revision": "c591e8596b0cd6b8f970a2a99aa153c9a27cb513",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1295578,6 +1295611,12 @@
           "ivory:89634"
         ]
       },
+      "model:aio:240-a13-coreliquid-mag-240mm-white": {
+        "category": "aio",
+        "listing_keys": [
+          "1pc:192579"
+        ]
+      },
       "model:aio:240-a24-alpha2-se-240mm-white": {
         "category": "aio",
         "listing_keys": [
@@ -1295762,6 +1295801,13 @@
         "last_seen": "2026-11-22",
         "listing_keys": [
           "yahav:9344"
+        ]
+      },
+      "model:aio:360-360-bk-ts4-ts4-360mm": {
+        "category": "aio",
+        "listing_keys": [
+          "1pc:205922",
+          "tms:TS4-360-BK"
         ]
       },
       "model:aio:360-70cfm-core-ii-masterliquid-tdp-360mm-black": {
@@ -1296035,6 +1296081,25 @@
           "tms:BW033"
         ]
       },
+      "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black": {
+        "category": "aio",
+        "listing_keys": [
+          "1pc:210583",
+          "tms:GHS2LCDS36TB"
+        ]
+      },
+      "model:aio:420-chione-e4-420mm-black": {
+        "category": "aio",
+        "listing_keys": [
+          "1pc:189598"
+        ]
+      },
+      "model:aio:420-chione-e4-420mm-white": {
+        "category": "aio",
+        "listing_keys": [
+          "1pc:192567"
+        ]
+      },
       "model:aio:420mm-9061004-aio-cooler-cpu-cw-h170i-icue-link-liquid-rgb-ww-420mm-black": {
         "category": "aio",
         "listing_keys": [
@@ -1296055,6 +1296120,12 @@
           "1pc:170326",
           "ivory:173245",
           "tms:CW-9061005-WW"
+        ]
+      },
+      "model:aio:aura-gl240-lite-240mm": {
+        "category": "aio",
+        "listing_keys": [
+          "1pc:212389"
         ]
       },
       "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black": {
@@ -1307471,6 +1307542,11 @@
       "26c4a51a5bc1182f5f889ecd9397fd65e4e37bab246ad465f77f43f5450b1be0"
     ],
     [
+      "model:aio:240-a13-coreliquid-mag-240mm-white",
+      "sockets",
+      "ba4850fc93ee1592a07bd6c7287ab2ddb97eda3134ec8f2cd2428096c52ce47e"
+    ],
+    [
       "model:aio:240-a24-alpha2-se-240mm-white",
       "model",
       "d671f563e937d98fa4b981ba032ecd237b5209fd36392f80c891a44f2a21e73f"
@@ -1307586,6 +1307662,21 @@
       "2d686e1c3da791b6b6519f030ce3a612a1cc315eb80a46c076e1186cae2fc0b5"
     ],
     [
+      "model:aio:360-360-bk-ts4-ts4-360mm",
+      "sockets",
+      "fea15aa9279e9745f3688ab08c3fb41ceb042bc8122c64ae60fb3c79829ea01d"
+    ],
+    [
+      "model:aio:360-a13-coreliquid-mag-360mm",
+      "sockets",
+      "c41917644fe38fa8a7a6dff8fa8916646b983c0921d03ff2edb0d565b831a6a0"
+    ],
+    [
+      "model:aio:360-a13-coreliquid-mag-360mm-white",
+      "sockets",
+      "54f6aade32785a29684b7cd920f86233748934cd44fa39cded8b35dc461b3776"
+    ],
+    [
       "model:aio:360-aio-icue-ii-link-rx-titan-360mm-black",
       "lighting",
       "c00ff2fa6fe6f7c451b4cbf6c2f4ec64b28c2ae27237ddd2c6bc222ec5bed167"
@@ -1307661,9 +1307752,24 @@
       "4f77aaee3681df61e964777c9a07ccc90971cac6c6a9c7455b419feeadfb2562"
     ],
     [
+      "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
+      "sockets",
+      "d724e2db31ec3a3f979dc22c74fd35aa95df609d0b3daecc5d5e9308fc51f536"
+    ],
+    [
       "model:aio:42-420-lc1-nl-420mm-blackbrown",
       "model",
       "3166152ede94cf28eec71fa15cb1279800d8daf244ba81abe0f70e6967cac284"
+    ],
+    [
+      "model:aio:420-chione-e4-420mm-black",
+      "sockets",
+      "39d10249d34d6e25d21123de8beaab8fc55c3a9caaef909249b46a3255cb317c"
+    ],
+    [
+      "model:aio:420-chione-e4-420mm-white",
+      "sockets",
+      "e3f6b78a26086e7ce9497ff419be6ede43912835a91ac0e3785558414fcaf3b8"
     ],
     [
       "model:aio:420mm-9061004-aio-cooler-cpu-cw-h170i-icue-link-liquid-rgb-ww-420mm-black",
@@ -1307686,6 +1307792,11 @@
       "11546cef67afa449c6f9c83a5b9b4920b08850ae54eccdf86ddfe2ecefddd348"
     ],
     [
+      "model:aio:aura-gl240-lite-240mm",
+      "sockets",
+      "c01853b56e333f737d3fb25a23866219cf33107cee64117a01e952d092c261b7"
+    ],
+    [
       "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black",
       "color",
       "0ad53947a0797a817b056944764af222d38189605f875ec78f3bbce1fbbcbf95"
@@ -1307704,6 +1307815,16 @@
       "model:aio:coreliquid-e240-mag-240mm-black",
       "color",
       "c47b6a7a2e23acc1e8b663887fa119ac5f9ac515ccb7cf92d21cb788e2c54d48"
+    ],
+    [
+      "model:aio:coreliquid-e360-mag-360mm",
+      "sockets",
+      "ffd0a1db982f4bfc65a850fcb47cb02922c814adc63280dfc18125fd47e9129a"
+    ],
+    [
+      "model:aio:coreliquid-e360-mag-360mm-white",
+      "sockets",
+      "967350de2348c933391dd6ae39e8ae5f25102ef4f98ddd5d273bfadf05743fe7"
     ],
     [
       "model:aio:flux-pl360-360mm-black-2",
@@ -1308674,6 +1308795,11 @@
       "model:case:compact-o11-vision-white",
       "expansion_slots",
       "a354da9e69287d734ea6a38f5da8cfd02b87e2c2f8a0630c59dc8cd2cede95e4"
+    ],
+    [
+      "model:case:compact-o11-vision-white",
+      "mb_form_factors",
+      "b721f83856577e51a6786ea30e5531df230adcb47f0bb77b04b5642dfc28dada"
     ],
     [
       "model:case:compact-o11-vision-white",
@@ -1310059,6 +1310185,11 @@
       "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm",
       "height_mm",
       "fe25c0dce1be082e56e7482fa63f4b7535149e03948536110c532ad767e4a02c"
+    ],
+    [
+      "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm",
+      "sockets",
+      "51347094c93d29a865e8722421ef39a1f0a2ad7a40160c1ac03b5f7b173205ce"
     ],
     [
       "model:cooler_air:bk-black-chromax-cooler-cpu-nh-nh-u9s-u9sch-125mm-92mm-black",
@@ -1315218,9 +1315349,29 @@
       "08ed4975a934be2eec9d156c3a31d115720c981e336a6c4bc18c9ffd2682f60c"
     ],
     [
+      "model:aio:240-a13-coreliquid-mag-240mm-white",
+      "sockets",
+      "c2aaaa3158e596382d5bf12696e16680c5ee236be1e7e5fdfbddcb75f6e08575"
+    ],
+    [
       "model:aio:240mm-light-loop-240mm-black",
       "fan_rpm_max",
       "4f5131ea0c5a3e7f4c5f86029ae1be2a60e67f023073bbb074a3a929089e5bc1"
+    ],
+    [
+      "model:aio:360-360-bk-ts4-ts4-360mm",
+      "sockets",
+      "1abcbdb30272102047b74b52d4b8ee438f949b5da7f020f09d4a9213748a483f"
+    ],
+    [
+      "model:aio:360-a13-coreliquid-mag-360mm",
+      "sockets",
+      "c2aaaa3158e596382d5bf12696e16680c5ee236be1e7e5fdfbddcb75f6e08575"
+    ],
+    [
+      "model:aio:360-a13-coreliquid-mag-360mm-white",
+      "sockets",
+      "c2aaaa3158e596382d5bf12696e16680c5ee236be1e7e5fdfbddcb75f6e08575"
     ],
     [
       "model:aio:360-aio-icue-ii-link-rx-titan-360mm-white",
@@ -1315238,6 +1315389,21 @@
       "838f461c2fa673cec73e6eecdafa88b127802d6cb0a61c53175197a122cb645a"
     ],
     [
+      "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black",
+      "sockets",
+      "c2aaaa3158e596382d5bf12696e16680c5ee236be1e7e5fdfbddcb75f6e08575"
+    ],
+    [
+      "model:aio:420-chione-e4-420mm-black",
+      "sockets",
+      "0ecd2fb8e2df11891454d20f5e4c87499d404516fae70ae71ef7cd90c0940540"
+    ],
+    [
+      "model:aio:420-chione-e4-420mm-white",
+      "sockets",
+      "0ecd2fb8e2df11891454d20f5e4c87499d404516fae70ae71ef7cd90c0940540"
+    ],
+    [
       "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm",
       "fan_rpm_max",
       "8350242b2df439d296a664c7c59b117507d0b3c537fa293304c84d84eb85cc43"
@@ -1315246,6 +1315412,11 @@
       "model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm-white",
       "fan_rpm_max",
       "8350242b2df439d296a664c7c59b117507d0b3c537fa293304c84d84eb85cc43"
+    ],
+    [
+      "model:aio:aura-gl240-lite-240mm",
+      "sockets",
+      "1abcbdb30272102047b74b52d4b8ee438f949b5da7f020f09d4a9213748a483f"
     ],
     [
       "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black",
@@ -1315261,6 +1315432,16 @@
       "model:aio:coreliquid-e240-light-mag-mystic-240mm-black",
       "color",
       "44866e4d8a839726873d7d7240dda6d125c8de35f798c01edd42a70a233fb6c2"
+    ],
+    [
+      "model:aio:coreliquid-e360-mag-360mm",
+      "sockets",
+      "1abcbdb30272102047b74b52d4b8ee438f949b5da7f020f09d4a9213748a483f"
+    ],
+    [
+      "model:aio:coreliquid-e360-mag-360mm-white",
+      "sockets",
+      "1abcbdb30272102047b74b52d4b8ee438f949b5da7f020f09d4a9213748a483f"
     ],
     [
       "model:aio:flux-pl360-360mm-black-2",
@@ -1315536,6 +1315717,11 @@
       "model:case:chp-era-era-gold-itx-itx-tg-gold",
       "max_gpu_length_mm",
       "9cfd3c755be26b4e1645918e2a64a26e3d851ede421e0b257f783b443bc443d1"
+    ],
+    [
+      "model:case:compact-o11-vision-white",
+      "mb_form_factors",
+      "4d8cbf727d49d6b1b73085a4483b04313bce42e69d380fb7386e894850cb81ba"
     ],
     [
       "model:case:compact-o11-vision-white",
@@ -1315986,6 +1316172,11 @@
       "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm",
       "height_mm",
       "80c3cd40fa35f9088b8741bd8be6153de05f661cfeeb4625ffbf5f4a6c3c02c4"
+    ],
+    [
+      "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm",
+      "sockets",
+      "1abcbdb30272102047b74b52d4b8ee438f949b5da7f020f09d4a9213748a483f"
     ],
     [
       "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black",
@@ -1319285,20 +1319476,20 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 14324,
+      "conflicts": 14365,
       "issues": 84,
       "invalid": 1249
     },
-    "distinct_disagreements": 5425,
-    "distinct_product_fields": 4514,
+    "distinct_disagreements": 5435,
+    "distinct_product_fields": 4523,
     "open_product_fields": 98,
-    "audit_only_spec_comparisons": 4000,
+    "audit_only_spec_comparisons": 3996,
     "audit_only_by_reason": {
       "calculated_volume": 6,
       "compatible_audio_scope": 4,
       "compatible_bios": 73,
       "compatible_capacity": 3,
-      "compatible_case_roles": 118,
+      "compatible_case_roles": 116,
       "compatible_color": 46,
       "compatible_connector_roles": 2,
       "compatible_core_scope": 2,
@@ -1319316,7 +1319507,7 @@
       "compatible_nand": 1,
       "compatible_series": 52,
       "compatible_side_panel": 9,
-      "compatible_sockets": 30,
+      "compatible_sockets": 28,
       "compatible_speeds": 1,
       "compatible_storage": 344,
       "compatible_usb": 420,
@@ -1319653,7 +1319844,7 @@
         "category": "aio",
         "field": "sockets",
         "disposition": "audit_only",
-        "count": 13
+        "count": 11
       },
       {
         "kind": "spec_conflict",
@@ -1319661,6 +1319852,13 @@
         "field": "sockets",
         "disposition": "dismissed",
         "count": 9
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "aio",
+        "field": "sockets",
+        "disposition": "fixed",
+        "count": 11
       },
       {
         "kind": "spec_conflict",
@@ -1319919,7 +1320117,7 @@
         "category": "case",
         "field": "mb_form_factors",
         "disposition": "audit_only",
-        "count": 117
+        "count": 115
       },
       {
         "kind": "spec_conflict",
@@ -1319933,7 +1320131,7 @@
         "category": "case",
         "field": "mb_form_factors",
         "disposition": "fixed",
-        "count": 2
+        "count": 4
       },
       {
         "kind": "spec_conflict",
@@ -1320340,6 +1320538,13 @@
         "field": "sockets",
         "disposition": "dismissed",
         "count": 6
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "cooler_air",
+        "field": "sockets",
+        "disposition": "fixed",
+        "count": 1
       },
       {
         "kind": "spec_conflict",
@@ -1322230,7 +1322435,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-31T10:52:30.267225+00:00",
+      "previous_generated_at": "2026-12-31T14:23:44.547664+00:00",
       "families": [
         {
           "category": "aio",
@@ -1322670,6 +1322875,26 @@
             "recurring": 13.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
+          }
+        },
+        {
+          "category": "gpu",
+          "field": "recommended_psu_w",
+          "applicable": 218,
+          "audited": 0,
+          "counts": {
+            "open": 0,
+            "new": 0,
+            "recurring": 0,
+            "reopened": 0,
+            "newly_unknown": 1
+          },
+          "per_1000": {
+            "open": 0.0,
+            "new": 0.0,
+            "recurring": 0.0,
+            "reopened": 0.0,
+            "newly_unknown": 4.59
           }
         },
         {
