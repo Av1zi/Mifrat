@@ -220,6 +220,7 @@
       "_boost_mhz": 3130
     },
     "Radeon RX 9060": {
+      "_board_w": 132,
       "directx": "12 Ultimate",
       "opengl": "4.6",
       "memory_type": "GDDR6",
@@ -303,7 +304,7 @@
         3511
       ]
     },
-    "RTX Pro 5880": {
+    "RTX 5880 Ada": {
       "_board_w": 285
     },
     "RTX 2000 ADA": {

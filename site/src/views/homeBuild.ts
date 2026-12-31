@@ -65,7 +65,7 @@ async function sampleBuild(): Promise<Row[]> {
     }
     if (step.slot === "psu") {
       const watts = Object.entries(chosen).reduce((sum, [slot, p]) => sum + knownPartWattage(slot, p), 0);
-      const need = Math.max(550, Math.ceil(watts * 1.5));
+      const need = Math.max(550, Math.ceil(watts * 1.25));
       pool = pool.filter((p) => (numSpec(p, ["wattage_w"]) ?? 0) >= need);
     }
     const widely = pool.filter((p) => p.vendor_count >= 2);

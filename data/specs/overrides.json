@@ -2639,6 +2639,11 @@
       "part_numbers": [
         "O11VPW",
         "O11VPX-WHITE"
+      ],
+      "mb_form_factors": [
+        "ATX",
+        "Micro ATX",
+        "Mini ITX"
       ]
     },
     "model:case:cx200m-cx200mrgbelitew-elite-black": {
@@ -3231,7 +3236,15 @@
       "height_mm": 168
     },
     "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm": {
-      "height_mm": 168
+      "height_mm": 168,
+      "sockets": [
+        "LGA115X",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
     },
     "model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm": {
       "height_mm": 168
@@ -4580,6 +4593,90 @@
     },
     "model:case:chp-era-era-gold-itx-itx-tg-gold": {
       "max_gpu_length_mm": 295
+    },
+    "model:aio:240-a13-coreliquid-mag-240mm-white": {
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:360-a13-coreliquid-mag-360mm": {
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:360-a13-coreliquid-mag-360mm-white": {
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:coreliquid-e360-mag-360mm": {
+      "sockets": [
+        "LGA115X",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:coreliquid-e360-mag-360mm-white": {
+      "sockets": [
+        "LGA115X",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:360-360-bk-ts4-ts4-360mm": {
+      "sockets": [
+        "LGA115X",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:aura-gl240-lite-240mm": {
+      "sockets": [
+        "LGA115X",
+        "LGA1200",
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
+    },
+    "model:aio:420-chione-e4-420mm-black": {
+      "sockets": [
+        "LGA1700",
+        "AM5"
+      ]
+    },
+    "model:aio:420-chione-e4-420mm-white": {
+      "sockets": [
+        "LGA1700",
+        "AM5"
+      ]
+    },
+    "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black": {
+      "sockets": [
+        "LGA1700",
+        "LGA1851",
+        "AM4",
+        "AM5"
+      ]
     }
   },
   "field_evidence": {
@@ -5581,6 +5678,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "Shops round the height. It decides whether the case closes."
+      },
+      "sockets": {
+        "source": "https://www.noctua.at/en/support/faqs/can-nh-d15-g2-lbc-and-hbc-coolers-be-used-on-all-platforms-and-do-they-include-mounting-hardware-for-all-sockets",
+        "variant": "NH-D15 G2 LBC",
+        "label": "Mounting hardware for AM5, AM4, LGA1851, 1700, 1200 and 115x included",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
       }
     },
     "model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm": {
@@ -10435,6 +10540,116 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:aio:240-a13-coreliquid-mag-240mm-white": {
+      "sockets": {
+        "source": "https://www.msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-240/Specification",
+        "variant": "MSI MAG CORELIQUID A13 240",
+        "label": "AM5 / AM4, LGA 1954 / 1851 / 1700",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:360-a13-coreliquid-mag-360mm": {
+      "sockets": {
+        "source": "https://msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification",
+        "variant": "MSI MAG CORELIQUID A13 360 / WHITE",
+        "label": "AM5 / AM4, LGA 1954 / 1851 / 1700",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:360-a13-coreliquid-mag-360mm-white": {
+      "sockets": {
+        "source": "https://msi.com/Liquid-Cooling/MAG-CORELIQUID-A13-360/Specification",
+        "variant": "MSI MAG CORELIQUID A13 360 / WHITE",
+        "label": "AM5 / AM4, LGA 1954 / 1851 / 1700",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:coreliquid-e360-mag-360mm": {
+      "sockets": {
+        "source": "https://storage-asset.msi.com/datasheet/liquid-cooling/au/MAG-CORELIQUID-E360.pdf",
+        "variant": "MSI MAG CORELIQUID E360",
+        "label": "LGA 1150/1151/1155/1156/1200/1700/1851, AM5/AM4",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:coreliquid-e360-mag-360mm-white": {
+      "sockets": {
+        "source": "https://storage-asset.msi.com/datasheet/liquid-cooling/au/MAG-CORELIQUID-E360.pdf",
+        "variant": "MSI MAG CORELIQUID E360",
+        "label": "LGA 1150/1151/1155/1156/1200/1700/1851, AM5/AM4",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:360-360-bk-ts4-ts4-360mm": {
+      "sockets": {
+        "source": "https://1stplayer.com/productdetails/id/345.html",
+        "variant": "1stPlayer TS4-240 / TS4-360",
+        "label": "Intel 1851, 1700, 1200, 115x; AMD AM5, AM4",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:aura-gl240-lite-240mm": {
+      "sockets": {
+        "source": "https://www.evetech.co.za/gamdias-aura-gl240-lite-240mm-argb-aio-liquid-cooler/best-deal/27167",
+        "variant": "GAMDIAS AURA GL240 LITE",
+        "label": "LGA 1851, 1700, 1200, 115X; AM5, AM4",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:420-chione-e4-420mm-black": {
+      "sockets": {
+        "source": "https://techpowerup.com/327012/gamdias-introduces-chione-e4-series-digital-display-cpu-coolers",
+        "variant": "GAMDIAS CHIONE E4 series (240, 360, 420)",
+        "label": "AMD and Intel platforms, including LGA 1700 and AM5",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:aio:420-chione-e4-420mm-white": {
+      "sockets": {
+        "source": "https://techpowerup.com/327012/gamdias-introduces-chione-e4-series-digital-display-cpu-coolers",
+        "variant": "GAMDIAS CHIONE E4 series (240, 360, 420)",
+        "label": "AMD and Intel platforms, including LGA 1700 and AM5",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:case:compact-o11-vision-white": {
+      "mb_form_factors": {
+        "source": "https://lian-li.com/product/o11-vision-compact/",
+        "variant": "Lian Li O11 Vision Compact",
+        "label": "Back-Connect ATX / E-ATX (Under 280mm) / ATX / Micro-ATX / Mini-ITX",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop's list was cut to Mini-ITX, so the builder rejected ATX boards. E-ATX is left out because only boards under 280 mm fit."
+      }
+    },
+    "model:aio:360tl-hydroshift-ii-lcd-s-360mm-black": {
+      "sockets": {
+        "source": "https://www.newegg.com/p/9SIAFSTKK73802",
+        "variant": "Lian Li HydroShift II LCD-S 360TL Black (HS2LCDS36TB)",
+        "label": "Intel LGA 1851 and LGA 1700; AMD AM5 and AM4",
+        "unit": "",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
       }
     }
   }
