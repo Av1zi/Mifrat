@@ -2009,6 +2009,39 @@
     ],
     "model:case:420-base-hs-white": [
       "tms:PGW-CH-HVN-005"
+    ],
+    "model:storage:ironwolf-st10000vn000-10000gb-sata": [
+      "ivory:159769"
+    ],
+    "model:storage:256mb-3-5-7200-8tb-enterprise-gold-hdd-sata3-wd-8000gb-sata-35": [
+      "1pc:216242",
+      "tms:WD8005FRYZ"
+    ],
+    "model:storage:cache-n300-20000gb-sata-35": [
+      "1pc:216291",
+      "tms:HDWG82AXZSTA"
+    ],
+    "model:storage:cache-n300-pro-16000gb-sata-35": [
+      "1pc:216290",
+      "tms:HDWG51GXZSTB"
+    ],
+    "model:storage:cache-n300-pro-18000gb-sata-35": [
+      "1pc:216264",
+      "tms:HDWG51JXZSTB"
+    ],
+    "model:motherboard:challenger-h810itx-wifi-miniitx": [
+      "1pc:212375",
+      "tms:MS-CHA-H810ITXWIFI"
+    ],
+    "model:motherboard:b860m-cross-icraft-pro-microatx": [
+      "1pc:214155",
+      "tms:MS-ICRAFTB860MCROSSPRO"
+    ],
+    "model:motherboard:16c-8945hx-9-bd895i-ryzen-se-miniitx": [
+      "tms:BD895ISE"
+    ],
+    "model:motherboard:a520m-challenger-k-microatx": [
+      "1pc:179759"
     ]
   },
   "products": {
@@ -2419,7 +2452,8 @@
       "form_factor": "3.5\""
     },
     "model:storage:ironwolf-st10000vn000-10000gb-sata": {
-      "form_factor": "3.5\""
+      "form_factor": "3.5\"",
+      "read_speed_mbs": 210
     },
     "model:storage:wd20earz-2000gb-sata": {
       "form_factor": "3.5\""
@@ -2729,7 +2763,8 @@
       "storage_interface": [
         "M.2 PCIe",
         "SATA3"
-      ]
+      ],
+      "memory_max_gb": 96
     },
     "model:motherboard:ib75-ma5-retail-microatx": {
       "sata_ports": 4
@@ -3009,7 +3044,8 @@
       "form_factor": "3.5\""
     },
     "model:storage:960gb-s270-spatium-960gb-sata": {
-      "form_factor": "2.5\""
+      "form_factor": "2.5\"",
+      "read_speed_mbs": 500
     },
     "model:storage:ironwolf-st12000vn0008-12000gb-sata": {
       "form_factor": "3.5\""
@@ -4481,6 +4517,27 @@
     },
     "model:case:420-base-hs-white": {
       "max_gpu_length_mm": 480
+    },
+    "model:storage:256mb-3-5-7200-8tb-enterprise-gold-hdd-sata3-wd-8000gb-sata-35": {
+      "read_speed_mbs": 267
+    },
+    "model:storage:cache-n300-20000gb-sata-35": {
+      "read_speed_mbs": 294
+    },
+    "model:storage:cache-n300-pro-16000gb-sata-35": {
+      "read_speed_mbs": 281
+    },
+    "model:storage:cache-n300-pro-18000gb-sata-35": {
+      "read_speed_mbs": 281
+    },
+    "model:motherboard:b860m-cross-icraft-pro-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:16c-8945hx-9-bd895i-ryzen-se-miniitx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:a520m-challenger-k-microatx": {
+      "memory_max_gb": 64
     }
   },
   "field_evidence": {
@@ -4806,6 +4863,14 @@
         "unit": "text",
         "conditions": "MSI official product page checked 2026-12-27: SPATIUM S270 SATA 2.5-inch SSD.",
         "reason": "Core gap: form_factor missing. S270 line is 2.5 inch SATA."
+      },
+      "read_speed_mbs": {
+        "source": "https://storage-asset.msi.com/datasheet/storage/de/SPATIUM-S270-SATA-2.5.pdf",
+        "variant": "MSI Spatium S270 960GB SATA SSD 2.5\"",
+        "label": "Sequential read / sustained rate 500 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:storage:ironwolf-st12000vn0008-12000gb-sata": {
@@ -10176,6 +10241,96 @@
         "variant": "HAVN HS 420 Base Edition White",
         "label": "Up to 480 mm GPU clearance",
         "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:ironwolf-st10000vn000-10000gb-sata": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/www-content/datasheets/pdfs/ironwolf-12tb-DS1904-19-2106GB-en_EM.pdf",
+        "variant": "Seagate 10TB 3.5\"",
+        "label": "Sequential read / sustained rate 210 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-3-5-7200-8tb-enterprise-gold-hdd-sata3-wd-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/en-il/products/internal-drives/wd-gold-sata-hdd/?sku=WD8005FRYZ",
+        "variant": "Western Digital WD Gold 8TB 3.5\" Hdd",
+        "label": "Sequential read / sustained rate 267 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:cache-n300-20000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.bhphotovideo.com/c/product/1952541-REG/toshiba_hdwg82axzsta_n300_nas_hard_drive.html",
+        "variant": "Toshiba N300 20TB 3.5\" Hdd",
+        "label": "Sequential read / sustained rate 294 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:cache-n300-pro-16000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.canvio.jp/en/support/download/hdd/ot_ihdd/pdf/N300_Pro_Data_Sheet.pdf",
+        "variant": "Toshiba N300 PRO 16TB 3.5\" Hdd",
+        "label": "Sequential read / sustained rate 281 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:cache-n300-pro-18000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.canvio.jp/en/support/download/hdd/ot_ihdd/pdf/N300_Pro_Data_Sheet.pdf",
+        "variant": "Toshiba N300 PRO 18TB 3.5\" Hdd",
+        "label": "Sequential read / sustained rate 281 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-h810itx-wifi-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-h810itx-wifi-1",
+        "variant": "Maxsun Challenger H810ITX WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860m-cross-icraft-pro-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/icraft-b860m-cross-pro",
+        "variant": "Maxsun Icraft B860M Cross PRO WIFI7",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:16c-8945hx-9-bd895i-ryzen-se-miniitx": {
+      "memory_max_gb": {
+        "source": "https://store.minisforum.com/products/minisforum-bd895i-se-motherboard",
+        "variant": "Minis Forum Minisforum BD895I SE 8945HX",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:a520m-challenger-k-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/challenger-a520m-k",
+        "variant": "Maxsun Challenger A520M-K",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }
