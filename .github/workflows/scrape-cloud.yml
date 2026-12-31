@@ -551,3 +551,26 @@ jobs:
           bash scripts/git_commit_push.sh \
             "detail-scrape($VENDOR): $(date -u +%F)" \
             "${EXISTING[@]}"
+
+  # One-shot Cloudflare probe for YahavPC from the datacenter. Runs only on
+  # manual dispatch, independent of the schedule gate, so it answers the
+  # managed-challenge vs hard-block question in a few minutes without waiting
+  # out the 90-minute crawl. See scripts/cf_probe.py.
+  cf-probe:
+    if: github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt --break-system-packages
+      - run: playwright install --with-deps chromium
+      - name: Run Cloudflare probe
+        run: python scripts/cf_probe.py
