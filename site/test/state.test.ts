@@ -3,6 +3,7 @@ import {
   addToBuild,
   buildHash,
   buildItemCount,
+  categoriesHash,
   categoryHash,
   parseRoute,
   productHash,
@@ -111,6 +112,7 @@ describe("parseRoute: category and product", () => {
         ranges: {},
         productId: null,
         pick: null,
+        compare: false,
       },
     });
   });
@@ -133,6 +135,7 @@ describe("parseRoute: category and product", () => {
       },
       productId: "abc",
       pick: "motherboard",
+      compare: false,
     });
   });
 
@@ -151,9 +154,27 @@ describe("parseRoute: category and product", () => {
       ranges: { price: { min: 1, max: null } },
       productId: null,
       pick: "cpu",
+      compare: false,
     };
     at("/" + categoryHash("case_fan", params));
     expect(parseRoute()).toEqual({ view: "category", category: "case_fan", params });
+  });
+
+  it("keeps compare picking in the URL, and lets a builder slot pick win over it", () => {
+    const compareOf = (hash: string): unknown => {
+      at("/" + hash);
+      const route = parseRoute();
+      return "compare" in route
+        ? route.compare
+        : route.view === "category"
+          ? route.params.compare
+          : null;
+    };
+    expect(compareOf(categoriesHash(true))).toBe(true);
+    expect(compareOf(categoriesHash())).toBe(false);
+    expect(compareOf(categoryHash("cpu", { compare: true, sort: "name" }))).toBe(true);
+    expect(compareOf(categoryHash("cpu"))).toBe(false);
+    expect(compareOf("#/c/cpu?pick=cpu&for=compare")).toBe(false);
   });
 
   it("parses and decodes product routes", () => {

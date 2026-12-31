@@ -67,6 +67,20 @@ export function compareButton(p: Product, lang: Lang): Html {
   });
 }
 
+/** The list row's "Add" while picking parts to compare; press again to take the part out. */
+export function compareAddButton(p: Product, lang: Lang): Html {
+  register(p);
+  return button({
+    label: t(lang, "quickAdd"),
+    icon: icon("compare", 15),
+    size: "sm",
+    pressed: false,
+    className: "add-btn",
+    ariaLabel: `${t(lang, "compareAdd")}: ${displayName(p)}`,
+    data: { compare: p.id, "label-on": t(lang, "addedLabel"), "label-off": t(lang, "quickAdd") },
+  });
+}
+
 /** Brings every control in the document in line with the stored lists. */
 export function syncPickControls(): void {
   const list = getCompare();

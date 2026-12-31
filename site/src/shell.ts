@@ -285,6 +285,12 @@ export function syncNav(): void {
     if (on && el.tagName === "A") el.setAttribute("aria-current", "page");
     else el.removeAttribute("aria-current");
   });
+  // From the compare page the products menu is a way to pick parts to compare.
+  const comparing = route.view === "compare" || (route.view === "categories" && route.compare);
+  document.querySelectorAll<HTMLAnchorElement>("#mega-menu a").forEach((el) => {
+    const base = (el.getAttribute("href") ?? "").split("?")[0]!;
+    el.setAttribute("href", comparing ? `${base}?for=compare` : base);
+  });
   syncCompareTray();
 }
 

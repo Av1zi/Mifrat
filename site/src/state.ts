@@ -205,11 +205,14 @@ export interface CategoryParams {
    * Example: #/c/motherboard?pick=motherboard
    */
   pick: string | null;
+
+  /** Opened from the compare page (?for=compare): "Add" picks parts to compare, not for the build. */
+  compare: boolean;
 }
 
 type Route =
   | { view: "home" }
-  | { view: "categories" }
+  | { view: "categories"; compare: boolean }
   | { view: "notfound" }
   | { view: "privacy" }
   | { view: "terms" }
@@ -233,6 +236,7 @@ function defaultCategoryParams(): CategoryParams {
     ranges: {},
     productId: null,
     pick: null,
+    compare: false,
   };
 }
 
@@ -299,7 +303,7 @@ export function parseRoute(): Route {
   }
 
   if (path === "/categories" || path === "/categories/") {
-    return { view: "categories" };
+    return { view: "categories", compare: new URLSearchParams(queryStr ?? "").get("for") === "compare" };
   }
 
   if (path === "/build" || path === "/build/") {
@@ -378,6 +382,7 @@ export function parseRoute(): Route {
   params.stockOnly = search.get("stock") === "1";
   params.productId = search.get("p");
   params.pick = search.get("pick");
+  params.compare = !params.pick && search.get("for") === "compare";
 
   for (const [key, value] of search.entries()) {
     if (key.startsWith("f.")) {
@@ -406,8 +411,8 @@ export function parseRoute(): Route {
   return { view: "category", category, params };
 }
 
-export function categoriesHash(): string {
-  return "#/categories";
+export function categoriesHash(compare = false): string {
+  return `#/categories${compare ? "?for=compare" : ""}`;
 }
 
 const LEGACY_COOLER_TYPE: Record<string, string> = { aio: "Water", cooler_air: "Air" };
@@ -428,6 +433,7 @@ export function categoryHash(
   if (merged.stockOnly) search.set("stock", "1");
   if (merged.productId) search.set("p", merged.productId);
   if (merged.pick) search.set("pick", merged.pick);
+  else if (merged.compare) search.set("for", "compare");
 
   for (const [key, values] of Object.entries(merged.filters)) {
     if (values.length > 0) search.set(`f.${key}`, values.join("|"));

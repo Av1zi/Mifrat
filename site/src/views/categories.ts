@@ -1,8 +1,10 @@
 import { loadMeta } from "../api";
 import { CATEGORY_ORDER, homeCatsSub, t } from "../i18n";
+import { categoriesHash } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, Lang } from "../types";
 import { categoryTile } from "../ui/categoryTile";
+import { compareBanner } from "../ui/compareBanner";
 import { html, mount } from "../ui/html";
 import { pageHero } from "../ui/pageHero";
 import { errorState, loadingState } from "../ui/state";
@@ -10,7 +12,8 @@ import { errorState, loadingState } from "../ui/state";
 export async function renderCategories(
   container: HTMLElement,
   lang: Lang,
-  currency: Currency
+  currency: Currency,
+  compare = false
 ): Promise<void> {
   setPageTitle(lang, t(lang, "allCategoriesTitle"), t(lang, "metaCategoriesDesc"));
   mount(container, loadingState(lang));
@@ -40,6 +43,7 @@ export async function renderCategories(
       title: t(lang, "allCategoriesTitle"),
       sub: homeCatsSub(lang, cats.length, cats.reduce((n, c) => n + c.count, 0).toLocaleString(lang === "he" ? "he-IL" : "en-US"), Object.keys(meta.vendor_updated_at ?? {}).length || undefined),
     })}
-    <div class="cat-grid">${cats.map((c) => categoryTile(c, currency, lang))}</div>`
+    ${compare ? compareBanner(lang, t(lang, "comparePickCategory"), categoriesHash()) : ""}
+    <div class="cat-grid">${cats.map((c) => categoryTile(c, currency, lang, compare))}</div>`
   );
 }
