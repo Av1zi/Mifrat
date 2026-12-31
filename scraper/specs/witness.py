@@ -196,6 +196,13 @@ def retailer_code_packaging(value) -> str | None:
     return "tray" if match.group(1) == "T" else "boxed"
 
 
+def _code_names_title(value, title) -> bool:
+    """"C245KT" names the "245K" of its own title, and not a "245KF"."""
+    stem = re.sub(r"[TB](?:-[A-Z])?$", "", re.sub(r"\s+", "", str(value).upper())[1:])
+    spelled = r"[\s-]*".join(map(re.escape, stem))
+    return bool(re.search(rf"(?<![A-Z0-9]){spelled}(?![A-Z0-9])", str(title or "").upper()))
+
+
 def resolve_cpu_packaging(category: str | None, listing: dict, facts: dict) -> None:
     """Pick one listing's packaging by the owner's order; mutates `facts` and
     sets `listing["packaging_basis"]` (one of PACKAGING_BASES)."""
@@ -225,10 +232,16 @@ def resolve_cpu_packaging(category: str | None, listing: dict, facts: dict) -> N
                 confidence=0.85)]
             listing["packaging_basis"] = "part_number"
             return
-    # A retailer catalogue code (TMS C...T / C...B, copied by 1PC) is not
-    # packaging evidence (decisions.md: retailer codes are not identity; owner
-    # Q3: otherwise Box + flag; cautious default 2026-11-12, owner to
-    # confirm). The code is named in the listing's QA case instead.
+    # TMS and 1PC share the importer's codes, where the last T is Tray (owner
+    # confirmed 2026-12-31). It counts only when the rest of the code is the
+    # processor the title names. A last B needs no reading: Box is the default.
+    for value in codes:
+        if retailer_code_packaging(value) == "tray" and _code_names_title(value, listing.get("title_raw")):
+            facts["packaging"] = current + [Fact(
+                value="tray", tier=TIER_VENDOR, source="vendor_struct:retailer_code",
+                confidence=0.8)]
+            listing["packaging_basis"] = "retailer_code"
+            return
     listing["packaging_basis"] = "default"
     for value in codes:
         if retailer_code_packaging(value):

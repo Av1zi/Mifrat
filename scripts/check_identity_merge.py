@@ -607,9 +607,14 @@ PACKAGING_FIXTURES = [
 
 RESOLVE_FIXTURES = [
     # (mpn/sku, title, expected (packaging fact, basis)) for resolve_cpu_packaging.
-    # A retailer catalogue code is not packaging evidence (decisions.md
-    # "retailer codes are not identity", owner Q3 default Box + flag).
-    ("C14600KT", "Intel Core i5 14600K / 1700", (None, "default")),
+    # The importer's last T is Tray (owner, 2026-12-31), but only when the
+    # code names the processor in the title; a last B stays the default Box.
+    ("C14600KT", "Intel Core i5 14600K / 1700", ("tray", "retailer_code")),
+    ("C245KT", "Intel Core Ultra 5 245K / 1851", ("tray", "retailer_code")),
+    ("C245KT", "Intel Core Ultra 5 245KF / 1851", (None, "default")),
+    ("C9100TT", "Intel Core i3 9100T", ("tray", "retailer_code")),
+    ("C9100T", "Intel Core i3 9100T", (None, "default")),
+    ("C250KFPLUST", "Intel Core Ultra 5 250KF Plus LGA1851", ("tray", "retailer_code")),
     ("C10700KB-A", "Intel Core i7 10700K", (None, "default")),
     ("BX8071514600K", "Intel Core i5 14600K", ("boxed", "part_number")),
     ("CM8071504821015", "Intel Core i5 14600K", ("tray", "part_number")),

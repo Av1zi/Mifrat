@@ -855,7 +855,6 @@ class _Grouping:
         case per product."""
         weak_basis = {
             "title_over_attribute": "the title beats its own vendor attribute",
-            "retailer_code": "packaging read from the retailer code letter",
             "default": "no packaging stated: Box by default",
         }
         cpus = [e for e in self.listings if e.get("category_normalized") == "cpu"]

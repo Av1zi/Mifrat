@@ -2639,7 +2639,8 @@ def offer_from_listing(enriched: dict) -> dict:
         offer["price_was_ils"] = enriched.get("price_was_ils")
     if enriched.get("new_pc_deal"):
         offer["new_pc_deal"] = True
-    if condition := offer_condition(enriched.get("title_raw")):
+    if (enriched.get("listing_key") not in _OWNER_SAYS_NEW
+            and (condition := offer_condition(enriched.get("title_raw")))):
         offer["condition"] = condition
     if enriched.get("packaging_basis"):
         # CPU: which evidence set the packaging (specs/witness.py); catalog only.
@@ -5188,6 +5189,10 @@ def is_conditional_offer(offer: dict) -> bool:
 
 _USED_TITLE_RE = re.compile(r"משומש|יד\s+שני(?:י)?ה|(?<![A-Za-z])used(?![A-Za-z])|(?:\btray\b[\W_]*|\(\s*)pull\b(?!\s*-?\s*push)", re.I)
 _REFURBISHED_TITLE_RE = re.compile(r"מוחדש|מחודש|\brefurb(?:ished)?\b|\brenewed\b", re.I)
+
+
+# Listings the owner decided to show without the "used" label (2026-12-31).
+_OWNER_SAYS_NEW = frozenset({"tms:C7500T-P"})
 
 
 def offer_condition(title) -> str | None:
