@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T00:09:02.600662+00:00",
+  "generated_at": "2026-12-31T00:57:54.563144+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1298519,7 +1298519,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "aee7fd99a50fd077862510accb2b203f8c30990f",
+  "source_revision": "ca6c9ca6e856b5a50ad00d40bb083a6c3964f432",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1316871,7 +1316871,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-30T22:12:08.842033+00:00",
+      "previous_generated_at": "2026-12-31T00:09:02.600662+00:00",
       "families": [
         {
           "category": "case",
@@ -1316914,106 +1316914,6 @@
           }
         },
         {
-          "category": "gpu",
-          "field": "boost_clock_mhz",
-          "applicable": 222,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.5
-          }
-        },
-        {
-          "category": "memory",
-          "field": "lighting",
-          "applicable": 356,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 2.81
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "audio",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "bios",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "m2_slots",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
-          }
-        },
-        {
           "category": "motherboard",
           "field": "onboard_video",
           "applicable": 512,
@@ -1317031,86 +1316931,6 @@
             "recurring": 1.95,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "part_numbers",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "pcie_x16_slots",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "pcie_x1_slots",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "raid_support",
-          "applicable": 512,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.95
           }
         },
         {
@@ -1317140,43 +1316960,23 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.46,
-            "new": 4.46,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.46,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "storage",
-          "field": "model",
-          "applicable": 224,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.46
           }
         }
       ]
     },
     "decision_changes": {
-      "changed_evidence": 3,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": []
