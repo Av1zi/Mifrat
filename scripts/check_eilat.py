@@ -150,6 +150,33 @@ def ivory_id(row) -> int:
     return int(eilat.ivory_requested_id(row))
 
 
+def check_ivory_sale_page() -> None:
+    from scraper.spiders.detail_pages import _ivory_prices
+
+    page = (FIXTURES / "ivory_product_sale.html").read_text(encoding="utf-8")
+    start = page.index('    <tr><td class="eilat-sale-price')
+    eilat_row = page[start:page.index("</tr>", start) + 5]
+    eilat_cell = '<span data-price="211" class="price_product_page">211</span>'
+
+    def read(markup):
+        return _ivory_prices(HtmlResponse("https://www.ivory.co.il/x.html", body=markup, encoding="utf-8"))
+
+    expect("Ivory sale page supplies the sale and Eilat prices", read(page),
+           ({"price_ils": 211, "regular_price_ils": 250}, "price_observed"))
+    expect("Ivory sale page without an Eilat row is an answer", read(page.replace(eilat_row, "")),
+           ({"regular_price_ils": 250}, "no_eilat_price"))
+    for label, markup, outcome in (
+        ("an Eilat row with no amount", page.replace(eilat_cell, ""), "missing_price_field"),
+        ("two tables that disagree", page.replace(eilat_cell, eilat_cell.replace("211", "212"), 1),
+         "ambiguous_price_field"),
+        ("an Eilat row in one table only", page.replace(eilat_row, "", 1), "ambiguous_price_field"),
+        ("a box that disagrees with the table", page.replace('data-price="250" data-totalprice', 'data-price="350" data-totalprice'),
+         "unreadable_price"),
+        ("an Eilat price above the sale price", page.replace(">211<", ">260<"), "unreadable_price"),
+    ):
+        expect(f"Ivory sale page rejects {label}", read(markup), (None, outcome))
+
+
 def check_ivory_detail() -> None:
     from scraper.normalize_and_match import _attach_eilat
 
@@ -673,7 +700,7 @@ def check_tms_partial():
 
 
 def main() -> int:
-    for check in (check_ivory, check_ivory_queue, check_ivory_detail, check_ksp, check_tms, check_attach, check_inline, check_site_row, check_matching,
+    for check in (check_ivory, check_ivory_queue, check_ivory_detail, check_ivory_sale_page, check_ksp, check_tms, check_attach, check_inline, check_site_row, check_matching,
                   check_history, check_site_meta, check_tms_pair, check_tms_partial):
         try:
             check()
