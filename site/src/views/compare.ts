@@ -92,7 +92,8 @@ function overviewRows(items: Product[], lang: Lang, currency: Currency, pad: Htm
     if (all.length === 0) return emptyValue(lang);
     const lo = Math.min(...all);
     const hi = Math.max(...all);
-    return html`<bdi dir="ltr">${lo === hi ? formatPrice(lo, currency, lang) : `${formatPrice(lo, currency, lang)} – ${formatPrice(hi, currency, lang)}`}</bdi>`;
+    const price = (n: number): Html => html`<bdi>${formatPrice(n, currency, lang)}</bdi>`;
+    return lo === hi ? price(lo) : html`${price(lo)} – ${price(hi)}`;
   };
   return html`
     <tr class="${differs(prices)}"><th scope="row">${t(lang, "cheapest")}</th>${items.map((p, i) => html`<td class="${prices[i] !== null && prices[i] === lowest ? "is-best" : ""}">${prices[i] === null && region === "eilat" ? t(lang, eilatMissingPriceLabel(p)) : priceCell(prices[i], currency, lang)}</td>`)}${pad}</tr>

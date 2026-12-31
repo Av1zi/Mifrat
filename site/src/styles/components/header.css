@@ -412,6 +412,22 @@ main:focus {
   }
 }
 
+/* The search box shares its row with the logo and buttons here, so its
+   suggestions span the whole header instead: a name needs the room. */
+@media (max-width: 1023px) {
+  .hdr-top__inner {
+    position: relative;
+  }
+
+  .site-search {
+    position: static;
+  }
+
+  .site-search .search-results {
+    inset-inline: var(--sp-4);
+  }
+}
+
 /* Phones: a catalog page has its own search for the category; a second
    search box above it would push the list down and blur which one to use.
    (From 640px up the site search shares the brand row, so it costs no height.) */

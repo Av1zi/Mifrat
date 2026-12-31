@@ -179,8 +179,8 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
         </tr></thead>
         <tbody>${rows.length > 0 ? rows : html`<tr><td colspan="${columnCount}">${emptyValue(lang)}${region === "eilat" ? html` ${t(lang, eilatMissingPriceLabel(product))}` : ""}</td></tr>`}</tbody>
       </table></div>
-      ${region === "eilat"
-        ? html`<p class="card__foot">${t(lang, "eilatNote")}${noStore.length > 0 ? html` ${t(lang, "eilatNoStore")}: ${noStore.map((v) => vendorLabel(v)).join(", ")}.` : ""}</p>`
+      ${region === "eilat" || offers.some((o) => positivePrice(o.eilat_price) !== null)
+        ? html`<p class="card__foot">${t(lang, "eilatNote")}${region === "eilat" && noStore.length > 0 ? html` ${t(lang, "eilatNoStore")}: ${noStore.map((v) => vendorLabel(v)).join(", ")}.` : ""}</p>`
         : ""}
       <p class="card__foot">${t(lang, "disclaimer")}</p>`,
     {

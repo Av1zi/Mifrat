@@ -62,7 +62,7 @@ export function altPriceLine(
   }
   if (eil === null) return html``;
   const label = eilatOnly ? t(lang, "eilatOnlyLine") : t(lang, "eilatLine");
-  return html`<span class="price-alt price-alt--eilat"><span class="price-alt__badge">${label} <bdi>${formatPrice(eil, currency, lang)}</bdi></span></span>`;
+  return html`<span class="price-alt price-alt--eilat"><span class="price-alt__badge" title="${t(lang, "eilatNote")}">${label} <bdi>${formatPrice(eil, currency, lang)}</bdi></span></span>`;
 }
 
 /** Eilat mode, no Eilat price: the regular price muted, under "not sold in Eilat". */

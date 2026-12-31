@@ -7,6 +7,7 @@ import {
   safeImageUrl,
   safeUrl,
   searchScore,
+  fixTypos,
   searchTokens,
   skuOf,
 } from "../src/utils";
@@ -128,6 +129,26 @@ describe("search normalisation and scoring", () => {
     const tokens = searchTokens("gigabyte 5070 oc");
     const score = searchScore(tokens, row("Gigabyte GeForce RTX 5070 Windforce OC"));
     expect(score).toBeGreaterThanOrEqual(0);
+  });
+
+  it("matches words typed without their spaces", () => {
+    const card = row("PNY GeForce RTX 5070 12GB");
+    expect(searchScore(searchTokens("rtx5070"), card)).toBeGreaterThanOrEqual(0);
+    expect(searchScore(searchTokens("rtx5080"), card)).toBe(-1);
+    expect(searchScore(searchTokens("i514600kf"), row("Intel Core i5 14600KF Tray"))).toBeGreaterThanOrEqual(0);
+  });
+
+  it("reads Hebrew brand names", () => {
+    expect(searchTokens("אסוס 5070")).toEqual(["asus", "5070"]);
+    expect(searchTokens("ג'יפורס")).toEqual(["geforce"]);
+    expect(searchTokens("מעבד")).toEqual(["מעבד"]);
+  });
+
+  it("corrects one wrong letter in a word, never in a model number", () => {
+    const hays = ["nvidia geforce rtx 5070", "amd ryzen 7 9800x3d"];
+    expect(fixTypos(["nvdia", "5070"], hays)).toEqual(["nvidia", "5070"]);
+    expect(fixTypos(["rayzen", "9800x3f"], hays)).toEqual(["ryzen", "9800x3f"]);
+    expect(fixTypos(["laptop"], hays)).toEqual(["laptop"]);
   });
 
   it("ranks exact > prefix > substring name matches", () => {

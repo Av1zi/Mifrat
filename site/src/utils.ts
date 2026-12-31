@@ -79,9 +79,62 @@ export function normSearch(value: string): string {
     .trim();
 }
 
+/** Hebrew spellings of names the catalog lists in Latin letters (already normalized). */
+const HEBREW_NAMES: Record<string, string> = {
+  אסוס: "asus", אסרוק: "asrock", גיגבייט: "gigabyte", גיגהבייט: "gigabyte", אינטל: "intel",
+  אנבידיה: "nvidia", נבידיה: "nvidia", גיפורס: "geforce", "ג יפורס": "geforce", רדאון: "radeon", ראדאון: "radeon",
+  רייזן: "ryzen", ריזן: "ryzen", קורסייר: "corsair", סמסונג: "samsung", קינגסטון: "kingston", קרושיאל: "crucial",
+  סיגייט: "seagate", נוקטואה: "noctua", אנטק: "antec", פאליט: "palit", פליט: "palit", זוטאק: "zotac", פרקטל: "fractal",
+};
+const HEBREW_NAMES_RE = new RegExp(` (${Object.keys(HEBREW_NAMES).join("|")})(?= )`, "g");
+
 export function searchTokens(query: string): string[] {
-  const norm = normSearch(query);
+  const norm = ` ${normSearch(query)} `.replace(HEBREW_NAMES_RE, (_, name: string) => ` ${HEBREW_NAMES[name]}`).trim();
   return norm ? norm.split(" ") : [];
+}
+
+/** Whether `token` is written in `haystack`, also when only one side has spaces ("rtx5070", "RTX 5070"). */
+function hasToken(haystack: string, token: string): boolean {
+  if (haystack.includes(token)) return true;
+  if (token.length < 5) return false;
+  const words = haystack.split(" ");
+  return words.some((word, i) => {
+    if (!token.startsWith(word)) return false;
+    let joined = word;
+    for (let next = i + 1; joined.length < token.length && next < words.length; next++) joined += words[next];
+    return joined.startsWith(token);
+  });
+}
+
+/** One letter added, dropped, changed, or two neighbours swapped. */
+function isOneTypoAway(a: string, b: string): boolean {
+  if (a === b || Math.abs(a.length - b.length) > 1) return false;
+  let i = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  const restA = a.slice(i);
+  const restB = b.slice(i);
+  if (a.length > b.length) return restA.slice(1) === restB;
+  if (a.length < b.length) return restA === restB.slice(1);
+  return restA.slice(1) === restB.slice(1)
+    || (restA[0] === restB[1] && restA[1] === restB[0] && restA.slice(2) === restB.slice(2));
+}
+
+/**
+ * The query with misspelled words replaced by the most common catalog word one
+ * typo away. Only words of 5+ letters: a digit is part of a model number, and
+ * a near miss there is a different product.
+ */
+export function fixTypos(tokens: string[], haystacks: string[]): string[] {
+  const counts = new Map<string, number>();
+  for (const hay of haystacks) for (const word of hay.split(" ")) counts.set(word, (counts.get(word) ?? 0) + 1);
+  return tokens.map((token) => {
+    if (!/^[a-z]{5,}$/.test(token) || haystacks.some((hay) => hasToken(hay, token))) return token;
+    let best = token;
+    for (const [word, count] of counts) {
+      if (/^[a-z]{4,}$/.test(word) && isOneTypoAway(token, word) && count > (counts.get(best) ?? 0)) best = word;
+    }
+    return best;
+  });
 }
 
 interface SearchScoreInput {
@@ -105,7 +158,7 @@ export function searchScore(
 ): number {
   if (tokens.length === 0) return -1;
   for (const token of tokens) {
-    if (!input.haystack.includes(token)) return -1;
+    if (!hasToken(input.haystack, token)) return -1;
   }
   const query = tokens.join(" ");
   let score = 0;

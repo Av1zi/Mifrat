@@ -160,7 +160,7 @@ function tableMarkup(ctx: CategoryCtx, rows: Product[]): Html {
       ${ctx.pickSlot ? "" : html`<th scope="col" class="col-cmp"><span class="visually-hidden">${t(lang, "compareAction")}</span></th>`}
       ${sortHeader(ctx, t(lang, "nameHeading"), "name", "name_desc")}
       ${sortHeader(ctx, mainPriceHeading, "price_asc", "price_desc", "col-price")}
-      ${region === "main" ? html`<th scope="col" class="col-price col-eilat-price">${t(lang, "eilatPriceHeading")}</th>` : ""}
+      ${region === "main" ? html`<th scope="col" class="col-price col-eilat-price" title="${t(lang, "eilatNote")}">${t(lang, "eilatPriceHeading")}</th>` : ""}
       ${ctx.columns.map((f, i) => html`<th scope="col" class="col-spec col-spec--${i + 1}" title="${attributeLabel(f, lang, ctx.category)}">${attributeLabel(f, lang, ctx.category)}</th>`)}
       ${sortHeader(ctx, t(lang, "storesHeading"), "vendors_desc", "vendors_desc")}
       <th scope="col"><span class="visually-hidden">${t(lang, "buyHeaderLabel")}</span></th>

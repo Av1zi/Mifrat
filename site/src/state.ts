@@ -343,8 +343,9 @@ export function parseRoute(): Route {
     // by the Worker's SPA fallback. Hash wins over path on purpose: once a
     // /list page gains a hash (in-app navigation, draft persistence), the
     // hash is the live route and the path is just where we landed.
+    // "#/" is the logo and Home link, so there it means home, not the list.
     const listMatch = /^\/list\/([^/]+)\/?$/.exec(location.pathname);
-    if (listMatch) {
+    if (listMatch && path !== "/") {
       let listId = listMatch[1];
       try {
         listId = decodeURIComponent(listId);

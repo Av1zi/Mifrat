@@ -90,6 +90,11 @@ describe("parseRoute: builder", () => {
     expect(parseRoute()).toMatchObject({ view: "build", listId: null, shared: { cpu: ["a"] } });
   });
 
+  it("opens the home page from a /list link when the logo is pressed", () => {
+    at("/list/aB3!xQ9#/");
+    expect(parseRoute().view).toBe("home");
+  });
+
   it("does not treat other paths as share links (empty hash is home)", () => {
     at("/list/a/b");
     expect(parseRoute().view).toBe("home");

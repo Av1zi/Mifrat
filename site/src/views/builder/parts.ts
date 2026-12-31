@@ -150,8 +150,8 @@ export function buildPricing(ctx: BuilderCtx, region: Region = getRegion()) {
   return { total, incomplete: missing > 0, priced };
 }
 
-/** Plain-text / markdown export of the current parts list. */
-export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string {
+/** Plain-text / markdown export of the current parts list, ending with the build's `link` when there is one. */
+export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text", link = ""): string {
   const { lang, currency } = ctx;
   const origin = appUrl();
   const region = getRegion();
@@ -176,12 +176,12 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
       const priceText = price === null ? t(lang, region === "eilat" ? eilatMissingPriceLabel(product) : "notListed") : formatPrice(price, currency, lang);
       const offer = bestRegionOffer(product, region);
       const condition = offer?.bundle_only ? " (" + t(lang, "bundleOnlyCta") + ")" : "";
+      const where = offer ? ` @ ${vendorLabel(offer.vendor)}` : "";
       if (mode === "markdown") {
-        const where = offer ? ` @ ${vendorLabel(offer.vendor)}` : "";
         const url = origin + productHash(product.category, product.id);
         lines.push(`**${slot.label[lang]}** | [${displayName(product)}](${url}) | ${priceText}${condition}${where}`);
       } else {
-        lines.push(`${slot.label[lang]}: ${displayName(product)} - ${priceText}${condition}`);
+        lines.push(`${slot.label[lang]}: ${displayName(product)} - ${priceText}${condition}${where}`);
       }
     }
   }
@@ -190,5 +190,6 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text"): string 
       ? ` | **${totalLabel}** | **${total}**`
       : `${totalLabel} ${total}`
   );
+  if (link) lines.push("", link);
   return lines.join("\n");
 }

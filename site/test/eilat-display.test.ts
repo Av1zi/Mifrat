@@ -50,7 +50,15 @@ describe("Eilat price display", () => {
 
   it("highlights the Eilat line in the buy box", () => {
     const markup = buyBoxMarkup(p, "he", "ILS", false, html``, p.name).value;
-    expect(markup).toContain('class="price-alt__badge">באילת');
+    expect(markup).toMatch(/class="price-alt__badge" title="[^"]+">באילת/);
+  });
+
+  it("names the shop next to each price in the copied parts list", async () => {
+    const { exportLines } = await import("../src/views/builder/parts");
+    vi.stubGlobal("location", { origin: "https://mifrat.me", pathname: "/" });
+    const ctx = { lang: "he", currency: "ILS", parts: new Map([["cpu", [p]]]) } as unknown as BuilderCtx;
+    expect(exportLines(ctx, "text").split("\n")[0]).toMatch(/ @ TMS$/);
+    vi.unstubAllGlobals();
   });
 
   it("gives each vendor its own Eilat cell, including missing and Eilat-only prices", () => {
