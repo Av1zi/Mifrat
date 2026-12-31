@@ -229,6 +229,8 @@ CHECKS: list[Check] = [
           py("scripts/check_publish_set.py", "--self-test"), BOTH),
     Check("run_checks_selftest", CODE, "Check levels and carry-over",
           py("scripts/run_checks.py", "--self-test"), BOTH),
+    Check("problem_alert", CODE, "Owner is emailed only about lasting failures",
+          py("scripts/problem_alert.py", "--self-test"), (CODE_SUITE,)),
     Check("night_selftest", CODE, "Scrape-night date and one-file-per-night rule",
           py("scraper/night.py", "--self-test"), BOTH),
     Check("image_fetch", CODE, "Image fetch limits (local server)",

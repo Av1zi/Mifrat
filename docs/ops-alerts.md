@@ -31,6 +31,13 @@ and secrets). No secret ever goes into git or a GitHub workflow.
 - **Live problems on `/admin/`**: half-hourly checks and Nano run events
   still update the console without sending extra messages.
 
+- **An email only when something stays broken.** `problem-alert.yml` checks
+  every hour and comments on one GitHub issue when a workflow or the site build
+  has been failing for 3 hours, or an active shop has missed two nights. Each
+  problem is reported once and recovery is silent. Turn off GitHub's own email for
+  every failed run at [notification settings](https://github.com/settings/notifications)
+  (Actions). Rules: `scripts/problem_alert.py`.
+
 ## How it works
 
 ```
