@@ -540,6 +540,7 @@ export type CompatCode =
   | "gpuPlugs"
   | "gpuAdapter"
   | "psuSize"
+  | "psuFit"
   | "powerUnknown";
 
 /** A language-neutral finding; i18n.ts `compatMessage` renders the text. */
@@ -770,9 +771,20 @@ function plugFinding(cards: Product[], psu: Product): CompatIssue | null {
   return null;
 }
 
-/** An ATX supply in a tiny case, or a server supply in a desktop one. */
+/**
+ * The supply's size against the sizes the case lists. When the case lists none,
+ * a guess: an ATX supply in a tiny case, or a server supply in a desktop one.
+ */
 function psuSizeFinding(psu: Product, case_: Product): CompatIssue | null {
   const type = specText(psu, "type");
+  const value = case_.specs?.psu_support;
+  const listed = Array.isArray(value) ? value.map(String) : [];
+  if (type && listed.length > 0) {
+    if (listed.includes(type)) return null;
+    // An SFX supply sits in an ATX bay on a bracket.
+    const bracket = /^SFX/.test(type) && listed.includes("ATX");
+    return { level: bracket ? "note" : "err", code: "psuFit", params: { type, sizes: listed.join(" / ") } };
+  }
   if (/^(1U|2U|Flex ATX)$/i.test(type)) {
     return /^\dU$/i.test(specText(case_, "type")) ? null : { level: "warn", code: "psuSize", params: { type } };
   }
@@ -1002,8 +1014,8 @@ const HIDING_CODES: Record<string, CompatCode[]> = {
   memory: ["memoryCpu", "memoryType", "memoryMax", "memorySlots", "memoryForm", "memoryRegistered"],
   cooler: ["coolerSocket", "coolerHeight", "radiator"],
   gpu: ["gpuLength"],
-  case: ["gpuLength", "boardForm", "coolerHeight", "radiator"],
-  psu: ["psuLow"],
+  case: ["gpuLength", "boardForm", "coolerHeight", "radiator", "psuFit"],
+  psu: ["psuLow", "psuFit"],
 };
 
 /** The same rules the builder shows, run on the build with this part put in. */

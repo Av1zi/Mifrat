@@ -7,7 +7,9 @@
  * under full load.
  *
  * Sources: Intel 14th gen reference guide and Core Ultra 200S Plus brief,
- * Intel PL2 lists for 10th to 13th gen and Core Ultra 200S, AMD ("TDP x 1.35 is
+ * Intel PL2 lists for 10th, 11th and 13th gen and Core Ultra 200S, Intel's own
+ * pages for the 12900K (241 W) and Xeon W3 / W7 / 600 (1.2 times the base),
+ * thomas-krenn.com's list for the rest of 12th gen, AMD ("TDP x 1.35 is
  * the standard calculation" for Ryzen sockets), NVIDIA and AMD board power pages.
  */
 import type { Product } from "./types";
@@ -97,7 +99,8 @@ export function cpuPower(p: Product): number | null {
     return Math.round(tdp * 1.35);
   }
   if (tdp === null) return null;
-  // Older Core and Pentium chips boost to 1.25 times their TDP, Xeon W to 1.2.
+  // Xeon W boosts to 1.2 times its base power (Intel). The 1.25 for Core and
+  // Pentium chips before 10th gen is the usual board default, not a maker figure.
   if (core || /PENTIUM|CELERON/.test(text)) return Math.round(tdp * 1.25);
   if (/XEON (W\d|6\d\dX?)\b/.test(text)) return Math.round(tdp * 1.2);
   return Math.round(tdp);

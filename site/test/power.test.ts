@@ -43,6 +43,14 @@ describe("CPU power is the maker's limit, not the TDP", () => {
     ["AMD Ryzen 5 5600X Box", 65, 76],
     ["AMD Threadripper 7980X Tray", 350, 350],
     ["AMD EPYC 9654", 360, 360],
+    ["Intel Core i3 12100 Tray", 60, 89],
+    ["Intel Core i5 12600KF Tray", 125, 150],
+    ["Intel Core i7 12700F Box", 65, 180],
+    ["Intel Core i7 12700KF Tray", 125, 190],
+    ["Intel Xeon W3 2535 Tray", 185, 222],
+    ["Intel Xeon W7 3465X Tray", 300, 360],
+    ["Intel Xeon W7 3565X Tray", 335, 402],
+    ["Intel Xeon 674X Tray", 270, 324],
   ])("%s", (name, tdp, watts) => {
     expect(cpuPower(p(name, { tdp_w: tdp }))).toBe(watts);
   });
@@ -271,6 +279,25 @@ describe("power supply", () => {
     expect(found({ psu: psu({ type: "SFX" }), case: tiny })).toEqual([]);
     expect(found({ psu: psu({}), case: tower })).toEqual([]);
     expect(found({ psu: psu({ type: "2U" }), case: tower })).toEqual(["warn:psuSize"]);
+  });
+  it("goes by the sizes the case lists when it lists them", () => {
+    const small = (psu_support: string[]) =>
+      p("case", { mb_form_factors: ["Mini ITX"], volume_l: 12, psu_support });
+    expect(found({ psu: psu({}), case: small(["SFX", "SFX-L"]) })).toEqual(["err:psuFit"]);
+    expect(found({ psu: psu({}), case: small(["ATX"]) })).toEqual([]);
+    expect(found({ psu: psu({ type: "SFX" }), case: small(["SFX", "SFX-L"]) })).toEqual([]);
+    expect(found({ psu: psu({ type: "SFX" }), case: small(["ATX"]) })).toEqual(["note:psuFit"]);
+    expect(found({ psu: psu({ type: "SFX" }), case: small(["External"]) })).toEqual(["err:psuFit"]);
+    expect(found({ psu: psu({ type: "Flex ATX" }), case: small(["ATX"]) })).toEqual(["err:psuFit"]);
+  });
+  it("hides a supply that cannot fit, and keeps one that needs a bracket", () => {
+    const shown = (type: string, sizes: string[]) =>
+      isProductCompatibleWithBuild(psu({ type }), "psu", {
+        case: p("case", { psu_support: sizes }),
+      });
+    expect(shown("ATX", ["SFX", "SFX-L"])).toBe(false);
+    expect(shown("SFX", ["SFX", "SFX-L"])).toBe(true);
+    expect(shown("SFX", ["ATX"])).toBe(true);
   });
 });
 

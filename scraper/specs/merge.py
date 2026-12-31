@@ -206,7 +206,7 @@ def _fact_payload(fact: Fact) -> dict:
 
 _SET_FIELDS = frozenset({"sockets", "part_numbers", "chipset_support", "storage_interface",
                          "connectors", "memory_speeds", "m2_slots", "external_power",
-                         "mb_form_factors", "front_usb"})
+                         "mb_form_factors", "front_usb", "psu_support"})
 
 
 def same_value(a, b, *, field: str | None = None) -> bool:
