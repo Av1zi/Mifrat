@@ -93,11 +93,11 @@ Cloudflare Workers Builds deploys every `main` push, code or data. Dashboard
 root directory is `site`; `site/wrangler.jsonc` is the **only** config. Run
 Wrangler from `site/`, never add a shadow root config.
 
-Static assets serve directly, and `public/_redirects` serves the app for
-`/list/*` the same way. Only `/api/*`, `/admin` and `/admin/*` run the Worker, which
-the free plan limits to 100,000 requests a day (D1: 100,000 row writes a day).
-Browsing keeps working if either runs out. Do not add a route or a per-view write
-that every visitor triggers without recounting this. The operations cron runs every half hour. Public
+Static assets serve directly. Only `/api/*`, `/list/*`, `/admin` and `/admin/*` run
+the Worker, which the free plan limits to 100,000 requests a day (D1: 100,000 row
+writes a day). Browsing keeps working if either runs out; short links do not. Do
+not add a route or a per-view write that every visitor triggers without recounting
+this. The operations cron runs every half hour. Public
 browsing needs no credential; private admin/event ingestion/notifications need
 Worker secrets, described in [operations](../docs/ops-alerts.md). The Worker
 stays locked without `ADMIN_PASSWORD`. Resource identifiers in config are public;
@@ -112,6 +112,26 @@ for a few seconds, or at once when the visitor copies it; the full URL is the
 fallback when the API fails. API security covers same-origin JSON, body/id
 bounds, rate limiting, dedupe and daily/lifetime growth caps. Fixed short ids do not replace legacy
 long links or shorten product ids.
+
+## Link previews
+
+Chat apps show a picture and a few lines of text under a `/list/<id>` link. They
+read them from the page's HTML, so the Worker (`preview-worker.ts`) fills in the
+Open Graph tags for that build. It also puts the build into the page, and the app
+then skips `GET /api/lists/<id>`: opening a link still costs one Worker request.
+
+The picture is `/api/preview/<id>.jpg`. Drawing it on request would exceed the free
+plan's 10 ms of CPU, so `scripts/build-previews.mjs` draws every part's card, the
+digits and the labels during `npm run build` (about 40 seconds on 4 cores), and the
+Worker only joins them (`scripts/preview-jpeg.mjs`). To change the look, edit
+`build-previews.mjs`; positions and sizes are in `preview-layout.mjs`, in steps of 8px.
+
+- The regular and Eilat totals match the builder's. A total that leaves out parts
+  with no price says how many it covers.
+- The picture's address contains the prices, so a price change makes apps fetch it
+  again for new messages. Old messages keep the old picture, which shows its date.
+- Each part adds one file to the build. The free plan allows 20,000 files; there are
+  about 9,200 at 3,040 parts.
 
 ## Site statistics
 

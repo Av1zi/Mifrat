@@ -633,11 +633,11 @@ describe("security headers", () => {
     log.mockRestore();
   });
 
-  it("are set on the /list/* SPA shell, which is index.html", async () => {
+  it("are set on the /list/* app page, unknown builds included", async () => {
     const { assetUrls, send } = setup();
     const res = await send(get("/list/AbC123"));
     expect(res.status).toBe(200);
-    expect(assetUrls).toEqual([`${ORIGIN}/index.html`]);
+    expect(assetUrls).toEqual([`${ORIGIN}/`]);
     expect(res.headers.get("content-type")).toBe("text/html");
     expectSecurityHeaders(res);
   });

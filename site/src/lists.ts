@@ -216,21 +216,39 @@ export async function createListLink(build: BuildMap): Promise<string> {
   return body.id;
 }
 
-/** GET the stored build for a short id. Throws ListNotFoundError on 404. */
+/** Where the Worker leaves the build inside the /list/<id> page (preview-worker.ts). */
+export const PAGE_BUILD_ID = "list-build";
+
+function buildInPage(id: string): unknown {
+  const text = typeof document === "undefined" ? null : document.getElementById?.(PAGE_BUILD_ID)?.textContent;
+  if (!text) return null;
+  try {
+    const page = JSON.parse(text) as { id?: unknown; build?: unknown };
+    return page.id === id ? page.build : null;
+  } catch {
+    return null;
+  }
+}
+
+/** The stored build for a short id: from the page if it is there, else by GET. Throws ListNotFoundError on 404. */
 export async function fetchListBuild(id: string): Promise<BuildMap> {
+  const inPage = buildInPage(id);
+  if (inPage) return readBuild(inPage);
   const res = await fetch(`/api/lists/${encodeURIComponent(id)}`, {
     signal: AbortSignal.timeout(API_TIMEOUT_MS),
   });
   if (res.status === 404) throw new ListNotFoundError(id);
   if (!res.ok) throw new Error(await readError(res));
   const body = (await res.json()) as { build?: unknown };
-  if (!body || typeof body.build !== "object" || body.build === null) {
+  return readBuild(body?.build);
+}
+
+function readBuild(input: unknown): BuildMap {
+  if (typeof input !== "object" || input === null) {
     throw new Error("bad list payload from server");
   }
   const build: BuildMap = {};
-  for (const [slot, value] of Object.entries(
-    body.build as Record<string, unknown>
-  )) {
+  for (const [slot, value] of Object.entries(input as Record<string, unknown>)) {
     if (Array.isArray(value)) {
       const ids = value.filter(
         (v): v is string => typeof v === "string" && v.length > 0

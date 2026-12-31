@@ -4,6 +4,9 @@ dist/
 # on every dev/build run — regenerated, not a source file.
 public/data/
 public/images/
+
+# Link preview pieces, drawn by scripts/build-previews.mjs on every build.
+public/previews/
 tsconfig.tsbuildinfo
 
 # data/raw/**/*.jsonl and data/catalog.json ARE meant to be committed — see

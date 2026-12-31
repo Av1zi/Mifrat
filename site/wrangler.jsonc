@@ -11,10 +11,12 @@
 	"compatibility_flags": ["global_fetch_strictly_public"],
 	// Public-site previews omit production bindings and secrets.
 	"previews": {},
-	// Worker entrypoint: short build-link API, visitor count and admin.
-	// Everything a visitor browses is a static asset: free, unlimited and
+	// Worker entrypoint: short build links, visitor count and admin.
+	// Everything else a visitor browses is a static asset: free, unlimited and
 	// independent of the Worker's 100,000 requests a day on the free plan.
-	// Keep it that way: /list/* is a rewrite in public/_redirects, not a route.
+	// /list/* runs the Worker because chat apps need each build's own preview in
+	// the HTML. It costs nothing extra: the page carries the build, so the app
+	// skips its GET /api/lists request.
 	"main": "./worker.ts",
 	"observability": {
 		"enabled": true
@@ -27,6 +29,8 @@
 		"binding": "ASSETS",
 		"run_worker_first": [
 			"/api/*",
+			"/list",
+			"/list/*",
 			// Scrape console: the Worker checks ADMIN_PASSWORD before serving it.
 			"/admin",
 			"/admin/*"
