@@ -1078,10 +1078,6 @@
     "model:case:aura-elite-gc107-black": [
       "1pc:214643"
     ],
-    "model:case:v100r-vector-black": [
-      "1pc:214747",
-      "tms:V100RMIX"
-    ],
     "case:lian-li:a4-h2o-pcie4": [
       "1pc:112349",
       "tms:PC-A4H2OA4"
@@ -1544,6 +1540,198 @@
     "model:storage:blue-wd-6000gb-sata-35": [
       "1pc:216241",
       "tms:WD60EZAX"
+    ],
+    "model:storage:1tb-256mb-5400-hdd-sata3-skyhawk-1000gb-sata-35": [
+      "1pc:216280",
+      "tms:ST1000VX013"
+    ],
+    "model:storage:256mb-2tb-3-5-5400-hdd-sata3-skyhawk-2000gb-sata-35": [
+      "1pc:216289",
+      "tms:ST2000VX017"
+    ],
+    "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35": [
+      "1pc:216224",
+      "tms:ST4000VX016"
+    ],
+    "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35": [
+      "1pc:216231",
+      "tms:ST6000VX009"
+    ],
+    "model:storage:ai-skyhawk-10000gb-sata-35": [
+      "tms:ST10000VE001"
+    ],
+    "model:storage:ai-skyhawk-8000gb-sata-35": [
+      "1pc:216216",
+      "tms:ST8000VE001"
+    ],
+    "model:storage:ai-skyhawk-12000gb-sata-35": [
+      "1pc:216253",
+      "tms:ST12000VE003"
+    ],
+    "model:storage:ai-skyhawk-20000gb-sata-35-2": [
+      "1pc:216258",
+      "tms:ST20000VE003"
+    ],
+    "model:storage:ai-skyhawk-20000gb-sata-35": [
+      "1pc:216236",
+      "tms:ST20000VE002"
+    ],
+    "model:storage:10tb-iii-sata-10000gb-sata-35": [
+      "1pc:216227",
+      "tms:ST10000NM017B"
+    ],
+    "model:storage:256mb-7200-7e10-8tb-enterprise-exos-sata3-8000gb-sata-35": [
+      "1pc:216222",
+      "tms:ST8000NM017B"
+    ],
+    "model:storage:enterprise-exos-28000gb-sata-35": [
+      "1pc:217052",
+      "tms:ST28000NM003K"
+    ],
+    "model:storage:enterprise-exos-x-16000gb-sata-35": [
+      "1pc:216245",
+      "tms:ST16000NM002H"
+    ],
+    "model:storage:enterprise-exos-x-24000gb-sata-35": [
+      "1pc:217048",
+      "tms:ST24000NM002H"
+    ],
+    "model:storage:enterprise-exos-x-20000gb-sata-35": [
+      "1pc:216221",
+      "tms:ST20000NM007D"
+    ],
+    "model:storage:16tb-256mb-7200-enterprise-exos-sata3-16000gb-sata-35": [
+      "1pc:216220",
+      "tms:ST16000NM000J"
+    ],
+    "model:storage:exos-x-18000gb-sata-35": [
+      "1pc:216217",
+      "tms:ST18000NM000J"
+    ],
+    "model:storage:dc-hc550-ultrastar-16000gb-sata-35": [
+      "1pc:216215",
+      "tms:WUH721816ALE6L4"
+    ],
+    "model:storage:cache-dc-hc320-ultrastar-8000gb-sata-35": [
+      "1pc:216249",
+      "tms:0B36404"
+    ],
+    "model:storage:dc-hc580-ultrastar-24000gb-sata-35": [
+      "1pc:216233",
+      "tms:WUH722424ALE604"
+    ],
+    "model:storage:purple-wd-4000gb-sata-35": [
+      "1pc:216223",
+      "tms:WD43PURZ"
+    ],
+    "model:psu:1-atx3-iii-leadex-1000w": [
+      "tms:SF-1000F14GE"
+    ],
+    "model:psu:1-atx3-iii-leadex-1300w": [
+      "1pc:203359",
+      "tms:SF-1300F14GE"
+    ],
+    "model:psu:1-atx3-iii-leadex-850w": [
+      "1pc:176994",
+      "tms:SF-850F14GE"
+    ],
+    "model:psu:fully-hx1200i-modular-shift-1200w-full": [
+      "1pc:208955"
+    ],
+    "model:psu:crystal-hx1000i-shift-1000w-full": [
+      "tms:CP-9020315-EU"
+    ],
+    "model:psu:hx1000i-1000w-full-black": [
+      "1pc:160188",
+      "ivory:71552"
+    ],
+    "model:psu:hx1200i-1200w-full-black": [
+      "1pc:217247",
+      "ivory:150448"
+    ],
+    "model:psu:fully-modular-rm750x-shift-750w-full": [
+      "1pc:212369",
+      "tms:CP-9020298-EU"
+    ],
+    "model:motherboard:b760m-prime-microatx": [
+      "1pc:174952",
+      "tms:90MB1GY0-M0EAY0"
+    ],
+    "model:motherboard:b850-g-gaming-rog-strix-wifi-microatx": [
+      "1pc:214800",
+      "tms:90MB1M30-M0EAY0"
+    ],
+    "model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx": [
+      "tms:90MB1K30-M0EAY0"
+    ],
+    "model:motherboard:b860-gaming-i-rog-strix-wifi-miniitx": [
+      "1pc:179730",
+      "tms:90MB1JB0-M0EAY0"
+    ],
+    "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx": [
+      "1pc:179731",
+      "tms:90MB1JF0-M0EAY0"
+    ],
+    "model:motherboard:apex-maximus-rog-z890-atx": [
+      "1pc:174174",
+      "tms:90MB1IP0-M0EAY0"
+    ],
+    "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760": [
+      "1pc:214812",
+      "tms:90MB1MU0-M0EAY0"
+    ],
+    "model:motherboard:b550m-k-prime-microatx-2": [
+      "1pc:90236",
+      "tms:90MB14V0-M0EAY0"
+    ],
+    "model:motherboard:b550-gaming-x-atx": [
+      "1pc:221512",
+      "tms:GB550XGAMING"
+    ],
+    "model:motherboard:h12ssl-i-mb-atx": [
+      "tms:H12SSL-I"
+    ],
+    "model:motherboard:h12ssl-mb-nt-atx": [
+      "tms:H12SSL-NT"
+    ],
+    "model:motherboard:f-mb-x13sae-atx": [
+      "tms:X13SAE-F"
+    ],
+    "model:motherboard:challenger-z890m-microatx": [
+      "1pc:179762",
+      "tms:MS-CHA-Z890M"
+    ],
+    "model:motherboard:challenger-ice-wifi-z890m-microatx": [
+      "1pc:179764",
+      "tms:MS-CHA-Z890M-WIFI-ICE"
+    ],
+    "model:motherboard:ct-h12ssl-mb-atx": [
+      "tms:H12SSL-CT"
+    ],
+    "model:motherboard:mb-x13sae-atx": [
+      "tms:X13SAE"
+    ],
+    "model:motherboard:h13sae-mb-mf-microatx": [
+      "tms:H13SAE-MF"
+    ],
+    "model:motherboard:m12swa-mb-tf-eatx": [
+      "tms:M12SWA-TF"
+    ],
+    "model:motherboard:mb-tf-x12spi-atx": [
+      "tms:X12SPI-TF"
+    ],
+    "model:motherboard:mb-tf-x13sei-eatx": [
+      "tms:X13SEI-TF"
+    ],
+    "model:motherboard:mb-tf-x13sem-microatx": [
+      "tms:X13SEM-TF"
+    ],
+    "model:motherboard:mb-tf-x12spm-microatx": [
+      "tms:X12SPM-TF"
+    ],
+    "model:case:v100r-vector-mini-black": [
+      "1pc:214747",
+      "tms:V100RMIX"
     ]
   },
   "products": {
@@ -2211,7 +2399,8 @@
     "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760": {
       "m2_slots": [
         "3"
-      ]
+      ],
+      "memory_max_gb": 256
     },
     "model:motherboard:gaming-wifi6-x870-atx": {
       "part_numbers": [
@@ -2245,7 +2434,8 @@
       "onboard_video": "2 x Thunderbolt 4 | 1 x HDMI"
     },
     "model:motherboard:m12swa-mb-tf-eatx": {
-      "onboard_video": "1 x VGA (ASPEED AST2600 BMC)"
+      "onboard_video": "1 x VGA (ASPEED AST2600 BMC)",
+      "memory_max_gb": 2048
     },
     "model:motherboard:b650-eagle-atx": {
       "storage_interface": [
@@ -2470,7 +2660,8 @@
     },
     "model:motherboard:b550-f-gaming-ii-rog-strix-wifi-atx": {
       "pcie_x16_slots": 2,
-      "expansion_slots": "PCIe 4.0 x16 | PCIe 3.0 x16 (x4 mode) | PCIe 3.0 x1"
+      "expansion_slots": "PCIe 4.0 x16 | PCIe 3.0 x16 (x4 mode) | PCIe 3.0 x1",
+      "memory_max_gb": 128
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
       "wireless": "Wi-Fi 6E",
@@ -2556,13 +2747,15 @@
     "model:motherboard:f-mb-x14sae": {
       "socket": "LGA1851",
       "chipset": "W880",
-      "form_factor": "ATX"
+      "form_factor": "ATX",
+      "memory_max_gb": 256
     },
     "model:motherboard:h14ssl-mb-nt": {
       "chipset": "SoC",
       "form_factor": "ATX",
       "memory_type": "DDR5",
-      "socket": "SP5"
+      "socket": "SP5",
+      "memory_max_gb": 3072
     },
     "model:motherboard:ax-b650-eagle-atx": {
       "memory_max_gb": 256,
@@ -2619,7 +2812,8 @@
       "color": "Black"
     },
     "model:psu:fully-modular-rm750x-shift-750w-full-black": {
-      "color": "White"
+      "color": "White",
+      "length_mm": 160
     },
     "model:case:700-evo-haf-white": {
       "color": "White"
@@ -3267,9 +3461,6 @@
     "model:case:aura-elite-gc107-black": {
       "max_gpu_length_mm": 400
     },
-    "model:case:v100r-vector-black": {
-      "max_gpu_length_mm": 415
-    },
     "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": {
       "max_gpu_length_mm": 322
     },
@@ -3595,10 +3786,12 @@
       "read_speed_mbs": 190
     },
     "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": {
-      "read_speed_mbs": 190
+      "read_speed_mbs": 190,
+      "series": "BarraCuda"
     },
     "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": {
-      "read_speed_mbs": 190
+      "read_speed_mbs": 190,
+      "series": "BarraCuda"
     },
     "model:storage:24-7-ironwolf-nas-12000gb-sata-35": {
       "read_speed_mbs": 270
@@ -3639,6 +3832,157 @@
     },
     "model:storage:blue-wd-6000gb-sata-35": {
       "read_speed_mbs": 185
+    },
+    "model:storage:1tb-256mb-5400-hdd-sata3-skyhawk-1000gb-sata-35": {
+      "read_speed_mbs": 180
+    },
+    "model:storage:256mb-2tb-3-5-5400-hdd-sata3-skyhawk-2000gb-sata-35": {
+      "read_speed_mbs": 180
+    },
+    "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35": {
+      "read_speed_mbs": 180
+    },
+    "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35": {
+      "read_speed_mbs": 180,
+      "series": "SkyHawk"
+    },
+    "model:storage:ai-skyhawk-10000gb-sata-35": {
+      "read_speed_mbs": 255
+    },
+    "model:storage:ai-skyhawk-8000gb-sata-35": {
+      "read_speed_mbs": 255
+    },
+    "model:storage:ai-skyhawk-12000gb-sata-35": {
+      "read_speed_mbs": 285
+    },
+    "model:storage:ai-skyhawk-20000gb-sata-35-2": {
+      "read_speed_mbs": 285
+    },
+    "model:storage:ai-skyhawk-20000gb-sata-35": {
+      "read_speed_mbs": 260
+    },
+    "model:storage:10tb-iii-sata-10000gb-sata-35": {
+      "read_speed_mbs": 263
+    },
+    "model:storage:256mb-7200-7e10-8tb-enterprise-exos-sata3-8000gb-sata-35": {
+      "read_speed_mbs": 255
+    },
+    "model:storage:enterprise-exos-28000gb-sata-35": {
+      "read_speed_mbs": 270
+    },
+    "model:storage:enterprise-exos-x-16000gb-sata-35": {
+      "read_speed_mbs": 285
+    },
+    "model:storage:enterprise-exos-x-24000gb-sata-35": {
+      "read_speed_mbs": 285
+    },
+    "model:storage:enterprise-exos-x-20000gb-sata-35": {
+      "read_speed_mbs": 285
+    },
+    "model:storage:16tb-256mb-7200-enterprise-exos-sata3-16000gb-sata-35": {
+      "read_speed_mbs": 261
+    },
+    "model:storage:exos-x-18000gb-sata-35": {
+      "read_speed_mbs": 270
+    },
+    "model:storage:dc-hc550-ultrastar-16000gb-sata-35": {
+      "read_speed_mbs": 262
+    },
+    "model:storage:cache-dc-hc320-ultrastar-8000gb-sata-35": {
+      "read_speed_mbs": 255
+    },
+    "model:storage:dc-hc580-ultrastar-24000gb-sata-35": {
+      "read_speed_mbs": 298
+    },
+    "model:storage:purple-wd-4000gb-sata-35": {
+      "read_speed_mbs": 180
+    },
+    "model:psu:1-atx3-iii-leadex-1000w": {
+      "length_mm": 150
+    },
+    "model:psu:1-atx3-iii-leadex-1300w": {
+      "length_mm": 150
+    },
+    "model:psu:1-atx3-iii-leadex-850w": {
+      "length_mm": 150
+    },
+    "model:psu:fully-hx1200i-modular-shift-1200w-full": {
+      "length_mm": 200
+    },
+    "model:psu:crystal-hx1000i-shift-1000w-full": {
+      "length_mm": 180
+    },
+    "model:psu:hx1000i-1000w-full-black": {
+      "length_mm": 180
+    },
+    "model:psu:hx1200i-1200w-full-black": {
+      "length_mm": 200
+    },
+    "model:psu:fully-modular-rm750x-shift-750w-full": {
+      "length_mm": 160
+    },
+    "model:motherboard:b760m-prime-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b850-g-gaming-rog-strix-wifi-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b860-gaming-i-rog-strix-wifi-miniitx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:apex-maximus-rog-z890-atx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b550m-k-prime-microatx-2": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b550-gaming-x-atx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:h12ssl-i-mb-atx": {
+      "memory_max_gb": 2048
+    },
+    "model:motherboard:h12ssl-mb-nt-atx": {
+      "memory_max_gb": 2048
+    },
+    "model:motherboard:f-mb-x13sae-atx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:challenger-z890m-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:challenger-ice-wifi-z890m-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:ct-h12ssl-mb-atx": {
+      "memory_max_gb": 2048
+    },
+    "model:motherboard:mb-x13sae-atx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:h13sae-mb-mf-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:mb-tf-x12spi-atx": {
+      "memory_max_gb": 2048
+    },
+    "model:motherboard:mb-tf-x13sei-eatx": {
+      "memory_max_gb": 2048
+    },
+    "model:motherboard:mb-tf-x13sem-microatx": {
+      "memory_max_gb": 2048
+    },
+    "model:motherboard:mb-tf-x12spm-microatx": {
+      "memory_max_gb": 2048
+    },
+    "model:case:v100r-vector-mini-black": {
+      "max_gpu_length_mm": 415
     }
   },
   "field_evidence": {
@@ -3714,6 +4058,14 @@
         "unit": "text",
         "conditions": "ASUS ROG official specifications checked 2026-12-27.",
         "reason": "Catalog list was garbled ('PCI Express x1 slot'). Official: PCIe 4.0 x16 (x16), PCIe 3.0 x16 (x4), 3 x PCIe 3.0 x1."
+      },
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-wi-fi-model/spec/",
+        "variant": "ASUS ROG Strix B550-F Gaming WiFi",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
@@ -4056,6 +4408,14 @@
         "unit": "text",
         "conditions": "Supermicro official motherboard features checked 2026-12-30: LGA 1851 socket, Intel PCH W880, ATX 12 x 9.6 in, DDR5 UDIMM/CUDIMM.",
         "reason": "Core gap: form_factor missing."
+      },
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X14SAE-F",
+        "variant": "Supermicro W880 MB X14SAE-F",
+        "label": "Maximum memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:motherboard:h14ssl-mb-nt": {
@@ -4090,6 +4450,14 @@
         "unit": "text",
         "conditions": "AMD official EPYC 9005 page checked 2026-12-30: Platform SP5. Supermicro lists the board for EPYC 9005/9004 without naming the socket.",
         "reason": "Core gap: socket missing. The supported processors use SP5 only."
+      },
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/H14SSL-NT",
+        "variant": "Supermicro SOC MB H14SSL-NT",
+        "label": "Maximum memory 3072 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:motherboard:ax-b650-eagle-atx": {
@@ -4318,6 +4686,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "Both shops' titles and the maker's part number say this colour; the old pin was imported in bulk and never proven."
+      },
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/definitive-list-of-cases-compatible-with-rmx-shift-psus/",
+        "variant": "Corsair RM750X Shift 750W 80 PLUS Gold White",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:case:700-evo-haf-white": {
@@ -6644,16 +7020,6 @@
         "reason": "No shop states it. Fills a blank."
       }
     },
-    "model:case:v100r-vector-black": {
-      "max_gpu_length_mm": {
-        "source": "https://lian-li.com/product/vector-v100-mini/",
-        "variant": "Lian Li Vector V100R Black (V100RMIX)",
-        "label": "Maximum GPU length 415 mm",
-        "unit": "mm",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
     "case:lian-li:a4-h2o-pcie4": {
       "max_gpu_length_mm": {
         "source": "https://lian-li.com/product/a4h2o/",
@@ -7922,6 +8288,526 @@
         "variant": "Western Digital WD Blue 6TB 3.5\" Hdd",
         "label": "Max sustained transfer rate 185 MB/s",
         "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:1tb-256mb-5400-hdd-sata3-skyhawk-1000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
+        "variant": "Seagate Skyhawk 1TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 180 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-2tb-3-5-5400-hdd-sata3-skyhawk-2000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
+        "variant": "Seagate Skyhawk 2TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 180 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
+        "variant": "Seagate Skyhawk 4TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 180 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
+        "variant": "Seagate Skyhawk 6TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 180 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:ai-skyhawk-10000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en_as/content-fragments/products/datasheets/skyhawk-ai/skyhawk-ai-DS1960-16C-2509US-en_AS.pdf",
+        "variant": "Seagate Skyhawk AI 10TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 255 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:ai-skyhawk-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en_as/content-fragments/products/datasheets/skyhawk-ai/skyhawk-ai-DS1960-16C-2509US-en_AS.pdf",
+        "variant": "Seagate Skyhawk 8TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 255 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:ai-skyhawk-12000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en_as/content-fragments/products/datasheets/skyhawk-ai/skyhawk-ai-DS1960-16C-2509US-en_AS.pdf",
+        "variant": "Seagate Skyhawk 12TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 285 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:ai-skyhawk-20000gb-sata-35-2": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en_as/content-fragments/products/datasheets/skyhawk-ai/skyhawk-ai-DS1960-16C-2509US-en_AS.pdf",
+        "variant": "Seagate Skyhawk 20TB 3.5\" Hdd (ST20000VE003)",
+        "label": "Max sustained transfer rate 285 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:ai-skyhawk-20000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en_as/content-fragments/products/datasheets/skyhawk-ai/skyhawk-ai-DS1960-16C-2509US-en_AS.pdf",
+        "variant": "Seagate Skyhawk 20TB 3.5\" Hdd (ST20000VE002)",
+        "label": "Max sustained transfer rate 260 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:10tb-iii-sata-10000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos/exos-ds2046.1-2512-en_us_V2_en_IN.pdf",
+        "variant": "Seagate Exos 7E10 Enterprise 10TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 263 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-7200-7e10-8tb-enterprise-exos-sata3-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos/exos-ds2046.1-2512-en_us_V2_en_IN.pdf",
+        "variant": "Seagate Exos 7E10 Enterprise 8TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 255 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:enterprise-exos-28000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos/exos-ds2046.1-2512-en_us_V2_en_IN.pdf",
+        "variant": "Seagate Exos M Enterprise 28TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 270 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:enterprise-exos-x-16000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos/exos-ds2046.1-2512-en_us_V2_en_IN.pdf",
+        "variant": "Seagate 16TB 3.5\" Hdd (ST16000NM002H)",
+        "label": "Max sustained transfer rate 285 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:enterprise-exos-x-24000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/assets/support/internal-hard-drive/enterprise-hard-drives/exos/exos-ds2046.1-2512-en_us_V2_en_IN.pdf",
+        "variant": "Seagate Exos X24 Enterprise 24TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 285 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:enterprise-exos-x-20000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/migrated-assets/www-content/datasheets/pdfs/exos-x22-channel-DS2080-2111US-en_US.pdf",
+        "variant": "Seagate Exos X20 Enterprise 20TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 285 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:16tb-256mb-7200-enterprise-exos-sata3-16000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/exos-x18-channel-DS2045-2-2010US-en_CA.pdf",
+        "variant": "Seagate 16TB 3.5\" Hdd (ST16000NM000J)",
+        "label": "Max sustained transfer rate 261 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:exos-x-18000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/exos-x18-channel-DS2045-2-2010US-en_CA.pdf",
+        "variant": "Seagate 18TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 270 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:dc-hc550-ultrastar-16000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/products/internal-drives/data-center-drives/ultrastar-dc-hc550-hdd",
+        "variant": "Western Digital Ultrastar DC HC550 16TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 262 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:cache-dc-hc320-ultrastar-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://webobjects2.cdw.com/is/content/CDW/cdw/on-domain-cdw/brands/western-digital/brochure-western-digital-data-center-family-121124.pdf",
+        "variant": "Western Digital Ultrastar DC HC320 8TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 255 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:dc-hc580-ultrastar-24000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://webobjects2.cdw.com/is/content/CDW/cdw/on-domain-cdw/brands/western-digital/brochure-western-digital-data-center-family-121124.pdf",
+        "variant": "Western Digital Ultrastar DC HC580 24TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 298 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:purple-wd-4000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.e-camere.ro/documente/supraveghere_accesorii-Western Digital-WD43PURZ-prospect-tehnic-1684488417.pdf",
+        "variant": "Western Digital WD Purple 4TB 3.5\" Hdd (WD43PURZ)",
+        "label": "Max sustained transfer rate 180 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-iii-leadex-1000w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/products-detail/195/",
+        "variant": "Super Flower Leadex III ATX3.1 1000W 80 PLUS Gold",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-iii-leadex-1300w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/products-detail/195/",
+        "variant": "Super Flower Leadex III ATX3.1 1300W 80 PLUS Gold",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-iii-leadex-850w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/products-detail/195/",
+        "variant": "Super Flower Leadex III ATX3.1 SF-850F14GE 850W 80 PLUS Gold",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:fully-hx1200i-modular-shift-1200w-full": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
+        "variant": "Corsair HX1200I Shift 1200W 80 PLUS Platinum",
+        "label": "Depth 200 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:crystal-hx1000i-shift-1000w-full": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-hxi-shift-series/",
+        "variant": "Corsair HX1000I Shift Crystal 1000W 80 PLUS Platinum",
+        "label": "Depth 180 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:hx1000i-1000w-full-black": {
+      "length_mm": {
+        "source": "https://corsair.com/explorer/diy-builder/power-supply-units/corsair-hxi-series",
+        "variant": "Corsair HX1000I Ultra LOW 1000W 80 PLUS Platinum Black",
+        "label": "Depth 180 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:hx1200i-1200w-full-black": {
+      "length_mm": {
+        "source": "https://corsair.com/explorer/diy-builder/power-supply-units/corsair-hxi-series",
+        "variant": "Corsair HX1200i 1200W Platinum",
+        "label": "Depth 200 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:fully-modular-rm750x-shift-750w-full": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/definitive-list-of-cases-compatible-with-rmx-shift-psus/",
+        "variant": "Corsair RM750X Shift 750W 80 PLUS Gold",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-prime-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.asus.com/id/motherboards-components/motherboards/prime/prime-b760m-plus/techspec/",
+        "variant": "ASUS Prime B760M-Plus",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850-g-gaming-rog-strix-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-g-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix B850-G Gaming WIFI7",
+        "label": "Maximum memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix B850-I Gaming WIFI7",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860-gaming-i-rog-strix-wifi-miniitx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix B860-I Gaming WIFI7",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-g-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix B860-G Gaming WIFI7",
+        "label": "Maximum memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:apex-maximus-rog-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z890-apex/spec/",
+        "variant": "ASUS Z890 ROG Maximus Apex WIFI7",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760": {
+      "memory_max_gb": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850m-plus-wifi/techspec/",
+        "variant": "ASUS TUF Gaming B850M-Plus WIFI7",
+        "label": "Maximum memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b550m-k-prime-microatx-2": {
+      "memory_max_gb": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k/techspec/",
+        "variant": "ASUS Prime B550M-K 90MB14V0-M0EAY0",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b550-gaming-x-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550-X-GAMING-rev-1x/sp",
+        "variant": "Gigabyte B550 X Gaming",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:h12ssl-i-mb-atx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/H12SSL-I",
+        "variant": "Supermicro SOC MB H12SSL-I",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:h12ssl-mb-nt-atx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/H12SSL-NT",
+        "variant": "Supermicro SOC MB H12SSL-NT",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:f-mb-x13sae-atx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X13SAE-F",
+        "variant": "Supermicro W680 MB X13SAE-F",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-z890m-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/challenger-z890m",
+        "variant": "Maxsun Challenger Z890M WiFi",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-ice-wifi-z890m-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/challenger-z890m-wifi-ice",
+        "variant": "Maxsun Challenger Z890M ICE WiFi",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:ct-h12ssl-mb-atx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/H12SSL-CT",
+        "variant": "Supermicro SOC MB H12SSL-CT",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:mb-x13sae-atx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X13SAE",
+        "variant": "Supermicro MB X13SAE",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:h13sae-mb-mf-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/H13SAE-MF",
+        "variant": "Supermicro B650 MB H13SAE-MF",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:m12swa-mb-tf-eatx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/M12SWA-TF",
+        "variant": "Supermicro WRX80 MB M12SWA-TF",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:mb-tf-x12spi-atx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X12SPI-TF",
+        "variant": "Supermicro C621A MB X12SPI-TF",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:mb-tf-x13sei-eatx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X13SEI-TF",
+        "variant": "Supermicro C741 MB X13SEI-TF",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:mb-tf-x13sem-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X13SEM-TF",
+        "variant": "Supermicro C741 MB X13SEM-TF",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:mb-tf-x12spm-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.supermicro.com/en/products/motherboard/X12SPM-TF",
+        "variant": "Supermicro C621A MB X12SPM-TF",
+        "label": "Maximum memory 2048 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:v100r-vector-mini-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/vector-v100-mini/",
+        "variant": "Lian Li Vector V100R Black (V100RMIX)",
+        "label": "Maximum GPU length 415 mm",
+        "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }

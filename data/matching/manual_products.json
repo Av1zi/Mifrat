@@ -1666,6 +1666,87 @@
         "1pc:221494",
         "tms:GB850MAORUSSTEALTH"
       ]
+    },
+    {
+      "product_id": "model:motherboard:b760bkb-d5-terminator-wifi-miniitx",
+      "canonical_name": "Maxsun Terminator B760BKB D5 WiFi",
+      "category": "motherboard",
+      "brand": "MAXSUN",
+      "model": "Terminator B760BKB D5 WIFI",
+      "attributes": {},
+      "listing_keys": [
+        "1pc:221411",
+        "tms:MS-TER-B760BKB-D5-WIFI"
+      ]
+    },
+    {
+      "product_id": "model:case:v100r-vector-mini-black",
+      "canonical_name": "Lian Li Vector V100R Mini Black",
+      "category": "case",
+      "brand": "Lian Li",
+      "model": "Vector V100R Mini",
+      "attributes": {},
+      "listing_keys": [
+        "1pc:214747",
+        "tms:V100RMIX"
+      ]
+    },
+    {
+      "product_id": "model:case:bw-cs-y60-black",
+      "canonical_name": "HYTE Y60 Black White",
+      "category": "case",
+      "brand": "HYTE",
+      "model": "CS-HYTE-Y60-BW",
+      "attributes": {},
+      "listing_keys": [
+        "ivory:125028"
+      ]
+    },
+    {
+      "product_id": "model:case:cs-ww-y40-white",
+      "canonical_name": "HYTE Y40 White",
+      "category": "case",
+      "brand": "HYTE",
+      "model": "CS-HYTE-Y40-WW",
+      "attributes": {},
+      "listing_keys": [
+        "ivory:125040"
+      ]
+    },
+    {
+      "product_id": "model:case:cs-ww-y60-white",
+      "canonical_name": "HYTE Y60 White",
+      "category": "case",
+      "brand": "HYTE",
+      "model": "CS-HYTE-Y60-WW",
+      "attributes": {},
+      "listing_keys": [
+        "ivory:125031"
+      ]
+    },
+    {
+      "product_id": "model:case_fan:140-9050096-co-core-corsairi-cue-lighting-node-pro-rgb-sp140-ww-140mm-rgb-black",
+      "canonical_name": "Corsair iCUE SP140 RGB Pro 140mm ARGB x2 Black",
+      "category": "case_fan",
+      "brand": "Corsair",
+      "model": "CO-9050096-WW",
+      "attributes": {},
+      "listing_keys": [
+        "1pc:65316",
+        "tms:CO-9050096-WW"
+      ]
+    },
+    {
+      "product_id": "model:case_fan:140mm-apeed-high-light-pack-pwm-triple-white-wings-140mm-3-rgb-white",
+      "canonical_name": "be quiet! Light Wings High-Speed 140mm PWM ARGB x3 White",
+      "category": "case_fan",
+      "brand": "be quiet!",
+      "model": "Light Wings PWM high-speed BL103",
+      "attributes": {},
+      "listing_keys": [
+        "1pc:143607",
+        "tms:BL103"
+      ]
     }
   ],
   "blocked_pairs": [
