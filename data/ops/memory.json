@@ -3759,12 +3759,12 @@
 "ivory:180968":"model:case:5-flux-white",
 "ivory:181181":"model:memory:6000j3636f16gx2-f5-w-32gb-x2-6000mhz-cl36-white",
 "ivory:181223":"model:case:m10-tl-vision-black-2",
-"ivory:181340":"model:gpu:12gb-9070-fan-gddr6-gre-radeon-rx-swift-triple-12gb",
+"ivory:181340":"model:gpu:9070-amd-fan-gaming-gre-radeon-rx-swift-triple-white-12gb",
 "ivory:181343":"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-xt-16gb",
-"ivory:181346":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
-"ivory:181352":"model:gpu:16gb-9070-air-gddr6-magnetic-mercury-oc-radeon-rgb-rx-xt-16gb",
-"ivory:181746":"model:storage:green-sn3000-wd-2000gb-nvme-m22280",
-"ivory:181788":"model:cooler_air:gaming-x150-160mm-white",
+"ivory:181346":"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-white-xt-16gb",
+"ivory:181352":"model:gpu:9070-air-amd-magnetic-mercury-oc-radeon-rgb-rx-white-xt-16gb",
+"ivory:181746":"model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280-2",
+"ivory:181788":"model:cooler_air:b-ivg-x150-154mm-120mm-white-2",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
 "ivory:22070":"model:storage:a400-256gb-sata-25",
 "ivory:22993":"mpn:storage:wd10purz",
@@ -6997,7 +6997,7 @@
 "plonter:RX-96TS316W7":"mpn:gpu:rx96ts316w7",
 "plonter:RX-96TSW16BQ":"mpn:gpu:rx96tsw16bq",
 "plonter:RX-97TSWF3B9":"mpn:gpu:rx97tswf3b9",
-"plonter:RX-97TSWF3W9":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
+"plonter:RX-97TSWF3W9":"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-white-xt-16gb",
 "plonter:Royal-Knight-120-Digital-Black":"sku:cooling_other:royalknight120digitalblack",
 "plonter:Royal-Pretor-130-Ultra-BLACK":"sku:cooling_other:royalpretor130ultrablack",
 "plonter:Royal-Pretor-130-Ultra-WHITE":"sku:cooling_other:royalpretor130ultrawhite",
@@ -9568,10 +9568,10 @@
 "tms:RX-96TS316B7":"model:gpu:16gb-9060-fan-gaming-oc-rx-swift-triple-xt-16gb",
 "tms:RX-96TS316W7":"model:gpu:16g-9060-fan-gaming-oc-rx-swift-triple-white-xt-16gb",
 "tms:RX-96TSW16BQ":"mpn:gpu:rx96tsw16bq",
-"tms:RX-97TMARGW9":"model:gpu:16gb-9070-air-gddr6-magnetic-mercury-oc-radeon-rgb-rx-xt-16gb",
+"tms:RX-97TMARGW9":"model:gpu:9070-air-amd-magnetic-mercury-oc-radeon-rgb-rx-white-xt-16gb",
 "tms:RX-97TQICKW9":"model:gpu:9070-quicksilver-rx-xt-16gb",
 "tms:RX-97TRGBBB9":"model:gpu:9070-mercury-oc-rx-xt-16gb",
-"tms:RX-97TSWF3W9":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
+"tms:RX-97TSWF3W9":"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-white-xt-16gb",
 "tms:RX76008G-F-V2":"model:gpu:7600-8g-f-rx-v2-8gb",
 "tms:RX9060XT16G-A":"model:gpu:9060-gddr6-reaper-rx-xt-16gb",
 "tms:RX9060XT16G-LOC":"model:gpu:9060-gddr6-hellhound-rx-xt-16gb",
@@ -18749,6 +18749,10 @@
 "Ivory Gaming X150 RGB White",
 "cooler_air"
 ],
+"model:cooler_air:b-ivg-x150-154mm-120mm-white-2":[
+"Ivory Gaming IVG X150 WP RGB White (Refurbished)",
+"cooler_air"
+],
 "model:cooler_air:b1-cooler-cpu-rc-t120-tr120-160mm-120mm-black":[
 "NZXT T120 Black RC-TR120-B1 ARGB",
 "cooler_air"
@@ -18987,10 +18991,6 @@
 ],
 "model:cooler_air:g200p-masterair-40mm-92mm-black":[
 "CoolerMaster MasterAir G200P",
-"cooler_air"
-],
-"model:cooler_air:gaming-x150-160mm-white":[
-"Ivory Gaming X150 RGB (Refurbished)",
 "cooler_air"
 ],
 "model:cooler_air:h410r-hyper-140mm-92mm-black":[
@@ -20117,10 +20117,6 @@
 "ASUS Prime GeForce RTX 5070 12GB OC",
 "gpu"
 ],
-"model:gpu:12gb-9070-fan-gddr6-gre-radeon-rx-swift-triple-12gb":[
-"XFX Swift Radeon RX 9070 GRE 12GB",
-"gpu"
-],
 "model:gpu:12gd-5070-gv-if-infinity-n5070aorus-rtx-12gb":[
 "Gigabyte GeForce RTX 5070 12GB (N5070AORUSIF12GD)",
 "gpu"
@@ -20359,10 +20355,6 @@
 ],
 "model:gpu:16gb-9060-gddr6-pure-radeon-rx-xt-16gb":[
 "Sapphire Pure Radeon RX 9060 XT 16GB",
-"gpu"
-],
-"model:gpu:16gb-9070-air-gddr6-magnetic-mercury-oc-radeon-rgb-rx-xt-16gb":[
-"XFX Mercury Radeon RX 9070 XT 16GB (RX-97TMARGW9)",
 "gpu"
 ],
 "model:gpu:16gb-9070-alphyn-am10-devil-gddr6-red-rx-spectral-white-xt-16gb":[
@@ -21153,6 +21145,18 @@
 "PowerColor Reaper Radeon RX 9070 XT 16GB",
 "gpu"
 ],
+"model:gpu:9070-air-amd-magnetic-mercury-oc-radeon-rgb-rx-white-xt-16gb":[
+"XFX Mercury Radeon RX 9070 XT 16GB (RX-97TMARGW9)",
+"gpu"
+],
+"model:gpu:9070-amd-fan-gaming-gre-radeon-rx-swift-triple-white-12gb":[
+"XFX Swift Radeon RX 9070 GRE 12GB",
+"gpu"
+],
+"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-white-xt-16gb":[
+"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3W9)",
+"gpu"
+],
 "model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-xt-16gb":[
 "XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3B9)",
 "gpu"
@@ -21187,10 +21191,6 @@
 ],
 "model:gpu:9070-evo-gddr6-oc-prime-rx-16gb":[
 "ASUS Prime Radeon RX 9070 16GB",
-"gpu"
-],
-"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb":[
-"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3W9)",
 "gpu"
 ],
 "model:gpu:9070-gaming-gre-oc-pulse-radeon-rx-12gb":[
@@ -29453,12 +29453,12 @@
 "Gigabyte 1.0TB GP-VSD1TB 1TB External Ssd",
 "storage"
 ],
-"model:storage:green-sn3000-wd-2000gb-nvme-m22280":[
-"WD Green SN3000 NVMe SSD 2TB (WDS200T4G0EP) (Refurbished)",
-"storage"
-],
 "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280":[
 "WD Green SN3000 NVMe SSD 2TB (WDS200T4G0E)",
+"storage"
+],
+"model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280-2":[
+"WD Green SN3000 NVMe SSD 2TB (WDS200T4G0EP) (Refurbished)",
 "storage"
 ],
 "model:storage:green-sn3000-wd-500gb-pciegen4x4-m22280":[

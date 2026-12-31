@@ -5003,6 +5003,40 @@
   {
     "kind": "variant_conflict",
     "category": "cooler_air",
+    "product_id": "model:cooler_air:b-ivg-x150-154mm-120mm-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:118376",
+        "vendor": "ivory",
+        "vendor_sku": "IVG-X150-W",
+        "title": "קירור למעבד Ivory Gaming X150 RGB - צבע לבן",
+        "price": 135
+      }
+    ],
+    "model_code": "b-ivg-x150",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cooler_air",
+    "product_id": "model:cooler_air:b-ivg-x150-154mm-120mm-white-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:181788",
+        "vendor": "ivory",
+        "vendor_sku": "IVG-X150-WP",
+        "title": "מציאון - קירור למעבד Ivory Gaming X150 RGB - צבע לבן - מוחדש",
+        "price": 108
+      }
+    ],
+    "model_code": "b-ivg-x150",
+    "manufacturer_pn": []
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "cooler_air",
     "product_id": "model:cooler_air:b60-bk-cooler-cpu-dig-v2-160mm-120mm-black",
     "vendor": "",
     "offers": [
@@ -9408,7 +9442,7 @@
   {
     "kind": "variant_conflict",
     "category": "storage",
-    "product_id": "model:storage:green-sn3000-wd-2000gb-nvme-m22280",
+    "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280-2",
     "vendor": "",
     "offers": [
       {
@@ -9987,7 +10021,7 @@
   {
     "kind": "split_candidate",
     "category": "storage",
-    "product_id": "model:storage:green-sn3000-wd-2000gb-nvme-m22280",
+    "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280",
     "vendor": "",
     "offers": [
       {
