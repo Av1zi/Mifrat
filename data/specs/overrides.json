@@ -229,6 +229,278 @@
     "model:motherboard:b850m-force-wifi6e-microatx": [
       "1pc:207705",
       "tms:GB850MFORCEWIFI6E"
+    ],
+    "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black": [
+      "1pc:141859",
+      "tms:CW-9060072-WW"
+    ],
+    "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2": [
+      "1pc:165187",
+      "tms:TULONGW360-W"
+    ],
+    "model:aio:flux-pl360-360mm-black-2": [
+      "1pc:132844",
+      "tms:MLY-D36M-A23PZ-RW"
+    ],
+    "model:case:c5-curve-white": [
+      "1pc:207639",
+      "tms:0-761345-10225-4"
+    ],
+    "model:psu:fully-modular-rm750x-shift-750w-full-black": [
+      "1pc:167529",
+      "tms:CP-9020273-EU"
+    ],
+    "model:case:700-evo-haf-white": [
+      "tms:H700E-WGNN-S00"
+    ],
+    "model:case_fan:120mm-blade-fan-flex-reverse-sl-uni-120mm-rgb-black-2": [
+      "tms:12RSL1F1W"
+    ],
+    "model:motherboard:a-gaming-rog-strix-wifi-x870-atx": [
+      "1pc:173285",
+      "ivory:113405",
+      "tms:90MB1IF0-M0EAY0"
+    ],
+    "model:motherboard:p-prime-wifi-x870-atx": [
+      "ivory:113409"
+    ],
+    "model:motherboard:p-prime-wifi-z890-atx": [
+      "1pc:171981",
+      "ivory:113317",
+      "tms:90MB1I70-M0EAY0"
+    ],
+    "model:motherboard:plus-prime-wifi-z890m-atx": [
+      "1pc:171983",
+      "ivory:113313",
+      "tms:90MB1J80-M0EAY0"
+    ],
+    "model:motherboard:e-gaming-rog-strix-wifi-z890-atx": [
+      "1pc:174178",
+      "ivory:113319",
+      "tms:90MB1IM0-M0EAY0"
+    ],
+    "model:motherboard:e-gaming-rog-strix-wifi-x870e-atx": [
+      "1pc:173286",
+      "tms:90MB1IB0-M0EAY0"
+    ],
+    "model:motherboard:b760m-e-pro-microatx": [
+      "1pc:142812"
+    ],
+    "model:cpu:2535-tray": [
+      "tms:PK8071305502300"
+    ],
+    "model:cpu:3455-tray": [
+      "tms:PK8071305081800"
+    ],
+    "model:cpu:3465x-tray": [
+      "tms:PK8071305081700"
+    ],
+    "model:cpu:3475x-tray": [
+      "tms:PK8071305081600"
+    ],
+    "model:cpu:3565x-tray": [
+      "tms:PK8071305501300"
+    ],
+    "model:cpu:5215": [
+      "tms:XEG5215"
+    ],
+    "model:cpu:7970x-tray": [
+      "tms:100-000001351"
+    ],
+    "model:cpu:270kplus": [
+      "1pc:216288",
+      "tms:C270KPLUSB"
+    ],
+    "model:storage:0-5-9100-pro-1000gb-nvme-m22280": [
+      "1pc:189441",
+      "tms:MZ-VAP1T0CW"
+    ],
+    "model:storage:0-5-9100-pro-2000gb-m2pcie-m22280": [
+      "1pc:189442",
+      "tms:MZ-VAP2T0CW"
+    ],
+    "model:storage:0-5-9100-pro-4000gb-usb-m22280": [
+      "1pc:189443",
+      "tms:MZ-VAP4T0CW"
+    ],
+    "model:storage:enterprise-pm893-sed-8000gb-sata-25": [
+      "tms:MZ7L37T6HBLA-00A07"
+    ],
+    "model:storage:512gqn-sd250-sd250-500gb-sata-25": [
+      "1pc:223876"
+    ],
+    "model:cooler_air:cooler-cpu-d15-nh-170mm-140mm": [
+      "1pc:33191",
+      "ivory:14180",
+      "tms:NH-D15"
+    ],
+    "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black": [
+      "1pc:102394",
+      "1pc:75977",
+      "ivory:31784",
+      "tms:NH-D15CH-BK"
+    ],
+    "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm": [
+      "1pc:171814",
+      "tms:NH-D15G2LBC"
+    ],
+    "model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm": [
+      "1pc:171815",
+      "tms:NH-D15G2HBC"
+    ],
+    "model:cooler_air:black-chromax-cooler-cpu-d15-g2-nh-165mm-140mm-black": [
+      "1pc:213790",
+      "tms:NH-D15G2CH.BK"
+    ],
+    "model:cooler_air:cooler-cpu-nh-u12a-160mm-120mm": [
+      "1pc:65325",
+      "ivory:84987",
+      "tms:NH-U12A"
+    ],
+    "model:cooler_air:black-chromax-nh-u12a-160mm-120mm-black": [
+      "1pc:110916",
+      "ivory:42676",
+      "tms:NH-U12ACH.BK"
+    ],
+    "model:cooler_air:black-chromax-cooler-cpu-nh-u12s-160mm-120mm-black": [
+      "1pc:110918",
+      "ivory:31811",
+      "tms:NH-U12SCH.BK"
+    ],
+    "model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm": [
+      "ivory:46352",
+      "tms:NH-U12SREDUX"
+    ],
+    "model:cooler_air:nh-u12s-160mm-120mm": [
+      "1pc:124103",
+      "tms:NH-U12S"
+    ],
+    "model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb": [
+      "tms:900-5G133-2240-000"
+    ],
+    "model:memory:3200-3ds-cl26-ecc-reg-128gb-x1-3200mhz-cl26": [
+      "tms:M393AAG40M32-CAE"
+    ],
+    "model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2": [
+      "1pc:198611"
+    ],
+    "model:case_fan:140-9050096-co-core-corsairi-cue-lighting-node-pro-rgb-sp140-ww-140mm-rgb-black": [
+      "1pc:65316",
+      "tms:CO-9050096-WW"
+    ],
+    "model:case_fan:140-lighting-ll140-node-pro-140mm-rgb-black": [
+      "1pc:49976",
+      "tms:CO-9050074-WW"
+    ],
+    "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black-2": [
+      "1pc:65318",
+      "tms:CO-9050078-WW"
+    ],
+    "model:aio:360-aio-icue-ii-link-rx-titan-360mm-white": [
+      "ivory:180656",
+      "tms:CW-9061038-WW"
+    ],
+    "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx": [
+      "1pc:157898",
+      "tms:AK-H610MSEG"
+    ],
+    "model:psu:1-3-750w-atx-core-gx-white-750w-full-white": [
+      "ivory:151075"
+    ],
+    "model:cooler_air:218pa-argb-ma612-map-masterair-r1-stealth-t6ps-130mm-120mm": [
+      "1pc:163483",
+      "tms:MAP-T6PS-218PA-R1"
+    ],
+    "model:case:215-lancool-black": [
+      "1pc:96951",
+      "tms:PC-215X"
+    ],
+    "model:case:217-infinity-lancool-black": [
+      "1pc:209150",
+      "tms:LAN217INFX"
+    ],
+    "model:case:217-infinity-lancool-white": [
+      "1pc:209151",
+      "tms:LAN217INFW"
+    ],
+    "model:case:207-digital-lan207dx-lancool-black": [
+      "1pc:200049",
+      "tms:LAN207DX"
+    ],
+    "model:case:360-bf-flow-black": [
+      "tms:HVN-CA-BF360-04"
+    ],
+    "model:case:360-bf-flow-white": [
+      "tms:HVN-CA-BF360-03"
+    ],
+    "model:case:flow-h5-white": [
+      "1pc:140808",
+      "tms:CC-H51FW-01"
+    ],
+    "model:case:vcx300-black": [
+      "1pc:212105",
+      "tms:VCX300ARGB"
+    ],
+    "model:case:c2m-case-black": [
+      "1pc:217704",
+      "tms:C2MARGB"
+    ],
+    "model:case:c2m-white": [
+      "1pc:217705"
+    ],
+    "model:case:04-c-def7c-fd-white": [
+      "1pc:93772",
+      "tms:FD-C-DEF7C-04"
+    ],
+    "model:case:masterbox-nr600p-black": [
+      "tms:MCB-NR600P-KNNN-S00"
+    ],
+    "model:case:m110r-mag-pano-black": [
+      "1pc:214402"
+    ],
+    "model:case:m110r-mag-pano-white": [
+      "1pc:214403"
+    ],
+    "model:case:b4-case-wood-black": [
+      "1pc:219286",
+      "tms:B4X-WD"
+    ],
+    "model:case:b4-case-wood-white": [
+      "1pc:219288",
+      "tms:B4W-WD"
+    ],
+    "model:case:c200-mid-tower-black": [
+      "1pc:203702",
+      "tms:GBC200G"
+    ],
+    "model:case:aorus-c400-black": [
+      "1pc:203707",
+      "tms:AC400G"
+    ],
+    "model:case:01-black-c-compact-dark-fd-tg-tint-tor1c-torrent-black": [
+      "1pc:111375",
+      "tms:FD-C-TOR1C-01"
+    ],
+    "case:fractal-design:torrent-compact-white-tg-clear-tint": [
+      "1pc:111378",
+      "tms:FD-C-TOR1C-03"
+    ],
+    "model:case:360-hs-black": [
+      "1pc:223291",
+      "tms:HVN-CA-HS360-02"
+    ],
+    "model:motherboard:b650itx-esport-ice-wifi-microatx": [
+      "1pc:179761",
+      "tms:MS-ESP-B650ITXWIFIICE"
+    ],
+    "model:motherboard:b760m-gkd5-ice-terminator-atx": [
+      "tms:MS-TER-B760MGKD5ICE"
+    ],
+    "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": [
+      "ivory:180256"
+    ],
+    "model:storage:wd34purz-3000gb-sata": [
+      "ivory:156727"
     ]
   },
   "products": {
@@ -421,7 +693,8 @@
       "form_factor": "3.5\""
     },
     "model:storage:wd34purz-3000gb-sata": {
-      "form_factor": "3.5\""
+      "form_factor": "3.5\"",
+      "cache_mb": 128
     },
     "model:storage:24-7-ironwolf-nas-st2000vn003-2000gb-sata": {
       "form_factor": "3.5\""
@@ -718,7 +991,7 @@
       "memory_max_gb": 128
     },
     "model:motherboard:b760m-e-pro-microatx": {
-      "memory_max_gb": 128
+      "memory_max_gb": 64
     },
     "model:motherboard:ddr4-e-h610m-pro-microatx": {
       "memory_max_gb": 64
@@ -914,7 +1187,8 @@
     },
     "model:motherboard:p-prime-wifi-x870-atx": {
       "pcie_x16_slots": 4,
-      "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)"
+      "onboard_video": "1 x HDMI | 2 x USB Type-C (DisplayPort Alt Mode)",
+      "memory_max_gb": 256
     },
     "model:motherboard:aorus-master-z890-atx": {
       "onboard_video": "2 x Thunderbolt 4 | 1 x HDMI"
@@ -1051,7 +1325,8 @@
         "NH-D15G2",
         "FNT1-CL1-0096"
       ],
-      "tdp_w": 228
+      "tdp_w": 228,
+      "height_mm": 168
     },
     "model:cooler_air:140-d15-nh-170mm-140mm-brown": {
       "model": "NH-D15"
@@ -1220,7 +1495,9 @@
       "form_factor": "ATX"
     },
     "model:gpu:8gd-gv-n506twf2max-oc-8gb": {
-      "chipset": "GeForce RTX 5060 Ti"
+      "chipset": "GeForce RTX 5060 Ti",
+      "length_mm": 208,
+      "boost_clock_mhz": 2587
     },
     "model:motherboard:f-mb-x14sae": {
       "socket": "LGA1851",
@@ -1274,6 +1551,224 @@
     "model:storage:0-4-nv3-500gb-pcie4-m22280": {
       "read_speed_mbs": 5000,
       "write_speed_mbs": 3000
+    },
+    "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black": {
+      "color": "White"
+    },
+    "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2": {
+      "color": "White"
+    },
+    "model:aio:flux-pl360-360mm-black-2": {
+      "color": "White"
+    },
+    "model:case:c5-curve-white": {
+      "color": "Black"
+    },
+    "model:psu:fully-modular-rm750x-shift-750w-full-black": {
+      "color": "White"
+    },
+    "model:case:700-evo-haf-white": {
+      "color": "White"
+    },
+    "model:case_fan:120mm-blade-fan-flex-reverse-sl-uni-120mm-rgb-black-2": {
+      "color": "White"
+    },
+    "model:motherboard:a-gaming-rog-strix-wifi-x870-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:p-prime-wifi-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:plus-prime-wifi-z890m-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:e-gaming-rog-strix-wifi-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:e-gaming-rog-strix-wifi-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:cpu:2535-tray": {
+      "tdp_w": 185
+    },
+    "model:cpu:3455-tray": {
+      "tdp_w": 270
+    },
+    "model:cpu:3465x-tray": {
+      "tdp_w": 300,
+      "thread_count": 56
+    },
+    "model:cpu:3475x-tray": {
+      "tdp_w": 300
+    },
+    "model:cpu:3565x-tray": {
+      "tdp_w": 335
+    },
+    "model:cpu:5215": {
+      "tdp_w": 85
+    },
+    "model:cpu:7970x-tray": {
+      "tdp_w": 350
+    },
+    "model:cpu:270kplus": {
+      "base_clock_ghz": 3.7
+    },
+    "model:storage:0-5-9100-pro-1000gb-nvme-m22280": {
+      "read_speed_mbs": 14700,
+      "write_speed_mbs": 13300
+    },
+    "model:storage:0-5-9100-pro-2000gb-m2pcie-m22280": {
+      "read_speed_mbs": 14700,
+      "write_speed_mbs": 13400
+    },
+    "model:storage:0-5-9100-pro-4000gb-usb-m22280": {
+      "read_speed_mbs": 14800,
+      "write_speed_mbs": 13400
+    },
+    "model:storage:enterprise-pm893-sed-8000gb-sata-25": {
+      "capacity_gb": 7680
+    },
+    "model:storage:512gqn-sd250-sd250-500gb-sata-25": {
+      "capacity_gb": 512
+    },
+    "model:cooler_air:cooler-cpu-d15-nh-170mm-140mm": {
+      "height_mm": 168
+    },
+    "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black": {
+      "height_mm": 168
+    },
+    "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm": {
+      "height_mm": 168
+    },
+    "model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm": {
+      "height_mm": 168
+    },
+    "model:cooler_air:black-chromax-cooler-cpu-d15-g2-nh-165mm-140mm-black": {
+      "height_mm": 168
+    },
+    "model:cooler_air:cooler-cpu-nh-u12a-160mm-120mm": {
+      "height_mm": 158
+    },
+    "model:cooler_air:black-chromax-nh-u12a-160mm-120mm-black": {
+      "height_mm": 158
+    },
+    "model:cooler_air:black-chromax-cooler-cpu-nh-u12s-160mm-120mm-black": {
+      "height_mm": 158
+    },
+    "model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm": {
+      "height_mm": 158,
+      "color": "Gray"
+    },
+    "model:cooler_air:nh-u12s-160mm-120mm": {
+      "height_mm": 158
+    },
+    "model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb": {
+      "chipset": "RTX 5880 Ada",
+      "tdp_w": 285
+    },
+    "model:memory:3200-3ds-cl26-ecc-reg-128gb-x1-3200mhz-cl26": {
+      "voltage_v": 1.2
+    },
+    "model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2": {
+      "speed_mhz": 8200,
+      "cas_latency": 38,
+      "voltage_v": 1.45,
+      "module_count": 2,
+      "module_size_gb": 16
+    },
+    "model:case_fan:140-9050096-co-core-corsairi-cue-lighting-node-pro-rgb-sp140-ww-140mm-rgb-black": {
+      "quantity": 2
+    },
+    "model:case_fan:140-lighting-ll140-node-pro-140mm-rgb-black": {
+      "quantity": 2
+    },
+    "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black-2": {
+      "quantity": 2
+    },
+    "model:aio:360-aio-icue-ii-link-rx-titan-360mm-white": {
+      "fan_rpm_max": 2100
+    },
+    "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx": {
+      "form_factor": "Micro-ATX",
+      "memory_max_gb": 64
+    },
+    "model:psu:1-3-750w-atx-core-gx-white-750w-full-white": {
+      "efficiency": "80+ Gold"
+    },
+    "model:cooler_air:218pa-argb-ma612-map-masterair-r1-stealth-t6ps-130mm-120mm": {
+      "height_mm": 158
+    },
+    "model:case:215-lancool-black": {
+      "max_gpu_length_mm": 370
+    },
+    "model:case:217-infinity-lancool-black": {
+      "max_gpu_length_mm": 380
+    },
+    "model:case:217-infinity-lancool-white": {
+      "max_gpu_length_mm": 380
+    },
+    "model:case:207-digital-lan207dx-lancool-black": {
+      "max_gpu_length_mm": 375
+    },
+    "model:case:360-bf-flow-black": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:360-bf-flow-white": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:flow-h5-white": {
+      "max_gpu_length_mm": 365
+    },
+    "model:case:vcx300-black": {
+      "max_gpu_length_mm": 320
+    },
+    "model:case:c2m-case-black": {
+      "max_gpu_length_mm": 415
+    },
+    "model:case:c2m-white": {
+      "max_gpu_length_mm": 415
+    },
+    "model:case:04-c-def7c-fd-white": {
+      "max_gpu_length_mm": 341
+    },
+    "model:case:masterbox-nr600p-black": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:m110r-mag-pano-black": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:m110r-mag-pano-white": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:b4-case-wood-black": {
+      "max_gpu_length_mm": 358
+    },
+    "model:case:b4-case-wood-white": {
+      "max_gpu_length_mm": 358
+    },
+    "model:case:c200-mid-tower-black": {
+      "max_gpu_length_mm": 330
+    },
+    "model:case:aorus-c400-black": {
+      "max_gpu_length_mm": 360
+    },
+    "model:case:01-black-c-compact-dark-fd-tg-tint-tor1c-torrent-black": {
+      "max_gpu_length_mm": 330
+    },
+    "case:fractal-design:torrent-compact-white-tg-clear-tint": {
+      "max_gpu_length_mm": 330
+    },
+    "model:case:360-hs-black": {
+      "max_gpu_length_mm": 453
+    },
+    "model:motherboard:b650itx-esport-ice-wifi-microatx": {
+      "form_factor": "Mini-ITX"
+    },
+    "model:motherboard:b760m-gkd5-ice-terminator-atx": {
+      "form_factor": "Micro-ATX"
+    },
+    "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
+      "interface": "M.2 PCIe 3.0 x4"
     }
   },
   "field_evidence": {
@@ -1377,6 +1872,14 @@
         "unit": "W",
         "conditions": "Noctua official specifications checked 2026-12-27. Noctua publishes no TDP for this cooler; its standardized rating is NSPR 228, which the catalog stores in tdp_w (as for NH-U12A/NH-D15 siblings).",
         "reason": "QA kept 250 (retailer figure) vs rival 228. 228 is Noctua's official NSPR rating for NH-D15G2."
+      },
+      "height_mm": {
+        "source": "https://www.noctua.at/en/products/nh-d15-g2/specifications",
+        "variant": "Noctua NH-D15 G2 Brown",
+        "label": "Height (with fan) 168 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
       }
     },
     "model:cooler_air:77-l12sx77-nh-77mm-120mm": {
@@ -1633,6 +2136,22 @@
         "unit": "text",
         "conditions": "Gigabyte official specifications checked 2026-12-30: GeForce RTX 5060 Ti, 8 GB GDDR7.",
         "reason": "Core gap: chipset missing."
+      },
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Graphics-Card/GV-N506TWF2MAX-OC-8GD/sp",
+        "variant": "Gigabyte GeForce RTX 5060 Ti 8GB (GV-N506TWF2MAX OC-8GD)",
+        "label": "Core Clock 2587 MHz; Card size L=208",
+        "unit": "mm / MHz",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "295 belongs to another card."
+      },
+      "boost_clock_mhz": {
+        "source": "https://www.gigabyte.com/Graphics-Card/GV-N506TWF2MAX-OC-8GD/sp",
+        "variant": "Gigabyte GeForce RTX 5060 Ti 8GB (GV-N506TWF2MAX OC-8GD)",
+        "label": "Core Clock 2587 MHz; Card size L=208",
+        "unit": "mm / MHz",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "295 belongs to another card."
       }
     },
     "model:motherboard:f-mb-x14sae": {
@@ -1871,6 +2390,814 @@
         "unit": "text",
         "conditions": "Product photo viewed 2026-12-30: silver heatsinks with orange accents. Visual check, not a manufacturer statement.",
         "reason": "1PC says Black. No manufacturer source found states the colour."
+      }
+    },
+    "model:aio:capellix-cooler-cpu-elite-h100i-icue-liquid-white-xt-240mm-black": {
+      "color": {
+        "source": "https://www.corsair.com/ww/en/p/cpu-coolers/cw-9060072-ww/",
+        "variant": "Corsair H100I Elite Capellix XT White 240mm ARGB Black",
+        "label": "CW-9060072-WW",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Both shops' titles and the maker's part number say this colour; the old pin was imported in bulk and never proven."
+      }
+    },
+    "model:aio:cooler-tulong-w360-warrior-water-360mm-black-2": {
+      "color": {
+        "source": "https://1pc.co.il/web/product/165187",
+        "variant": "Coolleo Tulong Warrior W360 White 360mm ARGB Black",
+        "label": "Coolleo TULONGW360-W White title",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Both shops' titles and the maker's part number say this colour; the old pin was imported in bulk and never proven."
+      }
+    },
+    "model:aio:flux-pl360-360mm-black-2": {
+      "color": {
+        "source": "https://www.coolermaster.com/en-global/products/masterliquid-pl360-flux-white-edition/",
+        "variant": "CoolerMaster PL360 Flux White",
+        "label": "MLY-D36M-A23PZ-RW",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Both shops' titles and the maker's part number say this colour; the old pin was imported in bulk and never proven."
+      }
+    },
+    "model:case:c5-curve-white": {
+      "color": {
+        "source": "https://1pc.co.il/web/product/207639",
+        "variant": "Antec C5 Curve ARGB White (0-761345-10225-4)",
+        "label": "Antec C5 CURVE ARGB Black 0-761345-10225-4 (10226-1 is White)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Both shops' titles and the maker's part number say this colour; the old pin was imported in bulk and never proven."
+      }
+    },
+    "model:psu:fully-modular-rm750x-shift-750w-full-black": {
+      "color": {
+        "source": "https://1pc.co.il/web/product/167529",
+        "variant": "Corsair RM750X Shift 750W 80 PLUS Gold Black",
+        "label": "CP-9020273 RM750x SHIFT White",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Both shops' titles and the maker's part number say this colour; the old pin was imported in bulk and never proven."
+      }
+    },
+    "model:case:700-evo-haf-white": {
+      "color": {
+        "source": "https://tms.co.il/desktop-pc-cases/coolermaster-h700e-wgnn-s00",
+        "variant": "Cooler Master HAF 700 EVO Titanium",
+        "label": "H700E-WGNN-S00 HAF 700 EVO White",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The generic HAF 700 EVO reference describes the titanium version."
+      }
+    },
+    "model:case_fan:120mm-blade-fan-flex-reverse-sl-uni-120mm-rgb-black-2": {
+      "color": {
+        "source": "https://tms.co.il/case-fans/lian-12rsl1f1w",
+        "variant": "Lian Li UNI SL Flex Reverse 120mm ARGB Black (12RSL1F1W)",
+        "label": "12RSL1F1W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Final W in the part number is the white version."
+      }
+    },
+    "model:motherboard:a-gaming-rog-strix-wifi-x870-atx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/us/motherboards/rog-strix/rog-strix-x870-a-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix X870-A Gaming WIFI7",
+        "label": "Memory: Max. 256GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      }
+    },
+    "model:motherboard:p-prime-wifi-x870-atx": {
+      "memory_max_gb": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-x870-p-wifi/techspec/",
+        "variant": "ASUS Prime X870-P WIFI7",
+        "label": "Memory: Max. 256GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      }
+    },
+    "model:motherboard:p-prime-wifi-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890-p-wifi/techspec/",
+        "variant": "ASUS Prime Z890-P WIFI7",
+        "label": "Memory: Max. 256GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      }
+    },
+    "model:motherboard:plus-prime-wifi-z890m-atx": {
+      "memory_max_gb": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z890m-plus-wifi/techspec/",
+        "variant": "ASUS Prime Z890M-Plus WIFI7",
+        "label": "Memory: Max. 256GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      }
+    },
+    "model:motherboard:e-gaming-rog-strix-wifi-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/uk/motherboards/rog-strix/rog-strix-z890-e-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix Z890-E Gaming WIFI7",
+        "label": "Memory: Max. 256GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      }
+    },
+    "model:motherboard:e-gaming-rog-strix-wifi-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870e-e-gaming-wifi/spec/",
+        "variant": "ASUS ROG Strix X870E-E Gaming WIFI7 (90MB1IB0-M0EAY0)",
+        "label": "Memory: Max. 256GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      }
+    },
+    "model:motherboard:b760m-e-pro-microatx": {
+      "memory_max_gb": {
+        "source": "https://msi.com/Motherboard/PRO-B760M-E-DDR4/Specification",
+        "variant": "MSI PRO B760M-E DDR4",
+        "label": "Memory: 2x DDR4, max 64GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The earlier pin of 128 belongs to the DDR5 PRO B760M-E."
+      }
+    },
+    "model:cpu:2535-tray": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/236880/intel-xeon-w3-2535-processor-26-25m-cache-3-50-ghz/specifications.html",
+        "variant": "Intel Xeon W3 2535 Tray",
+        "label": "Processor Base Power 185 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists the maximum turbo power. Base power is what every other CPU here shows."
+      }
+    },
+    "model:cpu:3455-tray": {
+      "tdp_w": {
+        "source": "https://www.supermicro.com/en/support/resources/cpu-intel-xeon-w",
+        "variant": "Intel Xeon W7 3455 Tray",
+        "label": "w7-3455 TDP 270",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists the maximum turbo power. Base power is what every other CPU here shows."
+      }
+    },
+    "model:cpu:3465x-tray": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/233417/intel-xeon-w73465x-processor-75m-cache-2-50-ghz/specifications.html",
+        "variant": "Intel Xeon W7 3465X Tray",
+        "label": "Total Threads 56, Processor Base Power 300 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists the maximum turbo power. Base power is what every other CPU here shows. 46 threads was a typo: 28 cores run 56."
+      },
+      "thread_count": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/233417/intel-xeon-w73465x-processor-75m-cache-2-50-ghz/specifications.html",
+        "variant": "Intel Xeon W7 3465X Tray",
+        "label": "Total Threads 56, Processor Base Power 300 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists the maximum turbo power. Base power is what every other CPU here shows. 46 threads was a typo: 28 cores run 56."
+      }
+    },
+    "model:cpu:3475x-tray": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/233419/x/specifications.html",
+        "variant": "Intel Xeon W9 3475X Tray",
+        "label": "Processor Base Power 300 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists the maximum turbo power. Base power is what every other CPU here shows."
+      }
+    },
+    "model:cpu:3565x-tray": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/240486.html",
+        "variant": "Intel Xeon W7 3565X Tray",
+        "label": "Processor Base Power 335 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists the maximum turbo power. Base power is what every other CPU here shows."
+      }
+    },
+    "model:cpu:5215": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/193391/intel-xeon-gold-5215-processor-13-75m-cache-2-50-ghz/specifications.html",
+        "variant": "Intel Xeon Gold 5215",
+        "label": "TDP 85 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop says 150."
+      }
+    },
+    "model:cpu:7970x-tray": {
+      "tdp_w": {
+        "source": "https://pugetsystems.com/parts/CPU/AMD-Ryzen-Threadripper-7970X-4-0GHz-32-Core-350W-15124",
+        "variant": "AMD Threadripper 7970X Tray",
+        "label": "Thermal Output 350 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop says 300. All Threadripper 7000 parts are 350 W."
+      }
+    },
+    "model:cpu:270kplus": {
+      "base_clock_ghz": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/245692/intel-core-ultra-7-processor-270k-plus-36m-cache-up-to-5-50-ghz/specifications.html",
+        "variant": "Intel Core Ultra 7 270K PLUS Box",
+        "label": "Performance-core Base Frequency 3.7 GHz",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "3.2 is the efficient-core base."
+      }
+    },
+    "model:storage:0-5-9100-pro-1000gb-nvme-m22280": {
+      "read_speed_mbs": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1.pdf",
+        "variant": "Samsung 9100 PRO Heatsink 1TB NVMe Gen5 M.2",
+        "label": "Sequential Read / Sequential Write",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shops swapped read and write."
+      },
+      "write_speed_mbs": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1.pdf",
+        "variant": "Samsung 9100 PRO Heatsink 1TB NVMe Gen5 M.2",
+        "label": "Sequential Read / Sequential Write",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shops swapped read and write."
+      }
+    },
+    "model:storage:0-5-9100-pro-2000gb-m2pcie-m22280": {
+      "read_speed_mbs": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1.pdf",
+        "variant": "Samsung 9100 PRO Heatsink 2TB NVMe Gen5 M.2",
+        "label": "Sequential Read / Sequential Write",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shops swapped read and write."
+      },
+      "write_speed_mbs": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1.pdf",
+        "variant": "Samsung 9100 PRO Heatsink 2TB NVMe Gen5 M.2",
+        "label": "Sequential Read / Sequential Write",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shops swapped read and write."
+      }
+    },
+    "model:storage:0-5-9100-pro-4000gb-usb-m22280": {
+      "read_speed_mbs": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1.pdf",
+        "variant": "Samsung 9100 PRO Heatsink 4TB NVMe Gen5 M.2",
+        "label": "Sequential Read / Sequential Write",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shops swapped read and write."
+      },
+      "write_speed_mbs": {
+        "source": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1.pdf",
+        "variant": "Samsung 9100 PRO Heatsink 4TB NVMe Gen5 M.2",
+        "label": "Sequential Read / Sequential Write",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shops swapped read and write."
+      }
+    },
+    "model:storage:enterprise-pm893-sed-8000gb-sata-25": {
+      "capacity_gb": {
+        "source": "https://www.shi.com/product/42179126/Samsung-PM893-MZ7L37T6HBLA",
+        "variant": "Samsung PM893 SED Enterprise 8TB SATA SSD 2.5\"",
+        "label": "MZ7L37T6HBLA 7.68 TB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Title says 7.68TB; the shop's capacity box rounds to 8TB."
+      }
+    },
+    "model:storage:512gqn-sd250-sd250-500gb-sata-25": {
+      "capacity_gb": {
+        "source": "https://1pc.co.il/web/product/223876",
+        "variant": "AFOX SD250 500GB SATA SSD 2.5\"",
+        "label": "SD250-512GQN",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Part number and title say 512GB."
+      }
+    },
+    "model:cooler_air:cooler-cpu-d15-nh-170mm-140mm": {
+      "height_mm": {
+        "source": "https://noctua.at/en/products/cpu-cooler-retail/nh-d15/specification",
+        "variant": "Noctua NH-D15 Brown",
+        "label": "Height (with fan) 168 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black": {
+      "height_mm": {
+        "source": "https://noctua.at/en/products/cpu-cooler-retail/nh-d15/specification",
+        "variant": "Noctua NH-D15 Chromax.black",
+        "label": "Height (with fan) 168 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:amd-cooler-cpu-d15-g2-lbc-nh-recommended-170mm-140mm": {
+      "height_mm": {
+        "source": "https://www.noctua.at/en/products/nh-d15-g2/specifications",
+        "variant": "Noctua NH-D15 G2 LBC Brown",
+        "label": "Height (with fan) 168 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:cooler-cpu-d15-g2-hbc-intel-nh-recommended-170mm-140mm": {
+      "height_mm": {
+        "source": "https://www.noctua.at/en/products/nh-d15-g2/specifications",
+        "variant": "Noctua NH-D15 G2 HBC Brown",
+        "label": "Height (with fan) 168 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:black-chromax-cooler-cpu-d15-g2-nh-165mm-140mm-black": {
+      "height_mm": {
+        "source": "https://www.noctua.at/en/products/nh-d15-g2/specifications",
+        "variant": "Noctua NH-D15 G2 Chromax.black",
+        "label": "Height (with fan) 168 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:cooler-cpu-nh-u12a-160mm-120mm": {
+      "height_mm": {
+        "source": "https://noctua.at/en/120mm-cpu-cooler-comparison",
+        "variant": "Noctua NH-U12A Brown",
+        "label": "Height (with fan) 158 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:black-chromax-nh-u12a-160mm-120mm-black": {
+      "height_mm": {
+        "source": "https://noctua.at/en/120mm-cpu-cooler-comparison",
+        "variant": "Noctua NH-U12A Chromax.black",
+        "label": "Height (with fan) 158 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:black-chromax-cooler-cpu-nh-u12s-160mm-120mm-black": {
+      "height_mm": {
+        "source": "https://noctua.at/en/120mm-cpu-cooler-comparison",
+        "variant": "Noctua NH-U12S Chromax.black",
+        "label": "Height (with fan) 158 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:cooler_air:cooler-cpu-nh-redux-u12s-160mm-120mm": {
+      "height_mm": {
+        "source": "https://noctua.at/en/120mm-cpu-cooler-comparison",
+        "variant": "Noctua NH-U12S Redux Brown",
+        "label": "Height (with fan) 158 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      },
+      "color": {
+        "source": "https://www.noctua.at/en/products/nh-u12s-redux/specifications",
+        "variant": "Noctua NH-U12S Redux Brown",
+        "label": "NH-U12S redux",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "redux is the grey line; Ivory says brown."
+      }
+    },
+    "model:cooler_air:nh-u12s-160mm-120mm": {
+      "height_mm": {
+        "source": "https://noctua.at/en/120mm-cpu-cooler-comparison",
+        "variant": "Noctua NH-U12S Brown",
+        "label": "Height (with fan) 158 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Shops round the height. It decides whether the case closes."
+      }
+    },
+    "model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb": {
+      "chipset": {
+        "source": "https://www.nvidia.com/en-us/products/workstations/rtx-5880/",
+        "variant": "NVIDIA RTX PRO 5580 Ada 48GB BULK",
+        "label": "RTX 5880 Ada, 285 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop typed 5580. Part number 900-5G133-2240-000 is the RTX 5880 Ada."
+      },
+      "tdp_w": {
+        "source": "https://www.nvidia.com/en-us/products/workstations/rtx-5880/",
+        "variant": "NVIDIA RTX PRO 5580 Ada 48GB BULK",
+        "label": "RTX 5880 Ada, 285 W",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop typed 5580. Part number 900-5G133-2240-000 is the RTX 5880 Ada."
+      }
+    },
+    "model:memory:3200-3ds-cl26-ecc-reg-128gb-x1-3200mhz-cl26": {
+      "voltage_v": {
+        "source": "https://www.tecisoft.com/products/samsung-m393aag40m32-cae-ddr4-3200-128gb",
+        "variant": "Samsung 128GB DDR4 (1x128GB) 3200MHz CL26",
+        "label": "1.2V",
+        "unit": "V",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "1.1 V is DDR5."
+      }
+    },
+    "model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2": {
+      "speed_mhz": {
+        "source": "https://www.shi.com/product/48958326/Patriot-Viper-Xtreme-5",
+        "variant": "PATRIOT VIPER XTREME 5 DDR5 32GB PATRIOT",
+        "label": "PVX532G82C38K: 2 x 16 GB, PC5-65600, CL38, 1.45 V",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists none of these."
+      },
+      "cas_latency": {
+        "source": "https://www.shi.com/product/48958326/Patriot-Viper-Xtreme-5",
+        "variant": "PATRIOT VIPER XTREME 5 DDR5 32GB PATRIOT",
+        "label": "PVX532G82C38K: 2 x 16 GB, PC5-65600, CL38, 1.45 V",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists none of these."
+      },
+      "voltage_v": {
+        "source": "https://www.shi.com/product/48958326/Patriot-Viper-Xtreme-5",
+        "variant": "PATRIOT VIPER XTREME 5 DDR5 32GB PATRIOT",
+        "label": "PVX532G82C38K: 2 x 16 GB, PC5-65600, CL38, 1.45 V",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists none of these."
+      },
+      "module_count": {
+        "source": "https://www.shi.com/product/48958326/Patriot-Viper-Xtreme-5",
+        "variant": "PATRIOT VIPER XTREME 5 DDR5 32GB PATRIOT",
+        "label": "PVX532G82C38K: 2 x 16 GB, PC5-65600, CL38, 1.45 V",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists none of these."
+      },
+      "module_size_gb": {
+        "source": "https://www.shi.com/product/48958326/Patriot-Viper-Xtreme-5",
+        "variant": "PATRIOT VIPER XTREME 5 DDR5 32GB PATRIOT",
+        "label": "PVX532G82C38K: 2 x 16 GB, PC5-65600, CL38, 1.45 V",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop lists none of these."
+      }
+    },
+    "model:case_fan:140-9050096-co-core-corsairi-cue-lighting-node-pro-rgb-sp140-ww-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9050096-ww/icue-sp140-rgb-pro-performance-140mm-dual-fan-kit-with-lighting-node-core-co-9050096-ww",
+        "variant": "Corsair Corsairi CUE SP140 140mm ARGB Black",
+        "label": "2 fan pack with Lighting Node",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A two-fan kit compared as one fan looks expensive."
+      }
+    },
+    "model:case_fan:140-lighting-ll140-node-pro-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9050074-ww/ll140-rgb-140mm-dual-light-loop-rgb-led-pwm-fan-2-fan-pack-with-lighting-node-pro-co-9050074-ww",
+        "variant": "Corsair LL140 Lighting Node 140mm PWM ARGB Black",
+        "label": "2 fan pack with Lighting Node",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A two-fan kit compared as one fan looks expensive."
+      }
+    },
+    "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black-2": {
+      "quantity": {
+        "source": "https://www.scan.co.uk/products/140mm-corsair-ml-series-ml140-pro-rgb-7-blade-pwm-4-led-rgb-magnetic-lev-dual-fan-pack-with-lighting",
+        "variant": "Corsair ML140 PRO Lighting 140mm PWM RGB Black",
+        "label": "2 fan pack with Lighting Node",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A two-fan kit compared as one fan looks expensive."
+      }
+    },
+    "model:aio:360-aio-icue-ii-link-rx-titan-360mm-white": {
+      "fan_rpm_max": {
+        "source": "https://www.jbhifi.com.au/products/corsair-icue-link-titan-ii-360-rx-rgb-360mm-liquid-cpu-cooler-white",
+        "variant": "Corsair Titan II RX 360mm ARGB White",
+        "label": "Fan speed 400 to 2,100 RPM",
+        "unit": "RPM",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "400 is the minimum."
+      }
+    },
+    "model:motherboard:ak-ak-eg-h610-h610ms-h610mseg-atx": {
+      "form_factor": {
+        "source": "https://gdtechnologies.co.za/products/ak-h610m",
+        "variant": "ARKTEK H610M EG",
+        "label": "AK-H610M EG: Micro-ATX 22 x 18 cm, 2 x DDR4, 64 GB",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop says ATX for a two-slot H610M board."
+      },
+      "memory_max_gb": {
+        "source": "https://gdtechnologies.co.za/products/ak-h610m",
+        "variant": "ARKTEK H610M EG",
+        "label": "AK-H610M EG: Micro-ATX 22 x 18 cm, 2 x DDR4, 64 GB",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The shop says ATX for a two-slot H610M board."
+      }
+    },
+    "model:psu:1-3-750w-atx-core-gx-white-750w-full-white": {
+      "efficiency": {
+        "source": "https://seasonic.com/core-gx-atx-3-2024/",
+        "variant": "Seasonic Core GX 3.1 750W 80 PLUS Platinum White",
+        "label": "80 PLUS Gold",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Platinum is the separate Cybenetics grade."
+      }
+    },
+    "model:cooler_air:218pa-argb-ma612-map-masterair-r1-stealth-t6ps-130mm-120mm": {
+      "height_mm": {
+        "source": "https://overclockers.co.uk/cooler-master-masterair-ma612-stealth-argb-dual-fan-cpu-cooler-120mm-hs-08u-cm.html",
+        "variant": "Cooler Master Masterair MA612 Stealth MAP-T6PS-218PA-R1 ARGB",
+        "label": "Height 158 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "130 is the width."
+      }
+    },
+    "model:case:215-lancool-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/lancool-215/",
+        "variant": "Lian Li Lancool 215 Black",
+        "label": "Maximum GPU length 370 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:217-infinity-lancool-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/lancool-217-inf/",
+        "variant": "Lian Li Lancool 217 Infinity Black",
+        "label": "Maximum GPU length 380 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:217-infinity-lancool-white": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/lancool-217-inf/",
+        "variant": "Lian Li Lancool 217 Infinity White",
+        "label": "Maximum GPU length 380 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:207-digital-lan207dx-lancool-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/lancool-207-digital/",
+        "variant": "Lian Li Lancool 207 Digital LAN207DX Black",
+        "label": "Maximum GPU length 375 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:360-bf-flow-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.caseking.de/en/havn-bf-360-flow-solid-pc-case-midi-tower-e-atx-black/GEHV-028.html",
+        "variant": "HAVN BF 360 Flow Black",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:360-bf-flow-white": {
+      "max_gpu_length_mm": {
+        "source": "https://www.caseking.de/en/havn-bf-360-flow-solid-pc-case-midi-tower-e-atx-black/GEHV-028.html",
+        "variant": "HAVN BF 360 Flow White",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:flow-h5-white": {
+      "max_gpu_length_mm": {
+        "source": "https://support.nzxt.com/hc/en-us/articles/37734705208347-H5-2022-Series-Specs",
+        "variant": "NZXT H5 Flow CC-H51FW-01 White",
+        "label": "Maximum GPU length 365 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:vcx300-black": {
+      "max_gpu_length_mm": {
+        "source": "https://tech.co.za/product/antec-vcx300-argb-atx-gaming-chassis/",
+        "variant": "Antec VCX300 ARGB Black",
+        "label": "Maximum GPU length 320 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:c2m-case-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.evetech.co.za/antec-c2m-argb-micro-atx-case-black/best-deal/27078",
+        "variant": "Antec C2M ARGB Black",
+        "label": "Maximum GPU length 415 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:c2m-white": {
+      "max_gpu_length_mm": {
+        "source": "https://www.evetech.co.za/antec-c2m-argb-micro-atx-case-black/best-deal/27078",
+        "variant": "Antec C2M ARGB White",
+        "label": "Maximum GPU length 415 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:04-c-def7c-fd-white": {
+      "max_gpu_length_mm": {
+        "source": "https://www.fractal-design.com/products/cases/define/define-7-compact/white-tg-clear-tint/",
+        "variant": "Fractal Design C DEF7C 04 Define White",
+        "label": "Maximum GPU length 341 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:masterbox-nr600p-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-nr600p/",
+        "variant": "Cooler Master Masterbox NR600P Black",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:m110r-mag-pano-black": {
+      "max_gpu_length_mm": {
+        "source": "https://storage-asset.msi.com/datasheet/pcc/it/MAG-PANO-M110R-WHITE.pdf",
+        "variant": "MSI MAG Pano M110R Black",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:m110r-mag-pano-white": {
+      "max_gpu_length_mm": {
+        "source": "https://storage-asset.msi.com/datasheet/pcc/it/MAG-PANO-M110R-WHITE.pdf",
+        "variant": "MSI MAG Pano M110R White",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:b4-case-wood-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "Lian Li B4 Wood B4X-WD Black",
+        "label": "Maximum GPU length 358 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:b4-case-wood-white": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "Lian Li B4 Wood White",
+        "label": "Maximum GPU length 358 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:c200-mid-tower-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.gigabyte.com/Chassis/GB-C200G/sp",
+        "variant": "Gigabyte C200 RGB Black",
+        "label": "Maximum GPU length 330 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:aorus-c400-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.gigabyte.com/PC-Case/GB-AC400G/sp",
+        "variant": "Gigabyte Aorus C400 Black",
+        "label": "Maximum GPU length 360 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:01-black-c-compact-dark-fd-tg-tint-tor1c-torrent-black": {
+      "max_gpu_length_mm": {
+        "source": "https://tms.co.il/desktop-pc-cases/fractal-design-fd-c-tor1c-04",
+        "variant": "Fractal Design Torrent Compact Dark",
+        "label": "Maximum GPU length 330 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "case:fractal-design:torrent-compact-white-tg-clear-tint": {
+      "max_gpu_length_mm": {
+        "source": "https://tms.co.il/desktop-pc-cases/fractal-design-fd-c-tor1c-04",
+        "variant": "Fractal Design Torrent Compact White TG Clear Tint",
+        "label": "Maximum GPU length 330 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:case:360-hs-black": {
+      "max_gpu_length_mm": {
+        "source": "https://tms.co.il/desktop-pc-cases/havn-hvn-ca-hs360-01",
+        "variant": "HAVN HS 360 HVN-CA-HS360-02 Black",
+        "label": "Maximum GPU length 453 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the graphics card limit. Fills a blank."
+      }
+    },
+    "model:motherboard:b650itx-esport-ice-wifi-microatx": {
+      "form_factor": {
+        "source": "https://tms.co.il/computer-hardware-components/motherboards/maxsun-esport-b650itx-wifi-ice",
+        "variant": "Maxsun Esport B650ITX ICE WIFI6",
+        "label": "Esport B650ITX",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The model name says it; the shop lists another size."
+      }
+    },
+    "model:motherboard:b760m-gkd5-ice-terminator-atx": {
+      "form_factor": {
+        "source": "https://tms.co.il/computer-hardware-components/motherboards/maxsun-ms-ter-b760mgkd5ice",
+        "variant": "Maxsun Terminator B760M GKD5 ICE WiFi",
+        "label": "Terminator B760M GKD5 ICE",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The model name says it; the shop lists another size."
+      }
+    },
+    "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
+      "interface": {
+        "source": "https://box.co.uk/k01tbm2sp0-c7t-klevv-cras-c715-1tb-m-2-pcie-3-0-ssd",
+        "variant": "Klevv Cras C715 1TB NVMe Gen3 M.2-2280",
+        "label": "PCIe 3.0",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The reference row says PCIe 4.0; the maker and the shop say 3.0."
+      }
+    },
+    "model:storage:wd34purz-3000gb-sata": {
+      "cache_mb": {
+        "source": "https://www.broadbandbuyer.com/products/55635-wd-wd34purz/",
+        "variant": "Western Digital WD Purple 3TB 3.5\"",
+        "label": "Cache 128MB",
+        "unit": "MB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "The reference row is the older WD30PURZ with 64 MB."
       }
     }
   }

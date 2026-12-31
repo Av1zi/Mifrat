@@ -61,3 +61,21 @@ describe("equal prices (mirrors matching.choose_best_offer)", () => {
     expect(bestOffer(product("cpu:2", "CPU", {}, { offers: [fresh, cheaper] }))).toBe(cheaper);
   });
 });
+
+describe("used and refurbished offers", () => {
+  const fresh = offer("tms", 246);
+
+  it("never set the price of a part someone sells new", () => {
+    for (const condition of ["used", "refurbished"] as const) {
+      const old = offer("ivory", 199, { condition });
+      const p = product("cooler:1", "Cooler", {}, { offers: [old, fresh] });
+      expect(bestOffer(p)).toBe(fresh);
+      expect(sortOffers([old, fresh])).toEqual([fresh, old]);
+    }
+  });
+
+  it("win when nobody sells the part new", () => {
+    const old = offer("1pc", 107, { condition: "used" });
+    expect(effectivePrice(product("cpu:1", "CPU", {}, { offers: [old] }))).toBe(107);
+  });
+});

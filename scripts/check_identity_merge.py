@@ -306,8 +306,11 @@ def check_i3_catalog(catalog: dict) -> int:
             continue
         if product.get("matched_by") != "manual":
             slug = pid.split(":", 2)[2] if pid.count(":") >= 2 else pid
+            # A listing reviewed as "not the same" as its twin is named by its
+            # own part number: C7500T-P for a Core i5-7500.
             if not any(slug.startswith(identity.code_slug(code))
                        or slug.startswith(code.replace("-", ""))
+                       or (pid.startswith("mpn:") and code.replace("-", "").lower() in slug)
                        for code in codes):
                 fail("I3: cpu pid %s is not named after any of %s"
                      % (pid, sorted(codes)))

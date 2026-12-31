@@ -33,7 +33,7 @@ from ..extract import store as extract_store
 from ..icecat import store as icecat_store
 from ..mfr import store as mfr_store
 from ..xref import store as xref_store
-from . import legacy, schema
+from . import legacy, part_codes, schema
 from . import text as text_module
 from . import witness
 from .derive import infer_specs
@@ -234,6 +234,7 @@ def resolve_product_specs(category: str | None, facts: dict[str, list[Fact]],
     # F/G): two independent sources against it replace it, one flags it.
     issues, title_supported = witness.apply_title_witness(
         category, merged.specs, merged.sources, per_listing, facts)
+    issues.extend(witness.apply_color_witness(category, merged.specs, merged.sources, offers))
     fill_derived(category, merged.specs, merged.sources)
     # cross_check FIRST, then inference. The order matters: a consistency
     # rule may null a contradictory value (a tray CPU that claims a bundled
@@ -409,6 +410,11 @@ def build_product_specs(products: list[dict], listings: list[dict] | None = None
         # Tier 1.5 - verified AI extraction from this product's own listing text.
         for key, value in extract_store.facts_for(
                 product.get("product_id"), category, offers).items():
+            facts.setdefault(key, []).extend(value)
+
+        # The kit's own part number (specs/part_codes.py).
+        for key, value in part_codes.facts_for(
+                category, provisional.get("part_numbers")).items():
             facts.setdefault(key, []).extend(value)
 
         ref_info = {"matched": reference_row is not None, "method": method,

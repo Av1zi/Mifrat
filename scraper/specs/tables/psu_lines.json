@@ -1,0 +1,36 @@
+{
+  "_doc": "Power supply product lines whose cabling is the same for every wattage. `match` is a regular expression read against the lowercase titles of one product of that manufacturer. Shops often leave this out or write only 'modular'. Only fills an empty value. Lines sold both ways (Antec CSK, Super Flower Zillion DB, FSP) are left out on purpose.",
+  "_source": "Checked 2026-12-31. Seasonic: seasonic.com/insights/seasonic-guide-to-series-and-specifications. Super Flower and Lian Li: Newegg brand pages (per-model 'Full Modular' / 'Non-Modular'). Gigabyte: gigabyte.com/Power-Supply ('Modular' in the model name; UD-GM and GAMING-GM: 'fully modular cables'). Cooler Master MWE Bronze V3 230V: coolermaster.com. Antec Atom: matrixwarehouse.co.za, tech.co.za ('Non-Modular'). 1stPlayer NGDP: hwbusters.com; SFX: techpowerup.com.",
+  "rows": {
+    "Seasonic": [
+      {"match": "\\b(?:prime|vertex|focus)\\b", "modular": "full"},
+      {"match": "\\bcore\\b.*\\bgx\\b|\\bgx-?\\d{3,4}\\b.*\\bcore\\b", "modular": "full"}
+    ],
+    "Super Flower": [
+      {"match": "\\bleadex\\b", "modular": "full"},
+      {"match": "\\b(?:zillion|combat) fg\\b", "modular": "full"}
+    ],
+    "Lian Li": [
+      {"match": "\\bedge\\b", "modular": "full"},
+      {"match": "\\b(?:rs|sx)\\b|\\b(?:rs|sp|sx)\\d{3,4}[gp]?\\b|\\bsp \\d{3,4}w?\\b", "modular": "full"},
+      {"match": "\\brb\\b|\\brb0?\\d{3}b?\\b", "modular": "no"}
+    ],
+    "Gigabyte": [
+      {"match": "\\bud\\d{3,4}gm\\b|\\bgaming \\d{3,4}gm\\b|\\bgp-gme\\d{3,4}gm\\b", "modular": "full"},
+      {"match": "\\belite p\\d{3,4}w\\b|\\baorus p\\d{3,4}w\\b", "modular": "full"}
+    ],
+    "Corsair": [
+      {"match": "\\brm\\d{3,4}e\\b|\\bsf\\d{3,4}\\b", "modular": "full"}
+    ],
+    "Cooler Master": [
+      {"match": "\\bmwe\\b.*\\bv3 230v\\b", "modular": "no"}
+    ],
+    "Antec": [
+      {"match": "\\batom[ -][bv]\\d{3}\\b", "modular": "no"},
+      {"match": "\\bne\\d{3,4}g ?m\\b", "modular": "full"}
+    ],
+    "1stPlayer": [
+      {"match": "\\bngdp\\b", "modular": "full"}
+    ]
+  }
+}

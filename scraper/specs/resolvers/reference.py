@@ -122,7 +122,7 @@ _RESIDUAL_STRIP_RE = re.compile(
     # this as a bare '80' (the old '\+' alternative never matched).
     r"|\b80\s?\+?\s?(?:plus\s*)?(?:white|bronze|silver|gold|platinum|titanium)\b"
     r"|\b80\s?(?:\+|plus)?(?!\w)"
-    r"|\bddr[345]\b|\bnvme\b|\bm\.?\s?2\b|\bsata\b|\bssd\b|\bhdd\b|\bdrive\b"
+    r"|\bddr[345]\b|\bnvme\b|\bm\.?\s?2(?:\s22(?:30|42|60|80|110))?\b|\bsata\b|\bssd\b|\bhdd\b|\bdrive\b"
     # interface generations ('PCIe 4.0' reaches here as 'pcie 4 0')
     r"|\bpcie\s?\d(?:\s\d)?\b|\bgen\s?\d(?:\s?x\s?\d)?\b|\bx[1-9]6?\b"
     r"|\bgeforce\b|\brtx\b|\bgtx\b|\bradeon\b|\barc\b|\brx\b|\br\d{1,2}\b"

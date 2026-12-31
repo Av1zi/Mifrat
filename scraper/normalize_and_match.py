@@ -319,6 +319,21 @@ def _recompute_canonical_names(products: list[dict], enriched: list[dict], *, qu
         print(f"  recomputed {updated} canonical names from validated specs")
 
 
+_CONDITION_NAMES = {"used": "Used", "refurbished": "Refurbished"}
+
+
+def _name_used_products(products: list[dict]) -> None:
+    """A product nobody sells new says so in its name, which every list, build
+    and shared link prints; the offer badge covers the mixed products."""
+    for product in products:
+        conditions = [offer.get("condition") for offer in product.get("offers") or []]
+        if not conditions or not all(conditions):
+            continue
+        label = _CONDITION_NAMES["used" if "used" in conditions else "refurbished"]
+        if not str(product.get("canonical_name") or "").endswith(f"({label})"):
+            product["canonical_name"] = f"{product['canonical_name']} ({label})"
+
+
 def _disambiguate_duplicate_names(products: list[dict]) -> None:
     """Two different products must never read the same: append the part
     number to every product that shares a name with another one in its
@@ -1171,6 +1186,7 @@ def build_catalog(today: datetime, *, previous: dict | None = None, override_aud
 def _finalize_products(products: list[dict], listings: list[dict]) -> None:
     _recompute_canonical_names(products, listings)
     _disambiguate_duplicate_names(products)
+    _name_used_products(products)
     _fill_empty_brands(products)
     _sync_partner_manufacturer(products, listings)
     _unify_spelling_variants(products)

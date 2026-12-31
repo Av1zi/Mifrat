@@ -43,6 +43,7 @@
     "amd:9900X3D": {"l2_cache_mb": 12, "l3_cache_mb": 128, "integrated_graphics": "Radeon"},
     "amd:9950X": {"l2_cache_mb": 16, "l3_cache_mb": 64, "integrated_graphics": "Radeon"},
     "amd:9950X3D": {"l2_cache_mb": 16, "l3_cache_mb": 128, "integrated_graphics": "Radeon"},
+    "amd:9950X3D2": {"l2_cache_mb": 16, "l3_cache_mb": 192, "integrated_graphics": "Radeon"},
     "amd:7960X": {"l2_cache_mb": 24, "l3_cache_mb": 128, "integrated_graphics": "No", "max_memory_gb": 1024},
     "amd:7970X": {"l2_cache_mb": 32, "l3_cache_mb": 128, "integrated_graphics": "No", "max_memory_gb": 1024},
     "amd:7980X": {"l2_cache_mb": 64, "l3_cache_mb": 256, "integrated_graphics": "No", "max_memory_gb": 1024},

@@ -43,10 +43,10 @@ SNAPSHOT_VENDORS = ("tms", "onepc", "ivory", "yahav", "ksp")
 EILAT_CHANNEL = "eilat"
 
 
-def is_conditional_offer(offer: dict) -> bool:
-    """Mirror of `matching.is_conditional_offer` (kept import-light; the
+def outranked_offer(offer: dict) -> bool:
+    """Mirror of `matching.outranked_offer` (kept import-light; the
     publish-set self-test pins the two together)."""
-    return bool(offer.get("bundle_only"))
+    return bool(offer.get("bundle_only") or offer.get("condition"))
 
 
 def _snapshot_dates(limit: int = 120) -> list[str]:
@@ -188,7 +188,7 @@ def _join_aliased_history(
     conditional_only: dict[str, set[str]] = {}
     for product in catalog.get("products") or []:
         offers = [o for o in product.get("offers") or [] if not o.get("alias_of")]
-        if not any(not is_conditional_offer(o) and isinstance(o.get("price_ils"), (int, float))
+        if not any(not outranked_offer(o) and isinstance(o.get("price_ils"), (int, float))
                    for o in offers):
             continue
         by_vendor: dict[str, list[dict]] = defaultdict(list)
@@ -196,7 +196,7 @@ def _join_aliased_history(
             by_vendor[spider_of(o.get("vendor_id"))].append(o)
         conditional_only[str(product.get("product_id"))] = {
             vendor for vendor, own in by_vendor.items()
-            if vendor and all(is_conditional_offer(o) for o in own)}
+            if vendor and all(outranked_offer(o) for o in own)}
     for product in catalog.get("products") or []:
         pid = product.get("product_id")
         category = product.get("category")
@@ -264,7 +264,7 @@ def build_price_history(
         # line while the product has a plain priced offer: the chart's
         # "lowest" would otherwise be a price nobody pays for the part alone.
         has_plain = any(
-            not offer.get("alias_of") and not is_conditional_offer(offer)
+            not offer.get("alias_of") and not outranked_offer(offer)
             and isinstance(offer.get("price_ils"), (int, float))
             for offer in product.get("offers", []))
         for offer in product.get("offers", []):
@@ -272,7 +272,7 @@ def build_price_history(
             # not its offer, so it never draws the vendor's line.
             if offer.get("alias_of") or offer.get("eilat_only"):
                 continue
-            if has_plain and is_conditional_offer(offer):
+            if has_plain and outranked_offer(offer):
                 continue
             vendor = spider_of(offer.get("vendor_id"))
             if not vendor or vendor in series:

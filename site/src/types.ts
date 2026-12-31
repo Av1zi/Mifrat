@@ -11,6 +11,8 @@ export interface Offer {
   promo_kind?: string;
   /** The only price held needs a whole-PC purchase; ranks after plain offers. */
   bundle_only?: boolean;
+  /** Not a new part; ranks after every new offer and is labelled. */
+  condition?: "used" | "refurbished";
   /** Plain price, plus a cheaper whole-PC deal (promo_price when known). */
   new_pc_deal?: boolean;
   /** Same store's cheaper clearance listing of this part ("מציאון ועודפים"). */

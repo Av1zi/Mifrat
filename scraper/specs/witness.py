@@ -416,6 +416,55 @@ def _title_origin(listing: dict) -> str:
     return f"title:{title}" if len(title) >= 40 and len(title.split()) >= 6 else ""
 
 
+_TITLE_COLORS = {
+    "black": "Black", "שחור": "Black", "שחורה": "Black", "white": "White", "לבן": "White", "לבנה": "White",
+    "gray": "Gray", "grey": "Gray", "אפור": "Gray", "אפורה": "Gray", "silver": "Silver", "כסוף": "Silver",
+    "pink": "Pink", "ורוד": "Pink", "red": "Red", "אדום": "Red",
+}
+_TITLE_COLOR_RE = re.compile(
+    r"(?<![A-Za-z\u0590-\u05ff])(" + "|".join(_TITLE_COLORS) + r")(?![A-Za-z\u0590-\u05ff])", re.I)
+# Colour words that name something else: a drive line, an efficiency level, a
+# shipping box, a CPU line, a two-word shade the plain word would falsify.
+_NOT_A_COLOR_RE = re.compile(
+    r"\bWD[\s_]*(?:Black|Red)\b|\b80\s*(?:PLUS|\+)\s*(?:Silver|White)\b|\b(?:Silver|White)\s*80\s*(?:PLUS|\+)"
+    r"|\bCybenetics\s+\w+|\bwhite\s+box\b|\b(?:snow|dark|light|off|space|titanium)[\s-]+(?:black|white|gr[ae]y|silver)\b",
+    re.I)
+
+
+def title_colors(title: str) -> set[str]:
+    text = _NOT_A_COLOR_RE.sub(" ", title or "")
+    return {_TITLE_COLORS[word.lower()] for word in _TITLE_COLOR_RE.findall(text)}
+
+
+def apply_color_witness(category: str | None, specs: dict, sources: dict,
+                        listings: list[dict]) -> list[dict]:
+    """Two shops' titles naming the same single colour beat a row that says
+    another (audit 2026-12-31: a White H100i shipped Black, a Black Antec C5
+    shipped White). One shop alone proves nothing: 1PC appends a colour that
+    is often not the product's."""
+    shipped = specs.get("color")
+    if not shipped or sources.get("color") in ("override", "verified-answer", "part_number"):
+        return []
+    stated: dict[str, set[str]] = {}
+    for listing in listings:
+        colors = title_colors(str(listing.get("title_raw") or ""))
+        if category == "psu":
+            colors.discard("Silver")  # an efficiency level far more often
+        if colors:
+            stated.setdefault(str(listing.get("vendor_id") or ""), set()).update(colors)
+    named = set().union(*stated.values()) if stated else set()
+    if len(stated) < 2 or len(named) != 1:
+        return []
+    color = next(iter(named))
+    if color.lower() in str(shipped).lower():
+        return []
+    issue = {"kind": "spec_conflict", "rule": RULE, "field": "color", "kept": color, "dropped": shipped,
+             "detail": f"title witness: {', '.join(sorted(stated))} state {color} against "
+                       f"the {sources.get('color') or 'unknown'} value {shipped}"}
+    specs["color"], sources["color"] = color, WITNESS_SOURCE
+    return [issue]
+
+
 def apply_title_witness(category: str | None, specs: dict, sources: dict,
                         listing_facts: list[tuple[dict, dict]],
                         facts: dict, only: set[str] | None = None

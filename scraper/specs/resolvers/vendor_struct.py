@@ -28,6 +28,7 @@ import re
 from pathlib import Path
 
 from .. import canon, labels, measurements, ports, schema
+from .. import text as text_module
 from ..merge import TIER_VENDOR, Fact, add_fact, same_value
 from ..values import (InvalidValue, coerce, first_number, m2_slot_count, memory_kit_dimensions,
                       parse_range, to_int)
@@ -87,6 +88,8 @@ def _emit(facts: dict, category: str, name: str, value, source: str,
           confidence: float = 0.9, *, evidence: dict | None = None) -> None:
     field = schema.field_map(category).get(name)
     if field is None or value is None:
+        return
+    if name == "ecc" and text_module.ON_DIE_ECC_RE.search(str(value)):
         return
     try:
         typed = coerce(field, value, category)
@@ -359,7 +362,7 @@ def _emit_memory_ecc(facts: dict, category: str, value, source: str) -> None:
     generic "DDR5" row never cancels an explicit one. Genuine vendor
     self-contradictions surface as merge conflicts, as they should.
     """
-    text = str(value or "")
+    text = text_module.ON_DIE_ECC_RE.sub(" ", str(value or ""))
     if _ECC_NEG_RE.search(text):
         _emit(facts, category, "ecc", False, source, 0.8)
     elif _ECC_POS_RE.search(text):
@@ -2046,6 +2049,15 @@ def _repair_unpaired_rows(rows):
         yield key, value
 
 
+# "Max GPU Length ≤ 408mm", "GPU Max Length 320mm", "Max VGA length ≤ 420mm",
+# "Max Graphics Length 453mm", "Card Length max 360mm", "Msx GPU Length 490mm",
+# "GPU Length Clearance Max 320mm", 'תאימות לכרטיס מסך 415 מ"מ'. A note that
+# splits the figure ("Length Top ≤ 410mm / Side ≤ 270mm") does not match.
+_CASE_NOTE_GPU_RE = re.compile(
+    r"\b(?:GPU|VGA|Graphics|Card)\s+(?:Max\s+)?Length(?:\s+Clearance)?(?:\s+Max)?"
+    r"\s*[-:≤<]*\s*(\d{3})\s*mm|כרטיס מסך\s*[≤<]?\s*(\d{3})\s*מ[\"״]מ", re.I)
+
+
 def parse_detail_specs(category: str | None, detail_specs,
                        gaps: dict[str, int] | None = None) -> dict[str, list[Fact]]:
     """Structured spec rows from a vendor product page.
@@ -2069,11 +2081,10 @@ def parse_detail_specs(category: str | None, detail_specs,
                 # thing ever read out of this label. Pattern-gated and lower
                 # confidence than a dedicated row, so a real row still wins;
                 # the label otherwise stays ignored as before.
-                match = re.search(r"Max GPU Length\s*[≤<]?\s*(\d{2,4})\s*mm",
-                                  str(value or ""), re.I)
+                match = _CASE_NOTE_GPU_RE.search(str(value or ""))
                 if match:
-                    _emit(facts, cat, "max_gpu_length_mm", int(match.group(1)),
-                          SOURCE_DETAIL, 0.7)
+                    _emit(facts, cat, "max_gpu_length_mm",
+                          int(match.group(1) or match.group(2)), SOURCE_DETAIL, 0.7)
         if key is None or str(key) in _PROSE_KEYS or labels.is_ignored_label(key):
             continue
         if cat == "memory":
