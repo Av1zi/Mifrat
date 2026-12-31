@@ -1,0 +1,36 @@
+name: problem-alert
+# Emails the owner, through one GitHub issue, about failures on main that did
+# not clear on their own. Rules: scripts/problem_alert.py. It replaces GitHub's
+# own email for every failed run, which the owner turns off in
+# https://github.com/settings/notifications (Actions).
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: problem-alert
+  cancel-in-progress: false
+
+jobs:
+  alert:
+    if: ${{ github.ref == 'refs/heads/main' }}
+    permissions:
+      contents: read
+      actions: read
+      checks: read
+      issues: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          sparse-checkout: |
+            scripts
+            data/ops
+          filter: blob:none
+          persist-credentials: false
+      - name: Report problems that need the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -m scripts.problem_alert
