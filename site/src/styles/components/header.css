@@ -254,13 +254,13 @@ main:focus {
     min-width: 9rem;
   }
 
-  .hdr-prefs #theme-toggle {
+  .hdr-prefs .btn.hdr-ctl {
     gap: var(--sp-2);
     width: 100%;
     height: 2.5rem;
   }
 
-  .hdr-prefs #theme-toggle .hdr-prefs__label {
+  .hdr-prefs .btn.hdr-ctl .hdr-prefs__label {
     color: inherit;
   }
 

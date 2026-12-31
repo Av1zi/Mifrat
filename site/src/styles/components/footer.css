@@ -57,10 +57,15 @@
   text-decoration: underline;
 }
 
-.site-footer__report {
+.site-footer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.site-footer__action {
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
   gap: var(--sp-2);
   min-height: 2.5rem;
   padding: 0 var(--sp-3);
@@ -70,7 +75,7 @@
   font-size: var(--fs-sm);
 }
 
-.site-footer__report:hover {
+.site-footer__action:hover {
   border-color: var(--ink-text-3);
   color: var(--ink-white);
 }
