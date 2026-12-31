@@ -100,8 +100,8 @@ describe("same socket, wrong chipset", () => {
     ["AMD Ryzen 7 9800X3D Box", "AM5", "MSI B650", "B650", ["note:bios"]],
     ["AMD Ryzen 7 9800X3D Box", "AM5", "MSI B850", "B850", []],
     ["AMD Ryzen 7 7800X3D Box", "AM5", "MSI B650", "B650", []],
-    ["Intel Core i5 14600K Tray", "LGA1700", "MSI H610M", "H610", ["note:bios"]],
-    ["Intel Core i5 14600K Tray", "LGA1700", "MSI B760M", "B760", []],
+    ["Intel Core i5 14400F Tray", "LGA1700", "MSI H610M", "H610", ["note:bios"]],
+    ["Intel Core i5 14400F Tray", "LGA1700", "MSI B760M", "B760", []],
     ["AMD Threadripper 7980X Tray", "sTR5", "ASRock WRX90", "WRX90", ["err:chipset"]],
     ["AMD Threadripper PRO 7985WX Tray", "sTR5", "ASRock WRX90", "WRX90", []],
     ["AMD Threadripper PRO 7985WX Tray", "sTR5", "ASUS TRX50", "TRX50", []],
@@ -182,6 +182,31 @@ describe("coolers", () => {
         new Map()
       )
     ).toBe(true);
+  });
+});
+
+describe("processors that run hot", () => {
+  const notes = (name: string, tdp = 65) =>
+    checkCompatibility({ cpu: product("c", name, { socket: "LGA1700", tdp_w: tdp }) }, 0)
+      .filter((i) => i.code === "runsHot")
+      .map((i) => [i.level, i.params?.watts]);
+
+  it.each([
+    ["Intel Core i5 12600KF Tray", 150],
+    ["Intel Core i7 12700F Box", 180],
+    ["Intel Core i9 12900K Tray", 241],
+    ["Intel Core i9 14900K Box", 253],
+  ])("%s gets a note, not a warning", (name, watts) => {
+    expect(notes(name)).toEqual([["note", watts]]);
+  });
+
+  it.each([
+    "Intel Core i3 12100 Tray",
+    "Intel Core i5 12400F Tray",
+    "Intel Core i5 14400F Box",
+    "AMD Ryzen 7 9800X3D",
+  ])("%s gets none", (name) => {
+    expect(notes(name)).toEqual([]);
   });
 });
 
