@@ -6,8 +6,8 @@
  * - POST /api/visit      add one to the anonymous visitor count
  * - POST /api/activity   anonymous live, part-view and build-open counts
  * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
- * - GET  /list/*          normally served by public/_redirects without reaching
- *                         us; kept here so a missing rule cannot break links
+ * - GET  /list/:id        the app, with the build's own link preview (preview-worker.ts)
+ * - GET  /api/preview/:id.jpg  the picture of that preview
  * - everything else       never reaches us (run_worker_first, see
  *                         wrangler.jsonc) — static assets serve directly.
  *
@@ -27,6 +27,7 @@ import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
 import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
+import { buildFacts, findParts, listPage, previewImage } from "./preview-worker";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
   canonicalizeListBuild,
@@ -35,6 +36,7 @@ import {
   sha256Hex,
   validateListBuild,
 } from "./src/lists";
+import type { BuildMap } from "./src/state";
 
 // Minimal structural typings for the bindings we use, so this file needs
 // no @cloudflare/workers-types dependency. test/worker.test.ts imports this
@@ -380,6 +382,11 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
   return json({ error: "could not allocate id, try again" }, 500);
 }
 
+/** Link checkers ask with HEAD before they fetch. */
+function isRead(request: Request): boolean {
+  return request.method === "GET" || request.method === "HEAD";
+}
+
 async function handleGet(
   id: string,
   url: URL,
@@ -413,6 +420,61 @@ async function handleGet(
   }
   if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
   return res;
+}
+
+/** The stored build of a link as it appears in a path; null for a bad or unknown id. */
+async function storedBuild(rawId: string, url: URL, env: Env, ctx: WorkerContext): Promise<{ id: string; build: BuildMap } | null> {
+  try {
+    const res = await handleGet(decodeURIComponent(rawId), url, env, ctx);
+    return res.ok ? ((await res.json()) as { id: string; build: BuildMap }) : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The app for /list/<id>. Chat apps read only this HTML, never run the app, so
+ * the build's name, price and picture have to be in it. The build itself goes
+ * in too, which saves the app its GET /api/lists request: opening a link costs
+ * one Worker request either way. Anything that fails leaves the plain app,
+ * which then shows its own "unknown link" or error panel.
+ */
+async function handleListPage(rawId: string, url: URL, env: Env, ctx: WorkerContext): Promise<Response> {
+  const [shell, stored] = await Promise.all([
+    env.ASSETS.fetch(new Request(`${url.origin}/`)),
+    storedBuild(rawId, url, env, ctx),
+  ]);
+  if (!stored || !shell.ok) return withSecurityHeaders(shell);
+  let html = await shell.text();
+  try {
+    const parts = await findParts(stored.build, env.ASSETS, url.origin);
+    html = listPage(html, url.origin, stored.id, stored.build, buildFacts(parts));
+  } catch (err) {
+    console.error("[preview page]", err instanceof Error ? err.message : String(err));
+  }
+  // The page names this deploy's script files and today's price: always ask again.
+  return new Response(html, {
+    headers: { ...SECURITY_HEADERS, "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" },
+  });
+}
+
+async function handlePreviewImage(file: string, url: URL, env: Env, ctx: WorkerContext): Promise<Response> {
+  const stored = await storedBuild(file.replace(/\.jpg$/, ""), url, env, ctx);
+  try {
+    if (stored) {
+      const parts = await findParts(stored.build, env.ASSETS, url.origin);
+      const jpeg = await previewImage(parts, env.ASSETS, url.origin);
+      if (jpeg) {
+        // The address changes with the price (listPage), so a day of caching is safe.
+        return new Response(jpeg as BodyInit, {
+          headers: { ...SECURITY_HEADERS, "content-type": "image/jpeg", "cache-control": "public, max-age=86400" },
+        });
+      }
+    }
+  } catch (err) {
+    console.error("[preview image]", err instanceof Error ? err.message : String(err));
+  }
+  return new Response(null, { status: 302, headers: { ...SECURITY_HEADERS, location: "/og-image.png", "cache-control": "no-store" } });
 }
 
 /** Anonymous counts from the site's own pages only; no address or visitor id is stored. */
@@ -528,18 +590,14 @@ export default {
       return handleGet(id, url, env, ctx);
     }
 
-    // /list/* (single id or anything else under it): serve the SPA shell;
-    // the client resolves the id and renders an in-app unknown-link panel
-    // for garbage/unknown ids.
+    if (path.startsWith("/api/preview/")) {
+      if (!isRead(request)) return plain("Method not allowed", 405);
+      return handlePreviewImage(path.slice("/api/preview/".length), url, env, ctx);
+    }
+
     if (path === "/list" || path.startsWith("/list/")) {
-      if (request.method !== "GET") {
-        return plain("Method not allowed", 405);
-      }
-      const indexUrl = new URL("/index.html", url.origin);
-      const res = await env.ASSETS.fetch(
-        new Request(indexUrl.toString(), { headers: request.headers })
-      );
-      return withSecurityHeaders(res);
+      if (!isRead(request)) return plain("Method not allowed", 405);
+      return handleListPage(path.slice("/list/".length), url, env, ctx);
     }
 
     return plain("Not found", 404);

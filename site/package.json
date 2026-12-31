@@ -9,7 +9,7 @@
   "scripts": {
     "predev": "node scripts/copy-data.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copy-data.mjs",
+    "prebuild": "node scripts/copy-data.mjs && node scripts/build-previews.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "deploy": "wrangler deploy",

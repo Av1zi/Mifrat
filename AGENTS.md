@@ -36,6 +36,7 @@ These links cross files or languages, so searching for a name can miss them.
 | The shape of `data/ops/*.json` | Writers `scraper/ops/report.py` and `scripts/run_checks.py`, reader `site/src/ops/types.ts` |
 | Text on the site | Hebrew and English together, mostly in `site/src/i18n.ts`. Check right-to-left layout |
 | What visitor statistics collect (`site/stats-worker.ts`) | `site/src/views/privacy.ts` and `site/src/views/cookies.ts`, both languages |
+| The logo, the site's colours or the builder's price totals | The link preview picture: `site/scripts/build-previews.mjs` and `site/preview-worker.ts` |
 | A database table | A new file in `site/migrations/`. Applying it needs the owner |
 | A new Python check | Register it in `scripts/run_checks.py` |
 
