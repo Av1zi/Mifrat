@@ -5,15 +5,18 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
 
 from scraper.matching import _storage_canonical_name, offer_condition, outranked_offer  # noqa: E402
 from scraper.specs import chip_rules, part_codes, text, witness  # noqa: E402
 from scraper.specs.canon import canon_gpu_interface  # noqa: E402
 from scraper.specs.derive import infer_specs  # noqa: E402
+from scraper.specs.schema import CASE_PSU_SIZES  # noqa: E402
 from scraper.specs.resolvers.vendor_struct import _CASE_NOTE_GPU_RE  # noqa: E402
 
 FAILURES: list[str] = []
@@ -40,6 +43,13 @@ def part_numbers() -> None:
     same("longer code", read("CMK32GX5M2B6000C36WXYZ"), {})
     same("other category", read("CMK32GX5M2B6000C36W", category="storage"), {})
     same("two codes that disagree", read("CMK32GX5M2B6000C36W", "CMK32GX5M2B6000C36").get("color"), None)
+
+
+def case_power_supplies() -> None:
+    products = json.loads((ROOT / "data/specs/overrides.json").read_text(encoding="utf-8"))["products"]
+    wrong = {pid: entry["psu_support"] for pid, entry in products.items()
+             if not set(entry.get("psu_support") or []) <= set(CASE_PSU_SIZES)}
+    same("case power supply sizes in the supplies' own spelling", wrong, {})
 
 
 def fan_packs() -> None:
@@ -147,7 +157,7 @@ def titles() -> None:
 
 
 if __name__ == "__main__":
-    for check in (part_numbers, fan_packs, graphics, processors, power_and_cases, titles):
+    for check in (part_numbers, case_power_supplies, fan_packs, graphics, processors, power_and_cases, titles):
         check()
     for failure in FAILURES:
         print("FAIL", failure)

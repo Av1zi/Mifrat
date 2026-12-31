@@ -59,6 +59,8 @@ export interface SpecFieldMeta {
   unless?: [string, (string | number | boolean)[]][];
   /** Sibling fields that answer the same question; an empty field is not a gap when one is set. */
   answeredBy?: string[];
+  /** Filled only from cited pages; an empty field is the normal state, not a gap. */
+  citedOnly?: boolean;
 }
 
 /** Schema version — bump in schema.py; golden fixtures record it too. */
@@ -122,6 +124,8 @@ def _when_literal(field: schema.FieldSpec) -> str:
         out += ", unless: [" + gates(field.excluded_by) + "]"
     if field.answered_by:
         out += ", answeredBy: [" + ", ".join(_ts_string(f) for f in field.answered_by) + "]"
+    if field.cited_only:
+        out += ", citedOnly: true"
     return out
 
 
