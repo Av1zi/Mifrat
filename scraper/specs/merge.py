@@ -37,6 +37,8 @@ from typing import Any
 from . import schema
 
 TIER_OVERRIDE = -1
+# What the maker's own part number spells (specs/part_codes.py).
+TIER_PART_CODE = -0.5
 TIER_REFERENCE = 0
 TIER_MANUFACTURER = 0.5
 # Open Icecat: the brand's sheet as syndicated by Icecat (scraper/icecat). Below
@@ -60,6 +62,7 @@ TIER_WEAK = 3
 
 TIER_NAMES: dict[float, str] = {
     TIER_OVERRIDE: "override",
+    TIER_PART_CODE: "part_number",
     TIER_REFERENCE: "reference",
     TIER_MANUFACTURER: "manufacturer",
     TIER_CATALOG: "catalog",

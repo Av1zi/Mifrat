@@ -149,6 +149,12 @@ _AMD_PHOENIX_DESKTOP = re.compile(r"\bRyzen\s?[3579]\s?(?:PRO\s?)?8\d{2}0(?:G|GE
 # Unlocked-by-suffix Intel model tails (K/KF/KS desktop, X/XE HEDT).
 _INTEL_UNLOCKED_SUFFIX = re.compile(r"\d{4,5}(K|KF|KS|X|XE)$", re.I)
 
+
+def _model_suffix_text(model: str) -> str:
+    """The model glued together, ending in its suffix letters: Intel's 2026
+    "Plus" refresh comes after them ("Core Ultra 7 270K Plus" is a K part)."""
+    return re.sub(r"PLUS$", "", re.sub(r"[^A-Za-z0-9]", "", model).upper())
+
 # Ryzen/Threadripper generation (first digit of the 4-digit model) ->
 # microarchitecture. A lineup fact: every Ryzen 7000 desktop part is Zen 4,
 # every Ryzen 5000 part Zen 3. EPYC is NOT uniform this way (7002 is Zen 2,
@@ -364,7 +370,7 @@ def _infer_cpu(specs: dict, sources: dict) -> list[str]:
         if re.search(r"\bRyzen\b|\bThreadripper\b", model_text, re.I) and not re.search(
                 r"\bPRO\s?\d{4}G", model_text, re.I):
             fill("unlocked", True, "cpu.amd_lineup_unlocked")
-    elif is_intel and _INTEL_UNLOCKED_SUFFIX.search(re.sub(r"[^A-Za-z0-9]", "", model_text)):
+    elif is_intel and _INTEL_UNLOCKED_SUFFIX.search(_model_suffix_text(model_text)):
         fill("unlocked", True, "cpu.intel_unlocked_suffix")
 
     amd_uarch = _amd_uarch(microarch)
@@ -390,7 +396,7 @@ def _infer_cpu(specs: dict, sources: dict) -> list[str]:
     # or no counts. Mobile tails stay out — a generation number never
     # pinned those. Wrong vendor thread counts must not override either.
     threads = specs.get("thread_count")
-    model_alnum = re.sub(r"[^A-Za-z0-9]", "", model_text).upper()
+    model_alnum = _model_suffix_text(model_text)
     arch_smt: tuple[bool, str] | None = None
     if re.search(r"\bCore\s?(i[3579]|Ultra\s?[3579])\b", model_text, re.I):
         if (_ULTRA_ARROW_LAKE.search(model_text)
@@ -701,8 +707,9 @@ def cpu_family(specs: dict) -> str | None:
         return f"AMD Ryzen {series}000{'G' if apu else ''}"
     if re.search(r"\bUltra\b", model, re.I) and re.fullmatch(r"2\d{2}[A-Z]{0,2}", token):
         return "Intel Core Ultra 200S (Series 2)"
-    match = re.fullmatch(r"(1\d|[6-9])\d{3}[A-Z]{0,2}", token)
-    if match:
+    match = re.fullmatch(r"(1\d|[6-9])\d{3}([A-Z]{0,2})", token)
+    # 7740X, 9900X and 10980XE are LGA2066 (X299), whatever their number says.
+    if match and not match.group(2).startswith("X"):
         gen = int(match.group(1))
         return f"Intel Core {gen}th Gen"
     return None
@@ -720,6 +727,14 @@ def _infer_cpu_chipsets(specs: dict, sources: dict) -> list[str]:
                 if family in (row.get("_families") or [])]
     if not chipsets:
         return []
+    # Replaces a retailer's list like `_infer_mb_cpu_support` does: shops print
+    # one or two chipsets of nine ("AMD B850" for a 9950X3D), or another
+    # socket's (audit 2026-12-31: "AMD A320" on a 7800X3D).
+    current = specs.get("chipset_support")
+    if current is not None and sources.get("chipset_support") in _RETAILER_TIERS and (
+            set(current) != set(chipsets)):
+        specs["chipset_support"] = None
+        sources.pop("chipset_support", None)
     return _fill(specs, sources, "chipset_support", chipsets, "cpu.chipset_cpu_table")
 
 
@@ -728,6 +743,18 @@ def _infer_cpu_table(specs: dict, sources: dict) -> list[str]:
 
     key = cpu_table_key(specs)
     row = load("cpu_models").get(key) if key else None
+    # The maker's figure for this exact model replaces a retailer's cache size
+    # (a 3200G sold with "2 MB" of L3, its L2) and the other maker's graphics.
+    for field in ("l2_cache_mb", "l3_cache_mb"):
+        if (row and row.get(field) and specs.get(field) not in (None, row[field])
+                and sources.get(field) in _RETAILER_TIERS):
+            specs[field] = None
+            sources.pop(field, None)
+    graphics, maker = str(specs.get("integrated_graphics") or ""), str(specs.get("manufacturer") or "")
+    if (re.search(r"\bIntel\b", graphics, re.I) and maker == "AMD"
+            or re.search(r"\bRadeon\b|\bAMD\b", graphics, re.I) and maker == "Intel"):
+        specs["integrated_graphics"] = None
+        sources.pop("integrated_graphics", None)
     filled = _table_fill(specs, sources, row, "cpu.model_table")
     filled += _infer_cpu_chipsets(specs, sources)
 
@@ -755,16 +782,9 @@ def _infer_cpu_table(specs: dict, sources: dict) -> list[str]:
 
 
 def _infer_gpu_table(specs: dict, sources: dict) -> list[str]:
-    from .tables import load
+    from .chip_rules import chip_row
 
-    key = str(specs.get("chipset") or "").strip()
-    if not key:
-        return []
-    rows = load("gpu_chipsets")
-    row = rows.get(key)
-    if row is None:
-        row = {k.lower(): v for k, v in rows.items()}.get(key.lower())
-    return _table_fill(specs, sources, row, "gpu.chipset_table")
+    return _table_fill(specs, sources, chip_row(specs), "gpu.chipset_table")
 
 
 _GPU_LIQUID_MENTION = re.compile(r"waterforce|hybrid|liquid|water\s?block|aio\b|קירור\s?נוזלי",
@@ -942,8 +962,14 @@ _PSU_SMALL_MARKER = re.compile(r"\bsfx|\btfx|flex|\b1u\b|\b2u\b|rack|server|redu
 
 
 def _infer_psu(specs: dict, sources: dict, context: dict | None = None) -> list[str]:
+    from .tables import load
+
     filled: list[str] = []
     text = (context or {}).get("text", "")
+    for line in load("psu_lines").get(str(specs.get("manufacturer")), []):
+        if re.search(line["match"], text.lower()):
+            filled += _fill(specs, sources, "modular", line["modular"], "psu.product_line")
+            break
     if (text and specs.get("type") is None and isinstance(specs.get("wattage_w"), int)
             and not _PSU_SMALL_MARKER.search(text)):
         # SFX / TFX / Flex / 1U units are always labelled as such; an unmarked

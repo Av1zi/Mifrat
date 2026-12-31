@@ -196,6 +196,13 @@ def retailer_code_packaging(value) -> str | None:
     return "tray" if match.group(1) == "T" else "boxed"
 
 
+def _code_names_title(value, title) -> bool:
+    """"C245KT" names the "245K" of its own title, and not a "245KF"."""
+    stem = re.sub(r"[TB](?:-[A-Z])?$", "", re.sub(r"\s+", "", str(value).upper())[1:])
+    spelled = r"[\s-]*".join(map(re.escape, stem))
+    return bool(re.search(rf"(?<![A-Z0-9]){spelled}(?![A-Z0-9])", str(title or "").upper()))
+
+
 def resolve_cpu_packaging(category: str | None, listing: dict, facts: dict) -> None:
     """Pick one listing's packaging by the owner's order; mutates `facts` and
     sets `listing["packaging_basis"]` (one of PACKAGING_BASES)."""
@@ -225,10 +232,16 @@ def resolve_cpu_packaging(category: str | None, listing: dict, facts: dict) -> N
                 confidence=0.85)]
             listing["packaging_basis"] = "part_number"
             return
-    # A retailer catalogue code (TMS C...T / C...B, copied by 1PC) is not
-    # packaging evidence (decisions.md: retailer codes are not identity; owner
-    # Q3: otherwise Box + flag; cautious default 2026-11-12, owner to
-    # confirm). The code is named in the listing's QA case instead.
+    # TMS and 1PC share the importer's codes, where the last T is Tray (owner
+    # confirmed 2026-12-31). It counts only when the rest of the code is the
+    # processor the title names. A last B needs no reading: Box is the default.
+    for value in codes:
+        if retailer_code_packaging(value) == "tray" and _code_names_title(value, listing.get("title_raw")):
+            facts["packaging"] = current + [Fact(
+                value="tray", tier=TIER_VENDOR, source="vendor_struct:retailer_code",
+                confidence=0.8)]
+            listing["packaging_basis"] = "retailer_code"
+            return
     listing["packaging_basis"] = "default"
     for value in codes:
         if retailer_code_packaging(value):
@@ -414,6 +427,55 @@ def _title_origin(listing: dict) -> str:
         return f"supplier:{origin}"
     title = " ".join(str(listing.get("title_raw") or "").casefold().split())
     return f"title:{title}" if len(title) >= 40 and len(title.split()) >= 6 else ""
+
+
+_TITLE_COLORS = {
+    "black": "Black", "שחור": "Black", "שחורה": "Black", "white": "White", "לבן": "White", "לבנה": "White",
+    "gray": "Gray", "grey": "Gray", "אפור": "Gray", "אפורה": "Gray", "silver": "Silver", "כסוף": "Silver",
+    "pink": "Pink", "ורוד": "Pink", "red": "Red", "אדום": "Red",
+}
+_TITLE_COLOR_RE = re.compile(
+    r"(?<![A-Za-z\u0590-\u05ff])(" + "|".join(_TITLE_COLORS) + r")(?![A-Za-z\u0590-\u05ff])", re.I)
+# Colour words that name something else: a drive line, an efficiency level, a
+# shipping box, a CPU line, a two-word shade the plain word would falsify.
+_NOT_A_COLOR_RE = re.compile(
+    r"\bWD[\s_]*(?:Black|Red)\b|\b80\s*(?:PLUS|\+)\s*(?:Silver|White)\b|\b(?:Silver|White)\s*80\s*(?:PLUS|\+)"
+    r"|\bCybenetics\s+\w+|\bwhite\s+box\b|\b(?:snow|dark|light|off|space|titanium)[\s-]+(?:black|white|gr[ae]y|silver)\b",
+    re.I)
+
+
+def title_colors(title: str) -> set[str]:
+    text = _NOT_A_COLOR_RE.sub(" ", title or "")
+    return {_TITLE_COLORS[word.lower()] for word in _TITLE_COLOR_RE.findall(text)}
+
+
+def apply_color_witness(category: str | None, specs: dict, sources: dict,
+                        listings: list[dict]) -> list[dict]:
+    """Two shops' titles naming the same single colour beat a row that says
+    another (audit 2026-12-31: a White H100i shipped Black, a Black Antec C5
+    shipped White). One shop alone proves nothing: 1PC appends a colour that
+    is often not the product's."""
+    shipped = specs.get("color")
+    if not shipped or sources.get("color") in ("override", "verified-answer", "part_number"):
+        return []
+    stated: dict[str, set[str]] = {}
+    for listing in listings:
+        colors = title_colors(str(listing.get("title_raw") or ""))
+        if category == "psu":
+            colors.discard("Silver")  # an efficiency level far more often
+        if colors:
+            stated.setdefault(str(listing.get("vendor_id") or ""), set()).update(colors)
+    named = set().union(*stated.values()) if stated else set()
+    if len(stated) < 2 or len(named) != 1:
+        return []
+    color = next(iter(named))
+    if color.lower() in str(shipped).lower():
+        return []
+    issue = {"kind": "spec_conflict", "rule": RULE, "field": "color", "kept": color, "dropped": shipped,
+             "detail": f"title witness: {', '.join(sorted(stated))} state {color} against "
+                       f"the {sources.get('color') or 'unknown'} value {shipped}"}
+    specs["color"], sources["color"] = color, WITNESS_SOURCE
+    return [issue]
 
 
 def apply_title_witness(category: str | None, specs: dict, sources: dict,

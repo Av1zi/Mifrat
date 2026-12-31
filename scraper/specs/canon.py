@@ -591,11 +591,11 @@ _GPU_FAMILY = {
     "TESLA": "Tesla", "FIREPRO": "FirePro",
 }
 # Pro/compute parts stay prefixless in the reference data: "RTX A4000".
-_GPU_PREFIXLESS_RE = re.compile(r"^(?:A\d{3,4}|PRO\b|T\d{1,2}\b|GV\s?\d|M\s?\d{4})", re.I)
+_GPU_PREFIXLESS_RE = re.compile(r"^(?:A\d{3,4}|PRO\b|(?:2000|4000|4500|5000|5880|6000)\b|T\d{1,2}\b|GV\s?\d|M\s?\d{4})", re.I)
 # "RTX A 4000"/"R9 Nano" style: re-glue a single-letter model prefix that the
 # letter/digit split above pulled apart.
 _GPU_SINGLE_LETTER_RE = re.compile(r"\b([A-Z]) (\d{1,4})(?![0-9A-Za-z])")
-_GPU_WORD_CASE = {"TI": "Ti", "SUPER": "Super", "MAX-Q": "Max-Q", "NANO": "Nano",
+_GPU_WORD_CASE = {"TI": "Ti", "ADA": "Ada", "SUPER": "Super", "MAX-Q": "Max-Q", "NANO": "Nano",
                   "PRO": "Pro", "SE": "SE", "XT": "XT", "XTX": "XTX",
                   "GRE": "GRE", "OC": "OC", "LP": "LP", "D": "D", "G": "G"}
 _GPU_VENDOR_WORDS = ("NVIDIA", "GEFORCE", "AMD", "ATI", "INTEL", "VGA")
@@ -606,6 +606,11 @@ def canon_gpu_chipset(value) -> str:
     text = re.sub(r"\s+", " ", text).strip()
     if not text:
         return str(value).strip()
+    if re.search(r"\bR\s?9700\b", text):
+        # AMD's 2025 workstation card, not a Radeon R9 with a glued "700".
+        return "Radeon AI Pro R9700"
+    if re.search(r"\bRTX\s?2000(?:\s+ADA(?:\s+GENERATION)?)?$", text):
+        return "RTX 2000 Ada"  # the only RTX 2000 NVIDIA sold before the PRO line
     for word in _GPU_VENDOR_WORDS:
         if text.startswith(word + " "):
             text = text[len(word) + 1:].strip()
@@ -643,6 +648,30 @@ def canon_gpu_chipset(value) -> str:
         # "GeForce RTX A4000".
         return f"{head} {model}"
     return f"{family} {model}"
+
+
+_PCIE_GEN_RE = re.compile(r"\bPCI\s*-?\s*E(?:x(?:press)?)?(?![a-z]|(?<=x)\d)\W*(?:gen\W*)?([1-6])(?:\.\d)?\b", re.I)
+_PCIE_GEN_LAST_RE = re.compile(r"\bPCI\s*-?\s*E(?:x(?:press)?)?\s*x\d{1,2}\s+([1-6])\.\d\b", re.I)
+_PCIE_LANES_RE = re.compile(r"(?<![a-z0-9])[x\u00d7]\s?(1|2|4|8|16)(?![\d.])", re.I)
+
+
+def canon_gpu_interface(value) -> str:
+    """One spelling for the card's bus: 'PCI Express\u00ae Gen 5 x16' and
+    'PCI-Express 5.0 \u00d716' -> 'PCIe 5.0 x16'. The generation is required, the
+    lane count only when printed, and 'uses x8' (wired narrower than the slot)
+    is kept. Anything else is returned as it came."""
+    text = " ".join(str(value).split())
+    generation = _PCIE_GEN_LAST_RE.search(text) or _PCIE_GEN_RE.search(text)
+    if not generation or re.search(r"thunderbolt|usb", text, re.I):
+        return text
+    out = f"PCIe {generation.group(1)}.0"
+    used = re.search(r"\(?uses\s+x(\d{1,2})\)?", text, re.I)
+    lanes = _PCIE_LANES_RE.search(text[:used.start()] if used else text)
+    if lanes:
+        out += f" x{lanes.group(1)}"
+        if used:
+            out += f" (uses x{used.group(1)})"
+    return out
 
 
 def canon_gpu_memory_type(value) -> str:
@@ -823,6 +852,7 @@ _CATEGORY_RULES = {
     ("memory", "memory_type"): canon_memory_type,
     ("gpu", "memory_type"): canon_gpu_memory_type,
     ("gpu", "chipset"): canon_gpu_chipset,
+    ("gpu", "interface"): canon_gpu_interface,
     ("psu", "type"): canon_psu_type,
     ("storage", "type"): canon_storage_type,
     ("storage", "interface"): canon_storage_interface,

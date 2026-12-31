@@ -207,6 +207,12 @@ def _priced(price) -> bool:
     return isinstance(price, (int, float)) and not isinstance(price, bool) and price > 0
 
 
+def _outranked(offer: dict) -> bool:
+    """Whole-PC only, or not a new part (matching.outranked_offer; site rows
+    carry the same two flags)."""
+    return bool(offer.get("bundle_only") or offer.get("condition"))
+
+
 def check_conditional_offers(catalog: dict, site_rows: dict[str, dict]) -> list[str]:
     """Owner Q1 (audit 2026-11-10 H): a bundle-only price never outranks a
     plain one, and every bundle-only offer reaches the site still flagged.
@@ -220,31 +226,31 @@ def check_conditional_offers(catalog: dict, site_rows: dict[str, dict]) -> list[
     for product in catalog.get("products") or []:
         pid = str(product.get("product_id"))
         offers = product.get("offers") or []
-        has_plain = any(_priced(o.get("price_ils")) and not o.get("bundle_only")
+        has_plain = any(_priced(o.get("price_ils")) and not _outranked(o)
                         for o in offers)
         best = product.get("best_offer") or {}
-        if has_plain and best.get("bundle_only"):
+        if has_plain and _outranked(best):
             best_wins.append(pid)
         row = site_rows.get(pid)
         if row is None:
             continue
         site_offers = row.get("offers") or []
-        flagged = {(o.get("vendor"), o.get("url")) for o in site_offers if o.get("bundle_only")}
+        flagged = {(o.get("vendor"), o.get("url")) for o in site_offers if _outranked(o)}
         for offer in offers:
             # A vendor twin (alias_of) ships as its offer's chip instead:
             # check_vendor_twins covers it.
             if offer.get("alias_of"):
                 continue
-            if offer.get("bundle_only") and (offer.get("vendor_id"), offer.get("url")) not in flagged:
+            if _outranked(offer) and (offer.get("vendor_id"), offer.get("url")) not in flagged:
                 lost_flag.append(f"{pid} [{offer.get('listing_key')}]")
         plain_prices = [o.get("price") for o in site_offers
-                        if _priced(o.get("price")) and not o.get("bundle_only")]
+                        if _priced(o.get("price")) and not _outranked(o)]
         min_price = row.get("min_price")
         if plain_prices and _priced(min_price) and min_price < min(plain_prices):
             min_wins.append(pid)
     if best_wins:
         problems.append(
-            f"{len(best_wins)} product(s) have a bundle-only best offer while a "
+            f"{len(best_wins)} product(s) have a bundle-only or used best offer while a "
             f"plain offer is priced (e.g. {_sample(best_wins)}) — "
             "matching.choose_best_offer must rank plain offers first")
     if min_wins:
@@ -316,13 +322,13 @@ def check_history_conditional(catalog: dict) -> list[str]:
     for product in catalog.get("products") or []:
         pid = str(product.get("product_id"))
         offers = [o for o in product.get("offers") or [] if not o.get("alias_of")]
-        if not any(_priced(o.get("price_ils")) and not o.get("bundle_only") for o in offers):
+        if not any(_priced(o.get("price_ils")) and not _outranked(o) for o in offers):
             continue
         vendors: dict[str, list[dict]] = defaultdict(list)
         for o in offers:
             vendors["onepc" if o.get("vendor_id") == "1pc" else str(o.get("vendor_id"))].append(o)
         for vendor, own in vendors.items():
-            if all(o.get("bundle_only") for o in own) and vendor in series.get(pid, {}):
+            if all(_outranked(o) for o in own) and vendor in series.get(pid, {}):
                 bad.append(f"{pid} [{vendor}]")
     if not bad:
         return []
@@ -537,7 +543,7 @@ def self_test() -> int:
     check_case("plain-first set passes", not detail, detail)
     conditional["products"][0]["best_offer"] = bundle
     detail = " | ".join(check_conditional_offers(conditional, good_row))
-    check_case("bundle best offer trips", "bundle-only best offer" in detail, detail)
+    check_case("bundle best offer trips", "used best offer" in detail, detail)
     conditional["products"][0]["best_offer"] = plain
     bad_row = {"gpu:0": {"min_price": 400, "offers": [
         {"vendor": "ksp", "url": "k", "price": 500},
@@ -596,11 +602,11 @@ def self_test() -> int:
     # Price history drops conditional prices while a plain one exists, with
     # the same rule as matching (the history module mirrors it).
     from scraper import build_price_history
-    from scraper.matching import is_conditional_offer
-    probes = [{}, {"bundle_only": True}, {"new_pc_deal": True}, {"promo_kind": "tms-sale"}]
+    from scraper.matching import outranked_offer
+    probes = [{}, {"bundle_only": True}, {"condition": "used"}, {"new_pc_deal": True}, {"promo_kind": "tms-sale"}]
     check_case("history conditional rule mirrors matching",
-               all(build_price_history.is_conditional_offer(o) == is_conditional_offer(o)
-                   for o in probes), "build_price_history.is_conditional_offer drifted")
+               all(build_price_history.outranked_offer(o) == outranked_offer(o)
+                   for o in probes), "build_price_history.outranked_offer drifted")
 
     # A pid that comes back (was an alias, ships again) is no chain hop: the
     # pid it replaced must alias to it (2026-11-12: model:cpu:2100 returned

@@ -137,7 +137,7 @@ XEON_RE = re.compile(
 # 1PC's machine translation renders "tray" as "טרי"/"טריי" (Hebrew for "fresh")
 # and "box" as "קופסה"/"קרטון" after "צבע"/"אריזת" ("color"/"packaging of"):
 # "מעבד Intel Core i3 10105F צבע טרי" is the tray CPU, "... צבע אריזת קופסה" the box.
-CPU_PACKAGING_TRAY_RE = re.compile(r"\b(?:tray|oem|mpk|bulk)\b|\bטריי?\b", re.I)
+CPU_PACKAGING_TRAY_RE = re.compile(r"\b(?:tray|oem|mpk|bulk)\b|\bטריי?\b|\(\s*pull\s*\)", re.I)
 CPU_PACKAGING_BOX_RE = re.compile(
     r"\b(?:box|boxed|retail|wraith|wrapper)\b|(?:אריזת|צבע)\s+(?:קופסה|קרטון)", re.I)
 # A cooler IN THE BOX. Advice is not ("מומלץ לשלב עם קירור נוזלי" =
@@ -207,7 +207,9 @@ SPEED_RE = re.compile(r"\b(\d{3,4})\s?(?:MHZ|MT/S)\b", re.I)
 SPEED_DDR_RE = re.compile(r"\bDDR[345]L?[-\s]?(\d{3,4})\b", re.I)
 CL_RE = re.compile(r"\bCL\s?(\d{1,2})\b", re.I)
 VOLTAGE_RE = re.compile(r"\b(\d+\.\d+)\s?V\b", re.I)
-ECC_RE = re.compile(r"\bECC\b", re.I)
+# On-die ECC is inside every DDR5 chip; it does not make a module ECC memory.
+ON_DIE_ECC_RE = re.compile(r"on[-\s\u2010-\u2015]?die[-\s]?ECC|\bODECC\b", re.I)
+ECC_RE = re.compile(r"(?<!die[-\s])(?<!die)\bECC\b", re.I)
 REGISTERED_RE = re.compile(r"\b(REG|REGISTERED)\b", re.I)
 HEAT_SPREADER_RE = re.compile(r"\b(HEAT\s?SPREADER|HEATSINK)\b", re.I)
 

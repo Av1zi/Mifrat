@@ -6,28 +6,33 @@ export function isBundleOffer(offer: Offer | null | undefined): boolean {
   return offer?.bundle_only === true;
 }
 
+/** Never beats a plain price: whole-PC only, or a used part (mirrors matching.outranked_offer). */
+function isOutranked(offer: Offer): boolean {
+  return isBundleOffer(offer) || Boolean(offer.condition);
+}
+
 /** Equal prices: today's offer ahead of a stale one (mirrors matching.choose_best_offer). */
 function byPriceThenFresh(a: Offer, b: Offer): number {
   return (positivePrice(a.price) ?? Infinity) - (positivePrice(b.price) ?? Infinity) || Number(a.stale) - Number(b.stale);
 }
 
-/** Offers cheapest first, in-stock ahead of out-of-stock, bundle prices after plain ones, unpriced last. */
+/** Offers cheapest first, in-stock ahead of out-of-stock, bundle and used prices after plain ones, unpriced last. */
 export function sortOffers(offers: Offer[]): Offer[] {
   return [...offers].sort((a, b) => {
     if (a.in_stock !== b.in_stock) return a.in_stock ? -1 : 1;
-    if (isBundleOffer(a) !== isBundleOffer(b)) return isBundleOffer(a) ? 1 : -1;
+    if (isOutranked(a) !== isOutranked(b)) return isOutranked(a) ? 1 : -1;
     return byPriceThenFresh(a, b);
   });
 }
 
 /**
  * Cheapest priced offer, preferring in-stock ones; null when nothing is
- * priced. A bundle price wins only when no plain offer is priced.
+ * priced. A bundle or used price wins only when no plain offer is priced.
  */
 export function bestOffer(product: Product): Offer | null {
   const priced = (product.offers ?? []).filter((o) => positivePrice(o.price) !== null);
   if (priced.length === 0) return null;
-  const plain = priced.filter((o) => !isBundleOffer(o));
+  const plain = priced.filter((o) => !isOutranked(o));
   const ranked = plain.length > 0 ? plain : priced;
   const inStock = ranked.filter((o) => o.in_stock);
   const pool = inStock.length > 0 ? inStock : ranked;

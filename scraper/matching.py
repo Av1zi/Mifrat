@@ -2639,6 +2639,9 @@ def offer_from_listing(enriched: dict) -> dict:
         offer["price_was_ils"] = enriched.get("price_was_ils")
     if enriched.get("new_pc_deal"):
         offer["new_pc_deal"] = True
+    if (enriched.get("listing_key") not in _OWNER_SAYS_NEW
+            and (condition := offer_condition(enriched.get("title_raw")))):
+        offer["condition"] = condition
     if enriched.get("packaging_basis"):
         # CPU: which evidence set the packaging (specs/witness.py); catalog only.
         offer["packaging_basis"] = enriched["packaging_basis"]
@@ -3182,7 +3185,7 @@ def _gpu_canonical_name(group: list[dict], attributes: dict) -> str | None:
             cu = cu[len(word):].strip()
             break
     workstation = bool(
-        re.match(r"^(RTX (PRO|A\d)|QUADRO)\b", cu)
+        re.match(r"^(?:GEFORCE )?(?:RTX (?:PRO\b|A\d|\d{4} ADA\b)|QUADRO\b)", cu)
         or re.search(r"\b(Ada Generation|Blackwell|Quadro)\b", blob, re.I)
     )
     if cu.startswith("GEFORCE "):
@@ -3831,7 +3834,7 @@ def _motherboard_canonical_name(group: list, attributes: dict) -> str | None:
         "processor", "processors",
         "family", "generation", "ryzen", "core", "chipset", "chipsets",
         "socket", "sockets", "memory", "memories", "series", "atx", "matx",
-        "microatx", "micro-atx", "eatx", "e-atx", "itx", "mini-itx",
+        "microatx", "micro-atx", "micro", "eatx", "e-atx", "itx", "mini-itx",
         "miniitx", "amd", "intel", "ddr3", "ddr3l", "ddr4", "ddr5", "board",
         "boards", "ddr", "pcie", "m.2", "m2", "sata", "usb", "hdmi",
         "digital", "solution", "solutions", "design", "smart", "rev",
@@ -3928,16 +3931,19 @@ def _motherboard_canonical_name(group: list, attributes: dict) -> str | None:
                 )
             _winner_fold, _winner = sorted(
                 _votes.items(), key=_vote_rank)[0]
-            if len(_winner["rep"]) >= 2:
+            # One word is enough next to the chipset ("B650 EAGLE"): the
+            # shop code ("GB650EAGLE") is not a name anyone reads.
+            if len(_winner["rep"]) >= 2 or _winner["branded"]:
                 kept = list(_winner["rep"])
-    if len(kept) < 2 and sku_model:
+    if not kept and sku_model:
         kept = sku_model[:5]
     if not kept:
         return None
-    # Bare revision tokens ("V2") lose to real model words ("Gaming").
+    # A bare revision mark ("R", "REV") loses to real model words ("Gaming").
+    # "V2" / "R2" stays: the maker sells it as another board.
     if any(len(re.sub(r"[^A-Za-z]", "", k)) >= 4 for k in kept):
         filtered = [k for k in kept
-                    if not re.fullmatch(r"(V|R|REV)\d*(\.\d+)?", k.upper())]
+                    if not re.fullmatch(r"(V|R|REV)|REV\d*(\.\d+)?", k.upper())]
         if filtered:
             kept = filtered
 
@@ -3964,6 +3970,11 @@ def _motherboard_canonical_name(group: list, attributes: dict) -> str | None:
     if wifi_tag and not any("WIFI" in p.upper() or p.upper() in ("AC", "AX")
                            for p in parts):
         parts.append(wifi_tag)
+    # Intel's 600 and 700 series boards come in a DDR4 and a DDR5 version
+    # under one name; the DDR4 one is always printed with its memory.
+    if (re.match(r"[HBZ][67]\d0", chipset) and str(attributes.get("ram_type") or "").upper() == "DDR4"
+            and not any(re.search(r"DDR4|\bD4\b", p, re.I) for p in parts)):
+        parts.append("DDR4")
     name = re.sub(r"\s+", " ", " ".join(parts)).strip()
     return name or None
 
@@ -4004,6 +4015,8 @@ def _psu_canonical_name(group: list, attributes: dict) -> str | None:
         low = tok.lower()
         if re.fullmatch(r"P?\d+\s*W", up):
             continue
+        if up == "CP" or re.fullmatch(r"CP-?90\d{5}(?:-\w+)?", up):
+            continue  # Corsair's part number, not a series
         if re.fullmatch(r"\d+\s?(MM|CM)\b", up, re.I):
             continue
         if low in ("mm", "cm"):
@@ -4054,6 +4067,34 @@ def _tb_str(cap_gb: int) -> str:
     return f"{cap_gb}GB"
 
 
+# Product lines a title states outright. Read from any title of the group, so a
+# wordy or Hebrew-first title cannot hide the line behind its last clause.
+_STORAGE_LINES = (
+    (re.compile(r"\b(8[4-9]0|9[5-9]0|9100)\s+(PRO|EVO\s+Plus|EVO|QVO)\b", re.I), "Samsung"),
+    (re.compile(r"\bWD\s+(Purple|Red|Gold)\s+(Pro|Plus)\b", re.I), "Western Digital"),
+    (re.compile(r"\b(Legend)\s+(\d{3})(?:\s+(PRO|MAX))?\b", re.I), "ADATA"),
+    (re.compile(r"\b(Optimus)\s+(?:(GX(?:\s+PRO)?)\s+)?(\d{4}M?)\b", re.I), "SanDisk"),
+    (re.compile(r"\b(N[MQS]\d{3,4})\s*(PRO)\b", re.I), "Lexar"),
+    (re.compile(r"\b(NV\d)\b", re.I), "Kingston"),
+)
+
+
+def _storage_line(group: list, brand: str | None) -> list[str]:
+    for pattern, line_brand in _STORAGE_LINES:
+        if str(brand or "").lower() != line_brand.lower():
+            continue
+        found = {tuple(w.lower() for w in m.groups() if w): m
+                 for e in group for m in pattern.finditer(str(e.get("title_raw") or ""))}
+        if len(found) != 1:  # titles that disagree prove nothing
+            continue
+        words = [w for m in found.values() for w in m.groups() if w]
+        words = [w.upper() if w.upper() in ("PRO", "EVO", "QVO", "MAX", "GX", "GX PRO") or re.search(r"\d", w)
+                 else " ".join(part.capitalize() for part in w.split()) for w in words]
+        words = [w.replace("EVO PLUS", "EVO Plus").replace("Evo Plus", "EVO Plus") for w in words]
+        return (["WD"] if line_brand == "Western Digital" else []) + words
+    return []
+
+
 def _storage_canonical_name(group: list, attributes: dict) -> str | None:
     """'XPG GAMMIX S70 Blade 1TB NVMe Gen4 M.2' from brand + trailing series
     clause + capacity + interface. Speeds/warranty/NAND trivia stay in
@@ -4082,25 +4123,42 @@ def _storage_canonical_name(group: list, attributes: dict) -> str | None:
     form = str(form).strip() if isinstance(form, str) else ""
     if re.fullmatch(r"M\.?\s*2(\s*2280)?", form, re.I):
         form = "M.2"
+    # Right-to-left titles turn 3.5" into "3.5.
+    inches = re.fullmatch(r'["\u201d\u2033]?([23]\.5)["\u201d\u2033]?', form)
+    if inches:
+        form = f'{inches.group(1)}"'
 
     drop = {
         "series", "ssd", "hdd", "sshd", "nvme", "sata", "sas", "pcie",
         "warranty", "warranties", "years", "year", "tlc", "qlc", "nand",
         "3d", "cache", "dram", "heatsink", "w", "with", "without",
-        "oem", "bulk", "tray", "retail", "box",
+        "oem", "bulk", "tray", "retail", "box", "gen", "pcle",
     }
     iface_pat = re.compile(
-        r"(SATA\d*|NVME|PCIE\d*|GEN\d|M\.?2|2280|2260|2242|2230)$", re.I)
+        r"(SATA\d*|NVME|PCIE\d*|GEN\d|(?:(?:PCI?E|GEN)\d*)?X4|M\.?2|2280|2260|2242|2230)$", re.I)
     series: list[str] = []
     seen: set[str] = set()
     tail = _last_clause(_longest_title(group))
+    # The bus generation ("SATA III", "SATA 3") is not a series word.
+    tail = re.sub(r"\bSATA[\s-]*(?:III|3)\b", "SATA", tail, flags=re.I)
+    codes = {_compact_alnum(e.get(k)) for e in group for k in ("mpn", "vendor_sku")}
     for tok in _clause_tokens(tail):
         up = tok.upper()
         low = tok.lower()
-        if re.fullmatch(r"\d+\s?(GB|TB|MB/S|G|MM)\b", up, re.I):
+        if re.fullmatch(r"\d+(\.\d+)?\s?(GB|TB|MB|MB/S|G|MM|RPM)\b", up, re.I) or up in ("MB", "RPM"):
             continue
-        if re.fullmatch(r"\d+(\.\d+)?", tok):
+        # "990 PRO" and "Optimus 7100": the number is the model. Any other
+        # bare number is a speed, a cache or a capacity.
+        if re.fullmatch(r"\d+(\.\d+)?", tok) and not (
+                re.search(rf"\b{re.escape(tok)}\s+(?:PRO|EVO|QVO)\b", tail, re.I)
+                or re.search(rf"\b(?:Optimus|Legend)\s+(?:\w+\s+)?{re.escape(tok)}\b", tail, re.I)):
             continue
+        # ADATA prints the model only inside its part number.
+        aleg = re.fullmatch(r"S?ALEG-?(\d{3})-?\w+|SLEG-?(\d{3})-?\w+", up)
+        if aleg:
+            tok = low = aleg.group(1) or aleg.group(2)
+        elif len(tok) >= 8 and _compact_alnum(tok) in codes:
+            continue  # the part number, shown on its own line
         if re.search(r"\d", tok) and "/" in tok:
             continue
         # Interface fragments inside the series clause ("SATA3 6GB/s")
@@ -4120,6 +4178,10 @@ def _storage_canonical_name(group: list, attributes: dict) -> str | None:
         series.append(_display_token(tok))
         if len(series) >= 4:
             break
+    series = _storage_line(group, brand) or series
+    # The heatsink version is a different product at a different price.
+    if re.search(r"\b(?:with|w/)\s*heat\s?sink\b|\bעם גוף קירור\b", blob, re.I):
+        series.append("Heatsink")
 
     parts: list[str] = []
     if brand:
@@ -4405,7 +4467,7 @@ def _cooler_canonical_name(
         "at", "weight", "weights", "lxwxh", "dimensions", "dimension",
         "amd", "intel", "nvidia", "display", "displays", "screen", "screens",
         "lcd", "oled", "color", "colors", "colour", "colours", "icue",
-        "link",
+        "link", "ram",
     }
     model: list[str] = []
     seen: set[str] = set()
@@ -4759,10 +4821,20 @@ def _fan_canonical_name(group: list, attributes: dict) -> str | None:
         if not model:
             return None
 
+    if not pack:
+        try:
+            count = int(attributes.get("quantity") or 1)
+        except (ValueError, TypeError):
+            count = 1
+        if 2 <= count <= 9:
+            pack = f"x{count}"
     parts: list[str] = []
     if brand:
         parts.append(str(brand))
     parts.extend(model)
+    # Reverse blades push air the other way: the twin of a normal fan.
+    if re.search(r"\breverse\b", blob, re.I) and "REVERSE" not in {p.upper() for p in parts}:
+        parts.append("Reverse")
     if size:
         parts.append(size)
     if pwm:
@@ -4889,7 +4961,7 @@ def _gate_toks(name: str) -> set[str]:
     return {t for t in toks if len(t) > 1 and not t.isdigit()}
 
 
-def _shorter_than_fallback(built: str | None, group: list) -> str | None:
+def _shorter_than_fallback(built: str | None, group: list, slack: int = 0) -> str | None:
     """Length gate for the speculative builders below: a structured name is
     only an improvement when it is actually shorter than the scrubbed-title
     fallback (ties go to the structured form — deterministic casing beats
@@ -4897,14 +4969,16 @@ def _shorter_than_fallback(built: str | None, group: list) -> str | None:
     SUPERSET of the fallback (same identity + color/lighting/size the
     scrubber ate, e.g. "CHIONE E4-420 Black" vs "CHIONE E4 420") also wins
     within a small premium — otherwise color twins collapse onto one
-    colorless name. Returns the winner or None."""
+    colorless name. `slack` is the length a category's structured name may
+    add for facts its short titles leave out (a pack count, the size).
+    Returns the winner or None."""
     if not built:
         return None
     built = re.sub(r"\s+", " ", built).strip()
     if not built:
         return None
     fallback = best_name(group)
-    if len(built) <= len(fallback):
+    if len(built) <= len(fallback) + slack:
         return built
     if (_gate_toks(fallback) <= _gate_toks(built)
             and len(built) <= len(fallback) + 25):
@@ -5056,7 +5130,7 @@ def _name_from_attributes_raw(
             _psu_canonical_name(group, attributes), group)
     if category == "storage":
         return _shorter_than_fallback(
-            _storage_canonical_name(group, attributes), group)
+            _storage_canonical_name(group, attributes), group, slack=20)
     if category == "case":
         return _shorter_than_fallback(
             _case_canonical_name(group, attributes), group)
@@ -5065,7 +5139,7 @@ def _name_from_attributes_raw(
             _cooler_canonical_name(group, attributes, category), group)
     if category == "case_fan":
         return _shorter_than_fallback(
-            _fan_canonical_name(group, attributes), group)
+            _fan_canonical_name(group, attributes), group, slack=14)
     return None
 
 
@@ -5113,14 +5187,40 @@ def is_conditional_offer(offer: dict) -> bool:
     return bool(offer.get("bundle_only"))
 
 
+_USED_TITLE_RE = re.compile(r"משומש|יד\s+שני(?:י)?ה|(?<![A-Za-z])used(?![A-Za-z])|(?:\btray\b[\W_]*|\(\s*)pull\b(?!\s*-?\s*push)", re.I)
+_REFURBISHED_TITLE_RE = re.compile(r"מוחדש|מחודש|\brefurb(?:ished)?\b|\brenewed\b", re.I)
+
+
+# Listings the owner decided to show without the "used" label (2026-12-31).
+_OWNER_SAYS_NEW = frozenset({"tms:C7500T-P"})
+
+
+def offer_condition(title) -> str | None:
+    """"used" / "refurbished" when the shop's title says the part is not new.
+
+    "PULL" is the trade word for a processor pulled from a computer (TMS "Tray
+    Pull", 1PC "(PULL)"); a push-pull fan pair is new.
+    """
+    title = str(title or "")
+    if _USED_TITLE_RE.search(title):
+        return "used"
+    return "refurbished" if _REFURBISHED_TITLE_RE.search(title) else None
+
+
+def outranked_offer(offer: dict) -> bool:
+    """A price that never beats a plain one: whole-PC only, or not a new part
+    (audit 2026-12-31: a refurbished cooler set the price of the new one)."""
+    return is_conditional_offer(offer) or bool(offer.get("condition"))
+
+
 def choose_best_offer(offers: list[dict]) -> dict | None:
     priced = [o for o in offers if isinstance(o.get("price_ils"), (int, float))
               and not o.get("alias_of")]
     if not priced:
         return None
-    # A conditional price never outranks a plain one; it wins only when the
-    # product has nothing else (and then ships with its flag).
-    plain = [o for o in priced if not is_conditional_offer(o)]
+    # A conditional or used price never outranks a plain one; it wins only
+    # when the product has nothing else (and then ships with its flag).
+    plain = [o for o in priced if not outranked_offer(o)]
     if plain:
         priced = plain
 

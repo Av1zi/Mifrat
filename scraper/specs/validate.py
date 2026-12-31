@@ -23,7 +23,7 @@ import re
 
 from .ports import has_board_storage_interface
 from .values import m2_slot_count
-from . import schema
+from . import chip_rules, schema
 from .derive import expected_microarchitecture, zen_generation
 from .witness import GPU_MEMORY_TYPES
 from .schema import FieldSpec
@@ -32,7 +32,7 @@ from .schema import FieldSpec
 # Mirrors merge.TIER_NAMES. Every source label the merge can write must be here:
 # an unlisted label ranked 99, so until Oct 2026 a manufacturer-page socket lost
 # a cross-check to a title-parsed chipset.
-_TIER_ORDER = {"override": 0, "witness": 0.5, "reference": 1, "manufacturer": 1.5,
+_TIER_ORDER = {"override": 0, "part_number": 0.25, "witness": 0.5, "reference": 1, "manufacturer": 1.5,
                "catalog": 1.75, "vendor": 2, "extracted": 2.5, "title": 3, "weak": 4}
 # `derived:<rule>` values were inferred after the merge from other fields: they
 # lose to every sourced value.
@@ -331,6 +331,13 @@ def cross_check(category: str | None, specs: dict, sources: dict,
                 else:
                     drop("total_gb", f"{count}x{size}GB != {total}GB", "module_count")
 
+        speed, cas, volts = specs.get("speed_mhz"), specs.get("cas_latency"), specs.get("voltage_v")
+        if (specs.get("memory_type") == "DDR5" and not specs.get("registered") and speed and cas and volts
+                and speed >= 6000 and cas <= 40 and volts <= 1.2):
+            # The page printed the SPD default (1.1V). No kit runs an XMP / EXPO
+            # profile this tight on it, so the tested voltage is unknown.
+            drop("voltage_v", f"{volts}V is the default, not the DDR5-{speed} CL{cas} profile", "speed_mhz")
+
     if category == "storage":
         interface = str(specs.get("interface") or "")
         nvme_interface = bool(re.search(r"\bnvme\b|pcie", interface, re.I))
@@ -402,6 +409,7 @@ def cross_check(category: str | None, specs: dict, sources: dict,
             })
 
     if category == "gpu":
+        chip_rules.correct_gpu(specs, sources)
         tdp = specs.get("tdp_w")
         if isinstance(tdp, int) and tdp > 75 and not specs.get("external_power"):
             issues.append({

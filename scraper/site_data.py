@@ -503,6 +503,10 @@ def _trim_offer(offer: dict) -> dict:
         trimmed["bundle_only"] = True
     if offer.get("new_pc_deal"):
         trimmed["new_pc_deal"] = True
+    # "used" / "refurbished" (matching.offer_condition): ranked after every
+    # new offer and labelled, like a bundle price.
+    if offer.get("condition"):
+        trimmed["condition"] = offer["condition"]
     # Store-wide sale (owner 2026-11-12): the price is what everyone pays;
     # the chip carries the sticker and, when known, the crossed-out price.
     if offer.get("promo_kind") == "tms-sale":
@@ -592,10 +596,11 @@ def _site_offers(raw_offers: list[dict]) -> list[dict]:
 def eilat_min_price(offers: list[dict]) -> int | None:
     """Cheapest Eilat price over site offers, in-stock first (like min_price).
 
-    Bundle-only offers rank after plain ones, mirroring the regular minimum.
+    Bundle-only and used offers rank after plain ones, mirroring the regular minimum.
     """
     priced = [o for o in offers if o.get("eilat_price")]
-    plain = [o for o in priced if not o.get("eilat_bundle_only", o.get("bundle_only"))]
+    plain = [o for o in priced
+             if not o.get("eilat_bundle_only", o.get("bundle_only")) and not o.get("condition")]
     ranked = plain or priced
     in_stock = [o["eilat_price"] for o in ranked if o.get("eilat_in_stock")]
     every = [o["eilat_price"] for o in ranked]
@@ -608,9 +613,10 @@ def _trim_product(product: dict) -> dict:
     offers = _site_offers(product.get("offers", []))
     offers.sort(key=lambda o: (o["price"] is None, o["price"]))
 
-    # A bundle price sets min_price only when no plain offer is priced
+    # A bundle or used price sets min_price only when no plain offer is priced
     # (mirrors matching.choose_best_offer).
-    plain = [o for o in offers if not o.get("bundle_only") and o["price"] is not None]
+    plain = [o for o in offers if not o.get("bundle_only") and not o.get("condition")
+             and o["price"] is not None]
     ranked = plain or offers
     in_stock_prices = [o["price"] for o in ranked if o["in_stock"] and o["price"] is not None]
     any_prices = [o["price"] for o in ranked if o["price"] is not None]

@@ -1,5 +1,5 @@
 {
-  "_doc": "Curated GPU reference facts keyed by canonical chipset (canon_gpu_chipset spelling). Only facts that are INVARIANT for the chip name are listed: bus width, memory generation, reference board power and the chip designer's recommended PSU. Anything that differs between partner variants (VRAM capacity, OC power, cooler) is deliberately absent. Values come from the chip designer's published specification (NVIDIA / AMD / Intel product pages); where a chip name spans two memory configurations with different bus widths (RTX 3050, RTX 3060, GT 1030) the varying field is omitted. A derived cell only fills a null and is tagged derived:gpu.chipset_table. A row may carry '_requires': {field: [allowed values]} - it applies only when the product's own value for that field is known and listed (the chipset name 'Radeon RX 9070' also covers the 12GB/192-bit RX 9070 GRE). max_resolution is the display engine's digital maximum (7680x4320 on every HDMI 2.1 / DP 1.4a+ chip listed), a chip fact that board partners repeat; max_displays is deliberately absent: vendors print the card's output count (2-3 on a 9060 XT), not the chip's ceiling. tdp_w / recommended_psu_w are the chip designer's REFERENCE figures; partner cards often publish higher ones, and a sourced value always wins.",
+  "_doc": "Curated GPU reference facts keyed by canonical chipset (canon_gpu_chipset spelling). Only facts that are INVARIANT for the chip name are listed: bus width, memory generation, reference board power and the chip designer's recommended PSU. Anything that differs between partner variants (VRAM capacity, OC power, cooler) is deliberately absent. Values come from the chip designer's published specification (NVIDIA / AMD / Intel product pages); where a chip name spans two memory configurations with different bus widths (RTX 3050, RTX 3060, GT 1030) the varying field is omitted. A derived cell only fills a null and is tagged derived:gpu.chipset_table. A row may carry '_requires': {field: [allowed values]} - it applies only when the product's own value for that field is known and listed (the chipset name 'Radeon RX 9070' also covers the 12GB/192-bit RX 9070 GRE). max_resolution is the display engine's digital maximum (7680x4320 on every HDMI 2.1 / DP 1.4a+ chip listed), a chip fact that board partners repeat; max_displays is deliberately absent: vendors print the card's output count (2-3 on a 9060 XT), not the chip's ceiling. tdp_w / recommended_psu_w are the chip designer's REFERENCE figures; partner cards often publish higher ones, and a sourced value always wins. Underscore keys are never written to a product; specs/chip_rules.py checks the sheet against them. _boost_mhz: the designer's boost clock (a shop's \"core clock\" at or above it is the boost clock). _board_w: board power of a workstation card (a shop that prints it as the power supply to buy is wrong). _not_clock_mhz: figures from the same data sheet that shops print in the clock row (CUDA cores, AI TOPS). _allowed: the only values the chip was sold with. _by_memory_gb: extra facts for one memory size of a chip sold in several. interface '(uses x8)' means an x16 plug wired for 8 lanes.",
   "_source": "Chip designers' published product specifications (NVIDIA GeForce, AMD Radeon, Intel Arc product pages), checked against vendor-published values already in the catalog (scripts/fill_report.py --check-tables).",
   "rows": {
     "GeForce RTX 5090": {
@@ -11,7 +11,8 @@
       "tdp_w": 575,
       "recommended_psu_w": 1000,
       "interface": "PCIe 5.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2407
     },
     "GeForce RTX 5080": {
       "directx": "12 Ultimate",
@@ -22,7 +23,8 @@
       "tdp_w": 360,
       "recommended_psu_w": 850,
       "interface": "PCIe 5.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2617
     },
     "GeForce RTX 5070 Ti": {
       "directx": "12 Ultimate",
@@ -33,7 +35,8 @@
       "tdp_w": 300,
       "recommended_psu_w": 750,
       "interface": "PCIe 5.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2452
     },
     "GeForce RTX 5070": {
       "directx": "12 Ultimate",
@@ -44,7 +47,8 @@
       "tdp_w": 250,
       "recommended_psu_w": 650,
       "interface": "PCIe 5.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2512
     },
     "GeForce RTX 5060 Ti": {
       "directx": "12 Ultimate",
@@ -54,7 +58,9 @@
       "memory_speed_gbps": 28,
       "tdp_w": 180,
       "recommended_psu_w": 600,
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2572,
+      "interface": "PCIe 5.0 x16 (uses x8)"
     },
     "GeForce RTX 5060": {
       "directx": "12 Ultimate",
@@ -64,7 +70,9 @@
       "memory_speed_gbps": 28,
       "tdp_w": 145,
       "recommended_psu_w": 550,
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2497,
+      "interface": "PCIe 5.0 x16 (uses x8)"
     },
     "GeForce RTX 5050": {
       "directx": "12 Ultimate",
@@ -72,7 +80,9 @@
       "memory_bus_bit": 128,
       "memory_speed_gbps": 20,
       "recommended_psu_w": 550,
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2572,
+      "interface": "PCIe 5.0 x16 (uses x8)"
     },
     "GeForce RTX 4090": {
       "directx": "12 Ultimate",
@@ -83,7 +93,8 @@
       "tdp_w": 450,
       "recommended_psu_w": 850,
       "interface": "PCIe 4.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2520
     },
     "GeForce RTX 3070 Ti": {
       "directx": "12 Ultimate",
@@ -94,7 +105,8 @@
       "tdp_w": 290,
       "recommended_psu_w": 750,
       "interface": "PCIe 4.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 1770
     },
     "GeForce RTX 3060": {
       "directx": "12 Ultimate",
@@ -104,13 +116,41 @@
       "tdp_w": 170,
       "recommended_psu_w": 550,
       "interface": "PCIe 4.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_by_memory_gb": {
+        "8": {
+          "memory_bus_bit": 128,
+          "_boost_mhz": 1777
+        },
+        "12": {
+          "memory_bus_bit": 192,
+          "_boost_mhz": 1777
+        }
+      }
     },
     "GeForce RTX 3050": {
       "directx": "12 Ultimate",
       "opengl": "4.6",
       "memory_type": "GDDR6",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "memory_speed_gbps": 14,
+      "interface": "PCIe 4.0 x16 (uses x8)",
+      "_not_clock_mhz": [
+        2304,
+        2560
+      ],
+      "_by_memory_gb": {
+        "6": {
+          "memory_bus_bit": 96,
+          "tdp_w": 70,
+          "recommended_psu_w": 300,
+          "_boost_mhz": 1470
+        },
+        "8": {
+          "memory_bus_bit": 128,
+          "_boost_mhz": 1777
+        }
+      }
     },
     "GeForce GTX 1660 Ti": {
       "directx": "12",
@@ -131,7 +171,13 @@
     },
     "GeForce GT 1030": {
       "directx": "12",
-      "interface": "PCIe 3.0 x4"
+      "interface": "PCIe 3.0 x16 (uses x4)",
+      "_allowed": {
+        "memory_type": [
+          "GDDR5",
+          "DDR4"
+        ]
+      }
     },
     "Radeon RX 9070 XT": {
       "directx": "12 Ultimate",
@@ -142,7 +188,8 @@
       "tdp_w": 304,
       "recommended_psu_w": 750,
       "interface": "PCIe 5.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2970
     },
     "Radeon RX 9070": {
       "directx": "12 Ultimate",
@@ -158,7 +205,8 @@
           16
         ]
       },
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2520
     },
     "Radeon RX 9060 XT": {
       "directx": "12 Ultimate",
@@ -168,7 +216,8 @@
       "memory_speed_gbps": 20,
       "recommended_psu_w": 450,
       "interface": "PCIe 5.0 x16",
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 3130
     },
     "Radeon RX 9060": {
       "directx": "12 Ultimate",
@@ -186,7 +235,9 @@
       "memory_speed_gbps": 18,
       "tdp_w": 165,
       "recommended_psu_w": 550,
-      "max_resolution": "7680x4320"
+      "max_resolution": "7680x4320",
+      "_boost_mhz": 2655,
+      "interface": "PCIe 4.0 x16 (uses x8)"
     },
     "Radeon RX 580": {
       "directx": "12",
@@ -206,6 +257,75 @@
       "tdp_w": 190,
       "recommended_psu_w": 600,
       "max_resolution": "7680x4320"
+    },
+    "GeForce GT 710": {
+      "_allowed": {
+        "memory_type": [
+          "DDR3",
+          "GDDR3",
+          "GDDR5"
+        ]
+      }
+    },
+    "GeForce GT 730": {
+      "_allowed": {
+        "memory_type": [
+          "DDR3",
+          "GDDR3",
+          "GDDR5"
+        ]
+      }
+    },
+    "RTX Pro 2000": {
+      "_board_w": 70,
+      "_not_clock_mhz": [
+        545
+      ]
+    },
+    "RTX Pro 4000": {
+      "_board_w": 145,
+      "_not_clock_mhz": [
+        1178
+      ]
+    },
+    "RTX Pro 4500": {
+      "_board_w": 200
+    },
+    "RTX Pro 5000": {
+      "_board_w": 300,
+      "_not_clock_mhz": [
+        2064
+      ]
+    },
+    "RTX Pro 6000": {
+      "_board_w": 600,
+      "_not_clock_mhz": [
+        3511
+      ]
+    },
+    "RTX Pro 5880": {
+      "_board_w": 285
+    },
+    "RTX 2000 ADA": {
+      "_board_w": 70,
+      "_not_clock_mhz": [
+        2816
+      ]
+    },
+    "RTX 5000 ADA": {
+      "_board_w": 250
+    },
+    "RTX 6000 ADA": {
+      "_board_w": 300
+    },
+    "RTX A4500": {
+      "_board_w": 200
+    },
+    "RTX A6000": {
+      "_board_w": 300
+    },
+    "Quadro GP 100": {
+      "_board_w": 235
     }
   }
 }
