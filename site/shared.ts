@@ -70,3 +70,58 @@ export async function readBodyCapped(request: Request, maxBytes: number): Promis
   }
   return new TextDecoder().decode(bytes);
 }
+
+interface EdgeCache {
+  match(request: Request): Promise<Response | undefined>;
+  put(request: Request, response: Response): Promise<void>;
+}
+
+const localTallies = new Map<string, { n: number; until: number }>();
+
+/**
+ * How often `name` happened in the current window. Kept in this isolate and in
+ * Cloudflare's edge cache, which every isolate in a data centre shares, so it
+ * costs no D1 write. Approximate: simultaneous requests can miss each other.
+ * The name is hashed, and the entry expires with its window.
+ */
+export async function edgeTally(
+  name: string,
+  windowMs: number,
+  now: number
+): Promise<{ count: () => number; add: () => Promise<void> }> {
+  const window = Math.floor(now / windowMs);
+  const until = (window + 1) * windowMs;
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${name}|${windowMs}|${window}`));
+  const key = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const cache = (globalThis as { caches?: { default?: EdgeCache } }).caches?.default;
+  const entry = new Request(`https://tally.invalid/${key}`);
+  let shared = 0;
+  try {
+    shared = Number(await (await cache?.match(entry))?.text()) || 0;
+  } catch {
+    // Cache unavailable: this isolate's own count still applies.
+  }
+  // Read at call time, so parallel requests in one isolate see each other.
+  const count = (): number => Math.max(shared, localTallies.get(key)?.n ?? 0);
+  return {
+    count,
+    async add() {
+      const next = count() + 1;
+      localTallies.set(key, { n: next, until });
+      if (localTallies.size > 5000) {
+        for (const [k, v] of localTallies) if (v.until <= now) localTallies.delete(k);
+      }
+      const maxAge = Math.max(1, Math.ceil((until - now) / 1000));
+      try {
+        await cache?.put(entry, new Response(String(next), { headers: { "cache-control": `max-age=${maxAge}` } }));
+      } catch {
+        // Same: the isolate's count stands.
+      }
+    },
+  };
+}
+
+/** The workers.dev address has no edge cache, so limits there are weaker. */
+export function isWorkersDev(url: URL): boolean {
+  return url.hostname.endsWith(".workers.dev");
+}

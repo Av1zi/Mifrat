@@ -49,7 +49,7 @@
 /* Link and its copy button are one control. */
 .build-share__link {
   display: flex;
-  flex: 0 1 32rem;
+  flex: 1 1 32rem;
   align-items: center;
   gap: var(--sp-2);
   min-width: 0;
@@ -77,6 +77,11 @@
   font-weight: var(--fw-semibold);
   text-align: left;
   text-overflow: ellipsis;
+}
+
+/* Hebrew "Loading": the word stays put while the dots grow. */
+.build-share__link input[dir="rtl"] {
+  text-align: right;
 }
 
 .build-share__link input:focus {

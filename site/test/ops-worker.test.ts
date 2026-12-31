@@ -884,38 +884,56 @@ describe("admin password", () => {
     expect(refused.status).toBe(404);
   });
 
-  it("rate-limits a whole IPv6 /64, not just one address (2026-12-10 audit)", () => {
+  it("rate-limits a whole IPv6 /64, not just one address (2026-12-10 audit)", async () => {
     const t = withPassword();
-    const wrong = (ip: string) =>
-      adminAuth(req("/api/admin/runs", basic("nope"), ip), t.env)?.status;
+    const wrong = async (ip: string) =>
+      (await adminAuth(req("/api/admin/runs", basic("nope"), ip), t.env))?.status;
     for (let i = 1; i <= 10; i++) {
-      expect(wrong(`2001:db8:abcd:12::${i}`)).toBe(401);
+      expect(await wrong(`2001:db8:abcd:12::${i}`)).toBe(401);
     }
     // One more host inside the same /64 is locked out; a neighbouring /64 is not.
-    expect(wrong("2001:db8:abcd:12::99")).toBe(429);
-    expect(wrong("2001:db8:abcd:13::1")).toBe(401);
+    expect(await wrong("2001:db8:abcd:12::99")).toBe(429);
+    expect(await wrong("2001:db8:abcd:13::1")).toBe(401);
   });
 
-  it("a flood of headerless requests cannot wipe the failure counters", () => {
+  it("a flood of headerless requests cannot wipe the failure counters", async () => {
     const t = withPassword();
     const target = "203.0.113.200";
-    const wrong = () => adminAuth(req("/api/admin/runs", basic("nope"), target), t.env)?.status;
-    for (let i = 0; i < 9; i++) expect(wrong()).toBe(401);
+    const wrong = async () =>
+      (await adminAuth(req("/api/admin/runs", basic("nope"), target), t.env))?.status;
+    for (let i = 0; i < 9; i++) expect(await wrong()).toBe(401);
     for (let i = 0; i < 5002; i++) {
       const ip = `198.18.${(i >> 8) & 255}.${i & 255}`;
-      expect(adminAuth(req("/api/admin/runs", undefined, ip), t.env)?.status).toBe(401);
+      expect((await adminAuth(req("/api/admin/runs", undefined, ip), t.env))?.status).toBe(401);
     }
-    expect(wrong()).toBe(401); // 10th failure, still counted
-    expect(wrong()).toBe(429); // locked now
+    expect(await wrong()).toBe(401); // 10th failure, still counted
+    expect(await wrong()).toBe(429); // locked now
   });
 
-  it("accepts a non-ASCII password sent as UTF-8 Basic credentials", () => {
+  it("accepts a non-ASCII password sent as UTF-8 Basic credentials", async () => {
     const t = withPassword();
     t.env.ADMIN_PASSWORD = "pässwörd";
     const utf8Basic = `Basic ${btoa(
       String.fromCharCode(...new TextEncoder().encode("admin:pässwörd"))
     )}`;
-    expect(adminAuth(req("/api/admin/runs", utf8Basic), t.env)).toBeNull();
+    expect(await adminAuth(req("/api/admin/runs", utf8Basic), t.env)).toBeNull();
+  });
+
+  it("counts parallel wrong passwords, and sends workers.dev to the main address", async () => {
+    const t = withPassword();
+    const codes = await Promise.all(
+      Array.from({ length: 30 }, async () => {
+        const res = await adminAuth(req("/admin/", basic("nope"), "203.0.113.78"), t.env);
+        return res?.status;
+      })
+    );
+    expect(codes.filter((c) => c === 401)).toHaveLength(10);
+    const other = new Request("https://mifrat.avizi.workers.dev/admin/", {
+      headers: { authorization: basic("correct horse battery") },
+    });
+    const moved = await adminAuth(other, t.env);
+    expect(moved?.status).toBe(302);
+    expect(moved?.headers.get("location")).toBe("https://mifrat.me/admin/");
   });
 
   it("Rebuild report dispatches ops-report.yml once per 5 minutes", async () => {

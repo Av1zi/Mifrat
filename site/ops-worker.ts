@@ -20,7 +20,7 @@
  */
 
 import { activityStats, liveNow, pruneActivity } from "./activity-worker";
-import { rateLimitKey, readBodyCapped } from "./shared";
+import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
 import { visitorStats } from "./stats-worker";
 import { dailyReport, type PushMessage } from "./src/ops/report";
 import { evaluate, israelParts, runFinding, type Finding, type LiveFacts, type NanoRun, type PipelineRun } from "./src/ops/rules";
@@ -463,43 +463,20 @@ const MAX_FAILS_PER_10_MIN = 10;
 const FAIL_WINDOW_MS = 600_000;
 // Keyed by rateLimitKey (IPv6 by /64) like the lists limiter: keying on the
 // raw address let one host rotate through 2^64 sources in a /64 and never
-// trip the limit. Counters are per-isolate module state (same accepted
-// limitation as the lists limiter's in-memory fallback).
-const failures = new Map<string, number[]>();
-
-function recentFailures(key: string, now: number): number[] {
-  const recent = (failures.get(key) ?? []).filter((t) => t > now - FAIL_WINDOW_MS);
-  // Checking must not INSERT an entry: headerless hits are free for anyone
-  // to make, and entries for them let a flood push the map past its bound.
-  if (recent.length > 0) failures.set(key, recent);
-  else failures.delete(key);
-  return recent;
-}
-
-function recordFailure(key: string, now: number): void {
-  const recent = recentFailures(key, now);
-  recent.push(now);
-  failures.set(key, recent);
-  if (failures.size > 5000) {
-    // Bound memory by pruning expired entries (worker.ts pattern). Never
-    // clear() wholesale: that would forgive every attacker's counters,
-    // including the one that triggered the bound.
-    for (const k of failures.keys()) {
-      if ((failures.get(k) ?? []).every((t) => t <= now - FAIL_WINDOW_MS)) failures.delete(k);
-    }
-  }
-}
-
-function tooManyFailures(key: string, now: number): boolean {
-  return recentFailures(key, now).length >= MAX_FAILS_PER_10_MIN;
-}
+// trip the limit. Counted per data centre (edgeTally in shared.ts).
 
 /** null = authorized; otherwise the refusal to send. */
-export function adminAuth(request: Request, env: OpsEnv, now = Date.now()): Response | null {
+export async function adminAuth(request: Request, env: OpsEnv, now = Date.now()): Promise<Response | null> {
+  // Wrong passwords cannot be counted across isolates on workers.dev.
+  const url = new URL(request.url);
+  if (isWorkersDev(url)) {
+    return new Response(null, { status: 302, headers: { location: `${origin(env)}/admin/`, "cache-control": "no-store" } });
+  }
   const password = env.ADMIN_PASSWORD || "";
   const ip = rateLimitKey(request.headers.get("cf-connecting-ip") ?? "unknown");
   if (!password) return new Response("Admin is locked: set the ADMIN_PASSWORD Worker secret.", { status: 403, headers: { "cache-control": "no-store" } });
-  if (tooManyFailures(ip, now)) return new Response("Too many attempts, try again in 10 minutes.", { status: 429, headers: { "cache-control": "no-store", "retry-after": "600" } });
+  const failures = await edgeTally(`admin:${ip}`, FAIL_WINDOW_MS, now);
+  if (failures.count() >= MAX_FAILS_PER_10_MIN) return new Response("Too many attempts, try again in 10 minutes.", { status: 429, headers: { "cache-control": "no-store", "retry-after": "600" } });
   const header = request.headers.get("authorization") || "";
   let given = "";
   if (header.startsWith("Basic ")) {
@@ -515,7 +492,7 @@ export function adminAuth(request: Request, env: OpsEnv, now = Date.now()): Resp
     }
   }
   if (sameToken(given, password)) return null;
-  if (header) recordFailure(ip, now);
+  if (header) await failures.add();
   return new Response("Password required.", {
     status: 401,
     headers: { "www-authenticate": REALM, "cache-control": "no-store" },
@@ -525,7 +502,7 @@ export function adminAuth(request: Request, env: OpsEnv, now = Date.now()): Resp
 /** GET /admin/* (the console page + its data): password, then the static asset. */
 export async function handleAdminPage(request: Request, url: URL, env: OpsEnv): Promise<Response> {
   if (request.method !== "GET" && request.method !== "HEAD") return json({ error: "method not allowed" }, 405);
-  const refused = adminAuth(request, env);
+  const refused = await adminAuth(request, env);
   if (refused) return refused;
   // Never hand memory/other files out: only the page, its three data files.
   const path = url.pathname;
@@ -599,12 +576,12 @@ async function handleRebuild(request: Request, env: OpsEnv, fetcher: typeof fetc
 export async function handleAdmin(path: string, request: Request, env: OpsEnv, fetcher: typeof fetch = fetch): Promise<Response> {
   if (path === "/api/admin/rebuild") {
     if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
-    const refused = adminAuth(request, env);
+    const refused = await adminAuth(request, env);
     if (refused) return refused;
     return handleRebuild(request, env, fetcher);
   }
   if (request.method !== "GET") return json({ error: "method not allowed" }, 405);
-  const refused = adminAuth(request, env);
+  const refused = await adminAuth(request, env);
   if (refused) return refused;
   if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
   if (path === "/api/admin/runs") {

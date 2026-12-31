@@ -6,7 +6,7 @@
 #
 #   bash nano/save_fixtures.sh && git add scraper/fixtures && git commit -m "fixtures: Nano pages" && git push
 set -u
-UA="MifratSpecBot/1.0 (+https://github.com/Av1zi/Mifrat; ziv.avivi.28.11@gmail.com)"
+UA="MifratSpecBot/1.0 (+https://github.com/Av1zi/Mifrat)"
 OUT="$(cd "$(dirname "$0")/.." && pwd)/scraper/fixtures"
 mkdir -p "$OUT/ldlc"
 

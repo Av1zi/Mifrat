@@ -26,7 +26,7 @@ import { countActivity, parseActivity } from "./activity-worker";
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
-import { rateLimitKey, readBodyCapped } from "./shared";
+import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
   canonicalizeListBuild,
@@ -103,6 +103,9 @@ const MAX_ROWS = 300000;
 const MAX_NEW_ROWS_PER_DAY = 10000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const MAX_POSTS_PER_IP_PER_MIN = 20;
+// Per address and UTC day, so one address cannot spend the site-wide caps above
+// or D1's daily writes. Generous, because phones often share an address.
+const MAX_PER_IP_PER_DAY = { lists: 500, visit: 500, activity: 600 };
 const ipHits = new Map<string, number[]>();
 
 // Insert-only rowid table: MAX(rowid) is the row count, and the row
@@ -169,6 +172,13 @@ async function isOverRateLimit(key: string, env: Env): Promise<boolean> {
   }
 }
 
+async function isOverDailyLimit(kind: keyof typeof MAX_PER_IP_PER_DAY, request: Request): Promise<boolean> {
+  const tally = await edgeTally(`${kind}:${rateLimitKey(clientIp(request))}`, DAY_MS, Date.now());
+  if (tally.count() >= MAX_PER_IP_PER_DAY[kind]) return true;
+  await tally.add();
+  return false;
+}
+
 function isJsonContentType(value: string | null): boolean {
   return value !== null && value.split(";")[0].trim().toLowerCase() === "application/json";
 }
@@ -193,6 +203,17 @@ function json(data: unknown, status = 200, cacheImmutable = false): Response {
     headers["cache-control"] = "public, max-age=31536000, immutable";
   }
   return new Response(JSON.stringify(data), { status, headers });
+}
+
+/** 429 with how long to wait: the builder retries a short wait by itself. */
+function tooMany(retryAfterSeconds: number): Response {
+  const res = json({ error: "try again later" }, 429);
+  res.headers.set("retry-after", String(retryAfterSeconds));
+  return res;
+}
+
+function secondsToUtcMidnight(): number {
+  return Math.ceil((DAY_MS - (Date.now() % DAY_MS)) / 1000);
 }
 
 /** The visitor gets a generic 500; the reason goes to the Workers logs. */
@@ -248,6 +269,8 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
   if (isCrossSite(request, url)) {
     return json({ error: "cross-site request" }, 403);
   }
+  // The daily limit needs the edge cache; the app falls back to a long link.
+  if (isWorkersDev(url)) return json({ error: "short links are made on mifrat.me" }, 403);
   const declaredLength = Number(request.headers.get("content-length") ?? "0");
   if (declaredLength > MAX_BODY_BYTES) {
     return json({ error: "bad body size" }, 413);
@@ -255,7 +278,7 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
 
   if (await isOverRateLimit(rateLimitKey(clientIp(request)), env)) {
     recordAbuse();
-    return json({ error: "try again later" }, 429);
+    return tooMany(60);
   }
 
   let text: string | null;
@@ -277,6 +300,11 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
 
   const validated = validateListBuild(parsed, VALID_SLOTS);
   if (!validated.ok) return json({ error: validated.error }, 400);
+
+  if (await isOverDailyLimit("lists", request)) {
+    recordAbuse();
+    return tooMany(secondsToUtcMidnight());
+  }
 
   const canonical = canonicalizeListBuild(validated.build, SLOT_ORDER);
   const canonicalJson = JSON.stringify(canonical);
@@ -302,14 +330,14 @@ async function handleCreate(request: Request, url: URL, env: Env): Promise<Respo
       .bind(MAX_NEW_ROWS_PER_DAY - 1)
       .first<{ n: number | null; boundary: string | null }>();
     if (growth && typeof growth.n === "number" && growth.n >= MAX_ROWS) {
-      return json({ error: "try again later" }, 429);
+      return tooMany(3600);
     }
     if (
       growth &&
       typeof growth.boundary === "string" &&
       Date.parse(growth.boundary) > Date.now() - DAY_MS
     ) {
-      return json({ error: "try again later" }, 429);
+      return tooMany(3600);
     }
   } catch (err) {
     return storageError("lists growth", err);
@@ -406,7 +434,7 @@ async function handleCount<T>(
   // would count the same browser twice.
   if (url.origin !== DEFAULT_ORIGIN) return new Response(null, { status: 204, headers: SECURITY_HEADERS });
   if (await isOverRateLimit(`${kind}:${rateLimitKey(clientIp(request))}`, env)) {
-    return json({ error: "try again later" }, 429);
+    return tooMany(60);
   }
   let value: T | null;
   try {
@@ -416,6 +444,7 @@ async function handleCount<T>(
     value = null;
   }
   if (!value) return json({ error: `bad ${kind}` }, 400);
+  if (await isOverDailyLimit(kind, request)) return tooMany(secondsToUtcMidnight());
   try {
     await count(env.LISTS_DB as unknown as StatsDb, value, new Date());
   } catch (err) {

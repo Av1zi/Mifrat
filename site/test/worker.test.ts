@@ -419,6 +419,7 @@ describe("POST /api/lists: rate limiting", () => {
     });
     const res = await send(postBuild(newBuild(), { "cf-connecting-ip": "2001:db8:5:6::7" }));
     expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("60");
     expect(keys).toEqual(["2001:db8:5:6::/64"]);
     expect(db.sql).toEqual([]);
   });
@@ -435,6 +436,46 @@ describe("POST /api/lists: rate limiting", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("stops one address after 500 links a day, and lets it back the next day", async () => {
+    vi.useFakeTimers({ now: Date.parse("2027-01-02T00:00:00Z") });
+    try {
+      const { db, send } = setup();
+      const ip = freshIp();
+      let refused = 0;
+      for (let i = 0; i < 520; i++) {
+        vi.advanceTimersByTime(3_100);
+        const res = await send(postBuild(newBuild(), { "cf-connecting-ip": ip }));
+        if (res.status === 429) refused++;
+      }
+      expect(db.rows).toHaveLength(500);
+      expect(refused).toBe(20);
+      await created(await send(postBuild(newBuild())));
+      vi.setSystemTime(Date.parse("2027-01-03T00:00:01Z"));
+      await created(await send(postBuild(newBuild(), { "cf-connecting-ip": ip })));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("shares the daily count between isolates through the edge cache", async () => {
+    const store = new Map<string, Response>();
+    vi.stubGlobal("caches", {
+      default: {
+        match: async (r: Request) => store.get(r.url)?.clone(),
+        put: async (r: Request, res: Response) => void store.set(r.url, res),
+      },
+    });
+    const { send } = setup();
+    const ip = freshIp();
+    await created(await send(postBuild(newBuild(), { "cf-connecting-ip": ip })));
+    expect(store.size).toBe(1);
+    const [key] = [...store.keys()];
+    expect(key).not.toContain(ip);
+    store.set(key!, new Response("500"));
+    expect((await send(postBuild(newBuild(), { "cf-connecting-ip": ip }))).status).toBe(429);
+    vi.unstubAllGlobals();
   });
 
   it("falls back to the in-memory limiter when the binding throws", async () => {
@@ -487,7 +528,8 @@ describe("GET /api/lists/:id", () => {
     const first = await send(get(`/api/lists/${id}?x=1`));
     expect(first.status).toBe(200);
     await Promise.all(pending);
-    expect([...store.keys()]).toEqual([`${ORIGIN}/api/lists/${encodeURIComponent(id)}`]);
+    const reads = [...store.keys()].filter((k) => !k.startsWith("https://tally.invalid/"));
+    expect(reads).toEqual([`${ORIGIN}/api/lists/${encodeURIComponent(id)}`]);
 
     const before = db.sql.length;
     const second = await send(get(`/api/lists/${id}`));
