@@ -144,7 +144,8 @@ function mainFirst(parts: PreviewPart[]): [KnownPart[], KnownPart[]] {
 
 // ---- the picture ---------------------------------------------------------------
 
-const digits = (amount: number): string => amount.toLocaleString("en-US");
+/** 14517 -> "14,517". toLocaleString() starts Intl, which alone can take over 10 ms of CPU. */
+const digits = (amount: number): string => String(amount).replace(/\B(?=(\d{3})+$)/g, ",");
 
 /** null when no part of the build is in the catalog any more. */
 export async function previewImage(parts: PreviewPart[], assets: Assets, origin: string): Promise<Uint8Array | null> {
