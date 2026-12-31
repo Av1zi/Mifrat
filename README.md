@@ -32,10 +32,12 @@ doesn't sell anything: when you find a part you like, it sends you to the store.
 Every part has one page with each store's price, stock and price history.
 If a store publishes a VAT-free Eilat price, you see that too.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/product-dark.webp">
   <img src="docs/images/product-light.webp" alt="A graphics card's page, with regular and Eilat prices from Ivory, TMS and 1PC" width="900">
 </picture>
+</p>
 
 ## Plan a whole PC
 
@@ -43,10 +45,12 @@ Pick your parts, and Mifrat finds the cheapest store for each one, adds up the
 total, estimates the power draw and warns you about parts that don't fit
 together. Then share the whole list with a short link.
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/build-dark.webp">
   <img src="docs/images/build-light.webp" alt="A full PC build with a price and store for every part, a compatibility check and the total" width="900">
 </picture>
+</p>
 
 You can also compare parts side by side, browse recent price drops and save
 parts for later.
