@@ -122,7 +122,7 @@ export function checksMarkup(ctx: BuilderCtx, summary: Summary): Html {
       ? html`<ul class="chk-list">${rows}</ul>`
       : incomplete ? "" : html`<p class="build-card__empty">${t(lang, "compatChecksEmpty")}</p>`}
     ${incomplete ? html`<p class="fineprint">${t(lang, "compatIncomplete")}</p>` : ""}
-    ${summary.watts > 0 ? html`<p class="fineprint">${t(lang, "wattageNote")}</p>` : ""}
+    ${summary.watts > 0 ? html`<p class="fineprint"><b>${t(lang, "wattageNoteTitle")}</b> ${t(lang, "wattageNote")}</p>` : ""}
     <p class="fineprint"><b>${t(lang, "compatNoteTitle")}</b> ${t(lang, "compatNoteBody")}</p>
   </section>`;
 }

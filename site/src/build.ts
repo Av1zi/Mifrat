@@ -1,5 +1,5 @@
 import { boardSize, listedBoardSizes, supportedBoardSizes } from "./formFactors";
-import { gpuPower, intelCore, partPower } from "./power";
+import { cpuPower, gpuPower, intelCore, partPower } from "./power";
 import type { Product } from "./types";
 
 export interface BuildSlot {
@@ -534,6 +534,7 @@ export type CompatCode =
   | "driveBays"
   | "rearConnectors"
   | "coolerPower"
+  | "runsHot"
   | "noCooler"
   | "noDisplay"
   | "gpuPlugs"
@@ -738,6 +739,14 @@ function storageFindings(drives: Product[], board?: Product, case_?: Product): C
   return out;
 }
 
+/** Full-load watts of an Intel 12th to 14th gen chip that needs a strong cooler: K models and the big i7 and i9. */
+function hotCpuWatts(cpu: Product): number | null {
+  const core = intelCore(cpu);
+  const watts = cpuPower(cpu);
+  if (!core || watts === null || core.gen < 12 || core.gen > 14) return null;
+  return core.suffix.startsWith("K") || watts >= 180 ? watts : null;
+}
+
 /** Plugs a card needs. An 8-pin plug carries 150 W and the slot 75 W, whatever the sheet says. */
 function gpuPlugs(gpu: Product): { sixteen: boolean; eight: number } {
   const value = gpu.specs?.external_power;
@@ -881,6 +890,9 @@ export function checkCompatibility(
       add("warn", "radiator", { size: numSpec(cooler, ["radiator_size_mm"]) });
     }
   }
+
+  const hot = cpu ? hotCpuWatts(cpu) : null;
+  if (hot !== null) add("note", "runsHot", { watts: hot });
 
   if (cpu && cooler) {
     const cpuSockets = cpuSocketsForProduct(cpu);

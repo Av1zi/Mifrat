@@ -53,7 +53,7 @@ describe("socket compatibility", () => {
 
   it("infers the CPU socket from the name when specs are empty", () => {
     const ryzen = product("c", "AMD Ryzen 5 5600X Tray");
-    const core = product("c2", "Intel Core i5-13600K");
+    const core = product("c2", "Intel Core i5-13400");
     expect(codes({ cpu: ryzen, motherboard: am5Board })).toContain("socket");
     expect(codes({ cpu: core, motherboard: lgaBoard })).toEqual([]);
   });
