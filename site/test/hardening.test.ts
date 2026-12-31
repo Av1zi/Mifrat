@@ -83,6 +83,8 @@ function install(
   setGlobal("window", {
     setTimeout: (fn: () => void, ms?: number) => globalThis.setTimeout(fn, ms),
     clearTimeout: (id?: number) => globalThis.clearTimeout(id),
+    setInterval: (fn: () => void, ms?: number) => globalThis.setInterval(fn, ms),
+    clearInterval: (id?: number) => globalThis.clearInterval(id),
     addEventListener() {},
     removeEventListener() {},
     dispatchEvent: () => true,
@@ -601,6 +603,43 @@ describe("B-6: every build gets a short link, stored once and only after it sett
     bindShare(ctx.ctx);
     await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS);
     expect(ctx.field().value).toContain("#/build?");
+  });
+
+  it("shows Loading at the limit, copies the long link meanwhile, then gets the short one", async () => {
+    install();
+    let posts = 0;
+    let limited = true;
+    setGlobal("matchMedia", () => ({ matches: false }));
+    setGlobal("fetch", async () => {
+      posts++;
+      return limited
+        ? { ok: false, status: 429, headers: new Headers({ "retry-after": "60" }) }
+        : { ok: true, status: 201, json: async () => ({ id: "aB3xQ9" }) };
+    });
+    const writeText = vi.fn(async (_text: string) => {});
+    setGlobal("navigator", { clipboard: { writeText } });
+    vi.useFakeTimers();
+    const { bindShare, LINK_SETTLE_MS } = await load();
+    const ctx = shareCtx({ cpu: ["cpu:a"] });
+    const field = ctx.field() as { value?: string; placeholder?: string };
+    bindShare(ctx.ctx);
+    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS);
+    const seen: (string | undefined)[] = [];
+    for (let i = 0; i < 6; i++) {
+      seen.push(field.placeholder);
+      await vi.advanceTimersByTimeAsync(400);
+    }
+    const word = seen[0]!;
+    expect(seen).toEqual([word, `${word}.`, `${word}..`, `${word}...`, `${word}....`, word]);
+    ctx.copy();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(writeText.mock.calls[0][0]).toContain("#/build?");
+    expect(field.value ?? "").toBe("");
+    expect(posts).toBe(1);
+    limited = false;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(posts).toBe(2);
+    expect(field.value).toContain("/list/aB3xQ9");
   });
 
   it("an empty build never POSTs", async () => {

@@ -1,7 +1,7 @@
 import { BUILD_SLOTS } from "../../build";
 import { t } from "../../i18n";
 import { icon } from "../../icons";
-import { canonicalizeListBuild, createListLink, listUrl } from "../../lists";
+import { canonicalizeListBuild, createListLink, LinkLimitError, listUrl } from "../../lists";
 import { findSavedBuild, saveBuild } from "../../savedBuilds";
 import { appUrl, buildHash, buildItemCount, type BuildMap } from "../../state";
 import { button } from "../../ui/button";
@@ -48,6 +48,13 @@ function shortLinkFor(key: string, build: BuildMap): Promise<string> {
  * so picking part after part does not store every step in between.
  */
 export const LINK_SETTLE_MS = 2500;
+
+/** A longer wait than this (a daily limit) shows the full link instead of an animation. */
+const MAX_WAIT_MS = 2 * 60_000;
+const MAX_RETRIES = 5;
+const DOTS_MS = 400;
+/** While the server asks for a pause, no build on this page sends another request. */
+let limitedUntil = 0;
 
 function fullLink(build: BuildMap): string {
   return `${appUrl()}${buildHash(build)}`;
@@ -168,22 +175,74 @@ export function bindShare(ctx: BuilderCtx): void {
   }
   const input = root.querySelector<HTMLInputElement>('[data-role="share-link"]');
   const key = shareKey(ctx.build);
+  const current = (): boolean => !!input?.isConnected && shareKey(ctx.build) === key;
+  const note = (text: string): void => {
+    const el = root.querySelector('[data-role="share-note"]');
+    if (el) el.textContent = text;
+  };
+  let dots = 0;
+  let retries = 0;
+  const stopWaiting = (): void => {
+    if (!dots || !input) return;
+    window.clearInterval(dots);
+    dots = 0;
+    input.dir = "ltr";
+    input.placeholder = t(lang, "shareLinkPending");
+    if (input.parentElement) input.parentElement.title = "";
+  };
+  /** "Loading", "Loading." ... "Loading....", until the server takes requests again. */
+  const wait = (): void => {
+    if (dots || !input || !current()) return;
+    const label = t(lang, "shareLinkLoading");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let step = 0;
+    const draw = (): void => {
+      if (!current()) return stopWaiting();
+      input.placeholder = label + ".".repeat(still ? 3 : step++ % 5);
+    };
+    input.dir = lang === "he" ? "rtl" : "ltr";
+    if (input.parentElement) input.parentElement.title = t(lang, "shareLinkWaiting");
+    note(t(lang, "shareLinkWaiting"));
+    draw();
+    dots = window.setInterval(draw, DOTS_MS);
+    const retry = (): void => {
+      if (!current()) return;
+      const left = limitedUntil - Date.now();
+      if (left > 0) return void window.setTimeout(retry, left);
+      retries++;
+      void link();
+    };
+    retry();
+  };
   /** The short link, or the full one when the server cannot make it. Never rejects. */
   const link = (): Promise<string> => {
     const build = canonicalizeListBuild(ctx.build, SLOT_ORDER);
     const full = fullLink(ctx.build);
     const show = (url: string, failed: boolean): string => {
-      if (!input?.isConnected || shareKey(ctx.build) !== key) return url;
+      if (!input || !current()) return url;
+      stopWaiting();
       input.value = url;
-      const note = root.querySelector('[data-role="share-note"]');
-      if (note) note.textContent = t(lang, failed ? "shortLinkFailed" : "shortLinkNotice");
+      note(t(lang, failed ? "shortLinkFailed" : "shortLinkNotice"));
       return url;
     };
-    return shortLinkFor(key, build).then((url) => show(url, false), () => show(full, true));
+    if (!knownLinks.has(key) && Date.now() < limitedUntil) {
+      wait();
+      return Promise.resolve(full);
+    }
+    return shortLinkFor(key, build).then(
+      (url) => show(url, false),
+      (err: unknown) => {
+        if (!(err instanceof LinkLimitError) || err.retryMs > MAX_WAIT_MS || retries >= MAX_RETRIES) return show(full, true);
+        limitedUntil = Date.now() + err.retryMs;
+        stopWaiting();
+        wait();
+        return full;
+      }
+    );
   };
   if (buildItemCount(ctx.build) > 0 && !knownLinks.has(key)) {
     window.setTimeout(() => {
-      if (input?.isConnected && shareKey(ctx.build) === key) void link();
+      if (current()) void link();
     }, LINK_SETTLE_MS);
   }
   input?.addEventListener("click", () => input.select());

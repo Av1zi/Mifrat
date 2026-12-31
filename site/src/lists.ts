@@ -177,6 +177,14 @@ export class ListNotFoundError extends Error {
   }
 }
 
+/** The server refused for now; `retryMs` is how long it asked to wait. */
+export class LinkLimitError extends Error {
+  constructor(readonly retryMs: number) {
+    super("too many links");
+    this.name = "LinkLimitError";
+  }
+}
+
 async function readError(res: Response): Promise<string> {
   try {
     const body = (await res.json()) as { error?: unknown };
@@ -198,6 +206,8 @@ export async function createListLink(build: BuildMap): Promise<string> {
     body: JSON.stringify(build),
     signal: AbortSignal.timeout(API_TIMEOUT_MS),
   });
+  const retryAfter = res.status === 429 ? Number(res.headers?.get("retry-after")) : 0;
+  if (retryAfter > 0) throw new LinkLimitError(retryAfter * 1000);
   if (!res.ok) throw new Error(await readError(res));
   const body = (await res.json()) as { id?: unknown };
   if (typeof body.id !== "string" || !isValidListId(body.id)) {

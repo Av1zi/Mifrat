@@ -419,6 +419,7 @@ describe("POST /api/lists: rate limiting", () => {
     });
     const res = await send(postBuild(newBuild(), { "cf-connecting-ip": "2001:db8:5:6::7" }));
     expect(res.status).toBe(429);
+    expect(res.headers.get("retry-after")).toBe("60");
     expect(keys).toEqual(["2001:db8:5:6::/64"]);
     expect(db.sql).toEqual([]);
   });

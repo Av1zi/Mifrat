@@ -79,6 +79,11 @@
   text-overflow: ellipsis;
 }
 
+/* Hebrew "Loading": the word stays put while the dots grow. */
+.build-share__link input[dir="rtl"] {
+  text-align: right;
+}
+
 .build-share__link input:focus {
   outline: none;
 }
