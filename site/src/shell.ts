@@ -155,6 +155,9 @@ function headerMarkup(state: ShellState): Html {
           <button class="btn btn--icon hdr-ctl" id="theme-toggle" type="button" title="${themeLabel}" aria-label="${themeLabel}">
             ${icon(theme === "light" ? "moon" : "sun", 17)}<span class="hdr-prefs__label" aria-hidden="true">${themeLabel}</span>
           </button>
+          <a class="btn btn--icon hdr-ctl" href="${DONATE_URL}" target="_blank" rel="noopener noreferrer" title="${t(lang, "donateLink")}" aria-label="${t(lang, "donateLink")}">
+            ${icon("coffee", 17)}<span class="hdr-prefs__label" aria-hidden="true">${t(lang, "donateLink")}</span>
+          </a>
           </div>
         </div>
       </div>
@@ -183,7 +186,7 @@ function footerMarkup(lang: Lang): Html {
         <p>${t(lang, "footerDesc")}</p>
         <a class="site-footer__contact" href="${CONTACT_MAILTO}">${t(lang, "contactByEmail")} <bdi dir="ltr">${CONTACT_EMAIL}</bdi></a>
         <div class="site-footer__actions">
-          <a class="site-footer__action" href="${DONATE_URL}" target="_blank" rel="noopener noreferrer">${icon("heart", 15)}${t(lang, "donateLink")}</a>
+          <a class="site-footer__action" href="${DONATE_URL}" target="_blank" rel="noopener noreferrer">${icon("coffee", 15)}${t(lang, "donateLink")}</a>
           <button type="button" class="site-footer__action" data-report-bug>${icon("flag", 15)}${t(lang, "reportBugButton")}</button>
         </div>
       </div>
