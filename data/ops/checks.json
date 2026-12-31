@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2026-12-31T15:12:14+00:00",
+ "generated_at": "2026-12-31T15:38:44+00:00",
  "night": "2026-12-31",
  "suite": "publish",
  "escalate_nights": 3,
@@ -12,7 +12,7 @@
    "title": "Every scraper module loads on its own",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.1,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.6,
+   "seconds": 2.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -111,7 +111,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.0,
+   "seconds": 5.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -133,7 +133,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -210,7 +210,7 @@
    "title": "KSP detail parser",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -221,7 +221,7 @@
    "title": "KSP component stream protocol",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -265,7 +265,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.1,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -298,7 +298,7 @@
    "title": "Eilat price parsers, attach and history rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 1.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -331,7 +331,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.3,
+   "seconds": 4.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 13.4,
+   "seconds": 14.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -419,7 +419,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.6,
+   "seconds": 2.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -496,7 +496,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 23.9,
+   "seconds": 24.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -606,7 +606,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 16.1,
+   "seconds": 16.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -628,7 +628,7 @@
    "title": "Ledgers point at live data",
    "status": "warn",
    "exit": 1,
-   "seconds": 37.8,
+   "seconds": 39.6,
    "since": "2026-12-30T21:57:50+00:00",
    "nights": 1,
    "detail": "  manual products with no live listing          6 (budget 6)\n  blocked pairs naming a gone key               7 (budget 8)\n  Blocked pairs retained for gone listings     34 (reviewed retention)\n  qa_dismissed keys with no case                7 (budget 10)\n  Dismissals at rest                          331 (product off sale or dispute ended)\n  image blocklist entries matching nothing      1 (budget 3)\n  enrichment entries no listing reaches      1643 (budget 1700)\n  detail ledger drift                           0 (budget 40)\n  cover files no listing uses                 708 (budget 900)\n  [fail] override model:motherboard:ac-aorus-b550-pro reaches no product\n  [fail] override model:storage:ironwolf-st12000vn0008-12000gb-sata reaches no product\n[check-ledgers] 2 failure(s)",

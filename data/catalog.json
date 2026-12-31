@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:10:18.350325+00:00",
+  "generated_at": "2026-12-31T15:36:45.923339+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -430789,6 +430789,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 3,
@@ -431077,6 +431078,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 150,
         "drive_bays_35": 1,
@@ -431355,6 +431357,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -431422,6 +431425,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 322,
         "maximum_video_card_length": "322mm",
         "gpu_max_length_mm": 322,
@@ -431634,6 +431638,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 322,
         "max_cooler_height_mm": 55,
         "drive_bays_35": null,
@@ -431670,6 +431678,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -431700,6 +431709,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 322,
         "maximum_video_card_length": "322mm",
         "gpu_max_length_mm": 322,
@@ -431921,6 +431931,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 322,
         "max_cooler_height_mm": 55,
         "drive_bays_35": null,
@@ -431957,6 +431971,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -432325,6 +432340,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -436040,6 +436056,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -436512,6 +436529,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -488377,6 +488395,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -488666,6 +488685,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 388,
         "max_cooler_height_mm": 172,
         "drive_bays_35": 3,
@@ -488971,6 +488991,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 1,
@@ -489129,6 +489150,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": null,
         "drive_bays_35": 3,
@@ -489411,6 +489433,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -489492,6 +489515,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 322,
         "maximum_video_card_length": "322mm",
         "gpu_max_length_mm": 322,
@@ -489670,6 +489694,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 322,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -489703,6 +489731,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -489734,6 +489763,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 335,
         "maximum_video_card_length": "335mm",
         "gpu_max_length_mm": 335,
@@ -489953,6 +489983,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 335,
         "max_cooler_height_mm": 70,
         "drive_bays_35": null,
@@ -489997,6 +490031,7 @@
         "fan_top": "manufacturer",
         "fan_side": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -490027,6 +490062,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "motherboard_support": "Mini-DTX, Mini ITX, Micro ATX",
+        "psu_support": "ATX",
         "max_cooler_height_mm": 70,
         "cooler_max_height_mm": 70,
         "drive_bays_35": 2,
@@ -490234,6 +490270,9 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 70,
         "drive_bays_35": 2,
@@ -490271,6 +490310,7 @@
         "volume_l": "manufacturer",
         "weight_kg": "manufacturer",
         "fan_side": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -490527,6 +490567,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 341,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -490807,6 +490848,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -491104,6 +491146,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -491185,6 +491228,7 @@
         "mb_form_factors": "Mini ITX, Mini DTX",
         "supported_mb_form_factors": "Mini ITX, Mini DTX",
         "motherboard_support": "Mini ITX, Mini DTX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 335,
         "maximum_video_card_length": "335mm",
         "gpu_max_length_mm": 335,
@@ -491392,6 +491436,9 @@
           "Mini ITX",
           "Mini DTX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 335,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -491429,6 +491476,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -491702,6 +491750,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 4,
@@ -492002,6 +492051,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 4,
@@ -492300,6 +492350,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 3,
@@ -492576,6 +492627,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 395,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -492874,6 +492926,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 3,
@@ -493172,6 +493225,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 423,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 3,
@@ -493451,6 +493505,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -493748,6 +493803,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -494072,6 +494128,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 412,
         "max_cooler_height_mm": 172,
         "drive_bays_35": 1,
@@ -494384,6 +494441,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -494682,6 +494740,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -494971,6 +495030,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 341,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -495266,6 +495326,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -495574,6 +495635,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 177,
         "drive_bays_35": 2,
@@ -495867,6 +495929,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -496146,6 +496209,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 388,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 3,
@@ -496407,6 +496471,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -496677,6 +496742,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -496758,6 +496824,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 350,
         "maximum_video_card_length": "350mm",
         "gpu_max_length_mm": 350,
@@ -496966,6 +497033,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 85,
         "drive_bays_35": null,
@@ -497002,6 +497073,7 @@
         "manufacturer": "vendor",
         "weight_kg": "manufacturer",
         "fan_bottom": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -497032,6 +497104,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 350,
         "maximum_video_card_length": "350mm",
         "gpu_max_length_mm": 350,
@@ -497250,6 +497323,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 85,
         "drive_bays_35": null,
@@ -497286,6 +497363,7 @@
         "manufacturer": "vendor",
         "weight_kg": "manufacturer",
         "fan_bottom": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -497440,6 +497518,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 380,
         "max_cooler_height_mm": 166,
         "drive_bays_35": 2,
@@ -497637,6 +497716,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 380,
         "max_cooler_height_mm": 166,
         "drive_bays_35": 2,
@@ -497824,6 +497904,7 @@
         "mb_form_factors": [
           "Regular: ATX / Micro-ATX / Mini-ITX Back-connect: ATX / Micro-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -497888,6 +497969,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "Flex ATX",
         "drive_bays_35": 1,
         "internal_35_bays": 1,
         "drive_bays_25": 2,
@@ -498055,6 +498137,9 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "Flex ATX"
+        ],
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 1,
@@ -498085,7 +498170,8 @@
         "drive_bays_35": "vendor",
         "drive_bays_25": "vendor",
         "front_usb": "vendor",
-        "rackmount": "vendor"
+        "rackmount": "vendor",
+        "psu_support": "override"
       }
     },
     {
@@ -498233,6 +498319,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -498295,6 +498382,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 330,
         "maximum_video_card_length": "330mm",
         "gpu_max_length_mm": 330,
@@ -498526,6 +498614,9 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 240,
         "drive_bays_35": 2,
@@ -498572,6 +498663,7 @@
         "fan_top": "manufacturer",
         "fan_side": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -498602,6 +498694,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 275,
         "maximum_video_card_length": "275mm",
         "gpu_max_length_mm": 275,
@@ -498830,6 +498923,11 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 275,
         "max_cooler_height_mm": 172,
         "drive_bays_35": 1,
@@ -498873,6 +498971,7 @@
         "fan_front": "manufacturer",
         "fan_rear": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -499132,6 +499231,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -499247,6 +499347,7 @@
         "side_panel": null,
         "psu_included": null,
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 4,
@@ -499506,6 +499607,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 416,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -499772,6 +499874,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 416,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -500060,6 +500163,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 416,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -500140,6 +500244,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 326,
         "maximum_video_card_length": "326mm",
         "gpu_max_length_mm": 326,
@@ -500368,6 +500473,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 326,
         "max_cooler_height_mm": 70,
         "drive_bays_35": null,
@@ -500415,6 +500524,7 @@
         "fan_top": "manufacturer",
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -500446,6 +500556,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 326,
         "maximum_video_card_length": "326mm",
         "gpu_max_length_mm": 326,
@@ -500666,6 +500777,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 326,
         "max_cooler_height_mm": 70,
         "drive_bays_35": 1,
@@ -500714,6 +500829,7 @@
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
         "drive_bays_35": "extracted",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -500745,6 +500861,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 326,
         "maximum_video_card_length": "326mm",
         "gpu_max_length_mm": 326,
@@ -500961,6 +501078,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 326,
         "max_cooler_height_mm": 70,
         "drive_bays_35": 1,
@@ -501009,6 +501130,7 @@
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
         "drive_bays_35": "extracted",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -501257,6 +501379,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -501548,6 +501671,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 3,
@@ -501843,6 +501967,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 386,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 3,
@@ -502146,6 +502271,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -502405,6 +502531,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -502719,6 +502846,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 370,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 3,
@@ -503008,6 +503136,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 380,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -503288,6 +503417,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 380,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -503595,6 +503725,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 380,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -503711,6 +503842,7 @@
         "side_panel": null,
         "psu_included": null,
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -503835,6 +503967,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -504006,6 +504139,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 180,
         "drive_bays_35": null,
@@ -504146,6 +504280,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -504439,6 +504574,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -504707,6 +504843,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -505036,6 +505173,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -505366,6 +505504,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -505445,6 +505584,7 @@
         "mb_form_factors": "Mini ITX, Micro ATX",
         "supported_mb_form_factors": "Mini ITX, Micro ATX",
         "motherboard_support": "Mini ITX, Micro ATX",
+        "psu_support": "ATX, 2U",
         "max_cooler_height_mm": 65,
         "cooler_max_height_mm": 65,
         "drive_bays_35": 2,
@@ -505542,6 +505682,10 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": [
+          "ATX",
+          "2U"
+        ],
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 65,
         "drive_bays_35": 2,
@@ -505577,7 +505721,8 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "weight_kg": "manufacturer",
-        "rackmount": "manufacturer"
+        "rackmount": "manufacturer",
+        "psu_support": "override"
       }
     },
     {
@@ -505603,6 +505748,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX",
         "drive_bays_35": 2,
         "internal_35_bays": 2,
         "front_usb": "USB 2.0",
@@ -505688,6 +505834,9 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 2,
@@ -505719,6 +505868,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -505833,6 +505983,7 @@
           "SSI-EEB",
           "SSI-CEB"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 3,
@@ -505978,6 +506129,7 @@
           "SSI-EEB",
           "SSI-CEB"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 3,
@@ -506126,6 +506278,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 80,
         "drive_bays_35": 2,
@@ -506319,6 +506472,7 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 2,
@@ -506471,6 +506625,7 @@
           "E-ATX",
           "EE-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 80,
         "drive_bays_35": 12,
@@ -506666,6 +506821,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 3,
@@ -506968,6 +507124,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -507280,6 +507437,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 349,
         "max_cooler_height_mm": 173,
         "drive_bays_35": 2,
@@ -507602,6 +507760,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 349,
         "max_cooler_height_mm": 173,
         "drive_bays_35": 2,
@@ -507858,6 +508017,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -508164,6 +508324,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 349,
         "max_cooler_height_mm": 173,
         "drive_bays_35": 2,
@@ -508383,6 +508544,7 @@
         "mb_form_factors": [
           "ATX / Micro-ATX / Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 300,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -508682,6 +508844,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 349,
         "max_cooler_height_mm": 173,
         "drive_bays_35": 2,
@@ -508941,6 +509104,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 512,
         "max_cooler_height_mm": 182,
         "drive_bays_35": 2,
@@ -509151,6 +509315,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -509222,6 +509387,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 310,
         "maximum_video_card_length": "310mm",
         "gpu_max_length_mm": 310,
@@ -509441,6 +509607,9 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 310,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 6,
@@ -509482,6 +509651,7 @@
         "drive_bays_25": "manufacturer",
         "side_panel": "manufacturer",
         "weight_kg": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -509730,6 +509900,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 354,
         "max_cooler_height_mm": 156,
         "drive_bays_35": 3,
@@ -509996,6 +510167,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -510277,6 +510449,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -510537,6 +510710,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -510806,6 +510980,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -511119,6 +511294,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -511433,6 +511609,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -511584,6 +511761,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -511973,6 +512151,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -512391,6 +512570,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -512844,6 +513024,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -513022,6 +513203,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 340,
         "max_cooler_height_mm": 148,
         "drive_bays_35": 8,
@@ -513261,6 +513443,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 195,
         "drive_bays_35": 2,
@@ -513496,6 +513679,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 195,
         "drive_bays_35": 2,
@@ -513767,6 +513951,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 453,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -514042,6 +514227,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 453,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -514251,6 +514437,7 @@
           "Micro ATX",
           "Thin Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 4,
@@ -514421,6 +514608,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -514634,6 +514822,7 @@
         "mb_form_factors": [
           "ATX / Micro-ATX / Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 340,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -514829,6 +515018,7 @@
         "mb_form_factors": [
           "ATX / Micro-ATX / Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 340,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -515080,6 +515270,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 4,
@@ -515347,6 +515538,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 4,
@@ -515614,6 +515806,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 4,
@@ -515922,6 +516115,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 5,
@@ -516377,6 +516571,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -516849,6 +517044,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -517138,6 +517334,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -517468,6 +517665,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -517757,6 +517955,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -518211,6 +518410,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -518505,6 +518705,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -518733,6 +518934,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 480,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 5,
@@ -518960,6 +519162,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 480,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 5,
@@ -519185,6 +519388,7 @@
           "E-ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 5,
@@ -519411,6 +519615,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 470,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 5,
@@ -519638,6 +519843,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 470,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 5,
@@ -519937,6 +520143,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -520252,6 +520459,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -520677,6 +520885,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -521102,6 +521311,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -521333,6 +521543,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 165,
         "drive_bays_35": null,
@@ -521476,6 +521687,7 @@
           "Micro ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 8,
@@ -521619,6 +521831,7 @@
           "Micro ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 2,
@@ -521792,6 +522005,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 424,
         "max_cooler_height_mm": 148,
         "drive_bays_35": 2,
@@ -521982,6 +522196,7 @@
           "ATX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 2,
@@ -522166,6 +522381,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -522432,6 +522648,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -522699,6 +522916,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -522984,6 +523202,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -523194,6 +523413,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 4,
@@ -523441,6 +523661,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 4,
@@ -523694,6 +523915,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 408,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -523950,6 +524172,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 408,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -524270,6 +524493,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 2,
@@ -524530,6 +524754,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 4,
@@ -524837,6 +525062,7 @@
           "Mini ITX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 369,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -525142,6 +525368,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -525461,6 +525688,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 1,
@@ -525789,6 +526017,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 2,
@@ -526114,6 +526343,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -526412,6 +526642,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -526808,6 +527039,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -527104,6 +527336,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -527502,6 +527735,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -527804,6 +528038,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -528109,6 +528344,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -528427,6 +528663,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -528721,6 +528958,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -528962,6 +529200,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 170,
         "drive_bays_35": null,
@@ -529260,6 +529499,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 4,
@@ -529576,6 +529816,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 4,
@@ -530015,6 +530256,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 369,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -530453,6 +530695,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 368,
         "max_cooler_height_mm": 178,
         "drive_bays_35": 2,
@@ -530758,6 +531001,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 368,
         "max_cooler_height_mm": 178,
         "drive_bays_35": 2,
@@ -531200,6 +531444,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 368,
         "max_cooler_height_mm": 178,
         "drive_bays_35": 2,
@@ -531512,6 +531757,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 162,
         "drive_bays_35": 2,
@@ -531812,6 +532058,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 390,
         "max_cooler_height_mm": 162,
         "drive_bays_35": 2,
@@ -532132,6 +532379,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -532452,6 +532700,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -532755,6 +533004,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -533058,6 +533308,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -533250,6 +533501,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 455,
         "max_cooler_height_mm": 192,
         "drive_bays_35": 2,
@@ -533432,6 +533684,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 512,
         "max_cooler_height_mm": 192,
         "drive_bays_35": 2,
@@ -533743,6 +533996,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 5,
@@ -534203,6 +534457,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -534642,6 +534897,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -535083,6 +535339,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -535524,6 +535781,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -535781,6 +536039,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 530,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 6,
@@ -536056,6 +536315,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 490,
         "max_cooler_height_mm": 166,
         "drive_bays_35": 12,
@@ -536333,6 +536593,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 490,
         "max_cooler_height_mm": 166,
         "drive_bays_35": 9,
@@ -536774,6 +537035,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 6,
@@ -537039,6 +537301,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 4,
@@ -537302,6 +537565,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 4,
@@ -537571,6 +537835,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 4,
@@ -537838,6 +538103,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -538294,6 +538560,7 @@
           "E-ATX",
           "XL-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 495,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -538572,6 +538839,7 @@
           "E-ATX",
           "XL-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 495,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -538835,6 +539103,7 @@
           "E-ATX",
           "XL-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 495,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -539100,6 +539369,7 @@
           "E-ATX",
           "XL-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 495,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -539362,6 +539632,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 495,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 4,
@@ -539615,6 +539886,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -539882,6 +540154,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -540152,6 +540425,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -540428,6 +540702,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -540591,6 +540866,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -540725,6 +541001,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -540779,6 +541056,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -541003,6 +541281,11 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -541040,6 +541323,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -541070,6 +541354,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -541294,6 +541579,11 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -541331,6 +541621,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -541362,6 +541653,7 @@
         "mb_form_factors": "Mini ITX, Micro ATX",
         "supported_mb_form_factors": "Mini ITX, Micro ATX",
         "motherboard_support": "Mini ITX, Micro ATX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -541543,6 +541835,11 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -541593,6 +541890,7 @@
         "side_panel": "vendor",
         "color": "vendor",
         "part_numbers": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -541623,6 +541921,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -541834,6 +542133,11 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -541871,6 +542175,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -541902,6 +542207,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -542115,6 +542421,11 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -542156,6 +542467,7 @@
         "fan_top": "vendor",
         "expansion_slots": "vendor",
         "side_panel": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -542185,6 +542497,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -542407,6 +542720,11 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -542444,6 +542762,7 @@
         "dimensions_mm": "vendor",
         "max_gpu_length_mm": "vendor",
         "volume_l": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -542475,6 +542794,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 415,
         "maximum_video_card_length": "415mm",
         "gpu_max_length_mm": 415,
@@ -542688,6 +543008,11 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -542729,6 +543054,7 @@
         "fan_top": "vendor",
         "expansion_slots": "vendor",
         "side_panel": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -542758,6 +543084,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 322,
         "maximum_video_card_length": "322mm",
         "gpu_max_length_mm": 322,
@@ -542975,6 +543302,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 322,
         "max_cooler_height_mm": 55,
         "drive_bays_35": null,
@@ -543016,6 +543347,7 @@
         "fan_top": "manufacturer",
         "expansion_slots": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -543224,6 +543556,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 7,
@@ -543465,6 +543798,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -543720,6 +544054,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -543975,6 +544310,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -544230,6 +544566,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -544485,6 +544822,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -544734,6 +545072,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -545041,6 +545380,7 @@
           "Micro ATX",
           "Thin Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 12,
@@ -545176,6 +545516,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -545500,6 +545841,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 490,
         "max_cooler_height_mm": 195,
         "drive_bays_35": 4,
@@ -545676,6 +546018,7 @@
         "side_panel": null,
         "psu_included": "no",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": 490,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -545977,6 +546320,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -546300,6 +546644,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -546536,6 +546881,7 @@
           "ATX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 3,
@@ -546782,6 +547128,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -547054,6 +547401,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 1,
@@ -547328,6 +547676,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 1,
@@ -547586,6 +547935,7 @@
           "E-ATX",
           "XL-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 407,
         "max_cooler_height_mm": 191,
         "drive_bays_35": 4,
@@ -547838,6 +548188,7 @@
           "E-ATX",
           "XL-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 604,
         "max_cooler_height_mm": 205,
         "drive_bays_35": 8,
@@ -547919,6 +548270,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "motherboard_support": "Mini-DTX, Mini ITX, Micro ATX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 355,
         "maximum_video_card_length": "355mm",
         "gpu_max_length_mm": 355,
@@ -548131,6 +548483,10 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 159,
         "drive_bays_35": 4,
@@ -548178,6 +548534,7 @@
         "fan_side": "manufacturer",
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -548208,6 +548565,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "motherboard_support": "Mini-DTX, Mini ITX, Micro ATX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 355,
         "maximum_video_card_length": "355mm",
         "gpu_max_length_mm": 355,
@@ -548430,6 +548788,10 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 159,
         "drive_bays_35": 4,
@@ -548477,6 +548839,7 @@
         "fan_side": "manufacturer",
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -548507,6 +548870,7 @@
         "mb_form_factors": "Mini ITX, Mini DTX",
         "supported_mb_form_factors": "Mini ITX, Mini DTX",
         "motherboard_support": "Mini ITX, Mini DTX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 320,
         "maximum_video_card_length": "320mm",
         "gpu_max_length_mm": 320,
@@ -548723,6 +549087,10 @@
           "Mini ITX",
           "Mini DTX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -548762,6 +549130,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "model": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -548792,6 +549161,7 @@
         "mb_form_factors": "Mini ITX, Mini DTX",
         "supported_mb_form_factors": "Mini ITX, Mini DTX",
         "motherboard_support": "Mini ITX, Mini DTX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 320,
         "maximum_video_card_length": "320mm",
         "gpu_max_length_mm": 320,
@@ -548963,6 +549333,10 @@
           "Mini ITX",
           "Mini DTX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -549002,6 +549376,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -549214,6 +549589,7 @@
           "Mini ITX",
           "Mini DTX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 160,
         "drive_bays_35": null,
@@ -549428,6 +549804,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 455,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 4,
@@ -549723,6 +550100,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 5,
@@ -550044,6 +550422,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -550318,6 +550697,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -550575,6 +550955,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 310,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -550901,6 +551282,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -551153,6 +551535,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -551471,6 +551854,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -551787,6 +552171,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -552103,6 +552488,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -552423,6 +552809,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 440,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -552668,6 +553055,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -552922,6 +553310,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -553197,6 +553586,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -553449,6 +553839,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -553692,6 +554083,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 164,
         "drive_bays_35": 3,
@@ -553949,6 +554341,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 380,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -554204,6 +554597,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 310,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -554514,6 +554908,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -554812,6 +555207,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -555008,6 +555404,7 @@
         "mb_form_factors": [
           "ATX、Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 340,
         "max_cooler_height_mm": 160,
         "drive_bays_35": null,
@@ -555174,6 +555571,7 @@
           "Micro-ATX",
           "Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": null,
         "drive_bays_35": 1,
@@ -555365,6 +555763,7 @@
         "mb_form_factors": [
           "ATX、Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 455,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -555548,6 +555947,7 @@
           "Mini-ITX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": null,
         "drive_bays_35": 1,
@@ -555737,6 +556137,7 @@
         "mb_form_factors": [
           "Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 280,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -555926,6 +556327,7 @@
         "mb_form_factors": [
           "Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 280,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -556095,6 +556497,7 @@
           "Micro-ATX",
           "Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": 1,
@@ -556292,6 +556695,7 @@
         "mb_form_factors": [
           "Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -556528,6 +556932,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 456,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 4,
@@ -556835,6 +557240,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -557174,6 +557580,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -557626,6 +558033,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 270,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -557959,6 +558367,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -558260,6 +558669,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 345,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -558593,6 +559003,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 300,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -558847,6 +559258,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -559169,6 +559581,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 385,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -559253,6 +559666,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX",
         "max_gpu_length_mm": 358,
         "maximum_video_card_length": "358mm",
         "gpu_max_length_mm": 358,
@@ -559472,6 +559886,10 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX"
+        ],
         "max_gpu_length_mm": 358,
         "max_cooler_height_mm": 159,
         "drive_bays_35": 1,
@@ -559519,6 +559937,7 @@
         "fan_rear": "manufacturer",
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -559550,6 +559969,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX",
         "max_gpu_length_mm": 358,
         "maximum_video_card_length": "358mm",
         "gpu_max_length_mm": 358,
@@ -559769,6 +560189,10 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX"
+        ],
         "max_gpu_length_mm": 358,
         "max_cooler_height_mm": 159,
         "drive_bays_35": 1,
@@ -559816,6 +560240,7 @@
         "fan_rear": "manufacturer",
         "fan_bottom": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -559846,6 +560271,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX",
         "max_gpu_length_mm": 358,
         "maximum_video_card_length": "358mm",
         "gpu_max_length_mm": 358,
@@ -560059,6 +560485,10 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX"
+        ],
         "max_gpu_length_mm": 358,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -560096,6 +560526,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -560126,6 +560557,7 @@
         "mb_form_factors": "Micro ATX, Mini ITX",
         "supported_mb_form_factors": "Micro ATX, Mini ITX",
         "motherboard_support": "Micro ATX, Mini ITX",
+        "psu_support": "ATX, SFX",
         "max_gpu_length_mm": 358,
         "maximum_video_card_length": "358mm",
         "gpu_max_length_mm": 358,
@@ -560347,6 +560779,10 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX"
+        ],
         "max_gpu_length_mm": 358,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -560384,6 +560820,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -560641,6 +561078,7 @@
           "Micro ATX",
           "Thin Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 440,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 3,
@@ -560877,6 +561315,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 413,
         "max_cooler_height_mm": 169,
         "drive_bays_35": 2,
@@ -561131,6 +561570,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 413,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -561386,6 +561826,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 413,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -561658,6 +562099,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 482,
         "max_cooler_height_mm": 171,
         "drive_bays_35": 2,
@@ -561978,6 +562420,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -562242,6 +562685,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 171,
         "drive_bays_35": 1,
@@ -562501,6 +562945,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 169,
         "drive_bays_35": 2,
@@ -562763,6 +563208,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 439,
         "max_cooler_height_mm": 169,
         "drive_bays_35": 2,
@@ -563066,6 +563512,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 372,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -563320,6 +563767,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 176,
         "drive_bays_35": 2,
@@ -563631,6 +564079,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 344,
         "max_cooler_height_mm": 166,
         "drive_bays_35": 2,
@@ -563710,6 +564159,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 325,
         "maximum_video_card_length": "325mm",
         "gpu_max_length_mm": 325,
@@ -563930,6 +564380,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 114,
         "drive_bays_35": 1,
@@ -563978,6 +564432,7 @@
         "fan_top": "manufacturer",
         "radiator_support": "manufacturer",
         "model": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -564009,6 +564464,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 335,
         "maximum_video_card_length": "335mm",
         "gpu_max_length_mm": 335,
@@ -564221,6 +564677,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 335,
         "max_cooler_height_mm": 70,
         "drive_bays_35": null,
@@ -564265,6 +564725,7 @@
         "fan_side": "manufacturer",
         "radiator_support": "manufacturer",
         "model": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -564468,6 +564929,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 280,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -564728,6 +565190,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 5,
@@ -565056,6 +565519,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 381,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 3,
@@ -565364,6 +565828,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 381,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 3,
@@ -565562,6 +566027,7 @@
         "mb_form_factors": [
           "E-ATX (310mm Width)、ATX、Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 426,
         "max_cooler_height_mm": 193,
         "drive_bays_35": 2,
@@ -565628,6 +566094,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "ATX, SFX",
         "max_gpu_length_mm": 295,
         "maximum_video_card_length": "295mm",
         "gpu_max_length_mm": 295,
@@ -565810,6 +566277,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX"
+        ],
         "max_gpu_length_mm": 295,
         "max_cooler_height_mm": 120,
         "drive_bays_35": 2,
@@ -565845,6 +566316,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -566113,6 +566585,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -566419,6 +566892,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -566718,6 +567192,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -567005,6 +567480,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -567258,6 +567734,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -567573,6 +568050,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -567858,6 +568336,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -568152,6 +568631,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -568434,6 +568914,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -568654,6 +569135,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -568933,6 +569415,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -569154,6 +569637,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -569462,6 +569946,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -569769,6 +570254,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -570065,6 +570551,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -570375,6 +570862,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -570669,6 +571157,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -570949,6 +571438,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -571268,6 +571758,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -571350,6 +571841,7 @@
         "mb_form_factors": "ITX, Micro-ATX",
         "supported_mb_form_factors": "ITX, Micro-ATX",
         "motherboard_support": "ITX, Micro-ATX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 255,
         "maximum_video_card_length": "255mm",
         "gpu_max_length_mm": 255,
@@ -571516,6 +572008,9 @@
           "ITX",
           "Micro-ATX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 255,
         "max_cooler_height_mm": 75,
         "drive_bays_35": 1,
@@ -571555,6 +572050,7 @@
         "volume_l": "vendor",
         "side_panel": "vendor",
         "part_numbers": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -571753,6 +572249,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -572004,6 +572501,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -572361,6 +572859,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 490,
         "max_cooler_height_mm": 198,
         "drive_bays_35": 5,
@@ -572660,6 +573159,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 440,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -572956,6 +573456,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 440,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 1,
@@ -573267,6 +573768,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 440,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -573347,6 +573849,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX, Micro ATX",
         "motherboard_support": "Mini-DTX, Mini ITX, Micro ATX",
+        "psu_support": "ATX",
         "max_cooler_height_mm": 168,
         "cooler_max_height_mm": 168,
         "drive_bays_35": 1,
@@ -573512,6 +574015,9 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 1,
@@ -573558,6 +574064,7 @@
         "fan_top": "manufacturer",
         "fan_rear": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -573766,6 +574273,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 345,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -574016,6 +574524,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -574339,6 +574848,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -574542,6 +575052,7 @@
           "Thin Mini ITX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -574829,6 +575340,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 162,
         "drive_bays_35": 1,
@@ -575136,6 +575648,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 162,
         "drive_bays_35": 1,
@@ -575467,6 +575980,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 300,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -575679,6 +576193,7 @@
         "mb_form_factors": [
           "Thin Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -575981,6 +576496,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -576291,6 +576807,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 344,
         "max_cooler_height_mm": 166,
         "drive_bays_35": 2,
@@ -576610,6 +577127,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 280,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -576932,6 +577450,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -577239,6 +577758,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -577546,6 +578066,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -577863,6 +578384,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 365,
         "max_cooler_height_mm": 163,
         "drive_bays_35": 1,
@@ -578111,6 +578633,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 413,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -578356,6 +578879,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 413,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -578436,6 +578960,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "ATX, SFX",
         "max_gpu_length_mm": 295,
         "maximum_video_card_length": "295mm",
         "gpu_max_length_mm": 295,
@@ -578622,6 +579147,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX"
+        ],
         "max_gpu_length_mm": 295,
         "max_cooler_height_mm": 120,
         "drive_bays_35": 2,
@@ -578658,6 +579187,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -578903,6 +579433,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 372,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -579157,6 +579688,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": 176,
         "drive_bays_35": 2,
@@ -579428,6 +579960,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 482,
         "max_cooler_height_mm": 171,
         "drive_bays_35": 2,
@@ -579683,6 +580216,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 300,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -580116,6 +580650,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 408,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 2,
@@ -580600,6 +581135,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 408,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 2,
@@ -580903,6 +581439,7 @@
         "mb_form_factors": [
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -581219,6 +581756,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 450,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -581466,6 +582004,7 @@
           "ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -581729,6 +582268,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 422,
         "max_cooler_height_mm": 183,
         "drive_bays_35": 1,
@@ -581993,6 +582533,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -582250,6 +582791,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 422,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -582571,6 +583113,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -582816,6 +583359,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -583125,6 +583669,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -583430,6 +583975,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 164,
         "drive_bays_35": 2,
@@ -583679,6 +584225,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 164,
         "drive_bays_35": 2,
@@ -584129,6 +584676,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -584451,6 +584999,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -584749,6 +585298,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -585043,6 +585593,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -585353,6 +585904,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -585798,6 +586350,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -586073,6 +586626,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -586477,6 +587031,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -586927,6 +587482,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -587214,6 +587770,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -587467,6 +588024,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 171,
         "drive_bays_35": 1,
@@ -587725,6 +588283,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -587986,6 +588545,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -588247,6 +588807,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 435,
         "max_cooler_height_mm": 172,
         "drive_bays_35": 2,
@@ -588557,6 +589118,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -588879,6 +589441,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 3,
@@ -589190,6 +589753,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 3,
@@ -589513,6 +590077,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -589786,6 +590351,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 456,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 4,
@@ -590057,6 +590623,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 426,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 4,
@@ -590317,6 +590884,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 4,
@@ -590579,6 +591147,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 460,
         "max_cooler_height_mm": 167,
         "drive_bays_35": 4,
@@ -590859,6 +591428,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -591137,6 +591707,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -591387,6 +591958,7 @@
           "ATX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 3,
@@ -591793,6 +592365,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -591954,6 +592527,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -592092,6 +592666,7 @@
         "side_panel": null,
         "psu_included": "Not included",
         "mb_form_factors": null,
+        "psu_support": null,
         "max_gpu_length_mm": 425,
         "max_cooler_height_mm": null,
         "drive_bays_35": null,
@@ -592376,6 +592951,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 435,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -592670,6 +593246,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 365,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -592915,6 +593492,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 1,
@@ -593251,6 +593829,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -593532,6 +594111,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 455,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 4,
@@ -593840,6 +594420,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 455,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 4,
@@ -594143,6 +594724,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 1,
@@ -594384,6 +594966,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 408,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -594687,6 +595270,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 408,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 2,
@@ -594765,6 +595349,7 @@
         "mb_form_factors": "Micro ATX, ATX",
         "supported_mb_form_factors": "Micro ATX, ATX",
         "motherboard_support": "Micro ATX, ATX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 309,
         "maximum_video_card_length": "309mm",
         "gpu_max_length_mm": 309,
@@ -594962,6 +595547,9 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 309,
         "max_cooler_height_mm": 138,
         "drive_bays_35": 2,
@@ -595001,6 +595589,7 @@
         "weight_kg": "manufacturer",
         "fan_rear": "manufacturer",
         "fan_side": "manufacturer",
+        "psu_support": "override",
         "psu_included": "derived:case.no_psu_in_title"
       }
     },
@@ -595031,6 +595620,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 325,
         "maximum_video_card_length": "325mm",
         "gpu_max_length_mm": 325,
@@ -595251,6 +595841,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 114,
         "drive_bays_35": 1,
@@ -595299,6 +595893,7 @@
         "fan_top": "manufacturer",
         "radiator_support": "manufacturer",
         "model": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -595515,6 +596110,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 427,
         "max_cooler_height_mm": 176,
         "drive_bays_35": 2,
@@ -595595,6 +596191,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 210,
         "maximum_video_card_length": "210mm",
         "gpu_max_length_mm": 210,
@@ -595827,6 +596424,9 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 210,
         "max_cooler_height_mm": 80,
         "drive_bays_35": 1,
@@ -595865,6 +596465,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "max_gpu_length_mm": "override",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -596072,6 +596673,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 428,
         "max_cooler_height_mm": 188,
         "drive_bays_35": 11,
@@ -596390,6 +596992,7 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -596687,6 +597290,7 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -596984,6 +597588,7 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -597271,6 +597876,7 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 325,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -597558,6 +598164,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 4,
@@ -597876,6 +598483,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -598193,6 +598801,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 412,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -598501,6 +599110,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 412,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 2,
@@ -598759,6 +599369,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 164,
         "drive_bays_35": null,
@@ -598838,6 +599449,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "External",
         "max_cooler_height_mm": 40,
         "cooler_max_height_mm": 40,
         "drive_bays_25": 2,
@@ -599031,6 +599643,9 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "External"
+        ],
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 40,
         "drive_bays_35": null,
@@ -599066,6 +599681,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -599330,6 +599946,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -599629,6 +600246,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -599882,6 +600500,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 3,
@@ -600127,6 +600746,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 3,
@@ -600576,6 +601196,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 162,
         "drive_bays_35": 1,
@@ -601018,6 +601639,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 162,
         "drive_bays_35": 1,
@@ -601272,6 +601894,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -601542,6 +602165,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -601814,6 +602438,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -602086,6 +602711,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -602358,6 +602984,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -602630,6 +603257,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 2,
@@ -602829,6 +603457,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -603014,6 +603643,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 165,
         "drive_bays_35": null,
@@ -603271,6 +603901,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 340,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -603542,6 +604173,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -603851,6 +604483,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -603918,6 +604551,7 @@
         "mb_form_factors": "Mini-DTX",
         "supported_mb_form_factors": "Mini-DTX",
         "motherboard_support": "Mini-DTX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 330,
         "maximum_video_card_length": "330mm",
         "gpu_max_length_mm": 330,
@@ -604079,6 +604713,10 @@
         "mb_form_factors": [
           "Mini-DTX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -604127,6 +604765,7 @@
         "fan_bottom": "manufacturer",
         "volume_l": "manufacturer",
         "weight_kg": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -604157,6 +604796,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 330,
         "maximum_video_card_length": "330mm",
         "gpu_max_length_mm": 330,
@@ -604370,6 +605010,10 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -604419,6 +605063,7 @@
         "fan_side": "manufacturer",
         "fan_bottom": "manufacturer",
         "volume_l": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -604449,6 +605094,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 330,
         "maximum_video_card_length": "330mm",
         "gpu_max_length_mm": 330,
@@ -604662,6 +605308,10 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 1,
@@ -604711,6 +605361,7 @@
         "fan_side": "manufacturer",
         "fan_bottom": "manufacturer",
         "volume_l": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -604902,6 +605553,7 @@
           "E-ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -605128,6 +605780,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 4,
@@ -605430,6 +606083,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 318,
         "max_cooler_height_mm": 190,
         "drive_bays_35": 4,
@@ -605675,6 +606329,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 3,
@@ -605916,6 +606571,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 3,
@@ -606200,6 +606856,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 355,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -606453,6 +607110,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 413,
         "max_cooler_height_mm": 176,
         "drive_bays_35": 2,
@@ -606663,6 +607321,7 @@
         "mb_form_factors": [
           "E-ATX (310mm Width)、ATX、Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 426,
         "max_cooler_height_mm": 193,
         "drive_bays_35": 2,
@@ -606860,6 +607519,7 @@
         "mb_form_factors": [
           "E-ATX (310mm Width)、ATX、Micro-ATX、Mini-ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 426,
         "max_cooler_height_mm": 193,
         "drive_bays_35": 2,
@@ -607125,6 +607785,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 275,
         "max_cooler_height_mm": 150,
         "drive_bays_35": 2,
@@ -607412,6 +608073,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 340,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 2,
@@ -607712,6 +608374,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 290,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -608027,6 +608690,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -608359,6 +609023,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -608669,6 +609334,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 360,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -608976,6 +609642,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 335,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -609285,6 +609952,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 335,
         "max_cooler_height_mm": 168,
         "drive_bays_35": 2,
@@ -609619,6 +610287,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -609935,6 +610604,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 350,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 3,
@@ -610242,6 +610912,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 174,
         "drive_bays_35": 2,
@@ -610549,6 +611220,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 430,
         "max_cooler_height_mm": 174,
         "drive_bays_35": 2,
@@ -610801,6 +611473,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -611062,6 +611735,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -611324,6 +611998,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -611650,6 +612325,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 375,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -611975,6 +612651,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -612296,6 +612973,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 2,
@@ -612550,6 +613228,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 405,
         "max_cooler_height_mm": 175,
         "drive_bays_35": 2,
@@ -612845,6 +613524,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 347,
         "max_cooler_height_mm": 157,
         "drive_bays_35": 3,
@@ -613089,6 +613769,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 394,
         "max_cooler_height_mm": 182,
         "drive_bays_35": 2,
@@ -613167,6 +613848,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "ATX, SFX, SFX-L",
         "max_gpu_length_mm": 320,
         "maximum_video_card_length": "320mm",
         "gpu_max_length_mm": 320,
@@ -613337,6 +614019,11 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX",
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 65,
         "drive_bays_35": 1,
@@ -613375,6 +614062,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -613404,6 +614092,7 @@
         "mb_form_factors": "Mini ITX",
         "supported_mb_form_factors": "Mini ITX",
         "motherboard_support": "Mini ITX",
+        "psu_support": "SFX, SFX-L",
         "max_gpu_length_mm": 330,
         "maximum_video_card_length": "330mm",
         "gpu_max_length_mm": 330,
@@ -613617,6 +614306,10 @@
         "mb_form_factors": [
           "Mini ITX"
         ],
+        "psu_support": [
+          "SFX",
+          "SFX-L"
+        ],
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 58,
         "drive_bays_35": 1,
@@ -613655,6 +614348,7 @@
         "max_gpu_length_mm": "reference",
         "expansion_slots": "manufacturer",
         "weight_kg": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -613685,6 +614379,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 330,
         "maximum_video_card_length": "330mm",
         "gpu_max_length_mm": 330,
@@ -613912,6 +614607,9 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 330,
         "max_cooler_height_mm": 83,
         "drive_bays_35": 0,
@@ -613954,6 +614652,7 @@
         "expansion_slots": "manufacturer",
         "weight_kg": "manufacturer",
         "drive_bays_35": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack"
       }
     },
@@ -614210,6 +614909,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -614516,6 +615216,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 155,
         "drive_bays_35": 2,
@@ -614755,6 +615456,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 255,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -615015,6 +615717,7 @@
         "mb_form_factors": [
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 410,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -615094,6 +615797,7 @@
         "mb_form_factors": "Mini-DTX, Mini ITX",
         "supported_mb_form_factors": "Mini-DTX, Mini ITX",
         "motherboard_support": "Mini-DTX, Mini ITX",
+        "psu_support": "ATX",
         "max_gpu_length_mm": 270,
         "maximum_video_card_length": "270mm",
         "gpu_max_length_mm": 270,
@@ -615311,6 +616015,9 @@
           "Mini-DTX",
           "Mini ITX"
         ],
+        "psu_support": [
+          "ATX"
+        ],
         "max_gpu_length_mm": 270,
         "max_cooler_height_mm": 61,
         "drive_bays_35": 1,
@@ -615355,6 +616062,7 @@
         "weight_kg": "manufacturer",
         "fan_front": "manufacturer",
         "radiator_support": "manufacturer",
+        "psu_support": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -615558,6 +616266,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 280,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -615874,6 +616583,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 88,
         "drive_bays_35": 2,
@@ -616195,6 +616905,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 88,
         "drive_bays_35": 2,
@@ -616458,6 +617169,7 @@
           "ATX",
           "E-ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 280,
         "max_cooler_height_mm": 180,
         "drive_bays_35": 18,
@@ -616763,6 +617475,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 164,
         "drive_bays_35": 1,
@@ -617069,6 +617782,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 178,
         "drive_bays_35": 1,
@@ -617369,6 +618083,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 415,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -617666,6 +618381,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 420,
         "max_cooler_height_mm": 178,
         "drive_bays_35": 1,
@@ -617919,6 +618635,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 260,
         "max_cooler_height_mm": 140,
         "drive_bays_35": 2,
@@ -618210,6 +618927,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -618494,6 +619212,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": null,
         "max_cooler_height_mm": 160,
         "drive_bays_35": 1,
@@ -618775,6 +619494,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 320,
         "max_cooler_height_mm": 165,
         "drive_bays_35": 1,
@@ -619029,6 +619749,7 @@
           "Micro ATX",
           "ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 427,
         "max_cooler_height_mm": 176,
         "drive_bays_35": 2,
@@ -783770,9 +784491,9 @@
         "length_mm": 331,
         "gpu_length_mm": 331,
         "card_length_mm": 331,
-        "tdp_w": 304,
-        "tdp": "304W",
-        "power_consumption": 304,
+        "tdp_w": 330,
+        "tdp": "330W",
+        "power_consumption": 330,
         "recommended_psu_w": 750,
         "minimum_psu_w": 750,
         "psu_requirement_w": 750,
@@ -784145,7 +784866,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 331,
-        "tdp_w": 304,
+        "tdp_w": 330,
         "recommended_psu_w": 750,
         "cooling": "Air",
         "fan_count": 3,
@@ -784184,8 +784905,8 @@
         "cooling": "vendor",
         "color": "vendor",
         "fan_count": "vendor",
-        "chip_manufacturer": "derived:gpu.chipset_maker",
-        "tdp_w": "derived:gpu.chipset_table"
+        "tdp_w": "override",
+        "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
     {
@@ -784245,9 +784966,9 @@
         "length_mm": 320,
         "gpu_length_mm": 320,
         "card_length_mm": 320,
-        "tdp_w": 304,
-        "tdp": "304W",
-        "power_consumption": 304,
+        "tdp_w": 317,
+        "tdp": "317W",
+        "power_consumption": 317,
         "recommended_psu_w": 750,
         "minimum_psu_w": 750,
         "psu_requirement_w": 750,
@@ -784628,7 +785349,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 320,
-        "tdp_w": 304,
+        "tdp_w": 317,
         "recommended_psu_w": 750,
         "cooling": "Air",
         "fan_count": 3,
@@ -784667,8 +785388,8 @@
         "cooling": "vendor",
         "color": "vendor",
         "fan_count": "vendor",
-        "chip_manufacturer": "derived:gpu.chipset_maker",
-        "tdp_w": "derived:gpu.chipset_table"
+        "tdp_w": "override",
+        "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
     {
@@ -793232,6 +793953,9 @@
         "length_mm": 165,
         "gpu_length_mm": 165,
         "card_length_mm": 165,
+        "tdp_w": 18,
+        "tdp": "18W",
+        "power_consumption": 18,
         "recommended_psu_w": 200,
         "minimum_psu_w": 200,
         "psu_requirement_w": 200,
@@ -793477,7 +794201,7 @@
         "max_displays": 2,
         "max_resolution": null,
         "length_mm": 165,
-        "tdp_w": null,
+        "tdp_w": 18,
         "recommended_psu_w": 200,
         "cooling": "Passive",
         "fan_count": null,
@@ -793502,6 +794226,7 @@
         "color": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
@@ -808129,9 +808854,9 @@
         "length_mm": 331,
         "gpu_length_mm": 331,
         "card_length_mm": 331,
-        "tdp_w": 304,
-        "tdp": "304W",
-        "power_consumption": 304,
+        "tdp_w": 330,
+        "tdp": "330W",
+        "power_consumption": 330,
         "recommended_psu_w": 750,
         "minimum_psu_w": 750,
         "psu_requirement_w": 750,
@@ -808319,7 +809044,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 331,
-        "tdp_w": 304,
+        "tdp_w": 330,
         "recommended_psu_w": 750,
         "cooling": "Air",
         "fan_count": 3,
@@ -808346,8 +809071,8 @@
         "recommended_psu_w": "vendor",
         "manufacturer": "vendor",
         "part_numbers": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker",
-        "tdp_w": "derived:gpu.chipset_table",
         "max_resolution": "derived:gpu.chipset_table",
         "fan_count": "derived:gpu.board_line_table",
         "cooling": "derived:gpu.fans_mean_air"
@@ -811224,6 +811949,9 @@
         "opengl_version": "4.4",
         "interface": "PCI-Ex1",
         "bus_interface": "PCI-Ex1",
+        "tdp_w": 15,
+        "tdp": "15W",
+        "power_consumption": 15,
         "color": "Black",
         "colour": "Black"
       },
@@ -811421,7 +812149,7 @@
         "max_displays": null,
         "max_resolution": null,
         "length_mm": null,
-        "tdp_w": null,
+        "tdp_w": 15,
         "recommended_psu_w": null,
         "cooling": null,
         "fan_count": null,
@@ -811440,6 +812168,7 @@
         "color": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
@@ -811489,6 +812218,9 @@
         "length_mm": 170,
         "gpu_length_mm": 170,
         "card_length_mm": 170,
+        "tdp_w": 17,
+        "tdp": "17W",
+        "power_consumption": 17,
         "recommended_psu_w": 300,
         "minimum_psu_w": 300,
         "psu_requirement_w": 300,
@@ -811645,7 +812377,7 @@
         "max_displays": null,
         "max_resolution": null,
         "length_mm": 170,
-        "tdp_w": null,
+        "tdp_w": 17,
         "recommended_psu_w": 300,
         "cooling": null,
         "fan_count": null,
@@ -811669,6 +812401,7 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
@@ -811715,6 +812448,9 @@
         "length_mm": 170,
         "gpu_length_mm": 170,
         "card_length_mm": 170,
+        "tdp_w": 17,
+        "tdp": "17W",
+        "power_consumption": 17,
         "recommended_psu_w": 300,
         "minimum_psu_w": 300,
         "psu_requirement_w": 300,
@@ -811873,7 +812609,7 @@
         "max_displays": null,
         "max_resolution": null,
         "length_mm": 170,
-        "tdp_w": null,
+        "tdp_w": 17,
         "recommended_psu_w": 300,
         "cooling": null,
         "fan_count": null,
@@ -811895,6 +812631,7 @@
         "recommended_psu_w": "vendor",
         "model": "vendor",
         "manufacturer": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
@@ -816369,9 +817106,9 @@
         "length_mm": 191,
         "gpu_length_mm": 191,
         "card_length_mm": 191,
-        "tdp_w": 130,
-        "tdp": "130W",
-        "power_consumption": 130,
+        "tdp_w": 70,
+        "tdp": "70W",
+        "power_consumption": 70,
         "recommended_psu_w": 300,
         "minimum_psu_w": 300,
         "psu_requirement_w": 300,
@@ -816611,7 +817348,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 191,
-        "tdp_w": 130,
+        "tdp_w": 70,
         "recommended_psu_w": 300,
         "cooling": "Air",
         "fan_count": 2,
@@ -816635,7 +817372,7 @@
         "opengl": "vendor",
         "manufacturer": "vendor",
         "part_numbers": "vendor",
-        "tdp_w": "reference",
+        "tdp_w": "override",
         "fan_count": "catalog",
         "hdmi_outputs": "catalog",
         "dp_outputs": "catalog",
@@ -837437,6 +838174,9 @@
         "length_mm": 240,
         "gpu_length_mm": 240,
         "card_length_mm": 240,
+        "tdp_w": 170,
+        "tdp": "170W",
+        "power_consumption": 170,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -837808,7 +838548,7 @@
         "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 240,
-        "tdp_w": null,
+        "tdp_w": 170,
         "recommended_psu_w": 450,
         "cooling": "Air",
         "fan_count": 2,
@@ -837846,6 +838586,7 @@
         "fan_count": "vendor",
         "directx": "vendor",
         "opengl": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker",
         "interface": "derived:gpu.chipset_table"
       }
@@ -837907,6 +838648,9 @@
         "length_mm": 244,
         "gpu_length_mm": 244,
         "card_length_mm": 244,
+        "tdp_w": 170,
+        "tdp": "170W",
+        "power_consumption": 170,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -838230,7 +838974,7 @@
         "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 244,
-        "tdp_w": null,
+        "tdp_w": 170,
         "recommended_psu_w": 450,
         "cooling": "Air",
         "fan_count": 2,
@@ -838268,6 +839012,7 @@
         "core_clock_mhz": "vendor",
         "directx": "vendor",
         "opengl": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker",
         "interface": "derived:gpu.chipset_table"
       }
@@ -838327,6 +839072,9 @@
         "length_mm": 200,
         "gpu_length_mm": 200,
         "card_length_mm": 200,
+        "tdp_w": 136,
+        "tdp": "136W",
+        "power_consumption": 136,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -838519,7 +839267,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 200,
-        "tdp_w": null,
+        "tdp_w": 136,
         "recommended_psu_w": 450,
         "cooling": "Air",
         "fan_count": 2,
@@ -838546,6 +839294,7 @@
         "manufacturer": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker",
         "recommended_psu_w": "derived:gpu.chipset_table",
         "max_resolution": "derived:gpu.chipset_table",
@@ -839494,6 +840243,9 @@
         "length_mm": 300,
         "gpu_length_mm": 300,
         "card_length_mm": 300,
+        "tdp_w": 182,
+        "tdp": "182W",
+        "power_consumption": 182,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -839890,7 +840642,7 @@
         "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 300,
-        "tdp_w": null,
+        "tdp_w": 182,
         "recommended_psu_w": 450,
         "cooling": "Air",
         "fan_count": 3,
@@ -839928,6 +840680,7 @@
         "external_power": "vendor",
         "color": "vendor",
         "fan_count": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
@@ -839985,6 +840738,9 @@
         "length_mm": 240,
         "gpu_length_mm": 240,
         "card_length_mm": 240,
+        "tdp_w": 170,
+        "tdp": "170W",
+        "power_consumption": 170,
         "recommended_psu_w": 450,
         "minimum_psu_w": 450,
         "psu_requirement_w": 450,
@@ -840381,7 +841137,7 @@
         "max_displays": 3,
         "max_resolution": "7680x4320",
         "length_mm": 240,
-        "tdp_w": null,
+        "tdp_w": 170,
         "recommended_psu_w": 450,
         "cooling": "Air",
         "fan_count": 2,
@@ -840419,6 +841175,7 @@
         "external_power": "vendor",
         "color": "vendor",
         "fan_count": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker"
       }
     },
@@ -842958,9 +843715,9 @@
         "length_mm": 331,
         "gpu_length_mm": 331,
         "card_length_mm": 331,
-        "tdp_w": 220,
-        "tdp": "220W",
-        "power_consumption": 220,
+        "tdp_w": 245,
+        "tdp": "245W",
+        "power_consumption": 245,
         "recommended_psu_w": 650,
         "minimum_psu_w": 650,
         "psu_requirement_w": 650,
@@ -843165,7 +843922,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 331,
-        "tdp_w": 220,
+        "tdp_w": 245,
         "recommended_psu_w": 650,
         "cooling": "Air",
         "fan_count": 3,
@@ -843200,10 +843957,10 @@
         "fan_count": "vendor",
         "part_numbers": "vendor",
         "length_mm": "override",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker",
         "directx": "derived:gpu.chipset_table",
         "opengl": "derived:gpu.chipset_table",
-        "tdp_w": "derived:gpu.chipset_table",
         "interface": "derived:gpu.chipset_table"
       }
     },
@@ -844827,9 +845584,9 @@
         "length_mm": 331,
         "gpu_length_mm": 331,
         "card_length_mm": 331,
-        "tdp_w": 304,
-        "tdp": "304W",
-        "power_consumption": 304,
+        "tdp_w": 330,
+        "tdp": "330W",
+        "power_consumption": 330,
         "recommended_psu_w": 750,
         "minimum_psu_w": 750,
         "psu_requirement_w": 750,
@@ -845017,7 +845774,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 331,
-        "tdp_w": 304,
+        "tdp_w": 330,
         "recommended_psu_w": 750,
         "cooling": "Air",
         "fan_count": 3,
@@ -845044,8 +845801,8 @@
         "recommended_psu_w": "vendor",
         "manufacturer": "vendor",
         "part_numbers": "vendor",
+        "tdp_w": "override",
         "chip_manufacturer": "derived:gpu.chipset_maker",
-        "tdp_w": "derived:gpu.chipset_table",
         "max_resolution": "derived:gpu.chipset_table",
         "fan_count": "derived:gpu.board_line_table",
         "cooling": "derived:gpu.fans_mean_air"
@@ -1267725,6 +1268482,7 @@
           "Mini ITX",
           "Micro ATX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 300,
         "max_cooler_height_mm": 140,
         "drive_bays_35": 2,
@@ -1268169,9 +1268927,9 @@
         "length_mm": 358,
         "gpu_length_mm": 358,
         "card_length_mm": 358,
-        "tdp_w": 575,
-        "tdp": "575W",
-        "power_consumption": 575,
+        "tdp_w": 600,
+        "tdp": "600W",
+        "power_consumption": 600,
         "recommended_psu_w": 1000,
         "minimum_psu_w": 1000,
         "psu_requirement_w": 1000,
@@ -1268421,7 +1269179,7 @@
         "max_displays": 4,
         "max_resolution": "7680x4320",
         "length_mm": 358,
-        "tdp_w": 575,
+        "tdp_w": 600,
         "recommended_psu_w": 1000,
         "cooling": "Air",
         "fan_count": 4,
@@ -1268452,12 +1269210,12 @@
         "opengl": "vendor",
         "external_power": "catalog",
         "recommended_psu_w": "vendor",
+        "tdp_w": "override",
         "fan_count": "catalog",
         "hdmi_outputs": "catalog",
         "dp_outputs": "catalog",
         "boost_clock_mhz": "vendor",
         "chip_manufacturer": "derived:gpu.chipset_maker",
-        "tdp_w": "derived:gpu.chipset_table",
         "max_resolution": "derived:gpu.chipset_table",
         "cooling": "derived:gpu.fans_mean_air"
       }
@@ -1269786,6 +1270544,7 @@
           "Micro ATX",
           "Mini ITX"
         ],
+        "psu_support": null,
         "max_gpu_length_mm": 400,
         "max_cooler_height_mm": 170,
         "drive_bays_35": 2,
@@ -1295072,7 +1295831,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "c591e8596b0cd6b8f970a2a99aa153c9a27cb513",
+  "source_revision": "d4ff4cd9735dc4d339d6f8803c8fe2252c5341c5",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1296433,6 +1297192,13 @@
           "1pc:179942"
         ]
       },
+      "model:case:118v2-1u-d-rackmount": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:62346",
+          "tms:D-118V2-ITX"
+        ]
+      },
       "model:case:120mm-3x120mm-5000d-airflow-glass-icue-mid-rgb-rgb-series-tempered-tower-black": {
         "category": "case",
         "listing_keys": [
@@ -1296531,6 +1297297,20 @@
         "listing_keys": [
           "1pc:215502",
           "tms:FD-C-POA2A-02"
+        ]
+      },
+      "model:case:2-era-grey": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:172726",
+          "tms:FD-C-ERA2N-02"
+        ]
+      },
+      "model:case:2-era-midnight-blue": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:172727",
+          "tms:FD-C-ERA2N-03"
         ]
       },
       "model:case:2-era-white": {
@@ -1296668,6 +1297448,18 @@
         "listing_keys": [
           "1pc:221844",
           "ivory:176278"
+        ]
+      },
+      "model:case:2u-502-chasis-rm23-server": {
+        "category": "case",
+        "listing_keys": [
+          "tms:SST-RM23-502-MINI"
+        ]
+      },
+      "model:case:2u-case-microatx-rackmount": {
+        "category": "case",
+        "listing_keys": [
+          "tms:D-213-MATX"
         ]
       },
       "model:case:2u-case-performance-rackmount": {
@@ -1297112,6 +1297904,12 @@
           "tms:A3W"
         ]
       },
+      "model:case:a3-matx-wood-white": {
+        "category": "case",
+        "listing_keys": [
+          "ivory:138114"
+        ]
+      },
       "model:case:a3-wood-black": {
         "category": "case",
         "listing_keys": [
@@ -1297191,6 +1297989,19 @@
           "tms:SST-ALG1MW"
         ]
       },
+      "model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:93769",
+          "tms:PC-TU150WA"
+        ]
+      },
+      "model:case:aluminum-case-pc-tg-tu150-black": {
+        "category": "case",
+        "listing_keys": [
+          "tms:PC-TU150WX"
+        ]
+      },
       "model:case:aorus-c400-black": {
         "category": "case",
         "listing_keys": [
@@ -1297244,6 +1298055,20 @@
           "tms:AX90"
         ]
       },
+      "model:case:b4-case-mesh-black": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:219285",
+          "tms:B4X"
+        ]
+      },
+      "model:case:b4-case-mesh-white": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:219287",
+          "tms:B4W"
+        ]
+      },
       "model:case:b4-case-wood-black": {
         "category": "case",
         "listing_keys": [
@@ -1297276,6 +1298101,13 @@
         "listing_keys": [
           "1pc:176975",
           "tms:FD-C-MOD1N-02"
+        ]
+      },
+      "model:case:black-ridge-black": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:176977",
+          "tms:FD-C-RID1N-11"
         ]
       },
       "model:case:bu-cobalt-era-era-itx-itx-tg": {
@@ -1297357,6 +1298189,12 @@
         "listing_keys": [
           "1pc:207720",
           "tms:GB-C500P-ST"
+        ]
+      },
+      "model:case:c6-white-white": {
+        "category": "case",
+        "listing_keys": [
+          "ivory:95028"
         ]
       },
       "model:case:c6-wood-black": {
@@ -1297684,6 +1298522,26 @@
         "listing_keys": [
           "1pc:85166",
           "tms:MCB-B511D-KGNN-RGA"
+        ]
+      },
+      "model:case:masterbox-nr200": {
+        "category": "case",
+        "listing_keys": [
+          "tms:MCB-NR200-KNNN-S00"
+        ]
+      },
+      "model:case:masterbox-nr200p": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:96942",
+          "tms:MCB-NR200P-KGNN-S00"
+        ]
+      },
+      "model:case:masterbox-nr200p-2": {
+        "category": "case",
+        "listing_keys": [
+          "1pc:96944",
+          "tms:MCB-NR200P-WGNN-S00"
         ]
       },
       "model:case:masterbox-nr600p-black": {
@@ -1300806,6 +1301664,12 @@
           "tms:GP10016G"
         ]
       },
+      "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "tms:11348-08-20G"
+        ]
+      },
       "model:gpu:16gd-5060-ai-aorus-box-gv-n506tixeb-rtx-ti-16gb": {
         "category": "gpu",
         "listing_keys": [
@@ -1300858,6 +1301722,18 @@
           "tms:31004-18-40A"
         ]
       },
+      "model:gpu:2270-e-firepro-gl-pci-x16-1gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "1pc:48118"
+        ]
+      },
+      "model:gpu:2270-e-firepro-pci-x16-1gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "tms:100-505849"
+        ]
+      },
       "model:gpu:24g-4000-blackwell-pro-rtx-24gb": {
         "category": "gpu",
         "listing_keys": [
@@ -1300869,6 +1301745,13 @@
         "category": "gpu",
         "listing_keys": [
           "1pc:216918"
+        ]
+      },
+      "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "1pc:197617",
+          "tms:N3050WF2OCV26GD"
         ]
       },
       "model:gpu:32g-32gd-5090-aorus-geforce-gv-n5090aorusx-rtx-waterforce-wb-wb-xtreme-32gb": {
@@ -1301011,6 +1301894,27 @@
           "1pc:222805"
         ]
       },
+      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "1pc:214268",
+          "ivory:133689",
+          "tms:11350-03-20G"
+        ]
+      },
+      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "ivory:133692",
+          "tms:11350-04-20G"
+        ]
+      },
+      "model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "tms:11351-14-10G"
+        ]
+      },
       "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
         "category": "gpu",
         "listing_keys": [
@@ -1301054,6 +1301958,12 @@
         "listing_keys": [
           "ivory:175537",
           "tms:RX-97TRGBBB9"
+        ]
+      },
+      "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "tms:11348-09-20G"
         ]
       },
       "model:gpu:a400-gddr6-rtx-4gb": {
@@ -1307083,6 +1307993,11 @@
     ],
     [
       "case:lian-li:a4-h2o-pcie4",
+      "psu_support",
+      "937f3f0ec970cc308a6860d3172973ec24ce3b9fcb526cdd75d50b3bfdd01d5d"
+    ],
+    [
+      "case:lian-li:a4-h2o-pcie4",
       "type",
       "cc103ced279fccff7959796892ec414f1b9456d7fee8147e4f73207980deebea"
     ],
@@ -1307090,6 +1308005,11 @@
       "case:lian-li:a4-h2o-silver",
       "model",
       "fb835470863847f5dfb1ac1f20719545a3248c8fb7ece008d131f343eec4370f"
+    ],
+    [
+      "case:lian-li:a4-h2o-silver",
+      "psu_support",
+      "6f9d2be9bd2fdec40df2564620c57f4d92ee29fb6ede7e0071539385d998288a"
     ],
     [
       "case:lian-li:a4-h2o-silver",
@@ -1307887,6 +1308807,11 @@
       "0be51c5df8094b0fd473bd390e6d44af5c5ae2f0078e1097400e067687e0315c"
     ],
     [
+      "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black",
+      "psu_support",
+      "e7a9842b3f0509c6f12a2a36275effd55899f027cfc381d063dd2b7cb432bc5c"
+    ],
+    [
       "model:case:0-4-mitx-ridge-white",
       "dimensions_mm",
       "4ee8f7d6764484ffdebfb028807ffcd0c53fd3afd64c6100f419e776b63283f1"
@@ -1307897,6 +1308822,11 @@
       "b4d3cfe901e28427e9db00b9e0f7ef13ac4948ee9c5d9de09bac21833d5ad5df"
     ],
     [
+      "model:case:0-4-mitx-ridge-white",
+      "psu_support",
+      "b5ac2c97056fbafa1479f19f3d5ec90b8b1220d888a351db22f0b10d6629b99b"
+    ],
+    [
       "model:case:0-htpc-milo-ml03-slim-usb3-black",
       "mb_form_factors",
       "3a2dad2a4d84ec34402313785a618dae442566b32e90698861dd60cfd5f69ab9"
@@ -1307905,6 +1308835,11 @@
       "model:case:0-htpc-milo-ml03-slim-usb3-black",
       "model",
       "91b2510a4b1d19c04ac95557d361cb4d772ccd4bf604f5d65fc0c0f5a406f492"
+    ],
+    [
+      "model:case:0-htpc-milo-ml03-slim-usb3-black",
+      "psu_support",
+      "ede0c3eb6866a8deb31a0d07b8f64add975073197e3e3216c955d42d8aca3171"
     ],
     [
       "model:case:01-7-c-compact-def7c-define-fd-black",
@@ -1307949,6 +1308884,11 @@
     [
       "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black",
       "max_gpu_length_mm",
+      "1100fef554c7c305f1f03be6e82db45133b659bc3bfc699d500377309afed4d1"
+    ],
+    [
+      "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black",
+      "psu_support",
       "1100fef554c7c305f1f03be6e82db45133b659bc3bfc699d500377309afed4d1"
     ],
     [
@@ -1308142,6 +1309082,16 @@
       "037fb1c823845cc77827a0407d62e487ba1812f2ccb5d54ff87f485c8fadcfe3"
     ],
     [
+      "model:case:1-m-performance-black",
+      "psu_support",
+      "5a9b5ea38d58917970eb18e0dcaee1eaf429a6b73b82b8ae954eed306a44f384"
+    ],
+    [
+      "model:case:1-m-performance-black-2",
+      "psu_support",
+      "cd91ac17d2bd003a8ab839d7d43e13ada6c623e4988c149c2273d3bd599d3bc7"
+    ],
+    [
       "model:case:100r-mag-pano-pz",
       "mb_form_factors",
       "cb1d22cdb377ac55f6d8ce0eec8209f3665f83d8862eaee454eed18d5eda18ce"
@@ -1308168,6 +1309118,11 @@
     ],
     [
       "model:case:118v2-1u-d-rackmount",
+      "psu_support",
+      "8e73c925c76b50f93e0956ee0c5dbb1aaf6d66e374b765116c7d66234e93b68d"
+    ],
+    [
+      "model:case:118v2-1u-d-rackmount",
       "type",
       "fc1d994a86c5aca6c329aa0a05ab8693cf41e8f097a601098fefc2be31f1d2e2"
     ],
@@ -1308188,6 +1309143,11 @@
     ],
     [
       "model:case:14-sugo-black",
+      "psu_support",
+      "532ecf929d1cdc2dda6fe52b55604bcede39bf8106a334c351aa8831b3197433"
+    ],
+    [
+      "model:case:14-sugo-black",
       "volume_l",
       "40887f81e81c373ca5de43c8c82e0e336563e9867147ceee639ed1f619f52878"
     ],
@@ -1308202,14 +1309162,34 @@
       "f7a742a1e84d2e226b9a63fbf9537564c6cf9753d911ea994f7b247b6d5e42f5"
     ],
     [
+      "model:case:16-sg16b-sst-sugo-black",
+      "psu_support",
+      "252e339238d46a62a5b5bff4f5c16553de4999cd647b297a8b21368d518ad0f1"
+    ],
+    [
       "model:case:1fc7-2fc7r-bk-uv6-uv6-black",
       "max_gpu_length_mm",
       "7f904c17f0fc083a195d010377bdc839893bd134722fa8c5ceb1aae441d86a03"
     ],
     [
+      "model:case:2-era-grey",
+      "psu_support",
+      "38718409f42484378d9bd5520411107446bbc54c12762d9bc52baf9b25d10446"
+    ],
+    [
+      "model:case:2-era-midnight-blue",
+      "psu_support",
+      "52d59173003388b04c99a74156afca7b838379ab522f532e4ec5ce51e0292d27"
+    ],
+    [
       "model:case:2-era-white",
       "color",
       "046da5c94aae4798a225b60f473eb4e93d7037096dc62dd8f772764d92f658e8"
+    ],
+    [
+      "model:case:2-era-white",
+      "psu_support",
+      "8127addaa312fea6db72936a41523e5e3ae69f042c8136f9e6997d8c17e82c7a"
     ],
     [
       "model:case:205-lancool-white",
@@ -1308267,6 +1309247,16 @@
       "d851bb95548b720ee2b0699f6c17ee231bfadca8d4892184d9be956fd756dc7d"
     ],
     [
+      "model:case:2u-502-chasis-rm23-server",
+      "psu_support",
+      "8a8224066212a02f61fa4a1a6da7131e0d11798c4dea9885f8352e62bf41f1e5"
+    ],
+    [
+      "model:case:2u-case-microatx-rackmount",
+      "psu_support",
+      "6aa0aa982bf2c71c502804361f94d527a8e2e7e183b16a1e5d10ae50f5c63c20"
+    ],
+    [
       "model:case:3-ambience-clear-meshify-pro-tg-tint-white",
       "max_cooler_height_mm",
       "30621c329d633bcb079d76e145b9f3d846cd04d1d7c6dfe4e8ef3a56440dd786"
@@ -1308295,6 +1309285,11 @@
       "model:case:304-node-black",
       "max_cooler_height_mm",
       "9eac298c03296cf210cecd0fe96ef338ca3344f6b21d344631b89998fad48d62"
+    ],
+    [
+      "model:case:304-node-black",
+      "psu_support",
+      "319d770e6c51768b49d1d4d0002fc73ba0e2e3e61fd94108d9efc61fd444509b"
     ],
     [
       "model:case:3500x-black",
@@ -1308583,8 +1309578,18 @@
     ],
     [
       "model:case:a3-a3w-white",
+      "psu_support",
+      "606b59df72a3f67978c9daa47c67e672b0018fb4dcf6332e9448570710358da4"
+    ],
+    [
+      "model:case:a3-a3w-white",
       "type",
       "f4683ef9c7b2ad827f4922f885d24827511d5fd0a530628d56041d0e4b9f326a"
+    ],
+    [
+      "model:case:a3-a3x-black",
+      "psu_support",
+      "9019d46338f755b6d6228e488d44c23e8d27a35e708cb94c6c27ddae0b7a292c"
     ],
     [
       "model:case:a3-a3x-black",
@@ -1308597,9 +1309602,39 @@
       "fbe5cc150948392252e1093ef33f42175dcbf677a953ceb9f5f711c29ee43db2"
     ],
     [
+      "model:case:a3-matx-wood-white",
+      "psu_support",
+      "7a545d64755918360d576bbec7e1d780d5a5755edb9d0a1e15685f73b1eaa457"
+    ],
+    [
       "model:case:a3-wood-black",
       "max_gpu_length_mm",
       "942db9831f0bc15b0fd73c5ff6e60c44019c4462b2a87a39f16521eb3f5782a0"
+    ],
+    [
+      "model:case:a3-wood-black",
+      "psu_support",
+      "942db9831f0bc15b0fd73c5ff6e60c44019c4462b2a87a39f16521eb3f5782a0"
+    ],
+    [
+      "model:case:a3-wood-black-2",
+      "psu_support",
+      "a7b5f098d93cfb822bdc41cde07cb9a2075b7898fff98d7c6048ed2c50d030b3"
+    ],
+    [
+      "model:case:a3-wood-white",
+      "psu_support",
+      "445f0098f8e11f9ab2217db542734ca0ce8b3587cd3357d34cda607fc5527014"
+    ],
+    [
+      "model:case:a3-wood-white-midtower",
+      "psu_support",
+      "a1216cc97549e6aa00f41fdcb7ca5ad08c17ce8e5f7dd945ec8334ce01e98edc"
+    ],
+    [
+      "model:case:a4-case-h2o-black",
+      "psu_support",
+      "8cb4bdd1b5320fe7eff8b6628e937ced213bc93710c1994aa7d45c33791c5670"
     ],
     [
       "model:case:ac700g-aorus-c700-gb-black",
@@ -1308632,9 +1309667,29 @@
       "5d403c361e17d8087b661eaea8a86db6f7fb24cfe4fc6cdeee42351b010c49d9"
     ],
     [
+      "model:case:alta-g1m-black",
+      "psu_support",
+      "83b9551ac776eb4d6f30db476c065d026fc8cbdfc5d15d34e900edcd8e7a941b"
+    ],
+    [
       "model:case:alta-g1m-white",
       "max_cooler_height_mm",
       "d1df886aad97a050fff9074f0e4ccff9de475df2c06ae0284bb46c9fc45ac80e"
+    ],
+    [
+      "model:case:alta-g1m-white",
+      "psu_support",
+      "b0896b261e6fad96c7b372c3456327f0c80654f0cf5e6017a1af482e9e8766a7"
+    ],
+    [
+      "model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver",
+      "psu_support",
+      "692a8b71da04aa1fbb179989c8945c38ae823f07e44ccd1f28cf1b6d258b8e78"
+    ],
+    [
+      "model:case:aluminum-case-pc-tg-tu150-black",
+      "psu_support",
+      "0d2280eec3032cf666d928a20eb749e820fc5bf9dee70b7e6e5f9b7b88806fb9"
     ],
     [
       "model:case:aorus-c400-black",
@@ -1308682,13 +1309737,33 @@
       "afda82bbac8c56871c3ad2ed90969a5da2b80635aa7aff199d887c5d2568d706"
     ],
     [
+      "model:case:b4-case-mesh-black",
+      "psu_support",
+      "57ee42adeea6f3939d23f10330e11ff774be26142aa6c9582c32a11a4effc00e"
+    ],
+    [
+      "model:case:b4-case-mesh-white",
+      "psu_support",
+      "e513e3b58b8327e4d749ce49f05447cd42cacc5c3f25e9487f2b8e19614a1fe7"
+    ],
+    [
       "model:case:b4-case-wood-black",
       "max_gpu_length_mm",
       "ed47561404795ddc96698295a106e04ad87c85c565e51f1d14ccf047277afe37"
     ],
     [
+      "model:case:b4-case-wood-black",
+      "psu_support",
+      "ed47561404795ddc96698295a106e04ad87c85c565e51f1d14ccf047277afe37"
+    ],
+    [
       "model:case:b4-case-wood-white",
       "max_gpu_length_mm",
+      "9700b68e8379fec09cfbacdf03537a6bfafd8ce69ffcf75553d20c18df5e1e61"
+    ],
+    [
+      "model:case:b4-case-wood-white",
+      "psu_support",
       "9700b68e8379fec09cfbacdf03537a6bfafd8ce69ffcf75553d20c18df5e1e61"
     ],
     [
@@ -1308717,6 +1309792,16 @@
       "d6b13cf4dad5150b412a98deaf2454ec7483b402d42a8c526b4fb059be5aa9e7"
     ],
     [
+      "model:case:black-mood-black",
+      "psu_support",
+      "40761eee509ef78b283d0e4b772de78599475536969ab0f71d9053aa5cf2fc73"
+    ],
+    [
+      "model:case:black-ridge-black",
+      "psu_support",
+      "e6b6d36f41e14c9d07b0c7819f4446a9c67bd41faa05cc26719383f13ee01b86"
+    ],
+    [
       "model:case:black-t7-black",
       "color",
       "d9c42d6dc339a02c5328a39e71348936e06c1c3048c81177ecc4860a1299853c"
@@ -1308724,6 +1309809,11 @@
     [
       "model:case:bu-cobalt-era-era-itx-itx-tg",
       "max_gpu_length_mm",
+      "aa57d6b0739c404c10e43b829ad89c1a5c2745e37ae0b96952b6b80370e4eb50"
+    ],
+    [
+      "model:case:bu-cobalt-era-era-itx-itx-tg",
+      "psu_support",
       "aa57d6b0739c404c10e43b829ad89c1a5c2745e37ae0b96952b6b80370e4eb50"
     ],
     [
@@ -1308762,9 +1309852,19 @@
       "9cab7b677afc9b155da07218664300978da8c58e13b6a97fdf0f05ee29aa381d"
     ],
     [
+      "model:case:c6-white-white",
+      "psu_support",
+      "114465d7483f38ebdd58c4ef8bba0f9184a1d311d0fc2ecb421238c8097cf22f"
+    ],
+    [
       "model:case:case-cs382-black",
       "max_cooler_height_mm",
       "9d5ad8bdb5effae8a2b39dee62d3bcb591fb29dadcd66874cf33a17ac1488d29"
+    ],
+    [
+      "model:case:case-cs382-black",
+      "psu_support",
+      "533f8b12a246fbd04818f8a9ba94e0d43842c103aef04b9711f0cad6763cfd7d"
     ],
     [
       "model:case:case-digital-m-o11-vision-black",
@@ -1308784,6 +1309884,11 @@
     [
       "model:case:chp-era-era-gold-itx-itx-tg-gold",
       "max_gpu_length_mm",
+      "a97bf4853c410009771f9e5e688735bcaac324119fbbb3d714d548cd7bed2d88"
+    ],
+    [
+      "model:case:chp-era-era-gold-itx-itx-tg-gold",
+      "psu_support",
       "a97bf4853c410009771f9e5e688735bcaac324119fbbb3d714d548cd7bed2d88"
     ],
     [
@@ -1308952,13 +1310057,28 @@
       "d0d70d002715cccec3cc90617451eccfd4a8f79cd22fc8515f771e94a37ea8f4"
     ],
     [
+      "model:case:gd09-black",
+      "psu_support",
+      "9976bbb522ffe6a7bdeede22f526143352ff74f4a3d297dcf19871dc91ba9c15"
+    ],
+    [
       "model:case:gray-light-mood-grey",
       "max_cooler_height_mm",
       "78317b1db87793cbbb526aa78c42b38bbb76b120ce60161e6eb31b8cfb386173"
     ],
     [
+      "model:case:gray-light-mood-grey",
+      "psu_support",
+      "7813d3fcfa4a267fcd007e601ae3eebf798d8e8bb1be4b70bdbf03c4f7aecfaa"
+    ],
+    [
       "model:case:h100-mastercase-grey",
       "max_gpu_length_mm",
+      "23873da664f7713cd9872940976653ab6fcc8829691f61511d2a3ac8dc0806dd"
+    ],
+    [
+      "model:case:h100-mastercase-grey",
+      "psu_support",
       "23873da664f7713cd9872940976653ab6fcc8829691f61511d2a3ac8dc0806dd"
     ],
     [
@@ -1308985,6 +1310105,11 @@
       "model:case:h500p-mastercase-mesh-black",
       "max_gpu_length_mm",
       "0b41f2dda7a4361df0f035fe8e5c27a295b8fa2de1db9615762cf29c06d83510"
+    ],
+    [
+      "model:case:isk110-u3-vesa-black",
+      "psu_support",
+      "a2ee1d6077a74bd2f6e6f5df06a95b3ab9c2e9fa228db22f7278a1c7f0186a50"
     ],
     [
       "model:case:k501l-k501l-kgnn-masterbox-mcb-rgb-sr1-black",
@@ -1309025,6 +1310150,21 @@
       "model:case:masterbox-mb511-black",
       "max_gpu_length_mm",
       "e344bc79588c3239ab984087f4bc64235aa1f68fb83488f23bcd96ba1f62a7c7"
+    ],
+    [
+      "model:case:masterbox-nr200",
+      "psu_support",
+      "7cc9a24ad241d158a2242539388eb1c43a59af3dd7a33e2952b8fcdf7eda25c3"
+    ],
+    [
+      "model:case:masterbox-nr200p",
+      "psu_support",
+      "5e6e472c981a30a1ca9e8c788c786e3cc6a6dbe2829e4e123d05c385231024de"
+    ],
+    [
+      "model:case:masterbox-nr200p-2",
+      "psu_support",
+      "ee0ff11443bc52c38509d0c3cebdd3b539c146297b298e46464ffbd7d6f4cc69"
     ],
     [
       "model:case:masterbox-nr600p-black",
@@ -1309117,9 +1310257,19 @@
       "bd2772a56c5ef2da8b60a74529e1cbf377e23fcc25ccb93f4dc9199a87fb3a00"
     ],
     [
+      "model:case:q58-black",
+      "psu_support",
+      "4153aebd0a4e62eafa11573a10e41a73d04cac74b61eb4fae1e4fc0228f4f9d8"
+    ],
+    [
       "model:case:raven-rvz02-black",
       "max_cooler_height_mm",
       "50eaa5f98c672726d06115d12151ed42ff66d2557d61ce1b6554aa314f374706"
+    ],
+    [
+      "model:case:raven-rvz02-black",
+      "psu_support",
+      "2387cb83ba12bac207c29de3630d0cd50b4c52ef93d1796bf2d270f7c484d4bd"
     ],
     [
       "model:case:raven-rvz03-white",
@@ -1309127,9 +1310277,19 @@
       "963de2f84f2c10d73ad9125bf9ce7a354de0c89ac4b9e70faeffc23c364ed68f"
     ],
     [
+      "model:case:raven-rvz03-white",
+      "psu_support",
+      "1d88bff412b3b3340a89223aaeb2ca560a5de0c4e5c3561f5ebfa19c2d3ce671"
+    ],
+    [
       "model:case:sg13-sugo-white",
       "max_gpu_length_mm",
       "eaa200bd20fe5e54e8a198596b439dbda05027c67cea9d8bf304de854b7d9fc9"
+    ],
+    [
+      "model:case:sg13-sugo-white",
+      "psu_support",
+      "20d27d53d75290ed068031aa27b379c07ccfe3eccc9723aeed1ab73d3a2b42b1"
     ],
     [
       "model:case:silver-t7-wood",
@@ -1310887,9 +1312047,19 @@
       "8279ab45b1b27d9d1c4fa048326aba7efb1e44a267296e83961bcd8605763376"
     ],
     [
+      "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+      "tdp_w",
+      "aaedca82dee19bae3f299b92254e8f8f74df7f9b56d3eb50999a9ee02ec80052"
+    ],
+    [
       "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
       "model",
       "d429fbf8df4e0a01abc44369963f0bb2902df21e1af7b34bc2de45953175e93e"
+    ],
+    [
+      "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+      "tdp_w",
+      "c1f612fec8032e1ca7f6bd63b7e3d9718d2cd3fffc5b3590dd702263f09d1103"
     ],
     [
       "model:gpu:03-11348-20g-9070-gaming-pulse-rx-xt-16gb",
@@ -1310982,6 +1312152,11 @@
       "34365dd393d5daeb445b3d4112c38bad63763341e0526a8dc661807176732ecd"
     ],
     [
+      "model:gpu:16-300-e-nvs-pci-quadro-x",
+      "tdp_w",
+      "8630d93b653b3aa570b4a4357670b8df3ab7d5c33811b0dea6f75d6ec5fcb2ed"
+    ],
+    [
       "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
       "length_mm",
       "77aac0701a67d3c936b770f3b72249db4d12eaa964cd5d1c21c953ca6bcb88d8"
@@ -1311015,6 +1312190,11 @@
       "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb",
       "chipset",
       "3ec85b8c84b2fa0b519c79be89fc55a703b161835bce760e9ffc88bb120b3c1d"
+    ],
+    [
+      "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb",
+      "tdp_w",
+      "3ce4c2ef7b4cf51bd3dca1c8352646f774f53d455affe4b63824f827637aebe1"
     ],
     [
       "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb",
@@ -1311052,6 +1312232,21 @@
       "4cae6fab355eaa41b6306deba76a54c225d195d24fb694a452ae9c7a828c0c06"
     ],
     [
+      "model:gpu:2270-512m-amd-ex1-firepro-pci",
+      "tdp_w",
+      "abb626c5924a887aa350b0f4145f3d42c2815e4d32cd238ba2931f81c8697abb"
+    ],
+    [
+      "model:gpu:2270-e-firepro-gl-pci-x16-1gb",
+      "tdp_w",
+      "9eb633a7f05ca263bc77c64603e6603a4c65f3ed366aaba3fef540dc7c675825"
+    ],
+    [
+      "model:gpu:2270-e-firepro-pci-x16-1gb",
+      "tdp_w",
+      "c42baa4b7a25f81d0854392c76fda2d0aad6c9cc9201fd03b918465f21cb2d87"
+    ],
+    [
       "model:gpu:24g-4000-blackwell-pro-rtx-24gb",
       "length_mm",
       "fafa6934a2a772823cf5157933f3bd22074d2cee4061d7e2abbb9ba9d46e8338"
@@ -1311065,6 +1312260,11 @@
       "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
       "model",
       "a269b5511e185b8c7589837bbecf868441718f672d56bea78590a6f9ef1a61de"
+    ],
+    [
+      "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb",
+      "tdp_w",
+      "8ce7bb520652779d94868affc3e755a062b83d21bbcc0ed63cf0876f49d5f958"
     ],
     [
       "model:gpu:32g-32gd-5090-aorus-geforce-gv-n5090aorusx-rtx-waterforce-wb-wb-xtreme-32gb",
@@ -1311207,6 +1312407,11 @@
       "1fb324fafe3986501e4e3782384cf11a7701cea77909336cc2f0ef6b818a26b3"
     ],
     [
+      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
+      "tdp_w",
+      "7250d07e6489fed614377b0e7fc79abb2b4200bfc4d65acef56fff14b4dbae28"
+    ],
+    [
       "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
       "max_displays",
       "b571cd88f1f0c22ed8d8575006bf34ba15449d2679b16effcd1bc59df7f1e12d"
@@ -1311215,6 +1312420,16 @@
       "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
       "recommended_psu_w",
       "c1b5d1e1f04be91b8fdbae5d9cc5136fc2a5fb0da73392a888f8718c40e4b84c"
+    ],
+    [
+      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
+      "tdp_w",
+      "c09e304f2230fdf99b78fd5eb7d7fd8e3f0f0108cfa26cf580bfa3f558aa13fd"
+    ],
+    [
+      "model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb",
+      "tdp_w",
+      "fec73a5b2c8a8a0d63e645004a6cc32d126e247d39bdda75a47f2f02ff2ad619"
     ],
     [
       "model:gpu:9060-dual-gddr6-rx-xt-16gb",
@@ -1311242,6 +1312457,11 @@
       "e1971dcdb1694a76f3d3cf1d571410fdf21b462536986b1409674a4deb431cc7"
     ],
     [
+      "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
+      "tdp_w",
+      "01a81868e8d769a76481d713b9beb2804eb641f370fe4eb69a427722b974842a"
+    ],
+    [
       "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
       "length_mm",
       "35301e0f501ad5992882444eb792d4faf17307910de91cf3d8981bb04968226d"
@@ -1311255,6 +1312475,11 @@
       "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
       "recommended_psu_w",
       "fa1d33ce04cbd62f09c7fe15ad7750d7026ca8060b5765f5138195a00ce511be"
+    ],
+    [
+      "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
+      "tdp_w",
+      "35301e0f501ad5992882444eb792d4faf17307910de91cf3d8981bb04968226d"
     ],
     [
       "model:gpu:9060-gddr6-reaper-rx-xt-16gb",
@@ -1311277,9 +1312502,19 @@
       "60b332e12e57a69d5f161bbb775878a4dbb4258679e4482ce508779ee118f64c"
     ],
     [
+      "model:gpu:9070-amd-nitro-oc-radeon-rx-16gb",
+      "tdp_w",
+      "00d4e043e737d6510af4852c02e7cdba9ed8cc81c0362103128e63856c42f6b3"
+    ],
+    [
       "model:gpu:9070-mercury-oc-rx-xt-16gb",
       "recommended_psu_w",
       "fa5c14862367fd2343d6165f29c09a9660d96029ec4dbcd661d88afd62d04fd3"
+    ],
+    [
+      "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb",
+      "tdp_w",
+      "14e3862b769662eb736acd45527058564cd088abb1703b0bdd1397eeea46fe2c"
     ],
     [
       "model:gpu:a400-gddr6-rtx-4gb",
@@ -1315237,6 +1316472,11 @@
       "1e8954f8f1d74316f03d3b2f614c96abb3d96c488ef2b2ed1cdbd943227ad761"
     ],
     [
+      "mpn:gpu:90yv0lw0m0na00",
+      "tdp_w",
+      "3b3d4b815e63cb2e9d2bdbaef1c053f966291954ed5af57ce0710fdc73610a43"
+    ],
+    [
       "psu:1pc:1pc-222398",
       "length_mm",
       "7d96fd354f204fbbd96175ea8e9d16d8b72976e1b2c547883ec1fa591d5edc9d"
@@ -1315282,6 +1316522,16 @@
       "case:lian-li:a4-h2o-pcie4",
       "model",
       "cc8b0dbd8fd8aa0f8d778e05d9b65522218b505bca737ae85ef57e87e131138f"
+    ],
+    [
+      "case:lian-li:a4-h2o-pcie4",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "case:lian-li:a4-h2o-silver",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
     ],
     [
       "cpu:amd:ryzen-9-9950x3d",
@@ -1315459,9 +1316709,29 @@
       "f10d91a7596bf5a6773579ff1306afdc363b0be08602c768907c09261cad3a56"
     ],
     [
+      "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
       "model:case:0-4-case-q58-black",
       "psu_included",
       "ebe0d375d7938c93bcb983c5fd55e5ea7ac273fb58411d15e935e74e3812625b"
+    ],
+    [
+      "model:case:0-4-case-q58-black",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
+      "model:case:0-4-mitx-ridge-white",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:0-htpc-milo-ml03-slim-usb3-black",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
     ],
     [
       "model:case:01-7-c-compact-def7c-define-fd-black",
@@ -1315477,6 +1316747,11 @@
       "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black",
       "max_gpu_length_mm",
       "7acc684a848a9b954959fdd22493f48cf44eed028275b6b9999c7cade8956fc7"
+    ],
+    [
+      "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
     ],
     [
       "model:case:01-c-fd-pop-pos1m-silent-black",
@@ -1315499,6 +1316774,31 @@
       "26d228663f13a88592a12d16cf9587caab0388b262d6d9f126ed62f9333aca94"
     ],
     [
+      "model:case:1-m-performance-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:1-m-performance-black-2",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:118v2-1u-d-rackmount",
+      "psu_support",
+      "d1436d2bb003bb7a92ab05ae64fa4483986e862c502b520851e74949d29743ff"
+    ],
+    [
+      "model:case:14-sugo-black",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
+    ],
+    [
+      "model:case:16-sg16b-sst-sugo-black",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
       "model:case:1fc7-2fc7r-bk-uv6-uv6-black",
       "max_gpu_length_mm",
       "26d228663f13a88592a12d16cf9587caab0388b262d6d9f126ed62f9333aca94"
@@ -1315507,6 +1316807,21 @@
       "model:case:1x120mm-2x200mm-500-haf-mid-tower-black",
       "front_usb",
       "90d2c8e2df80d043cba373bcfa4024dadbfda6d2655a1a1a0378166a4edd4e28"
+    ],
+    [
+      "model:case:2-era-grey",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:2-era-midnight-blue",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:2-era-white",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
     ],
     [
       "model:case:205-lancool-white",
@@ -1315552,6 +1316867,21 @@
       "model:case:2500x-atx-bamboo-chamber-dual-finish-micro",
       "max_gpu_length_mm",
       "26d228663f13a88592a12d16cf9587caab0388b262d6d9f126ed62f9333aca94"
+    ],
+    [
+      "model:case:2u-502-chasis-rm23-server",
+      "psu_support",
+      "c592199a3c72f4243e975d16d93705e3b9fde3df40f7aac5f153851c84522348"
+    ],
+    [
+      "model:case:2u-case-microatx-rackmount",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
+    ],
+    [
+      "model:case:304-node-black",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
     ],
     [
       "model:case:360-bf-flow-black",
@@ -1315630,8 +1316960,18 @@
     ],
     [
       "model:case:a3-case-black",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
+      "model:case:a3-case-black",
       "type",
       "52659b9bfc776989b16067a07a86bd226a15f1b9823e2d728baeca5458b484bb"
+    ],
+    [
+      "model:case:a3-case-white",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
     ],
     [
       "model:case:a3-case-white",
@@ -1315639,9 +1316979,39 @@
       "52659b9bfc776989b16067a07a86bd226a15f1b9823e2d728baeca5458b484bb"
     ],
     [
+      "model:case:a3-matx-wood-white",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
       "model:case:a3-wood-black",
       "max_gpu_length_mm",
       "fc72c98a6c2916c1bbf9f39fce094f5785bb6f1d656971520b660b2e8a760fe3"
+    ],
+    [
+      "model:case:a3-wood-black",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
+      "model:case:a3-wood-black-2",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
+      "model:case:a3-wood-white",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
+      "model:case:a3-wood-white-midtower",
+      "psu_support",
+      "b8a38f80cc035d613c1cfc723333aaa4a4edde4998feb119963dc78490d1c55d"
+    ],
+    [
+      "model:case:a4-case-h2o-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
     ],
     [
       "model:case:ac700g-aorus-c700-gb-black",
@@ -1315652,6 +1317022,26 @@
       "model:case:alta-f2-black",
       "max_gpu_length_mm",
       "3b86df3ff95ad2fd72102e34f3a721f2bdc876e12e3bd1434af8ab4cabbd5547"
+    ],
+    [
+      "model:case:alta-g1m-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:alta-g1m-white",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:aluminum-case-pc-tg-tu150-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
     ],
     [
       "model:case:aorus-c400-black",
@@ -1315669,9 +1317059,24 @@
       "26d228663f13a88592a12d16cf9587caab0388b262d6d9f126ed62f9333aca94"
     ],
     [
+      "model:case:b4-case-mesh-black",
+      "psu_support",
+      "bcee210e6634d3f3e5c4dc05a843e7aefa804875102d75fd36a13a577b357f64"
+    ],
+    [
+      "model:case:b4-case-mesh-white",
+      "psu_support",
+      "bcee210e6634d3f3e5c4dc05a843e7aefa804875102d75fd36a13a577b357f64"
+    ],
+    [
       "model:case:b4-case-wood-black",
       "max_gpu_length_mm",
       "62a0eae98b9fc0bd0ad941ae07ae5e2af545a64c8ddc43407bdfe6ae82addb4c"
+    ],
+    [
+      "model:case:b4-case-wood-black",
+      "psu_support",
+      "bcee210e6634d3f3e5c4dc05a843e7aefa804875102d75fd36a13a577b357f64"
     ],
     [
       "model:case:b4-case-wood-white",
@@ -1315679,9 +1317084,29 @@
       "62a0eae98b9fc0bd0ad941ae07ae5e2af545a64c8ddc43407bdfe6ae82addb4c"
     ],
     [
+      "model:case:b4-case-wood-white",
+      "psu_support",
+      "bcee210e6634d3f3e5c4dc05a843e7aefa804875102d75fd36a13a577b357f64"
+    ],
+    [
+      "model:case:black-mood-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:black-ridge-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
       "model:case:bu-cobalt-era-era-itx-itx-tg",
       "max_gpu_length_mm",
       "9cfd3c755be26b4e1645918e2a64a26e3d851ede421e0b257f783b443bc443d1"
+    ],
+    [
+      "model:case:bu-cobalt-era-era-itx-itx-tg",
+      "psu_support",
+      "bcee210e6634d3f3e5c4dc05a843e7aefa804875102d75fd36a13a577b357f64"
     ],
     [
       "model:case:bw-cs-y60-black",
@@ -1315714,9 +1317139,24 @@
       "0c5078b9f58262f1872b8e58171944428868aff0062932b9fe6934fba925bffc"
     ],
     [
+      "model:case:c6-white-white",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
+    ],
+    [
+      "model:case:case-cs382-black",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
+    ],
+    [
       "model:case:chp-era-era-gold-itx-itx-tg-gold",
       "max_gpu_length_mm",
       "9cfd3c755be26b4e1645918e2a64a26e3d851ede421e0b257f783b443bc443d1"
+    ],
+    [
+      "model:case:chp-era-era-gold-itx-itx-tg-gold",
+      "psu_support",
+      "bcee210e6634d3f3e5c4dc05a843e7aefa804875102d75fd36a13a577b357f64"
     ],
     [
       "model:case:compact-o11-vision-white",
@@ -1315764,9 +1317204,24 @@
       "4e47eb5525df25f94da777993dafa41d9ab2bfa80a89e28f76d42cd46ab082e7"
     ],
     [
+      "model:case:gd09-black",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
+    ],
+    [
+      "model:case:gray-light-mood-grey",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
       "model:case:h100-mastercase-grey",
       "max_gpu_length_mm",
       "d29d53701d3c859e29e1b90028eec1ca8e2f29439198b6e036c60951fb458aa1"
+    ],
+    [
+      "model:case:h100-mastercase-grey",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
     ],
     [
       "model:case:h500-mastercase-grey",
@@ -1315777,6 +1317232,11 @@
       "model:case:h500p-mastercase-mesh-black",
       "max_gpu_length_mm",
       "fabf5b7fedb3e62a81c9298b19706249ee128011bf9d94867681020c16f8b741"
+    ],
+    [
+      "model:case:isk110-u3-vesa-black",
+      "psu_support",
+      "e43b3ae49b99ede338485d86f1fbe2d773cb61593c835e76e5ec47b85ac23844"
     ],
     [
       "model:case:k501l-k501l-kgnn-masterbox-mcb-rgb-sr1-black",
@@ -1315797,6 +1317257,21 @@
       "model:case:masterbox-mb511-black",
       "max_gpu_length_mm",
       "612111a352a571cbed3927ec6f74948849bcc9fe8489bf4f0d6235afdc0a4ad7"
+    ],
+    [
+      "model:case:masterbox-nr200",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:masterbox-nr200p",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:masterbox-nr200p-2",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
     ],
     [
       "model:case:masterbox-nr600p-black",
@@ -1315824,9 +1317299,24 @@
       "09895de0407bcb0386733daa14bdb5dfa544505530c634334a05a60f161b71fc"
     ],
     [
+      "model:case:raven-rvz02-black",
+      "psu_support",
+      "734a482dc1f7c1b2d16055793c51aee9865f194cf002289e7c490c7a5b4d6181"
+    ],
+    [
+      "model:case:raven-rvz03-white",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
+    ],
+    [
       "model:case:sg13-sugo-white",
       "max_gpu_length_mm",
       "d8d1790737d57ac4fe91a2c0a28087c0a97c81f5dc6b19d5e4aec20c08bb95ae"
+    ],
+    [
+      "model:case:sg13-sugo-white",
+      "psu_support",
+      "b842bc3e6098c691b0048e404336d476ad930a11ac793acaaf5409d7550427b6"
     ],
     [
       "model:case:silver-t7-wood",
@@ -1316529,6 +1318019,16 @@
       "8acc23987b8960d83c44541f9f0eb46454cea080ea94d916f56fccf033db866f"
     ],
     [
+      "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
+      "tdp_w",
+      "5426d2ca50f244fb43fe9eafc82da08f33f3b4f8d9140802bd0102e780b629d6"
+    ],
+    [
+      "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb",
+      "tdp_w",
+      "8d1ede4f889e0ed6f0823d8c1821905b9de37a0f851dc270df0dbf72b3c93641"
+    ],
+    [
       "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb",
       "chipset",
       "6c8fd85094279b19fc1829572c54928fafedc5307319e0309fd8cb1d39c49bad"
@@ -1316574,6 +1318074,11 @@
       "ef2f3b244818d2f3f46e587c5bd7cbf84e7497f859a38d56244cebea6595e5aa"
     ],
     [
+      "model:gpu:16-300-e-nvs-pci-quadro-x",
+      "tdp_w",
+      "4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a"
+    ],
+    [
       "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
       "length_mm",
       "d874e4e4a5df21173b0f83e313151f813bea4f488686efe670ae47f87c177595"
@@ -1316609,6 +1318114,11 @@
       "9a46cfb555ccad10af1a710967850d4fe3ca0bd5bb127f380613d75ee48986fb"
     ],
     [
+      "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb",
+      "tdp_w",
+      "5426d2ca50f244fb43fe9eafc82da08f33f3b4f8d9140802bd0102e780b629d6"
+    ],
+    [
       "model:gpu:16gd-5060-ai-aorus-box-gv-n506tixeb-rtx-ti-16gb",
       "interface",
       "63c5684b3730002c8f2adb92aacd105d6e7d73aaf1d773ec7ae190f98b6765cf"
@@ -1316639,6 +1318149,21 @@
       "dea9d9728e82fe55b046e8dc29aecc6d134b8169d644931a60f043f28a6d0ace"
     ],
     [
+      "model:gpu:2270-512m-amd-ex1-firepro-pci",
+      "tdp_w",
+      "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+    ],
+    [
+      "model:gpu:2270-e-firepro-gl-pci-x16-1gb",
+      "tdp_w",
+      "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+    ],
+    [
+      "model:gpu:2270-e-firepro-pci-x16-1gb",
+      "tdp_w",
+      "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+    ],
+    [
       "model:gpu:24g-4000-blackwell-pro-rtx-24gb",
       "length_mm",
       "749fc650cacb0f06547520d53c31505c8156e0a3be07073eddb2ef3ad9e383ba"
@@ -1316647,6 +1318172,11 @@
       "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
       "length_mm",
       "8bcbb4c131df56f7c79066016241cc4bdf4e58db55c4f674e88b22365bd2e2ad"
+    ],
+    [
+      "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb",
+      "tdp_w",
+      "ff5a1ae012afa5d4c889c50ad427aaf545d31a4fac04ffc1c4d03d403ba4250a"
     ],
     [
       "model:gpu:32g-32gd-5090-aorus-geforce-gv-n5090aorusx-rtx-waterforce-wb-wb-xtreme-32gb",
@@ -1316754,6 +1318284,21 @@
       "8df66f64b57424391d363fd6b811fed3c430c77597da265025728bd637bad804"
     ],
     [
+      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
+      "tdp_w",
+      "734d0759cdb4e0d0a35e4fd73749aee287e4fdcc8648b71a8d6ed591b7d4cb3f"
+    ],
+    [
+      "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
+      "tdp_w",
+      "734d0759cdb4e0d0a35e4fd73749aee287e4fdcc8648b71a8d6ed591b7d4cb3f"
+    ],
+    [
+      "model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb",
+      "tdp_w",
+      "36ebe205bcdfc499a25e6923f4450fa8d48196ceb4fa0ce077d9d8ec4a36926d"
+    ],
+    [
       "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
       "length_mm",
       "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389"
@@ -1316762,6 +1318307,11 @@
       "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
       "max_displays",
       "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    ],
+    [
+      "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb",
+      "tdp_w",
+      "bfa7634640c53da7cb5e9c39031128c4e583399f936896f27f999f1d58d7b37e"
     ],
     [
       "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
@@ -1316774,6 +1318324,11 @@
       "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
     ],
     [
+      "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
+      "tdp_w",
+      "734d0759cdb4e0d0a35e4fd73749aee287e4fdcc8648b71a8d6ed591b7d4cb3f"
+    ],
+    [
       "model:gpu:9060-gddr6-reaper-rx-xt-16gb",
       "max_displays",
       "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
@@ -1316784,9 +1318339,19 @@
       "0bba869d7f392cbcaca6b8935ddc7fc3a8c50846d884959333fb7da475957511"
     ],
     [
+      "model:gpu:9070-amd-nitro-oc-radeon-rx-16gb",
+      "tdp_w",
+      "011af72a910ac4acf367eef9e6b761e0980842c30d4e9809840f4141d5163ede"
+    ],
+    [
       "model:gpu:9070-mercury-oc-rx-xt-16gb",
       "recommended_psu_w",
       "7ffc2066e20c16e95c0b41167e334afe57ff4991b21c8d581611a3f516a786a9"
+    ],
+    [
+      "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb",
+      "tdp_w",
+      "5426d2ca50f244fb43fe9eafc82da08f33f3b4f8d9140802bd0102e780b629d6"
     ],
     [
       "model:gpu:a400-gddr6-rtx-4gb",
@@ -1319454,6 +1321019,11 @@
       "d96091a0569fc64c62dd36843c77792ffb40aca11da883b76b24f7193e4d236b"
     ],
     [
+      "mpn:gpu:90yv0lw0m0na00",
+      "tdp_w",
+      "284b7e6d788f363f910f7beb1910473e23ce9d6c871f1ce0f31f22a982d48ad4"
+    ],
+    [
       "psu:1pc:1pc-222398",
       "length_mm",
       "dbae772db29058a88f9bd830e957c695347c41b6162a7eb9a9ea13def34be56b"
@@ -1319476,12 +1321046,12 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 14365,
-      "issues": 84,
+      "conflicts": 14367,
+      "issues": 82,
       "invalid": 1249
     },
-    "distinct_disagreements": 5435,
-    "distinct_product_fields": 4523,
+    "distinct_disagreements": 5437,
+    "distinct_product_fields": 4525,
     "open_product_fields": 98,
     "audit_only_spec_comparisons": 3996,
     "audit_only_by_reason": {
@@ -1320951,6 +1322521,13 @@
         "field": "recommended_psu_w",
         "disposition": "fixed",
         "count": 1
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "gpu",
+        "field": "tdp_w",
+        "disposition": "fixed",
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1322435,7 +1324012,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-31T14:23:44.547664+00:00",
+      "previous_generated_at": "2026-12-31T15:10:18.350325+00:00",
       "families": [
         {
           "category": "aio",
@@ -1322875,26 +1324452,6 @@
             "recurring": 13.76,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "gpu",
-          "field": "recommended_psu_w",
-          "applicable": 218,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 4.59
           }
         },
         {
