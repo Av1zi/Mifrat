@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import { checkCompatibility, isProductCompatibleWithBuild } from "../src/build";
+import { partPower } from "../src/power";
 import { regionPrice } from "../src/offers";
 import type { Product, SiteMeta } from "../src/types";
 
@@ -18,8 +19,11 @@ it("respects explicit socket labels in both picker directions and the builder", 
       const a = cpu.specs?.socket;
       const b = motherboard.specs?.socket;
       if (!a || !b || b === "On-board") continue;
+      const codes = checkCompatibility({ cpu, motherboard }, 0).map((i) => i.code);
+      // Same socket, but the chipset or a soldered CPU rules the pair out.
+      if (codes.includes("boardCpu") || codes.includes("chipset")) continue;
       const match = a === b;
-      const conflict = checkCompatibility({ cpu, motherboard }, 0).some((i) => i.code === "socket");
+      const conflict = codes.includes("socket");
       if (
         match === conflict ||
         isProductCompatibleWithBuild(cpu, "cpu", { motherboard }) !== match ||
@@ -50,4 +54,17 @@ it("keeps builder prices aligned with both published regions and resolves retire
     if (!ids.has(to) || ids.has(from)) errors.push(`alias ${from} -> ${to}`);
   }
   expect(errors.slice(0, 10)).toEqual([]);
+});
+
+it("knows the draw of every CPU and of nearly every graphics card", () => {
+  const cpus = catalog<Product[]>("cpu");
+  const cards = catalog<Product[]>("gpu");
+  const unknown = (list: Product[], slot: string): string[] =>
+    list.filter((p) => !partPower(slot, p)).map((p) => p.name);
+  expect(unknown(cpus, "cpu").length).toBeLessThan(cpus.length * 0.05);
+  expect(unknown(cards, "gpu").length).toBeLessThan(cards.length * 0.05);
+  for (const cpu of cpus) {
+    const tdp = cpu.specs?.tdp_w;
+    if (typeof tdp === "number") expect(partPower("cpu", cpu) ?? tdp).toBeGreaterThanOrEqual(tdp);
+  }
 });

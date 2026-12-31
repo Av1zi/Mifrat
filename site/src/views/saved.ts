@@ -112,7 +112,8 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
   const first: Record<string, Product> = {};
   for (const r of rows) first[r.slot] ??= r.product;
   const watts = rows.reduce((sum, r) => sum + knownPartWattage(r.slot, r.product), 0);
-  const issues = checkCompatibility(first, watts, rows.map(({ slot, product }) => ({ slotId: slot, product })));
+  const issues = checkCompatibility(first, watts, rows.map(({ slot, product }) => ({ slotId: slot, product })))
+    .filter((i) => i.level !== "note");
   const errors = issues.filter((i) => i.level === "err").length;
   const gpu = rows.find((r) => r.slot === "gpu");
   const sub = saved.name && first.cpu ? `${displayName(first.cpu)}${gpu ? ` · ${displayName(gpu.product)}` : ""}` : gpu ? `${t(lang, "withLabel")} ${displayName(gpu.product)}` : "";

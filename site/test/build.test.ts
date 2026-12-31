@@ -37,7 +37,7 @@ describe("socket compatibility", () => {
 
   it("accepts matching sockets", () => {
     expect(isProductCompatibleWithBuild(am5Cpu, "cpu", { motherboard: am5Board })).toBe(true);
-    expect(codes({ cpu: am5Cpu, motherboard: am5Board })).toEqual([]);
+    expect(codes({ cpu: am5Cpu, motherboard: am5Board })).not.toContain("socket");
   });
 
   it("errors on mismatched sockets", () => {
@@ -196,7 +196,7 @@ describe("complete selections", () => {
     ).toBe(false);
   });
   it("does not count a cooler's TDP rating as electrical draw", () => {
-    expect(knownPartWattage("cooler", product("fan", "fan", { tdp_w: 250 }))).toBe(0);
+    expect(knownPartWattage("cooler", product("fan", "fan", { tdp_w: 250 }))).toBe(5);
   });
 });
 
@@ -236,7 +236,10 @@ describe("memory compatibility", () => {
     });
     const kit = product("m", "Kit", { memory_type: "DDR5", speed_mhz: 7200 });
     const issues = checkCompatibility({ motherboard: board, memory: kit }, 0);
-    expect(issues).toEqual([{ level: "warn", code: "memorySpeed", params: { speed: 7200 } }]);
+    expect(issues).toEqual([
+      { level: "warn", code: "memorySpeed", params: { speed: 7200, max: 6000 } },
+    ]);
+    expect(isProductCompatibleWithBuild(kit, "memory", { motherboard: board })).toBe(true);
   });
 });
 
@@ -319,7 +322,7 @@ describe("PSU headroom", () => {
 
   it("warns when the GPU's recommended PSU exceeds the supply", () => {
     const psu = product("p", "PSU", { wattage_w: 650 });
-    const gpu = product("g", "G", { recommended_psu_w: 750 });
+    const gpu = product("g", "G", { recommended_psu_w: 750, tdp_w: 300 });
     expect(checkCompatibility({ psu, gpu }, 0)).toEqual([
       {
         level: "warn",
@@ -331,11 +334,11 @@ describe("PSU headroom", () => {
 });
 
 describe("knownPartWattage", () => {
-  it("counts TDP, ignores PSUs and unknown parts", () => {
+  it("rounds TDP, ignores PSUs and counts a memory module", () => {
     expect(knownPartWattage("cpu", product("c", "C", { tdp_w: 105.4 }))).toBe(105);
     expect(knownPartWattage("gpu", product("g", "G", { tdp_w: 320 }))).toBe(320);
     expect(knownPartWattage("psu", product("p", "P", { wattage_w: 850 }))).toBe(0);
-    expect(knownPartWattage("memory", product("m", "M"))).toBe(0);
+    expect(knownPartWattage("memory", product("m", "M"))).toBe(5);
   });
 });
 

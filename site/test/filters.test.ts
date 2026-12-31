@@ -41,7 +41,7 @@ describe("board sizes", () => {
 
   it("lets an ATX case take smaller ATX-family boards", () => {
     expect(supportedBoardSizes(["ATX"])).toEqual(["ATX", "Micro-ATX", "Mini-ITX"]);
-    expect(supportedBoardSizes(["Mini-DTX"])).toEqual(["Mini-DTX"]);
+    expect(supportedBoardSizes(["Mini-DTX"])).toEqual(["Mini-DTX", "Mini-ITX"]);
   });
 
   it("names the case type the way PCPartPicker does", () => {

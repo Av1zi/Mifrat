@@ -1,4 +1,5 @@
-import { boardSize, supportedBoardSizes } from "./formFactors";
+import { boardSize, listedBoardSizes, supportedBoardSizes } from "./formFactors";
+import { gpuPower, intelCore, partPower } from "./power";
 import type { Product } from "./types";
 
 export interface BuildSlot {
@@ -352,7 +353,14 @@ function coolerSocketsForProduct(p: Product): string[] {
 
   const fromText = socketTokensFromText(`${p.name} ${p.model ?? ""}`);
 
-  return unique([...fromSpecs, ...fromText]);
+  const all = [...fromSpecs, ...fromText];
+  // Same mounting holes: a cooler for one of these fits its twin, and most
+  // sheets were written before the newer socket existed.
+  if (all.includes("LGA1700") || all.includes("LGA1851")) all.push("LGA1700", "LGA1851");
+  if (all.some((token) => /^LGA(115\d|1200)$/.test(token))) {
+    all.push("LGA1150", "LGA1151", "LGA1155", "LGA1156", "LGA1200");
+  }
+  return unique(all);
 }
 
 function memoryTypeForProduct(p: Product): string | null {
@@ -440,11 +448,18 @@ function caseRadiatorSizes(p: Product): number[] {
   return [...sizes];
 }
 
+/**
+ * Radiators come in two widths: 120 mm fans (120/240/360/480) and 140 mm fans
+ * (140/280/420/560). A wide one needs a wide mount, so a 360 mm place does not
+ * take a 280 mm radiator; a narrow one fits a wide place at least as long.
+ */
 function aioFitsCase(aio: Product, case_: Product): boolean {
   const radiator = numSpec(aio, ["radiator_size_mm"]);
-  const sizes = caseRadiatorSizes(case_);
+  // One listing writes 278 for 280.
+  const sizes = caseRadiatorSizes(case_).map((size) => (size === 278 ? 280 : size));
   if (radiator === null || sizes.length === 0) return true;
-  return sizes.some((size) => size >= radiator);
+  const wide = (size: number): boolean => size % 140 === 0;
+  return sizes.some((size) => size >= radiator && (wide(size) || !wide(radiator)));
 }
 
 /** Kit speed above every speed the board lists is a likely no-boot. */
@@ -458,7 +473,10 @@ function boardMaxSpeed(board: Product): number | null {
       if (match) listed.push(Number(match[1]));
     }
   }
-  return listed.length ? Math.max(...listed) : null;
+  const max = listed.length ? Math.max(...listed) : null;
+  // Some sheets give only the slowest standard speed, which is not a maximum.
+  const base = { DDR4: 2400, DDR5: 4800 }[memoryTypeForProduct(board) ?? ""];
+  return max !== null && base && max <= base ? null : max;
 }
 
 function memorySpeedFitsBoard(memory: Product, board: Product): boolean {
@@ -475,41 +493,9 @@ function psuMeetsGpuRecommendation(psu: Product, gpu: Product): boolean {
   return capacity >= recommended;
 }
 
-/*
-============================================================================
-Wattage.
-
-No defaults. Only use real scraped attributes.
-If nothing is known, estimated wattage is 0.
-============================================================================
-*/
-
+/** Peak draw of one part, 0 when unknown (see power.ts). */
 export function knownPartWattage(slotId: string, p: Product): number {
-  // PSU supplies power; it does not consume system wattage.
-  if (slotId === "psu") return 0;
-  // Cooler TDP is cooling capacity, never electrical draw.
-  if (slotId === "cooler") return numSpec(p, ["wattage_w"]) ?? 0;
-
-  // CPU TDP is a per-model official spec (not per-SKU like GPU length), so
-  // the Tier-0 reference value merged into `specs` is trustworthy here — and
-  // it is often the only source of CPU wattage, since vendor titles rarely
-  // state TDP themselves.
-  if (slotId === "cpu") {
-    const tdp = numSpec(p, ["tdp_w"]);
-    if (tdp !== null) return Math.round(tdp);
-  }
-
-  const watts = numSpec(p, ["tdp_w", "wattage_w"]);
-
-  if (watts === null) return 0;
-
-  return Math.round(watts);
-}
-
-function estimateWattage(parts: Record<string, Product>): number {
-  return Object.entries(parts).reduce((sum, [slotId, product]) => {
-    return sum + knownPartWattage(slotId, product);
-  }, 0);
+  return partPower(slotId, p) ?? 0;
 }
 
 /*
@@ -518,7 +504,8 @@ Compatibility issues for already-selected build parts.
 ============================================================================
 */
 
-type CompatLevel = "warn" | "err";
+/** "note" is worth knowing but is not a problem: it never changes the verdict. */
+type CompatLevel = "note" | "warn" | "err";
 
 export type CompatCode =
   | "socket"
@@ -533,7 +520,26 @@ export type CompatCode =
   | "coolerSocket"
   | "psuLow"
   | "psuHeadroom"
-  | "psuGpu";
+  | "psuGpu"
+  | "chipset"
+  | "bios"
+  | "boardCpu"
+  | "memoryCpu"
+  | "memoryForm"
+  | "memoryRegistered"
+  | "m2Slots"
+  | "m2Sata"
+  | "sataPorts"
+  | "driveInterface"
+  | "driveBays"
+  | "rearConnectors"
+  | "coolerPower"
+  | "noCooler"
+  | "noDisplay"
+  | "gpuPlugs"
+  | "gpuAdapter"
+  | "psuSize"
+  | "powerUnknown";
 
 /** A language-neutral finding; i18n.ts `compatMessage` renders the text. */
 export interface CompatIssue {
@@ -550,20 +556,25 @@ export function canConfirmFit(code: CompatCode, parts: Record<string, Product>, 
   const cards = lists.get("gpu") ?? [];
   switch (code) {
     case "socket": return hasCommonValue(cpuSocketsForProduct(cpu), motherboardSocketsForProduct(motherboard));
-    case "memoryType": return !!memoryTypeForProduct(motherboard) && boardMemoryMaxGb(motherboard) !== null &&
-      kits.every((p) => memoryTypeForProduct(p) && memoryCapacityGb(p) !== null);
+    case "memoryType": {
+      // A kit that doesn't say how many modules it has is two at most.
+      const modules = kits.reduce((sum, p) => sum + (numSpec(p, ["module_count"]) ?? 2), 0);
+      return !!memoryTypeForProduct(motherboard) && boardMemoryMaxGb(motherboard) !== null &&
+        modules <= (numSpec(motherboard, ["memory_slots"]) ?? 2) &&
+        kits.every((p) => memoryTypeForProduct(p) && memoryCapacityGb(p) !== null);
+    }
     case "memorySpeed": return boardMaxSpeed(motherboard) !== null && kits.every((p) => numSpec(p, ["speed_mhz"]) !== null);
     case "gpuLength": return caseMaxGpuLength(enclosure) !== null && cards.every((p) => gpuLengthForProduct(p) !== null);
     case "boardForm": return !!boardFormFactor(motherboard) && supportedBoardSizes(enclosure.specs?.mb_form_factors).length > 0;
     case "coolerSocket": return hasCommonValue(cpuSocketsForProduct(cpu), coolerSocketsForProduct(cooler));
     case "coolerHeight": {
       const radiator = numSpec(cooler, ["radiator_size_mm"]);
-      if (radiator !== null) return caseRadiatorSizes(enclosure).includes(radiator);
+      if (radiator !== null) return caseRadiatorSizes(enclosure).length > 0 && aioFitsCase(cooler, enclosure);
       return numSpec(cooler, ["height_mm"]) !== null && numSpec(enclosure, ["max_cooler_height_mm"]) !== null;
     }
     case "psuGpu": return numSpec(psu, ["wattage_w"]) !== null && cards.every((p) => numSpec(p, ["recommended_psu_w"]) !== null);
-    case "psuLow": return numSpec(psu, ["wattage_w"]) !== null && !!cpu && knownPartWattage("cpu", cpu) > 0 &&
-      cards.every((p) => knownPartWattage("gpu", p) > 0);
+    case "psuLow": return numSpec(psu, ["wattage_w"]) !== null && !!cpu && partPower("cpu", cpu) !== null &&
+      cards.every((p) => partPower("gpu", p) !== null);
     default: return false;
   }
 }
@@ -573,6 +584,201 @@ export interface Selection { slotId: string; product: Product }
 function selected(items: readonly Selection[], slot: string, fallback?: Product): Product[] {
   const list = items.filter((item) => item.slotId === slot).map((item) => item.product);
   return list.length || !fallback ? list : [fallback];
+}
+
+/*
+============================================================================
+Conflicts the socket and the sizes alone do not show.
+============================================================================
+*/
+
+function titleOf(p: Product): string {
+  return `${p.brand ?? ""} ${p.name} ${p.model ?? ""}`.toUpperCase();
+}
+
+/** Boards sold with the processor soldered on, whatever socket the sheet names. */
+function hasBuiltInCpu(board: Product): boolean {
+  return /ON-?BOARD/i.test(specText(board, "socket")) ||
+    /\bBD\d{3}I\b|\bMODT\b|\bHM\d{2,3}\b/.test(titleOf(board));
+}
+
+function boardChipset(board: Product): string {
+  const listed = upperCompact(specText(board, "chipset")).replace(/^(INTEL|AMD)/, "");
+  if (listed) return listed;
+  const text = upperCompact(`${board.name} ${board.model ?? ""}`);
+  return CHIPSET_TOKENS.find((token) => text.includes(token)) ?? "";
+}
+
+/**
+ * Same socket, still the wrong pair. "err" and "warn" mean the maker rules the
+ * pair out; "note" means it works, but older stock may need a BIOS update.
+ */
+function cpuChipsetFinding(cpu: Product, board: Product): CompatIssue | null {
+  const chipset = boardChipset(board);
+  const socket = cpuSocketsForProduct(cpu)[0];
+  if (!chipset || !socket) return null;
+  const text = titleOf(cpu);
+  const finding = (level: CompatLevel): CompatIssue => ({
+    level,
+    code: level === "note" ? "bios" : "chipset",
+    params: { chipset },
+  });
+
+  if (socket === "AM4") {
+    const ryzen = text.match(/RYZEN\s?\d?\s?(?:PRO\s?)?(\d)\d{3}(G?)/);
+    const apu = !ryzen || ryzen[2] === "G";
+    const series = ryzen ? Number(ryzen[1]) : 0;
+    const bristol = /\bA\d{1,2}-\d{4}/.test(text);
+    if (/^(A520|B550)$/.test(chipset) && (series < 3 || (series === 3 && apu))) return finding("warn");
+    if (/^X570S?$/.test(chipset) && (series < 2 || (series === 2 && apu))) return finding("warn");
+    if (/^(B450|X470)$/.test(chipset) && bristol) return finding("warn");
+    if (/^[ABX][34]\d0$/.test(chipset) && series >= 4) return finding("note");
+    return null;
+  }
+  if (socket === "AM5") {
+    const newest = /9850X3D|9950X3D2/.test(text);
+    const zen5 = /RYZEN\s?\d\s?(?:PRO\s?)?9\d{3}/.test(text);
+    return newest || (zen5 && /^[ABX]6\d0E?$/.test(chipset)) ? finding("note") : null;
+  }
+
+  const gen = intelCore(cpu)?.gen;
+  if (socket === "LGA1151") {
+    const arch = specText(cpu, "microarchitecture");
+    const old = gen ? gen < 8 : /Skylake|Kaby/i.test(arch) ? true : /Coffee/i.test(arch) ? false : null;
+    if (old === null || !/^[BHQZ][123]\d\d$/.test(chipset)) return null;
+    return old === (chipset[1] === "3") ? finding("err") : null;
+  }
+  if (socket === "LGA1200" && gen === 11) {
+    // Gigabyte's V2 and V3 boards of these names carry a newer chipset.
+    if (/^(H410|B460)$/.test(chipset)) return /\bV[23]\b/.test(titleOf(board)) ? null : finding("err");
+    return /^[HWZ]4[79]0$/.test(chipset) ? finding("note") : null;
+  }
+  if (socket === "LGA1700" && gen && gen > 12 && /^[BHWZ]6\d0$/.test(chipset)) return finding("note");
+  if (socket === "LGA1851" && /\bPLUS\b/.test(text)) return finding("note");
+  if (socket === "STR5" && chipset === "WRX90" && !/\bPRO\b|\d{4}WX/.test(text)) return finding("err");
+  if (socket === "LGA4677") {
+    const workstation = /XEON W\d/.test(text);
+    if ((chipset === "W790" && !workstation) || (chipset === "C741" && workstation)) return finding("err");
+  }
+  return null;
+}
+
+/** The only memory a CPU of this socket takes, on any board. LGA1700 takes both. */
+const SOCKET_MEMORY: Record<string, string> = {
+  AM4: "DDR4", LGA1200: "DDR4", SP3: "DDR4", LGA3647: "DDR4", LGA4189: "DDR4",
+  AM5: "DDR5", LGA1851: "DDR5", STR5: "DDR5", SP5: "DDR5", LGA4677: "DDR5", LGA4710: "DDR5",
+};
+
+function memoryTypeForCpu(cpu: Product): string | null {
+  return SOCKET_MEMORY[cpuSocketsForProduct(cpu)[0]] ?? null;
+}
+
+/** Laptop-size (SO-DIMM) boards; null for thin boards, which come both ways. */
+function takesSodimm(board: Product): boolean | null {
+  if (/SO-?DIMM/i.test(JSON.stringify(board.specs?.memory_speeds ?? ""))) return true;
+  if (/\bBD\d{3}I\b/.test(titleOf(board))) return true;
+  return /\bTHIN\b|\bAIO\b|\bH\d10T/.test(titleOf(board)) ? null : false;
+}
+
+const UNBUFFERED_ONLY = new Set([
+  "AM4", "AM5", "LGA1150", "LGA1151", "LGA1155", "LGA1156", "LGA1200", "LGA1700", "LGA1851",
+]);
+const REGISTERED_ONLY = new Set(["STR5", "SP3", "SP5", "LGA3647", "LGA4189", "LGA4677", "LGA4710"]);
+
+/** The kind of memory the board needs when the kit is the other kind. */
+function registeredConflict(memory: Product, board: Product): "registered" | "unbuffered" | null {
+  const registered = memory.specs?.registered;
+  const socket = motherboardSocketsForProduct(board)[0] ?? "";
+  if (registered === true && UNBUFFERED_ONLY.has(socket)) return "unbuffered";
+  if (registered === false && REGISTERED_ONLY.has(socket)) return "registered";
+  return null;
+}
+
+/** False when the CPU surely has no graphics; null when we can't tell. */
+function hasGraphics(cpu: Product): boolean | null {
+  const listed = specText(cpu, "integrated_graphics");
+  if (listed) return !/^(no|none|false)$/i.test(listed);
+  if (intelCore(cpu) || /CORE ULTRA/.test(titleOf(cpu))) return !/\d(K|S)?F\b/.test(titleOf(cpu));
+  const am4 = titleOf(cpu).match(/RYZEN\s?\d\s?(?:PRO\s?)?[1-5]\d{3}([A-Z]*)/);
+  return am4 ? am4[1].startsWith("G") : null;
+}
+
+function isM2(drive: Product): boolean {
+  return /^M\.2/i.test(specText(drive, "form_factor"));
+}
+
+function isSata(drive: Product): boolean {
+  return /SATA|SERIAL ATA/i.test(specText(drive, "interface"));
+}
+
+function boardM2Slots(board: Product): number | null {
+  const value = board.specs?.m2_slots;
+  const match = String(Array.isArray(value) ? value[0] ?? "" : value ?? "").match(/^\d+/);
+  return match ? Number(match[0]) : null;
+}
+
+function storageFindings(drives: Product[], board?: Product, case_?: Product): CompatIssue[] {
+  const out: CompatIssue[] = [];
+  const m2 = drives.filter(isM2);
+  const sata = drives.filter((p) => !isM2(p) && isSata(p));
+  if (board) {
+    const slots = boardM2Slots(board);
+    const ports = numSpec(board, ["sata_ports"]);
+    if (slots !== null && m2.length > slots) out.push({ level: "err", code: "m2Slots", params: { drives: m2.length, slots } });
+    if (ports !== null && sata.length > ports) out.push({ level: "err", code: "sataPorts", params: { drives: sata.length, ports } });
+    if (m2.some(isSata)) out.push({ level: "warn", code: "m2Sata", params: {} });
+  }
+  if (drives.some((p) => /\b(SAS|U\.[23]|IDE)\b/i.test(`${specText(p, "interface")} ${p.name}`))) {
+    out.push({ level: "warn", code: "driveInterface", params: {} });
+  }
+  const bays = case_ ? numSpec(case_, ["drive_bays_35"]) : null;
+  const large = drives.filter((p) => /3\.5/.test(specText(p, "form_factor"))).length;
+  if (bays !== null && large > bays) out.push({ level: "warn", code: "driveBays", params: { drives: large, bays } });
+  return out;
+}
+
+/** Plugs a card needs. An 8-pin plug carries 150 W and the slot 75 W, whatever the sheet says. */
+function gpuPlugs(gpu: Product): { sixteen: boolean; eight: number } {
+  const value = gpu.specs?.external_power;
+  const text = (Array.isArray(value) ? value.join(" ") : String(value ?? "")).toLowerCase();
+  if (/16[\s-]?pin/.test(text)) return { sixteen: true, eight: 0 };
+  const listed = text.match(/(\d+)\s*x\s*8[\s-]?pin/);
+  if (!listed) return { sixteen: false, eight: 0 };
+  return { sixteen: false, eight: Math.max(Number(listed[1]), Math.ceil(((gpuPower(gpu) ?? 0) - 75) / 150)) };
+}
+
+function plugFinding(cards: Product[], psu: Product): CompatIssue | null {
+  const sixteen = numSpec(psu, ["pcie16_connectors"]);
+  // "8-pin" and "6+2-pin" columns count the same plugs.
+  const listed = [numSpec(psu, ["pcie8_connectors"]), numSpec(psu, ["pcie62_connectors"])].filter((n) => n !== null);
+  const eight = listed.length ? Math.max(...listed) : null;
+  const plugs = cards.map(gpuPlugs);
+  if (sixteen === 0 && plugs.some((p) => p.sixteen)) return { level: "note", code: "gpuAdapter", params: {} };
+  // An NVIDIA sheet may count the plugs of the bundled adapter.
+  const need = cards.reduce((sum, card, i) =>
+    sum + (sixteen && /GEFORCE/i.test(specText(card, "chipset")) ? 0 : plugs[i].eight), 0);
+  if (eight !== null && need > eight) return { level: "warn", code: "gpuPlugs", params: { need, have: eight } };
+  return null;
+}
+
+/** An ATX supply in a tiny case, or a server supply in a desktop one. */
+function psuSizeFinding(psu: Product, case_: Product): CompatIssue | null {
+  const type = specText(psu, "type");
+  if (/^(1U|2U|Flex ATX)$/i.test(type)) {
+    return /^\dU$/i.test(specText(case_, "type")) ? null : { level: "warn", code: "psuSize", params: { type } };
+  }
+  const sizes = listedBoardSizes(case_.specs?.mb_form_factors);
+  const volume = numSpec(case_, ["volume_l"]);
+  const tiny = sizes.length > 0 && sizes.every((size) => /ITX|DTX/.test(size)) &&
+    (volume !== null ? volume < 21 : /SFF|Mini ITX/i.test(specText(case_, "type")));
+  return type === "ATX" && tiny ? { level: "warn", code: "psuSize", params: { type } } : null;
+}
+
+/** Boards with the connectors on the back need cutouts in the case tray. */
+function needsRearCutouts(board: Product, case_: Product): boolean {
+  if (!/\bBTF\b|AORUS STEALTH|PROJECT ZERO/.test(titleOf(board))) return false;
+  const text = `${titleOf(case_)} ${JSON.stringify(case_.specs?.mb_form_factors ?? "")}`;
+  return !/\bBTF\b|STEALTH|\bPZ\b|PROJECT ZERO|BACK-?CONNECT/i.test(text);
 }
 
 function sumSpec(products: Product[], key: string): number {
@@ -596,7 +802,9 @@ export function checkCompatibility(
   const { cpu, motherboard, memory, cooler, psu, gpu } = parts;
   const case_ = parts.case;
 
-  if (cpu && motherboard) {
+  if (cpu && motherboard && hasBuiltInCpu(motherboard)) {
+    add("err", "boardCpu");
+  } else if (cpu && motherboard) {
     const cpuSockets = cpuSocketsForProduct(cpu);
     const boardSockets = motherboardSocketsForProduct(motherboard);
     if (
@@ -605,6 +813,9 @@ export function checkCompatibility(
       !hasCommonValue(cpuSockets, boardSockets)
     ) {
       add("err", "socket", { cpu: cpuSockets.join("/"), board: boardSockets.join("/") });
+    } else {
+      const finding = cpuChipsetFinding(cpu, motherboard);
+      if (finding) issues.push(finding);
     }
   }
 
@@ -615,6 +826,10 @@ export function checkCompatibility(
     if (max !== null && sumSpec(kits, "total_gb") > max) add("err", "memoryMax");
     if (slots !== null && sumSpec(kits, "module_count") > slots) add("err", "memorySlots");
   }
+  // With a board picked, the board's own memory type decides.
+  const cpuMemory = cpu && !motherboard ? memoryTypeForCpu(cpu) : null;
+  const wrongKit = cpuMemory && kits.map(memoryTypeForProduct).find((type) => type && type !== cpuMemory);
+  if (wrongKit) add("err", "memoryCpu", { memory: wrongKit, cpu: cpuMemory });
   for (const memory of kits) {
     if (!motherboard) break;
     const boardMemory = memoryTypeForProduct(motherboard);
@@ -623,9 +838,17 @@ export function checkCompatibility(
       add("err", "memoryType", { memory: memMemory, board: boardMemory });
     }
     if (!memorySpeedFitsBoard(memory, motherboard)) {
-      add("warn", "memorySpeed", { speed: numSpec(memory, ["speed_mhz"]) });
+      add("warn", "memorySpeed", { speed: numSpec(memory, ["speed_mhz"]), max: boardMaxSpeed(motherboard) });
     }
+    const sodimm = takesSodimm(motherboard);
+    const small = /SO-?DIMM/i.test(specText(memory, "form_factor"));
+    const known = small || /DIMM/i.test(specText(memory, "form_factor"));
+    if (known && sodimm !== null && small !== sodimm) add("err", "memoryForm", { form: small ? "SO-DIMM" : "DIMM" });
+    const needs = registeredConflict(memory, motherboard);
+    if (needs) add("err", "memoryRegistered", { needs });
   }
+
+  issues.push(...storageFindings(selected(selections, "storage", parts.storage), motherboard, case_));
 
   const cards = selected(selections, "gpu", gpu);
   if (case_ && cards.some((card) => !gpuFitsCase(card, case_))) add("err", "gpuLength");
@@ -633,6 +856,7 @@ export function checkCompatibility(
   if (motherboard && case_ && !boardFitsCase(motherboard, case_)) {
     add("err", "boardForm", { form: boardFormFactor(motherboard) });
   }
+  if (motherboard && case_ && needsRearCutouts(motherboard, case_)) add("warn", "rearConnectors");
 
   if (cooler && case_) {
     if (!coolerFitsCase(cooler, case_)) {
@@ -656,6 +880,25 @@ export function checkCompatibility(
     ) {
       add("warn", "coolerSocket", { cpu: cpuSockets.join("/") });
     }
+    const rated = numSpec(cooler, ["tdp_w"]);
+    const heat = numSpec(cpu, ["tdp_w"]);
+    if (rated !== null && heat !== null && rated < heat) add("warn", "coolerPower", { rated, heat });
+  }
+
+  // Only once the build looks finished, so a half-picked one isn't nagged.
+  if (cpu && motherboard && psu && kits.length > 0) {
+    if (cards.length === 0 && hasGraphics(cpu) === false) add("warn", "noDisplay");
+    if (!cooler && cpu.specs?.includes_cooler === false) add("warn", "noCooler");
+  }
+
+  if (psu) {
+    for (const [slot, part] of [["cpu", cpu], ...cards.map((card) => ["gpu", card])] as Array<[string, Product | undefined]>) {
+      if (part && partPower(slot, part) === null) add("warn", "powerUnknown", { part: part.name });
+    }
+    const plugs = plugFinding(cards, psu);
+    if (plugs) issues.push(plugs);
+    const size = case_ && psuSizeFinding(psu, case_);
+    if (size) issues.push(size);
   }
 
   if (psu && estWatts > 0) {
@@ -708,6 +951,10 @@ export function impliedFilterValues(
     const mem = memoryTypeForProduct(parts.motherboard);
     if (mem) return { memory_type: [mem] };
   }
+  if (slotId === "memory" && parts.cpu && !parts.motherboard) {
+    const mem = memoryTypeForCpu(parts.cpu);
+    if (mem) return { memory_type: [mem] };
+  }
 
   if (slotId === "cooler" && parts.cpu) {
     const tokens = cpuSocketsForProduct(parts.cpu);
@@ -736,118 +983,37 @@ It filters products based on the currently selected build parts.
 ============================================================================
 */
 
+/** Findings that hide a part from the picker. The rest are for the builder to explain. */
+const HIDING_CODES: Record<string, CompatCode[]> = {
+  cpu: ["socket", "chipset", "boardCpu", "coolerSocket", "memoryCpu"],
+  motherboard: ["socket", "chipset", "boardCpu", "memoryType", "memoryMax", "memorySlots", "memoryForm", "memoryRegistered", "boardForm"],
+  memory: ["memoryCpu", "memoryType", "memoryMax", "memorySlots", "memoryForm", "memoryRegistered"],
+  cooler: ["coolerSocket", "coolerHeight", "radiator"],
+  gpu: ["gpuLength"],
+  case: ["gpuLength", "boardForm", "coolerHeight", "radiator"],
+  psu: ["psuLow"],
+};
+
+/** The same rules the builder shows, run on the build with this part put in. */
 export function isProductCompatibleWithBuild(
   product: Product,
   slotId: string,
   parts: Record<string, Product>,
   items: readonly Selection[] = []
 ): boolean {
-  if (slotId === "memory" || slotId === "motherboard") {
-    const board = slotId === "motherboard" ? product : parts.motherboard;
-    const kits = selected(items, "memory", parts.memory);
-    if (slotId === "memory") kits.push(product);
-    if (board && checkCompatibility({ motherboard: board }, 0,
-      kits.map((product) => ({ slotId: "memory", product }))).some((issue) => issue.level === "err")) return false;
-  }
-  if (slotId === "case" && selected(items, "gpu", parts.gpu).some((gpu) => !gpuFitsCase(gpu, product))) return false;
-  if (slotId === "cpu") {
-    if (parts.cooler && !isProductCompatibleWithBuild(parts.cooler, "cooler", { cpu: product })) return false;
-    const motherboard = parts.motherboard;
-
-    if (motherboard) {
-      const boardSockets = motherboardSocketsForProduct(motherboard);
-      const cpuSockets = cpuSocketsForProduct(product);
-
-      if (
-        boardSockets.length > 0 &&
-        cpuSockets.length > 0 &&
-        !hasCommonValue(boardSockets, cpuSockets)
-      ) {
-        return false;
-      }
-    }
-  }
-
-  if (slotId === "motherboard") {
-    const cpu = parts.cpu;
-
-    if (cpu) {
-      const cpuSockets = cpuSocketsForProduct(cpu);
-      const boardSockets = motherboardSocketsForProduct(product);
-
-      if (
-        cpuSockets.length > 0 &&
-        boardSockets.length > 0 &&
-        !hasCommonValue(cpuSockets, boardSockets)
-      ) {
-        return false;
-      }
-    }
-  }
-
-  if (slotId === "gpu" && parts.case) {
-    if (!gpuFitsCase(product, parts.case)) {
-      return false;
-    }
-  }
-
-  if (slotId === "case") {
-    if (parts.motherboard && !boardFitsCase(parts.motherboard, product)) {
-      return false;
-    }
-    if (parts.cooler && !coolerFitsCase(parts.cooler, product)) {
-      return false;
-    }
-    if (parts.cooler && !aioFitsCase(parts.cooler, product)) {
-      return false;
-    }
-  }
-
-  if (slotId === "motherboard" && parts.case) {
-    if (!boardFitsCase(product, parts.case)) {
-      return false;
-    }
-  }
-
-  if (slotId === "cooler") {
-    const cpu = parts.cpu;
-
-    if (cpu) {
-      const cpuSockets = cpuSocketsForProduct(cpu);
-      const coolerSockets = coolerSocketsForProduct(product);
-
-      if (
-        cpuSockets.length > 0 &&
-        coolerSockets.length > 0 &&
-        !hasCommonValue(cpuSockets, coolerSockets)
-      ) {
-        return false;
-      }
-    }
-
-    if (parts.case) {
-      if (!coolerFitsCase(product, parts.case)) return false;
-      if (!aioFitsCase(product, parts.case)) return false;
-    }
-  }
-
-  if (slotId === "psu") {
-    const estWatts = items.length ? items.reduce((w, item) => w + knownPartWattage(item.slotId, item.product), 0) : estimateWattage(parts);
-
-    if (estWatts > 0) {
-      const capacity = numSpec(product, ["wattage_w"]);
-
-      if (capacity !== null && capacity < estWatts) {
-        return false;
-      }
-    }
-  }
-
-  if (slotId === "memory" && parts.motherboard) {
-    if (!memorySpeedFitsBoard(product, parts.motherboard)) {
-      return false;
-    }
-  }
-
-  return true;
+  const hiding = HIDING_CODES[slotId];
+  if (!hiding) return true;
+  const current: readonly Selection[] = items.length
+    ? items
+    : Object.entries(parts).map(([slot, part]) => ({ slotId: slot, product: part }));
+  // Memory adds to the kits already picked; any other part takes the slot's place.
+  const selections = current.filter((item) => item.slotId !== slotId || slotId === "memory");
+  const watts = slotId === "psu"
+    ? selections.reduce((sum, item) => sum + knownPartWattage(item.slotId, item.product), 0)
+    : 0;
+  return !checkCompatibility(
+    { ...parts, [slotId]: product },
+    watts,
+    [...selections, { slotId, product }]
+  ).some((issue) => issue.level !== "note" && hiding.includes(issue.code));
 }

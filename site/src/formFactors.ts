@@ -78,7 +78,8 @@ export function listedBoardSizes(value: unknown): BoardSize[] {
 /**
  * Smaller ATX-family boards share the larger ones' mounting holes, so a case
  * that takes an ATX board also takes Micro-ATX and Mini-ITX even when the
- * listing only names "ATX". Mini-DTX and Thin Mini-ITX are never implied.
+ * listing only names "ATX". A Mini-DTX case takes Mini-ITX for the same reason.
+ * Mini-DTX and Thin Mini-ITX are never implied.
  */
 const IMPLIES: Partial<Record<BoardSize, BoardSize[]>> = {
   "XL-ATX": ["ATX", "Micro-ATX", "Mini-ITX"],
@@ -87,6 +88,7 @@ const IMPLIES: Partial<Record<BoardSize, BoardSize[]>> = {
   "SSI-CEB": ["ATX", "Micro-ATX", "Mini-ITX"],
   ATX: ["Micro-ATX", "Mini-ITX"],
   "Micro-ATX": ["Mini-ITX"],
+  "Mini-DTX": ["Mini-ITX"],
 };
 
 /** Every board size a case takes: the listed ones plus the ones they imply. */

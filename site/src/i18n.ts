@@ -525,6 +525,7 @@ const STRINGS = {
     buildEmptyNote: "עוד לא נבחרו רכיבים",
     detailsLink: "פרטים",
     wattageEstimate: "צריכה משוערת",
+    wattageNote: "הצריכה המשוערת היא הצריכה הגבוהה ביותר: המעבד במגבלת ההספק של היצרן, כרטיס המסך בעומס מלא, ותוספת ללוח, לזיכרון, לכוננים ולמאווררים. בגיימינג הצריכה בדרך כלל נמוכה יותר.",
     compareHeroSub: "השוואה צד לצד של המפרט והמחירים. הערך הטוב ביותר בכל שורה מסומן בירוק.",
     compareAddProduct: "הוספת מוצר",
     compareUpTo: "עד 4 מוצרים",
@@ -899,6 +900,7 @@ const STRINGS = {
     buildEmptyNote: "No parts picked yet",
     detailsLink: "Details",
     wattageEstimate: "Estimated wattage",
+    wattageNote: "Estimated wattage is the peak draw: the CPU at its maker's power limit, the graphics card at full load, plus the motherboard, memory, drives and fans. Gaming usually draws less.",
     compareHeroSub: "Specs and prices side by side. The best value in each row is marked green.",
     compareAddProduct: "Add a part",
     compareUpTo: "Up to 4 parts",
@@ -1082,8 +1084,8 @@ const COMPAT_MESSAGES: Record<CompatCode, Record<Lang, (p: CompatParams) => stri
     en: () => "Memory kit exceeds the motherboard maximum capacity",
   },
   memorySpeed: {
-    he: (p) => `מהירות הזיכרון (${p.speed}MHz) גבוהה ממה שלוח האם מצהיר עליו`,
-    en: (p) => `Memory speed (${p.speed}MHz) is above what the motherboard lists`,
+    he: (p) => `הזיכרון (${p.speed}MHz) מהיר ממה שלוח האם מצהיר עליו (${p.max}MHz), ולכן יעבוד לאט יותר`,
+    en: (p) => `The memory (${p.speed}MHz) is faster than the motherboard lists (${p.max}MHz), so it will run slower`,
   },
   gpuLength: {
     he: () => "כרטיס המסך ארוך מדי למארז הנבחר",
@@ -1106,16 +1108,104 @@ const COMPAT_MESSAGES: Record<CompatCode, Record<Lang, (p: CompatParams) => stri
     en: (p) => `Cooler may not support CPU socket (${p.cpu})`,
   },
   psuLow: {
-    he: (p) => `הספק (${p.capacity}W) חלש מהצריכה הידועה (${p.watts}W)`,
-    en: (p) => `PSU (${p.capacity}W) is below known system wattage (${p.watts}W)`,
+    he: (p) => `הספק (${p.capacity}W) חלש מהצריכה המשוערת (${p.watts}W)`,
+    en: (p) => `PSU (${p.capacity}W) is below the estimated draw (${p.watts}W)`,
   },
   psuHeadroom: {
-    he: (p) => `מרווח הספק קטן: ${p.capacity}W מול צריכה ידועה ${p.watts}W`,
-    en: (p) => `Little wattage headroom: ${p.capacity}W against a known ${p.watts}W draw`,
+    he: (p) => `מרווח הספק קטן: ${p.capacity}W מול צריכה משוערת של ${p.watts}W`,
+    en: (p) => `Little wattage headroom: ${p.capacity}W against an estimated ${p.watts}W draw`,
   },
   psuGpu: {
     he: (p) => `כרטיס המסך ממליץ על ספק ${p.recommended}W לפחות (נבחר ${p.capacity}W)`,
     en: (p) => `The card recommends at least ${p.recommended}W (selected ${p.capacity}W)`,
+  },
+  chipset: {
+    he: (p) => `השקע זהה, אבל ערכת השבבים של הלוח (${p.chipset}) לא תומכת במעבד הזה`,
+    en: (p) => `Same socket, but the motherboard's ${p.chipset} chipset does not support this CPU`,
+  },
+  bios: {
+    he: (p) => `המעבד חדש יותר מחלק מלוחות ${p.chipset}. ייתכן שיידרש עדכון BIOS, כדאי לשאול את החנות`,
+    en: (p) => `This CPU is newer than some ${p.chipset} boards. It may need a BIOS update, so ask the store`,
+  },
+  boardCpu: {
+    he: () => "ללוח הזה כבר מולחם מעבד, ואי אפשר להתקין בו מעבד אחר",
+    en: () => "This motherboard comes with a built-in CPU and cannot take another one",
+  },
+  memoryCpu: {
+    he: (p) => `המעבד עובד רק עם זיכרון ${p.cpu}, והזיכרון שנבחר הוא ${p.memory}`,
+    en: (p) => `The CPU only works with ${p.cpu} memory, and this kit is ${p.memory}`,
+  },
+  memoryForm: {
+    he: (p) => (p.form === "SO-DIMM"
+      ? "זה זיכרון למחשב נייד (SO-DIMM), והוא לא נכנס ללוח האם"
+      : "לוח האם דורש זיכרון בגודל של מחשב נייד (SO-DIMM)"),
+    en: (p) => (p.form === "SO-DIMM"
+      ? "This is laptop memory (SO-DIMM) and does not fit the motherboard"
+      : "The motherboard needs laptop-size memory (SO-DIMM)"),
+  },
+  memoryRegistered: {
+    he: (p) => (p.needs === "registered"
+      ? "לוח האם דורש זיכרון שרתים (RDIMM), והזיכרון שנבחר הוא זיכרון רגיל"
+      : "זה זיכרון שרתים (RDIMM), והוא לא עובד בלוח האם הזה"),
+    en: (p) => (p.needs === "registered"
+      ? "The motherboard needs registered server memory (RDIMM), and this is regular memory"
+      : "This is registered server memory (RDIMM), which does not work in this motherboard"),
+  },
+  m2Slots: {
+    he: (p) => `נבחרו ${p.drives} כונני M.2, ובלוח האם יש ${p.slots} חריצי M.2`,
+    en: (p) => `${p.drives} M.2 drives, but the motherboard's M.2 slot count is ${p.slots}`,
+  },
+  m2Sata: {
+    he: () => "כונן ה-M.2 הוא מסוג SATA. יש לוודא שחריץ M.2 בלוח תומך ב-SATA ולא רק ב-NVMe",
+    en: () => "The M.2 drive is SATA. Check that an M.2 slot on the board takes SATA, not only NVMe",
+  },
+  sataPorts: {
+    he: (p) => `נבחרו ${p.drives} כונני SATA, ומספר חיבורי ה-SATA בלוח האם הוא ${p.ports}`,
+    en: (p) => `${p.drives} SATA drives, but the motherboard's SATA port count is ${p.ports}`,
+  },
+  driveInterface: {
+    he: () => "אחד הכוננים דורש חיבור SAS, U.2 או IDE, שאין ברוב לוחות האם",
+    en: () => "One drive needs a SAS, U.2 or IDE connection, which most motherboards do not have",
+  },
+  driveBays: {
+    he: (p) => `נבחרו ${p.drives} כונני 3.5 אינץ', ומספר התאים המתאימים במארז הוא ${p.bays}`,
+    en: (p) => `${p.drives} 3.5" drives, but the case's 3.5" bay count is ${p.bays}`,
+  },
+  rearConnectors: {
+    he: () => "החיבורים בלוח הזה נמצאים מאחור. יש לוודא שהמארז תומך בלוחות כאלה",
+    en: () => "This motherboard has its connectors on the back. Check that the case supports such boards",
+  },
+  coolerPower: {
+    he: (p) => `הקירור מדורג ל-${p.rated}W, פחות מה-TDP של המעבד (${p.heat}W)`,
+    en: (p) => `The cooler is rated for ${p.rated}W, below the CPU's ${p.heat}W TDP`,
+  },
+  noCooler: {
+    he: () => "המעבד נמכר בלי קירור, ולא נבחר קירור",
+    en: () => "The CPU comes without a cooler, and none is picked",
+  },
+  noDisplay: {
+    he: () => "אין יציאת תצוגה: למעבד אין כרטיס מסך מובנה ולא נבחר כרטיס מסך",
+    en: () => "No display output: the CPU has no built-in graphics and no graphics card is picked",
+  },
+  gpuPlugs: {
+    he: (p) => `כרטיס המסך צריך חיבורי 8 פינים בכמות של ${p.need}, ולפי המפרט יש בספק רק ${p.have}`,
+    en: (p) => `The graphics card needs ${p.need} × 8-pin power plugs, and the power supply lists ${p.have}`,
+  },
+  gpuAdapter: {
+    he: () => "לכרטיס המסך חיבור 16 פינים, ולספק אין כזה. בדרך כלל מגיע מתאם עם הכרטיס, כדאי לוודא",
+    en: () => "The graphics card uses a 16-pin plug the power supply lacks. An adapter usually comes with the card, so check",
+  },
+  psuSize: {
+    he: (p) => (p.type === "ATX"
+      ? "המארז קטן, ורבים מהמארזים בגודל הזה דורשים ספק SFX. יש לוודא שספק ATX נכנס"
+      : `ספק ${p.type} מיועד למארזי שרתים או למארזים קטנים. יש לוודא שהוא מתאים למארז`),
+    en: (p) => (p.type === "ATX"
+      ? "This is a small case, and many this size need an SFX power supply. Check that an ATX one fits"
+      : `A ${p.type} power supply is made for server or very small cases. Check that it fits this case`),
+  },
+  powerUnknown: {
+    he: (p) => `אין נתון צריכה עבור ${p.part}, ולכן הצריכה המשוערת נמוכה מהאמיתית`,
+    en: (p) => `No power figure for ${p.part}, so the estimated wattage is too low`,
   },
 };
 

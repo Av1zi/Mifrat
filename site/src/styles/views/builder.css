@@ -506,6 +506,10 @@
   color: var(--ok);
 }
 
+.chk--note .ic {
+  color: var(--text-2);
+}
+
 .chk--warn .ic {
   color: var(--warn);
 }
