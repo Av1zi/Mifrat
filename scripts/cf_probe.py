@@ -47,7 +47,7 @@ CONTEXT = {
 }
 
 DEFAULT_PRODUCT = "https://yahavpc.co.il/product/11853"
-CHALLENGE_WAIT_MS = 30000
+CHALLENGE_WAIT_MS = 60000
 
 
 def _snippet(text, limit=600):
@@ -67,6 +67,23 @@ def probe(url):
         print(f"launch: {LAUNCH_OPTIONS}")
         print(f"context: locale={CONTEXT['locale']} tz={CONTEXT['timezone_id']} viewport={CONTEXT['viewport']}")
 
+        # --- Browser fingerprint checks (bot detection vectors). ---
+        fp = page.evaluate(
+            """() => ({
+                webdriver: navigator.webdriver,
+                plugins: navigator.plugins.length,
+                languages: navigator.languages,
+                hasChrome: typeof window.chrome !== 'undefined',
+                hasCdc: Object.keys(navigator).some(k => k.startsWith('cdc_')),
+                ua: navigator.userAgent,
+                width: window.outerWidth,
+                height: window.outerHeight,
+            })"""
+        )
+        print(f"\n--- Browser fingerprint ---")
+        for k, v in fp.items():
+            print(f"  {k}: {v}")
+
         # --- First navigation: capture the raw challenge response. ---
         resp = page.goto(url, wait_until="domcontentloaded")
         status = resp.status if resp else None
@@ -81,23 +98,45 @@ def probe(url):
         print(f"server: {server}")
         print(f"title: {title!r}")
         print(f"body length: {len(body)}")
-        print(f"body snippet: {_snippet(body)}")
         print(f"has 'Just a moment': {'Just a moment' in body}")
         print(f"has 'cf-chl': {'cf-chl' in body}")
         print(f"has 'challenge-platform': {'challenge-platform' in body}")
         print(f"has 'turnstile': {'turnstile' in body or 'challenges.cloudflare.com' in body}")
         print(f"has breadcrumb (ol.breadcrumb): {page.locator('ol.breadcrumb').count() > 0}")
 
-        # --- Wait for the challenge to resolve (breadcrumb appears). ---
+        # --- Challenge interactivity: is there a clickable Turnstile? ---
+        interactive = page.evaluate(
+            """() => ({
+                checkbox: document.querySelectorAll('input[type=checkbox]').length,
+                turnstileIframe: document.querySelectorAll('iframe[src*="challenges.cloudflare.com"]').length,
+                challengeForm: document.querySelectorAll('#challenge-form, form#challenge-form').length,
+                recaptcha: document.querySelectorAll('.g-recaptcha, .h-captcha, [class*="captcha"]').length,
+                buttons: Array.from(document.querySelectorAll('button, input[type=submit], a.cf-button')).slice(0,5).map(b => (b.textContent||'').trim().slice(0,40)),
+            })"""
+        )
+        print(f"\n--- Challenge interactivity ---")
+        for k, v in interactive.items():
+            print(f"  {k}: {v}")
+
+        # --- Full challenge body (first 4000 chars) for manual inspection. ---
+        print(f"\n--- Full challenge body (first 4000 chars) ---")
+        print(body[:4000])
+
+        # --- Poll for cf_clearance / breadcrumb for up to CHALLENGE_WAIT_MS. ---
+        print(f"\n--- Polling for challenge resolution (up to {CHALLENGE_WAIT_MS//1000}s) ---")
         resolved = False
-        try:
-            page.wait_for_selector("ol.breadcrumb", timeout=CHALLENGE_WAIT_MS)
-            resolved = True
-        except Exception as exc:
-            print(f"\nchallenge wait: timed out ({type(exc).__name__})")
-        if resolved:
-            print(f"\nchallenge RESOLVED after wait; title now: {page.title()!r}")
-            print(f"breadcrumb count: {page.locator('ol.breadcrumb').count()}")
+        deadline = time.time() + CHALLENGE_WAIT_MS / 1000
+        while time.time() < deadline:
+            cookies = context.cookies()
+            has_clearance = any(c["name"] == "cf_clearance" for c in cookies)
+            has_breadcrumb = page.locator("ol.breadcrumb").count() > 0
+            if has_clearance or has_breadcrumb:
+                resolved = True
+                print(f"  RESOLVED: cf_clearance={has_clearance}, breadcrumb={has_breadcrumb}")
+                break
+            time.sleep(2)
+        if not resolved:
+            print(f"  NOT resolved after {CHALLENGE_WAIT_MS//1000}s: cf_clearance=False, breadcrumb=False")
 
         # --- Second navigation: does the challenge clear on a subsequent request? ---
         print(f"\n--- Second navigation (Plonter-style: does it clear?) ---")
@@ -111,7 +150,6 @@ def probe(url):
         print(f"cf-mitigated: {cf_mitigated2}")
         print(f"title: {title2!r}")
         print(f"has breadcrumb: {page.locator('ol.breadcrumb').count() > 0}")
-        print(f"body snippet: {_snippet(body2)}")
 
         # --- Cookies: is cf_clearance set? ---
         cookies = context.cookies()
@@ -131,6 +169,10 @@ def probe(url):
             print("MANAGED CHALLENGE (solved): the JS challenge resolved within the wait window.")
         elif status2 == 200 and cf_mitigated2 == "(none)":
             print("MANAGED CHALLENGE (cleared on second request): first request challenged, second cleared.")
+        elif interactive["checkbox"] > 0 or interactive["turnstileIframe"] > 0:
+            print("INTERACTIVE TURNSTILE: the challenge has a clickable widget the headless browser must solve.")
+        elif fp["webdriver"]:
+            print("BOT DETECTED (navigator.webdriver=true): Cloudflare likely refuses to clear an automated browser.")
         elif "Just a moment" in body or "challenge-platform" in body:
             print("CHALLENGE PRESENT BUT NEVER SOLVED: challenge page shown, JS did not clear it.")
             print("  -> Likely headless detection or a hard block. Needs a different approach.")
