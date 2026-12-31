@@ -1732,6 +1732,283 @@
     "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35": [
       "1pc:216219",
       "tms:ST8000DM004"
+    ],
+    "model:psu:650w-80-bronze-rb-650w": [
+      "1pc:209570",
+      "tms:RB0650B"
+    ],
+    "model:psu:750w-80-bronze-rb-750w": [
+      "1pc:209571",
+      "tms:RB0750B"
+    ],
+    "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-black": [
+      "1pc:223976",
+      "ivory:180635",
+      "tms:CP-9020325-EU"
+    ],
+    "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-white": [
+      "1pc:223683",
+      "ivory:180620",
+      "tms:CP-9020328-EU"
+    ],
+    "model:psu:cx750-750w-no-black": [
+      "1pc:223977",
+      "ivory:180638",
+      "tms:CP-9020326-EU"
+    ],
+    "model:psu:cx750-750w-no-white": [
+      "1pc:223684",
+      "ivory:180623",
+      "tms:CP-9020329-EU"
+    ],
+    "model:psu:cx550-550w-no-black": [
+      "ivory:180632"
+    ],
+    "model:psu:cx550-550w-no-white": [
+      "ivory:180617"
+    ],
+    "manual:psu:1pc-222371-ivory-113511": [
+      "1pc:222371",
+      "ivory:113511"
+    ],
+    "manual:psu:1pc-222372-ivory-86640": [
+      "1pc:161889",
+      "1pc:222372",
+      "ivory:86640"
+    ],
+    "model:psu:650w-g12-gm-650w-semi-black": [
+      "ivory:151078"
+    ],
+    "model:psu:750w-g12-gm-750w-semi-black": [
+      "ivory:151081"
+    ],
+    "model:psu:850w-g12-gm-850w-semi-black": [
+      "ivory:151084"
+    ],
+    "model:psu:1-atx3-leadex-pro-vii-850w": [
+      "1pc:208018",
+      "tms:SF-850F14XP"
+    ],
+    "model:psu:1-atx3-leadex-pro-vii-1200w": [
+      "1pc:164594",
+      "tms:SF-1200F14XP"
+    ],
+    "model:psu:1200f14mp-leadex-se-sf-1200w-full": [
+      "1pc:128090",
+      "tms:SF-1200F14MP"
+    ],
+    "model:psu:1-atx3-leadex-pro-viii-1000w-black": [
+      "1pc:217401",
+      "tms:SF-1000F14SP"
+    ],
+    "model:psu:1-atx3-leadex-pro-viii-1000w-white": [
+      "1pc:217400",
+      "tms:SF-1000F14SP-WH"
+    ],
+    "model:psu:1-atx3-leadex-titanium-1700w": [
+      "tms:SF-1700F14HT"
+    ],
+    "model:psu:1-atx3-leadex-titanium-2800w": [
+      "tms:SF-2800F14HP"
+    ],
+    "model:psu:1600w-80-leadex-platinum-1600w": [
+      "tms:SF-1600F14HP"
+    ],
+    "model:psu:1-atx3-sfx-zillion-850w": [
+      "1pc:208017",
+      "tms:SF-850Z92SFG"
+    ],
+    "model:psu:1-atx3-combat-fg-850w": [
+      "tms:SF-850C12FG"
+    ],
+    "model:psu:1-3-fully-modular-ws3000-3000w-full": [
+      "tms:CP-9020312-EU"
+    ],
+    "manual:psu:1pc-206390-1pc-222424": [
+      "1pc:206390",
+      "1pc:222424",
+      "ivory:150451",
+      "tms:CP-9020309-EU"
+    ],
+    "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black": [
+      "1pc:223904"
+    ],
+    "model:psu:85f4-afg-c3b0cnp-mpm-850w": [
+      "1pc:222867"
+    ],
+    "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black": [
+      "1pc:223686"
+    ],
+    "model:psu:afp-c3b0cnp-d0f1-elite-mpe-1300w-black": [
+      "1pc:223616"
+    ],
+    "model:psu:0-atx3-fully-gx-iii-modular-1250w-full": [
+      "1pc:167379",
+      "tms:MPX-C503-AFAG"
+    ],
+    "model:psu:0-atx3-fully-gx-iii-modular-1050w-full": [
+      "1pc:167378",
+      "tms:MPX-A503-AFAG"
+    ],
+    "model:psu:0-80-850w-atx3-full-gold-i-modular-multi-v850-850w-full": [
+      "1pc:139920",
+      "tms:MPZ-8501-AFAG-BWO"
+    ],
+    "model:psu:fully-modular-v1000-1000w-full": [
+      "1pc:102826",
+      "tms:RS-A00-AFBA-G1-WO"
+    ],
+    "model:psu:0-atx3-mwe-v2-1250w-full": [
+      "1pc:139926",
+      "tms:MPE-C501-AFCAG-3WO"
+    ],
+    "model:psu:m2000-2000w": [
+      "1pc:106507",
+      "tms:MPZ-K001-AFFBP-WO"
+    ],
+    "model:psu:afbp-k001-mps-nbwo-2000w": [
+      "1pc:222875"
+    ],
+    "model:psu:a001-afag-bwo-mpw-1000w": [
+      "1pc:222871"
+    ],
+    "model:psu:1-1600-atx3-prime-px-1600w": [
+      "tms:SSR-1600PD2"
+    ],
+    "model:psu:1-2200-3-prime-px-2200w": [
+      "tms:SRP-PPX222-A5A22ST"
+    ],
+    "model:psu:1-1000-3-px-vertex-1000w": [
+      "tms:12102PXAFS"
+    ],
+    "model:psu:1-3-750-bc-core-750w": [
+      "1pc:216851",
+      "tms:SRP-CBC751-A5A51JF"
+    ],
+    "manual:psu:1pc-221402-tms-ne1000p": [
+      "1pc:221402",
+      "tms:NE1000P"
+    ],
+    "manual:psu:1pc-221403-tms-ne1200p": [
+      "1pc:221403",
+      "tms:NE1200P"
+    ],
+    "model:psu:1-atx3-full-gsk-modular-v2-750w-full": [
+      "1pc:221404",
+      "tms:GSK750V2"
+    ],
+    "model:psu:1-atx3-csk-pro-850w": [
+      "1pc:171772",
+      "tms:CSK850PRO"
+    ],
+    "model:psu:750-csk-dc-750w": [
+      "1pc:205215",
+      "tms:CSK750DC"
+    ],
+    "model:psu:1-atx3-fully-mega-modular-850w-full": [
+      "1pc:217737",
+      "tms:MEGA850"
+    ],
+    "model:psu:1-3-ngdp-1300w": [
+      "1pc:171712",
+      "tms:HA-1300BA3"
+    ],
+    "model:psu:1-3-ngdp-850w": [
+      "1pc:171708",
+      "tms:HA-850BA4"
+    ],
+    "model:psu:1-3-ack-750w": [
+      "1pc:184628",
+      "tms:HA-750BA7"
+    ],
+    "model:psu:1-3-ack-850w": [
+      "1pc:184629",
+      "tms:HA-850BA7"
+    ],
+    "model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w": [
+      "1pc:206332",
+      "tms:GP-UD1600PM-PG5"
+    ],
+    "model:psu:1200w-hydro-pro-ptm-1200w-full-black": [
+      "ivory:136245"
+    ],
+    "model:psu:rm1200e-1200w-full-black-platinum": [
+      "ivory:180647",
+      "tms:CP-9020316-EU"
+    ],
+    "model:psu:rm1200e-1200w-full-white": [
+      "1pc:223975",
+      "ivory:180629",
+      "tms:CP-9020317-EU"
+    ],
+    "model:psu:0-3-regulator-1000w": [
+      "1pc:164614",
+      "tms:KL-R1000FG"
+    ],
+    "model:psu:a750bn-iii-mag-pcie5-750w": [
+      "1pc:214404"
+    ],
+    "model:psu:sfx-sp750-v2-750w-black": [
+      "1pc:209567",
+      "tms:SP0750G"
+    ],
+    "model:psu:sfx-sp750-v2-750w-white": [
+      "1pc:214752",
+      "tms:SP0750G-W"
+    ],
+    "model:psu:sfx-sp850-v2-850w-black": [
+      "1pc:210585",
+      "tms:SP0850G"
+    ],
+    "model:psu:fully-modular-sf1000-sfx-1000w-full": [
+      "1pc:208958",
+      "tms:CP-9020257-EU"
+    ],
+    "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280": [
+      "1pc:217680"
+    ],
+    "model:storage:1tb-7100m-gx-nvme-optimus-1000gb-nvme": [
+      "1pc:222327"
+    ],
+    "model:storage:2tb-5100-nvme-optimus-2000gb-nvme": [
+      "1pc:222328"
+    ],
+    "model:storage:4tb-8100-gx-nvme-optimus-pro-4000gb-nvme": [
+      "1pc:222324"
+    ],
+    "model:storage:cache-n300-12000gb-sata-35": [
+      "1pc:216278",
+      "tms:HDWG51CXZSTA"
+    ],
+    "model:storage:1tb-m450-spatium-v1-1000gb-pcie4": [
+      "1pc:223009"
+    ],
+    "model:storage:500gb-m450-spatium-v1-500gb-pcie4": [
+      "1pc:223031"
+    ],
+    "model:motherboard:challenger-f-h810m-microatx": [
+      "1pc:214160",
+      "tms:MS-CHA-H810M-F"
+    ],
+    "model:motherboard:b760m-b760mgkd5dark-dark-gkd5-ms-ter-terminator-microatx": [
+      "1pc:207681",
+      "tms:MS-TER-B760MGKD5DARK"
+    ],
+    "model:motherboard:b760m-gkd5-terminator-wifi-microatx": [
+      "1pc:221410",
+      "tms:MS-TER-B760M-GKD5-WIFI"
+    ],
+    "model:motherboard:b760m-d5-terminator-v2-wifi-microatx": [
+      "tms:MS-TER-B760MD5WIFI"
+    ],
+    "model:motherboard:b850m-gkd5-icraft-wifi-microatx": [
+      "tms:MS-ICRAFT-B850MGKD5WF"
+    ],
+    "model:case:420-base-hs-black": [
+      "tms:PGW-CH-HVN-006"
+    ],
+    "model:case:420-base-hs-white": [
+      "tms:PGW-CH-HVN-005"
     ]
   },
   "products": {
@@ -1816,10 +2093,12 @@
       "form_factor": "M.2 2280"
     },
     "model:storage:1tb-m450-spatium-v1-1000gb-pcie4": {
-      "form_factor": "M.2 2280"
+      "form_factor": "M.2 2280",
+      "read_speed_mbs": 3400
     },
     "model:storage:500gb-m450-spatium-v1-500gb-pcie4": {
-      "form_factor": "M.2 2280"
+      "form_factor": "M.2 2280",
+      "read_speed_mbs": 3000
     },
     "model:storage:1tr-ault-su680-su680-1000gb-sata": {
       "form_factor": "2.5\""
@@ -1871,19 +2150,22 @@
       "form_factor": "M.2-2280"
     },
     "model:storage:1tb-7100m-gx-nvme-optimus-1000gb-nvme": {
-      "form_factor": "M.2-2280"
+      "form_factor": "M.2-2280",
+      "read_speed_mbs": 7250
     },
     "model:storage:1tb-e10-1000gb": {
       "form_factor": "M.2-2280"
     },
     "model:storage:2tb-5100-nvme-optimus-2000gb-nvme": {
-      "form_factor": "M.2-2280"
+      "form_factor": "M.2-2280",
+      "read_speed_mbs": 7100
     },
     "model:storage:2tb-7100-gx-nvme-optimus-2000gb-nvme": {
       "form_factor": "M.2-2280"
     },
     "model:storage:4tb-8100-gx-nvme-optimus-pro-4000gb-nvme": {
-      "form_factor": "M.2-2280"
+      "form_factor": "M.2-2280",
+      "read_speed_mbs": 14900
     },
     "model:storage:500gb-5100-nvme-optimus-500gb-nvme": {
       "form_factor": "M.2-2280"
@@ -3014,10 +3296,12 @@
       "max_gpu_length_mm": 453
     },
     "model:motherboard:b650itx-esport-ice-wifi-microatx": {
-      "form_factor": "Mini-ITX"
+      "form_factor": "Mini-ITX",
+      "memory_max_gb": 96
     },
     "model:motherboard:b760m-gkd5-ice-terminator-atx": {
-      "form_factor": "Micro-ATX"
+      "form_factor": "Micro-ATX",
+      "memory_max_gb": 64
     },
     "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
       "interface": "M.2 PCIe 3.0 x4"
@@ -3974,6 +4258,229 @@
     },
     "model:case:v100r-vector-mini-black": {
       "max_gpu_length_mm": 415
+    },
+    "model:psu:650w-80-bronze-rb-650w": {
+      "length_mm": 150
+    },
+    "model:psu:750w-80-bronze-rb-750w": {
+      "length_mm": 150
+    },
+    "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-black": {
+      "length_mm": 125
+    },
+    "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-white": {
+      "length_mm": 125
+    },
+    "model:psu:cx750-750w-no-black": {
+      "length_mm": 125
+    },
+    "model:psu:cx750-750w-no-white": {
+      "length_mm": 125
+    },
+    "model:psu:cx550-550w-no-black": {
+      "length_mm": 125
+    },
+    "model:psu:cx550-550w-no-white": {
+      "length_mm": 125
+    },
+    "manual:psu:1pc-222371-ivory-113511": {
+      "length_mm": 125
+    },
+    "manual:psu:1pc-222372-ivory-86640": {
+      "length_mm": 125
+    },
+    "model:psu:650w-g12-gm-650w-semi-black": {
+      "length_mm": 140
+    },
+    "model:psu:750w-g12-gm-750w-semi-black": {
+      "length_mm": 140
+    },
+    "model:psu:850w-g12-gm-850w-semi-black": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-leadex-pro-vii-850w": {
+      "length_mm": 150
+    },
+    "model:psu:1-atx3-leadex-pro-vii-1200w": {
+      "length_mm": 150
+    },
+    "model:psu:1200f14mp-leadex-se-sf-1200w-full": {
+      "length_mm": 200
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1000w-black": {
+      "length_mm": 125
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1000w-white": {
+      "length_mm": 125
+    },
+    "model:psu:1-atx3-leadex-titanium-1700w": {
+      "length_mm": 200
+    },
+    "model:psu:1-atx3-leadex-titanium-2800w": {
+      "length_mm": 200
+    },
+    "model:psu:1600w-80-leadex-platinum-1600w": {
+      "length_mm": 220
+    },
+    "model:psu:1-atx3-sfx-zillion-850w": {
+      "modular": "full",
+      "length_mm": 100
+    },
+    "model:psu:1-atx3-combat-fg-850w": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-fully-modular-ws3000-3000w-full": {
+      "length_mm": 175
+    },
+    "manual:psu:1pc-206390-1pc-222424": {
+      "length_mm": 200
+    },
+    "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black": {
+      "length_mm": 140,
+      "modular": "full"
+    },
+    "model:psu:85f4-afg-c3b0cnp-mpm-850w": {
+      "length_mm": 140,
+      "modular": "full"
+    },
+    "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black": {
+      "length_mm": 140,
+      "modular": "full"
+    },
+    "model:psu:afp-c3b0cnp-d0f1-elite-mpe-1300w-black": {
+      "length_mm": 160
+    },
+    "model:psu:0-atx3-fully-gx-iii-modular-1250w-full": {
+      "length_mm": 160
+    },
+    "model:psu:0-atx3-fully-gx-iii-modular-1050w-full": {
+      "length_mm": 160
+    },
+    "model:psu:0-80-850w-atx3-full-gold-i-modular-multi-v850-850w-full": {
+      "length_mm": 160
+    },
+    "model:psu:fully-modular-v1000-1000w-full": {
+      "length_mm": 170
+    },
+    "model:psu:0-atx3-mwe-v2-1250w-full": {
+      "length_mm": 180
+    },
+    "model:psu:m2000-2000w": {
+      "length_mm": 180
+    },
+    "model:psu:afbp-k001-mps-nbwo-2000w": {
+      "length_mm": 180,
+      "modular": "full"
+    },
+    "model:psu:a001-afag-bwo-mpw-1000w": {
+      "length_mm": 140,
+      "modular": "full"
+    },
+    "model:psu:1-1600-atx3-prime-px-1600w": {
+      "length_mm": 210
+    },
+    "model:psu:1-2200-3-prime-px-2200w": {
+      "length_mm": 210
+    },
+    "model:psu:1-1000-3-px-vertex-1000w": {
+      "length_mm": 160
+    },
+    "model:psu:1-3-750-bc-core-750w": {
+      "length_mm": 140,
+      "modular": "no"
+    },
+    "manual:psu:1pc-221402-tms-ne1000p": {
+      "length_mm": 140
+    },
+    "manual:psu:1pc-221403-tms-ne1200p": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-full-gsk-modular-v2-750w-full": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-csk-pro-850w": {
+      "length_mm": 140,
+      "modular": "semi"
+    },
+    "model:psu:750-csk-dc-750w": {
+      "length_mm": 140,
+      "modular": "no"
+    },
+    "model:psu:1-atx3-fully-mega-modular-850w-full": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-ngdp-1300w": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-ngdp-850w": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-ack-750w": {
+      "length_mm": 145,
+      "modular": "no"
+    },
+    "model:psu:1-3-ack-850w": {
+      "length_mm": 145,
+      "modular": "no"
+    },
+    "model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w": {
+      "length_mm": 190
+    },
+    "model:psu:1200w-hydro-pro-ptm-1200w-full-black": {
+      "length_mm": 190
+    },
+    "model:psu:rm1200e-1200w-full-black-platinum": {
+      "length_mm": 150
+    },
+    "model:psu:rm1200e-1200w-full-white": {
+      "length_mm": 150
+    },
+    "model:psu:0-3-regulator-1000w": {
+      "length_mm": 140,
+      "modular": "full"
+    },
+    "model:psu:a750bn-iii-mag-pcie5-750w": {
+      "length_mm": 140,
+      "modular": "no"
+    },
+    "model:psu:sfx-sp750-v2-750w-black": {
+      "length_mm": 100
+    },
+    "model:psu:sfx-sp750-v2-750w-white": {
+      "length_mm": 100
+    },
+    "model:psu:sfx-sp850-v2-850w-black": {
+      "length_mm": 100
+    },
+    "model:psu:fully-modular-sf1000-sfx-1000w-full": {
+      "length_mm": 100
+    },
+    "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280": {
+      "read_speed_mbs": 14000
+    },
+    "model:storage:cache-n300-12000gb-sata-35": {
+      "read_speed_mbs": 281
+    },
+    "model:motherboard:challenger-f-h810m-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b760m-b760mgkd5dark-dark-gkd5-ms-ter-terminator-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:b760m-gkd5-terminator-wifi-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:b760m-d5-terminator-v2-wifi-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b850m-gkd5-icraft-wifi-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:case:420-base-hs-black": {
+      "max_gpu_length_mm": 480
+    },
+    "model:case:420-base-hs-white": {
+      "max_gpu_length_mm": 480
     }
   },
   "field_evidence": {
@@ -5421,6 +5928,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "The model name says it; the shop lists another size."
+      },
+      "memory_max_gb": {
+        "source": "https://maxsun.com/pt/products/esport-b650itx-wifi-ice",
+        "variant": "Maxsun Esport B650ITX ICE WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:motherboard:b760m-gkd5-ice-terminator-atx": {
@@ -5431,6 +5946,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "The model name says it; the shop lists another size."
+      },
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/terminator-b760m-gkd5",
+        "variant": "Maxsun Terminator B760M GKD5 ICE WiFi",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
@@ -8799,6 +9322,860 @@
         "variant": "Seagate 8TB 3.5\" Hdd",
         "label": "Max sustained transfer rate 190 MB/s",
         "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:650w-80-bronze-rb-650w": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/rb-psu/",
+        "variant": "Lian Li RB 650W 80 PLUS Bronze",
+        "label": "Length 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750w-80-bronze-rb-750w": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/rb-psu/",
+        "variant": "Lian Li RB 750W 80 PLUS Bronze",
+        "label": "Length 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-black": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/cx-atx-3-1-series/",
+        "variant": "Corsair CP 650W 80 PLUS Gold Black",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-cx650-cybenetics-low-noise-650w-no-white": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/cx-atx-3-1-series/",
+        "variant": "Corsair CP 650W 80 PLUS Gold White",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:cx750-750w-no-black": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/cx-atx-3-1-series/",
+        "variant": "Corsair CP 750W 80 PLUS Gold Black",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:cx750-750w-no-white": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/cx-atx-3-1-series/",
+        "variant": "Corsair CP 750W 80 PLUS Gold White",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:cx550-550w-no-black": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/cx-atx-3-1-series/",
+        "variant": "Corsair CP 550W 80 PLUS Silver Black",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:cx550-550w-no-white": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/cx-atx-3-1-series/",
+        "variant": "Corsair CP 550W 80 PLUS Silver White",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "manual:psu:1pc-222371-ivory-113511": {
+      "length_mm": {
+        "source": "https://www.corsair.com/us/en/p/CP-9020277-NA",
+        "variant": "Corsair CX550 550W 80 PLUS Bronze Black",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "manual:psu:1pc-222372-ivory-86640": {
+      "length_mm": {
+        "source": "https://www.corsair.com/ww/en/p/psu/cp-9020278-na/cx-series-cx650-650-watt-80-plus-bronze-atx-power-supply-cp-9020278-na",
+        "variant": "Corsair CX650 80+ Bronze 650W CP",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:650w-g12-gm-650w-semi-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/g12-gm/",
+        "variant": "Seasonic G12 GM 650W 80PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750w-g12-gm-750w-semi-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/g12-gm/",
+        "variant": "Seasonic G12 GM 750W 80PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-g12-gm-850w-semi-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/g12-gm/",
+        "variant": "Seasonic G12 GM 850W 80PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-pro-vii-850w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/en/products/leadex-vii-xp-850w-atx-30-bk-20240123171713",
+        "variant": "Super Flower Leadex VII PRO ATX3.1 850W 80 PLUS Platinum",
+        "label": "Length 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-pro-vii-1200w": {
+      "length_mm": {
+        "source": "https://hwbusters.com/psus/super-flower-leadex-vii-xp-1200w-atx-v3-0-psu-review/2",
+        "variant": "Super Flower Leadex VII PRO 1200W ATX3.1 Platinum",
+        "label": "Length 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1200f14mp-leadex-se-sf-1200w-full": {
+      "length_mm": {
+        "source": "https://techpowerup.com/review/super-flower-sf-1200f-14mp/2.html",
+        "variant": "Super Flower Leadex SE 1200W 80 PLUS Platinum Black",
+        "label": "Length 200 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1000w-black": {
+      "length_mm": {
+        "source": "https://www.aztekcomputers.com/sf-1000f14sp-super-flower-leadex-viii-platinum-1000w-superflowe/p",
+        "variant": "Super Flower Leadex Viii PRO ATX3.1 1000W 80 PLUS Platinum Black",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1000w-white": {
+      "length_mm": {
+        "source": "https://www.aztekcomputers.com/sf-1000f14sp-super-flower-leadex-viii-platinum-1000w-superflowe/p",
+        "variant": "Super Flower Leadex Viii PRO ATX3.1 1000W 80 PLUS Platinum White",
+        "label": "Length 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-titanium-1700w": {
+      "length_mm": {
+        "source": "https://hwbusters.com/psus/super-flower-leadex-titanium-1700w-atx-v3-1-psu-review/",
+        "variant": "Super Flower Leadex ATX3.1 1700W 80 PLUS Titanium",
+        "label": "Length 200 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-titanium-2800w": {
+      "length_mm": {
+        "source": "https://www.neweggbusiness.com/super-flower-leadex-platinum-sf-2800f14hp-2800-w-80-platinum/p/9B-1HU-024C-00090",
+        "variant": "Super Flower Leadex ATX3.1 2800W 80 PLUS Titanium",
+        "label": "Length 200 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1600w-80-leadex-platinum-1600w": {
+      "length_mm": {
+        "source": "https://pugetsystems.com/parts/Power-Supply/Super-Flower-LEADEX-Platinum-1600W-13583",
+        "variant": "Super Flower Leadex 1600W 80 PLUS Platinum Black",
+        "label": "Length 220 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-sfx-zillion-850w": {
+      "modular": {
+        "source": "https://www.super-flower.com.tw/products/zillion-sfg-850w-20251113142826",
+        "variant": "Super Flower Zillion SFX Gold 850W ATX3.1",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/products/zillion-sfg-850w-20251113142826",
+        "variant": "Super Flower Zillion SFX Gold 850W ATX3.1",
+        "label": "Length 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-combat-fg-850w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/ja/products/combat-fg-850w",
+        "variant": "Super Flower Combat FG ATX3.1 850W 80 PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-fully-modular-ws3000-3000w-full": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-ws3000-everything-you-need-to-know/",
+        "variant": "Corsair WS3000 3.1 3000W 80 PLUS Platinum",
+        "label": "Length 175 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "manual:psu:1pc-206390-1pc-222424": {
+      "length_mm": {
+        "source": "https://www.tomshardware.com/pc-components/power-supplies/corsair-hx1500i-2025-atx-3-1-power-supply-review",
+        "variant": "Corsair CP 1500W 80 PLUS Platinum Black (CP-9020309-EU)",
+        "label": "Length 200 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:75f4-afg-c3b0cnp-mpm-mwe-v4-750w-black": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-v4.html",
+        "variant": "Cooler Master MWE V4 MPM-75F4-AFG-C3B0CNP 750W 80 PLUS Gold Black",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-v4.html",
+        "variant": "Cooler Master MWE V4 MPM-75F4-AFG-C3B0CNP 750W 80 PLUS Gold Black",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:85f4-afg-c3b0cnp-mpm-850w": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-v4.html",
+        "variant": "Cooler Master MPM-85F4-AFG-C3B0CNP 850W",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-v4.html",
+        "variant": "Cooler Master MPM-85F4-AFG-C3B0CNP 850W",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:a0f1-afp-c3b0cnp-elite-mpe-1000w-black": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-platinum-850-1300w.html",
+        "variant": "Cooler Master Elite MPE-A0F1-AFP-C3B0CNP 1000W 80 PLUS Platinum Black",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-platinum-850-1300w.html",
+        "variant": "Cooler Master Elite MPE-A0F1-AFP-C3B0CNP 1000W 80 PLUS Platinum Black",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:afp-c3b0cnp-d0f1-elite-mpe-1300w-black": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-platinum-850-1300w.html",
+        "variant": "Cooler Master Elite MPE-D0F1-AFP-C3B0CNP 1300W 80 PLUS Platinum Black",
+        "label": "Length 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-atx3-fully-gx-iii-modular-1250w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/gx-iii-gold-1250.html",
+        "variant": "CoolerMaster 1250W GX III Gold 80+ Fully Modular",
+        "label": "Length 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-atx3-fully-gx-iii-modular-1050w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/gx-iii-gold-1050/?tab=tech_spec",
+        "variant": "CoolerMaster 1050W GX III Gold 80+ Fully Modular",
+        "label": "Length 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-80-850w-atx3-full-gold-i-modular-multi-v850-850w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/v850-gold-i-multi/",
+        "variant": "CoolerMaster 850W V850 Gold I Multi 80+ Full Modular",
+        "label": "Length 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:fully-modular-v1000-1000w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/v1000/",
+        "variant": "CoolerMaster 1000W V1000 Fully Modular",
+        "label": "Length 170 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-atx3-mwe-v2-1250w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-1250-v2-atx-3-0.html",
+        "variant": "CoolerMaster 1250W MWE GOLD V2",
+        "label": "Length 180 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:m2000-2000w": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/m2000-platinum/",
+        "variant": "CoolerMaster 2000W M2000 Platinum",
+        "label": "Length 180 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:afbp-k001-mps-nbwo-2000w": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/x-mighty-2000.html",
+        "variant": "Cooler Master MPS-K001-Afbp-Nbwo 2000W",
+        "label": "Length 180 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.coolermaster.com/en-global/products/x-mighty-2000.html",
+        "variant": "Cooler Master MPS-K001-Afbp-Nbwo 2000W",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:a001-afag-bwo-mpw-1000w": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-in/products/elite-gold-1000.html",
+        "variant": "Cooler Master MPW-A001-Afag-BWO 1000W 80 PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.coolermaster.com/en-in/products/elite-gold-1000.html",
+        "variant": "Cooler Master MPW-A001-Afag-BWO 1000W 80 PLUS Gold",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1600-atx3-prime-px-1600w": {
+      "length_mm": {
+        "source": "https://seasonic.com/atx3-1-prime-px/",
+        "variant": "Seasonic Prime PX-1600 ATX3.1 1600W 80 PLUS Platinum",
+        "label": "Length 210 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-2200-3-prime-px-2200w": {
+      "length_mm": {
+        "source": "https://seasonic.com/atx3-1-prime-px/",
+        "variant": "Seasonic Prime PX-2200 3.1 2200W 80 PLUS Platinum",
+        "label": "Length 210 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1000-3-px-vertex-1000w": {
+      "length_mm": {
+        "source": "https://www.seasonic.com/vertex-px",
+        "variant": "Seasonic Vertex PX-1000 3.1 1000W 80 PLUS Platinum",
+        "label": "Length 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-750-bc-core-750w": {
+      "length_mm": {
+        "source": "https://seasonic.com/core-bc/",
+        "variant": "Seasonic Core BC-750 3.1 750W 80 PLUS Bronze",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://seasonic.com/core-bc/",
+        "variant": "Seasonic Core BC-750 3.1 750W 80 PLUS Bronze",
+        "label": "Cable type: no",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "manual:psu:1pc-221402-tms-ne1000p": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/ne1000-platinum-atx3-1.php",
+        "variant": "Antec NE1000 Neoeco ATX3.1 NE1000P 1000W 80 PLUS Platinum",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "manual:psu:1pc-221403-tms-ne1200p": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/ne1200-platinum-atx3-1.php",
+        "variant": "Antec NE1200 Neoeco ATX3.1 NE1200P 1200W 80 PLUS Platinum",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-full-gsk-modular-v2-750w-full": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/gsk-v2-750",
+        "variant": "Antec GSK V2 ATX3.1 750W 80 PLUS Gold Black",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-csk-pro-850w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/csk-pro-atx-3-1-850.php",
+        "variant": "Antec CSK PRO ATX3.1 850W 80 PLUS Bronze",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.antec.com/product/power/csk-pro-atx-3-1-850.php",
+        "variant": "Antec CSK PRO ATX3.1 850W 80 PLUS Bronze",
+        "label": "Cable type: semi",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750-csk-dc-750w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/csk-dc-750w.php",
+        "variant": "Antec PSU 750W CSK 750 DC 80+ Bronze",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.antec.com/product/power/csk-dc-750w.php",
+        "variant": "Antec PSU 750W CSK 750 DC 80+ Bronze",
+        "label": "Cable type: no",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-fully-mega-modular-850w-full": {
+      "length_mm": {
+        "source": "https://antec.com/product/power/mega-850-atx3-1",
+        "variant": "Antec Mega ATX3.1 850W 80 PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-ngdp-1300w": {
+      "length_mm": {
+        "source": "https://1stplayer.com/productdetails/id/215.html",
+        "variant": "1stPlayer Ngdp 3.1 1300W 80 PLUS Platinum",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-ngdp-850w": {
+      "length_mm": {
+        "source": "https://1stplayer.com/productdetails/id/271.html",
+        "variant": "1stPlayer Ngdp 3.1 850W 80 PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-ack-750w": {
+      "length_mm": {
+        "source": "https://1stplayer.com/productdetails/id/330.html",
+        "variant": "1StPlayer ACK 750W ATX 3.1 80+ Silver",
+        "label": "Length 145 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://1stplayer.com/productdetails/id/330.html",
+        "variant": "1StPlayer ACK 750W ATX 3.1 80+ Silver",
+        "label": "Cable type: no",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-ack-850w": {
+      "length_mm": {
+        "source": "https://1stplayer.com/productdetails/id/330.html",
+        "variant": "1StPlayer ACK 850W ATX 3.1 80+ Silver",
+        "label": "Length 145 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://1stplayer.com/productdetails/id/330.html",
+        "variant": "1StPlayer ACK 850W ATX 3.1 80+ Silver",
+        "label": "Cable type: no",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-5-ai-modular-pg5-top-ud1600pm-1600w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD1600PM-PG5/sp",
+        "variant": "Gigabyte UD1600PM PG5 AI TOP 1600W 80 PLUS Platinum Black",
+        "label": "Length 190 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1200w-hydro-pro-ptm-1200w-full-black": {
+      "length_mm": {
+        "source": "https://techpowerup.com/review/fsp-hydro-ptm-pro-1200-w/2.html",
+        "variant": "FSP Hydro PTM PRO 1200W 80 PLUS Platinum Black",
+        "label": "Length 190 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:rm1200e-1200w-full-black-platinum": {
+      "length_mm": {
+        "source": "https://hwbusters.com/psus/corsair-rm1200e-2026-1200w-atx-v3-1-psu-review/",
+        "variant": "Corsair CP 1200W 80 PLUS Platinum Black",
+        "label": "Length 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:rm1200e-1200w-full-white": {
+      "length_mm": {
+        "source": "https://hwbusters.com/psus/corsair-rm1200e-2026-1200w-atx-v3-1-psu-review/",
+        "variant": "Corsair CP 1200W 80 PLUS Platinum White",
+        "label": "Length 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-3-regulator-1000w": {
+      "length_mm": {
+        "source": "https://www.caseking.de/en/kolink-regulator-80-plus-gold-psu-atx-3.0-pcie-5.0-modular-1000-watts/NEKL-049.html",
+        "variant": "Kolink Regulator 3.0 1000W 80 PLUS Gold",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.caseking.de/en/kolink-regulator-80-plus-gold-psu-atx-3.0-pcie-5.0-modular-1000-watts/NEKL-049.html",
+        "variant": "Kolink Regulator 3.0 1000W 80 PLUS Gold",
+        "label": "Cable type: full",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:a750bn-iii-mag-pcie5-750w": {
+      "length_mm": {
+        "source": "https://www.msi.com/Power-Supply/MAG-A750BN-PCIE5-III/Specification",
+        "variant": "MSI MAG A750BN PCIE5 III 750W Black",
+        "label": "Length 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.msi.com/Power-Supply/MAG-A750BN-PCIE5-III/Specification",
+        "variant": "MSI MAG A750BN PCIE5 III 750W Black",
+        "label": "Cable type: no",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sfx-sp750-v2-750w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-v2/",
+        "variant": "Lian Li SP750 V2 750W 80 PLUS Gold Black",
+        "label": "Length 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sfx-sp750-v2-750w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-v2/",
+        "variant": "Lian Li SP750 V2 750W 80 PLUS Gold White",
+        "label": "Length 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sfx-sp850-v2-850w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-v2/",
+        "variant": "Lian Li SP850 V2 850W 80 PLUS Gold Black",
+        "label": "Length 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:fully-modular-sf1000-sfx-1000w-full": {
+      "length_mm": {
+        "source": "https://www.corsair.com/br/no/explorer/diy-builder/power-supply-units/sf750sf850sf1000-platinum-atx-31-everything-you-need-to-know/",
+        "variant": "Corsair SF1000 1000W 80 PLUS Platinum",
+        "label": "Length 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:1tb-2-2280-gen5-lnm109p001t-m-nm1090-nvme-pcie-pro-professional-rnnng-ssd-x4-1000gb-pcie5-m22280": {
+      "read_speed_mbs": {
+        "source": "https://americas.lexar.com/product/lexar-professional-nm1090-pro-pcie-5-0-nvme-m-2-2280-ssd/",
+        "variant": "Lexar NM1090 PRO 1TB NVMe Gen5 M.2-2280",
+        "label": "Sequential read / sustained rate 14000 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:1tb-7100m-gx-nvme-optimus-1000gb-nvme": {
+      "read_speed_mbs": {
+        "source": "https://club386.com/sandisk-optimus-guide/",
+        "variant": "SanDisk Optimus GX 7100M 1TB NVMe M.2-2280",
+        "label": "Sequential read / sustained rate 7250 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:2tb-5100-nvme-optimus-2000gb-nvme": {
+      "read_speed_mbs": {
+        "source": "https://club386.com/sandisk-optimus-guide/",
+        "variant": "SanDisk Optimus 5100 2TB NVMe M.2-2280",
+        "label": "Sequential read / sustained rate 7100 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:4tb-8100-gx-nvme-optimus-pro-4000gb-nvme": {
+      "read_speed_mbs": {
+        "source": "https://club386.com/sandisk-optimus-guide/",
+        "variant": "SanDisk Optimus GX PRO 8100 4TB NVMe M.2-2280",
+        "label": "Sequential read / sustained rate 14900 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:cache-n300-12000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.toshiba-storage.com/wp/wp-content/uploads/2024/11/TOSHIBA-Datasheet-N300-barrierfree-EN.pdf",
+        "variant": "Toshiba N300 12TB 3.5\" Hdd",
+        "label": "Sequential read / sustained rate 281 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:1tb-m450-spatium-v1-1000gb-pcie4": {
+      "read_speed_mbs": {
+        "source": "https://www.msi.com/Storage/SPATIUM-M450-PCIe-4.0-NVMe-M.2-V1/Specification",
+        "variant": "MSI Spatium M450 V1 1TB NVMe Gen4 M.2-2280",
+        "label": "Sequential read / sustained rate 3400 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:500gb-m450-spatium-v1-500gb-pcie4": {
+      "read_speed_mbs": {
+        "source": "https://www.msi.com/Storage/SPATIUM-M450-PCIe-4.0-NVMe-M.2-V1/Specification",
+        "variant": "MSI Spatium M450 V1 500GB NVMe Gen4 M.2-2280",
+        "label": "Sequential read / sustained rate 3000 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-f-h810m-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-challenger-h810m-f",
+        "variant": "Maxsun Challenger H810M-F",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-b760mgkd5dark-dark-gkd5-ms-ter-terminator-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/terminator-b760m-gkd5",
+        "variant": "Maxsun Terminator B760M GKD5 Dark",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-gkd5-terminator-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/terminator-b760m-gkd5",
+        "variant": "Maxsun Terminator B760M GKD5 WiFi",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-d5-terminator-v2-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://maxsun.com/products/terminator-b760m-d5-1",
+        "variant": "Maxsun Terminator B760M D5 V2 WiFi",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-gkd5-icraft-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com//products/ms-icraft-b850m-gkd5-wifi",
+        "variant": "Maxsun Icraft B850M GKD5 WiFi",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:420-base-hs-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.overclockers.co.uk/havn-hs-420-premium-mid-tower-case-black/CAS-HVN-02513.html",
+        "variant": "HAVN HS 420 Base Edition Black",
+        "label": "Up to 480 mm GPU clearance",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:420-base-hs-white": {
+      "max_gpu_length_mm": {
+        "source": "https://www.overclockers.co.uk/havn-hs-420-premium-mid-tower-case-black/CAS-HVN-02513.html",
+        "variant": "HAVN HS 420 Base Edition White",
+        "label": "Up to 480 mm GPU clearance",
+        "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }
