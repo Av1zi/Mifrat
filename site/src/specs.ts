@@ -177,11 +177,11 @@ export function specApplies(product: Product, field: SpecFieldMeta): boolean {
     if (excluded.some((option) => option === value)) return false;
   }
   // An empty field a sibling already answers (PSU "8-pin" vs "6+2-pin"
-  // counts) is not a missing value either.
+  // counts), or one only cited pages can fill, is not a missing value either.
   const own = specValue(product, field.name);
-  if ((own === undefined || own === null) && (field.answeredBy ?? []).some((other) => {
+  if ((own === undefined || own === null) && (field.citedOnly || (field.answeredBy ?? []).some((other) => {
     const value = specValue(product, other);
     return value !== undefined && value !== null;
-  })) return false;
+  }))) return false;
   return true;
 }

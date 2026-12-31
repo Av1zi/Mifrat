@@ -76,6 +76,10 @@ class FieldSpec:
     # "6-pin" counts). When one holds a value, this one left empty is not a
     # gap: the coverage report does not count it and the site leaves it out.
     answered_by: tuple[str, ...] = ()
+    # No shop feed or reference states this field, so it is filled product by
+    # product from cited pages. An empty value is the normal state: like an
+    # answered field it is not a coverage gap, and the site shows no row.
+    cited_only: bool = False
 
     def label(self, lang: str) -> str:
         return self.label_he if lang == "he" else self.label_en
@@ -97,6 +101,7 @@ def _f(
     when: tuple[tuple[str, tuple], ...] = (),
     unless: tuple[tuple[str, tuple], ...] = (),
     answered_by: tuple[str, ...] = (),
+    cited_only: bool = False,
 ) -> FieldSpec:
     """Compact field constructor (keeps the tables below readable)."""
     assert type in TYPES, f"bad type {type!r} for {name}"
@@ -118,6 +123,7 @@ def _f(
         applies_to=tuple((gate, tuple(allowed)) for gate, allowed in when),
         excluded_by=tuple((gate, tuple(values)) for gate, values in unless),
         answered_by=tuple(answered_by),
+        cited_only=cited_only,
     )
 
 
@@ -761,6 +767,12 @@ CASE = (
     _f("mb_form_factors", "list_str", group="physical",
        aliases=("mb_form_factors", "supported_mb_form_factors", "motherboard_support"),
        he="פורמטים נתמכים", en="Motherboard Form Factors"),
+    # Which power supply sizes fit, in PSU `type` spelling (CASE_PSU_SIZES).
+    # "External" = the case has no power supply bay, it runs from an adapter.
+    # No shop states it, so it is filled from cited pages; too few cases have
+    # it to offer it as a filter.
+    _f("psu_support", "list_str", group="power", aliases=("psu_support",), cited_only=True,
+       he="גודלי ספק נתמכים", en="Power Supply Sizes"),
     _f("max_gpu_length_mm", "int", lo=50, hi=650, filterable=True, group="physical",
        aliases=("max_gpu_length_mm", "maximum_video_card_length", "gpu_max_length_mm"),
        he="אורך GPU מקסימלי (mm)", en="Max GPU Length (mm)"),
@@ -800,6 +812,8 @@ CASE = (
 # --------------------------------------------------------------------------
 
 _PSU_TYPES = ("ATX", "SFX", "SFX-L", "TFX", "Flex ATX", "Micro ATX", "Mini ITX", "1U", "2U")
+# What a case's `psu_support` may list.
+CASE_PSU_SIZES = (*_PSU_TYPES, "External")
 _PSU_EFFICIENCY = ("80+ White", "80+ Bronze", "80+ Silver", "80+ Gold",
                    "80+ Platinum", "80+ Titanium")
 
@@ -963,9 +977,14 @@ def applies(category: str | None, field: str, specs: dict) -> bool:
 
 
 def answered(category: str | None, field: str, specs: dict) -> bool:
-    """True when a sibling field already answers this field's question."""
+    """True when an empty field is not a gap: a sibling field already answers
+    its question, or only cited pages can fill it."""
     spec = field_map(category).get(field)
-    return bool(spec) and any(specs.get(other) is not None for other in spec.answered_by)
+    if spec is None:
+        return False
+    if spec.cited_only and specs.get(field) is None:
+        return True
+    return any(specs.get(other) is not None for other in spec.answered_by)
 
 
 def filterable_fields(category: str | None) -> tuple[str, ...]:

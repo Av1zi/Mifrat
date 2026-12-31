@@ -1259,6 +1259,18 @@ const COMPAT_MESSAGES: Record<CompatCode, Record<Lang, (p: CompatParams) => stri
       ? "This is a small case, and many this size need an SFX power supply. Check that an ATX one fits"
       : `A ${p.type} power supply is made for server or very small cases. Check that it fits this case`),
   },
+  psuFit: {
+    he: (p) => (p.sizes === "External"
+      ? "אין במארז מקום לספק כוח. הוא עובד עם ספק חיצוני"
+      : /^SFX/.test(String(p.type)) && /\bATX\b/.test(String(p.sizes))
+        ? `ספק ${p.type} במארז לספק ATX דורש מתאם הרכבה. כדאי לוודא שהוא מגיע עם הספק`
+        : `ספק ${p.type} לא נכנס למארז. הגודל שהמארז מקבל: ${p.sizes}`),
+    en: (p) => (p.sizes === "External"
+      ? "This case has no room for a power supply. It runs from an external adapter"
+      : /^SFX/.test(String(p.type)) && /\bATX\b/.test(String(p.sizes))
+        ? `An ${p.type} power supply needs a mounting bracket in an ATX bay. Check that one comes with it`
+        : `The ${p.type} power supply doesn't fit this case, which takes ${p.sizes}`),
+  },
   powerUnknown: {
     he: (p) => `אין נתון צריכה עבור ${p.part}, ולכן הצריכה המשוערת נמוכה מהאמיתית`,
     en: (p) => `No power figure for ${p.part}, so the estimated wattage is too low`,

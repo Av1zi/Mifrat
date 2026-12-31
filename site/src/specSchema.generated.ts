@@ -27,6 +27,8 @@ export interface SpecFieldMeta {
   unless?: [string, (string | number | boolean)[]][];
   /** Sibling fields that answer the same question; an empty field is not a gap when one is set. */
   answeredBy?: string[];
+  /** Filled only from cited pages; an empty field is the normal state, not a gap. */
+  citedOnly?: boolean;
 }
 
 /** Schema version — bump in schema.py; golden fixtures record it too. */
@@ -168,6 +170,7 @@ export const SPEC_FIELDS: Record<string, SpecFieldMeta[]> = {
     { name: "side_panel", type: "str", unit: null, enum: [], filterable: true, group: "physical", he: "פאנל צד", en: "Side Panel" },
     { name: "psu_included", type: "str", unit: null, enum: [], filterable: false, group: "power", he: "ספק כוח כלול", en: "PSU Included" },
     { name: "mb_form_factors", type: "list_str", unit: null, enum: [], filterable: false, group: "physical", he: "פורמטים נתמכים", en: "Motherboard Form Factors" },
+    { name: "psu_support", type: "list_str", unit: null, enum: [], filterable: false, group: "power", he: "גודלי ספק נתמכים", en: "Power Supply Sizes", citedOnly: true },
     { name: "max_gpu_length_mm", type: "int", unit: null, enum: [], filterable: true, group: "physical", he: "אורך GPU מקסימלי (mm)", en: "Max GPU Length (mm)" },
     { name: "max_cooler_height_mm", type: "int", unit: null, enum: [], filterable: true, group: "physical", he: "גובה קירור מקסימלי (mm)", en: "Max Cooler Height (mm)" },
     { name: "drive_bays_35", type: "int", unit: null, enum: [], filterable: true, group: "storage", he: "תאי 3.5 אינץ'", en: "3.5\" Bays" },
@@ -418,6 +421,7 @@ export const SPEC_LABELS: Record<string, { he: string; en: string }> = {
   "pcie_x1_slots": { he: "חריצי PCIe x1", en: "PCIe x1 Slots" },
   "pcie_x4_slots": { he: "חריצי PCIe x4", en: "PCIe x4 Slots" },
   "psu_included": { he: "ספק כוח כלול", en: "PSU Included" },
+  "psu_support": { he: "גודלי ספק נתמכים", en: "Power Supply Sizes" },
   "pwm": { he: "PWM", en: "PWM" },
   "quantity": { he: "כמות בחבילה", en: "Quantity" },
   "rackmount": { he: "מארז ראק", en: "Rackmount" },

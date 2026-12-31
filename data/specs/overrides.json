@@ -2066,6 +2066,222 @@
     "model:case:chp-era-era-gold-itx-itx-tg-gold": [
       "1pc:84138",
       "tms:ERA-ITX-CHP"
+    ],
+    "model:gpu:16-300-e-nvs-pci-quadro-x": [
+      "1pc:48241",
+      "tms:PNVS300X16B"
+    ],
+    "model:gpu:2270-512m-amd-ex1-firepro-pci": [
+      "1pc:98615",
+      "tms:31004-18-40A"
+    ],
+    "model:gpu:2270-e-firepro-gl-pci-x16-1gb": [
+      "1pc:48118"
+    ],
+    "model:gpu:2270-e-firepro-pci-x16-1gb": [
+      "tms:100-505849"
+    ],
+    "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb": [
+      "1pc:197617",
+      "tms:N3050WF2OCV26GD"
+    ],
+    "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb": [
+      "1pc:183310",
+      "ivory:124401",
+      "tms:11348-01-20G"
+    ],
+    "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb": [
+      "tms:11348-08-20G"
+    ],
+    "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb": [
+      "tms:11348-09-20G"
+    ],
+    "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb": [
+      "1pc:183314",
+      "ivory:124404",
+      "tms:11348-02-20G"
+    ],
+    "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": [
+      "1pc:214264",
+      "ivory:136491",
+      "tms:11350-01-20G"
+    ],
+    "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": [
+      "1pc:214265",
+      "ivory:133686",
+      "tms:11350-02-20G"
+    ],
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": [
+      "1pc:214268",
+      "ivory:133689",
+      "tms:11350-03-20G"
+    ],
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb": [
+      "ivory:133692",
+      "tms:11350-04-20G"
+    ],
+    "model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb": [
+      "tms:11351-14-10G"
+    ],
+    "mpn:gpu:90yv0lw0m0na00": [
+      "1pc:178539",
+      "tms:90YV0LW0-M0NA00"
+    ],
+    "model:case:a4-case-h2o-black": [
+      "1pc:218343",
+      "tms:A4H2OX5"
+    ],
+    "case:lian-li:a4-h2o-silver": [
+      "1pc:218342",
+      "tms:A4H2OA5"
+    ],
+    "model:case:0-4-case-q58-black": [
+      "tms:Q58X4"
+    ],
+    "model:case:a3-case-white": [
+      "1pc:180225",
+      "tms:A3W"
+    ],
+    "model:case:a3-case-black": [
+      "1pc:180224",
+      "tms:A3X"
+    ],
+    "model:case:a3-matx-wood-white": [
+      "ivory:138114"
+    ],
+    "model:case:a3-wood-black-2": [
+      "1pc:200048",
+      "tms:A3X-WDG"
+    ],
+    "model:case:a3-wood-white": [
+      "1pc:180226",
+      "tms:A3W-WD"
+    ],
+    "model:case:a3-wood-white-midtower": [
+      "1pc:200050",
+      "tms:A3W-WDG"
+    ],
+    "model:case:b4-case-mesh-black": [
+      "1pc:219285",
+      "tms:B4X"
+    ],
+    "model:case:b4-case-mesh-white": [
+      "1pc:219287",
+      "tms:B4W"
+    ],
+    "model:case:aluminum-case-pc-tg-tu150-black": [
+      "tms:PC-TU150WX"
+    ],
+    "model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver": [
+      "1pc:93769",
+      "tms:PC-TU150WA"
+    ],
+    "model:case:black-ridge-black": [
+      "1pc:176977",
+      "tms:FD-C-RID1N-11"
+    ],
+    "model:case:0-4-mitx-ridge-white": [
+      "1pc:155607",
+      "tms:FD-C-RID1N-12"
+    ],
+    "model:case:2-era-white": [
+      "1pc:172728",
+      "tms:FD-C-ERA2N-01"
+    ],
+    "model:case:2-era-grey": [
+      "1pc:172726",
+      "tms:FD-C-ERA2N-02"
+    ],
+    "model:case:2-era-midnight-blue": [
+      "1pc:172727",
+      "tms:FD-C-ERA2N-03"
+    ],
+    "model:case:gray-light-mood-grey": [
+      "1pc:176976",
+      "tms:FD-C-MOD1N-01"
+    ],
+    "model:case:black-mood-black": [
+      "1pc:176975",
+      "tms:FD-C-MOD1N-02"
+    ],
+    "model:case:304-node-black": [
+      "1pc:47795",
+      "tms:NODE-304-BL"
+    ],
+    "model:case:masterbox-nr200": [
+      "tms:MCB-NR200-KNNN-S00"
+    ],
+    "model:case:masterbox-nr200p": [
+      "1pc:96942",
+      "tms:MCB-NR200P-KGNN-S00"
+    ],
+    "model:case:masterbox-nr200p-2": [
+      "1pc:96944",
+      "tms:MCB-NR200P-WGNN-S00"
+    ],
+    "model:case:1-m-performance-black": [
+      "1pc:183243",
+      "tms:0-761345-10168-4"
+    ],
+    "model:case:1-m-performance-black-2": [
+      "1pc:183246",
+      "tms:0-761345-10169-1"
+    ],
+    "model:case:isk110-u3-vesa-black": [
+      "1pc:105838",
+      "tms:0-761345-10104-2"
+    ],
+    "model:case:0-htpc-milo-ml03-slim-usb3-black": [
+      "1pc:107945",
+      "tms:SST-ML03B"
+    ],
+    "model:case:14-sugo-black": [
+      "1pc:106299",
+      "tms:SST-SG14B"
+    ],
+    "model:case:16-sg16b-sst-sugo-black": [
+      "1pc:164633",
+      "tms:SST-SG16B"
+    ],
+    "model:case:raven-rvz02-black": [
+      "1pc:106296",
+      "tms:SST-RVZ02B"
+    ],
+    "model:case:raven-rvz03-white": [
+      "1pc:106300",
+      "tms:SST-RVZ03W-ARGB"
+    ],
+    "model:case:alta-g1m-black": [
+      "1pc:203971",
+      "tms:SST-ALG1MB"
+    ],
+    "model:case:alta-g1m-white": [
+      "1pc:203963",
+      "tms:SST-ALG1MW"
+    ],
+    "model:case:gd09-black": [
+      "1pc:203835",
+      "tms:SST-GD09B"
+    ],
+    "model:case:case-cs382-black": [
+      "tms:SST-CS382"
+    ],
+    "model:case:2u-502-chasis-rm23-server": [
+      "tms:SST-RM23-502-MINI"
+    ],
+    "model:case:c6-white-white": [
+      "ivory:95028"
+    ],
+    "model:case:2u-case-microatx-rackmount": [
+      "tms:D-213-MATX"
+    ],
+    "model:case:118v2-1u-d-rackmount": [
+      "1pc:62346",
+      "tms:D-118V2-ITX"
+    ],
+    "model:case:sg13-sugo-white": [
+      "1pc:106303",
+      "tms:SST-SG13WB-Q"
     ]
   },
   "products": {
@@ -2074,7 +2290,11 @@
     },
     "case:lian-li:a4-h2o-pcie4": {
       "model": "A4-H2O",
-      "max_gpu_length_mm": 322
+      "max_gpu_length_mm": 322,
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
     },
     "model:case:0-10232-2-761345-black": {
       "model": "VX310"
@@ -2231,7 +2451,12 @@
       "fan_rpm_max": 2100
     },
     "model:case:0-4-case-q58-black": {
-      "psu_included": "Not included"
+      "psu_included": "Not included",
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
     },
     "model:cooler_air:2000rpm-250w-2x120mm-3-61-8cfm-argb-bk043-black-lx-pro-pure-rock-tdp-155mm-120mm-black": {
       "lighting": "ARGB"
@@ -2650,7 +2875,10 @@
       "color": "White"
     },
     "model:case:sg13-sugo-white": {
-      "max_gpu_length_mm": 270
+      "max_gpu_length_mm": 270,
+      "psu_support": [
+        "ATX"
+      ]
     },
     "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb": {
       "length_mm": 340
@@ -2660,20 +2888,32 @@
     },
     "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
       "length_mm": 300,
-      "max_displays": 3
+      "max_displays": 3,
+      "tdp_w": 182
     },
     "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": {
       "length_mm": 240,
-      "max_displays": 3
+      "max_displays": 3,
+      "tdp_w": 170
     },
     "model:gpu:9060-gddr6-reaper-rx-xt-16gb": {
       "max_displays": 3
     },
     "model:case:a3-case-black": {
-      "type": "Micro ATX"
+      "type": "Micro ATX",
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
     },
     "model:case:a3-case-white": {
-      "type": "Micro ATX"
+      "type": "Micro ATX",
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
     },
     "model:case:nx200m-black": {
       "fan_rear": "1 x 120 mm",
@@ -2705,7 +2945,8 @@
       "interface": "PCIe 5.0 x16"
     },
     "model:gpu:2270-512m-amd-ex1-firepro-pci": {
-      "chipset": "FirePro 2270"
+      "chipset": "FirePro 2270",
+      "tdp_w": 15
     },
     "model:case_fan:a6x25-fan-flx-nf-60mm-whitebrown": {
       "color": "Brown"
@@ -2866,7 +3107,8 @@
       "memory_type": "DDR3"
     },
     "model:gpu:16-300-e-nvs-pci-quadro-x": {
-      "chipset": "Quadro NVS"
+      "chipset": "Quadro NVS",
+      "tdp_w": 18
     },
     "model:gpu:16gb-4-d-dl-dp1-dvi-gp100-gp10016g-quadro-x1-x4-16gb": {
       "chipset": "Quadro GP100"
@@ -3348,10 +3590,18 @@
       "max_gpu_length_mm": 410
     },
     "model:case:b4-case-wood-black": {
-      "max_gpu_length_mm": 358
+      "max_gpu_length_mm": 358,
+      "psu_support": [
+        "ATX",
+        "SFX"
+      ]
     },
     "model:case:b4-case-wood-white": {
-      "max_gpu_length_mm": 358
+      "max_gpu_length_mm": 358,
+      "psu_support": [
+        "ATX",
+        "SFX"
+      ]
     },
     "model:case:c200-mid-tower-black": {
       "max_gpu_length_mm": 330
@@ -3783,7 +4033,12 @@
       "length_mm": 145
     },
     "model:case:a3-wood-black": {
-      "max_gpu_length_mm": 415
+      "max_gpu_length_mm": 415,
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
     },
     "model:case:205-lancool-white": {
       "max_gpu_length_mm": 350
@@ -3810,7 +4065,10 @@
       "max_gpu_length_mm": 412
     },
     "model:case:h100-mastercase-grey": {
-      "max_gpu_length_mm": 210
+      "max_gpu_length_mm": 210,
+      "psu_support": [
+        "ATX"
+      ]
     },
     "model:case:2500x-atx-bamboo-chamber-dual-finish-micro": {
       "max_gpu_length_mm": 400
@@ -3822,7 +4080,11 @@
       "max_gpu_length_mm": 400
     },
     "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": {
-      "max_gpu_length_mm": 322
+      "max_gpu_length_mm": 322,
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
     },
     "model:case:205m-lancool-mesh-oe744ms-snow-white": {
       "max_gpu_length_mm": 350
@@ -3843,7 +4105,8 @@
       "length_mm": 292
     },
     "model:gpu:9070-amd-nitro-oc-radeon-rx-16gb": {
-      "length_mm": 331
+      "length_mm": 331,
+      "tdp_w": 245
     },
     "model:case:e600-kgnn-s02": {
       "max_gpu_length_mm": 425
@@ -3867,7 +4130,10 @@
       "max_gpu_length_mm": 400
     },
     "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black": {
-      "max_gpu_length_mm": 335
+      "max_gpu_length_mm": 335,
+      "psu_support": [
+        "ATX"
+      ]
     },
     "model:case:alta-f2-black": {
       "max_gpu_length_mm": 604
@@ -4589,10 +4855,18 @@
       "memory_max_gb": 128
     },
     "model:case:bu-cobalt-era-era-itx-itx-tg": {
-      "max_gpu_length_mm": 295
+      "max_gpu_length_mm": 295,
+      "psu_support": [
+        "ATX",
+        "SFX"
+      ]
     },
     "model:case:chp-era-era-gold-itx-itx-tg-gold": {
-      "max_gpu_length_mm": 295
+      "max_gpu_length_mm": 295,
+      "psu_support": [
+        "ATX",
+        "SFX"
+      ]
     },
     "model:aio:240-a13-coreliquid-mag-240mm-white": {
       "sockets": [
@@ -4676,6 +4950,256 @@
         "LGA1851",
         "AM4",
         "AM5"
+      ]
+    },
+    "model:gpu:2270-e-firepro-gl-pci-x16-1gb": {
+      "tdp_w": 17
+    },
+    "model:gpu:2270-e-firepro-pci-x16-1gb": {
+      "tdp_w": 17
+    },
+    "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb": {
+      "tdp_w": 70
+    },
+    "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb": {
+      "tdp_w": 330
+    },
+    "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb": {
+      "tdp_w": 330
+    },
+    "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb": {
+      "tdp_w": 330
+    },
+    "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb": {
+      "tdp_w": 317
+    },
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
+      "tdp_w": 170
+    },
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb": {
+      "tdp_w": 170
+    },
+    "model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb": {
+      "tdp_w": 136
+    },
+    "mpn:gpu:90yv0lw0m0na00": {
+      "tdp_w": 600
+    },
+    "model:case:a4-case-h2o-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "case:lian-li:a4-h2o-silver": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:a3-matx-wood-white": {
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:a3-wood-black-2": {
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:a3-wood-white": {
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:a3-wood-white-midtower": {
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:b4-case-mesh-black": {
+      "psu_support": [
+        "ATX",
+        "SFX"
+      ]
+    },
+    "model:case:b4-case-mesh-white": {
+      "psu_support": [
+        "ATX",
+        "SFX"
+      ]
+    },
+    "model:case:aluminum-case-pc-tg-tu150-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:black-ridge-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:0-4-mitx-ridge-white": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:2-era-white": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:2-era-grey": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:2-era-midnight-blue": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:gray-light-mood-grey": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:black-mood-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:304-node-black": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:masterbox-nr200": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:masterbox-nr200p": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:masterbox-nr200p-2": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:1-m-performance-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:1-m-performance-black-2": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:isk110-u3-vesa-black": {
+      "psu_support": [
+        "External"
+      ]
+    },
+    "model:case:0-htpc-milo-ml03-slim-usb3-black": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:14-sugo-black": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:16-sg16b-sst-sugo-black": {
+      "psu_support": [
+        "ATX",
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:raven-rvz02-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:raven-rvz03-white": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:alta-g1m-black": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:alta-g1m-white": {
+      "psu_support": [
+        "SFX",
+        "SFX-L"
+      ]
+    },
+    "model:case:gd09-black": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:case-cs382-black": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:2u-502-chasis-rm23-server": {
+      "psu_support": [
+        "ATX",
+        "2U"
+      ]
+    },
+    "model:case:c6-white-white": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:2u-case-microatx-rackmount": {
+      "psu_support": [
+        "ATX"
+      ]
+    },
+    "model:case:118v2-1u-d-rackmount": {
+      "psu_support": [
+        "Flex ATX"
       ]
     }
   },
@@ -6070,6 +6594,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "Lian Li B4-mATX B4X-WD",
+        "label": "PSU support ATX (Up to 140mm) / SFX",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:b4-case-wood-white": {
@@ -6080,6 +6612,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "Lian Li B4-mATX B4W-WD",
+        "label": "PSU support ATX (Up to 140mm) / SFX",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:c200-mid-tower-black": {
@@ -7614,6 +8154,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:205-lancool-white": {
@@ -7714,6 +8262,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://www.coolermaster.com/en-global/products/mastercase-h100-argb/",
+        "variant": "Cooler Master MasterCase H100 ARGB",
+        "label": "Power Supply Support: ATX PS2",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:2500x-atx-bamboo-chamber-dual-finish-micro": {
@@ -7754,6 +8310,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://www.memoryexpress.com/Products/MX00121381",
+        "variant": "Lian Li A4-H2O silver, PCI-E 4.0",
+        "label": "Supports SFX, SFX-L Power Supply",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": {
@@ -7764,6 +8328,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://www.adorama.com/lia4h2ox4blk.html",
+        "variant": "Lian Li A4-H2O X4 black, PCIe 4.0",
+        "label": "PSU Support SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:205m-lancool-mesh-oe744ms-snow-white": {
@@ -7834,6 +8406,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-16g-gddr6",
+        "variant": "SAPPHIRE NITRO+ RX 9070, SKU 11349-01-20G",
+        "label": "245W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
       }
     },
     "model:case:e600-kgnn-s02": {
@@ -7914,6 +8494,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://assets.fractal-design.com/files/uxzbxy2o/production/1a20dc3447cf1720f57ba90904ccb34a774d3b85.pdf",
+        "variant": "Fractal Design Torrent Nano",
+        "label": "Power supply type ATX",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:alta-f2-black": {
@@ -10530,6 +11118,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://overclock3d.net/reviews/cases_cooling/fractal-era-itx-review/3/",
+        "variant": "Fractal Design Era ITX",
+        "label": "ATX and SFX PSU support",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:case:chp-era-era-gold-itx-itx-tg-gold": {
@@ -10540,6 +11136,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "psu_support": {
+        "source": "https://overclock3d.net/reviews/cases_cooling/fractal-era-itx-review/3/",
+        "variant": "Fractal Design Era ITX",
+        "label": "ATX and SFX PSU support",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     },
     "model:aio:240-a13-coreliquid-mag-240mm-white": {
@@ -10650,6 +11254,566 @@
         "unit": "",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "A shop listed only part of the supported sockets, so the builder called the cooler incompatible."
+      }
+    },
+    "model:gpu:16-300-e-nvs-pci-quadro-x": {
+      "tdp_w": {
+        "source": "https://images.nvidia.com/content/nvem/docs/IO/40049/NV_DS_NVS_300_HR_Dec10.pdf",
+        "variant": "NVIDIA NVS 300, PCI Express x16 or x1",
+        "label": "MAX POWER CONSUMPTION 17.5W (rounded up)",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states this card's power, so the wattage estimate counted it as unknown."
+      }
+    },
+    "model:gpu:2270-512m-amd-ex1-firepro-pci": {
+      "tdp_w": {
+        "source": "https://www.bhphotovideo.com/lit_files/210877.pdf",
+        "variant": "AMD FirePro 2270, 512MB option",
+        "label": "Max Power 15W (512MB option)",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states this card's power, so the wattage estimate counted it as unknown."
+      }
+    },
+    "model:gpu:2270-e-firepro-gl-pci-x16-1gb": {
+      "tdp_w": {
+        "source": "https://www.bhphotovideo.com/lit_files/210877.pdf",
+        "variant": "AMD FirePro 2270, 1GB option",
+        "label": "Max Power 17W (1GB option)",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states this card's power, so the wattage estimate counted it as unknown."
+      }
+    },
+    "model:gpu:2270-e-firepro-pci-x16-1gb": {
+      "tdp_w": {
+        "source": "https://www.bhphotovideo.com/lit_files/210877.pdf",
+        "variant": "AMD FirePro 2270, 1GB option",
+        "label": "Max Power 17W (1GB option)",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states this card's power, so the wattage estimate counted it as unknown."
+      }
+    },
+    "model:gpu:3050-6g-6gd-geforce-gv-n3050wf2ocv2-oc-rtx-v2-windforce-6gb": {
+      "tdp_w": {
+        "source": "https://www.gigabyte.com/Graphics-Card/GV-N3050WF2OCV2-6GD/sp",
+        "variant": "Gigabyte GV-N3050WF2OCV2-6GD",
+        "label": "Power Connectors N/A, Recommended PSU 300W",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A reference row gave the 8GB card's 130 W. This 6GB card has no power plug, so it can't pass the slot's 75 W; NVIDIA rates the 6GB chip at 70 W."
+      }
+    },
+    "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-16g-gddr6",
+        "variant": "SAPPHIRE NITRO+ RX 9070 XT, SKU 11348-01-20G",
+        "label": "330W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-ple-16g-gddr6",
+        "variant": "SAPPHIRE NITRO+ RX 9070 XT PhantomLink, SKU 11348-08-20G",
+        "label": "330W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-ple-polar-16g-gddr6",
+        "variant": "SAPPHIRE NITRO+ RX 9070 XT PhantomLink Polar, SKU 11348-09-20G",
+        "label": "330W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9070-xt-16g-gddr6",
+        "variant": "SAPPHIRE PURE RX 9070 XT, SKU 11348-02-20G",
+        "label": "317W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:9060-gaming-nitro-oc-radeon-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9060-xt-16g-gddr6",
+        "variant": "SAPPHIRE NITRO+ RX 9060 XT 16GB, SKU 11350-01-20G",
+        "label": "182W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/pure-radeon-rx-9060-xt-16g-gddr6",
+        "variant": "SAPPHIRE PURE RX 9060 XT 16GB, SKU 11350-02-20G",
+        "label": "170W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-16g-gddr6",
+        "variant": "SAPPHIRE PULSE RX 9060 XT 16GB, SKU 11350-03-20G",
+        "label": "170W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-xt-8g-gddr6",
+        "variant": "SAPPHIRE PULSE RX 9060 XT 8GB, SKU 11350-04-20G",
+        "label": "170W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "model:gpu:9060-bulk-gaming-oc-pulse-radeon-rx-8gb": {
+      "tdp_w": {
+        "source": "https://www.sapphiretech.com/en/consumer/pulse-radeon-rx-9060-8g-gddr6",
+        "variant": "SAPPHIRE PULSE RX 9060 8GB, SKU 11351-14-10G",
+        "label": "136W Typical Board Power",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: the maker rates it above AMD's figure for the chip."
+      }
+    },
+    "mpn:gpu:90yv0lw0m0na00": {
+      "tdp_w": {
+        "source": "https://techpowerup.com/review/asus-geforce-rtx-5090-astral/44.html",
+        "variant": "ASUS ROG Astral GeForce RTX 5090 OC",
+        "label": "Default power limit 600 W, 25 W above the Founders Edition",
+        "unit": "W",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "Factory-overclocked card: it runs above NVIDIA's figure for the chip."
+      }
+    },
+    "model:case:a4-case-h2o-black": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "Lian Li A4-H2O (A4H2OX5, A4H2OA5)",
+        "label": "PSU support SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "case:lian-li:a4-h2o-silver": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "Lian Li A4-H2O (A4H2OX5, A4H2OA5)",
+        "label": "PSU support SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:0-4-case-q58-black": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/q58/",
+        "variant": "Lian Li Q58X4",
+        "label": "PSU support SFX/SFX-L/ATX (max length 160mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:a3-case-white": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:a3-case-black": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:a3-matx-wood-white": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:a3-wood-black-2": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:a3-wood-white": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:a3-wood-white-midtower": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/a3-matx/",
+        "variant": "Lian Li A3-mATX, every edition",
+        "label": "PSU support ATX/SFX/SFX-L (Max 220mm)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:b4-case-mesh-black": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "Lian Li B4-mATX B4X",
+        "label": "PSU support ATX (Up to 140mm) / SFX",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:b4-case-mesh-white": {
+      "psu_support": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "Lian Li B4-mATX B4W",
+        "label": "PSU support ATX (Up to 140mm) / SFX",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:aluminum-case-pc-tg-tu150-black": {
+      "psu_support": {
+        "source": "https://www.guru3d.com/news-story/lian-li-introduces-the-tu150-chassis.html",
+        "variant": "Lian Li TU150-WX / TU150-WA",
+        "label": "PSU support SFX or SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver": {
+      "psu_support": {
+        "source": "https://www.guru3d.com/news-story/lian-li-introduces-the-tu150-chassis.html",
+        "variant": "Lian Li TU150-WX / TU150-WA",
+        "label": "PSU support SFX or SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:black-ridge-black": {
+      "psu_support": {
+        "source": "https://www.fractal-design.com/products/cases/ridge/ridge/white/",
+        "variant": "Fractal Design Ridge",
+        "label": "PSU compatibility SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:0-4-mitx-ridge-white": {
+      "psu_support": {
+        "source": "https://www.fractal-design.com/products/cases/ridge/ridge/white/",
+        "variant": "Fractal Design Ridge",
+        "label": "PSU compatibility SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:2-era-white": {
+      "psu_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000210401-era-2",
+        "variant": "Fractal Design Era 2",
+        "label": "supports SFX and SFX-L power supplies with a maximum length of 130 mm",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:2-era-grey": {
+      "psu_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000210401-era-2",
+        "variant": "Fractal Design Era 2",
+        "label": "supports SFX and SFX-L power supplies with a maximum length of 130 mm",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:2-era-midnight-blue": {
+      "psu_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000210401-era-2",
+        "variant": "Fractal Design Era 2",
+        "label": "supports SFX and SFX-L power supplies with a maximum length of 130 mm",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:gray-light-mood-grey": {
+      "psu_support": {
+        "source": "https://www.fractal-design.com/products/cases/mood/mood/black/",
+        "variant": "Fractal Design Mood",
+        "label": "PSU compatibility SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:black-mood-black": {
+      "psu_support": {
+        "source": "https://www.fractal-design.com/products/cases/mood/mood/black/",
+        "variant": "Fractal Design Mood",
+        "label": "PSU compatibility SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:304-node-black": {
+      "psu_support": {
+        "source": "https://assets.fractal-design.com/files/uxzbxy2o/production/78df4d8ff40f886a8a869ccb44bd9a93ba6c15e5.pdf",
+        "variant": "Fractal Design Node 304",
+        "label": "ATX PSUs, up to 160mm in length",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:masterbox-nr200": {
+      "psu_support": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-nr200.html",
+        "variant": "Cooler Master MasterBox NR200",
+        "label": "Power Supply Support SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:masterbox-nr200p": {
+      "psu_support": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-nr200p.html",
+        "variant": "Cooler Master MasterBox NR200P",
+        "label": "Power Supply Support SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:masterbox-nr200p-2": {
+      "psu_support": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-nr200p.html",
+        "variant": "Cooler Master MasterBox NR200P",
+        "label": "Power Supply Support SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:1-m-performance-black": {
+      "psu_support": {
+        "source": "https://antec.com/product/case/performance-1-m-black",
+        "variant": "Antec Performance 1 M",
+        "label": "Max PSU Size 130 x 125 x 63.5mm / SFX-L & SFX only",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:1-m-performance-black-2": {
+      "psu_support": {
+        "source": "https://antec.com/product/case/performance-1-m-black",
+        "variant": "Antec Performance 1 M",
+        "label": "Max PSU Size 130 x 125 x 63.5mm / SFX-L & SFX only",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:isk110-u3-vesa-black": {
+      "psu_support": {
+        "source": "https://images10.newegg.com/UploadFilesForNewegg/itemintelligence/Antec/SKU_20sheet_ISK1101403846616614.pdf",
+        "variant": "Antec ISK110 VESA",
+        "label": "90-watt adapter included",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:0-htpc-milo-ml03-slim-usb3-black": {
+      "psu_support": {
+        "source": "https://www.newegg.com/p/N82E16811163174",
+        "variant": "SilverStone ML03B",
+        "label": "Supports standard PS2 (ATX) power supplies",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:14-sugo-black": {
+      "psu_support": {
+        "source": "https://www.newegg.ca/silverstone-mini-itx-cube-plastic-front-panel-steel-body-cases-black-sugo-14/p/2AM-0024-001C2",
+        "variant": "SilverStone Sugo 14 black",
+        "label": "support ATX PSU, max length 150 mm",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:16-sg16b-sst-sugo-black": {
+      "psu_support": {
+        "source": "https://www.caseking.de/en/silverstone-sst-sg16b-mini-itx-case-black/GESV-518.html",
+        "variant": "SilverStone SST-SG16B",
+        "label": "PSU format ATX, SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:raven-rvz02-black": {
+      "psu_support": {
+        "source": "https://www.newegg.com/p/N82E16811163288",
+        "variant": "SilverStone Raven RVZ02B",
+        "label": "Power Supply SFX & SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:raven-rvz03-white": {
+      "psu_support": {
+        "source": "https://ldlc.com/en/product/PB00408675.html",
+        "variant": "SilverStone SST-RVZ03W-ARGB",
+        "label": "ATX/EPS, maximum depth 140 mm",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:alta-g1m-black": {
+      "psu_support": {
+        "source": "https://www.newegg.com/silverstone-micro-atx-tower-alta-g1m-steel-plastic-computer-case-black-sst-alg1mb/p/N82E16811163424",
+        "variant": "SilverStone Alta G1M",
+        "label": "Power Supply SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:alta-g1m-white": {
+      "psu_support": {
+        "source": "https://www.newegg.com/silverstone-micro-atx-tower-alta-g1m-steel-plastic-computer-case-black-sst-alg1mb/p/N82E16811163424",
+        "variant": "SilverStone Alta G1M",
+        "label": "Power Supply SFX, SFX-L",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:gd09-black": {
+      "psu_support": {
+        "source": "https://pdf.megekko.nl/00937036-specs.pdf",
+        "variant": "SilverStone SST-GD09B",
+        "label": "Standard PS2 (ATX)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:case-cs382-black": {
+      "psu_support": {
+        "source": "https://www.scan.co.uk/products/silverstone-cs382-8x-25-35-hot-swap-bays-microatx-chassis-2x-92mm-1x-120mm-fans-usb-30-matx-mdtx-mit",
+        "variant": "SilverStone CS382",
+        "label": "ATX (PS2) power supply",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:2u-502-chasis-rm23-server": {
+      "psu_support": {
+        "source": "https://www.ldlc.com/en/product/PB00710740.html",
+        "variant": "SilverStone RM23-502-MINI",
+        "label": "standard ATX, 2U single or 2U redundant power supplies",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:c6-white-white": {
+      "psu_support": {
+        "source": "https://www.watercoolinguk.co.uk/p/Jonsbo-C6-Micro-ATX-case-white_81296.html",
+        "variant": "Jonsbo C6 Micro-ATX white",
+        "label": "Power supply: ATX, max. 185 mm length",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:2u-case-microatx-rackmount": {
+      "psu_support": {
+        "source": "https://istarusa.com/assets/pdf/datasheet/D-213-MATX_datasheet.pdf",
+        "variant": "iStarUSA D-213-MATX",
+        "label": "Supports standard ATX power supplies (PS2)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:118v2-1u-d-rackmount": {
+      "psu_support": {
+        "source": "https://istarusa.com/assets/pdf/datasheet/D-118V2-ITX_datasheet.pdf",
+        "variant": "iStarUSA D-118V2-ITX",
+        "label": "Supported PSU Type 1U Flex",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:case:sg13-sugo-white": {
+      "psu_support": {
+        "source": "https://www.neweggbusiness.com/silverstone-mini-itx-plastic-front-panel-with-faux-aluminum-finish-steel-body-computer-case-black-white-sg13wb-q/p/9B-11-163-331",
+        "variant": "SilverStone SST-SG13WB-Q",
+        "label": "Compatible with standard ATX12V/EPS12V Power Supply, max 150 mm",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
       }
     }
   }
