@@ -23,9 +23,10 @@ export interface VisitorStats {
 
 /**
  * Owner, 2026-12-30: hidden until there is enough data. Off means no menu link,
- * no page and no public endpoint. Before turning it on: the builder now makes a
- * short link by itself, so links no longer mean "shared on purpose"; rethink
- * what is counted (POPULAR_SINCE) and describe it on the privacy page.
+ * no page and no public endpoint. Before turning it on: from 2026-12-30 until
+ * about 2027-01-01 the builder made short links by itself, so links from those
+ * days do not mean "shared on purpose". Move POPULAR_SINCE past them and
+ * describe the count on the privacy page.
  */
 export const POPULAR_ENABLED: boolean = false;
 
