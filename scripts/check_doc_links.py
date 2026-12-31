@@ -25,7 +25,7 @@ from urllib.parse import unquote
 ROOT = Path(__file__).resolve().parent.parent
 GUIDES = (
     "AGENTS.md", "README.md", "PROJECT_OVERVIEW.md", "CONTRIBUTING.md", "GLOSSARY.md",
-    "SECURITY.md", "docs/README.md", "docs/ops-alerts.md", "docs/qa-lessons.md",
+    "SECURITY.md", "docs/README.md", "docs/scraping.md", "docs/ops-alerts.md", "docs/qa-lessons.md",
     "docs/prompts/add-vendor-scraper.md", "site/README.md", "nano/NANO_README.md",
     "scraper/specs/README.md", "scraper/mfr/README.md", "scraper/icecat/README.md",
     "scraper/extract/README.md",

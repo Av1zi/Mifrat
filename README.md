@@ -1,156 +1,109 @@
-# Mifrat Israeli PC Part Picker
+<div align="center">
 
-Live price comparison and build planning for PC components sold in Israel.
-Daily vendor snapshots merge into a catalog; a bilingual static Vite +
-TypeScript site provides browsing and compatibility. Git is the catalog's
-database. Worker + D1 provide short build links and private operations.
+# Mifrat · מפרט
 
-## Docs
+**Compare PC part prices across Israeli stores, and plan a build that fits together.**
 
-- [Contributing](CONTRIBUTING.md) and [agent guide](AGENTS.md) — scope changes, verify them and report problems.
-- [Documentation map](docs/README.md) — choose the guide for your task.
-- [Project overview](PROJECT_OVERVIEW.md) — data flow and system boundaries.
-- [Glossary](GLOSSARY.md) — listing, product, offer and other domain terms.
-- [Specs](scraper/specs/README.md), [site](site/README.md),
-  [Nano](nano/NANO_README.md) — component development and setup.
-- [Operations](docs/ops-alerts.md) — private console and daily phone report.
+<p dir="rtl">השוואת מחירי רכיבי מחשב מחנויות בישראל, ותכנון מפרט מחשב שמתאים.</p>
 
-Coding agents load [AGENTS.md](AGENTS.md) on their own. The owner's local,
-gitignored `decisions.md` holds current binding decisions. It and its private
-history are not public documentation. Dated audits and [archived references](docs/archive/2026-11-22/README.md)
-are evidence, not current run instructions.
+### [Open mifrat.me →](https://mifrat.me)
 
-## Pipeline and current source status
+<a href="https://mifrat.me">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/home-dark.webp">
+    <img src="docs/images/home-light.webp" alt="The Mifrat home page: a search box next to a sample PC build with the cheapest store for each part" width="900">
+  </picture>
+</a>
 
-```text
-spiders → data/raw/<night>/<vendor>.jsonl
-        → normalize → catalog + data/site/ + history + operations
-        → main push → Cloudflare Workers Builds
-```
+</div>
 
-Ivory and Yahav listing crawls run in GitHub Actions. TMS, 1PC and KSP use
-the home Nano because they block datacenter access. Missing snapshots
-stale-forward for up to 14 days. New scrape data and selected catalog code
-changes trigger normalization. Cloudflare builds every `main` push.
+## What is this?
 
-Publishing a current-night TMS or 1PC listing snapshot also triggers the
-Ivory and Yahav workflow. This gives both vendors a way to start when
-GitHub's cron runs late, using the same 09:00 Israel cutoff and nightly
-attempt limit.
+The same graphics card can cost hundreds of shekels more in one Israeli store
+than in another. Mifrat puts the prices side by side, so you can see who sells
+each part for less.
 
-**KSP remains paused.** The Nov 22 recovery and Nov 26 browser diagnostics
-ended without current prices. The one-shot timer and manual attempts are
-consumed. Further recovery needs a KSP-approved price source; see the
-[KSP status and affiliate API lead](docs/ksp-stream-transport.md).
+Think of it as [PCPartPicker](https://pcpartpicker.com), but for stores in
+Israel. It is free, works in Hebrew and English, and needs no account. Mifrat
+doesn't sell anything: when you find a part you like, it sends you to the store.
 
-**YahavPC is temporarily paused.** The cloud sitemap repeatedly returned HTTP 403. Listing and detail jobs and automatic Yahav cover downloads stay disabled; existing snapshots retain the normal 14-day validity window. No new source requests are authorized by the pause. Resume only after owner-reviewed recovery evidence and an explicit reversal of the pause across the registry and cloud matrices.
+## Compare prices
 
-**Ivory** regular prices come from the nightly PC builder snapshot (13
-requests). The cloud detail job then visits every ordinary product page once
-per night, because only that page shows when Ivory removes an Eilat price.
-`IVORY_RECHECK_NIGHTS` can spread the visits over more nights at that cost.
-Each visit checks both prices and collects pending specs. Named pages are
-opened directly, not via redirect, which saves a request per named page.
-Primary and fallback share a vendor lock and one detail attempt per night.
-Both require an open window, a current listing snapshot and no recorded block.
+Every part has one page with each store's price, stock and price history.
+If a store publishes a VAT-free Eilat price, you see that too.
 
-The builder supplies the regular price. A product page must match that
-price and catalog ID. On a redirect to a named Ivory page, both the Open
-Graph product URL and the purchase form ID must confirm the requested ID.
-A verified page with a regular price and no Eilat price counts as checked
-and ships no Eilat price. Coverage is partial only while some listing has no
-settled answer at its current regular price. An unusual share of pages
-without an Eilat price fails the job, since that means the markup changed. A
-price from an earlier night than last night ships as stale and expires after
-4 days. Branch stock stays unknown. The legacy Eilat category route stays
-disabled after the 2026-11-17 block.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/product-dark.webp">
+  <img src="docs/images/product-light.webp" alt="A graphics card's page, with regular and Eilat prices from Ivory, TMS and 1PC" width="900">
+</picture>
 
-**TMS** keeps its regional category view in the normal Nano job to discover
-actual regional prices and Eilat-only listings. The two passes publish a
-validated pair when both finish. By default the regional pass reuses explicit
-Eilat stock from the regular pages (41,891 comparisons, no differences) and
-skips whole widget POSTs on fully covered pages. Set
-`MIFRAT_TMS_STOCK_MODE=compare` to ask for every page again. Reuse needs
-matching code and SKU observations from the same run within 30 minutes.
-Rotating controls keep using the direct widget. Nationwide stock never
-stands in for TMS branch stock.
+## Plan a whole PC
+
+Pick your parts, and Mifrat finds the cheapest store for each one, adds up the
+total, estimates the power draw and warns you about parts that don't fit
+together. Then share the whole list with a short link.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/build-dark.webp">
+  <img src="docs/images/build-light.webp" alt="A full PC build with a price and store for every part, a compatibility check and the total" width="900">
+</picture>
+
+You can also compare parts side by side, browse recent price drops and save
+parts for later.
+
+> The pictures are from December 31, 2026, so prices on the site will differ.
+> Always check the final price and the fit in the store before you buy.
+
+## Which stores?
+
+| Store | Status |
+|---|---|
+| Ivory | Prices updated daily |
+| TMS | Prices updated daily |
+| 1PC | Prices updated daily |
+| YahavPC | Paused, not on the site right now |
+| KSP | Paused, not on the site right now |
+
+## How it works
+
+1. **Collect.** Every night, small programs read the prices on the stores' websites.
+2. **Match.** Stores name the same part differently, so Mifrat works out which
+   listings are really the same product.
+3. **Publish.** The new prices go up on [mifrat.me](https://mifrat.me).
 
 ## Scraping rules
 
-Binding for every spider and spec fetcher. Numbered home-IP rules are stable:
-code comments cite them, for example "Scraping rules, rule 6".
+We try to be a polite guest: we read slowly, at night, and stop when a store
+blocks us. We never use proxies or try to get around a block. If you run a store
+and want your listings removed, [email us](mailto:mifrat@proton.me) and we will
+take them down. The [full rules](docs/scraping.md#scraping-rules) are written down
+for anyone working on the code.
 
-**robots.txt** is ignored for cloud vendors (Ivory, YahavPC) and obeyed for
-home vendors (TMS, 1PC, KSP) and every manufacturer/foreign-retailer spec
-fetcher, except explicitly documented owner-approved narrow overrides in the
-source guide. Never build `?limit=` URLs for TMS. Take down on request, store
-only what the site needs, and link out to buy.
+## Something wrong?
 
-**Home-IP rules** (a ban affects the owner's home connection):
+Found a wrong price or a missing spec, or have an idea? Use the report buttons on
+the site or [open an issue](https://github.com/Av1zi/Mifrat/issues), in Hebrew or
+English. For security problems, please [report privately](SECURITY.md).
 
-1. Once a day per vendor, strictly sequential, one request at a time, with
-   randomized delays.
-2. Warm up only as far as the vendor allows: the first request is a plain
-   category page; follow-up calls carry the session and referer a browser
-   would.
-3. Browser-shaped headers: one stable current desktop user agent,
-   Hebrew-Israeli accept-language, the standard fetch headers.
-4. Run inside a randomized night window, never at an exact time (the
-   schedule is in `nano/NANO_README.md`).
-5. Replay captured parameters exactly. Never explore or fuzz an API.
-6. Hard stop on blocks: a 403 or 429 ends the day. No retries against a
-   block, no automatic re-runs; two block responses in one run close the
-   spider.
-7. Blocked repeatedly: pause several days, slow down, and if still blocked,
-   drop the vendor. Never escalate against active defences.
-8. No proxies of any kind, no CAPTCHA services, no WAF evasion.
+If Mifrat saved you some money, you can [buy me a coffee](https://ko-fi.com/avizi).
 
-**KSP's documented exception:** one fixed browser-shaped TLS profile,
-sequential requests 3–9s apart (6s base); the first 403/429/challenge stops all
-listing, Eilat, detail and cover phases and persists an owner-reviewed pause.
-The Nov 22 approved Windows Chrome/158 UA/hints retain `chrome146` TLS.
-This deliberate mismatch is one reviewed configuration change, not permission
-to rotate identities after a block. Cookies, dynamic `tt`, pacing and strict
-completeness checks remain unchanged. HTTP200 header tests are not proof of a
-complete crawl or Nano acceptance; price-payload validation failed and later
-native browsing returned 403. [Transport evidence](docs/ksp-stream-transport.md).
+## For developers
 
-Prefer regular/Eilat prices observed together: KSP's stream is designed to
-attach both to one offer; TMS needs its separate Eilat view for branch-only
-listings. Eilat values are observed, never calculated. Detail enrichment is
-bounded, normally once per listing, not a nightly price-refresh substitute.
-Cloud detail vendors run independently, stop on a first block and retain
-already captured specs even when the phase fails.
-
-**Manufacturer fetchers:** robots obeyed except listed narrow owner overrides,
-one request/s, browser headers, no retries; first 403/429 stops that brand.
-[Source rules and exceptions](scraper/mfr/README.md) apply before any fetch.
-
-## Quickstart
-
-A normal clone includes public catalog data. From the repository root:
+To run the site on your computer, you need Node.js 22.12 or newer. The prices are
+already in the repository, so there is nothing else to set up.
 
 ```bash
-pip install -r requirements.txt
-npm --prefix site install
+git clone https://github.com/Av1zi/Mifrat.git
+cd Mifrat
+npm --prefix site ci
 npm --prefix site run dev
 ```
 
-Pipeline commands below are **real operations**, not setup requirements.
-Run a vendor only from its approved environment and when not paused:
+| I want to | Read |
+|---|---|
+| Help out | [Contributing](CONTRIBUTING.md) |
+| Understand how it all fits together | [Project overview](PROJECT_OVERVIEW.md) |
+| Find the guide for one part of the code | [Documentation map](docs/README.md) |
+| Work on it with an AI agent | [AGENTS.md](AGENTS.md), the README for agents |
 
-```bash
-python scraper/run_spider.py <vendor>  # writes a real snapshot
-python -m scraper.normalize_and_match # rebuilds catalog/public data
-```
-
-Tests use `scrapy crawl <vendor> -o <vendor>_test.jsonl`, never `data/raw/`.
-For pipeline changes, verify a permitted test crawl, isolated normalize and
-the affected checks. Check declarations/levels live in `scripts/run_checks.py`;
-code/integrity block, quality warns. See [verification](PROJECT_OVERVIEW.md#11-how-to-verify-changes).
-
-```bash
-python scripts/run_checks.py --suite code
-npm --prefix site test
-npm --prefix site run build
-```
+Mifrat is open source under the [GPL-3.0 license](LICENSE).
