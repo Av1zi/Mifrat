@@ -56,7 +56,7 @@ vendor; Plonter is unscheduled. Spiders are independent of their runner.
 readable. A missed night stale-forwards visibly for up to 14 days, then the vendor
 is skipped. [Raw storage](data/raw/RAW_README.md) owns snapshot/cover retention.
 
-The [scraping rules](README.md#scraping-rules) govern permission and block stops.
+The [scraping rules](docs/scraping.md#scraping-rules) govern permission and block stops.
 [Home runs](nano/NANO_README.md) are sequential in a randomized night window, with
 no downtime catch-up; scheduled cloud starts have a hard 09:00 Israel cutoff.
 KSP's recovery attempts are consumed and listing/detail timers disabled;
@@ -68,7 +68,7 @@ Append-only detail observations add specs and images to listings. Only usable
 specs mark a listing complete. `scraper.run_cloud_detail` isolates vendors:
 on a first block, stop that vendor, skip images and retain captured specs before
 reporting failure. Home detail follows the same source rules; KSP detail exists
-but is paused. [Source status](README.md#pipeline-and-current-source-status)
+but is paused. [Source status](docs/scraping.md#pipeline-and-current-source-status)
 explains Ivory's nightly price check for every builder listing and TMS's regional pass.
 
 ## 6. Normalize and match

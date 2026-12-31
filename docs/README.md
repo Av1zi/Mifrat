@@ -11,7 +11,8 @@ guides below; dated evidence and old proposals are not instructions to rerun.
 | Scope work for a coding assistant | [Agent guide](../AGENTS.md) |
 | Check launch progress or resume a task | [Launch tracker](https://github.com/Av1zi/Mifrat/issues/61) and [local verification](../PROJECT_OVERVIEW.md#11-how-to-verify-changes) |
 | Run the launch preflight checklist | [Launch preflight](launch-preflight.md) |
-| Start here; run locally; check scraping permission | [Root README](../README.md) |
+| See what Mifrat is and run it locally | [Root README](../README.md) |
+| Check scraping permission, shop status or pipeline commands | [Scraping](scraping.md) |
 | Understand the system and its boundaries | [Project overview](../PROJECT_OVERVIEW.md) |
 | Use the project's terms | [Glossary](../GLOSSARY.md) |
 | Change typed specs, source trust or schema | [Specs](../scraper/specs/README.md) |

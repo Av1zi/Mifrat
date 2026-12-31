@@ -37,7 +37,7 @@ operations out of a contribution.
   and report languages, screen sizes and price modes tested.
 - **Pipeline** — follow [verification](PROJECT_OVERVIEW.md#11-how-to-verify-changes).
   A test crawl needs a permitted source and environment under the
-  [scraping rules](README.md#scraping-rules). Use ignored `*_test.jsonl` files.
+  [scraping rules](docs/scraping.md#scraping-rules). Use ignored `*_test.jsonl` files.
   Use offline fixtures for paused sources and disclose unverified live behavior.
   Normalize in isolation and run the affected checks, code suite and site checks.
 
