@@ -53,7 +53,7 @@
 /* These price groups wrap badges inline; the secondary price gets its own line. */
 .buybox__price > .price-alt,
 .offer-price > .price-alt,
-.cmp-head__price > .price-alt {
+.cmp-buy__price > .price-alt {
   flex-basis: 100%;
 }
 

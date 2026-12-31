@@ -45,7 +45,7 @@
   border-inline-start: 1px solid var(--line-soft);
 }
 
-.compare-table tr > :first-child {
+.compare-table tr:not(.cmp-buy-row) > :first-child {
   width: 13rem;
   border-inline-start: 0;
 }
@@ -114,6 +114,31 @@
   white-space: normal !important;
 }
 
+.cmp-head:not(.cmp-head--add) {
+  padding-bottom: 0 !important;
+  border-bottom: 0;
+}
+
+/* The button sits on the cell's floor: a part without an Eilat price leaves the gap above it. */
+.compare-table .cmp-buy {
+  position: relative;
+  padding: var(--sp-2) 1.125rem calc(1.125rem + 2.125rem + var(--sp-2));
+  background: var(--surface);
+  border-bottom-color: var(--line);
+  color: var(--text-3);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  text-align: start;
+  vertical-align: top;
+}
+
+.cmp-buy .btn {
+  position: absolute;
+  inset-inline: 1.125rem;
+  bottom: 1.125rem;
+  width: auto;
+}
+
 .cmp-head > * + * {
   margin-top: var(--sp-2);
 }
@@ -157,14 +182,14 @@
   color: var(--brand-strong);
 }
 
-.cmp-head__price {
+.cmp-buy__price {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--sp-2);
 }
 
-.cmp-head__price .price {
+.cmp-buy__price .price {
   color: var(--text);
   font-size: var(--fs-xl);
 }

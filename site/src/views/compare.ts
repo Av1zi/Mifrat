@@ -57,22 +57,28 @@ function specRows(items: Product[], category: string, lang: Lang): SpecRow[] {
   return rows;
 }
 
-function headCell(p: Product, category: string, lang: Lang, currency: Currency): Html {
+function headCell(p: Product, category: string, lang: Lang): Html {
   const name = displayName(p);
   const href = productHash(category, p.id);
-  const region = getRegion();
-  const offer = bestRegionOffer(p, region);
   return html`<th scope="col" class="cmp-head">
     ${button({ label: `${t(lang, "compareRemoveItem")}: ${name}`, icon: icon("close", 14), size: "sm", iconOnly: true, className: "cmp-head__x", data: { remove: p.id } })}
     <a class="cmp-head__img" href="${href}" tabindex="-1" aria-hidden="true">${thumb(p.image ?? p.thumb, initialsOf(p.brand, p.name), "lg")}</a>
     <a class="cmp-head__name" href="${href}" dir="auto">${name}</a>
-    <span class="cmp-head__price">${priceCell(regionMinPrice(p, region), currency, lang)}${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}${altPriceLine(p.min_price, p.eilat_min_price, isEilatOnly(p), region, currency, lang)}</span>
-    <a class="btn btn--primary btn--sm btn--block" href="${href}">${t(lang, "allPrices")}</a>
   </th>`;
 }
 
+/** Price and button: a row of their own, so they line up however long the names above are. */
+function buyCell(p: Product, category: string, lang: Lang, currency: Currency): Html {
+  const region = getRegion();
+  const offer = bestRegionOffer(p, region);
+  return html`<td class="cmp-buy">
+    <span class="cmp-buy__price">${priceCell(regionMinPrice(p, region), currency, lang)}${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}${altPriceLine(p.min_price, p.eilat_min_price, isEilatOnly(p), region, currency, lang)}</span>
+    <a class="btn btn--primary btn--sm btn--block" href="${productHash(category, p.id)}">${t(lang, "allPrices")}</a>
+  </td>`;
+}
+
 function addCell(category: string, lang: Lang): Html {
-  return html`<th scope="col" class="cmp-head cmp-head--add">
+  return html`<th scope="col" rowspan="2" class="cmp-head cmp-head--add">
     <a class="cmp-add" href="${categoryHash(category, { compare: true })}" aria-label="${t(lang, "compareAddProduct")}">${icon("plus", 22)}</a>
     <span class="cmp-add__label">${t(lang, "compareAddProduct")}</span>
     <span class="cmp-add__hint">${t(lang, "compareUpTo")}</span>
@@ -116,7 +122,8 @@ function tableMarkup(items: Product[], category: string, lang: Lang, currency: C
   const span = items.length + 1 + (canAdd ? 1 : 0);
   const pad = canAdd ? html`<td class="cmp-pad" aria-hidden="true"></td>` : html``;
   return html`<div class="card card--flush cmp-card"><div class="table-wrap"><table class="table compare-table" style="--cmp-cols: ${items.length + (canAdd ? 1 : 0)}">
-    <thead><tr><th scope="col" class="compare-table__corner">${t(lang, "productLabel")}</th>${items.map((p) => headCell(p, category, lang, currency))}${canAdd ? addCell(category, lang) : ""}</tr></thead>
+    <thead><tr><th scope="col" rowspan="2" class="compare-table__corner">${t(lang, "productLabel")}</th>${items.map((p) => headCell(p, category, lang))}${canAdd ? addCell(category, lang) : ""}</tr>
+      <tr class="cmp-buy-row">${items.map((p) => buyCell(p, category, lang, currency))}</tr></thead>
     <tbody>
       <tr class="compare-table__group"><th scope="colgroup" colspan="${span}">${t(lang, "priceHeading")}</th></tr>
       ${overviewRows(items, lang, currency, pad)}
