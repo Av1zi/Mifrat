@@ -900,7 +900,7 @@
         "listing_key": "1pc:212367",
         "vendor_sku": "CP-9020299-EU",
         "title": "ספק כוח Corsair RM850x SHIFT 850W 80+ Gold מודולרי מלא",
-        "price": 661
+        "price": 792
       },
       {
         "listing_key": "1pc:215462",
@@ -5142,13 +5142,6 @@
     "vendor": "",
     "offers": [
       {
-        "listing_key": "1pc:206165",
-        "vendor": "1pc",
-        "vendor_sku": "CL-B60-DIG-BKV2-ARGB",
-        "title": "מאוורר מעבד Coolleo B60 DIG BK (V2) ARGB CL-B60-DIG-BKV2-ARGB",
-        "price": 194
-      },
-      {
         "listing_key": "tms:CL-B60-DIG-BKV2-ARGB",
         "vendor": "tms",
         "vendor_sku": "CL-B60-DIG-BKV2-ARGB",
@@ -5157,9 +5150,7 @@
       }
     ],
     "model_code": "b60-bk-cooler-cpu-dig-v2",
-    "manufacturer_pn": [
-      "CLB60DIGBKV2ARGB"
-    ],
+    "manufacturer_pn": [],
     "auto_resolved": true,
     "resolution": {
       "state": "auto_resolved",
@@ -6042,7 +6033,7 @@
         "vendor": "1pc",
         "vendor_sku": "C225T",
         "title": "מעבד Intel Core Ultra 5 225 Tray לתושבת LGA1851, C225T",
-        "price": 742
+        "price": 819
       },
       {
         "listing_key": "tms:C225T",
@@ -6078,7 +6069,7 @@
         "vendor": "1pc",
         "vendor_sku": "C225FT",
         "title": "מעבד Intel Core Ultra 5 225F Tray לתושבת LGA1851, C225FT",
-        "price": 660
+        "price": 690
       },
       {
         "listing_key": "tms:C225FT",
@@ -8348,29 +8339,6 @@
       }
     ],
     "model_code": "b850m-esport-wifi6e"
-  },
-  {
-    "kind": "identity_merge",
-    "category": "motherboard",
-    "product_id": "model:motherboard:b850m-p-pro-wifi-microatx",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:204256",
-        "vendor": "1pc",
-        "vendor_sku": "204256",
-        "title": "לוח אם MSI PRO B850M-P WIFI",
-        "price": 825
-      },
-      {
-        "listing_key": "ivory:159634",
-        "vendor": "ivory",
-        "vendor_sku": "4711377350181",
-        "title": "לוח אם MSI PRO B850M-P WIFI7 DDR5 mATX AM5 AMD",
-        "price": 745
-      }
-    ],
-    "model_code": "b850m-p-pro-wifi"
   },
   {
     "kind": "variant_conflict",
