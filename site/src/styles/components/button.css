@@ -187,6 +187,10 @@
   visibility: visible;
 }
 
+.ic-coffee__fill {
+  fill: var(--ink-donate);
+}
+
 /* Arrows follow the reading direction. */
 [dir="rtl"] .ic-forward {
   transform: scaleX(-1);
