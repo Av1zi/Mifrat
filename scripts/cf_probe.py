@@ -1,18 +1,26 @@
 #!/usr/bin/env python3
 """One-shot Cloudflare probe for YahavPC from the datacenter.
 
-Runs Playwright Chromium with the SAME fingerprint the yahav spider uses
-(settings.py: Chrome/128 UA, he-IL locale, Asia/Jerusalem timezone,
-1366x768 viewport, channel:"chromium" full build) against a product page,
-then captures the challenge body/headers so we can tell a managed challenge
-(JS should solve it) from a hard block (never clears).
+YahavPC's product pages draw a Cloudflare managed challenge (403,
+cf-mitigated: challenge) from the datacenter IP even through a real
+Chromium. The earlier probe pinned navigator.webdriver=true as the
+detection vector. This probe A/B/C-tests the candidate levers against a
+product page in a single run:
+
+  1. playwright-baseline  — the current spider fingerprint (webdriver=true).
+  2. playwright-masked    — same, but navigator.webdriver masked to false
+                            via an init script (no stealth plugin).
+  3. curl_cffi-hints      — KSP's allowed lever: browser-shaped TLS
+                            (chrome146) + high-entropy UA client hints, no JS.
+
+Each variant navigates, polls for cf_clearance/breadcrumb, then re-navigates
+(Plonter-style clear check). Prints a structured comparison and a diagnosis.
+Exit 0 always (it is a probe, not a gate); the diagnosis is in the text.
 
 Usage:
     python scripts/cf_probe.py [product_url]
-
-Prints a structured diagnosis to stdout. Exit 0 always (it is a probe, not a
-gate); the diagnosis is in the printed text.
 """
+import re
 import sys
 import time
 
@@ -46,84 +54,69 @@ CONTEXT = {
     "timezone_id": "Asia/Jerusalem",
 }
 
+# KSP's allowed lever (ksp.py): one pinned browser-shaped TLS profile plus the
+# high-entropy UA client hints the edge asks for via Accept-CH/Critical-CH.
+# TLS/headers, not evasion. Version values aligned to the Chrome/128 UA above.
+IMPERSONATE = "chrome146"
+CLIENT_HINTS = {
+    "sec-ch-ua": '"Chromium";v="128", "Not-A.Brand";v="24", "Google Chrome";v="128"',
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": '"Windows"',
+    "sec-ch-ua-arch": '"x86"',
+    "sec-ch-ua-bitness": '"64"',
+    "sec-ch-ua-full-version": '"128.0.0.0"',
+    "sec-ch-ua-full-version-list": (
+        '"Chromium";v="128.0.0.0", "Not-A.Brand";v="24.0.0.0", '
+        '"Google Chrome";v="128.0.0.0"'
+    ),
+    "sec-ch-ua-platform-version": '"15.0.0"',
+    "sec-ch-ua-model": '""',
+}
+
+# Minimal webdriver mask: a single flag override, not a stealth plugin.
+MASK_WEBDRIVER_JS = """
+Object.defineProperty(navigator, 'webdriver', {
+    get: () => false,
+    configurable: true,
+});
+"""
+
 DEFAULT_PRODUCT = "https://yahavpc.co.il/product/11853"
-CHALLENGE_WAIT_MS = 60000
+CHALLENGE_WAIT_MS = 45000
 
 
-def _snippet(text, limit=600):
-    text = " ".join((text or "").split())
-    return text[:limit]
+def _title(html):
+    m = re.search(r"<title[^>]*>(.*?)</title>", html or "", re.S | re.I)
+    return (m.group(1).strip() if m else "")[:80]
 
 
-def probe(url):
+def probe_playwright(url, mask_webdriver):
+    """Run one Playwright variant; return a result dict."""
+    result = {
+        "variant": "playwright-masked" if mask_webdriver else "playwright-baseline",
+        "mask_webdriver": mask_webdriver,
+    }
     with sync_playwright() as p:
         browser = p.chromium.launch(**LAUNCH_OPTIONS)
         context = browser.new_context(**CONTEXT)
+        if mask_webdriver:
+            context.add_init_script(MASK_WEBDRIVER_JS)
         page = context.new_page()
         page.set_default_navigation_timeout(90000)
 
-        print(f"=== CF probe: {url} ===")
-        print(f"UA: {USER_AGENT}")
-        print(f"launch: {LAUNCH_OPTIONS}")
-        print(f"context: locale={CONTEXT['locale']} tz={CONTEXT['timezone_id']} viewport={CONTEXT['viewport']}")
-
-        # --- Browser fingerprint checks (bot detection vectors). ---
-        fp = page.evaluate(
-            """() => ({
-                webdriver: navigator.webdriver,
-                plugins: navigator.plugins.length,
-                languages: navigator.languages,
-                hasChrome: typeof window.chrome !== 'undefined',
-                hasCdc: Object.keys(navigator).some(k => k.startsWith('cdc_')),
-                ua: navigator.userAgent,
-                width: window.outerWidth,
-                height: window.outerHeight,
-            })"""
-        )
-        print(f"\n--- Browser fingerprint ---")
-        for k, v in fp.items():
-            print(f"  {k}: {v}")
-
-        # --- First navigation: capture the raw challenge response. ---
         resp = page.goto(url, wait_until="domcontentloaded")
-        status = resp.status if resp else None
+        result["status"] = resp.status if resp else None
         headers = resp.headers if resp else {}
-        cf_mitigated = headers.get("cf-mitigated", "(none)")
-        server = headers.get("server", "(none)")
-        title = page.title()
-        body = page.content()
-        print(f"\n--- First navigation ---")
-        print(f"status: {status}")
-        print(f"cf-mitigated: {cf_mitigated}")
-        print(f"server: {server}")
-        print(f"title: {title!r}")
-        print(f"body length: {len(body)}")
-        print(f"has 'Just a moment': {'Just a moment' in body}")
-        print(f"has 'cf-chl': {'cf-chl' in body}")
-        print(f"has 'challenge-platform': {'challenge-platform' in body}")
-        print(f"has 'turnstile': {'turnstile' in body or 'challenges.cloudflare.com' in body}")
-        print(f"has breadcrumb (ol.breadcrumb): {page.locator('ol.breadcrumb').count() > 0}")
+        result["cf_mitigated"] = headers.get("cf-mitigated", "(none)")
+        result["server"] = headers.get("server", "(none)")
+        result["title"] = page.title()
+        result["body_len"] = len(page.content())
+        try:
+            result["webdriver"] = page.evaluate("() => navigator.webdriver")
+        except Exception as e:  # pragma: no cover - probe only
+            result["webdriver"] = f"err:{e}"
 
-        # --- Challenge interactivity: is there a clickable Turnstile? ---
-        interactive = page.evaluate(
-            """() => ({
-                checkbox: document.querySelectorAll('input[type=checkbox]').length,
-                turnstileIframe: document.querySelectorAll('iframe[src*="challenges.cloudflare.com"]').length,
-                challengeForm: document.querySelectorAll('#challenge-form, form#challenge-form').length,
-                recaptcha: document.querySelectorAll('.g-recaptcha, .h-captcha, [class*="captcha"]').length,
-                buttons: Array.from(document.querySelectorAll('button, input[type=submit], a.cf-button')).slice(0,5).map(b => (b.textContent||'').trim().slice(0,40)),
-            })"""
-        )
-        print(f"\n--- Challenge interactivity ---")
-        for k, v in interactive.items():
-            print(f"  {k}: {v}")
-
-        # --- Full challenge body (first 4000 chars) for manual inspection. ---
-        print(f"\n--- Full challenge body (first 4000 chars) ---")
-        print(body[:4000])
-
-        # --- Poll for cf_clearance / breadcrumb for up to CHALLENGE_WAIT_MS. ---
-        print(f"\n--- Polling for challenge resolution (up to {CHALLENGE_WAIT_MS//1000}s) ---")
+        # Poll for cf_clearance / breadcrumb.
         resolved = False
         deadline = time.time() + CHALLENGE_WAIT_MS / 1000
         while time.time() < deadline:
@@ -132,54 +125,129 @@ def probe(url):
             has_breadcrumb = page.locator("ol.breadcrumb").count() > 0
             if has_clearance or has_breadcrumb:
                 resolved = True
-                print(f"  RESOLVED: cf_clearance={has_clearance}, breadcrumb={has_breadcrumb}")
+                result["cf_clearance"] = has_clearance
+                result["breadcrumb"] = has_breadcrumb
                 break
             time.sleep(2)
-        if not resolved:
-            print(f"  NOT resolved after {CHALLENGE_WAIT_MS//1000}s: cf_clearance=False, breadcrumb=False")
+        result["resolved"] = resolved
 
-        # --- Second navigation: does the challenge clear on a subsequent request? ---
-        print(f"\n--- Second navigation (Plonter-style: does it clear?) ---")
+        # Second navigation: does the challenge clear on a subsequent request?
         resp2 = page.goto(url, wait_until="domcontentloaded")
-        status2 = resp2.status if resp2 else None
+        result["status2"] = resp2.status if resp2 else None
         headers2 = resp2.headers if resp2 else {}
-        cf_mitigated2 = headers2.get("cf-mitigated", "(none)")
-        title2 = page.title()
-        body2 = page.content()
-        print(f"status: {status2}")
-        print(f"cf-mitigated: {cf_mitigated2}")
-        print(f"title: {title2!r}")
-        print(f"has breadcrumb: {page.locator('ol.breadcrumb').count() > 0}")
-
-        # --- Cookies: is cf_clearance set? ---
+        result["cf_mitigated2"] = headers2.get("cf-mitigated", "(none)")
+        result["title2"] = page.title()
+        result["breadcrumb2"] = page.locator("ol.breadcrumb").count() > 0
         cookies = context.cookies()
-        cf_clearance = [c for c in cookies if c["name"] == "cf_clearance"]
-        print(f"\n--- Cookies ---")
-        print(f"cf_clearance present: {bool(cf_clearance)}")
-        if cf_clearance:
-            print(f"cf_clearance value: {cf_clearance[0]['value'][:40]}...")
+        result["cf_clearance_final"] = any(c["name"] == "cf_clearance" for c in cookies)
 
         browser.close()
+    return result
 
-        # --- Diagnosis ---
-        print(f"\n=== DIAGNOSIS ===")
-        if status == 200 and cf_mitigated == "(none)":
-            print("NO CHALLENGE: product page returned 200 with no cf-mitigated header.")
-        elif resolved:
-            print("MANAGED CHALLENGE (solved): the JS challenge resolved within the wait window.")
-        elif status2 == 200 and cf_mitigated2 == "(none)":
-            print("MANAGED CHALLENGE (cleared on second request): first request challenged, second cleared.")
-        elif interactive["checkbox"] > 0 or interactive["turnstileIframe"] > 0:
-            print("INTERACTIVE TURNSTILE: the challenge has a clickable widget the headless browser must solve.")
-        elif fp["webdriver"]:
-            print("BOT DETECTED (navigator.webdriver=true): Cloudflare likely refuses to clear an automated browser.")
-        elif "Just a moment" in body or "challenge-platform" in body:
-            print("CHALLENGE PRESENT BUT NEVER SOLVED: challenge page shown, JS did not clear it.")
-            print("  -> Likely headless detection or a hard block. Needs a different approach.")
-        else:
-            print(f"UNKNOWN: status={status}, cf-mitigated={cf_mitigated}, no challenge markers found.")
+
+def probe_curl_cffi(url):
+    """Run the curl_cffi + client-hints variant; return a result dict."""
+    result = {"variant": "curl_cffi-hints", "mask_webdriver": False}
+    try:
+        from curl_cffi import requests as curl_requests
+    except ImportError as e:
+        result["error"] = f"curl_cffi import failed: {e}"
+        return result
+    headers = dict(DEFAULT_HEADERS)
+    headers.update(CLIENT_HINTS)
+    try:
+        resp = curl_requests.get(
+            url, impersonate=IMPERSONATE, headers=headers, timeout=60
+        )
+        result["status"] = resp.status_code
+        result["cf_mitigated"] = resp.headers.get("cf-mitigated", "(none)")
+        result["server"] = resp.headers.get("server", "(none)")
+        result["title"] = _title(resp.text)
+        result["body_len"] = len(resp.text)
+        result["has_breadcrumb"] = "breadcrumb" in resp.text
+        result["resolved"] = resp.status_code == 200
+    except Exception as e:  # pragma: no cover - probe only
+        result["error"] = f"{type(e).__name__}: {e}"
+    return result
+
+
+def print_result(result):
+    print(f"\n--- {result['variant']} ---")
+    if "error" in result:
+        print(f"  ERROR: {result['error']}")
+        return
+    print(f"  status:        {result.get('status')}")
+    print(f"  cf-mitigated:  {result.get('cf_mitigated')}")
+    print(f"  server:        {result.get('server')}")
+    print(f"  title:         {result.get('title')!r}")
+    print(f"  body length:   {result.get('body_len')}")
+    if "webdriver" in result:
+        print(f"  webdriver:     {result.get('webdriver')}")
+    print(f"  resolved:      {result.get('resolved')}")
+    if result.get("resolved"):
+        print(f"  cf_clearance:  {result.get('cf_clearance')}")
+        print(f"  breadcrumb:    {result.get('breadcrumb')}")
+    print(f"  second nav:    status={result.get('status2')} "
+          f"cf-mitigated={result.get('cf_mitigated2')} "
+          f"breadcrumb={result.get('breadcrumb2')}")
+    print(f"  cf_clearance final: {result.get('cf_clearance_final')}")
+
+
+def diagnose(results):
+    print("\n=== DIAGNOSIS ===")
+    by_variant = {r["variant"]: r for r in results}
+    baseline = by_variant.get("playwright-baseline", {})
+    masked = by_variant.get("playwright-masked", {})
+    curl = by_variant.get("curl_cffi-hints", {})
+
+    def cleared(r):
+        if not r or "error" in r:
+            return False
+        if r.get("resolved"):
+            return True
+        if r.get("status") == 200 and r.get("cf_mitigated") == "(none)":
+            return True
+        if r.get("status2") == 200 and r.get("cf_mitigated2") == "(none)":
+            return True
+        return False
+
+    if cleared(masked):
+        print("WEBDRIVER MASK WORKS: masking navigator.webdriver clears the "
+              "challenge from the datacenter. Adopt the init-script mask.")
+    if cleared(curl):
+        print("CURL_CFFI HINTS WORK: browser-shaped TLS + client hints clear "
+              "the challenge without a browser. Adopt the KSP lever.")
+    if cleared(baseline):
+        print("BASELINE CLEARED: unexpected — the datacenter is not blocked; "
+              "re-examine the spider path.")
+    if not (cleared(masked) or cleared(curl) or cleared(baseline)):
+        print("NO LEVER CLEARS: baseline, webdriver mask, and curl_cffi hints "
+              "all stay challenged. The datacenter IP itself is likely scored "
+              "too high; no disguise lever helps without a proxy (forbidden).")
+    # Cross-check the webdriver flag specifically.
+    if masked.get("webdriver") is False and not cleared(masked):
+        print("NOTE: webdriver was masked to false but the challenge still "
+              "did not clear — webdriver is not the only detection vector.")
+
+
+def main():
+    url = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PRODUCT
+    print(f"=== CF probe: {url} ===")
+    print(f"UA: {USER_AGENT}")
+    print(f"launch: {LAUNCH_OPTIONS}")
+    print(f"context: locale={CONTEXT['locale']} tz={CONTEXT['timezone_id']} "
+          f"viewport={CONTEXT['viewport']}")
+    print(f"curl_cffi impersonate: {IMPERSONATE}")
+
+    results = []
+    results.append(probe_playwright(url, mask_webdriver=False))
+    results.append(probe_playwright(url, mask_webdriver=True))
+    results.append(probe_curl_cffi(url))
+
+    for r in results:
+        print_result(r)
+    diagnose(results)
 
 
 if __name__ == "__main__":
-    url = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_PRODUCT
-    probe(url)
+    main()
