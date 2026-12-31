@@ -31,3 +31,15 @@ export function cardXs(count) {
 
 /** Everything in the folder of generated files, under the site root. */
 export const PREVIEW_DIR = "/previews";
+
+/**
+ * A table as text, one line per id. The Worker finds its few lines by searching;
+ * parsing all products as JSON on every cold start would cost more CPU than the picture.
+ */
+export const writeTable = (rows) => `\n${Object.entries(rows).map(([id, value]) => `${id}\t${JSON.stringify(value)}\n`).join("")}`;
+
+/** The value on an id's line, or null. */
+export function findRow(table, id) {
+  const at = table.indexOf(`\n${id}\t`);
+  return at < 0 ? null : JSON.parse(table.slice(at + id.length + 2, table.indexOf("\n", at + 1)));
+}

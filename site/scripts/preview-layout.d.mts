@@ -20,3 +20,5 @@ export const NOTE: { digit: number; slash: number; textWidth: number; height: nu
 export const MAX_COUNT: number;
 export const PREVIEW_DIR: string;
 export function cardXs(count: number): number[];
+export function writeTable(rows: Record<string, unknown>): string;
+export function findRow<T>(table: string, id: string): T | null;

@@ -1,7 +1,8 @@
 // Draws the pieces of the preview picture a chat app shows for a build link
 // (/list/<id>), into public/previews/. preview-worker.ts puts them together.
 //
-//   products.json   id -> [name, price, Eilat price, file]
+//   products.txt    id -> [name, price, Eilat price, file]
+//   retired.txt     old id -> the id that holds its listings now
 //   ui.bin          background, digits, labels and count badges
 //   <hash>.bin      one part: its big card and its small photo
 //
@@ -191,6 +192,17 @@ function readParts(categories) {
   return parts;
 }
 
+function writeTables(products, aliases) {
+  const retired = {};
+  for (const old of Object.keys(aliases)) {
+    let id = old;
+    for (let hop = 0; hop < 8 && !Object.hasOwn(products, id) && Object.hasOwn(aliases, id); hop++) id = aliases[id];
+    if (id !== old && Object.hasOwn(products, id)) retired[old] = id;
+  }
+  writeFileSync(path.join(outDir, "products.txt"), L.writeTable(products));
+  writeFileSync(path.join(outDir, "retired.txt"), L.writeTable(retired));
+}
+
 async function drawParts(parts) {
   const rows = [];
   const queue = [...parts];
@@ -227,7 +239,7 @@ if (isMainThread) {
   const ui = await uiPieces(generated_at);
   writeFileSync(path.join(outDir, "ui.bin"), ui);
   const rows = (await drawn).flat();
-  writeFileSync(path.join(outDir, "products.json"), JSON.stringify(Object.fromEntries(rows)));
+  writeTables(Object.fromEntries(rows), JSON.parse(readFileSync(path.join(dataDir, "aliases.json"), "utf8")));
   console.log(`[build-previews] ${rows.length} parts in ${((Date.now() - started) / 1000).toFixed(1)}s -> ${outDir}`);
 } else {
   sharp.concurrency(1);

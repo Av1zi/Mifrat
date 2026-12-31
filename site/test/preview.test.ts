@@ -137,7 +137,8 @@ async function setup(build: Record<string, string[]> | null, broken: string[] = 
   const { default: worker } = await import("../worker");
   const files: Record<string, () => Response> = {
     "/": () => new Response(indexHtml, { headers: { "content-type": "text/html" } }),
-    "/previews/products.json": () => Response.json(CATALOG),
+    "/previews/products.txt": () => new Response(L.writeTable(CATALOG)),
+    "/previews/retired.txt": () => new Response(L.writeTable({ "cpu:old": "cpu:a" })),
     "/previews/ui.bin": () => new Response(uiPack as BodyInit),
     "/previews/p.bin": () => new Response(card as BodyInit),
     "/data/site/aliases.json": () =>
@@ -163,6 +164,21 @@ async function setup(build: Record<string, string[]> | null, broken: string[] = 
 
 const meta = (html: string, name: string): string | undefined =>
   new RegExp(`(?:property|name)="${name}"\\s+content="([^"]*)"`).exec(html)?.[1];
+
+describe("id tables", () => {
+  it("finds whole ids only, first and last lines included", () => {
+    const table = L.writeTable({ "a:1": "first", "xa:12": "middle", "b:3": ["last", null] });
+    expect(["a:1", "xa:12", "b:3", "a:12", "xa:1", "b"].map((id) => L.findRow(table, id))).toEqual([
+      "first",
+      "middle",
+      ["last", null],
+      null,
+      null,
+      null,
+    ]);
+    expect(L.findRow("", "a:1")).toBeNull();
+  });
+});
 
 describe("GET /list/:id", () => {
   it("describes the build in the tags chat apps read", async () => {
@@ -204,7 +220,7 @@ describe("GET /list/:id", () => {
 
   it.each([
     ["an unknown build", null, []],
-    ["missing preview files", BUILD, ["/previews/products.json"]],
+    ["missing preview files", BUILD, ["/previews/products.txt"]],
   ])("still opens the app for %s", async (_name, build, broken) => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     const res = await (await setup(build, broken))("/list/aB3xQ9");
@@ -256,6 +272,27 @@ describe("GET /api/preview/:id.jpg", () => {
     const res = await send("/api/preview/aB3xQ9.jpg");
     expect(res.status).toBe(200);
     await decode(new Uint8Array(await res.arrayBuffer()));
+  });
+
+  it("keeps a finished picture, but only under the current prices", async () => {
+    const kept = new Map<string, Response>();
+    const match = vi.fn(async (request: Request) => kept.get(request.url)?.clone());
+    vi.stubGlobal("caches", {
+      default: {
+        match,
+        put: async (request: Request, res: Response) => void kept.set(request.url, res),
+      },
+    });
+    const send = await setup(BUILD);
+    await send("/api/preview/aB3xQ9.jpg?v=1-1");
+    const first = await send("/api/preview/aB3xQ9.jpg?v=7750-6700");
+    const pictures = [...kept.keys()].filter((key) => key.includes("/api/preview/"));
+    expect(pictures).toEqual([`${ORIGIN}/api/preview/aB3xQ9.jpg?v=7750-6700`]);
+    const again = await send("/api/preview/aB3xQ9.jpg?v=7750-6700");
+    expect(new Uint8Array(await again.arrayBuffer())).toEqual(
+      new Uint8Array(await first.arrayBuffer())
+    );
+    vi.unstubAllGlobals();
   });
 
   it("answers HEAD, refuses POST", async () => {
