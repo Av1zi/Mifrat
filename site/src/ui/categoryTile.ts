@@ -10,12 +10,12 @@ import { html, type Html } from "./html";
  * Category card: the category's cover photo (chosen by the scraper; the
  * category icon when there is none), name, count and starting price.
  */
-export function categoryTile(cat: CategoryMeta, currency: Currency, lang: Lang): Html {
+export function categoryTile(cat: CategoryMeta, currency: Currency, lang: Lang, compare = false): Html {
   // Zero minimums in the scraped meta mean "unknown", not free.
   const min = cat.min_price !== null && cat.min_price > 0 ? cat.min_price : null;
   const cover = safeImageUrl(cat.cover);
   const count = `${cat.count.toLocaleString(lang === "he" ? "he-IL" : "en-US")} ${t(lang, "homeTileProducts")}`;
-  return html`<a class="card ccard" href="${categoryHash(cat.id)}">
+  return html`<a class="card ccard" href="${categoryHash(cat.id, { compare })}">
     <span class="ccard__img">${cover
       ? html`<img src="${cover}" alt="" loading="lazy" decoding="async" width="256" height="256">`
       : icon(CATEGORY_ICONS[cat.id] ?? "grid", 44)}</span>

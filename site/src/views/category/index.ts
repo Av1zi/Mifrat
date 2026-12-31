@@ -18,6 +18,7 @@ import { loadSignals } from "../../signals";
 import { setPageTitle } from "../../titles";
 import type { Currency, Lang, Product } from "../../types";
 import { button } from "../../ui/button";
+import { compareBanner } from "../../ui/compareBanner";
 import { html, mount } from "../../ui/html";
 import { errorState, loadingState } from "../../ui/state";
 import { pickColumns } from "./columns";
@@ -122,13 +123,14 @@ export async function renderCategory(
     ${pageHero({
       lang,
       crumbs: [
-        { label: t(lang, "allCategoriesTitle"), href: categoriesHash() },
+        { label: t(lang, "allCategoriesTitle"), href: categoriesHash(params.compare) },
         { label, href: pickSlot ? categoryHash(category) : undefined },
       ],
       title: pickSlot ? pickSlot.choose[lang] : label,
       sub: pickSlot ? t(lang, "pickHeroSub") : categoryMetaDesc(lang, label, all.length),
     })}
     ${pickBannerMarkup(ctx)}
+    ${params.compare ? compareBanner(lang, t(lang, "comparePickHint"), categoryHash(category)) : ""}
     <div class="catalog">
       <div class="sheet-backdrop" data-role="backdrop" hidden></div>
       <aside class="sheet rail" id="filter-rail" aria-label="${t(lang, "filtersHeading")}">

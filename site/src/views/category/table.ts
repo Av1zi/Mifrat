@@ -7,7 +7,7 @@ import { clearAllFilters } from "./filters";
 import type { Product, Region, SortKey } from "../../types";
 import { displayName, safeUrl } from "../../utils";
 import { button } from "../../ui/button";
-import { compareCheck, saveButton, syncPickControls } from "../../ui/pick";
+import { compareAddButton, compareCheck, saveButton, syncPickControls } from "../../ui/pick";
 import { signalBadges } from "../../ui/signal";
 import { chip } from "../../ui/chip";
 import { dealChip, wasPrice } from "../../ui/deal";
@@ -45,9 +45,10 @@ function storesMarkup(ctx: CategoryCtx, p: Product, popover = true): Html {
   </details>`;
 }
 
-/** "+ Add" for a list row; red with a tooltip when the part conflicts with the current build. */
+/** "+ Add" for a list row (to the comparison while picking parts to compare, else to the build); red with a tooltip when the part conflicts with the current build. */
 function actionMarkup(ctx: CategoryCtx, p: Product): Html {
   const { lang } = ctx;
+  if (ctx.params.compare) return compareAddButton(p, lang);
   const slotId = ctx.pickSlot?.id ?? slotForCategory(p.category)?.id;
   if (!slotId) return html``;
   // With the compatibility filter on, conflicting parts are not listed at all.
