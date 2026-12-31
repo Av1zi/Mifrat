@@ -42,6 +42,19 @@ def part_numbers() -> None:
     same("two codes that disagree", read("CMK32GX5M2B6000C36W", "CMK32GX5M2B6000C36").get("color"), None)
 
 
+def fan_packs() -> None:
+    def count(code, category="case_fan"):
+        facts = part_codes.facts_for(category, [code])
+        return facts["quantity"][0].value if "quantity" in facts else None
+
+    for code, want in (("12SLIN1W3B", 3), ("14ALV21B", 1), ("12P283W", 3), ("12RSLIND1F1W", 1),
+                       ("RF-D12TF-W1", 3), ("RF-D14DF-B1", 2), ("RF-D12SF-W1", 1),
+                       ("NF-A12X25G2PWMSX2-PP", 2), ("NF-S12AULN", 1),
+                       ("CO-9050119-WW", None), ("BL072", None), ("12SLIN1W3", None), ("NH-U12A", None)):
+        same(f"fan pack {code}", count(code), want)
+    same("only case fans", count("12SLIN1W3B", "case"), None)
+
+
 def graphics() -> None:
     def fix(specs, sources=None):
         specs = dict(specs)
@@ -134,7 +147,7 @@ def titles() -> None:
 
 
 if __name__ == "__main__":
-    for check in (part_numbers, graphics, processors, power_and_cases, titles):
+    for check in (part_numbers, fan_packs, graphics, processors, power_and_cases, titles):
         check()
     for failure in FAILURES:
         print("FAIL", failure)

@@ -501,6 +501,408 @@
     ],
     "model:storage:wd34purz-3000gb-sata": [
       "ivory:156727"
+    ],
+    "model:motherboard:a520m-ds3h-wifi6e-microatx": [
+      "1pc:223848",
+      "tms:GA520MDS3HWIFI6E"
+    ],
+    "model:motherboard:a520m-h-microatx": [
+      "1pc:215048",
+      "tms:GA520MHARGB"
+    ],
+    "model:motherboard:a620m-h-microatx": [
+      "1pc:144667",
+      "tms:GA620MH"
+    ],
+    "model:motherboard:aero-d-trx50-eatx": [
+      "tms:TRX50AEROD"
+    ],
+    "model:motherboard:aero-dark-wood-x3d-x870e-atx": [
+      "1pc:216447",
+      "tms:GX870EAEROX3DDARKWOOD"
+    ],
+    "model:motherboard:ai-aorus-top-x3d-x870e-xtreme-atx": [
+      "1pc:209977",
+      "tms:GX870EAORUSXTRX3DAITOP"
+    ],
+    "model:motherboard:aorus-b550m-elite-wifi7-x-microatx": [
+      "1pc:221508",
+      "tms:GB550MXAORUSELWF7"
+    ],
+    "model:motherboard:aorus-b550m-elite-x-microatx": [
+      "1pc:221509",
+      "tms:GB550MXAORUSEL"
+    ],
+    "model:motherboard:aorus-b760m-elite-wifi6e-microatx": [
+      "1pc:206538",
+      "1pc:222947",
+      "tms:GB760MAORUSELITEWFEG5"
+    ],
+    "model:motherboard:aorus-b850-elite-x3d-atx": [
+      "1pc:219034",
+      "tms:GB850AORUSELITEX3D"
+    ],
+    "model:motherboard:aorus-b850i-pro-miniitx": [
+      "tms:GB850IAORUSPRO"
+    ],
+    "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx": [
+      "1pc:177652",
+      "tms:GB850MAORUSELTWF6EICE"
+    ],
+    "model:motherboard:aorus-b850m-stealth-microatx": [
+      "1pc:221494",
+      "tms:GB850MAORUSSTEALTH"
+    ],
+    "model:motherboard:aorus-b860i-core-ice-intel-pro-ultra-miniitx": [
+      "1pc:178341",
+      "tms:GB860IAORUSPROICE"
+    ],
+    "model:motherboard:aorus-b860m-elite-ice-wifi6e-microatx": [
+      "1pc:177661",
+      "tms:GB860MAORUSELTWF6EICE"
+    ],
+    "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx": [
+      "1pc:223697",
+      "tms:GZ890AORUSELITEDUOX"
+    ],
+    "model:motherboard:aorus-elite-ice-wifi7-z890m-microatx": [
+      "1pc:172004",
+      "tms:GZ890MAORUSELITEWF7ICE"
+    ],
+    "model:motherboard:aorus-elite-ice-x3d-x870-atx": [
+      "1pc:207715",
+      "tms:GX870AORUSELITEX3DICE"
+    ],
+    "model:motherboard:aorus-elite-wifi7-x870-atx": [
+      "1pc:170331",
+      "tms:GX870AORUSELITEWIFI"
+    ],
+    "model:motherboard:aorus-elite-wifi7-x870m-microatx-2": [
+      "1pc:216437",
+      "tms:GX870MAORUSELITEWIFI7I"
+    ],
+    "model:motherboard:aorus-elite-x3d-x870e-atx": [
+      "1pc:207717",
+      "tms:GX870EAORUSELITEX3D"
+    ],
+    "model:motherboard:aorus-gz690iaorusultra-ultra-z690i-miniitx": [
+      "1pc:106624"
+    ],
+    "model:motherboard:aorus-ice-master-x3d-x870e-atx": [
+      "1pc:207718",
+      "tms:GX870EAORUSMASTERX3DI"
+    ],
+    "model:motherboard:aorus-ice-pro-x3d-x870e-atx": [
+      "1pc:207707",
+      "tms:GX870EAORUSPROX3DICE"
+    ],
+    "model:motherboard:aorus-ice-pro-x870i-miniitx": [
+      "1pc:175463",
+      "tms:GX870IAORUSPROICE"
+    ],
+    "model:motherboard:aorus-infinity-x870-eatx": [
+      "1pc:221524",
+      "tms:GX870AORUSINFINITY"
+    ],
+    "model:motherboard:aorus-master-x3d-x870e-atx": [
+      "1pc:216436",
+      "tms:GX870EAORUSMASTERX3D"
+    ],
+    "model:motherboard:aorus-pro-x3d-x870e-atx": [
+      "1pc:209975",
+      "tms:GX870EAORUSPROX3D"
+    ],
+    "model:motherboard:ax-b650-ud-atx": [
+      "1pc:170676",
+      "tms:GB650UDAX"
+    ],
+    "model:motherboard:b450m-d3hp-microatx": [
+      "1pc:223849",
+      "tms:GB450MD3HP"
+    ],
+    "model:motherboard:b450m-d3hp-wifi6e-microatx": [
+      "tms:GB450MD3HPWF6E"
+    ],
+    "model:motherboard:b550-eagle-wifi6e-x-atx": [
+      "1pc:221507",
+      "tms:GB550XEAGLEWF6E"
+    ],
+    "model:motherboard:b550-eagle-x-atx": [
+      "1pc:223448",
+      "tms:GB550XEAGLE"
+    ],
+    "model:motherboard:b550-gaming-wifi7-x-atx": [
+      "1pc:221506",
+      "tms:GB550XGAMINGWF7"
+    ],
+    "model:motherboard:b550m-k-wifi6e-microatx": [
+      "1pc:216073",
+      "tms:GB550MKWIFI6E"
+    ],
+    "model:motherboard:b650e-eagle-atx": [
+      "1pc:216444",
+      "tms:GB650EEAGLE"
+    ],
+    "model:motherboard:b650e-eagle-wifi6e-atx": [
+      "1pc:212343",
+      "tms:GB650EEAGLEWIFI6E"
+    ],
+    "model:motherboard:b650m-gaming-wifi-microatx": [
+      "1pc:197607",
+      "tms:GB650MGAMINGPLUSWIFI"
+    ],
+    "model:motherboard:b760m-ds3h-wifi6e-microatx": [
+      "1pc:206664",
+      "tms:GB760MDS3HWIFI6EGEN5"
+    ],
+    "model:motherboard:b760m-gaming-wifi6e-x-microatx": [
+      "1pc:207704",
+      "tms:GB760MGAMINGXWF6EGEN5"
+    ],
+    "model:motherboard:b760m-gaming-x-microatx": [
+      "1pc:210668",
+      "tms:GB760MGAMINGXDDR4GEN5"
+    ],
+    "model:motherboard:b760m-h-v2-microatx": [
+      "tms:GB760MHV2"
+    ],
+    "model:motherboard:b840-eagle-wifi6e-atx": [
+      "1pc:212341",
+      "tms:GB840EAGLEWIFI6E"
+    ],
+    "model:motherboard:b840-gaming-wifi6e-x-atx": [
+      "1pc:212340",
+      "tms:GB840GAMINGXWIFI6E"
+    ],
+    "model:motherboard:b840m-d3hp-microatx": [
+      "1pc:216442",
+      "tms:GB840MD3HP"
+    ],
+    "model:motherboard:b840m-d3hp-wifi6e-microatx": [
+      "1pc:216441",
+      "tms:GB840MD3HPWIFI6E"
+    ],
+    "model:motherboard:b840m-ds3h-wifi6-microatx": [
+      "1pc:207712",
+      "tms:GB840MDS3HWIFI6"
+    ],
+    "model:motherboard:b840m-gaming-wifi6e-x-microatx": [
+      "1pc:216440",
+      "tms:GB840MGAMINGXWIFI6E"
+    ],
+    "model:motherboard:b850-eagle-ice-wifi7-atx": [
+      "1pc:197616",
+      "tms:GB850EAGLEWIFI7ICE"
+    ],
+    "model:motherboard:b850m-eagle-ice-wifi6e-microatx": [
+      "1pc:203709",
+      "tms:GB850MEAGLEWIFI6EICE"
+    ],
+    "model:motherboard:b850m-eagle-wifi7-microatx": [
+      "1pc:216438",
+      "tms:GB850MEAGLEWIFI7"
+    ],
+    "model:motherboard:b860m-d3w-microatx": [
+      "1pc:215047",
+      "tms:GB860MD3W"
+    ],
+    "model:motherboard:b860m-e-microatx-2": [
+      "1pc:216070",
+      "tms:GB860MEGEN5"
+    ],
+    "model:motherboard:d-z890-atx": [
+      "1pc:215672",
+      "tms:GZ890DPLUS"
+    ],
+    "model:motherboard:d3w-h610m-microatx": [
+      "1pc:216072",
+      "tms:GH610MD3W"
+    ],
+    "model:motherboard:d3w-h610m-wifi6-microatx": [
+      "1pc:216071",
+      "tms:GH610MD3WWIFI6"
+    ],
+    "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx": [
+      "1pc:223696",
+      "tms:GZ890MFORCEDUOXWIFI7"
+    ],
+    "model:motherboard:eagle-wifi7-x3d-x870e-atx": [
+      "1pc:212536",
+      "tms:GX870EEAGLEX3DWIFI7"
+    ],
+    "model:motherboard:eagle-wifi7-x870e-atx": [
+      "1pc:216435",
+      "tms:GX870EEAGLEWIFI7"
+    ],
+    "model:motherboard:eagle-wifi7-z890-atx": [
+      "1pc:216076",
+      "tms:GZ890EAGLEWIFI7PLUS"
+    ],
+    "model:motherboard:gaming-h810m-wifi6-microatx-2": [
+      "1pc:216077",
+      "tms:GH810MGAMINGWIFI6GEN5"
+    ],
+    "model:motherboard:h410m-s2h-v3-microatx": [
+      "1pc:206132",
+      "tms:GH410MS2HV3"
+    ],
+    "model:case_fan:120mm-high-light-pwm-speed-wings-120mm-rgb-black": [
+      "tms:BL073"
+    ],
+    "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-black": [
+      "1pc:207587",
+      "tms:BL132"
+    ],
+    "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-white": [
+      "1pc:207588",
+      "tms:BL133"
+    ],
+    "model:case_fan:120mm-light-pwm-wings-120mm-rgb-black": [
+      "tms:BL072"
+    ],
+    "model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black": [
+      "1pc:176415",
+      "tms:BL126"
+    ],
+    "model:case_fan:140mm-high-light-pwm-speed-wings-140mm-rgb-black": [
+      "tms:BL075"
+    ],
+    "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-black": [
+      "1pc:207589",
+      "tms:BL134"
+    ],
+    "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-white": [
+      "1pc:207590",
+      "tms:BL135"
+    ],
+    "model:case_fan:140mm-light-pwm-wings-140mm-rgb-black": [
+      "tms:BL074"
+    ],
+    "model:case_fan:2-shadow-wings-140mm-white": [
+      "tms:BL090"
+    ],
+    "model:case_fan:3-bl105-pure-pwm-wings-120mm-black": [
+      "1pc:156995",
+      "tms:BL105"
+    ],
+    "model:case_fan:3-light-pwm-wings-140mm-rgb-black": [
+      "tms:BL078"
+    ],
+    "model:case_fan:4-bl117-high-pwm-silent-speed-wings-140mm-white": [
+      "1pc:162551",
+      "tms:BL117"
+    ],
+    "model:case_fan:4-pro-pwm-silent-wings-140mm-black": [
+      "1pc:143620",
+      "tms:BL099"
+    ],
+    "model:case_fan:4-pwm-silent-wings-120mm-black": [
+      "1pc:143624",
+      "tms:BL093"
+    ],
+    "model:case_fan:4-pwm-silent-wings-120mm-white": [
+      "1pc:162550",
+      "tms:BL114"
+    ],
+    "model:case_fan:4-pwm-silent-wings-140mm-black": [
+      "1pc:143622",
+      "tms:BL096"
+    ],
+    "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black": [
+      "1pc:171794",
+      "tms:BL120"
+    ],
+    "model:case_fan:140-icue-link-max-rx140-140mm-rgb-black": [
+      "1pc:175104",
+      "tms:CO-9051035-WW"
+    ],
+    "model:case_fan:140-icue-link-max-rx140-140mm-rgb-white": [
+      "1pc:175103",
+      "tms:CO-9051039-WW"
+    ],
+    "model:case_fan:120-icue-link-max-rx120-120mm-rgb-white": [
+      "1pc:175100",
+      "tms:CO-9051037-WW"
+    ],
+    "model:case_fan:120mm-9051041-co-fan-icue-link-max-rx120-thick-ww-120mm-black": [
+      "1pc:175466",
+      "tms:CO-9051041-WW"
+    ],
+    "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-black": [
+      "1pc:188657",
+      "tms:CO-9051049-WW"
+    ],
+    "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-white": [
+      "1pc:188655",
+      "tms:CO-9051053-WW"
+    ],
+    "model:case_fan:fan-pwm-rs120-120mm-rgb-black": [
+      "1pc:172719",
+      "tms:CO-9050180-WW"
+    ],
+    "model:case_fan:fan-pwm-rs140-140mm-rgb-black": [
+      "1pc:173298",
+      "tms:CO-9050182-WW"
+    ],
+    "model:case_fan:fan-pwm-rs140-140mm-rgb-white": [
+      "1pc:172721",
+      "tms:CO-9050186-WW"
+    ],
+    "model:case_fan:9050073-co-ll140-ww-140mm-rgb-black": [
+      "1pc:65311",
+      "tms:CO-9050073-WW"
+    ],
+    "model:case_fan:140-icue-pro-sp140-140mm-rgb-black": [
+      "1pc:65310",
+      "tms:CO-9050095-WW"
+    ],
+    "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white": [
+      "1pc:111317",
+      "tms:CO-9050118-WW"
+    ],
+    "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2": [
+      "1pc:111318",
+      "tms:CO-9050119-WW"
+    ],
+    "model:case_fan:elite-icue-performance-pwm-sp140-140mm-rgb-black": [
+      "1pc:105161",
+      "tms:CO-9050110-WW"
+    ],
+    "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black": [
+      "tms:CO-9051063-WW"
+    ],
+    "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-white": [
+      "tms:CO-9051064-WW"
+    ],
+    "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black": [
+      "1pc:49932",
+      "tms:CO-9050077-WW"
+    ],
+    "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": [
+      "1pc:59373",
+      "tms:CO-9050087-WW"
+    ],
+    "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb": [
+      "1pc:202002",
+      "ivory:140366"
+    ],
+    "model:case:420-hs-vgpu-black": [
+      "tms:PGW-CH-HVN-008"
+    ],
+    "model:case:420-hs-vgpu-white": [
+      "tms:PGW-CH-HVN-007"
+    ],
+    "model:case:4x-gm7-black": [
+      "1pc:205929",
+      "tms:GM7-BK-3FN7R-1FN7"
+    ],
+    "model:case:4x-gm7-silver": [
+      "1pc:205931",
+      "tms:GM7-SV-3FN7R-W-1FN7-W"
+    ],
+    "model:case:4x-gm7-white": [
+      "1pc:205930",
+      "tms:GM7-WH-3FN7R-W-1FN7-W"
     ]
   },
   "products": {
@@ -1007,7 +1409,8 @@
     },
     "model:motherboard:aorus-b850i-pro-miniitx": {
       "ethernet": "LAN 2.5 Gb/s",
-      "onboard_video": "1 x HDMI"
+      "onboard_video": "1 x HDMI",
+      "memory_max_gb": 128
     },
     "model:motherboard:b850m-f-prime-microatx": {
       "ethernet": "LAN 1 Gb/s",
@@ -1028,10 +1431,12 @@
       "wireless": "Wi-Fi 6E"
     },
     "model:motherboard:b760m-ds3h-wifi6e-microatx": {
-      "wireless": "Wi-Fi 6E"
+      "wireless": "Wi-Fi 6E",
+      "memory_max_gb": 256
     },
     "model:motherboard:b760m-gaming-wifi6e-x-microatx": {
-      "wireless": "Wi-Fi 6E"
+      "wireless": "Wi-Fi 6E",
+      "memory_max_gb": 256
     },
     "model:motherboard:b850-gaming-pro-wifi6e": {
       "wireless": "Wi-Fi 6E",
@@ -1148,7 +1553,8 @@
       "color": "Red"
     },
     "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": {
-      "color": "Blue"
+      "color": "Blue",
+      "quantity": 1
     },
     "model:motherboard:gaming-mag-max-wifi-x870e": {
       "form_factor": "ATX"
@@ -1171,7 +1577,8 @@
       ]
     },
     "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx": {
-      "pcie_x16_slots": 3
+      "pcie_x16_slots": 3,
+      "memory_max_gb": 256
     },
     "model:motherboard:ax-eagle-z790-atx": {
       "pcie_x16_slots": 3
@@ -1180,7 +1587,8 @@
       "pcie_x16_slots": 2
     },
     "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx": {
-      "pcie_x16_slots": 2
+      "pcie_x16_slots": 2,
+      "memory_max_gb": 256
     },
     "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx": {
       "pcie_x16_slots": 2
@@ -1492,7 +1900,8 @@
       "recommended_psu_w": 850
     },
     "model:motherboard:aorus-elite-ice-wifi7-z890": {
-      "form_factor": "ATX"
+      "form_factor": "ATX",
+      "memory_max_gb": 256
     },
     "model:gpu:8gd-gv-n506twf2max-oc-8gb": {
       "chipset": "GeForce RTX 5060 Ti",
@@ -1769,6 +2178,301 @@
     },
     "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
       "interface": "M.2 PCIe 3.0 x4"
+    },
+    "model:motherboard:a520m-ds3h-wifi6e-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:a520m-h-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:a620m-h-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aero-d-trx50-eatx": {
+      "memory_max_gb": 1024
+    },
+    "model:motherboard:aero-dark-wood-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:ai-aorus-top-x3d-x870e-xtreme-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-b550m-elite-wifi7-x-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aorus-b550m-elite-x-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aorus-b760m-elite-wifi6e-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-b850-elite-x3d-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-b850m-stealth-microatx": {
+      "memory_max_gb": 256,
+      "wireless": "Wi-Fi 7"
+    },
+    "model:motherboard:aorus-b860i-core-ice-intel-pro-ultra-miniitx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aorus-b860m-elite-ice-wifi6e-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-elite-ice-wifi7-z890m-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-elite-ice-x3d-x870-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-elite-wifi7-x870-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-elite-wifi7-x870m-microatx-2": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-elite-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-gz690iaorusultra-ultra-z690i-miniitx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aorus-ice-master-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-ice-pro-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-ice-pro-x870i-miniitx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aorus-infinity-x870-eatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:aorus-master-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:aorus-pro-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:ax-b650-ud-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b450m-d3hp-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b450m-d3hp-wifi6e-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b550-eagle-wifi6e-x-atx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b550-eagle-x-atx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b550-gaming-wifi7-x-atx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b550m-k-wifi6e-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b650e-eagle-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650e-eagle-wifi6e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b650m-gaming-wifi-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b760m-gaming-x-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b760m-h-v2-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b840-eagle-wifi6e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b840-gaming-wifi6e-x-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b840m-d3hp-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b840m-d3hp-wifi6e-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b840m-ds3h-wifi6-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b840m-gaming-wifi6e-x-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850-eagle-ice-wifi7-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850m-eagle-ice-wifi6e-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b850m-eagle-wifi7-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b860m-d3w-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:b860m-e-microatx-2": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:d-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:d3w-h610m-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:d3w-h610m-wifi6-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:eagle-wifi7-x3d-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:eagle-wifi7-x870e-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:eagle-wifi7-z890-atx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:gaming-h810m-wifi6-microatx-2": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:h410m-s2h-v3-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:case_fan:120mm-high-light-pwm-speed-wings-120mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:120mm-light-pwm-wings-120mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140mm-high-light-pwm-speed-wings-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:140mm-light-pwm-wings-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:2-shadow-wings-140mm-white": {
+      "quantity": 1
+    },
+    "model:case_fan:3-bl105-pure-pwm-wings-120mm-black": {
+      "quantity": 1
+    },
+    "model:case_fan:3-light-pwm-wings-140mm-rgb-black": {
+      "quantity": 3
+    },
+    "model:case_fan:4-bl117-high-pwm-silent-speed-wings-140mm-white": {
+      "quantity": 1
+    },
+    "model:case_fan:4-pro-pwm-silent-wings-140mm-black": {
+      "quantity": 1
+    },
+    "model:case_fan:4-pwm-silent-wings-120mm-black": {
+      "quantity": 1
+    },
+    "model:case_fan:4-pwm-silent-wings-120mm-white": {
+      "quantity": 1
+    },
+    "model:case_fan:4-pwm-silent-wings-140mm-black": {
+      "quantity": 1
+    },
+    "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140-icue-link-max-rx140-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140-icue-link-max-rx140-140mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:120-icue-link-max-rx120-120mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:120mm-9051041-co-fan-icue-link-max-rx120-thick-ww-120mm-black": {
+      "quantity": 1
+    },
+    "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:fan-pwm-rs120-120mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:fan-pwm-rs140-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:fan-pwm-rs140-140mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:9050073-co-ll140-ww-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:140-icue-pro-sp140-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2": {
+      "quantity": 2
+    },
+    "model:case_fan:elite-icue-performance-pwm-sp140-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-white": {
+      "quantity": 1
+    },
+    "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black": {
+      "quantity": 1
+    },
+    "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb": {
+      "length_mm": 262
+    },
+    "model:case:420-hs-vgpu-black": {
+      "max_gpu_length_mm": 470
+    },
+    "model:case:420-hs-vgpu-white": {
+      "max_gpu_length_mm": 470
+    },
+    "model:case:4x-gm7-black": {
+      "max_gpu_length_mm": 420
+    },
+    "model:case:4x-gm7-silver": {
+      "max_gpu_length_mm": 420
+    },
+    "model:case:4x-gm7-white": {
+      "max_gpu_length_mm": 420
     }
   },
   "field_evidence": {
@@ -2126,6 +2830,14 @@
         "unit": "text",
         "conditions": "Gigabyte official specifications checked 2026-12-30: ATX Form Factor; 30.5cm x 24.4cm.",
         "reason": "Core gap: form_factor missing."
+      },
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-WIFI7-ICE/sp",
+        "variant": "Gigabyte Z890 Aorus Elite ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:gpu:8gd-gv-n506twf2max-oc-8gb": {
@@ -3198,6 +3910,1054 @@
         "unit": "MB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "The reference row is the older WD30PURZ with 64 MB."
+      }
+    },
+    "model:motherboard:a520m-ds3h-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/A520M-DS3H-WIFI6E-rev-10/sp",
+        "variant": "Gigabyte A520M DS3H WIFI6E",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:a520m-h-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/A520M-H-ARGB-rev-10/sp",
+        "variant": "Gigabyte A520M H ARGB",
+        "label": "Max system memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:a620m-h-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/A620M-H-rev-10/sp",
+        "variant": "Gigabyte A620M H",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aero-d-trx50-eatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/TRX50-AERO-D-rev-12/sp",
+        "variant": "Gigabyte TRX50 Aero D WIFI7",
+        "label": "Max system memory 1024 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aero-dark-wood-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AERO-X3D-DARK-WOOD/sp",
+        "variant": "Gigabyte X870E Aero X3D Dark Wood WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:ai-aorus-top-x3d-x870e-xtreme-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-XTREME-X3D-AI-TOP/sp",
+        "variant": "Gigabyte X870E AORUS XTREME X3D AI TOP",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b550m-elite-wifi7-x-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550M-X-AORUS-ELITE-WIFI7/sp",
+        "variant": "Gigabyte B550M X Aorus Elite WIFI7",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b550m-elite-x-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550M-X-AORUS-ELITE/sp",
+        "variant": "Gigabyte B550M X Aorus Elite",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b760m-elite-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B760M-AORUS-ELITE-WIFI6E-GEN5/sp",
+        "variant": "Gigabyte B760M Aorus Elite GEN5 WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b850-elite-x3d-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850-AORUS-ELITE-X3D/sp",
+        "variant": "Gigabyte B850 Aorus Elite X3D WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b850i-pro-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850I-AORUS-PRO-rev-10/sp",
+        "variant": "Gigabyte B850I Aorus PRO WIFI7",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b850m-elite-ice-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850M-AORUS-ELITE-WIFI6E-ICE-rev-1x/sp",
+        "variant": "Gigabyte B850M Aorus Elite ICE WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b850m-stealth-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850M-AORUS-STEALTH/sp",
+        "variant": "Gigabyte B850M Aorus Stealth WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "wireless": {
+        "source": "https://www.gigabyte.com/Motherboard/B850M-AORUS-STEALTH/sp",
+        "variant": "Gigabyte B850M Aorus Stealth WIFI6E",
+        "label": "Wi-Fi 7 (802.11be)",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "A shop row says Wi-Fi 6E."
+      }
+    },
+    "model:motherboard:aorus-b860i-core-ice-intel-pro-ultra-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B860I-AORUS-PRO-ICE/sp",
+        "variant": "Gigabyte B860I Aorus PRO ICE WIFI7",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-b860m-elite-ice-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B860M-AORUS-ELITE-WIFI6E-ICE/sp",
+        "variant": "Gigabyte B860M Aorus Elite ICE WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-duo-elite-gz890aoruseliteduox-x-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890-AORUS-ELITE-DUO-X/sp",
+        "variant": "Gigabyte Z890 Aorus Elite DUO X WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-elite-ice-wifi7-z890m-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890M-AORUS-ELITE-WIFI7-ICE/sp",
+        "variant": "Gigabyte Z890M Aorus Elite ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-elite-ice-x3d-x870-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-X3D-ICE/sp",
+        "variant": "Gigabyte X870 Aorus Elite X3D ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-elite-wifi7-x870-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870-AORUS-ELITE-WIFI7-rev-10-11/sp",
+        "variant": "Gigabyte X870 Aorus Elite WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-elite-wifi7-x870m-microatx-2": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870M-AORUS-ELITE-WIFI7-ICE/sp",
+        "variant": "Gigabyte X870M Aorus Elite ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-elite-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-ELITE-X3D/sp",
+        "variant": "Gigabyte X870E Aorus Elite X3D WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-gz690iaorusultra-ultra-z690i-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z690I-AORUS-ULTRA-rev-10/sp",
+        "variant": "Gigabyte Z690I Aorus Ultra WIFI6",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-ice-master-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-MASTER-X3D-ICE/sp",
+        "variant": "Gigabyte X870E Aorus Master X3D ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-ice-pro-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-X3D-ICE/sp",
+        "variant": "Gigabyte X870E Aorus PRO X3D ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-ice-pro-x870i-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870I-AORUS-PRO-ICE-rev-10/sp",
+        "variant": "Gigabyte X870I Aorus PRO ICE WIFI7",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-infinity-x870-eatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870-AORUS-INFINITY/sp",
+        "variant": "Gigabyte X870 Aorus Infinity WIFI7",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-master-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-MASTER-X3D/sp",
+        "variant": "Gigabyte X870E Aorus Master X3D WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:aorus-pro-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-AORUS-PRO-X3D/sp",
+        "variant": "Gigabyte X870E Aorus PRO X3D WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:ax-b650-ud-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B650-UD-AX-rev-10/sp",
+        "variant": "Gigabyte B650 UD AX",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b450m-d3hp-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B450M-D3HP/sp",
+        "variant": "Gigabyte B450M D3HP",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b450m-d3hp-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B450M-D3HP-WIFI6E/sp",
+        "variant": "Gigabyte B450M D3HP WIFI6E",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b550-eagle-wifi6e-x-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550-X-EAGLE-WIFI6E/sp",
+        "variant": "Gigabyte B550 X Eagle WIFI6E",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b550-eagle-x-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550-X-EAGLE/sp",
+        "variant": "Gigabyte B550 X Eagle",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b550-gaming-wifi7-x-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550-X-GAMING-WIFI7-rev-1x/sp",
+        "variant": "Gigabyte B550 X Gaming WIFI7",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b550m-k-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B550M-K-WIFI6E-rev-10/sp",
+        "variant": "Gigabyte B550M K WIFI6E",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650e-eagle-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B650E-EAGLE/sp",
+        "variant": "Gigabyte B650E Eagle",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650e-eagle-wifi6e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B650E-EAGLE-WIFI6E/sp",
+        "variant": "Gigabyte B650E Eagle WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650m-gaming-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B650M-GAMING-PLUS-WIFI-rev-13/sp",
+        "variant": "Gigabyte B650M Gaming Plus WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-ds3h-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B760M-DS3H-WIFI6E-GEN5/sp",
+        "variant": "Gigabyte B760M DS3H GEN5 WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-gaming-wifi6e-x-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B760M-GAMING-X-WIFI6E-GEN5/sp",
+        "variant": "Gigabyte B760M Gaming X GEN5 WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-gaming-x-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B760M-GAMING-X-DDR4-GEN5/sp",
+        "variant": "Gigabyte B760M Gaming X GEN5 DDR4",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-h-v2-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B760M-H-V2/sp",
+        "variant": "Gigabyte B760M H V2",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b840-eagle-wifi6e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B840-EAGLE-WIFI6E/sp",
+        "variant": "Gigabyte B840 Eagle WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b840-gaming-wifi6e-x-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B840-GAMING-X-WIFI6E/sp",
+        "variant": "Gigabyte B840 Gaming X WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b840m-d3hp-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B840M-D3HP/sp",
+        "variant": "Gigabyte B840M D3HP",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b840m-d3hp-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B840M-D3HP-WIFI6E/sp",
+        "variant": "Gigabyte B840M D3HP WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b840m-ds3h-wifi6-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B840M-DS3H-WIFI6-rev-11/sp",
+        "variant": "Gigabyte B840M DS3H WIFI6",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b840m-gaming-wifi6e-x-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B840M-GAMING-X-WIFI6E/sp",
+        "variant": "Gigabyte B840M Gaming X WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850-eagle-ice-wifi7-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850-EAGLE-WIFI7-ICE/sp",
+        "variant": "Gigabyte B850 Eagle ICE WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-eagle-ice-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI6E-ICE-rev-10/sp",
+        "variant": "Gigabyte B850M Eagle ICE WIFI6E",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-eagle-wifi7-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B850M-EAGLE-WIFI7/sp",
+        "variant": "Gigabyte B850M Eagle WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860m-d3w-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B860M-D3W/sp",
+        "variant": "Gigabyte B860M D3W",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860m-e-microatx-2": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/B860M-E-GEN5/sp",
+        "variant": "Gigabyte B860M E GEN5",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:d-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890-D-PLUS/sp",
+        "variant": "Gigabyte Z890 D Plus",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:d3w-h610m-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/H610M-D3W-rev-10/sp",
+        "variant": "Gigabyte H610M D3W",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:d3w-h610m-wifi6-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/H610M-D3W-WIFI6-rev-11/sp",
+        "variant": "Gigabyte H610M D3W WIFI6",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:duo-force-gz890mforceduoxwifi7-wifi7-x-z890m-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890M-FORCE-DUO-X-WIFI7/sp",
+        "variant": "Gigabyte Z890M Force DUO X WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:eagle-wifi7-x3d-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-EAGLE-X3D-WIFI7-rev-10/sp",
+        "variant": "Gigabyte X870E Eagle X3D WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:eagle-wifi7-x870e-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/X870E-EAGLE-WIFI7/sp",
+        "variant": "Gigabyte X870E Eagle WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:eagle-wifi7-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/Z890-EAGLE-WIFI7-PLUS/sp",
+        "variant": "Gigabyte Z890 Eagle Plus WIFI7",
+        "label": "Max system memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:gaming-h810m-wifi6-microatx-2": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/H810M-GAMING-WIFI6-GEN5/sp",
+        "variant": "Gigabyte H810M Gaming GEN5 WIFI6",
+        "label": "Max system memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:h410m-s2h-v3-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.gigabyte.com/Motherboard/H410M-S2H-V3-rev-10-12/sp",
+        "variant": "Gigabyte H410M S2H V3",
+        "label": "Max system memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case_fan:120mm-high-light-pwm-speed-wings-120mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3454",
+        "variant": "be quiet! Light Wings High-Speed 120mm PWM ARGB Black",
+        "label": "Light Wings 120mm PWM-high-speed",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5783",
+        "variant": "be quiet! Light Wings LX Reverse 120mm PWM ARGB Black",
+        "label": "Light Wings LX 120mm PWM Reverse",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:120mm-light-lx-pwm-reverse-wings-120mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5784",
+        "variant": "be quiet! Light Wings LX Reverse 120mm PWM ARGB White",
+        "label": "Light Wings LX 120mm PWM Reverse White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:120mm-light-pwm-wings-120mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3450",
+        "variant": "be quiet! Light Wings 120mm PWM ARGB Black",
+        "label": "Light Wings 120mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:140mm-fan-light-lx-pwm-wings-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5306",
+        "variant": "be quiet! Light Wings LX 140mm PWM ARGB Black",
+        "label": "Light Wings LX 140mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:140mm-high-light-pwm-speed-wings-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3455",
+        "variant": "be quiet! Light Wings High-Speed 140mm PWM ARGB Black",
+        "label": "Light Wings 140mm PWM high-speed",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5781",
+        "variant": "be quiet! Light Wings Reverse 140mm PWM ARGB Black",
+        "label": "Light Wings 140mm PWM Reverse",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:140mm-light-pwm-reverse-wings-140mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5782",
+        "variant": "be quiet! Light Wings Reverse 140mm PWM ARGB White",
+        "label": "Light Wings 140mm PWM Reverse White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:140mm-light-pwm-wings-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3451",
+        "variant": "be quiet! Light Wings 140mm PWM ARGB Black",
+        "label": "Light Wings 140mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:2-shadow-wings-140mm-white": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/1699",
+        "variant": "be quiet! Shadow Wings 140mm White",
+        "label": "Shadow Wings 2 140mm White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:3-bl105-pure-pwm-wings-120mm-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/4606",
+        "variant": "be quiet! Pure Wings BL105 120mm PWM Black",
+        "label": "Pure Wings 3 120mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:3-light-pwm-wings-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3453",
+        "variant": "be quiet! Light Wings 140mm PWM ARGB x3 Black",
+        "label": "Light Wings 140mm PWM Triple Pack",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:4-bl117-high-pwm-silent-speed-wings-140mm-white": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5004",
+        "variant": "be quiet! Silent Wings High-Speed 140mm PWM White",
+        "label": "Silent Wings 4 140mm PWM high-speed White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:4-pro-pwm-silent-wings-140mm-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3706",
+        "variant": "be quiet! Silent Wings PRO 140mm PWM Black",
+        "label": "Silent Wings Pro 4 140mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:4-pwm-silent-wings-120mm-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3700",
+        "variant": "be quiet! Silent Wings 120mm PWM Black",
+        "label": "Silent Wings 4 120mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:4-pwm-silent-wings-120mm-white": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5007",
+        "variant": "be quiet! Silent Wings BL114 120mm PWM White",
+        "label": "Silent Wings 4 120mm PWM White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:4-pwm-silent-wings-140mm-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/3703",
+        "variant": "be quiet! Silent Wings 140mm PWM Black",
+        "label": "Silent Wings 4 140mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:bl120-light-lx-pwm-wings-120mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.bequiet.com/en/casefans/5308",
+        "variant": "be quiet! Light Wings LX 120mm PWM ARGB Black",
+        "label": "Light Wings LX 120mm PWM",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank. be quiet! prints \"Triple Pack\" in the name of every multi-pack."
+      }
+    },
+    "model:case_fan:140-icue-link-max-rx140-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9051035-ww/icue-link-rx140-max-rgb-140mm-pwm-thick-fan-expansion-black-co-9051035-ww",
+        "variant": "Corsair RX140 MAX 140mm PWM ARGB Black",
+        "label": "RX140 MAX RGB 140mm PWM Thick Fan Expansion",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:140-icue-link-max-rx140-140mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.scan.co.uk/products/140mm-corsair-icue-link-rx140-max-rgb-fan-white-7-blade-pwm-1029-cfm-magnetic-dome-bearingsingle-fan",
+        "variant": "Corsair RX140 MAX 140mm PWM ARGB White",
+        "label": "RX140 MAX RGB White Single",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:120-icue-link-max-rx120-120mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.evetech.co.za/corsair-icue-link-rx120-max-rgb-pwm-single-fan-expansion-white/best-deal/22298",
+        "variant": "Corsair RX120 MAX 120mm PWM ARGB White",
+        "label": "RX120 MAX RGB PWM Single Fan Expansion White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:120mm-9051041-co-fan-icue-link-max-rx120-thick-ww-120mm-black": {
+      "quantity": {
+        "source": "https://corsair.com/p/case-fans/co-9051041-ww/icue-link-rx120-max-120mm-pwm-thick-fan-expansion-co-9051041-ww",
+        "variant": "Corsair RX120 MAX Thick 120mm PWM Black",
+        "label": "RX120 MAX 120mm PWM Thick Fan Expansion",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9051049-ww/icue-link-lx120-r-rgb-120mm-pwm-reverse-fan-expansion-co-9051049-ww",
+        "variant": "Corsair LX120-R 120mm PWM RGB Black",
+        "label": "LX120-R RGB 120mm PWM Reverse Fan Expansion",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:fan-icue-link-lx120-pwm-r-reverse-120mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9051053-ww/icue-link-lx120-r-rgb-120mm-pwm-reverse-fan-expansion-white-co-9051053-ww",
+        "variant": "Corsair LX120-R Reverse 120mm PWM RGB White",
+        "label": "LX120-R RGB 120mm PWM Reverse Fan Expansion White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:fan-pwm-rs120-120mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.memoryexpress.com/Products/MX00131102",
+        "variant": "Corsair RS120 120mm PWM ARGB Black",
+        "label": "RS120 Single Fan Pack, Black",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:fan-pwm-rs140-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.memoryexpress.com/Products/MX00131105/Warranty",
+        "variant": "Corsair RS140 140mm PWM ARGB Black",
+        "label": "RS140 Single Fan Pack, Black",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:fan-pwm-rs140-140mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.memoryexpress.com/Products/MX00131109",
+        "variant": "Corsair RS140 140mm PWM ARGB White",
+        "label": "RS140 Single Fan Pack, White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:9050073-co-ll140-ww-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9050073-ww/ll140-rgb-140mm-dual-light-loop-rgb-led-pwm-fan-single-pack-co-9050073-ww",
+        "variant": "Corsair LL140 Dual Light 140mm PWM ARGB Black",
+        "label": "LL140 RGB Single Pack",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:140-icue-pro-sp140-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9050095-ww/icue-sp140-rgb-pro-performance-140mm-fan-co-9050095-ww",
+        "variant": "Corsair SP140 PRO 140mm ARGB Black",
+        "label": "SP140 RGB PRO Performance 140mm Fan; the two-pack is CO-9050096",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.corsair.com/us/en/p/case-fans/co-9050118-ww/icue-ml140-rgb-elite-premium-140mm-pwm-magnetic-levitation-fan-white-single-pack-co-9050118-ww",
+        "variant": "Corsair ML140 Elite 140mm PWM ARGB White",
+        "label": "ML140 RGB ELITE White Single Pack",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:elite-icue-ml140-premium-pwm-140mm-rgb-white-2": {
+      "quantity": {
+        "source": "https://www.jib.co.th/web/product/readProduct/52098/",
+        "variant": "Corsair ML140 Elite Premium 140mm PWM ARGB White",
+        "label": "ML140 RGB ELITE Dual Pack White CO-9050119-WW",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:elite-icue-performance-pwm-sp140-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.corsair.com/eu/en/p/case-fans/co-9050110-ww/icue-sp140-rgb-elite-performance-140mm-pwm-fan-single-pack-co-9050110-ww",
+        "variant": "Corsair SP140 Elite 140mm PWM ARGB Black",
+        "label": "SP140 RGB ELITE Single Pack",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://www.jbhifi.com.au/products/corsair-icue-link-rx140-ii-rgb-140mm-pwm-single-case-fan-black",
+        "variant": "Corsair RX140 II 140mm PWM ARGB Black",
+        "label": "RX140 II RGB Single Case Fan Black",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:icue-ii-link-pwm-rx140-140mm-rgb-white": {
+      "quantity": {
+        "source": "https://www.jbhifi.com.au/products/corsair-icue-link-rx140-ii-rgb-140mm-pwm-single-fan-white",
+        "variant": "Corsair RX140 II 140mm PWM ARGB White",
+        "label": "RX140 II RGB Single Fan White",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:led-ml140-pro-pwm-140mm-rgb-black": {
+      "quantity": {
+        "source": "https://computerlounge.co.nz/products/corsair-ml140-pro-rgb-140mm-pwm-magnetic-levitation-fan-single-pack",
+        "variant": "Corsair ML140 PRO 140mm PWM ARGB Black",
+        "label": "ML140 PRO RGB Single Pack",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:case_fan:2018-af140-fan-led-140mm-rgb-black-2": {
+      "quantity": {
+        "source": "https://www.cdw.com/product/corsair-air-series-af140-led-2018-blue-140mm-fan-single-pack-1-pack/7887834",
+        "variant": "Corsair AF140 140mm RGB Blue",
+        "label": "AF140 LED (2018) Blue Single Pack",
+        "unit": "fans",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states the pack size. Fills a blank."
+      }
+    },
+    "model:gpu:128bit-3-8gb-dp-gddr7-ghost-hdmi-rtx5060-8gb": {
+      "length_mm": {
+        "source": "https://www.caseking.de/en/gainward-geforce-rtx-5060-ghost-8192-mb-gddr7/GCGW-154.html",
+        "variant": "Gainward Ghost GeForce RTX 5060 8GB DP HDMI",
+        "label": "Length 262.1 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:420-hs-vgpu-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.caseking.de/en/havn-hs-420-vgpu-pc-case-black/GEHV-004.html",
+        "variant": "HAVN HS 420 Vgpu Edition Black",
+        "label": "Maximum GPU length: 470 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:420-hs-vgpu-white": {
+      "max_gpu_length_mm": {
+        "source": "https://www.caseking.de/en/havn-hs-420-vgpu-pc-case-black/GEHV-004.html",
+        "variant": "HAVN HS 420 Vgpu Edition White",
+        "label": "Maximum GPU length: 470 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:4x-gm7-black": {
+      "max_gpu_length_mm": {
+        "source": "https://manuals.plus/hmn/m/e1f42cf9b8d6a4443409d41c05c056eb01da3a116d24d7aae25980e2da92466d",
+        "variant": "1stPlayer GM7 ARGB Black",
+        "label": "Specification table: max GPU length 420 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:4x-gm7-silver": {
+      "max_gpu_length_mm": {
+        "source": "https://manuals.plus/hmn/m/e1f42cf9b8d6a4443409d41c05c056eb01da3a116d24d7aae25980e2da92466d",
+        "variant": "1stPlayer GM7 ARGB Silver",
+        "label": "Specification table: max GPU length 420 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:4x-gm7-white": {
+      "max_gpu_length_mm": {
+        "source": "https://manuals.plus/hmn/m/e1f42cf9b8d6a4443409d41c05c056eb01da3a116d24d7aae25980e2da92466d",
+        "variant": "1StPlayer GM7 4x ARGB White",
+        "label": "Specification table: max GPU length 420 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     }
   }

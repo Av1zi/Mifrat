@@ -1,4 +1,4 @@
-"""Facts a maker prints in its own memory part number.
+"""Facts a maker prints in its own part number: memory kits and fan packs.
 
 A kit's part number spells its generation, speed, timing, size and often its
 colour: CMK32GX5M2B6000C36W is a Vengeance (no lighting) 2x16GB DDR5-6000 CL36
@@ -28,6 +28,13 @@ _ADATA_XPG_DDR4 = re.compile(r"AX4U(\d{4})0?0?(8|16|32)G(\d{2})A?-([SD])([A-Z]{3
 _ADATA_PLAIN = re.compile(r"AD([45])C?([US])(\d{4})0?(8|16|24|32|48|64)G(\d{2})?-S(?:GN)?")
 _KLEVV = re.compile(r"KD([45])[A-Z0-9]+-(\d{2})[A-Z](\d{2})0[A-Z0-9]?")
 _CRUCIAL_KIT = re.compile(r"C[PT](2K)?(\d{1,2})G(\d{2})C(\d{2})([US])5([BW]?)")
+
+# Lian Li ends a fan code with the pack count and the colour: 12SLIN1W3B is
+# three black fans, 14ALV21B one. NZXT writes Single / Double / Triple:
+# RF-D12TF-W1. Noctua marks its only multi-packs "SX2".
+_LIAN_LI_FAN = re.compile(r"1[24]R?(?:SL|AL|TL|CL|ST|P28)[A-Z0-9]*?([1-4])[BW]")
+_NZXT_FAN = re.compile(r"RF-[A-Z]\d{2}([SDT])F-[BW]\d")
+_NOCTUA_FAN = re.compile(r"NF-[A-Z]\d{1,2}[A-Z0-9.\-]*")
 
 _KIT = {"S": 1, "D": 2, "Q": 4}
 
@@ -99,6 +106,16 @@ def _pairs(code: str) -> list[tuple[str, object]]:
     return []
 
 
+def _fan_pairs(code: str) -> list[tuple[str, object]]:
+    if m := _LIAN_LI_FAN.fullmatch(code):
+        return [("quantity", int(m.group(1)))]
+    if m := _NZXT_FAN.fullmatch(code):
+        return [("quantity", {"S": 1, "D": 2, "T": 3}[m.group(1)])]
+    if _NOCTUA_FAN.fullmatch(code):
+        return [("quantity", 2 if "SX2" in code else 1)]
+    return []
+
+
 def _step(speed: int) -> int:
     """Kingston prints 26 / 29 for the 2666 / 2933 steps."""
     return {2600: 2666, 2900: 2933, 3700: 3733}.get(speed, speed)
@@ -114,12 +131,13 @@ def _kit(count: int, *, total: int | None = None, size: int | None = None) -> li
 
 def facts_for(category: str | None, part_numbers) -> dict[str, list[Fact]]:
     """The facts every decodable part number of the product agrees on."""
-    if category != "memory":
+    read = {"memory": _pairs, "case_fan": _fan_pairs}.get(str(category))
+    if read is None:
         return {}
     seen: dict[str, dict] = {}
     for number in part_numbers or []:
         code = re.sub(r"\s+", "", str(number or "").upper())
-        for field, value in _pairs(code):
+        for field, value in read(code):
             seen.setdefault(field, {}).setdefault(value, code)
     return {field: [Fact(value=value, tier=TIER_PART_CODE, source=SOURCE, confidence=1.0,
                          evidence={"origin": f"part_number:{code}", "raw": code})]
