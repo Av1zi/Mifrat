@@ -1175,7 +1175,7 @@
 "1pc:191774":"model:gpu:5060-8g-gaming-geforce-gv-n5060gaming-oc-rtx-8gb",
 "1pc:191775":"model:gpu:5060-8g-eagle-geforce-gv-ice-n5060eagleoc-oc-rtx-8gb",
 "1pc:191776":"model:gpu:5060-8g-8gd-gv-n5060wf2oc-oc-rtx-windforce-8gb",
-"1pc:191954":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
+"1pc:191954":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
 "1pc:192334":"mpn:gpu:9005g1332240000",
 "1pc:192554":"other:1pc:1pc-192554",
 "1pc:192555":"other:1pc:1pc-192555",
@@ -1542,8 +1542,8 @@
 "1pc:207616":"mpn:case:bgw59",
 "1pc:207621":"model:aio:3-eu-loop-lx-pure-360mm-black",
 "1pc:207624":"model:case:360-bf-flow-white",
-"1pc:207627":"model:case_fan:h12-120mm-white",
-"1pc:207628":"model:case_fan:h12-120mm-black",
+"1pc:207627":"model:case_fan:fan-h12-120mm-white",
+"1pc:207628":"model:case_fan:fan-h12-120mm-black",
 "1pc:207629":"model:case_fan:fans-h12-triple-x3-120mm-3-white",
 "1pc:207630":"model:case_fan:fans-h12-triple-x3-120mm-3-black",
 "1pc:207631":"model:case_fan:fans-h14-triple-x3-140mm-3-white",
@@ -3135,7 +3135,7 @@
 "ivory:131385":"model:case_fan:120-icue-link-lx120-r-120mm-3-rgb-black",
 "ivory:131388":"model:case_fan:9051054-co-ww-120mm-3-rgb-white",
 "ivory:131511":"model:gpu:sb-vcnrtx2000ada-16gb",
-"ivory:131649":"model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb",
+"ivory:131649":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-ti-8gb",
 "ivory:131664":"model:storage:hdwt840uzsva-s300-4000gb-sata",
 "ivory:131889":"mpn:storage:sfyr2s4t0",
 "ivory:131943":"model:gpu:5060-8gb-edge-gaming-geforce-rtx-ti-twin-8gb",
@@ -3152,7 +3152,7 @@
 "ivory:133413":"model:motherboard:am5-b850-prime-wifi-atx",
 "ivory:133494":"model:motherboard:a-b550m-csm-prime-microatx",
 "ivory:133662":"mpn:motherboard:b860maeltwf6eice",
-"ivory:133680":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
+"ivory:133680":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
 "ivory:133686":"model:gpu:9060-gaming-oc-pure-radeon-rx-xt-16gb",
 "ivory:133689":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-16gb",
 "ivory:133692":"model:gpu:9060-amd-oc-pulse-radeon-rx-xt-8gb",
@@ -3759,7 +3759,12 @@
 "ivory:180968":"model:case:5-flux-white",
 "ivory:181181":"model:memory:6000j3636f16gx2-f5-w-32gb-x2-6000mhz-cl36-white",
 "ivory:181223":"model:case:m10-tl-vision-black-2",
+"ivory:181340":"model:gpu:12gb-9070-fan-gddr6-gre-radeon-rx-swift-triple-12gb",
 "ivory:181343":"model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-xt-16gb",
+"ivory:181346":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
+"ivory:181352":"model:gpu:16gb-9070-air-gddr6-magnetic-mercury-oc-radeon-rgb-rx-xt-16gb",
+"ivory:181746":"model:storage:green-sn3000-wd-2000gb-nvme-m22280",
+"ivory:181788":"model:cooler_air:gaming-x150-160mm-white",
 "ivory:22001":"model:gpu:2g-brk-gt1030-sl-2gb",
 "ivory:22070":"model:storage:a400-256gb-sata-25",
 "ivory:22993":"mpn:storage:wd10purz",
@@ -4421,7 +4426,7 @@
 "ksp:382086":"model:storage:0-0-2-2280-5-9100-pro-1000gb-pcie5-m22280",
 "ksp:382289":"model:storage:0-0-2-2280-5-9100-pro-2000gb-pcie5-m22280",
 "ksp:382308":"model:gpu:5060-8gb-gddr7-geforce-oc-prime-rtx-ti-8gb",
-"ksp:382318":"model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb",
+"ksp:382318":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-ti-8gb",
 "ksp:382503":"model:motherboard:gaming-h-rog-strix-wifi-z890-atx",
 "ksp:382817":"model:case_fan:max-p9-92mm-black",
 "ksp:382854":"model:case_fan:p9-pst-pwm-92mm-black",
@@ -6992,7 +6997,7 @@
 "plonter:RX-96TS316W7":"mpn:gpu:rx96ts316w7",
 "plonter:RX-96TSW16BQ":"mpn:gpu:rx96tsw16bq",
 "plonter:RX-97TSWF3B9":"mpn:gpu:rx97tswf3b9",
-"plonter:RX-97TSWF3W9":"model:gpu:9070-rx-swift-xt-16gb",
+"plonter:RX-97TSWF3W9":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
 "plonter:Royal-Knight-120-Digital-Black":"sku:cooling_other:royalknight120digitalblack",
 "plonter:Royal-Pretor-130-Ultra-BLACK":"sku:cooling_other:royalpretor130ultrablack",
 "plonter:Royal-Pretor-130-Ultra-WHITE":"sku:cooling_other:royalpretor130ultrawhite",
@@ -7806,12 +7811,12 @@
 "tms:90YV0MH0-M0NA00":"model:gpu:16gb-5060-dual-gddr7-geforce-oc-rtx-ti-16gb",
 "tms:90YV0MH2-M0NA00":"model:gpu:16gb-5060-gddr7-geforce-oc-prime-rtx-ti-16gb",
 "tms:90YV0MH6-M0NA00":"model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb",
-"tms:90YV0MP2-M0NA00":"model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb",
+"tms:90YV0MP2-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-ti-8gb",
 "tms:90YV0MP3-M0NA00":"model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb-2",
 "tms:90YV0MQ0-M0NA00":"model:gpu:9070-evo-gddr6-oc-prime-rx-16gb",
 "tms:90YV0N00-M0NA00":"mpn:gpu:90yv0n00m0na00",
 "tms:90YV0N10-M0NA00":"mpn:gpu:90yv0n10m0na00",
-"tms:90YV0N12-M0NA00":"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb",
+"tms:90YV0N12-M0NA00":"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb",
 "tms:90YV0N15-M0NA00":"model:gpu:5060-dual-gddr7-oc-rtx-8gb",
 "tms:90YV0N60-M0NA00":"mpn:gpu:90yv0n60m0na00",
 "tms:90YV0NR0-M0NA00":"model:gpu:5070-gddr7-oc-proart-rtx-ti-16gb",
@@ -9304,6 +9309,7 @@
 "tms:N5080GAMINGOC16GD":"model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb",
 "tms:N5080WF316GD":"model:gpu:16g-16gd-5080-geforce-gv-n5080wf3-rtx-sff-windforce-16gb",
 "tms:N5080WF3OC16GD":"model:gpu:16g-16gd-5080-geforce-gv-n5080wf3oc-oc-rtx-sff-windforce-16gb",
+"tms:N5080WF3OCV216GD":"model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb",
 "tms:N5090AORUSIF32GD":"model:gpu:32g-32gd-5090-aorus-geforce-gv-if-infinity-n5090aorus-rtx-32gb",
 "tms:N5090AORUSM32GD":"mpn:gpu:n5090aorusm32gd",
 "tms:N5090AORUSMICE32GD":"model:gpu:32g-32gd-5090-gv-ice-ice-master-n5090aorusm-rtx-32gb",
@@ -9478,8 +9484,8 @@
 "tms:PC-TU150WA":"model:case:aluminum-case-itx-mini-pc-pc-silver-tg-tu150-tu150wa-silver",
 "tms:PC-TU150WX":"model:case:aluminum-case-pc-tg-tu150-black",
 "tms:PERFORMANCE1FTARGB":"model:case:1-ft-performance-black",
-"tms:PGW-AC-HVN-015":"model:case_fan:h12-120mm-white",
-"tms:PGW-AC-HVN-016":"model:case_fan:h12-120mm-black",
+"tms:PGW-AC-HVN-015":"model:case_fan:fan-h12-120mm-white",
+"tms:PGW-AC-HVN-016":"model:case_fan:fan-h12-120mm-black",
 "tms:PGW-AC-HVN-017":"model:case_fan:fan-h14-140mm-white",
 "tms:PGW-AC-HVN-018":"model:case_fan:fan-h14-140mm-black",
 "tms:PGW-AC-HVN-022":"model:case_fan:fans-h12-triple-x3-120mm-3-white",
@@ -9562,10 +9568,10 @@
 "tms:RX-96TS316B7":"model:gpu:16gb-9060-fan-gaming-oc-rx-swift-triple-xt-16gb",
 "tms:RX-96TS316W7":"model:gpu:16g-9060-fan-gaming-oc-rx-swift-triple-white-xt-16gb",
 "tms:RX-96TSW16BQ":"mpn:gpu:rx96tsw16bq",
-"tms:RX-97TMARGW9":"model:gpu:9070-air-magnetic-mercury-oc-rx-xt-16gb",
+"tms:RX-97TMARGW9":"model:gpu:16gb-9070-air-gddr6-magnetic-mercury-oc-radeon-rgb-rx-xt-16gb",
 "tms:RX-97TQICKW9":"model:gpu:9070-quicksilver-rx-xt-16gb",
 "tms:RX-97TRGBBB9":"model:gpu:9070-mercury-oc-rx-xt-16gb",
-"tms:RX-97TSWF3W9":"model:gpu:9070-rx-swift-xt-16gb",
+"tms:RX-97TSWF3W9":"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb",
 "tms:RX76008G-F-V2":"model:gpu:7600-8g-f-rx-v2-8gb",
 "tms:RX9060XT16G-A":"model:gpu:9060-gddr6-reaper-rx-xt-16gb",
 "tms:RX9060XT16G-LOC":"model:gpu:9060-gddr6-hellhound-rx-xt-16gb",
@@ -12076,7 +12082,7 @@
 "aio"
 ],
 "model:aio:360-aio-icue-ii-link-rx-titan-360mm-black":[
-"Corsair Titan II RX 360mm ARGB Black",
+"Corsair Titan II RX Black 360mm ARGB",
 "aio"
 ],
 "model:aio:360-aio-icue-ii-link-rx-titan-360mm-white":[
@@ -17579,6 +17585,14 @@
 "NZXT FP120P Static Pressure 120mm Black",
 "case_fan"
 ],
+"model:case_fan:fan-h12-120mm-black":[
+"HAVN H12 120mm Black",
+"case_fan"
+],
+"model:case_fan:fan-h12-120mm-white":[
+"HAVN H12 120mm White",
+"case_fan"
+],
 "model:case_fan:fan-h14-140mm-black":[
 "HAVN H14 140mm Black",
 "case_fan"
@@ -17741,14 +17755,6 @@
 ],
 "model:case_fan:gt120-kit-white-120mm-3-rgb-white":[
 "Ivory Gaming GT120 120mm PWM ARGB x3 White",
-"case_fan"
-],
-"model:case_fan:h12-120mm-black":[
-"HAVN H12 120mm Black",
-"case_fan"
-],
-"model:case_fan:h12-120mm-white":[
-"HAVN H12 120mm White",
 "case_fan"
 ],
 "model:case_fan:halo-masterfan-mf120-single-120mm-1-rgb-black":[
@@ -18983,6 +18989,10 @@
 "CoolerMaster MasterAir G200P",
 "cooler_air"
 ],
+"model:cooler_air:gaming-x150-160mm-white":[
+"Ivory Gaming X150 RGB (Refurbished)",
+"cooler_air"
+],
 "model:cooler_air:h410r-hyper-140mm-92mm-black":[
 "Cooler Master Hyper H410R RGB Black",
 "cooler_air"
@@ -19484,7 +19494,7 @@
 "cpu"
 ],
 "model:cpu:5800x3d":[
-"AMD Ryzen 7 5800X3D Box (100-100000651WOF)",
+"AMD Ryzen 7 5800X3D Box",
 "cpu"
 ],
 "model:cpu:5800x3d-2":[
@@ -20107,6 +20117,10 @@
 "ASUS Prime GeForce RTX 5070 12GB OC",
 "gpu"
 ],
+"model:gpu:12gb-9070-fan-gddr6-gre-radeon-rx-swift-triple-12gb":[
+"XFX Swift Radeon RX 9070 GRE 12GB",
+"gpu"
+],
 "model:gpu:12gd-5070-gv-if-infinity-n5070aorus-rtx-12gb":[
 "Gigabyte GeForce RTX 5070 12GB (N5070AORUSIF12GD)",
 "gpu"
@@ -20345,6 +20359,10 @@
 ],
 "model:gpu:16gb-9060-gddr6-pure-radeon-rx-xt-16gb":[
 "Sapphire Pure Radeon RX 9060 XT 16GB",
+"gpu"
+],
+"model:gpu:16gb-9070-air-gddr6-magnetic-mercury-oc-radeon-rgb-rx-xt-16gb":[
+"XFX Mercury Radeon RX 9070 XT 16GB (RX-97TMARGW9)",
 "gpu"
 ],
 "model:gpu:16gb-9070-alphyn-am10-devil-gddr6-red-rx-spectral-white-xt-16gb":[
@@ -20819,8 +20837,8 @@
 "Palit Dual GeForce RTX 5060 8GB",
 "gpu"
 ],
-"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb":[
-"ASUS Dual GeForce RTX 5060 8GB OC (90YV0N12-M0NA00)",
+"model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-ti-8gb":[
+"ASUS Dual GeForce RTX 5060 Ti 8GB OC",
 "gpu"
 ],
 "model:gpu:5060-8gb-edge-gaming-geforce-rtx-ti-twin-8gb":[
@@ -20875,6 +20893,10 @@
 "PNY GeForce RTX 5060 8GB (VCG50608DFXPB1)",
 "gpu"
 ],
+"model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb":[
+"ASUS Dual GeForce RTX 5060 8GB OC (90YV0N12-M0NA00)",
+"gpu"
+],
 "model:gpu:5060-dual-gddr7-oc-rtx-8gb":[
 "ASUS Dual GeForce RTX 5060 8GB",
 "gpu"
@@ -20885,10 +20907,6 @@
 ],
 "model:gpu:5060-dual-gddr7-oc-rtx-ti-16gb-2":[
 "ASUS Dual GeForce RTX 5060 Ti 16GB",
-"gpu"
-],
-"model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb":[
-"ASUS Dual GeForce RTX 5060 Ti 8GB OC (90YV0MP2-M0NA00)",
 "gpu"
 ],
 "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb-2":[
@@ -20968,7 +20986,7 @@
 "gpu"
 ],
 "model:gpu:5070-geforce-oc-rtx-12gb":[
-"Palit GeForce RTX 5070 12GB (NE75070U19K9-GB2050W)",
+"Palit GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:5070-geforce-oc-rtx-twin-x2-12gb":[
@@ -21135,10 +21153,6 @@
 "PowerColor Reaper Radeon RX 9070 XT 16GB",
 "gpu"
 ],
-"model:gpu:9070-air-magnetic-mercury-oc-rx-xt-16gb":[
-"XFX Mercury Radeon RX 9070 XT 16GB (RX-97TMARGW9)",
-"gpu"
-],
 "model:gpu:9070-amd-fan-gaming-radeon-rx-swift-triple-xt-16gb":[
 "XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3B9)",
 "gpu"
@@ -21175,6 +21189,10 @@
 "ASUS Prime Radeon RX 9070 16GB",
 "gpu"
 ],
+"model:gpu:9070-fan-gddr6-radeon-rx-swift-triple-xt-16gb":[
+"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3W9)",
+"gpu"
+],
 "model:gpu:9070-gaming-gre-oc-pulse-radeon-rx-12gb":[
 "Sapphire Pulse Radeon RX 9070 12GB",
 "gpu"
@@ -21209,10 +21227,6 @@
 ],
 "model:gpu:9070-quicksilver-rx-xt-16gb":[
 "XFX Quicksilver Radeon RX 9070 XT 16GB",
-"gpu"
-],
-"model:gpu:9070-rx-swift-xt-16gb":[
-"XFX Swift Radeon RX 9070 XT 16GB (RX-97TSWF3W9)",
 "gpu"
 ],
 "model:gpu:90yv0m1g-gaming-m0na00-o12g-rtx5070-t1-12gb":[
@@ -21412,7 +21426,7 @@
 "memory"
 ],
 "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 5600MHz CL40",
+"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 5600MHz CL40 (5600J4040C16GX2-TZ5S)",
 "memory"
 ],
 "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2":[
@@ -28260,7 +28274,7 @@
 "storage"
 ],
 "model:storage:0-sn5000-wd-2000gb-pcie4-m22280":[
-"WD Blue SN5000 2.0TB NVMe Gen4.0 M.2 SSD",
+"Western Digital WD Blue SN5000 GEN4.0 2TB NVMe Gen4 M.2-2280",
 "storage"
 ],
 "model:storage:000mb-10-2-2048gb-2tb-exceria-formerly-g4-gen5-m-nvme-plus-series-ssd-2000gb-m2pcie-m2":[
@@ -29439,8 +29453,12 @@
 "Gigabyte 1.0TB GP-VSD1TB 1TB External Ssd",
 "storage"
 ],
+"model:storage:green-sn3000-wd-2000gb-nvme-m22280":[
+"WD Green SN3000 NVMe SSD 2TB (WDS200T4G0EP) (Refurbished)",
+"storage"
+],
 "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280":[
-"WD Green SN3000 NVMe SSD 2TB",
+"WD Green SN3000 NVMe SSD 2TB (WDS200T4G0E)",
 "storage"
 ],
 "model:storage:green-sn3000-wd-500gb-pciegen4x4-m22280":[

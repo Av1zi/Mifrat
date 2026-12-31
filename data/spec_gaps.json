@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T15:36:45.923339+00:00",
+  "generated_at": "2026-12-31T22:31:44.443855+00:00",
   "gaps": [
     {
       "category": "case",
@@ -92,26 +92,6 @@
       ]
     },
     {
-      "category": "storage",
-      "label": "מהירות קריאה אקראית",
-      "count": 28,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות כתיבה אקראית",
-      "count": 28,
-      "products": [
-        "manual:storage:ivory-71621-ksp-235491",
-        "model:storage:0-4-sn5100-wd-wds100t5b0e-1000gb-pciegen40-m22280",
-        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280"
-      ]
-    },
-    {
       "category": "motherboard",
       "label": "רמקולים",
       "count": 28,
@@ -122,9 +102,29 @@
       ]
     },
     {
+      "category": "storage",
+      "label": "מהירות קריאה אקראית",
+      "count": 27,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות כתיבה אקראית",
+      "count": 27,
+      "products": [
+        "manual:storage:ivory-71621-ksp-235491",
+        "model:storage:0-5-9100-pro-1000gb-m2pcie-m22280",
+        "model:storage:0-5-9100-pro-2000gb-nvme-m22280"
+      ]
+    },
+    {
       "category": "cpu",
       "label": "מהירות זכרון נתמכת",
-      "count": 24,
+      "count": 23,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
@@ -134,7 +134,7 @@
     {
       "category": "aio",
       "label": "הספק תרמי מירבי",
-      "count": 22,
+      "count": 23,
       "products": [
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-black",
         "model:aio:1stpalyer-a-f-lcd-s-t-360mm-white",
@@ -153,8 +153,18 @@
     },
     {
       "category": "memory",
+      "label": "יבואן",
+      "count": 20,
+      "products": [
+        "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
+        "model:memory:0-2x16gb-3-6000-cl38-expo-vengeance-xmp-32gb-x2-6000mhz-cl38-rgb-grey",
+        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black"
+      ]
+    },
+    {
+      "category": "memory",
       "label": "תאימות",
-      "count": 21,
+      "count": 20,
       "products": [
         "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm",
         "model:memory:16gb-5600mt-cl40-cmk16gx5m1d5600c40-ddr5-s-vengeance-16gb-5600mhz-cl40-black",
@@ -164,21 +174,11 @@
     {
       "category": "cpu",
       "label": "תכונות נוספות",
-      "count": 20,
+      "count": 19,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
         "model:cpu:5800x"
-      ]
-    },
-    {
-      "category": "memory",
-      "label": "יבואן",
-      "count": 20,
-      "products": [
-        "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
-        "model:memory:0-2x16gb-3-6000-cl38-expo-vengeance-xmp-32gb-x2-6000mhz-cl38-rgb-grey",
-        "model:memory:0-2x64gb-3-6000-cl34-trident-xmp-z5-128gb-x2-6000mhz-cl34-rgb-black"
       ]
     },
     {
@@ -713,6 +713,16 @@
     },
     {
       "category": "gpu",
+      "label": "יבואן",
+      "count": 12,
+      "products": [
+        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
+        "model:gpu:128bit-7600-gddr6-rx-xt-8gb",
+        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb"
+      ]
+    },
+    {
+      "category": "gpu",
       "label": "ספק כח מומלץ",
       "count": 12,
       "products": [
@@ -849,16 +859,6 @@
         "model:aio:240-a13-coreliquid-mag-240mm-white",
         "model:aio:240-chione-e4-240mm",
         "model:aio:360-a13-coreliquid-mag-360mm"
-      ]
-    },
-    {
-      "category": "gpu",
-      "label": "יבואן",
-      "count": 11,
-      "products": [
-        "model:gpu:0-2-3060-8gd-gv-n3060gaming-oc-rtx-8gb",
-        "model:gpu:128bit-7600-gddr6-rx-xt-8gb",
-        "model:gpu:16g-16gd-5060-eagle-geforce-gv-ice-ice-n506teagleoc-oc-rtx-ti-16gb"
       ]
     },
     {
@@ -4382,7 +4382,7 @@
       "count": 2,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -4391,7 +4391,7 @@
       "count": 2,
       "products": [
         "model:gpu:32gb-5090-gaming-gddr7-geforce-oc-rtx-tuf-32gb",
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7608,7 +7608,7 @@
       "label": "תושבת / ממשק חיבור",
       "count": 1,
       "products": [
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7616,7 +7616,7 @@
       "label": "מערכת קירור",
       "count": 1,
       "products": [
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7624,7 +7624,7 @@
       "label": "עיצוב",
       "count": 1,
       "products": [
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7632,7 +7632,7 @@
       "label": "טכנולוגיות נוספות",
       "count": 1,
       "products": [
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {
@@ -7640,7 +7640,7 @@
       "label": "מיסבים",
       "count": 1,
       "products": [
-        "model:gpu:5060-8gb-dual-gddr7-geforce-oc-rtx-8gb"
+        "model:gpu:5060-dual-gddr7-geforce-oc-rtx-8gb"
       ]
     },
     {

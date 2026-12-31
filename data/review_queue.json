@@ -1139,6 +1139,29 @@
     "manufacturer_pn": []
   },
   {
+    "kind": "identity_merge",
+    "category": "aio",
+    "product_id": "model:aio:360-aio-icue-ii-link-rx-titan-360mm-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:CW-9061037-WW",
+        "vendor": "tms",
+        "vendor_sku": "CW-9061037-WW",
+        "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN II 360 RX RGB AIO Black",
+        "price": 776
+      },
+      {
+        "listing_key": "1pc:221523",
+        "vendor": "1pc",
+        "vendor_sku": "221523",
+        "title": "קירור נוזלי למעבד Corsair iCUE LINK TITAN II 360 RX RGB AIO Black",
+        "price": 842
+      }
+    ],
+    "model_code": "360-aio-icue-ii-link-rx-titan"
+  },
+  {
     "kind": "variant_conflict",
     "category": "aio",
     "product_id": "model:aio:360-kraken-360mm-black",
@@ -6338,49 +6361,6 @@
     }
   },
   {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:5800x3d",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:164657",
-        "vendor": "1pc",
-        "vendor_sku": "100-100000651WOF",
-        "title": "מעבד AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1823
-      },
-      {
-        "listing_key": "tms:100-100000651WOF",
-        "vendor": "tms",
-        "vendor_sku": "100-100000651WOF",
-        "title": "AMD Ryzen 7 5800X3D AM4 Box",
-        "price": 1635
-      }
-    ],
-    "model_code": "5800x3d",
-    "manufacturer_pn": [
-      "100100000651WOF"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:5800x3d-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:168817",
-        "vendor": "ivory",
-        "vendor_sku": "100-100000651POF",
-        "title": "מעבד AMD Ryzen 7 5800X3D | טכנולוגיית 3D V-Cache | תושבת AM4 | אריזת Box",
-        "price": 1540
-      }
-    ],
-    "model_code": "5800x3d",
-    "manufacturer_pn": []
-  },
-  {
     "kind": "identity_merge",
     "category": "cpu",
     "product_id": "model:cpu:7500-tray",
@@ -6875,7 +6855,7 @@
         "vendor": "ivory",
         "vendor_sku": "100-000001978",
         "title": "מעבד למחשב AMD Ryzen 9 9950X3D2 Dual Edition | גרסת Tray | טכנולוגיית 3D V-Cache כפולה לגיימינג",
-        "price": 3890
+        "price": 3790
       }
     ],
     "model_code": "9950x3d2",
@@ -6885,51 +6865,6 @@
       "rule": "same_part",
       "reason": "exact_processor_and_packaging"
     }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:131649",
-        "vendor": "ivory",
-        "vendor_sku": "90YV0MP2-M0NA00",
-        "title": "כרטיס מסך ASUS Dual GeForce RTX 5060 Ti 8GB GDDR7 OC Edition",
-        "price": 2490
-      },
-      {
-        "listing_key": "tms:90YV0MP2-M0NA00",
-        "vendor": "tms",
-        "vendor_sku": "90YV0MP2-M0NA00",
-        "title": "כרטיס מסך ASUS Dual RTX 5060 Ti OC 8GB GDDR7",
-        "price": 2826
-      }
-    ],
-    "model_code": "5060-dual-gddr7-oc-rtx-ti",
-    "manufacturer_pn": [
-      "90YV0MP2M0NA00"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "gpu",
-    "product_id": "model:gpu:5060-dual-gddr7-oc-rtx-ti-8gb-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "tms:90YV0MP3-M0NA00",
-        "vendor": "tms",
-        "vendor_sku": "90YV0MP3-M0NA00",
-        "title": "Asus Dual RTX 5060 Ti 8GB GDDR7 OC Edition",
-        "price": 2826
-      }
-    ],
-    "model_code": "5060-dual-gddr7-oc-rtx-ti",
-    "manufacturer_pn": [
-      "90YV0MP3M0NA00"
-    ]
   },
   {
     "kind": "identity_merge",
@@ -6953,6 +6888,61 @@
       }
     ],
     "model_code": "7600-8g-f-rx-v2"
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:205726",
+        "vendor": "1pc",
+        "vendor_sku": "5600J4040C16GX2-TZ5S",
+        "title": "זיכרון G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 כסוף",
+        "price": 2255
+      },
+      {
+        "listing_key": "tms:5600J4040C16GX2-TZ5S",
+        "vendor": "tms",
+        "vendor_sku": "5600J4040C16GX2-TZ5S",
+        "title": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
+        "price": 2198
+      }
+    ],
+    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
+    "manufacturer_pn": [
+      "5600J4040C16GX2TZ5S"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "memory",
+    "product_id": "model:memory:0-2x16gb-3-5600-cl40-trident-xmp-z5-32gb-x2-5600mhz-cl40-rgb-blacksilver-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "tms:5600J4040C16GX2-TZ5RS",
+        "vendor": "tms",
+        "vendor_sku": "5600J4040C16GX2-TZ5RS",
+        "title": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 5600 CL40 Silver XMP 3.0",
+        "price": 1774
+      }
+    ],
+    "model_code": "0-2x16gb-3-5600-cl40-trident-xmp-z5",
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8968,7 +8958,7 @@
         "vendor": "ivory",
         "vendor_sku": "MZ-VAP1T0BW",
         "title": "כונן Samsung 9100 PRO NVMe M.2 SSD 1TB",
-        "price": 1065
+        "price": 990
       },
       {
         "listing_key": "tms:MZ-VAP1T0BW",
@@ -9286,7 +9276,7 @@
         "vendor": "tms",
         "vendor_sku": "ST20000VE002",
         "title": "Seagate 20TB 256MB 7200 SATA3 3.5\" HDD Skyhawk AI HDD",
-        "price": 3508
+        "price": 3813
       }
     ],
     "model_code": "ai-skyhawk",
@@ -9397,6 +9387,44 @@
     }
   },
   {
+    "kind": "variant_conflict",
+    "category": "storage",
+    "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:129492",
+        "vendor": "ivory",
+        "vendor_sku": "WDS200T4G0E",
+        "title": "כונן WD Green SN3000 NVMe SSD 2TB",
+        "price": 1045
+      }
+    ],
+    "model_code": "green-sn3000-wd",
+    "manufacturer_pn": [
+      "WDS200T4G0E"
+    ]
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "storage",
+    "product_id": "model:storage:green-sn3000-wd-2000gb-nvme-m22280",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:181746",
+        "vendor": "ivory",
+        "vendor_sku": "WDS200T4G0EP",
+        "title": "מציאון - כונן WD Green SN3000 NVMe SSD 2TB - מוחדש",
+        "price": 834
+      }
+    ],
+    "model_code": "green-sn3000-wd",
+    "manufacturer_pn": [
+      "WDS200T4G0EP"
+    ]
+  },
+  {
     "kind": "identity_merge",
     "category": "storage",
     "product_id": "model:storage:s3-vi550-1000gb-sata-25",
@@ -9414,7 +9442,7 @@
         "vendor": "tms",
         "vendor_sku": "49353",
         "title": "Verbatim Vi550 S3 1TB 2.5\" SSD",
-        "price": 426
+        "price": 484
       }
     ],
     "model_code": "s3-vi550"
@@ -9508,7 +9536,7 @@
         "vendor": "ivory",
         "vendor_sku": "100-000000910",
         "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
+        "price": 1240
       }
     ],
     "model_code": "7800x3d",
@@ -9959,7 +9987,7 @@
   {
     "kind": "split_candidate",
     "category": "storage",
-    "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280",
+    "product_id": "model:storage:green-sn3000-wd-2000gb-nvme-m22280",
     "vendor": "",
     "offers": [
       {
@@ -9990,7 +10018,7 @@
         "vendor": "ivory",
         "vendor_sku": "100-000001084",
         "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
-        "price": 1840
+        "price": 1659
       },
       {
         "listing_key": "tms:100-000001084",
@@ -10645,7 +10673,7 @@
         "vendor": "ivory",
         "vendor_sku": "I7-14700",
         "title": "מעבד Intel Core i7-14700 up to 5.40GHz 33MB Cache Raptor Lake Tray",
-        "price": 1445
+        "price": 1379
       },
       {
         "listing_key": "ivory:85539",
@@ -10893,7 +10921,7 @@
         "vendor": "ivory",
         "vendor_sku": "100-000000910",
         "title": "מעבד AMD Ryzen 7 7800X3D | טכנולוגיית 3D V-Cache | בעל 8 ליבות | אריזת Tray",
-        "price": 1290
+        "price": 1240
       },
       {
         "listing_key": "ivory:69566",
@@ -10962,7 +10990,7 @@
         "vendor": "ivory",
         "vendor_sku": "100-000001084",
         "title": "מעבד גיימינג AMD Ryzen 7 9800X3D | גרסת Tray | תושבת AM5",
-        "price": 1840
+        "price": 1659
       }
     ],
     "model_code": "9800x3d",
@@ -11017,7 +11045,7 @@
         "vendor": "ivory",
         "vendor_sku": "100-000001978",
         "title": "מעבד למחשב AMD Ryzen 9 9950X3D2 Dual Edition | גרסת Tray | טכנולוגיית 3D V-Cache כפולה לגיימינג",
-        "price": 3890
+        "price": 3790
       },
       {
         "listing_key": "ivory:161530",
@@ -11825,13 +11853,6 @@
         "vendor_sku": "GP-GIGABYTEGME360",
         "title": "קירור נוזלי למעבד Gigabyte GAMING 360 בצבע שחור",
         "price": 439
-      },
-      {
-        "listing_key": "tms:GP-GIGABYTEGME360",
-        "vendor": "tms",
-        "vendor_sku": "GP-GIGABYTEGME360",
-        "title": "קירור נוזלי למעבד Gigabyte GAMING 360",
-        "price": 435
       }
     ],
     "model_code": "360-gaming",
@@ -12953,6 +12974,134 @@
   {
     "kind": "variant_conflict",
     "category": "case_fan",
+    "product_id": "model:case_fan:fan-h12-120mm-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207628",
+        "vendor": "1pc",
+        "vendor_sku": "PGW-AC-HVN-016",
+        "title": "מאוורר HAVN H12 120mm בצבע שחור",
+        "price": 77
+      },
+      {
+        "listing_key": "tms:PGW-AC-HVN-016",
+        "vendor": "tms",
+        "vendor_sku": "PGW-AC-HVN-016",
+        "title": "HAVN H12 Black 120mm Fan",
+        "price": 66
+      }
+    ],
+    "model_code": "fan-h12",
+    "manufacturer_pn": [
+      "PGWACHVN016"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fans-h12-triple-x3-120mm-3-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207630",
+        "vendor": "1pc",
+        "vendor_sku": "PGW-AC-HVN-023",
+        "title": "מאווררי HAVN H12 Triple Pack 120mm בצבע שחור",
+        "price": 171
+      },
+      {
+        "listing_key": "tms:PGW-AC-HVN-023",
+        "vendor": "tms",
+        "vendor_sku": "PGW-AC-HVN-023",
+        "title": "HAVN H12 Black Triple Pack 120mm x3 Fans",
+        "price": 168
+      }
+    ],
+    "model_code": "fans-h12-triple-x3",
+    "manufacturer_pn": [
+      "PGWACHVN023"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fans-h12-triple-x3-120mm-3-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207629",
+        "vendor": "1pc",
+        "vendor_sku": "PGW-AC-HVN-022",
+        "title": "מאווררי HAVN H12 Triple Pack 120mm בצבע לבן",
+        "price": 171
+      },
+      {
+        "listing_key": "tms:PGW-AC-HVN-022",
+        "vendor": "tms",
+        "vendor_sku": "PGW-AC-HVN-022",
+        "title": "HAVN H12 White Triple Pack 120mm x3 Fans",
+        "price": 168
+      }
+    ],
+    "model_code": "fans-h12-triple-x3",
+    "manufacturer_pn": [
+      "PGWACHVN022"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
+    "product_id": "model:case_fan:fan-h12-120mm-white",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207627",
+        "vendor": "1pc",
+        "vendor_sku": "PGW-AC-HVN-015",
+        "title": "מאוורר HAVN H12 120mm בצבע לבן",
+        "price": 77
+      },
+      {
+        "listing_key": "tms:PGW-AC-HVN-015",
+        "vendor": "tms",
+        "vendor_sku": "PGW-AC-HVN-015",
+        "title": "HAVN H12 White 120mm Fan",
+        "price": 66
+      }
+    ],
+    "model_code": "fan-h12",
+    "manufacturer_pn": [
+      "PGWACHVN015"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "case_fan",
     "product_id": "model:case_fan:fan-h14-140mm-black",
     "vendor": "",
     "offers": [
@@ -13173,125 +13322,6 @@
     "model_code": "argb-rs120",
     "manufacturer_pn": [
       "CO9050185WW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fans-h12-triple-x3-120mm-3-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207630",
-        "vendor": "1pc",
-        "vendor_sku": "PGW-AC-HVN-023",
-        "title": "מאווררי HAVN H12 Triple Pack 120mm בצבע שחור",
-        "price": 171
-      },
-      {
-        "listing_key": "tms:PGW-AC-HVN-023",
-        "vendor": "tms",
-        "vendor_sku": "PGW-AC-HVN-023",
-        "title": "HAVN H12 Black Triple Pack 120mm x3 Fans",
-        "price": 168
-      }
-    ],
-    "model_code": "fans-h12-triple-x3",
-    "manufacturer_pn": [
-      "PGWACHVN023"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:h12-120mm-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207628",
-        "vendor": "1pc",
-        "vendor_sku": "PGW-AC-HVN-016",
-        "title": "מאוורר HAVN H12 120mm בצבע שחור",
-        "price": 77
-      },
-      {
-        "listing_key": "tms:PGW-AC-HVN-016",
-        "vendor": "tms",
-        "vendor_sku": "PGW-AC-HVN-016",
-        "title": "HAVN H12 Black 120mm Fan",
-        "price": 66
-      }
-    ],
-    "model_code": "fan-h12",
-    "manufacturer_pn": [
-      "PGWACHVN016"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:h12-120mm-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207627",
-        "vendor": "1pc",
-        "vendor_sku": "PGW-AC-HVN-015",
-        "title": "מאוורר HAVN H12 120mm בצבע לבן",
-        "price": 77
-      }
-    ],
-    "model_code": "h12",
-    "manufacturer_pn": [],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fans-h12-triple-x3-120mm-3-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:207629",
-        "vendor": "1pc",
-        "vendor_sku": "PGW-AC-HVN-022",
-        "title": "מאווררי HAVN H12 Triple Pack 120mm בצבע לבן",
-        "price": 171
-      },
-      {
-        "listing_key": "tms:PGW-AC-HVN-022",
-        "vendor": "tms",
-        "vendor_sku": "PGW-AC-HVN-022",
-        "title": "HAVN H12 White Triple Pack 120mm x3 Fans",
-        "price": 168
-      }
-    ],
-    "model_code": "fans-h12-triple-x3",
-    "manufacturer_pn": [
-      "PGWACHVN022"
     ],
     "auto_resolved": true,
     "resolution": {
