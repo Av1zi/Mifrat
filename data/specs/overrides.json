@@ -1077,6 +1077,144 @@
     ],
     "model:case:aura-elite-gc107-black": [
       "1pc:214643"
+    ],
+    "model:case:v100r-vector-black": [
+      "1pc:214747",
+      "tms:V100RMIX"
+    ],
+    "case:lian-li:a4-h2o-pcie4": [
+      "1pc:112349",
+      "tms:PC-A4H2OA4"
+    ],
+    "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": [
+      "1pc:112355",
+      "tms:PC-A4H2OX4"
+    ],
+    "model:case:205m-lancool-mesh-oe744ms-snow-white": [
+      "1pc:173309",
+      "tms:OE744MS"
+    ],
+    "model:gpu:5070-rtx-12gb": [
+      "1pc:192587"
+    ],
+    "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb": [
+      "1pc:216918"
+    ],
+    "model:gpu:arc-b50-pro-16gb": [
+      "ivory:169813"
+    ],
+    "model:gpu:5070-geforce-iii-python-rtx-12gb": [
+      "ivory:140378"
+    ],
+    "model:gpu:5060-geforce-iii-python-rtx-ti-16gb": [
+      "ivory:140375"
+    ],
+    "model:gpu:9070-amd-nitro-oc-radeon-rx-16gb": [
+      "ivory:124410"
+    ],
+    "model:case:e600-kgnn-s02": [
+      "1pc:222860"
+    ],
+    "model:case:e600-s02-wgnn": [
+      "1pc:222861"
+    ],
+    "model:case:masterbox-mb511-black": [
+      "1pc:85166",
+      "tms:MCB-B511D-KGNN-RGA"
+    ],
+    "model:case:k501l-k501l-kgnn-masterbox-mcb-rgb-sr1-black": [
+      "1pc:94176",
+      "tms:MCB-K501L-KGNN-SR1"
+    ],
+    "model:case:05-5-argb-kgnn-l5s3-lite-masterbox-mcw-black": [
+      "1pc:97480",
+      "tms:MCW-L5S3-KGNN-05"
+    ],
+    "model:case:ac700g-aorus-c700-gb-black": [
+      "1pc:223864"
+    ],
+    "model:case:atlas-m3m-black": [
+      "1pc:212388"
+    ],
+    "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black": [
+      "1pc:111546",
+      "tms:FD-C-TOR1N-01"
+    ],
+    "model:case:alta-f2-black": [
+      "tms:SST-ALF2B-G"
+    ],
+    "model:motherboard:b650m-challenger-k-wifi-microatx": [
+      "1pc:212381",
+      "tms:MS-CHA-B650MKWIFI"
+    ],
+    "model:motherboard:b850m-challenger-k-microatx": [
+      "1pc:207693",
+      "tms:MS-CHA-B850M-K"
+    ],
+    "model:motherboard:b850m-ii-pro-terminator-wifi7-microatx": [
+      "1pc:214165",
+      "tms:MS-TER-B850M-PROIIWIFI"
+    ],
+    "model:motherboard:b850m-pro-terminator-wifi-microatx": [
+      "1pc:214166",
+      "tms:MS-TER-B850M-PRO-WIFI"
+    ],
+    "model:motherboard:b860m-terminator-wifi-microatx": [
+      "tms:MS-TER-B860MWIFI"
+    ],
+    "model:motherboard:b850m-esport-ice-wifi-microatx": [
+      "1pc:207689",
+      "tms:MS-ESP-B850MWIFIICE"
+    ],
+    "model:motherboard:b850itx-esport-ice-wifi-miniitx": [
+      "1pc:207690",
+      "tms:MS-ESP-B850ITXWIFIICE"
+    ],
+    "model:motherboard:b860m-esport-sniper-wifi-microatx": [
+      "1pc:207675",
+      "tms:MS-ESP-B860MSNIPERWIFI"
+    ],
+    "model:motherboard:am5-b850m-icraft-wifi-microatx": [
+      "1pc:218526",
+      "tms:MS-ICRAFT-B850MWIFI"
+    ],
+    "model:motherboard:icraft-vertex-z890-atx": [
+      "1pc:214152",
+      "tms:MS-ICRAFTZ890VERTEX"
+    ],
+    "model:motherboard:b760m-d4-terminator-v2-microatx": [
+      "1pc:218772",
+      "tms:MS-TER-B760MD4V2"
+    ],
+    "model:motherboard:challenger-h610m-r-v2-microatx": [
+      "tms:MS-CHA-H610M-R-V2"
+    ],
+    "model:motherboard:b450m-challenger-microatx": [
+      "tms:MS-CHA-B450M"
+    ],
+    "model:motherboard:b650m-ice-terminator-wifi-microatx": [
+      "1pc:207694",
+      "tms:MS-TER-B650MWIFIICE"
+    ],
+    "model:motherboard:b650m-esport-ice-wifi6-microatx": [
+      "1pc:216586",
+      "tms:MS-ESP-B650MWIFI6ICE"
+    ],
+    "model:motherboard:b860m-challenger-k-microatx": [
+      "1pc:212370",
+      "tms:MS-CHA-B860M-K"
+    ],
+    "model:motherboard:challenger-d-h610m-microatx": [
+      "1pc:167549",
+      "tms:MS-CHA-H610M-D"
+    ],
+    "model:motherboard:b850bkb-terminator-wifi-miniitx": [
+      "1pc:212376",
+      "tms:MS-TER-B850BKBWIFI"
+    ],
+    "model:motherboard:b650m-terminator-wifi6-microatx": [
+      "1pc:207696",
+      "tms:MS-TER-B650MWIFI6"
     ]
   },
   "products": {
@@ -1084,7 +1222,8 @@
       "model": "Liquid Freezer III 240 A-RGB"
     },
     "case:lian-li:a4-h2o-pcie4": {
-      "model": "A4-H2O"
+      "model": "A4-H2O",
+      "max_gpu_length_mm": 322
     },
     "model:case:0-10232-2-761345-black": {
       "model": "VX310"
@@ -2796,6 +2935,117 @@
     },
     "model:case:aura-elite-gc107-black": {
       "max_gpu_length_mm": 400
+    },
+    "model:case:v100r-vector-black": {
+      "max_gpu_length_mm": 415
+    },
+    "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": {
+      "max_gpu_length_mm": 322
+    },
+    "model:case:205m-lancool-mesh-oe744ms-snow-white": {
+      "max_gpu_length_mm": 350
+    },
+    "model:gpu:5070-rtx-12gb": {
+      "length_mm": 338
+    },
+    "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb": {
+      "length_mm": 197
+    },
+    "model:gpu:arc-b50-pro-16gb": {
+      "length_mm": 168
+    },
+    "model:gpu:5070-geforce-iii-python-rtx-12gb": {
+      "length_mm": 292
+    },
+    "model:gpu:5060-geforce-iii-python-rtx-ti-16gb": {
+      "length_mm": 292
+    },
+    "model:gpu:9070-amd-nitro-oc-radeon-rx-16gb": {
+      "length_mm": 331
+    },
+    "model:case:e600-kgnn-s02": {
+      "max_gpu_length_mm": 425
+    },
+    "model:case:e600-s02-wgnn": {
+      "max_gpu_length_mm": 425
+    },
+    "model:case:masterbox-mb511-black": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:k501l-k501l-kgnn-masterbox-mcb-rgb-sr1-black": {
+      "max_gpu_length_mm": 410
+    },
+    "model:case:05-5-argb-kgnn-l5s3-lite-masterbox-mcw-black": {
+      "max_gpu_length_mm": 400
+    },
+    "model:case:ac700g-aorus-c700-gb-black": {
+      "max_gpu_length_mm": 490
+    },
+    "model:case:atlas-m3m-black": {
+      "max_gpu_length_mm": 400
+    },
+    "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black": {
+      "max_gpu_length_mm": 335
+    },
+    "model:case:alta-f2-black": {
+      "max_gpu_length_mm": 604
+    },
+    "model:motherboard:b650m-challenger-k-wifi-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b850m-challenger-k-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b850m-ii-pro-terminator-wifi7-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b850m-pro-terminator-wifi-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b860m-terminator-wifi-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b850m-esport-ice-wifi-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b850itx-esport-ice-wifi-miniitx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b860m-esport-sniper-wifi-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:am5-b850m-icraft-wifi-microatx": {
+      "memory_max_gb": 256
+    },
+    "model:motherboard:icraft-vertex-z890-atx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b760m-d4-terminator-v2-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:challenger-h610m-r-v2-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:b450m-challenger-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:b650m-ice-terminator-wifi-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b650m-esport-ice-wifi6-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b860m-challenger-k-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:challenger-d-h610m-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:b850bkb-terminator-wifi-miniitx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b650m-terminator-wifi6-microatx": {
+      "memory_max_gb": 192
     }
   },
   "field_evidence": {
@@ -5789,6 +6039,386 @@
         "variant": "GAMDIAS Aura GC107 Elite Black",
         "label": "Maximum GPU length 400 mm",
         "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:v100r-vector-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/vector-v100-mini/",
+        "variant": "Lian Li Vector V100R Black (V100RMIX)",
+        "label": "Maximum GPU length 415 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "case:lian-li:a4-h2o-pcie4": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "Lian Li A4-H2O PCIe 4.0",
+        "label": "Maximum GPU length 322 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": {
+      "max_gpu_length_mm": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "Lian Li A4 H2O X4 Black",
+        "label": "Maximum GPU length 322 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:205m-lancool-mesh-oe744ms-snow-white": {
+      "max_gpu_length_mm": {
+        "source": "https://overclockers.co.uk/lian-li-lancool-205m-mesh-micro-atx-pc-case-white-ca-7b3-ll.html",
+        "variant": "Lian Li Lancool 205M MESH Snow",
+        "label": "Maximum GPU length 350 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:gpu:5070-rtx-12gb": {
+      "length_mm": {
+        "source": "https://www.msi.com/Graphics-Card/GeForce-RTX-5070-12G-GAMING-TRIO-OC/Specification",
+        "variant": "MSI GeForce RTX 5070 12GB TRIO OC",
+        "label": "Card length 338 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb": {
+      "length_mm": {
+        "source": "https://storage-asset.msi.com/datasheet/vga/in/GeForce-RTX-5060-8G-VENTUS-2X-OC-V1.pdf",
+        "variant": "MSI Ventus 2X GeForce RTX 5060 8GB",
+        "label": "Card length 197 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:gpu:arc-b50-pro-16gb": {
+      "length_mm": {
+        "source": "https://www.storagereview.com/review/intel-arc-pro-b50-gpu-review",
+        "variant": "Intel Arc PRO B50 16GB",
+        "label": "6.6 in long",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:gpu:5070-geforce-iii-python-rtx-12gb": {
+      "length_mm": {
+        "source": "https://www.caseking.de/en/gainward-geforce-rtx-5070-python-iii-12288-mb-gddr7/GCGW-143.html",
+        "variant": "Gainward GeForce RTX 5070 12GB",
+        "label": "Card length 291.9 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:gpu:5060-geforce-iii-python-rtx-ti-16gb": {
+      "length_mm": {
+        "source": "https://shop.post.ch/en/electronics/pc-components/graphics-cards/gainward-graphics-card-geforce-rtx-5060-ti-python-iii-16-gb/p/886422",
+        "variant": "Gainward GeForce RTX 5060 Ti 16GB",
+        "label": "Card length 291.9 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:gpu:9070-amd-nitro-oc-radeon-rx-16gb": {
+      "length_mm": {
+        "source": "https://www.scan.co.uk/products/sapphire-radeon-rx-9070-nitroplus-16gb-gddr6-graphics-card-rdna4-3584-streams-2700mhz-boost",
+        "variant": "Sapphire Nitro+ Radeon RX 9070 16GB",
+        "label": "Card length 330.8 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:e600-kgnn-s02": {
+      "max_gpu_length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-600-with-argb-fan/",
+        "variant": "Cooler Master E600-Kgnn-S02",
+        "label": "Maximum GPU length 425 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:e600-s02-wgnn": {
+      "max_gpu_length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-600-with-argb-fan/",
+        "variant": "Cooler Master E600-Wgnn-S02",
+        "label": "Maximum GPU length 425 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:masterbox-mb511-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-mb511-argb/",
+        "variant": "CoolerMaster MasterBox MB511 ARGB",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:k501l-k501l-kgnn-masterbox-mcb-rgb-sr1-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-k501l/",
+        "variant": "Cooler Master Masterbox K501L RGB Black",
+        "label": "Maximum GPU length 410 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:05-5-argb-kgnn-l5s3-lite-masterbox-mcw-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/masterbox-lite-5-argb/",
+        "variant": "CoolerMaster MasterBox Lite 5 ARGB",
+        "label": "Maximum GPU length 400 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:ac700g-aorus-c700-gb-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.gigabyte.com/PC-Case/GB-AC700G/sp",
+        "variant": "Gigabyte Aorus C700 GB-AC700G Black",
+        "label": "Maximum GPU length 490 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:atlas-m3m-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.pccasegear.com/products/71523/gamdias-atlas-m3m-micro-atx-pc-case-tempered-glass-case",
+        "variant": "GAMDIAS Atlas M3M Black",
+        "label": "Maximum GPU length 400 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:01-c-dark-fd-nano-tg-tint-tor1n-torrent-black": {
+      "max_gpu_length_mm": {
+        "source": "https://overclockers.co.uk/fractal-design-torrent-nano-rgb-black-tg-light-tint-m-itx-case-ca-0a1-fd.html",
+        "variant": "Fractal Design Torrent Nano Dark",
+        "label": "Maximum GPU length 335 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:alta-f2-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.avadirect.com/ALTA-F2-Tempered-Glass-No-PSU-E-ATX-Black-Full-Tower-Case/Product/16076120",
+        "variant": "SilverStone Alta F2 Black",
+        "label": "604 mm horizontal without front drive cages",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650m-challenger-k-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-challenger-b650m-k-wifi",
+        "variant": "Maxsun Challenger B650M-K WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-challenger-k-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-b850m-k",
+        "variant": "Maxsun Challenger B850M-K",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-ii-pro-terminator-wifi7-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-terminator-b850m-pro-ii-wifi7",
+        "variant": "Maxsun Terminator B850M PRO II WIFI7",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-pro-terminator-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/terminator-b850m-pro-wifi",
+        "variant": "Maxsun Terminator B850M PRO WIFI6E",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860m-terminator-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/terminator-b860m-wifi",
+        "variant": "Maxsun Terminator B860M WiFi",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-esport-ice-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/esport-b850m-wifi-ice",
+        "variant": "Maxsun Esport B850M ICE WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850itx-esport-ice-wifi-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/esport-b850itx-wifi-ice",
+        "variant": "Maxsun Esport B850ITX ICE WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860m-esport-sniper-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/esport-b860m-sniper-wifi",
+        "variant": "Maxsun Esport B860M Sniper WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:am5-b850m-icraft-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-icraft-b850m-wifi",
+        "variant": "Maxsun Icraft B850M WIFI6E",
+        "label": "Maximum memory 256 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:icraft-vertex-z890-atx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/icraft-z890-vertex",
+        "variant": "Maxsun Z890 Icraft Vertex WIFI7",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-d4-terminator-v2-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/terminator-b760m-d4",
+        "variant": "Maxsun Terminator B760M D4 V2",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-h610m-r-v2-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-h610m-r",
+        "variant": "Maxsun Challenger H610M-R V2 DDR4",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b450m-challenger-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-b450m",
+        "variant": "Maxsun Challenger B450M",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650m-ice-terminator-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/terminator-b650m-wifi-ice",
+        "variant": "Maxsun Terminator B650M ICE WIFI6",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650m-esport-ice-wifi6-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/esport-b650m-wifi-ice",
+        "variant": "Maxsun Esport B650M ICE WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b860m-challenger-k-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-b860m-k",
+        "variant": "Maxsun Challenger B860M-K",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-d-h610m-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-h610m-d",
+        "variant": "Maxsun Challenger H610M-D DDR4",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850bkb-terminator-wifi-miniitx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-terminator-b850bkb-wifi",
+        "variant": "Maxsun Terminator B850BKB WIFI6E",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b650m-terminator-wifi6-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/terminator-b650m-wifi6",
+        "variant": "Maxsun Terminator B650M WIFI6",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }
