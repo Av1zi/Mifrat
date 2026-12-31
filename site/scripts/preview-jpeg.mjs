@@ -169,15 +169,16 @@ function encodeBlock(plane, { scale, dc, ac }, out) {
 }
 
 /**
- * RGB pixels -> a piece: columns, rows (16-bit), the byte length of every block
- * (16-bit each), then the blocks themselves.
+ * RGB pixels -> a piece: columns, rows, where every block starts and where the
+ * last one ends (32-bit little-endian each), then the blocks themselves. The
+ * Worker reads those numbers in place, without a loop over thousands of blocks.
  */
 export function encodePiece(rgb, width, height) {
   if (width % CELL || height % CELL) throw new Error(`piece ${width}x${height} is not on the ${CELL}px grid`);
   const cols = width / CELL;
   const rows = height / CELL;
   const [luma, chroma] = tables();
-  const lengths = new Uint16Array(cols * rows);
+  const starts = new Uint32Array(cols * rows + 1);
   // Far more than 8x8 pixels can need: 64 coefficients of at most 26 bits, doubled for stuffing.
   const out = new BitWriter(cols * rows * 3 * 64 * 7);
   const y = new Float64Array(64);
@@ -211,14 +212,15 @@ export function encodePiece(rgb, width, height) {
       out.endBlock();
       if (isFlat) flat.set(color, out.bytes.slice(start, out.at));
     }
-    lengths[cell] = out.at - start;
+    starts[cell + 1] = out.at;
   }
-  const piece = new Uint8Array(4 + lengths.length * 2 + out.at);
+  const head = 8 + starts.length * 4;
+  const piece = new Uint8Array(head + out.at);
   const view = new DataView(piece.buffer);
-  view.setUint16(0, cols);
-  view.setUint16(2, rows);
-  lengths.forEach((length, i) => view.setUint16(4 + i * 2, length));
-  piece.set(out.bytes.subarray(0, out.at), 4 + lengths.length * 2);
+  view.setUint32(0, cols, true);
+  view.setUint32(4, rows, true);
+  starts.forEach((start, i) => view.setUint32(8 + i * 4, head + start, true));
+  piece.set(out.bytes.subarray(0, out.at), head);
   return piece;
 }
 
@@ -244,19 +246,12 @@ function headerBytes(width, height) {
   ]);
 }
 
-/** Reads a piece and finds where each of its blocks starts. */
+/** Reads a piece. It must start at a multiple of 4 bytes, as packPieces() arranges. */
 export function openPiece(bytes) {
-  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const cols = view.getUint16(0);
-  const rows = view.getUint16(2);
-  const starts = new Uint32Array(cols * rows + 1);
-  let at = 4 + cols * rows * 2;
-  for (let i = 0; i < cols * rows; i++) {
-    starts[i] = at;
-    at += view.getUint16(4 + i * 2);
-  }
-  starts[cols * rows] = at;
-  if (at !== bytes.byteLength) throw new Error("damaged preview piece");
+  const [cols, rows] = new Uint32Array(bytes.buffer, bytes.byteOffset, 2);
+  if (8 + (cols * rows + 1) * 4 > bytes.byteLength) throw new Error("damaged preview piece");
+  const starts = new Uint32Array(bytes.buffer, bytes.byteOffset + 8, cols * rows + 1);
+  if (starts[cols * rows] !== bytes.byteLength) throw new Error("damaged preview piece");
   return { cols, rows, starts, bytes };
 }
 
@@ -301,29 +296,31 @@ export function composeJpeg(width, height, placed) {
 
 // ---- several pieces in one file -------------------------------------------------
 
-/** { name: piece bytes } -> one file: JSON length (32-bit), JSON of [name, length], the pieces. */
+const aligned = (n) => Math.ceil(n / 4) * 4;
+
+/** { name: piece bytes } -> one file: JSON length (32-bit), JSON of [name, length], the pieces, each on a 4-byte boundary. */
 export function packPieces(pieces) {
   const entries = Object.entries(pieces);
   const index = new TextEncoder().encode(JSON.stringify(entries.map(([name, bytes]) => [name, bytes.length])));
-  const pack = new Uint8Array(4 + index.length + entries.reduce((sum, [, bytes]) => sum + bytes.length, 0));
-  new DataView(pack.buffer).setUint32(0, index.length);
+  let at = aligned(4 + index.length);
+  const pack = new Uint8Array(at + entries.reduce((sum, [, bytes]) => sum + aligned(bytes.length), 0));
+  new DataView(pack.buffer).setUint32(0, index.length, true);
   pack.set(index, 4);
-  let at = 4 + index.length;
   for (const [, bytes] of entries) {
     pack.set(bytes, at);
-    at += bytes.length;
+    at += aligned(bytes.length);
   }
   return pack;
 }
 
 /** Opens only the pieces asked for. */
 export function openPack(pack) {
-  const length = new DataView(pack.buffer, pack.byteOffset, pack.byteLength).getUint32(0);
+  const length = new DataView(pack.buffer, pack.byteOffset, pack.byteLength).getUint32(0, true);
   const where = new Map();
-  let at = 4 + length;
+  let at = aligned(4 + length);
   for (const [name, size] of JSON.parse(new TextDecoder().decode(pack.subarray(4, 4 + length)))) {
     where.set(name, [at, at + size]);
-    at += size;
+    at += aligned(size);
   }
   return (name) => {
     const range = where.get(name);

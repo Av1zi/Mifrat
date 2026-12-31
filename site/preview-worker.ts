@@ -19,7 +19,6 @@ interface Assets {
   fetch(request: Request): Promise<Response>;
 }
 
-/** public/previews/products.json */
 type ProductRow = [name: string, price: number | null, eilat: number | null, file: string];
 
 export interface PreviewPart {
@@ -42,17 +41,17 @@ async function asset(assets: Assets, origin: string, path: string): Promise<Resp
 
 // The files belong to this deploy and a new deploy starts new Workers, so what
 // one request has read stays right for the next.
-let products: Promise<Record<string, ProductRow>> | null = null;
+const tables = new Map<string, Promise<string>>();
 let ui: Promise<(name: string) => Piece> | null = null;
 
-function loadProducts(assets: Assets, origin: string): Promise<Record<string, ProductRow>> {
-  products ??= asset(assets, origin, `${L.PREVIEW_DIR}/products.json`)
-    .then((res) => res.json() as Promise<Record<string, ProductRow>>)
-    .catch((err) => {
-      products = null;
-      throw err;
-    });
-  return products;
+function loadTable(assets: Assets, origin: string, name: "products" | "retired"): Promise<string> {
+  let table = tables.get(name);
+  if (!table) {
+    table = asset(assets, origin, `${L.PREVIEW_DIR}/${name}.txt`).then((res) => res.text());
+    tables.set(name, table);
+    table.catch(() => tables.delete(name));
+  }
+  return table;
 }
 
 async function loadPack(assets: Assets, origin: string, file: string): Promise<(name: string) => Piece> {
@@ -70,24 +69,22 @@ function loadUi(assets: Assets, origin: string): Promise<(name: string) => Piece
 
 /** The build's parts in display order, equal ones counted together. */
 export async function findParts(build: BuildMap, assets: Assets, origin: string): Promise<PreviewPart[]> {
-  const catalog = await loadProducts(assets, origin);
-  const has = (id: string): boolean => Object.hasOwn(catalog, id);
-  let aliases: Record<string, string> = {};
-  if (Object.values(build).flat().some((id) => !has(id))) {
-    // Retired ids point at the product that holds their listings now (src/api.ts).
-    aliases = await asset(assets, origin, "/data/site/aliases.json")
-      .then((res) => res.json() as Promise<Record<string, string>>)
-      .catch(() => ({}));
-  }
-  const current = (id: string): string => {
-    for (let hop = 0; hop < 8 && !has(id) && Object.hasOwn(aliases, id); hop++) id = aliases[id];
-    return id;
+  const catalog = await loadTable(assets, origin, "products");
+  const products = new Map<string, ProductRow | null>();
+  const productOf = (id: string): ProductRow | null => {
+    if (!products.has(id)) products.set(id, L.findRow<ProductRow>(catalog, id));
+    return products.get(id) ?? null;
   };
+  let retired = "";
+  if (Object.values(build).flat().some((id) => !productOf(id))) {
+    retired = await loadTable(assets, origin, "retired").catch(() => "");
+  }
+  const current = (id: string): string => (productOf(id) ? id : L.findRow<string>(retired, id) ?? id);
   const parts: PreviewPart[] = [];
   for (const slot of SLOT_ORDER) {
     const counts = new Map<string, number>();
     for (const id of (build[slot] ?? []).map(current)) counts.set(id, (counts.get(id) ?? 0) + 1);
-    for (const [id, count] of counts) parts.push({ slot, count, product: has(id) ? catalog[id] : null });
+    for (const [id, count] of counts) parts.push({ slot, count, product: productOf(id) });
   }
   return parts;
 }
@@ -211,6 +208,11 @@ function setMeta(html: string, name: string, value: string): string {
   return html.replace(tag, (_all, start: string) => `${start}${esc(value)}"`);
 }
 
+/** Changes with the price, so apps that keep pictures fetch the new one. */
+export function pictureVersion({ price, eilat }: BuildFacts): string {
+  return `${price.amount}-${eilat.amount}`;
+}
+
 /** The app's HTML with this build's preview tags, and the build for the app to open. */
 export function listPage(html: string, origin: string, id: string, build: BuildMap, facts: BuildFacts): string {
   const { count, price, eilat, lines } = facts;
@@ -218,14 +220,12 @@ export function listPage(html: string, origin: string, id: string, build: BuildM
     price.priced === count
       ? `מפרט מחשב: ₪${digits(price.amount)}${eilat.priced === count ? ` · באילת: ₪${digits(eilat.amount)}` : ""}`
       : "מפרט מחשב";
-  // A new price makes a new address, so apps that keep pictures fetch it again.
-  const version = `${price.amount}-${eilat.amount}`;
   const path = encodeURIComponent(id);
   const tags: Record<string, string> = {
     "og:url": `${origin}/list/${path}`,
     "og:title": title,
     "og:description": lines.join("\n") || "קישור למפרט מחשב",
-    "og:image": `${origin}/api/preview/${path}.jpg?v=${version}`,
+    "og:image": `${origin}/api/preview/${path}.jpg?v=${pictureVersion(facts)}`,
   };
   tags["twitter:title"] = tags["og:title"];
   tags["twitter:description"] = tags["og:description"];

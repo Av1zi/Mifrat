@@ -27,7 +27,7 @@ import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
 import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
-import { buildFacts, findParts, listPage, previewImage } from "./preview-worker";
+import { buildFacts, findParts, listPage, pictureVersion, previewImage } from "./preview-worker";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
 import {
   canonicalizeListBuild,
@@ -459,6 +459,15 @@ async function handleListPage(rawId: string, url: URL, env: Env, ctx: WorkerCont
 }
 
 async function handlePreviewImage(file: string, url: URL, env: Env, ctx: WorkerContext): Promise<Response> {
+  const version = url.searchParams.get("v") ?? "";
+  const cache = edgeCache();
+  const cacheKey = new Request(`${url.origin}/api/preview/${file}?v=${encodeURIComponent(version)}`);
+  try {
+    const hit = await cache?.match(cacheKey);
+    if (hit) return hit;
+  } catch {
+    // A cache failure is never fatal: make the picture again.
+  }
   const stored = await storedBuild(file.replace(/\.jpg$/, ""), url, env, ctx);
   try {
     if (stored) {
@@ -466,9 +475,12 @@ async function handlePreviewImage(file: string, url: URL, env: Env, ctx: WorkerC
       const jpeg = await previewImage(parts, env.ASSETS, url.origin);
       if (jpeg) {
         // The address changes with the price (listPage), so a day of caching is safe.
-        return new Response(jpeg as BodyInit, {
+        const res = new Response(jpeg as BodyInit, {
           headers: { ...SECURITY_HEADERS, "content-type": "image/jpeg", "cache-control": "public, max-age=86400" },
         });
+        // Only under its own version: today's picture must not sit under another price's address.
+        if (cache && version === pictureVersion(buildFacts(parts))) ctx.waitUntil(cache.put(cacheKey, res.clone()).catch(() => {}));
+        return res;
       }
     }
   } catch (err) {
