@@ -1215,6 +1215,335 @@
     "model:motherboard:b650m-terminator-wifi6-microatx": [
       "1pc:207696",
       "tms:MS-TER-B650MWIFI6"
+    ],
+    "model:psu:1-1000-3-focus-gx-1000w-full-white": [
+      "1pc:216848",
+      "ivory:147595",
+      "tms:SRP-FGX102-A5A32SFW"
+    ],
+    "model:psu:1-1000-3-focus-gx-v4-1000w-full-black": [
+      "1pc:212419",
+      "ivory:112909",
+      "tms:SRP-FGX102-A5A32SF"
+    ],
+    "model:psu:1-3-750-focus-gx-v4-750w": [
+      "1pc:212417",
+      "tms:SRP-FGX751-A5A32SF"
+    ],
+    "model:psu:1-3-850-focus-gx-v4-850w": [
+      "1pc:212418",
+      "tms:SRP-FGX851-A5A32SF"
+    ],
+    "model:psu:1-1200-3-gx-vertex-1200w": [
+      "tms:12122GXAFS"
+    ],
+    "model:psu:1-1200-3-gx-vertex-1200w-white": [
+      "tms:12122GXAFS-W"
+    ],
+    "model:psu:1-1300-atx3-prime-titanium-tx-1300w": [
+      "tms:SSR-1300TR2"
+    ],
+    "model:psu:1-1600-atx3-prime-titanium-tx-1600w": [
+      "tms:SSR-1600TR2"
+    ],
+    "model:psu:1-3-750-core-gx-gx-v2-750w": [
+      "tms:SRP-CGX751-A5A32SF"
+    ],
+    "model:psu:1-3-850-core-gx-gx-v2-850w-full-black": [
+      "1pc:212415",
+      "ivory:147589",
+      "tms:SRP-CGX851-A5A32SF"
+    ],
+    "model:psu:1-3-850-core-gx-gx-v2-850w-full-white": [
+      "1pc:212416",
+      "ivory:151087",
+      "tms:SRP-CGX851-A5A32SF-W"
+    ],
+    "model:psu:650-focus-sgx-v2-650w": [
+      "1pc:216847",
+      "tms:Y7651GXSFS"
+    ],
+    "model:psu:750-focus-spx-v2-750w": [
+      "1pc:216849",
+      "tms:Y7751PXSFS"
+    ],
+    "model:psu:1000w-black-edge-gold-1000w-black": [
+      "1pc:180252",
+      "tms:EG1000G-B"
+    ],
+    "model:psu:1200w-black-edge-gold-1200w-black": [
+      "1pc:180254",
+      "tms:EG1200G-B"
+    ],
+    "model:psu:1200w-edge-gold-white-1200w-white": [
+      "tms:EG1200G-W"
+    ],
+    "model:psu:750w-black-edge-gold-750w-black": [
+      "1pc:180256",
+      "tms:EG0750G-B"
+    ],
+    "model:psu:850w-black-edge-gold-850w-black": [
+      "1pc:180257",
+      "tms:EG0850G-B"
+    ],
+    "model:psu:edge-v2-1000w-black": [
+      "1pc:223489",
+      "tms:EG1000P-B"
+    ],
+    "model:psu:edge-v2-1000w-white": [
+      "1pc:223490",
+      "tms:EG1000P-W"
+    ],
+    "model:psu:edge-v2-1200w-black": [
+      "1pc:223491",
+      "tms:EG1200P-B"
+    ],
+    "model:psu:edge-v2-1200w-white": [
+      "1pc:223492",
+      "tms:EG1200P-W"
+    ],
+    "model:psu:edge-v2-1350w-black": [
+      "1pc:223493",
+      "tms:EG1350P-B"
+    ],
+    "model:psu:edge-v2-1350w-white": [
+      "1pc:223494",
+      "tms:EG1350P-W"
+    ],
+    "model:psu:1000w-black-gold-hub-rs-1000w-black": [
+      "1pc:214756",
+      "tms:RS1000G-B"
+    ],
+    "model:psu:1000w-gold-hub-rs-white-1000w-white": [
+      "1pc:214755",
+      "tms:RS1000G-W"
+    ],
+    "model:psu:1200w-black-gold-hub-hub-rs-1200w-black": [
+      "1pc:214753",
+      "tms:RS1200G-B"
+    ],
+    "model:psu:1200w-gold-hub-rs-1200w-white": [
+      "1pc:214754",
+      "tms:RS1200G-W"
+    ],
+    "model:psu:850w-black-platinum-sx-850w-black": [
+      "1pc:214757",
+      "tms:SX0850P-B"
+    ],
+    "model:psu:850w-platinum-sx-850w-white": [
+      "1pc:214760",
+      "tms:SX0850P-W"
+    ],
+    "model:psu:sx1000p-1000w-black": [
+      "1pc:214758",
+      "tms:SX1000P-B"
+    ],
+    "model:psu:sx1000p-1000w-white": [
+      "1pc:209568",
+      "tms:SX1000P"
+    ],
+    "model:psu:sx1200p-1200w-black": [
+      "1pc:214759",
+      "tms:SX1200P-B"
+    ],
+    "model:psu:sx1200p-1200w-white": [
+      "1pc:214761",
+      "tms:SX1200P-W"
+    ],
+    "model:psu:1000w-black-platinum-sfx-sp-1000w-black": [
+      "1pc:209577",
+      "tms:SP1000P"
+    ],
+    "model:psu:sfx-sp1000p-1000w-white": [
+      "1pc:214751",
+      "tms:SP1000P-W"
+    ],
+    "model:psu:sfx-sp850p-850w-black": [
+      "1pc:214749",
+      "tms:SP0850P-B"
+    ],
+    "model:psu:sfx-sp850p-850w-white": [
+      "1pc:214750",
+      "tms:SP0850P-W"
+    ],
+    "model:psu:1-atx3-modular-pg5-v2-850w": [
+      "1pc:208502",
+      "tms:GP-UD850GM-PG5V2"
+    ],
+    "model:psu:1-atx3-ice-modular-pg5-ud850gm-v2-850w": [
+      "1pc:210587",
+      "tms:GP-UD850GM-PG5-ICE"
+    ],
+    "model:psu:1-5-pg5-ud1000gm-v2-1000w": [
+      "1pc:207726",
+      "tms:GP-UD1000GM-PG5-V2"
+    ],
+    "model:psu:1-5-ice-pg5-ud1000gm-v2-1000w": [
+      "1pc:207728",
+      "tms:GP-UD1000GM-PG5-V2-ICE"
+    ],
+    "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white": [
+      "1pc:223865"
+    ],
+    "model:psu:1-5-pg5-ud750gm-v2-750w": [
+      "1pc:207724",
+      "tms:GP-UD750GM-PG5-V2"
+    ],
+    "model:psu:1-5-ice-pg5-ud750gm-v2-750w": [
+      "1pc:207725",
+      "tms:GP-UD750GM-PG5-V2-ICE"
+    ],
+    "model:psu:0-5-elite-modular-p1000w-1000w": [
+      "1pc:188441",
+      "tms:GP-AE1000PM-PG5"
+    ],
+    "model:psu:0-5-elite-ice-modular-p1000w-1000w-white": [
+      "1pc:188440",
+      "tms:GP-AE1000PM-PG5-ICE"
+    ],
+    "model:psu:0-atx3-1300w": [
+      "1pc:140889",
+      "tms:GP-UD1300GM-PG5"
+    ],
+    "model:psu:1-850gm-atx3-gaming-pg5-850w": [
+      "1pc:216451",
+      "tms:GP-GME850GMPG5"
+    ],
+    "model:psu:gme850gm-gp-ice-pg5-850w": [
+      "1pc:222872"
+    ],
+    "model:psu:1000w-fully-modular-rm1000e-rme-series-1000w-full-black": [
+      "1pc:222400"
+    ],
+    "model:psu:650w-rm650e-rme-series-650w": [
+      "1pc:222416"
+    ],
+    "model:psu:750w-fully-modular-rm750e-rme-series-750w-full-white": [
+      "1pc:222389"
+    ],
+    "model:psu:850w-fully-modular-rm850e-rme-series-850w-full-white": [
+      "1pc:222390"
+    ],
+    "psu:1pc:1pc-222398": [
+      "1pc:222398"
+    ],
+    "psu:1pc:1pc-222399": [
+      "1pc:222399"
+    ],
+    "model:psu:1-atx3-hcg1000-hcg1000prop-pro-1000w": [
+      "1pc:165978",
+      "tms:HCG1000PROP"
+    ],
+    "model:psu:1-atx3-hcg850-hcg850prop-pro-850w": [
+      "1pc:165980",
+      "tms:HCG850PROP"
+    ],
+    "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full": [
+      "tms:GSK850V2"
+    ],
+    "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full-white": [
+      "1pc:216309",
+      "tms:GSK850V2-W"
+    ],
+    "model:psu:1-atx3-full-gsk-modular-850w-full": [
+      "1pc:171773",
+      "tms:GSK850"
+    ],
+    "model:psu:1-atx3-csk-pro-1000w": [
+      "1pc:171771",
+      "tms:CSK1000PRO"
+    ],
+    "model:psu:1000w-gm-vita-white-1000w-full-white": [
+      "ivory:136248"
+    ],
+    "model:psu:750w-gm-vita-750w-full-black": [
+      "ivory:136263"
+    ],
+    "model:psu:750w-gm-vita-white-750w-full-white": [
+      "ivory:136260"
+    ],
+    "model:psu:850w-gm-vita-850w-full-black": [
+      "ivory:136257"
+    ],
+    "model:psu:850w-gm-vita-white-850w-full-white": [
+      "ivory:136254"
+    ],
+    "model:psu:230v-mwe-v3-750w": [
+      "1pc:167126",
+      "tms:MPE-7501-ACABW-3B"
+    ],
+    "model:psu:1-atx3-leadex-pro-viii-1200w-black": [
+      "1pc:217402",
+      "tms:SF-1200F14SP"
+    ],
+    "model:psu:1-atx3-leadex-pro-viii-1200w-white": [
+      "1pc:217403",
+      "tms:SF-1200F14SP-WH"
+    ],
+    "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35": [
+      "1pc:216237",
+      "tms:ST16000DM001"
+    ],
+    "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": [
+      "1pc:216210",
+      "tms:ST4000DM004"
+    ],
+    "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": [
+      "1pc:216219",
+      "tms:ST8000DM004"
+    ],
+    "model:storage:24-7-ironwolf-nas-12000gb-sata-35": [
+      "1pc:216229",
+      "tms:ST12000NT001"
+    ],
+    "model:psu:1-1000gm-atx3-gaming-pg5-1000w": [
+      "1pc:216449",
+      "tms:GP-GME1000GMPG5"
+    ],
+    "model:psu:gme1000gm-gp-ice-pg5-1000w": [
+      "1pc:222874"
+    ],
+    "model:psu:gme750gm-gp-pg5-750w": [
+      "1pc:222868"
+    ],
+    "model:psu:gme750gm-gp-ice-pg5-750w": [
+      "1pc:222869"
+    ],
+    "model:psu:aorus-elite-modular-p850w-850w": [
+      "1pc:207727",
+      "tms:GP-AE850PM-PG5"
+    ],
+    "model:psu:aorus-elite-ice-modular-p850w-850w-white": [
+      "1pc:207729",
+      "tms:GP-AE850PM-PG5-ICE"
+    ],
+    "model:psu:230v-mwe-v3-650w": [
+      "1pc:167381",
+      "tms:MPE-6501-ACABW-3B"
+    ],
+    "model:psu:1-atx3-hcg1200-hcg1200prop-pro-1200w": [
+      "1pc:165979",
+      "tms:HCG1200PROP"
+    ],
+    "model:storage:blue-wd-2000gb-sata-35": [
+      "1pc:216218",
+      "tms:WD20EZBX"
+    ],
+    "model:storage:blue-wd-8000gb-sata-35": [
+      "1pc:216240",
+      "tms:WD80EAAZ"
+    ],
+    "model:storage:blue-wd-4000gb-sata-35": [
+      "1pc:216243",
+      "tms:WD40EZAX"
+    ],
+    "model:storage:blue-wd-4000gb-sata-35-2": [
+      "1pc:216277",
+      "tms:WD40EZZX"
+    ],
+    "model:storage:blue-wd-6000gb-sata-35": [
+      "1pc:216241",
+      "tms:WD60EZAX"
     ]
   },
   "products": {
@@ -2020,7 +2349,8 @@
     },
     "model:storage:blue-wd-8000gb-sata-35": {
       "model": "WD Blue",
-      "series": "Blue"
+      "series": "Blue",
+      "read_speed_mbs": 215
     },
     "model:case:4000d-frame-mid-tower-white": {
       "model": "FRAME 4000D"
@@ -2417,7 +2747,8 @@
       "memory_max_gb": 64
     },
     "model:psu:1-3-750w-atx-core-gx-white-750w-full-white": {
-      "efficiency": "80+ Gold"
+      "efficiency": "80+ Gold",
+      "length_mm": 140
     },
     "model:cooler_air:218pa-argb-ma612-map-masterair-r1-stealth-t6ps-130mm-120mm": {
       "height_mm": 158
@@ -3046,6 +3377,268 @@
     },
     "model:motherboard:b650m-terminator-wifi6-microatx": {
       "memory_max_gb": 192
+    },
+    "model:psu:1-1000-3-focus-gx-1000w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:1-1000-3-focus-gx-v4-1000w-full-black": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-750-focus-gx-v4-750w": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-850-focus-gx-v4-850w": {
+      "length_mm": 140
+    },
+    "model:psu:1-1200-3-gx-vertex-1200w": {
+      "length_mm": 160
+    },
+    "model:psu:1-1200-3-gx-vertex-1200w-white": {
+      "length_mm": 160
+    },
+    "model:psu:1-1300-atx3-prime-titanium-tx-1300w": {
+      "length_mm": 210
+    },
+    "model:psu:1-1600-atx3-prime-titanium-tx-1600w": {
+      "length_mm": 210
+    },
+    "model:psu:1-3-750-core-gx-gx-v2-750w": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-850-core-gx-gx-v2-850w-full-black": {
+      "length_mm": 140
+    },
+    "model:psu:1-3-850-core-gx-gx-v2-850w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:650-focus-sgx-v2-650w": {
+      "length_mm": 100
+    },
+    "model:psu:750-focus-spx-v2-750w": {
+      "length_mm": 100
+    },
+    "model:psu:1000w-black-edge-gold-1000w-black": {
+      "length_mm": 182
+    },
+    "model:psu:1200w-black-edge-gold-1200w-black": {
+      "length_mm": 182
+    },
+    "model:psu:1200w-edge-gold-white-1200w-white": {
+      "length_mm": 182
+    },
+    "model:psu:750w-black-edge-gold-750w-black": {
+      "length_mm": 182
+    },
+    "model:psu:850w-black-edge-gold-850w-black": {
+      "length_mm": 182
+    },
+    "model:psu:edge-v2-1000w-black": {
+      "length_mm": 182
+    },
+    "model:psu:edge-v2-1000w-white": {
+      "length_mm": 182
+    },
+    "model:psu:edge-v2-1200w-black": {
+      "length_mm": 182
+    },
+    "model:psu:edge-v2-1200w-white": {
+      "length_mm": 182
+    },
+    "model:psu:edge-v2-1350w-black": {
+      "length_mm": 182
+    },
+    "model:psu:edge-v2-1350w-white": {
+      "length_mm": 182
+    },
+    "model:psu:1000w-black-gold-hub-rs-1000w-black": {
+      "length_mm": 150
+    },
+    "model:psu:1000w-gold-hub-rs-white-1000w-white": {
+      "length_mm": 150
+    },
+    "model:psu:1200w-black-gold-hub-hub-rs-1200w-black": {
+      "length_mm": 150
+    },
+    "model:psu:1200w-gold-hub-rs-1200w-white": {
+      "length_mm": 150
+    },
+    "model:psu:850w-black-platinum-sx-850w-black": {
+      "length_mm": 140
+    },
+    "model:psu:850w-platinum-sx-850w-white": {
+      "length_mm": 140
+    },
+    "model:psu:sx1000p-1000w-black": {
+      "length_mm": 140
+    },
+    "model:psu:sx1000p-1000w-white": {
+      "length_mm": 140
+    },
+    "model:psu:sx1200p-1200w-black": {
+      "length_mm": 140
+    },
+    "model:psu:sx1200p-1200w-white": {
+      "length_mm": 140
+    },
+    "model:psu:1000w-black-platinum-sfx-sp-1000w-black": {
+      "length_mm": 100
+    },
+    "model:psu:sfx-sp1000p-1000w-white": {
+      "length_mm": 100
+    },
+    "model:psu:sfx-sp850p-850w-black": {
+      "length_mm": 100
+    },
+    "model:psu:sfx-sp850p-850w-white": {
+      "length_mm": 100
+    },
+    "model:psu:1-atx3-modular-pg5-v2-850w": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-ice-modular-pg5-ud850gm-v2-850w": {
+      "length_mm": 140
+    },
+    "model:psu:1-5-pg5-ud1000gm-v2-1000w": {
+      "length_mm": 140
+    },
+    "model:psu:1-5-ice-pg5-ud1000gm-v2-1000w": {
+      "length_mm": 140
+    },
+    "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white": {
+      "length_mm": 140
+    },
+    "model:psu:1-5-pg5-ud750gm-v2-750w": {
+      "length_mm": 140
+    },
+    "model:psu:1-5-ice-pg5-ud750gm-v2-750w": {
+      "length_mm": 140
+    },
+    "model:psu:0-5-elite-modular-p1000w-1000w": {
+      "length_mm": 140
+    },
+    "model:psu:0-5-elite-ice-modular-p1000w-1000w-white": {
+      "length_mm": 140
+    },
+    "model:psu:0-atx3-1300w": {
+      "length_mm": 160
+    },
+    "model:psu:1-850gm-atx3-gaming-pg5-850w": {
+      "length_mm": 150
+    },
+    "model:psu:gme850gm-gp-ice-pg5-850w": {
+      "length_mm": 150
+    },
+    "model:psu:1000w-fully-modular-rm1000e-rme-series-1000w-full-black": {
+      "length_mm": 140
+    },
+    "model:psu:650w-rm650e-rme-series-650w": {
+      "length_mm": 140
+    },
+    "model:psu:750w-fully-modular-rm750e-rme-series-750w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:850w-fully-modular-rm850e-rme-series-850w-full-white": {
+      "length_mm": 140
+    },
+    "psu:1pc:1pc-222398": {
+      "length_mm": 140
+    },
+    "psu:1pc:1pc-222399": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-hcg1000-hcg1000prop-pro-1000w": {
+      "length_mm": 160,
+      "modular": "full"
+    },
+    "model:psu:1-atx3-hcg850-hcg850prop-pro-850w": {
+      "length_mm": 160,
+      "modular": "full"
+    },
+    "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full": {
+      "length_mm": 140
+    },
+    "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-full-gsk-modular-850w-full": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-csk-pro-1000w": {
+      "length_mm": 140,
+      "modular": "semi"
+    },
+    "model:psu:1000w-gm-vita-white-1000w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:750w-gm-vita-750w-full-black": {
+      "length_mm": 140
+    },
+    "model:psu:750w-gm-vita-white-750w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:850w-gm-vita-850w-full-black": {
+      "length_mm": 140
+    },
+    "model:psu:850w-gm-vita-white-850w-full-white": {
+      "length_mm": 140
+    },
+    "model:psu:230v-mwe-v3-750w": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1200w-black": {
+      "length_mm": 125
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1200w-white": {
+      "length_mm": 125
+    },
+    "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35": {
+      "read_speed_mbs": 190
+    },
+    "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": {
+      "read_speed_mbs": 190
+    },
+    "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": {
+      "read_speed_mbs": 190
+    },
+    "model:storage:24-7-ironwolf-nas-12000gb-sata-35": {
+      "read_speed_mbs": 270
+    },
+    "model:psu:1-1000gm-atx3-gaming-pg5-1000w": {
+      "length_mm": 150
+    },
+    "model:psu:gme1000gm-gp-ice-pg5-1000w": {
+      "length_mm": 150
+    },
+    "model:psu:gme750gm-gp-pg5-750w": {
+      "length_mm": 150
+    },
+    "model:psu:gme750gm-gp-ice-pg5-750w": {
+      "length_mm": 150
+    },
+    "model:psu:aorus-elite-modular-p850w-850w": {
+      "length_mm": 140
+    },
+    "model:psu:aorus-elite-ice-modular-p850w-850w-white": {
+      "length_mm": 140
+    },
+    "model:psu:230v-mwe-v3-650w": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-hcg1200-hcg1200prop-pro-1200w": {
+      "length_mm": 160,
+      "modular": "full"
+    },
+    "model:storage:blue-wd-2000gb-sata-35": {
+      "read_speed_mbs": 215
+    },
+    "model:storage:blue-wd-4000gb-sata-35": {
+      "read_speed_mbs": 185
+    },
+    "model:storage:blue-wd-4000gb-sata-35-2": {
+      "read_speed_mbs": 185
+    },
+    "model:storage:blue-wd-6000gb-sata-35": {
+      "read_speed_mbs": 185
     }
   },
   "field_evidence": {
@@ -4223,6 +4816,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "Platinum is the separate Cybenetics grade."
+      },
+      "length_mm": {
+        "source": "https://seasonic.com/core-gx-atx-3/",
+        "variant": "Seasonic Core GX 3.1 750W 80 PLUS Gold White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
       }
     },
     "model:cooler_air:218pa-argb-ma612-map-masterair-r1-stealth-t6ps-130mm-120mm": {
@@ -6419,6 +7020,908 @@
         "variant": "Maxsun Terminator B650M WIFI6",
         "label": "Maximum memory 192 GB",
         "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1000-3-focus-gx-1000w-full-white": {
+      "length_mm": {
+        "source": "https://seasonic.com/focus-gx-atx-3-1/",
+        "variant": "Seasonic Focus GX 3.1 1000W 80 PLUS Gold White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1000-3-focus-gx-v4-1000w-full-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/focus-gx-atx-3-1/",
+        "variant": "Seasonic Focus GX 1000 1000W ATX 3.1 80+ Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-750-focus-gx-v4-750w": {
+      "length_mm": {
+        "source": "https://seasonic.com/focus-gx-atx-3-1/",
+        "variant": "Seasonic Focus GX 750 750W ATX 3.1 80+ Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-850-focus-gx-v4-850w": {
+      "length_mm": {
+        "source": "https://seasonic.com/focus-gx-atx-3-1/",
+        "variant": "Seasonic Focus GX 850 850W ATX 3.1 80+ Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1200-3-gx-vertex-1200w": {
+      "length_mm": {
+        "source": "https://seasonic.com/vertex-gx",
+        "variant": "Seasonic Vertex GX-1200 3.1 1200W 80 PLUS Gold",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1200-3-gx-vertex-1200w-white": {
+      "length_mm": {
+        "source": "https://seasonic.com/vertex-gx",
+        "variant": "Seasonic Vertex GX-1200 3.1 1200W 80 PLUS Gold White",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1300-atx3-prime-titanium-tx-1300w": {
+      "length_mm": {
+        "source": "https://seasonic.com/atx3-prime-tx/",
+        "variant": "Seasonic Prime TX-1300 ATX3.1 1300W 80 PLUS Titanium Black",
+        "label": "Depth 210 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1600-atx3-prime-titanium-tx-1600w": {
+      "length_mm": {
+        "source": "https://seasonic.com/atx3-prime-tx/",
+        "variant": "Seasonic Prime TX-1600 ATX3.1 1600W 80 PLUS Titanium Black",
+        "label": "Depth 210 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-750-core-gx-gx-v2-750w": {
+      "length_mm": {
+        "source": "https://seasonic.com/core-gx-atx-3/",
+        "variant": "Seasonic GX-750 Core V2 GX 750W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-850-core-gx-gx-v2-850w-full-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/core-gx-atx-3/",
+        "variant": "Seasonic Core GX 3.1 850W 80 PLUS Gold Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-3-850-core-gx-gx-v2-850w-full-white": {
+      "length_mm": {
+        "source": "https://seasonic.com/core-gx-atx-3/",
+        "variant": "Seasonic Core GX 3.1 850W 80 PLUS Gold White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:650-focus-sgx-v2-650w": {
+      "length_mm": {
+        "source": "https://seasonic.com/insights/seasonic-psu-best-suited-for-cooling-system-and-case-size/",
+        "variant": "Seasonic Focus SGX-650 V2 650W 80 PLUS Gold",
+        "label": "SFX, 125 x 100 x 63.5 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750-focus-spx-v2-750w": {
+      "length_mm": {
+        "source": "https://seasonic.com/insights/seasonic-psu-best-suited-for-cooling-system-and-case-size/",
+        "variant": "Seasonic Focus SPX-750 V2 750W 80 PLUS Platinum",
+        "label": "SFX, 125 x 100 x 63.5 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1000w-black-edge-gold-1000w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-gold/",
+        "variant": "Lian Li Edge 1000W 80 PLUS Gold Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1200w-black-edge-gold-1200w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-gold/",
+        "variant": "Lian Li Edge 1200W 80 PLUS Gold Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1200w-edge-gold-white-1200w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-gold/",
+        "variant": "Lian Li Edge 1200W 80 PLUS Gold White",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750w-black-edge-gold-750w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-gold/",
+        "variant": "Lian Li Edge 750W 80 PLUS Gold Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-black-edge-gold-850w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-gold/",
+        "variant": "Lian Li Edge 850W 80 PLUS Gold Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:edge-v2-1000w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-platinum/",
+        "variant": "Lian Li Edge V2 1000W 80 PLUS Platinum Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:edge-v2-1000w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-platinum/",
+        "variant": "Lian Li Edge V2 1000W 80 PLUS Platinum White",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:edge-v2-1200w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-platinum/",
+        "variant": "Lian Li Edge V2 1200W 80 PLUS Platinum Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:edge-v2-1200w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-platinum/",
+        "variant": "Lian Li Edge V2 1200W 80 PLUS Platinum White",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:edge-v2-1350w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-platinum/",
+        "variant": "Lian Li Edge V2 1350W 80 PLUS Platinum Black",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:edge-v2-1350w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/edge-platinum/",
+        "variant": "Lian Li Edge V2 1350W 80 PLUS Platinum White",
+        "label": "Depth 182 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1000w-black-gold-hub-rs-1000w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/rs/",
+        "variant": "Lian Li RS 1000W Gold with HUB Black",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1000w-gold-hub-rs-white-1000w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/rs/",
+        "variant": "Lian Li RS 1000W Gold with HUB White",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1200w-black-gold-hub-hub-rs-1200w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/rs/",
+        "variant": "Lian Li RS HUB With 1200W 80 PLUS Gold Black",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1200w-gold-hub-rs-1200w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/rs/",
+        "variant": "Lian Li RS With HUB 1200W 80 PLUS Gold White",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-black-platinum-sx-850w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sx/",
+        "variant": "Lian Li SX 850W Platinum Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-platinum-sx-850w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sx/",
+        "variant": "Lian Li SX 850W 80 PLUS Platinum White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sx1000p-1000w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sx/",
+        "variant": "Lian Li SX 1000W Platinum Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sx1000p-1000w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sx/",
+        "variant": "Lian Li SX 1000W Platinum White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sx1200p-1200w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sx/",
+        "variant": "Lian Li SX 1200W Platinum Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sx1200p-1200w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sx/",
+        "variant": "Lian Li SX 1200W Platinum White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1000w-black-platinum-sfx-sp-1000w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-platinum/",
+        "variant": "Lian Li SP 1000W Platinum SFX Black",
+        "label": "Depth 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sfx-sp1000p-1000w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-platinum/",
+        "variant": "Lian Li SP1000P 1000W Platinum SFX White",
+        "label": "Depth 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sfx-sp850p-850w-black": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-platinum/",
+        "variant": "Lian Li SP850P 850W Platinum SFX Black",
+        "label": "Depth 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:sfx-sp850p-850w-white": {
+      "length_mm": {
+        "source": "https://lian-li.com/product/sp-platinum/",
+        "variant": "Lian Li SP850P 850W Platinum SFX White",
+        "label": "Depth 100 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-modular-pg5-v2-850w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD850GM-PG5-V2/sp",
+        "variant": "Gigabyte PG5 V2 ATX3.1 850W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-ice-modular-pg5-ud850gm-v2-850w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD850GM-PG5-V2/sp",
+        "variant": "Gigabyte UD850GM PG5 ICE V2 850W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-5-pg5-ud1000gm-v2-1000w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD1000GM-PG5-V2/sp",
+        "variant": "Gigabyte UD1000GM PG5 V2 Pcie 1000W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-5-ice-pg5-ud1000gm-v2-1000w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD1000GM-PG5-V2/sp",
+        "variant": "Gigabyte UD1000GM PG5 V2 ICE 1000W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:gp-ice-ice-pg5-pg5-ud1000gm-ud1000gm-v2-1000w-white": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD1000GM-PG5-V2/sp",
+        "variant": "Gigabyte UD1000GM PG5 V2 ICE 1000W White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-5-pg5-ud750gm-v2-750w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD750GM-PG5-V2/sp",
+        "variant": "Gigabyte UD750GM PG5 V2 750W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-5-ice-pg5-ud750gm-v2-750w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD750GM-PG5-V2/sp",
+        "variant": "Gigabyte UD750GM PG5 V2 ICE 750W 80 PLUS Gold",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-5-elite-modular-p1000w-1000w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-AE1000PM-PG5/sp",
+        "variant": "Gigabyte Elite Pcie 5.0 1000W 80 PLUS Platinum",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-5-elite-ice-modular-p1000w-1000w-white": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-AE1000PM-PG5/sp",
+        "variant": "Gigabyte Elite ICE Pcie 5.0 1000W 80 PLUS Platinum White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:0-atx3-1300w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-UD1300GM-PG5/sp",
+        "variant": "Gigabyte 1300W Gold 80+",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-850gm-atx3-gaming-pg5-850w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-GME850GM-PG5/sp",
+        "variant": "Gigabyte Gaming 850GM PG5 ATX3.1 850W 80 PLUS Gold",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:gme850gm-gp-ice-pg5-850w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-GME850GM-PG5/sp",
+        "variant": "Gigabyte GP-GME850GM PG5 ICE 850W",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1000w-fully-modular-rm1000e-rme-series-1000w-full-black": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/",
+        "variant": "Corsair RM1000E RME 1000W Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:650w-rm650e-rme-series-650w": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/",
+        "variant": "Corsair RME RM650E 650W",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750w-fully-modular-rm750e-rme-series-750w-full-white": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/",
+        "variant": "Corsair RM750E RME 750W White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-fully-modular-rm850e-rme-series-850w-full-white": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/",
+        "variant": "Corsair RM850E RME 850W White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "psu:1pc:1pc-222398": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/",
+        "variant": "Corsair RM750E RME 750W",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "psu:1pc:1pc-222399": {
+      "length_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/power-supply-units/corsair-rme-series-2025/",
+        "variant": "Corsair RM850E RME 850W",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-hcg1000-hcg1000prop-pro-1000w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/hcg1000-pro-platinum-atx31",
+        "variant": "Antec PSU 1000W HCG1000 PRO Platinum",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.antec.com/product/power/hcg1000-pro-platinum-atx31",
+        "variant": "Antec PSU 1000W HCG1000 PRO Platinum",
+        "label": "Fully modular",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-hcg850-hcg850prop-pro-850w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/hcg850-pro-platinum-atx31",
+        "variant": "Antec PSU 850W HCG850 PRO Platinum",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.antec.com/product/power/hcg850-pro-platinum-atx31",
+        "variant": "Antec PSU 850W HCG850 PRO Platinum",
+        "label": "Fully modular",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/gsk-v2-850",
+        "variant": "Antec GSK V2 ATX3.1 850W 80 PLUS Gold Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-850-atx3-full-gsk-modular-v2-850w-full-white": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/gsk-v2-850",
+        "variant": "Antec GSK V2 ATX3.1 850W 80 PLUS Gold White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-full-gsk-modular-850w-full": {
+      "length_mm": {
+        "source": "https://antec.com/product/power/gsk-atx-850",
+        "variant": "Antec GSK ATX3.1 850W 80 PLUS Gold Black",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-csk-pro-1000w": {
+      "length_mm": {
+        "source": "https://www.evetech.co.za/antec-csk-1000-pro-semi-modular-power-supply/best-deal/22002?af=SWAPANYTHING",
+        "variant": "Antec CSK PRO ATX3.1 1000W 80 PLUS Bronze",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.evetech.co.za/antec-csk-1000-pro-semi-modular-power-supply/best-deal/22002?af=SWAPANYTHING",
+        "variant": "Antec CSK PRO ATX3.1 1000W 80 PLUS Bronze",
+        "label": "Semi modular",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1000w-gm-vita-white-1000w-full-white": {
+      "length_mm": {
+        "source": "https://katalog.atcomp.cz/katalog/1930500274/FSP_PSU_ProductSheet_VITAGM.pdf",
+        "variant": "1000W FSP VITA GM 80 PLUS GOLD (VITA-1000GM-WHITE)",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750w-gm-vita-750w-full-black": {
+      "length_mm": {
+        "source": "https://katalog.atcomp.cz/katalog/1930500274/FSP_PSU_ProductSheet_VITAGM.pdf",
+        "variant": "750W FSP VITA GM 80 PLUS GOLD (VITA-750GM)",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:750w-gm-vita-white-750w-full-white": {
+      "length_mm": {
+        "source": "https://katalog.atcomp.cz/katalog/1930500274/FSP_PSU_ProductSheet_VITAGM.pdf",
+        "variant": "750W FSP VITA GM 80 PLUS GOLD (VITA-750GM-WHITE)",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-gm-vita-850w-full-black": {
+      "length_mm": {
+        "source": "https://katalog.atcomp.cz/katalog/1930500274/FSP_PSU_ProductSheet_VITAGM.pdf",
+        "variant": "850W FSP VITA GM 80 PLUS GOLD (VITA-850GM)",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:850w-gm-vita-white-850w-full-white": {
+      "length_mm": {
+        "source": "https://katalog.atcomp.cz/katalog/1930500274/FSP_PSU_ProductSheet_VITAGM.pdf",
+        "variant": "850W FSP VITA GM 80 PLUS GOLD (VITA-850GM-WHITE)",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:230v-mwe-v3-750w": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-bronze-750-v3-230v/?tab=tech_spec",
+        "variant": "Cooler Master MWE V3 230V 750W 80 PLUS Bronze",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1200w-black": {
+      "length_mm": {
+        "source": "https://www.avadirect.com/Leadex-VIII-Platinum-PRO-80-PLUS-Platinum-1200W-ECO-Mode-Fully-Modular-ATX-Power-Supply/Product/20346836",
+        "variant": "Super Flower Leadex Viii PRO ATX3.1 1200W 80 PLUS Platinum Black",
+        "label": "Depth 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-leadex-pro-viii-1200w-white": {
+      "length_mm": {
+        "source": "https://www.avadirect.com/Leadex-VIII-Platinum-PRO-80-PLUS-Platinum-1200W-ECO-Mode-Fully-Modular-ATX-Power-Supply/Product/20346836",
+        "variant": "Super Flower Leadex Viii PRO ATX3.1 1200W 80 PLUS Platinum White",
+        "label": "Depth 125 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+        "variant": "Seagate 16TB 3.5\" Hdd (ST16000DM001)",
+        "label": "Max sustained transfer rate 190 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+        "variant": "Seagate 4TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 190 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+        "variant": "Seagate 8TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 190 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:24-7-ironwolf-nas-12000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en_em/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_EM.pdf",
+        "variant": "Seagate NAS Ironwolf PRO 12TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 270 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-1000gm-atx3-gaming-pg5-1000w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-GME1000GM-PG5/sp",
+        "variant": "Gigabyte Gaming 1000GM PG5 ATX3.1 1000W 80 PLUS Gold",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:gme1000gm-gp-ice-pg5-1000w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-GME1000GM-PG5/sp",
+        "variant": "Gigabyte GP-GME1000GM PG5 ICE 1000W",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:gme750gm-gp-pg5-750w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-GME750GM-PG5/sp",
+        "variant": "Gigabyte GP-GME750GM PG5 750W",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:gme750gm-gp-ice-pg5-750w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-GME750GM-PG5/sp",
+        "variant": "Gigabyte GP-GME750GM PG5 ICE 750W",
+        "label": "Depth 150 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:aorus-elite-modular-p850w-850w": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-AE850PM-PG5/sp",
+        "variant": "Gigabyte Aorus Elite 850W 80 PLUS Platinum",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:aorus-elite-ice-modular-p850w-850w-white": {
+      "length_mm": {
+        "source": "https://www.gigabyte.com/Power-Supply/GP-AE850PM-PG5/sp",
+        "variant": "Gigabyte Aorus Elite ICE 850W 80 PLUS Platinum White",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:230v-mwe-v3-650w": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-bronze-650-v3-230v/?tab=tech_spec",
+        "variant": "Cooler Master MWE V3 230V 650W 80 PLUS Bronze",
+        "label": "Depth 140 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:psu:1-atx3-hcg1200-hcg1200prop-pro-1200w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/hcg1200-pro-platinum-atx31",
+        "variant": "Antec PSU 1200W HCG1200 PRO Platinum",
+        "label": "Depth 160 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      },
+      "modular": {
+        "source": "https://www.antec.com/product/power/hcg1200-pro-platinum-atx31",
+        "variant": "Antec PSU 1200W HCG1200 PRO Platinum",
+        "label": "Fully modular",
+        "unit": "text",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:blue-wd-2000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd",
+        "variant": "Western Digital WD Blue 2TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 215 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:blue-wd-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd",
+        "variant": "Western Digital WD Blue 8TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 215 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:blue-wd-4000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd",
+        "variant": "Western Digital WD Blue 4TB 3.5\" Hdd (WD40EZAX)",
+        "label": "Max sustained transfer rate 185 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:blue-wd-4000gb-sata-35-2": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd",
+        "variant": "Western Digital WD Blue 4TB 3.5\" Hdd (WD40EZZX)",
+        "label": "Max sustained transfer rate 185 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:blue-wd-6000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.westerndigital.com/products/internal-drives/wd-blue-desktop-sata-hdd",
+        "variant": "Western Digital WD Blue 6TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 185 MB/s",
+        "unit": "MB/s",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }
