@@ -120,15 +120,20 @@ describe("same socket, wrong chipset", () => {
 describe("memory that matches the DDR type and still does not work", () => {
   const am5 = p("MSI B850", { socket: "AM5", memory_type: "DDR5" });
   const server = p("ASUS TRX50", { socket: "sTR5", memory_type: "DDR5" });
-  const kit = (specs: ProductSpecs) => p("kit", { memory_type: "DDR5", form_factor: "DIMM", registered: false, ...specs });
+  const kit = (specs: ProductSpecs) =>
+    p("kit", { memory_type: "DDR5", form_factor: "DIMM", registered: false, ...specs });
   it("laptop modules", () => {
     const laptop = kit({ form_factor: "SO-DIMM" });
     expect(found({ motherboard: am5, memory: laptop })).toEqual(["err:memoryForm"]);
     expect(isProductCompatibleWithBuild(laptop, "memory", { motherboard: am5 })).toBe(false);
-    expect(found({ motherboard: p("Minisforum BD895I", { memory_type: "DDR5" }), memory: laptop })).toEqual([]);
+    expect(
+      found({ motherboard: p("Minisforum BD895I", { memory_type: "DDR5" }), memory: laptop })
+    ).toEqual([]);
   });
   it("server modules, in both directions", () => {
-    expect(found({ motherboard: am5, memory: kit({ registered: true }) })).toEqual(["err:memoryRegistered"]);
+    expect(found({ motherboard: am5, memory: kit({ registered: true }) })).toEqual([
+      "err:memoryRegistered",
+    ]);
     expect(found({ motherboard: server, memory: kit({}) })).toEqual(["err:memoryRegistered"]);
     expect(found({ motherboard: server, memory: kit({ registered: true }) })).toEqual([]);
     expect(found({ motherboard: am5, memory: kit({ registered: null }) })).toEqual([]);
@@ -143,7 +148,9 @@ describe("memory that matches the DDR type and still does not work", () => {
   });
   it("does not take a slow standard speed for the board's maximum", () => {
     const board = p("Gigabyte H610M H V3 DDR4", { memory_type: "DDR4", memory_speeds: ["2133"] });
-    expect(found({ motherboard: board, memory: p("kit", { memory_type: "DDR4", speed_mhz: 3200 }) })).toEqual([]);
+    expect(
+      found({ motherboard: board, memory: p("kit", { memory_type: "DDR4", speed_mhz: 3200 }) })
+    ).toEqual([]);
   });
 });
 
@@ -168,7 +175,13 @@ describe("coolers", () => {
     const both = p("case", { radiator_support: { "420 mm": 1 } });
     expect(found({ cooler: wide, case: both })).toEqual([]);
     expect(found({ cooler: p("aio", { radiator_size_mm: 360 }), case: both })).toEqual([]);
-    expect(canConfirmFit("coolerHeight", { cooler: p("aio", { radiator_size_mm: 240 }), case: enclosure }, new Map())).toBe(true);
+    expect(
+      canConfirmFit(
+        "coolerHeight",
+        { cooler: p("aio", { radiator_size_mm: 240 }), case: enclosure },
+        new Map()
+      )
+    ).toBe(true);
   });
 });
 
@@ -178,13 +191,19 @@ describe("drives", () => {
   const sata = p("ssd", { form_factor: '2.5"', interface: "SATA 6.0 Gb/s" });
   it("counts M.2 slots and SATA ports", () => {
     expect(found({ motherboard: board, storage: nvme }, [["storage", sata]])).toEqual([]);
-    expect(found({ motherboard: board, storage: nvme }, [["storage", nvme]])).toEqual(["err:m2Slots"]);
-    expect(found({ motherboard: board, storage: sata }, [["storage", sata]])).toEqual(["err:sataPorts"]);
+    expect(found({ motherboard: board, storage: nvme }, [["storage", nvme]])).toEqual([
+      "err:m2Slots",
+    ]);
+    expect(found({ motherboard: board, storage: sata }, [["storage", sata]])).toEqual([
+      "err:sataPorts",
+    ]);
   });
   it("flags SAS, U.2 and too few bays", () => {
     expect(found({ storage: p("disk", { interface: "SAS" }) })).toEqual(["warn:driveInterface"]);
     const disk = p("disk", { form_factor: '3.5"', interface: "SATA 6.0 Gb/s" });
-    expect(found({ storage: disk, case: p("case", { drive_bays_35: 1 }) }, [["storage", disk]])).toEqual(["warn:driveBays"]);
+    expect(
+      found({ storage: disk, case: p("case", { drive_bays_35: 1 }) }, [["storage", disk]])
+    ).toEqual(["warn:driveBays"]);
   });
 });
 
@@ -193,12 +212,26 @@ describe("power supply", () => {
     p("card", { external_power: [plug], tdp_w: tdp, chipset });
   const psu = (specs: ProductSpecs) => p("psu", { wattage_w: 1000, type: "ATX", ...specs });
   it("counts the card's plugs", () => {
-    expect(found({ gpu: card("3x8-pin", 304), psu: psu({ pcie8_connectors: 2, pcie16_connectors: 1 }) })).toEqual(["warn:gpuPlugs"]);
+    expect(
+      found({ gpu: card("3x8-pin", 304), psu: psu({ pcie8_connectors: 2, pcie16_connectors: 1 }) })
+    ).toEqual(["warn:gpuPlugs"]);
     expect(found({ gpu: card("3x8-pin", 304), psu: psu({ pcie62_connectors: 4 }) })).toEqual([]);
     // One 8-pin and the slot carry 225 W, so the sheet is wrong.
-    expect(found({ gpu: card("1x8-pin", 304), psu: psu({ pcie8_connectors: 1 }) })).toEqual(["warn:gpuPlugs"]);
-    expect(found({ gpu: card("1x16-pin", 360, "GeForce RTX 5080"), psu: psu({ pcie16_connectors: 0, pcie8_connectors: 4 }) })).toEqual(["note:gpuAdapter"]);
-    expect(found({ gpu: card("3x8-pin", 300, "GeForce RTX 5070 Ti"), psu: psu({ pcie16_connectors: 1, pcie8_connectors: 2 }) })).toEqual([]);
+    expect(found({ gpu: card("1x8-pin", 304), psu: psu({ pcie8_connectors: 1 }) })).toEqual([
+      "warn:gpuPlugs",
+    ]);
+    expect(
+      found({
+        gpu: card("1x16-pin", 360, "GeForce RTX 5080"),
+        psu: psu({ pcie16_connectors: 0, pcie8_connectors: 4 }),
+      })
+    ).toEqual(["note:gpuAdapter"]);
+    expect(
+      found({
+        gpu: card("3x8-pin", 300, "GeForce RTX 5070 Ti"),
+        psu: psu({ pcie16_connectors: 1, pcie8_connectors: 2 }),
+      })
+    ).toEqual([]);
   });
   it("says when a part's draw is unknown and refuses to confirm the supply", () => {
     const gpu = p("Quadro", { chipset: "Quadro NVS" });
@@ -223,7 +256,12 @@ describe("a finished build", () => {
     psu: p("psu", { wattage_w: 850 }),
   };
   const cpu = (graphics: string, cooler: boolean) =>
-    p("AMD Ryzen 5 7500F", { socket: "AM5", tdp_w: 65, integrated_graphics: graphics, includes_cooler: cooler });
+    p("AMD Ryzen 5 7500F", {
+      socket: "AM5",
+      tdp_w: 65,
+      integrated_graphics: graphics,
+      includes_cooler: cooler,
+    });
   it("needs a display output and a cooler", () => {
     expect(found({ ...base, cpu: cpu("No", false) })).toEqual(["warn:noDisplay", "warn:noCooler"]);
     expect(found({ ...base, cpu: cpu("Radeon", true) })).toEqual([]);

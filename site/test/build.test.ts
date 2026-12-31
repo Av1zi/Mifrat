@@ -236,7 +236,9 @@ describe("memory compatibility", () => {
     });
     const kit = product("m", "Kit", { memory_type: "DDR5", speed_mhz: 7200 });
     const issues = checkCompatibility({ motherboard: board, memory: kit }, 0);
-    expect(issues).toEqual([{ level: "warn", code: "memorySpeed", params: { speed: 7200, max: 6000 } }]);
+    expect(issues).toEqual([
+      { level: "warn", code: "memorySpeed", params: { speed: 7200, max: 6000 } },
+    ]);
     expect(isProductCompatibleWithBuild(kit, "memory", { motherboard: board })).toBe(true);
   });
 });
