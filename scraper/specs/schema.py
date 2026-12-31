@@ -761,7 +761,7 @@ CASE = (
     _f("mb_form_factors", "list_str", group="physical",
        aliases=("mb_form_factors", "supported_mb_form_factors", "motherboard_support"),
        he="פורמטים נתמכים", en="Motherboard Form Factors"),
-    _f("max_gpu_length_mm", "int", lo=50, hi=600, filterable=True, group="physical",
+    _f("max_gpu_length_mm", "int", lo=50, hi=650, filterable=True, group="physical",
        aliases=("max_gpu_length_mm", "maximum_video_card_length", "gpu_max_length_mm"),
        he="אורך GPU מקסימלי (mm)", en="Max GPU Length (mm)"),
     _f("max_cooler_height_mm", "int", lo=10, hi=300, filterable=True, group="physical",

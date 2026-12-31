@@ -1480,14 +1480,6 @@
       "1pc:216237",
       "tms:ST16000DM001"
     ],
-    "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": [
-      "1pc:216210",
-      "tms:ST4000DM004"
-    ],
-    "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": [
-      "1pc:216219",
-      "tms:ST8000DM004"
-    ],
     "model:storage:24-7-ironwolf-nas-12000gb-sata-35": [
       "1pc:216229",
       "tms:ST12000NT001"
@@ -1552,10 +1544,6 @@
     "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35": [
       "1pc:216224",
       "tms:ST4000VX016"
-    ],
-    "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35": [
-      "1pc:216231",
-      "tms:ST6000VX009"
     ],
     "model:storage:ai-skyhawk-10000gb-sata-35": [
       "tms:ST10000VE001"
@@ -1732,6 +1720,18 @@
     "model:case:v100r-vector-mini-black": [
       "1pc:214747",
       "tms:V100RMIX"
+    ],
+    "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35": [
+      "1pc:216231",
+      "tms:ST6000VX009"
+    ],
+    "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35": [
+      "1pc:216210",
+      "tms:ST4000DM004"
+    ],
+    "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35": [
+      "1pc:216219",
+      "tms:ST8000DM004"
     ]
   },
   "products": {
@@ -2484,13 +2484,16 @@
       "model": "ELITE PLUS"
     },
     "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35": {
-      "series": "SkyHawk"
+      "series": "SkyHawk",
+      "read_speed_mbs": 180
     },
     "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35": {
-      "series": "BarraCuda"
+      "series": "BarraCuda",
+      "read_speed_mbs": 190
     },
     "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35": {
-      "series": "BarraCuda"
+      "series": "BarraCuda",
+      "read_speed_mbs": 190
     },
     "model:storage:18tb-3-5-512mb-cache-iii-sata-18000gb-sata-35": {
       "series": "X300 PRO"
@@ -3785,14 +3788,6 @@
     "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35": {
       "read_speed_mbs": 190
     },
-    "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": {
-      "read_speed_mbs": 190,
-      "series": "BarraCuda"
-    },
-    "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": {
-      "read_speed_mbs": 190,
-      "series": "BarraCuda"
-    },
     "model:storage:24-7-ironwolf-nas-12000gb-sata-35": {
       "read_speed_mbs": 270
     },
@@ -3841,10 +3836,6 @@
     },
     "model:storage:256mb-3-4tb-5-5400-hdd-sata3-skyhawk-4000gb-sata-35": {
       "read_speed_mbs": 180
-    },
-    "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35": {
-      "read_speed_mbs": 180,
-      "series": "SkyHawk"
     },
     "model:storage:ai-skyhawk-10000gb-sata-35": {
       "read_speed_mbs": 255
@@ -8124,26 +8115,6 @@
         "reason": "No shop states it. Fills a blank."
       }
     },
-    "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35": {
-      "read_speed_mbs": {
-        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
-        "variant": "Seagate 4TB 3.5\" Hdd",
-        "label": "Max sustained transfer rate 190 MB/s",
-        "unit": "MB/s",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
-    "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35": {
-      "read_speed_mbs": {
-        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
-        "variant": "Seagate 8TB 3.5\" Hdd",
-        "label": "Max sustained transfer rate 190 MB/s",
-        "unit": "MB/s",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
     "model:storage:24-7-ironwolf-nas-12000gb-sata-35": {
       "read_speed_mbs": {
         "source": "https://www.seagate.com/content/dam/seagate/en_em/content-fragments/products/datasheets/ironwolf-pro-12tb/ironwolf-pro-20tb-DS2129-4-2311US-en_EM.pdf",
@@ -8316,16 +8287,6 @@
       "read_speed_mbs": {
         "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
         "variant": "Seagate Skyhawk 4TB 3.5\" Hdd",
-        "label": "Max sustained transfer rate 180 MB/s",
-        "unit": "MB/s",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
-    "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35": {
-      "read_speed_mbs": {
-        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
-        "variant": "Seagate Skyhawk 6TB 3.5\" Hdd",
         "label": "Max sustained transfer rate 180 MB/s",
         "unit": "MB/s",
         "conditions": "Checked 2026-12-31 against the source page.",
@@ -8808,6 +8769,36 @@
         "variant": "Lian Li Vector V100R Black (V100RMIX)",
         "label": "Maximum GPU length 415 mm",
         "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/files/www-content/datasheets/pdfs/skyhawk-3-5-hdd-DS2118-1-2208-JP-ja_JP.pdf",
+        "variant": "Seagate Skyhawk 6TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 180 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:0gbps-6-barracuda-st4000dm004-4000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+        "variant": "Seagate 4TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 190 MB/s",
+        "unit": "MB/s",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:storage:0gbps-6-barracuda-st8000dm004-8000gb-sata-35": {
+      "read_speed_mbs": {
+        "source": "https://www.seagate.com/content/dam/seagate/en/content-fragments/products/datasheets/barracuda-3-5-hdd/barracuda-3-5-hdd-DS17-2-2603US-en_US.pdf",
+        "variant": "Seagate 8TB 3.5\" Hdd",
+        "label": "Max sustained transfer rate 190 MB/s",
+        "unit": "MB/s",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }
