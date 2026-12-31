@@ -57,9 +57,12 @@ export type IconName =
   | "chevron-left"
   | "chevron-right"
   | "unlink"
-  | "chart";
+  | "chart"
+  | "flag";
 
 const PATHS: Record<IconName, string> = {
+  flag:
+    '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><path d="M4 22v-7" />',
   chart:
     '<path d="M5 21v-8M12 21V3M19 21v-5" />',
   wrench:

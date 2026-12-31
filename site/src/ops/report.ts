@@ -63,7 +63,7 @@ function vendorLine(h: VendorHealth): { ok: boolean; text: string } {
   };
 }
 
-export function dailyReport(status: OpsStatus, findings: Finding[], now: Date): PushMessage {
+export function dailyReport(status: OpsStatus, findings: Finding[], now: Date, openReports = 0): PushMessage {
   const day = israelParts(now);
   const health = allVendorHealth(status, now).filter((h) => h.vendor.active);
   const lines = health.map(vendorLine);
@@ -86,6 +86,8 @@ export function dailyReport(status: OpsStatus, findings: Finding[], now: Date): 
   if (cat.qa_summary?.reopened_reviews) {
     body.push(`QA reviews reopened: ${count(cat.qa_summary.reopened_reviews)}`);
   }
+
+  if (openReports) body.push(`Visitor reports waiting: ${count(openReports)}`);
 
   // Findings that are not already a vendor line (site, deploy, pipeline).
   const vendorKeys = new Set(health.map((h) => h.vendor.id));

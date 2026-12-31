@@ -19,6 +19,7 @@ import {
 } from "./state";
 import type { Currency, Lang, Region } from "./types";
 import { button } from "./ui/button";
+import { reportBug } from "./ui/reportDialog";
 import { syncCompareTray } from "./ui/compareTray";
 import { html, type Html } from "./ui/html";
 import { syncPickControls } from "./ui/pick";
@@ -181,6 +182,7 @@ function footerMarkup(lang: Lang): Html {
         <a class="brand" href="${homeHash()}"><span class="brand__mark">${icon("chip", 16)}</span><span class="brand__name">${t(lang, "appName")}</span></a>
         <p>${t(lang, "footerDesc")}</p>
         <a class="site-footer__contact" href="${CONTACT_MAILTO}">${t(lang, "contactByEmail")} <bdi dir="ltr">${CONTACT_EMAIL}</bdi></a>
+        <button type="button" class="site-footer__report" data-report-bug>${icon("flag", 15)}${t(lang, "reportBugButton")}</button>
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerProductsHead")}</h3>
@@ -218,6 +220,7 @@ export function renderShell(app: HTMLElement, state: ShellState, handlers: Shell
     event.preventDefault();
     app.querySelector<HTMLElement>("#main-content")?.focus();
   });
+  app.querySelector("[data-report-bug]")?.addEventListener("click", () => reportBug(state.lang));
   const noticeHost = app.querySelector("[data-vendor-notice]");
   noticeHost?.addEventListener("click", (event) => {
     const close = (event.target as HTMLElement).closest<HTMLElement>("[data-dismiss-notice]");

@@ -722,6 +722,57 @@
     }
   }
 
+  /* ---- visitor reports ---- */
+  .report-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .report-item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+    padding-block: var(--sp-4);
+    border-top: 1px solid var(--line);
+    overflow-wrap: anywhere;
+  }
+
+  .report-item__body {
+    flex: 1 1 18rem;
+    min-width: 0;
+  }
+
+  .report-item__side {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    align-self: flex-start;
+    font-size: var(--fs-sm);
+  }
+
+  .report-facts {
+    display: grid;
+    grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+    gap: var(--sp-1) var(--sp-3);
+    margin: var(--sp-2) 0 0;
+    font-size: var(--fs-sm);
+  }
+
+  .report-facts dt {
+    color: var(--text-3);
+  }
+
+  /* Hebrew text keeps its direction but stays beside its label. */
+  .report-facts dd {
+    margin: 0;
+    text-align: left;
+  }
+
+  .report-note {
+    white-space: pre-wrap;
+  }
+
   /* ---- catalog ---- */
   .tiles {
     display: grid;

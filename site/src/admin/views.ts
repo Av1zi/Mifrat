@@ -4,6 +4,7 @@
 import { allVendorHealth, dueAt, evaluate, nightStart, SEVERITY_RANK, type Finding, type NanoRun, type VendorHealth } from "../ops/rules";
 import type { OpsAbsent, OpsChanges, OpsChecks, OpsCrawl, OpsEvent, OpsStatus } from "../ops/types";
 import { HIDDEN_CATEGORY } from "../i18n";
+import type { StoredReport } from "../report";
 import { productHash } from "../state";
 import type { Product } from "../types";
 import { html, type Html } from "../ui/html";
@@ -21,6 +22,8 @@ export interface Data extends MetricsData {
   alerts: AlertRow[] | null;
   /** Products in the category hidden from the public site. */
   hidden?: Product[] | null;
+  /** Reports sent by visitors; null when the Worker did not answer. */
+  reports?: StoredReport[] | null;
 }
 
 export interface Filters {

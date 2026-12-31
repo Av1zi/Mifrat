@@ -10,8 +10,9 @@ import "@fontsource/jetbrains-mono/400.css";
 import { applyStoredTheme, setTheme } from "../state";
 import { html, mount, type Html } from "../ui/html";
 import { loadAliases, loadIndex } from "../api";
-import { loadActivity, loadAlerts, loadChanges, loadChecks, loadHidden, loadLiveNow, loadRuns, loadStatus, loadVisitors } from "./data";
+import { loadActivity, loadAlerts, loadChanges, loadChecks, loadHidden, loadLiveNow, loadReports, loadRuns, loadStatus, loadVisitors, markReport } from "./data";
 import { ago, n } from "./format";
+import { reportsView } from "./reports";
 import { metricsView } from "./metrics";
 import { readItem, writeItem } from "../storage";
 import { IGNORE_KEY } from "../visit";
@@ -31,6 +32,7 @@ import {
 const TABS = [
   { id: "tonight", label: "Tonight" },
   { id: "visitors", label: "Metrics" },
+  { id: "reports", label: "Reports" },
   { id: "calendar", label: "Calendar" },
   { id: "new", label: "New" },
   { id: "gone", label: "No longer sold" },
@@ -168,6 +170,7 @@ function body(tab: Tab, f: Filters, now: Date): Html {
         <div id="quality-root"></div>
       </section>`;
     case "log": return logView(data, now);
+    case "reports": return reportsView(data, now);
     case "visitors": return metricsView({ ...data, ignored: readItem(IGNORE_KEY) === "1" }, now, f.days);
     default: return tonightView(data, now);
   }
@@ -255,6 +258,26 @@ async function pollRebuild(): Promise<void> {
   }
 }
 
+/** " (3)" on the Reports tab while reports are waiting. */
+function openCount(): string {
+  const open = data?.reports?.filter((r) => !r.done).length ?? 0;
+  return open ? ` (${n(open)})` : "";
+}
+
+async function toggleReport(btn: HTMLButtonElement): Promise<void> {
+  const report = data?.reports?.find((r) => r.id === btn.dataset.reportId);
+  if (!report) return;
+  btn.disabled = true;
+  const done = !report.done;
+  if (!(await markReport(report.id, done))) {
+    btn.disabled = false;
+    btn.textContent = "Not saved, try again";
+    return;
+  }
+  report.done = done ? new Date().toISOString() : undefined;
+  render();
+}
+
 function render(): void {
   // A filter callback belongs to the form that scheduled it, never to a new tab.
   window.clearTimeout(filterTimer);
@@ -275,7 +298,7 @@ function render(): void {
         <a class="ahead__btn" href="/">Site</a>
       </div>
       <nav class="atabs" aria-label="Console sections">
-        ${TABS.map((t) => html`<a class="atabs__tab" href="${hashFor(t.id, filters)}"${t.id === tab ? html` aria-current="page"` : ""}>${t.label}</a>`)}
+        ${TABS.map((t) => html`<a class="atabs__tab" href="${hashFor(t.id, filters)}"${t.id === tab ? html` aria-current="page"` : ""}>${t.label}${t.id === "reports" ? openCount() : ""}</a>`)}
       </nav>
     </header>
     <main class="amain" id="main">
@@ -309,6 +332,9 @@ function bind(tab: Tab): void {
     render();
     document.getElementById("ignore-me")?.focus();
   });
+  root.querySelectorAll<HTMLButtonElement>("[data-report-id]").forEach((btn) =>
+    btn.addEventListener("click", () => void toggleReport(btn))
+  );
   const form = document.getElementById("filters") as HTMLFormElement | null;
   if (!form) return;
   const apply = () => {
@@ -347,7 +373,7 @@ async function load(): Promise<void> {
   // Keep showing the current data while the new one loads.
   render();
   try {
-    const [status, changes, checks, runs, alerts, visitors, hidden, activity, index, aliases] = await Promise.all([
+    const [status, changes, checks, runs, alerts, visitors, hidden, activity, reports, index, aliases] = await Promise.all([
       loadStatus(),
       loadChanges().catch(() => null),
       loadChecks(),
@@ -356,11 +382,12 @@ async function load(): Promise<void> {
       loadVisitors(),
       loadHidden(),
       loadActivity(),
+      loadReports(),
       loadIndex().catch(() => null),
       loadAliases().catch(() => ({})),
     ]);
     if (version !== loadVersion) return;
-    data = { status, changes, checks, runs, alerts, visitors, hidden, activity, index, aliases };
+    data = { status, changes, checks, runs, alerts, visitors, hidden, activity, reports, index, aliases };
   } catch (err) {
     if (version !== loadVersion) return;
     const message = err instanceof Error ? err.message : String(err);
