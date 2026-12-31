@@ -137,7 +137,7 @@ function renderRoute(): void {
         break;
       case "categories":
         setPageTitle(lang, t(lang, "allCategoriesTitle"), t(lang, "metaCategoriesDesc"));
-        guard(renderCategories(main, lang, currency));
+        guard(renderCategories(main, lang, currency, route.compare));
         break;
       case "home":
         guard(renderHome(main, lang, currency));

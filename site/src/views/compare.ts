@@ -73,7 +73,7 @@ function headCell(p: Product, category: string, lang: Lang, currency: Currency):
 
 function addCell(category: string, lang: Lang): Html {
   return html`<th scope="col" class="cmp-head cmp-head--add">
-    <a class="cmp-add" href="${categoryHash(category)}" aria-label="${t(lang, "compareAddProduct")}">${icon("plus", 22)}</a>
+    <a class="cmp-add" href="${categoryHash(category, { compare: true })}" aria-label="${t(lang, "compareAddProduct")}">${icon("plus", 22)}</a>
     <span class="cmp-add__label">${t(lang, "compareAddProduct")}</span>
     <span class="cmp-add__hint">${t(lang, "compareUpTo")}</span>
   </th>`;
@@ -162,7 +162,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
           { title: t(lang, "compareStep2"), body: t(lang, "compareStep2Body") },
           { title: t(lang, "compareStep3"), body: t(lang, "compareStep3Body") },
         ],
-        actions: html`<a class="btn btn--primary" href="${categoriesHash()}">${t(lang, "compareEmptyCta")}</a>
+        actions: html`<a class="btn btn--primary" href="${categoriesHash(true)}">${t(lang, "compareEmptyCta")}</a>
           <a class="btn btn--ghost" href="${savedHash()}">${icon("heart", 16)}${t(lang, "compareFromSaved")}</a>`,
       })}`;
 
