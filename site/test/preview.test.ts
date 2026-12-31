@@ -187,25 +187,13 @@ describe("GET /list/:id", () => {
     const html = await res.text();
     expect(res.headers.get("cache-control")).toBe("no-cache");
     expect(res.headers.get("content-security-policy")).toContain("script-src 'self'");
-    expect(meta(html, "og:title")).toBe("מפרט מחשב: ₪7,750 · באילת: ₪6,700");
-    expect(meta(html, "og:description")).toBe(
-      "CPU: Ryzen &quot;7&quot; &lt;9800X3D&gt;\nGPU: RTX 5080\nRAM: 32GB DDR5"
-    );
+    expect(meta(html, "og:title")).toBe("מפרט מחשב · mifrat.me");
+    expect(meta(html, "twitter:title")).toBe(meta(html, "og:title"));
+    expect(meta(html, "og:description")).toBe(meta(indexHtml, "og:description"));
     expect(meta(html, "og:url")).toBe(`${ORIGIN}/list/aB3%24x9`);
     expect(meta(html, "og:image")).toBe(`${ORIGIN}/api/preview/aB3%24x9.jpg?v=7750-6700`);
     expect(meta(html, "twitter:image")).toBe(meta(html, "og:image"));
     expect(meta(html, "twitter:card")).toBe("summary_large_image");
-  });
-
-  it("does not call a partial sum the price of the build", async () => {
-    const html = await (await (await setup({ ...BUILD, psu: ["psu:a"] }))("/list/aB3xQ9")).text();
-    expect(meta(html, "og:title")).toBe("מפרט מחשב");
-    const eilat = await (
-      await (
-        await setup({ ...BUILD, storage: ["ssd:a"] })
-      )("/list/aB3xQ9")
-    ).text();
-    expect(meta(eilat, "og:title")).toBe("מפרט מחשב: ₪8,450");
   });
 
   it("counts repeated parts and follows retired ids", async () => {
@@ -214,8 +202,7 @@ describe("GET /list/:id", () => {
         await setup({ cpu: ["cpu:old"], memory: ["ram:a", "ram:a"] })
       )("/list/aB3xQ9")
     ).text();
-    expect(meta(html, "og:title")).toContain("₪4,001");
-    expect(meta(html, "og:description")).toContain("RAM: 2× 32GB DDR5");
+    expect(meta(html, "og:image")).toContain("?v=4001-");
   });
 
   it.each([

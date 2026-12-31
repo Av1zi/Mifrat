@@ -115,9 +115,9 @@ long links or shorten product ids.
 
 ## Link previews
 
-Chat apps show a picture and a few lines of text under a `/list/<id>` link. They
-read them from the page's HTML, so the Worker (`preview-worker.ts`) fills in the
-Open Graph tags for that build. It also puts the build into the page, and the app
+Chat apps show a picture, a short title and the site's tagline under a `/list/<id>`
+link. They read them from the page's HTML, so the Worker (`preview-worker.ts`) fills
+in the Open Graph tags for that build. The text does not list parts: the picture does. It also puts the build into the page, and the app
 then skips `GET /api/lists/<id>`: opening a link still costs one Worker request.
 
 The picture is `/api/preview/<id>.jpg`. Drawing it on request would exceed the free

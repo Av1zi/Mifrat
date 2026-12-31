@@ -10,7 +10,6 @@
  */
 import { composeJpeg, openPack, type Piece, type Placed } from "./scripts/preview-jpeg.mjs";
 import * as L from "./scripts/preview-layout.mjs";
-import { BUILD_SLOTS } from "./src/build";
 import { PAGE_BUILD_ID } from "./src/lists";
 import type { BuildMap } from "./src/state";
 import { esc } from "./src/utils";
@@ -31,7 +30,6 @@ export interface PreviewPart {
 /** The parts people ask about first, then what stands in for one that is missing. */
 const SLOT_ORDER = ["cpu", "gpu", "memory", "motherboard", "storage", "cooler", "psu", "case", "extras"];
 const MAIN_SLOTS = 3;
-const SHORT_LABELS: Record<string, string> = { gpu: "GPU", memory: "RAM", psu: "PSU" };
 
 async function asset(assets: Assets, origin: string, path: string): Promise<Response> {
   const res = await assets.fetch(new Request(origin + path));
@@ -99,7 +97,6 @@ export interface BuildFacts {
   count: number;
   price: Total;
   eilat: Total;
-  lines: string[];
 }
 
 function sum(parts: PreviewPart[], column: 1 | 2): Total {
@@ -114,18 +111,11 @@ function sum(parts: PreviewPart[], column: 1 | 2): Total {
   return total;
 }
 
-function labelOf(slot: string): string {
-  return SHORT_LABELS[slot] ?? BUILD_SLOTS.find((s) => s.id === slot)?.label.en ?? slot;
-}
-
 export function buildFacts(parts: PreviewPart[]): BuildFacts {
   return {
     count: parts.reduce((n, part) => n + part.count, 0),
     price: sum(parts, 1),
     eilat: sum(parts, 2),
-    lines: mainFirst(parts)
-      .flat()
-      .map(({ slot, count, product }) => `${labelOf(slot)}: ${count > 1 ? `${count}× ` : ""}${product[0]}`),
   };
 }
 
@@ -213,22 +203,18 @@ export function pictureVersion({ price, eilat }: BuildFacts): string {
   return `${price.amount}-${eilat.amount}`;
 }
 
+/** Short on purpose: the picture shows the build. The description stays the site's own, from index.html. */
+const LINK_TITLE = "מפרט מחשב · mifrat.me";
+
 /** The app's HTML with this build's preview tags, and the build for the app to open. */
 export function listPage(html: string, origin: string, id: string, build: BuildMap, facts: BuildFacts): string {
-  const { count, price, eilat, lines } = facts;
-  const title =
-    price.priced === count
-      ? `מפרט מחשב: ₪${digits(price.amount)}${eilat.priced === count ? ` · באילת: ₪${digits(eilat.amount)}` : ""}`
-      : "מפרט מחשב";
   const path = encodeURIComponent(id);
   const tags: Record<string, string> = {
     "og:url": `${origin}/list/${path}`,
-    "og:title": title,
-    "og:description": lines.join("\n") || "קישור למפרט מחשב",
+    "og:title": LINK_TITLE,
     "og:image": `${origin}/api/preview/${path}.jpg?v=${pictureVersion(facts)}`,
   };
   tags["twitter:title"] = tags["og:title"];
-  tags["twitter:description"] = tags["og:description"];
   tags["twitter:image"] = tags["og:image"];
   for (const [name, value] of Object.entries(tags)) html = setMeta(html, name, value);
   const data = JSON.stringify({ id, build }).replace(/</g, "\\u003c");
