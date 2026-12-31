@@ -238,15 +238,52 @@ def _shekels(field) -> int | None:
     return int(match[1].replace(",", "")) if match else None
 
 
+def _ivory_sale_prices(tables, box) -> tuple[dict[str, int] | None, str]:
+    """Read a sale page, where a table replaces the usual price box contents.
+
+    The page repeats the table for phones and desktops, and the empty box still
+    carries the sale price (seen live on 161344 and 119969, 2026-12-31). All of
+    them must agree before a price is used.
+    """
+    mains, regionals = set(), set()
+    for table in tables:
+        regular = table.css("td.discount-price:not(.eilat-sale-price) .price_product_page")
+        regional = table.css("td.discount-price.eilat-sale-price .price_product_page")
+        names_eilat = table.css('[class*="eilat"]') or "אילת" in table.xpath("string(.)").get()
+        if len(regular) != 1 or len(regional) > 1 or (names_eilat and not regional):
+            return None, "missing_price_field" if not regular or not regional else "ambiguous_price_field"
+        mains.add(_shekels(regular))
+        regionals.add(_shekels(regional) if regional else NO_EILAT_PRICE)
+    if len(mains) != 1 or len(regionals) != 1:
+        return None, "ambiguous_price_field"
+    main, eilat = mains.pop(), regionals.pop()
+    if not main or eilat is None or box.attrib.get("data-price") != str(main):
+        return None, "unreadable_price"
+    if eilat == NO_EILAT_PRICE:
+        return {"regular_price_ils": main}, NO_EILAT_PRICE
+    return _ivory_price_pair(main, eilat)
+
+
+def _ivory_price_pair(main: int | None, eilat: int | None) -> tuple[dict[str, int] | None, str]:
+    if main is None or eilat is None or not (0 < eilat <= main):
+        return None, "unreadable_price"
+    if not plausible(eilat, main):
+        return None, "implausible_price"
+    return {"price_ils": eilat, "regular_price_ils": main}, "price_observed"
+
+
 def _ivory_prices(response) -> tuple[dict[str, int] | None, str]:
     """Read the two actual checkout prices from the product's own price box.
 
-    Some items show only a regular price (Ivory own-brand cases, sale items;
-    seen live on 85512, 2026-12-30). That is an answer, not a missed field.
+    Some items show only a regular price (seen live on 85512, 2026-12-30).
+    That is an answer, not a missed field.
     """
     box = response.css("#pricetotalitemjs")
     if len(box) != 1:
         return None, "missing_price_box" if not box else "ambiguous_price_box"
+    sale_tables = response.css("#productInfo table.sale-price-tbl")
+    if sale_tables and not box.css(".print-actual-price"):
+        return _ivory_sale_prices(sale_tables, box)
     regional = box.css(".eilatprice_product #priceforeilat")
     regular = box.css(".print-actual-price")
     if len(regular) == 1 and not box.css('[id*="eilat"], [class*="eilatprice"]'):
@@ -255,12 +292,7 @@ def _ivory_prices(response) -> tuple[dict[str, int] | None, str]:
     if len(regional) != 1 or len(regular) != 1:
         return None, "missing_price_field" if not regional or not regular else "ambiguous_price_field"
 
-    main, eilat = _shekels(regular), _shekels(regional)
-    if main is None or eilat is None or not (0 < eilat <= main):
-        return None, "unreadable_price"
-    if not plausible(eilat, main):
-        return None, "implausible_price"
-    return {"price_ils": eilat, "regular_price_ils": main}, "price_observed"
+    return _ivory_price_pair(_shekels(regular), _shekels(regional))
 
 
 def ivory_detail_eilat_price(response, catalog_id: str | None) -> dict[str, int] | None:
