@@ -1990,17 +1990,6 @@
       "1pc:214160",
       "tms:MS-CHA-H810M-F"
     ],
-    "model:motherboard:b760m-b760mgkd5dark-dark-gkd5-ms-ter-terminator-microatx": [
-      "1pc:207681",
-      "tms:MS-TER-B760MGKD5DARK"
-    ],
-    "model:motherboard:b760m-gkd5-terminator-wifi-microatx": [
-      "1pc:221410",
-      "tms:MS-TER-B760M-GKD5-WIFI"
-    ],
-    "model:motherboard:b760m-d5-terminator-v2-wifi-microatx": [
-      "tms:MS-TER-B760MD5WIFI"
-    ],
     "model:motherboard:b850m-gkd5-icraft-wifi-microatx": [
       "tms:MS-ICRAFT-B850MGKD5WF"
     ],
@@ -2042,6 +2031,41 @@
     ],
     "model:motherboard:a520m-challenger-k-microatx": [
       "1pc:179759"
+    ],
+    "model:motherboard:b760m-d5l-milestone-v2-microatx": [
+      "1pc:207685",
+      "tms:MS-MIL-B760MD5LV2"
+    ],
+    "model:motherboard:b760m-gaming-ice-wifi-microatx": [
+      "1pc:207686",
+      "tms:MS-B760MGAMINGWIFIICE"
+    ],
+    "model:motherboard:b850m-challenger-wifi-microatx": [
+      "1pc:207692",
+      "tms:MS-CHA-B850MPLUSWIFI"
+    ],
+    "model:motherboard:b850m-dark-terminator-wifi-microatx": [
+      "tms:MS-TER-B850MDARKWIFI"
+    ],
+    "model:motherboard:b850m-esport-wifi6e-microatx": [
+      "1pc:221412",
+      "tms:MS-ESP-B850M-WIFI6E"
+    ],
+    "model:motherboard:b850m-cafe-i-pro-microatx": [
+      "1pc:212379",
+      "tms:MS-B850MI-CAFEPRO"
+    ],
+    "model:motherboard:challenger-wifi-z890m-microatx": [
+      "1pc:179763",
+      "tms:MS-CHA-Z890M-WIFI"
+    ],
+    "model:case:bu-cobalt-era-era-itx-itx-tg": [
+      "1pc:95750",
+      "tms:ERA-ITX-BU"
+    ],
+    "model:case:chp-era-era-gold-itx-itx-tg-gold": [
+      "1pc:84138",
+      "tms:ERA-ITX-CHP"
     ]
   },
   "products": {
@@ -3337,7 +3361,7 @@
     },
     "model:motherboard:b760m-gkd5-ice-terminator-atx": {
       "form_factor": "Micro-ATX",
-      "memory_max_gb": 64
+      "memory_max_gb": 96
     },
     "model:storage:0-3-c715-cras-1000gb-pcie3-m22280": {
       "interface": "M.2 PCIe 3.0 x4"
@@ -4500,15 +4524,6 @@
     "model:motherboard:challenger-f-h810m-microatx": {
       "memory_max_gb": 96
     },
-    "model:motherboard:b760m-b760mgkd5dark-dark-gkd5-ms-ter-terminator-microatx": {
-      "memory_max_gb": 64
-    },
-    "model:motherboard:b760m-gkd5-terminator-wifi-microatx": {
-      "memory_max_gb": 64
-    },
-    "model:motherboard:b760m-d5-terminator-v2-wifi-microatx": {
-      "memory_max_gb": 192
-    },
     "model:motherboard:b850m-gkd5-icraft-wifi-microatx": {
       "memory_max_gb": 128
     },
@@ -4538,6 +4553,33 @@
     },
     "model:motherboard:a520m-challenger-k-microatx": {
       "memory_max_gb": 64
+    },
+    "model:motherboard:b760m-d5l-milestone-v2-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b760m-gaming-ice-wifi-microatx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:b850m-challenger-wifi-microatx": {
+      "memory_max_gb": 96
+    },
+    "model:motherboard:b850m-dark-terminator-wifi-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:b850m-esport-wifi6e-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:motherboard:b850m-cafe-i-pro-microatx": {
+      "memory_max_gb": 192
+    },
+    "model:motherboard:challenger-wifi-z890m-microatx": {
+      "memory_max_gb": 128
+    },
+    "model:case:bu-cobalt-era-era-itx-itx-tg": {
+      "max_gpu_length_mm": 295
+    },
+    "model:case:chp-era-era-gold-itx-itx-tg-gold": {
+      "max_gpu_length_mm": 295
     }
   },
   "field_evidence": {
@@ -6013,9 +6055,9 @@
         "reason": "The model name says it; the shop lists another size."
       },
       "memory_max_gb": {
-        "source": "https://maxsun.com/products/terminator-b760m-gkd5",
+        "source": "https://www.maxsun.com/products/terminator-b760-gkd5-ice",
         "variant": "Maxsun Terminator B760M GKD5 ICE WiFi",
-        "label": "Maximum memory 64 GB",
+        "label": "Maximum memory 96 GB",
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
@@ -10185,36 +10227,6 @@
         "reason": "No shop states it. Fills a blank."
       }
     },
-    "model:motherboard:b760m-b760mgkd5dark-dark-gkd5-ms-ter-terminator-microatx": {
-      "memory_max_gb": {
-        "source": "https://maxsun.com/products/terminator-b760m-gkd5",
-        "variant": "Maxsun Terminator B760M GKD5 Dark",
-        "label": "Maximum memory 64 GB",
-        "unit": "GB",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
-    "model:motherboard:b760m-gkd5-terminator-wifi-microatx": {
-      "memory_max_gb": {
-        "source": "https://maxsun.com/products/terminator-b760m-gkd5",
-        "variant": "Maxsun Terminator B760M GKD5 WiFi",
-        "label": "Maximum memory 64 GB",
-        "unit": "GB",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
-    "model:motherboard:b760m-d5-terminator-v2-wifi-microatx": {
-      "memory_max_gb": {
-        "source": "https://maxsun.com/products/terminator-b760m-d5-1",
-        "variant": "Maxsun Terminator B760M D5 V2 WiFi",
-        "label": "Maximum memory 192 GB",
-        "unit": "GB",
-        "conditions": "Checked 2026-12-31 against the source page.",
-        "reason": "No shop states it. Fills a blank."
-      }
-    },
     "model:motherboard:b850m-gkd5-icraft-wifi-microatx": {
       "memory_max_gb": {
         "source": "https://www.maxsun.com//products/ms-icraft-b850m-gkd5-wifi",
@@ -10331,6 +10343,96 @@
         "variant": "Maxsun Challenger A520M-K",
         "label": "Maximum memory 64 GB",
         "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-d5l-milestone-v2-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/milestone-b760m-d5p",
+        "variant": "Maxsun Milestone B760M D5L V2",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b760m-gaming-ice-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/b760m-gaming-wifi-ice",
+        "variant": "Maxsun B760M Gaming ICE WiFi DDR4",
+        "label": "Maximum memory 64 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-challenger-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-challenger-b850m-plus-wifi",
+        "variant": "Maxsun Challenger B850M Plus WIFI6",
+        "label": "Maximum memory 96 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-dark-terminator-wifi-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-terminator-b850m-dark-wifi",
+        "variant": "Maxsun Terminator B850M Dark WiFi",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-esport-wifi6e-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-esport-b850m-wifi6e",
+        "variant": "Maxsun Esport B850M WIFI6E",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:b850m-cafe-i-pro-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/ms-b850m-i-cafe-pro",
+        "variant": "Maxsun B850M I-Cafe PRO",
+        "label": "Maximum memory 192 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:motherboard:challenger-wifi-z890m-microatx": {
+      "memory_max_gb": {
+        "source": "https://www.maxsun.com/products/challenger-z890m-wifi-1",
+        "variant": "Maxsun Challenger Z890M WIFI6",
+        "label": "Maximum memory 128 GB",
+        "unit": "GB",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:bu-cobalt-era-era-itx-itx-tg": {
+      "max_gpu_length_mm": {
+        "source": "https://lanoc.org/review/cases/fractal-era-itx?showall=1",
+        "variant": "Fractal Design ERA Cobalt TG",
+        "label": "Maximum GPU length 295 mm",
+        "unit": "mm",
+        "conditions": "Checked 2026-12-31 against the source page.",
+        "reason": "No shop states it. Fills a blank."
+      }
+    },
+    "model:case:chp-era-era-gold-itx-itx-tg-gold": {
+      "max_gpu_length_mm": {
+        "source": "https://lanoc.org/review/cases/fractal-era-itx?showall=1",
+        "variant": "Fractal Design ERA TG Gold",
+        "label": "Maximum GPU length 295 mm",
+        "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
       }
