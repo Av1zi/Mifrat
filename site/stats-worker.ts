@@ -14,6 +14,7 @@
  * `visitors:month:<month>`, `visitors:all`) are added in when reading.
  */
 
+import { weekStart } from "./src/activity";
 import { BUILD_SLOTS } from "./src/build";
 import { israelParts } from "./src/ops/rules";
 import type { PopularData, VisitorStats } from "./src/popular";
@@ -70,31 +71,52 @@ export async function countVisit(
 
 export async function visitorStats(db: StatsDb): Promise<VisitorStats> {
   const { results } = await db
-    .prepare("SELECT name, value FROM ops_meta WHERE name LIKE 'visitors:%'")
+    .prepare("SELECT name, value FROM ops_meta WHERE name LIKE 'visitors:%' ORDER BY name")
     .all<{ name: string; value: string }>();
   const days = new Map<string, number>();
+  const fresh = new Map<string, number>();
   const months = new Map<string, number>();
   let all = 0;
   const add = (totals: Map<string, number>, period: string, n: number): void =>
     void totals.set(period, (totals.get(period) ?? 0) + n);
+  const oldDays: Array<[string, number]> = [];
+  let oldAll = 0;
   for (const { name, value } of results) {
     const [, kind, period] = name.split(":");
-    if (kind === "all") all += Number(value);
-    else if (kind === "day") add(days, period, Number(value));
+    if (kind === "all") oldAll = Number(value);
+    else if (kind === "day") oldDays.push([period, Number(value)]);
     else if (kind === "month") add(months, period, Number(value));
     else {
       const count = JSON.parse(value) as { day: number; month: number; first: number };
       add(days, kind, count.day);
+      add(fresh, kind, count.first);
       if (count.month > 0) add(months, kind.slice(0, 7), count.month);
       all += count.first;
     }
   }
-  const newest = (totals: Map<string, number>, limit: number): VisitorStats["days"] =>
+  // The old rows kept no new visitors per day, but they cover only the first
+  // two days: everyone was new on the first, so the rest were new on the second.
+  all += oldAll;
+  for (const [day, visitors] of oldDays) {
+    const isNew = Math.min(visitors, oldAll);
+    oldAll -= isNew;
+    add(days, day, visitors);
+    add(fresh, day, isNew);
+  }
+  const newest = (totals: Map<string, number>, limit: number) =>
     [...totals]
       .map(([period, visitors]) => ({ period, visitors }))
       .sort((a, b) => b.period.localeCompare(a.period))
       .slice(0, limit);
-  return { days: newest(days, HISTORY_DAYS), months: newest(months, HISTORY_MONTHS), all };
+  const firstDay = [...days.keys()].sort()[0];
+  const began = firstDay === undefined ? null : weekStart(firstDay);
+  const inFirstWeek = [...fresh].filter(([day]) => weekStart(day) === began);
+  return {
+    days: newest(days, HISTORY_DAYS).map((d) => ({ ...d, fresh: fresh.get(d.period) ?? 0 })),
+    months: newest(months, HISTORY_MONTHS),
+    all,
+    firstWeek: began === null ? null : { period: began, visitors: inFirstWeek.reduce((sum, [, n]) => sum + n, 0) },
+  };
 }
 
 const SLOTS = BUILD_SLOTS.map((s) => s.id).filter((id) => id !== "extras");

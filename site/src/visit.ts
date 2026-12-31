@@ -5,6 +5,8 @@
  * Activity while the site is open is counted separately (activity.ts).
  */
 
+import { readItem } from "./storage";
+
 export const VISIT_KEY = "mifrat:visit";
 
 interface VisitEnv {
@@ -52,10 +54,25 @@ export async function countVisit({ storage, fetch, skip, now }: VisitEnv): Promi
   }
 }
 
-/** Do Not Track or Global Privacy Control is on, or the browser is automated. */
+/** Set from the admin console's Metrics tab, to leave the owner's browser out. */
+export const IGNORE_KEY = "mifrat:not-counted";
+/** Claude's desktop browser pane and headless browsers, used to check the site. */
+const TEST_BROWSER_RE = /\bClaude\b|Electron\/|Headless/i;
+
+export function isTestBrowser(userAgent: string): boolean {
+  return TEST_BROWSER_RE.test(userAgent);
+}
+
+/** Tracking signals, automated browsers, and browsers the owner left out. */
 export function optedOut(): boolean {
   const nav = navigator as Navigator & { globalPrivacyControl?: boolean };
-  return nav.globalPrivacyControl === true || nav.doNotTrack === "1" || nav.webdriver === true;
+  return (
+    nav.globalPrivacyControl === true ||
+    nav.doNotTrack === "1" ||
+    nav.webdriver === true ||
+    isTestBrowser(nav.userAgent) ||
+    readItem(IGNORE_KEY) === "1"
+  );
 }
 
 export function countThisVisit(): void {

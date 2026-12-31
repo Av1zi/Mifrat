@@ -118,7 +118,9 @@ long links or shorten product ids.
 `stats-worker.ts` keeps aggregate counts only. `POST /api/visit` adds one to the
 day's row in `ops_meta`; month and all-time totals are sums of those rows. The
 browser decides whether it was already counted from the date in `mifrat:visit`,
-so no identifier is sent. The console's Metrics tab shows the totals.
+so no identifier is sent. Browsers matched by `optedOut` (`src/visit.ts`) are
+skipped: tracking signals, Claude's test browsers, and any browser left out with
+the button on the console's Metrics tab, which shows the totals.
 `GET /api/popular` (off, `POPULAR_ENABLED` in `src/popular.ts`) ranks parts
 across builds with a link.
 

@@ -9,6 +9,8 @@ import { html, type Html } from "../ui/html";
 import { ilDateKey, ilDay, ilTime, ils, n, pct } from "./format";
 
 export interface MetricsData {
+  /** This browser is left out of the counts (visit.ts). */
+  ignored?: boolean;
   visitors: VisitorStats | null;
   activity: ActivityStats | null;
   index: IndexRow[] | null;
@@ -41,6 +43,12 @@ export function average(points: Point[]): number | null {
   return known.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
 }
 
+/** Weekly counts began a day after daily ones; the first week's real total replaces the short one. */
+export function mergeFirstWeek(weeks: ActivityStats["weeks"], first: VisitorStats["firstWeek"]): ActivityStats["weeks"] {
+  if (!first) return weeks;
+  return [...weeks.filter((w) => w.period !== first.period), first].sort((a, b) => b.period.localeCompare(a.period));
+}
+
 /** Full weeks only: this week is still running, and the first counted one began partway. */
 export function weeklyAverage(weeks: ActivityStats["weeks"], today: string): number | null {
   const full = weeks.slice(0, -1).filter((w) => w.period < weekStart(today));
@@ -58,30 +66,47 @@ export function axisTop(max: number): number {
   return [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 20].map((m) => m * unit).find((v) => v >= max && v % 2 === 0) ?? max;
 }
 
+type Tone = "new" | "back" | "plain";
+
+const TONE_LABEL: Record<Tone, string> = { new: "New", back: "Returning", plain: "" };
+
 interface Column {
   /** Shown under the column; most are blank to keep the axis quiet. */
   tick: string;
-  tip: string;
-  value: number | null;
+  /** null: nothing to show there, so the column does not react. */
+  tip: { title: string; text: string; note?: string } | null;
+  /** Stacked from the bottom up. */
+  parts: Array<{ tone: Tone; value: number }>;
 }
 
-/** Columns from zero with an optional line over them, both on one axis. */
-function columns(label: string, cols: Column[], line?: Array<number | null>): Html {
-  const top = axisTop(Math.max(0, ...cols.map((c) => c.value ?? 0)));
-  const at = (v: number) => 100 - (100 * v) / top;
-  const points = (line ?? [])
-    .flatMap((v, i) => (v === null ? [] : [`${((i + 0.5) * 100) / cols.length},${at(v).toFixed(2)}`]))
-    .join(" ");
+const sum = (c: Column): number => c.parts.reduce((total, p) => total + p.value, 0);
+
+/** Stacked columns from zero. The hovered or tapped one shows its numbers right above it. */
+function columns(label: string, cols: Column[]): Html {
+  const top = axisTop(Math.max(0, ...cols.map(sum)));
+  const labelled = cols.length <= 14;
+  const side = (i: number) => (i < cols.length / 3 ? "start" : i >= (2 * cols.length) / 3 ? "end" : "mid");
   return html`<div class="colchart" role="group" aria-label="${label}">
     <div class="colchart__axis" aria-hidden="true"><span>${n(top)}</span><span>${n(top / 2)}</span><span>0</span></div>
     <div class="colchart__plot">
-      ${cols.map((c, i) => html`<div class="colchart__col${i > cols.length / 2 ? " colchart__col--end" : ""}" tabindex="0" role="img" aria-label="${c.tip}">
-        <span class="colchart__bar" style="${`height:${c.value ? (100 * c.value) / top : 0}%`}"></span>
-        <span class="colchart__tip" aria-hidden="true">${c.tip}</span>
-      </div>`)}
-      ${points.includes(" ") ? html`<svg class="colchart__line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${points}"></polyline></svg>` : ""}
+      ${cols.map((c, i) => {
+        if (!c.tip) return html`<div class="colchart__col"></div>`;
+        const total = sum(c);
+        const split = c.parts.length > 1;
+        const spoken = [c.tip.title, c.tip.text, ...(split ? c.parts.map((p) => `${TONE_LABEL[p.tone]} ${p.value}`) : []), c.tip.note ?? ""];
+        return html`<div class="colchart__col is-live" tabindex="0" role="img" aria-label="${spoken.filter(Boolean).join(", ")}" style="${`--h:${(100 * total) / top}%`}">
+          <span class="colchart__stack">${[...c.parts].reverse().filter((p) => p.value > 0).map((p) => html`<span class="colchart__part colchart__part--${p.tone}" style="${`flex-grow:${p.value}`}"></span>`)}</span>
+          ${labelled && total > 0 ? html`<span class="colchart__value" aria-hidden="true">${n(total)}</span>` : ""}
+          <span class="colchart__tip colchart__tip--${side(i)}" aria-hidden="true">
+            <span class="colchart__when">${c.tip.title}</span>
+            <strong>${c.tip.text}</strong>
+            ${split ? [...c.parts].reverse().map((p) => html`<span class="colchart__row"><span class="colchart__key colchart__part--${p.tone}"></span>${TONE_LABEL[p.tone]}<b>${n(p.value)}</b></span>`) : ""}
+            ${c.tip.note ? html`<span class="colchart__when">${c.tip.note}</span>` : ""}
+          </span>
+        </div>`;
+      })}
     </div>
-    <div class="colchart__ticks" aria-hidden="true">${cols.map((c) => html`<span>${c.tick}</span>`)}</div>
+    <div class="colchart__ticks${cols.length > 14 ? " colchart__ticks--tight" : ""}" aria-hidden="true">${cols.map((c) => html`<span>${c.tick}</span>`)}</div>
   </div>`;
 }
 
@@ -89,22 +114,27 @@ function dayLabel(day: string): string {
   return ilDay(`${day}T12:00:00Z`);
 }
 
+function plural(value: number, one: string): string {
+  return `${n(value)} ${one}${value === 1 ? "" : "s"}`;
+}
+
 function visitorChart(days: VisitorStats["days"], today: string): Html {
-  // Six extra days, so the first columns have a full week behind their average.
-  const all = daySeries(days, today, CHART_DAYS + 6);
-  const shown = all.slice(6);
-  const line = shown.map((p, i) => (p.visitors === null || p.day === today ? null : average(all.slice(i, i + 7))));
-  const cols = shown.map((p, i) => ({
-    tick: (shown.length - 1 - i) % 7 === 0 ? dayLabel(p.day).replace(/^\w+,? /, "") : "",
-    value: p.visitors,
-    tip: p.visitors === null
-      ? `${dayLabel(p.day)}: not counted yet`
-      : `${dayLabel(p.day)}${p.day === today ? " (so far)" : ""}: ${n(p.visitors)} visitors${line[i] == null ? "" : `, 7-day average ${avgText(line[i])}`}`,
-  }));
+  // Starts at the first counted day, so a young site is not a mostly empty graph.
+  const counted = days.length ? (Date.parse(today) - Date.parse(days.at(-1)!.period)) / DAY_MS + 1 : 0;
+  const size = Math.min(CHART_DAYS, Math.max(7, counted));
+  const fresh = new Map(days.map((d) => [d.period, d.fresh]));
+  const cols = daySeries(days, today, size).map(({ day, visitors }, i): Column => {
+    const isNew = fresh.get(day) ?? 0;
+    return {
+      tick: size <= 14 || (size - 1 - i) % 7 === 0 ? dayLabel(day).replace(/^\w+,? /, "") : "",
+      tip: visitors === null ? null : { title: dayLabel(day), text: plural(visitors, "visitor"), note: day === today ? "Today, so far" : undefined },
+      parts: visitors === null ? [] : [{ tone: "back", value: visitors - isNew }, { tone: "new", value: isNew }],
+    };
+  });
   return html`<section class="panel">
     <h2 class="panel__title">Visitors per day</h2>
-    <p class="legend"><span class="legend__item"><span class="cal__swatch colchart__key"></span>Visitors</span><span class="legend__item"><span class="colchart__linekey"></span>Average of the last 7 days</span></p>
-    ${columns("Visitors per day, last 30 days", cols, line)}
+    <p class="legend"><span class="legend__item"><span class="colchart__key colchart__part--new"></span>New devices</span><span class="legend__item"><span class="colchart__key colchart__part--back"></span>Returning devices</span></p>
+    ${columns("Visitors per day", cols)}
   </section>`;
 }
 
@@ -117,11 +147,18 @@ function liveChart(live: ActivityStats["live"], now: Date): Html {
     const h = Math.floor(Date.parse(w.at) / hour);
     peak.set(h, Math.max(peak.get(h) ?? 0, w.browsers));
   }
-  const cols = Array.from({ length: 24 }, (_, i) => {
+  const cols = Array.from({ length: 24 }, (_, i): Column => {
     const h = current - 23 + i;
-    const time = ilTime(new Date(h * hour).toISOString());
+    const time = (at: number) => ilTime(new Date(at * hour).toISOString());
     const value = peak.get(h) ?? 0;
-    return { tick: (23 - i) % 4 === 0 ? time : "", value, tip: `${time}: up to ${n(value)} at once` };
+    return {
+      tick: (23 - i) % 4 === 0 ? time(h) : "",
+      tip: {
+        title: h === current ? `Since ${time(h)}` : `${time(h)} to ${time(h + 1)}`,
+        text: value ? `Up to ${n(value)} at once` : "Nobody",
+      },
+      parts: [{ tone: "plain", value }],
+    };
   });
   return html`<section class="panel">
     <h2 class="panel__title">On the site, last 24 hours</h2>
@@ -176,7 +213,7 @@ function hotBuilds(items: HotItems, d: MetricsData): Html {
   </table></div>`;
 }
 
-function periodTable(title: string, list: VisitorStats["days"], label: (period: string) => string): Html {
+function periodTable(title: string, list: ActivityStats["weeks"], label: (period: string) => string): Html {
   return html`<div><h3>${title}</h3><div class="table-wrap"><table class="table">
     <thead><tr><th>Period</th><th class="num">Visitors</th></tr></thead>
     <tbody>${list.length
@@ -192,8 +229,11 @@ export function metricsView(d: MetricsData, now: Date, days: number): Html {
       <p class="panel__lede">Not available here. The counts come from the Worker on the deployed site.</p></section>`;
   }
   const today = ilDateKey(now);
-  const count = (list: VisitorStats["days"] | undefined, period: string) =>
+  const count = (list: ActivityStats["weeks"] | undefined, period: string) =>
     list ? list.find((r) => r.period === period)?.visitors ?? 0 : null;
+  const weeks = mergeFirstWeek(activity?.weeks ?? [], visitors?.firstWeek ?? null);
+  const freshOn = (from: string) =>
+    visitors ? visitors.days.filter((r) => r.period >= from).reduce((total, r) => total + r.fresh, 0) : null;
   // Averages use finished days, so a morning does not drag them down.
   const finished = daySeries(visitors?.days ?? [], shift(today, -1), 30);
   const last7 = average(finished.slice(-7));
@@ -210,15 +250,19 @@ export function metricsView(d: MetricsData, now: Date, days: number): Html {
     <section class="tiles">
       ${tile(n(activity?.now), "on the site now", "live-now")}
       ${tile(n(count(visitors?.days, today)), "visitors today")}
-      ${tile(n(count(activity?.weeks, weekStart(today))), "visitors this week")}
+      ${tile(n(activity || visitors ? count(weeks, weekStart(today)) : null), "visitors this week")}
       ${tile(n(count(visitors?.months, today.slice(0, 7))), "visitors this month")}
       ${tile(n(visitors?.all), "visitors since counting began")}
     </section>
     <section class="tiles">
+      ${tile(n(freshOn(today)), "new devices today")}
+      ${tile(n(freshOn(shift(today, -6))), "new devices, last 7 days")}
       ${tile(avgText(last7), `daily average, last 7 days${trend}`)}
       ${tile(avgText(average(finished)), "daily average, last 30 days")}
-      ${tile(avgText(weeklyAverage(activity?.weeks ?? [], today)), "weekly average, full weeks")}
+      ${tile(avgText(weeklyAverage(weeks, today)), "weekly average, full weeks")}
     </section>
+    <p class="metrics__self">${d.ignored ? "This browser is not counted." : "Your own visits from this browser are counted."}
+      <button type="button" class="btn btn--ghost btn--sm" id="ignore-me">${d.ignored ? "Count this browser" : "Don't count this browser"}</button></p>
     ${visitors ? visitorChart(visitors.days, today) : ""}
     ${activity ? liveChart(activity.live, now) : ""}
     ${hot ? html`
@@ -237,10 +281,10 @@ export function metricsView(d: MetricsData, now: Date, days: number): Html {
     <section class="panel">
       <details>
         <summary>All numbers, and how they are counted</summary>
-        <p class="panel__lede metrics__how">A visitor is a browser: one person on a phone and a PC counts twice, and clearing site data counts again. Browsers that ask not to be tracked are left out. "On the site now" is browsers with the page visible in the last 5 to 10 minutes. The weekly average skips the current week and the first one counted. Views are kept for 90 days.</p>
+        <p class="panel__lede metrics__how">A visitor is a browser: one person on a phone and a PC counts twice, and clearing site data counts again. A device is new the first time its browser is ever counted. Browsers that ask not to be tracked, Claude's test browsers and browsers you leave out above are not counted. "On the site now" is browsers with the page visible in the last 5 to 10 minutes. The weekly average skips the current week and the first one counted. Views are kept for 90 days.</p>
         <div class="metrics__tables">
           ${periodTable("By day", visitors?.days ?? [], dayLabel)}
-          ${periodTable("By week", activity?.weeks ?? [], (p) => `From ${dayLabel(p)}`)}
+          ${periodTable("By week", weeks, (p) => `From ${dayLabel(p)}`)}
           ${periodTable("By month", visitors?.months ?? [], (p) => p)}
         </div>
       </details>

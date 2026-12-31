@@ -12,10 +12,13 @@ export interface PopularData {
 }
 
 export interface VisitorStats {
+  /** `fresh`: the visitors whose browser had never been counted before. */
   /** Newest first. */
-  days: Array<{ period: string; visitors: number }>;
+  days: Array<{ period: string; visitors: number; fresh: number }>;
   months: Array<{ period: string; visitors: number }>;
   all: number;
+  /** The week counting began: everyone in it was new, so its total is exact. */
+  firstWeek: { period: string; visitors: number } | null;
 }
 
 /**
