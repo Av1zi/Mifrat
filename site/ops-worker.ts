@@ -7,7 +7,7 @@
  * Storage: the existing `mifrat-lists` D1 database (binding LISTS_DB), tables `ops_alerts` (one row per open/closed finding key),
  * `ops_runs` (Nano run reports) and `ops_meta` (daily-report date, abuse
  * window, visitor counts from stats-worker.ts, activity counts from
- * activity-worker.ts). See migrations/0002_ops.sql. All writes are bounded: one upsert
+ * activity-worker.ts, visitor reports from report-worker.ts). See migrations/0002_ops.sql. All writes are bounded: one upsert
  * per changed finding per cron tick, one row per Nano run (pruned at 60
  * days), never per visitor request.
  *
@@ -20,6 +20,7 @@
  */
 
 import { activityStats, liveNow, pruneActivity } from "./activity-worker";
+import { listReports, markReport, openReports, pruneReports } from "./report-worker";
 import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
 import { visitorStats } from "./stats-worker";
 import { dailyReport, type PushMessage } from "./src/ops/report";
@@ -62,6 +63,7 @@ export const DEFAULT_ORIGIN = "https://mifrat.me";
 export const REPORT_HOUR_ISRAEL = 10;
 const RUN_RETENTION_DAYS = 60;
 const MAX_EVENT_BYTES = 2048;
+const MAX_MARK_BYTES = 256;
 const EVENT_VENDORS = new Set(["tms", "onepc", "ksp", "tms_eilat", "ksp_eilat", "ksp_detail", "ksp_covers"]);
 const OUTCOMES = new Set(["ok", "blocked", "failed", "partial"]);
 
@@ -331,7 +333,9 @@ export async function maybeDailyReport(
   const done = await env.LISTS_DB.prepare("SELECT value FROM ops_meta WHERE name = 'daily_report'")
     .first<{ value: string }>();
   if (done?.value === date) return null;
-  const msg: PushMessage = status ? dailyReport(status, findings, now) : {
+  // The report still goes out when the count cannot be read.
+  const waiting = await openReports(env.LISTS_DB).catch(() => 0);
+  const msg: PushMessage = status ? dailyReport(status, findings, now, waiting) : {
     title: `Mifrat daily report · ${date} · report unavailable`,
     message: `${NO_STATUS.title}\n${NO_STATUS.detail}\nCheck the admin console for details.`,
     priority: 3,
@@ -382,6 +386,11 @@ export async function runCron(env: OpsEnv, now: Date, fetcher: typeof fetch = fe
     }
     try {
       await pruneActivity(env.LISTS_DB, now);
+    } catch {
+      // Retention is best-effort.
+    }
+    try {
+      await pruneReports(env.LISTS_DB, now);
     } catch {
       // Retention is best-effort.
     }
@@ -531,17 +540,23 @@ export function resetRebuildCooldown(): void {
   lastRebuild = 0;
 }
 
+/** The browser resends the admin password by itself, so other sites must be refused. */
+function crossSite(request: Request): Response | null {
+  const origin = request.headers.get("origin");
+  const site = request.headers.get("sec-fetch-site");
+  return (site !== null && site !== "same-origin") || (origin !== null && origin !== new URL(request.url).origin)
+    ? json({ error: "cross-site request" }, 403)
+    : null;
+}
+
 /**
  * POST /api/admin/rebuild: dispatch ops-report.yml (it regenerates data/ops
  * and pushes; the push redeploys the site). Needs GH_DISPATCH_TOKEN, a
  * fine-grained token for this repo only with "Actions: Read and write".
  */
 async function handleRebuild(request: Request, env: OpsEnv, fetcher: typeof fetch): Promise<Response> {
-  const origin = request.headers.get("origin");
-  const site = request.headers.get("sec-fetch-site");
-  if ((site !== null && site !== "same-origin") || (origin !== null && origin !== new URL(request.url).origin)) {
-    return json({ error: "cross-site request" }, 403);
-  }
+  const foreign = crossSite(request);
+  if (foreign) return foreign;
   if (!env.GH_DISPATCH_TOKEN) {
     return json({ error: "Set the GH_DISPATCH_TOKEN Worker secret to enable this button (docs/ops-alerts.md)." }, 501);
   }
@@ -572,7 +587,22 @@ async function handleRebuild(request: Request, env: OpsEnv, fetcher: typeof fetc
   return json({ ok: true, started_at: new Date(now).toISOString() }, 202);
 }
 
-/** /api/admin/{runs,alerts,visitors,activity} (GET) and /api/admin/rebuild (POST), same password as the page. */
+/** POST /api/admin/reports: mark one report handled, or open it again. */
+async function handleMark(request: Request, env: OpsEnv): Promise<Response> {
+  const foreign = crossSite(request);
+  if (foreign) return foreign;
+  if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
+  let input: unknown;
+  try {
+    input = JSON.parse((await readBodyCapped(request, MAX_MARK_BYTES)) ?? "");
+  } catch {
+    return json({ error: "body must be JSON" }, 400);
+  }
+  const status = await markReport(env.LISTS_DB, input, new Date());
+  return json(status === 200 ? { ok: true } : { error: status === 404 ? "no such report" : "bad request" }, status);
+}
+
+/** /api/admin/{runs,alerts,visitors,activity,reports} (GET), /api/admin/{rebuild,reports} (POST), same password as the page. */
 export async function handleAdmin(path: string, request: Request, env: OpsEnv, fetcher: typeof fetch = fetch): Promise<Response> {
   if (path === "/api/admin/rebuild") {
     if (request.method !== "POST") return json({ error: "method not allowed" }, 405);
@@ -580,9 +610,11 @@ export async function handleAdmin(path: string, request: Request, env: OpsEnv, f
     if (refused) return refused;
     return handleRebuild(request, env, fetcher);
   }
-  if (request.method !== "GET") return json({ error: "method not allowed" }, 405);
+  const marking = path === "/api/admin/reports" && request.method === "POST";
+  if (request.method !== "GET" && !marking) return json({ error: "method not allowed" }, 405);
   const refused = await adminAuth(request, env);
   if (refused) return refused;
+  if (marking) return handleMark(request, env);
   if (!env.LISTS_DB) return json({ error: "storage unavailable" }, 500);
   if (path === "/api/admin/runs") {
     const { results } = await env.LISTS_DB.prepare(
@@ -591,6 +623,7 @@ export async function handleAdmin(path: string, request: Request, env: OpsEnv, f
     return json({ runs: results });
   }
   if (path === "/api/admin/visitors") return json(await visitorStats(env.LISTS_DB));
+  if (path === "/api/admin/reports") return json({ reports: await listReports(env.LISTS_DB) });
   if (path === "/api/admin/activity") {
     const now = new Date();
     const liveOnly = new URL(request.url).searchParams.has("live");

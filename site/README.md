@@ -152,6 +152,15 @@ day. View writes stop at 10,000 a day to leave D1 quota for build links, and the
 cron deletes live windows after 2 days and views after 90. If any of this changes
 what it collects, update the privacy and cookie pages in both languages in the same change.
 
+## Visitor reports
+
+`POST /api/report` stores a wrong or missing spec with the visitor's suggested fix
+(the flags on a product's spec sheet) or a bug (footer). `report-worker.ts` keeps each
+one as a row in `ops_meta`, with nothing about the sender: 30 a day per address, 200 a
+day in all. The console's Reports tab lists them and marks them handled; the daily
+phone report says how many are waiting. A suggestion never changes the catalog by
+itself: check it, then record it as a cited override in `data/specs/`.
+
 To provision a new environment, from `site/` with the owner's Wrangler login:
 
 ```bash

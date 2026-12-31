@@ -57,6 +57,24 @@
   text-decoration: underline;
 }
 
+.site-footer__report {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--sp-2);
+  min-height: 2.5rem;
+  padding: 0 var(--sp-3);
+  border: 1px solid var(--ink-line-2);
+  border-radius: var(--radius-sm);
+  color: var(--ink-text-1);
+  font-size: var(--fs-sm);
+}
+
+.site-footer__report:hover {
+  border-color: var(--ink-text-3);
+  color: var(--ink-white);
+}
+
 .site-footer__col a:hover,
 .site-footer__contact:hover {
   color: var(--ink-white);
