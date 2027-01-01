@@ -14,7 +14,8 @@ set now spread over several products has no single successor and stays
 detached, which `scripts/check_ledgers.py` reports as a failure.
 
 `data/matching/decision_anchors.json` seeds the memory for ids retired before
-the catalog carried it.
+the catalog carried it. An override's own `listing_keys` do the same for a pin
+whose product was already off sale when the pin was added.
 """
 
 from __future__ import annotations
@@ -47,12 +48,28 @@ def decision_pids(overrides: dict | None = None, dismissed: dict | None = None) 
     return pids - {""}
 
 
-def load(previous: dict | None, seed: dict | None = None) -> dict:
-    """The previous build's memory over the committed seed."""
+def override_anchors(listing_keys: dict) -> dict[str, dict]:
+    """Memory entries from the listings each override says it was written for."""
+    anchors = {}
+    for pid, keys in listing_keys.items():
+        kind, _, rest = pid.partition(":")
+        if kind in {"mpn", "sku"} or not keys:
+            continue
+        category = rest.partition(":")[0] if kind in {"model", "manual"} else kind
+        anchors[pid] = {"category": category, "listing_keys": sorted(keys)}
+    return anchors
+
+
+def load(previous: dict | None, seed: dict | None = None, listing_keys: dict | None = None) -> dict:
+    """The previous build's memory, over the committed seed, over the overrides' own anchors."""
     if seed is None:
         seed = qa_reporting.read_json(SEED, {})
+    if listing_keys is None:
+        listing_keys = qa_reporting.read_json(OVERRIDES, {}).get("listing_keys") or {}
     carried = (previous or {}).get("decision_memory") or {}
-    return {part: {**(seed.get(part) or {}), **(carried.get(part) or {})} for part in EMPTY}
+    memory = {part: {**(seed.get(part) or {}), **(carried.get(part) or {})} for part in EMPTY}
+    memory["products"] = {**override_anchors(listing_keys), **memory["products"]}
+    return memory
 
 
 def _holders(products: list[dict]) -> dict[str, dict]:

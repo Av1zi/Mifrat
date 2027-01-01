@@ -58,11 +58,16 @@ from scripts.ledger_budgets import BUDGETS  # noqa: E402
 MATCHING = ROOT / "data" / "matching"
 IMAGES = ROOT / "data" / "images"
 RAW = ROOT / "data" / "raw"
+PUBLISHED = ROOT / "data" / "ops" / "memory.json"
 RESTING_DISMISSALS = "Dismissals at rest"
+RESTING_MANUAL = "Manual products at rest"
 RETAINED_PAIRS = "Blocked pairs retained for gone listings"
 RETAINED_OVERRIDE = "retained for a confirmed-gone listing"
 DORMANT_OVERRIDE = "at rest, its product is not on sale"
 CONFIRMED_OVERRIDE = "confirmed by its sources"
+RESTING_NOTES = {RETAINED_PAIRS: "reviewed retention",
+                 RESTING_DISMISSALS: "product off sale or dispute ended",
+                 RESTING_MANUAL: "every listing was published once and is off sale"}
 
 
 def _read(path: Path, default):
@@ -100,6 +105,11 @@ def dormant_pids(catalog: dict) -> set[str]:
             if anchor.get("listing_keys") and present.isdisjoint(anchor["listing_keys"])}
 
 
+def published_keys() -> set[str]:
+    """Every listing key a past catalog shipped: a mistyped key is never one."""
+    return set(_read(PUBLISHED, {}).get("pids") or {})
+
+
 def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
                     effects: dict | None = None) -> tuple[list[str], list[str]]:
     overrides = reference.load_overrides()
@@ -134,6 +144,7 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
                                            {key: anchors[key] for key in unreached
                                             if key not in held and anchors.get(key)}, RAW)
     dormant = dormant_pids(catalog)
+    published = published_keys()
     for key in unreached:
         if key in held:
             warn.append(f"override {key} retained for a paused source ({', '.join(anchors[key])})")
@@ -141,7 +152,7 @@ def check_overrides(catalog: dict, paused: PausedListings | None = None, *,
             warn.append(f"override {key} retained for a temporarily missing listing ({', '.join(missing[key])})")
         elif key in retained:
             warn.append(f"override {key} {RETAINED_OVERRIDE} ({retained[key]})")
-        elif key in dormant:
+        elif key in dormant and published.issuperset(anchors.get(key) or []):
             warn.append(f"override {key} {DORMANT_OVERRIDE}")
         else:
             hard.append(f"override {key} reaches no product")
@@ -740,6 +751,22 @@ def _unmatched_manual_products(catalog: dict, products: list[dict], retained: se
     return [pid for pid in unmatched if pid not in missing]
 
 
+def split_resting_manual(catalog: dict, unmatched: list[str], products: list[dict],
+                         published: set[str]) -> tuple[list[str], list[str]]:
+    """Separate groupings that lost their listings from groupings of sold-out products.
+
+    A grouping names its listings, so it applies again by itself when one returns.
+    """
+    present = set(catalog.get("source_listing_keys") or []) | {
+        row.get("listing_key") for row in catalog.get("listings") or []}
+    keys = {str(p.get("product_id")): set(p.get("listing_keys") or []) for p in products}
+    lost, resting = [], []
+    for pid in unmatched:
+        sold_out = bool(keys[pid]) and keys[pid] <= published and present.isdisjoint(keys[pid])
+        (resting if sold_out else lost).append(pid)
+    return lost, resting
+
+
 def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
                   qa: dict | None = None, detail_diagnostics: dict | None = None) -> dict[str, list[str]]:
     listing_keys = {str(e.get("listing_key")) for e in catalog.get("listings") or []}
@@ -747,8 +774,10 @@ def check_budgets(catalog: dict, paused: PausedListings | None = None, *,
     manual = _read(MATCHING / "manual_products.json", {})
     out: dict[str, list[str]] = {}
 
-    out["manual products with no live listing"] = _unmatched_manual_products(
-        catalog, manual.get("products") or [], listing_keys | paused.keys)
+    products = manual.get("products") or []
+    out["manual products with no live listing"], out[RESTING_MANUAL] = split_resting_manual(
+        catalog, _unmatched_manual_products(catalog, products, listing_keys | paused.keys),
+        products, published_keys())
     observed = listing_keys | paused.keys | set(catalog.get("source_listing_keys") or [])
     pairs = manual.get("blocked_pairs") or []
     absent = {k for pair in pairs for k in pair
@@ -916,9 +945,8 @@ def main() -> int:
             print(f"  {label:42} unverified (budget {BUDGETS[label]})")
             continue
         reasons[label] = len(items)
-        if label in {RETAINED_PAIRS, RESTING_DISMISSALS}:
-            print("  %-42s %4d (%s)" % (label, len(items), "reviewed retention" if label == RETAINED_PAIRS
-                                        else "product off sale or dispute ended"))
+        if label in RESTING_NOTES:
+            print("  %-42s %4d (%s)" % (label, len(items), RESTING_NOTES[label]))
             if args.verbose:
                 for item in items:
                     print("      " + item)
