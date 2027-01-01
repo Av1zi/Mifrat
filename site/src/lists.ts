@@ -196,7 +196,7 @@ async function readError(res: Response): Promise<string> {
 }
 
 /** A stalled connection must end in the fallback, not an endless spinner. */
-const API_TIMEOUT_MS = 15000;
+export const API_TIMEOUT_MS = 15000;
 
 /** POST the build, resolve with the short id (deduped server-side). */
 export async function createListLink(build: BuildMap): Promise<string> {

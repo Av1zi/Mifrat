@@ -68,11 +68,12 @@ export async function countActivity(db: StatsDb, report: ActivityReport, now: Da
   if (report.week) await db.prepare(ADD).bind(`week:${weekStart(date)}`, 1).run();
   const views = report.parts.length + report.builds.length;
   if (views === 0) return;
+  // Past the day's limit the total is not written either, so no row comes back.
   const total = await db
-    .prepare(`${ADD} RETURNING value`)
-    .bind(`views:${date}:t:`, views)
+    .prepare(`${ADD} WHERE CAST(value AS INTEGER) <= ?3 RETURNING value`)
+    .bind(`views:${date}:t:`, views, MAX_VIEWS_PER_DAY)
     .first<{ value: string }>();
-  if (Number(total?.value) > MAX_VIEWS_PER_DAY) return;
+  if (!total || Number(total.value) > MAX_VIEWS_PER_DAY) return;
   for (const id of report.parts) await db.prepare(ADD).bind(`views:${date}:p:${id}`, 1).run();
   for (const id of report.builds) await db.prepare(ADD_BUILD).bind(`views:${date}:b:${id}`, id).run();
 }

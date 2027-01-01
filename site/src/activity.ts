@@ -16,6 +16,10 @@ const MAX_REMEMBERED = 300;
 /** The first report waits this long, so it can carry the page's own part. */
 const FIRST_REPORT_MS = 5000;
 const CHECK_MS = 30_000;
+/** After a failed report: wait this long, twice as long each time it fails again. */
+const RETRY_MS = 5 * 60_000;
+const MAX_RETRY_MS = 60 * 60_000;
+const MAX_RETRY_AFTER_MS = 24 * 60 * 60_000;
 
 export interface ActivityReport {
   /** First report of this browser in the current 5 minutes. */
@@ -69,6 +73,13 @@ function parse(raw: string | null): Remembered {
   return { day: "", window: -1, seen: [] };
 }
 
+/** A Retry-After header, in seconds or as a date; 0 when missing or unreadable. */
+function retryAfterMs(header: string | null, now: number): number {
+  if (!header) return 0;
+  const ms = /^\d+$/.test(header.trim()) ? Number(header) * 1000 : Date.parse(header) - now;
+  return Number.isFinite(ms) ? Math.min(Math.max(ms, 0), MAX_RETRY_AFTER_MS) : 0;
+}
+
 interface TrackerEnv {
   storage: Pick<Storage, "getItem" | "setItem" | "removeItem">;
   fetch: typeof fetch;
@@ -77,6 +88,8 @@ interface TrackerEnv {
 
 export function createTracker({ storage, fetch, now }: TrackerEnv) {
   const pending: string[] = [];
+  let failures = 0;
+  let pausedUntil = 0;
   return {
     view(kind: Kind, id: string): void {
       const key = `${kind}:${id}`;
@@ -92,6 +105,7 @@ export function createTracker({ storage, fetch, now }: TrackerEnv) {
     async report(leaving: boolean): Promise<void> {
       try {
         const at = now();
+        if (at.getTime() < pausedUntil) return;
         const day = israelDay(at);
         const window = Math.floor(at.getTime() / LIVE_WINDOW_MS);
         const before = storage.getItem(ACTIVITY_KEY);
@@ -107,13 +121,19 @@ export function createTracker({ storage, fetch, now }: TrackerEnv) {
         pending.splice(0, batch.length);
         const of = (kind: Kind) => batch.filter((k) => k.startsWith(`${kind}:`)).map((k) => k.slice(2));
         const report: ActivityReport = { live, week: last.day < weekStart(day), parts: of("p"), builds: of("b") };
-        const sent = await fetch("/api/activity", {
+        const res = await fetch("/api/activity", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify(report),
           keepalive: true,
-        }).then((res) => res.ok, () => false);
-        if (sent) return;
+        }).catch(() => null);
+        if (res?.ok) {
+          failures = 0;
+          return;
+        }
+        const wait = Math.min(RETRY_MS * 2 ** failures, MAX_RETRY_MS);
+        failures++;
+        pausedUntil = at.getTime() + Math.max(wait, retryAfterMs(res?.headers.get("retry-after") ?? null, at.getTime()));
         // Not counted: forget it, so a later report tries again.
         pending.unshift(...batch);
         if (storage.getItem(ACTIVITY_KEY) !== after) return;

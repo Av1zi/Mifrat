@@ -77,7 +77,7 @@ function renderApp(): void {
         currency = next;
         setCurrency(currency);
         // The FX fetch is opt-in: ILS mode makes zero external requests.
-        if (currency === "USD") void ensureFxRate();
+        loadFxRate();
         renderApp();
       },
       onTheme(next) {
@@ -90,13 +90,30 @@ function renderApp(): void {
   renderRoute();
 }
 
+/** Prices show in shekels until the rate arrives, then the page is drawn again in dollars. */
+function loadFxRate(): void {
+  if (currency !== "USD") return;
+  void ensureFxRate().then((arrived) => {
+    if (!arrived || currency !== "USD") return;
+    const top = window.scrollY;
+    renderRoute();
+    requestAnimationFrame(() => window.scrollTo({ top }));
+  });
+}
+
 function routeError(main: HTMLElement, err: unknown): void {
   console.error("[route]", err);
   mount(main, errorState(lang, err));
 }
 
 function renderRoute(): void {
-  const main = document.getElementById("main-content")!;
+  // Each page gets its own container. One that finishes loading after the
+  // visitor moved on then draws into a detached element, not over the new page.
+  const previous = document.getElementById("main-content")!;
+  const main = previous.cloneNode(false) as HTMLElement;
+  const focused = document.activeElement === previous;
+  previous.replaceWith(main);
+  if (focused) main.focus({ preventScroll: true });
   const route = parseRoute();
   syncPickContext(route);
   syncNav();
@@ -180,7 +197,7 @@ window.addEventListener("hashchange", () => {
 
 // FX is opt-in: only USD display needs the frankfurter rate, so ILS-default
 // visitors make zero third-party requests on load.
-if (currency === "USD") void ensureFxRate();
+loadFxRate();
 startActivity();
 renderApp();
 countThisVisit();

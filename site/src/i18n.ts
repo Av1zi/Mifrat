@@ -552,6 +552,7 @@ const STRINGS = {
     compatChecksEmpty: "בחרו לפחות שני רכיבים שקשורים זה לזה (למשל מעבד ולוח אם) כדי להריץ בדיקות.",
     buildSaved: "נשמרה",
     saveBuild: "שמירה",
+    buildSaveFailed: "הרשימה לא נשמרה, כי הדפדפן לא מאפשר לאתר לשמור מידע נוסף. כדי לא לאבד אותה, צרו קישור ושמרו אותו.",
     selectionHeading: "בחירה",
     storeHeading: "חנות",
     buildEmptyNote: "עוד לא נבחרו רכיבים",
@@ -959,6 +960,7 @@ const STRINGS = {
     compatChecksEmpty: "Pick at least two related parts (say a CPU and a motherboard) to run checks.",
     buildSaved: "Saved",
     saveBuild: "Save",
+    buildSaveFailed: "This list was not saved, because the browser is not letting the site store more. To keep it, create a link and save that.",
     selectionHeading: "Selection",
     storeHeading: "Store",
     buildEmptyNote: "No parts picked yet",
@@ -1235,6 +1237,18 @@ const COMPAT_MESSAGES: Record<CompatCode, Record<Lang, (p: CompatParams) => stri
     he: (p) => `נבחרו ${p.drives} כונני 3.5 אינץ', ומספר התאים המתאימים במארז הוא ${p.bays}`,
     en: (p) => `${p.drives} 3.5" drives, but the case's 3.5" bay count is ${p.bays}`,
   },
+  driveBays25: {
+    he: (p) => `נבחרו ${p.drives} כונני 2.5 אינץ', ומספר המקומות הפנויים להם במארז הוא ${p.bays}`,
+    en: (p) => `${p.drives} 2.5" drives, but the case's free bay count for them is ${p.bays}`,
+  },
+  psuSata: {
+    he: (p) => `נבחרו ${p.drives} כונני SATA, ומספר חיבורי החשמל מסוג SATA בספק הכוח הוא ${p.plugs}`,
+    en: (p) => `${p.drives} SATA drives, but the power supply's SATA connector count is ${p.plugs}`,
+  },
+  gpuSlots: {
+    he: (p) => `נבחרו ${p.cards} כרטיסי מסך, ומספר חריצי ה-PCIe x16 בלוח האם הוא ${p.slots}`,
+    en: (p) => `${p.cards} graphics cards, but the motherboard's PCIe x16 slot count is ${p.slots}`,
+  },
   rearConnectors: {
     he: () => "החיבורים בלוח הזה נמצאים מאחור. יש לוודא שהמארז תומך בלוחות כאלה",
     en: () => "This motherboard has its connectors on the back. Check that the case supports such boards",
@@ -1391,7 +1405,7 @@ export function buildFootNote(lang: Lang, parts: number, stores: number): string
     : `${partsCount(lang, parts)} · cheapest price per part, from ${stores === 1 ? "1 store" : `${stores} stores`}`;
 }
 
-type OkCheck = "socket" | "memoryType" | "memorySpeed" | "coolerSocket" | "boardForm" | "gpuLength" | "coolerFit" | "psu" | "psuGpu";
+type OkCheck = "socket" | "memoryType" | "memorySpeed" | "storage" | "coolerSocket" | "boardForm" | "gpuLength" | "coolerFit" | "psu" | "psuGpu";
 
 /** A compatibility check that passed, with the value it matched on when the specs carry it. */
 export function compatOkMessage(
@@ -1413,6 +1427,8 @@ export function compatOkMessage(
       return (he ? "סוג הזיכרון ונפחו מתאימים ללוח האם" : "Memory type and capacity suit the motherboard") + detail(spec("motherboard", "memory_type") || spec("memory", "memory_type"));
     case "memorySpeed":
       return (he ? "מהירות הזיכרון בטווח שהלוח מצהיר עליו" : "Memory speed is within what the board lists") + detail(spec("memory", "speed_mhz") ? `${spec("memory", "speed_mhz")}MHz` : "");
+    case "storage":
+      return he ? "בלוח האם יש מספיק חיבורים לכוננים" : "The motherboard has enough connections for the drives";
     case "coolerSocket":
       return he ? "הקירור תומך בשקע המעבד" : "The cooler supports the CPU socket";
     case "boardForm":

@@ -37,6 +37,8 @@ export async function renderProduct(
   mount(container, loadingState(lang));
 
   const [loaded, siteMeta] = await Promise.allSettled([loadCategory(category), loadMeta()]);
+  // The visitor left while this loaded: the title and address are not ours now.
+  if (!container.isConnected) return;
   const products = loaded.status === "fulfilled" ? loaded.value : [];
   const product = products.find((p) => p.id === productId);
   if (!product) {
@@ -46,6 +48,7 @@ export async function renderProduct(
       const destination = products.some((p) => p.id === successor)
         ? category
         : (await loadIndex().catch(() => [])).find(([id]) => id === successor)?.[1];
+      if (!container.isConnected) return;
       if (destination) {
         const pick = new URLSearchParams(location.hash.split("?")[1]).get("pick");
         navigate(productHash(destination, successor) + (pick ? "?pick=" + encodeURIComponent(pick) : ""));

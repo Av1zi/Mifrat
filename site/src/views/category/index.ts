@@ -64,6 +64,8 @@ export async function renderCategory(
     mount(container, errorState(lang, err));
     return;
   }
+  // The visitor left while this loaded: the title and address are not ours now.
+  if (!container.isConnected) return;
 
   // Legacy ?p=<id> links (from before per-product pages) go to the product page.
   if (!params.pick && params.productId) {
@@ -79,6 +81,7 @@ export async function renderCategory(
   const pickSlot = params.pick ? BUILD_SLOTS.find((s) => s.id === params.pick) ?? null : null;
   const storedBuild = pickSlot ? getPickBaseBuild() : getStoredBuild();
   const build = await loadBuildParts(storedBuild);
+  if (!container.isConnected) return;
   const targetSlotId = pickSlot?.id ?? slotForCategory(category)?.id ?? null;
 
   const products = all;

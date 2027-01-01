@@ -1,5 +1,5 @@
 import type { BuildMap } from "./state";
-import { readJson, writeJson } from "./storage";
+import { isPersisted, readJson, writeJson } from "./storage";
 
 const BUILDS_KEY = "mifrat:builds";
 
@@ -45,18 +45,22 @@ export function findSavedBuild(build: BuildMap): SavedBuild | undefined {
   return getSavedBuilds().find((b) => buildKey(b.build) === key);
 }
 
-/** Saves a copy (no-op when the same parts are already saved); returns the entry. */
-export function saveBuild(build: BuildMap, name = ""): SavedBuild {
-  const existing = findSavedBuild(build);
-  if (existing) return existing;
+/** Saved on the device, not only in this page's memory after a failed write. */
+export function isBuildSaved(build: BuildMap): boolean {
+  return isPersisted(BUILDS_KEY) && findSavedBuild(build) !== undefined;
+}
+
+/** Saves a copy (no-op when the same parts are already saved). False when the browser did not keep it. */
+export function saveBuild(build: BuildMap, name = ""): boolean {
+  if (isBuildSaved(build)) return true;
+  if (findSavedBuild(build)) return writeJson(BUILDS_KEY, getSavedBuilds());
   const entry: SavedBuild = {
     id: `b${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
     name: name.trim().slice(0, 60),
     build: structuredClone(build),
     savedAt: Date.now(),
   };
-  writeJson(BUILDS_KEY, [entry, ...getSavedBuilds()]);
-  return entry;
+  return writeJson(BUILDS_KEY, [entry, ...getSavedBuilds()]);
 }
 
 export function renameSavedBuild(id: string, name: string): void {

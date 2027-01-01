@@ -56,14 +56,21 @@ export function readItem(key: string): string | null {
   }
 }
 
-/** localStorage.setItem that never throws. */
-export function writeItem(key: string, value: string): void {
+/** localStorage.setItem that never throws. False when only this page remembers the value. */
+export function writeItem(key: string, value: string): boolean {
   try {
     localStorage.setItem(key, value);
     memory.delete(key);
+    return true;
   } catch {
     memory.set(key, value);
+    return false;
   }
+}
+
+/** False after a failed write: the value is gone once the page closes. */
+export function isPersisted(key: string): boolean {
+  return !memory.has(key);
 }
 
 export function readJson<T>(key: string, fallback: T): T {
@@ -76,9 +83,10 @@ export function readJson<T>(key: string, fallback: T): T {
   }
 }
 
-export function writeJson(key: string, value: unknown): void {
-  writeItem(key, JSON.stringify(value));
+export function writeJson(key: string, value: unknown): boolean {
+  const kept = writeItem(key, JSON.stringify(value));
   window.dispatchEvent(new Event(CHANGE_EVENT));
+  return kept;
 }
 
 /** Fires after any write here, and when another tab writes. Returns an unsubscribe. */

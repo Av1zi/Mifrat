@@ -8,6 +8,8 @@ import {
   buildHash,
   exitListRoute,
   getRegion,
+  getStoredBuild,
+  hasStoredBuild,
   MULTI_SLOTS,
   onListPath,
   productHash,
@@ -16,6 +18,7 @@ import {
   type BuildMap,
 } from "../../state";
 import type { Currency, Lang, Product, Region } from "../../types";
+import { buildKey } from "../../savedBuilds";
 import { rememberedPartName, rememberPartNames } from "../../partNames";
 import { displayName } from "../../utils";
 
@@ -74,8 +77,23 @@ export async function findProduct(
   return successor ? search(successor) : undefined;
 }
 
+function replaceBuild(target: BuildMap, next: BuildMap): void {
+  for (const key of Object.keys(target)) delete target[key];
+  Object.assign(target, next);
+}
+
+/** Brings `ctx.build` up to the stored draft, which another tab may have changed. True when it differed. */
+export function takeNewerDraft(ctx: BuilderCtx, known = buildKey(ctx.build)): boolean {
+  if (!ctx.ownDraft || !hasStoredBuild()) return false;
+  const stored = cleanBuild(getStoredBuild());
+  if (buildKey(stored) === known) return false;
+  replaceBuild(ctx.build, stored);
+  return true;
+}
+
 /** Resolve aliases and retain unavailable ids so an expiring source cannot erase saved selections. */
 export async function refreshParts(ctx: BuilderCtx): Promise<void> {
+  const asked = buildKey(ctx.build);
   const next = new Map<string, Product[]>();
   const pruned: BuildMap = {};
   await Promise.all(
@@ -95,8 +113,12 @@ export async function refreshParts(ctx: BuilderCtx): Promise<void> {
     })
   );
   rememberPartNames([...next.values()].flat().filter((p) => !p.unavailable).map((p) => [p.id, displayName(p)]));
-  for (const key of Object.keys(ctx.build)) delete ctx.build[key];
-  Object.assign(ctx.build, pruned);
+  // The visitor left while the parts loaded: storage and the address are not ours now.
+  if (!ctx.container.isConnected) return;
+  // The draft changed meanwhile (another tab, or a second edit here): show
+  // the newer one instead of writing the old one over it.
+  if (takeNewerDraft(ctx, asked)) return refreshParts(ctx);
+  replaceBuild(ctx.build, pruned);
   ctx.parts = next;
   if (ctx.ownDraft) persist(ctx);
 }

@@ -164,6 +164,14 @@ const FAN_W = 3;
 const AIO_W = 20;
 const AIR_COOLER_W = 5;
 
+/** Modules in a memory kit: the listed count, else the "2×" some makers put in the model; null when neither says. */
+export function memoryModules(p: Product): number | null {
+  const listed = spec(p, "module_count");
+  if (listed !== null) return listed;
+  const named = `${p.specs?.model ?? ""}`.match(/(?:^|\s)([1248])\s?×/);
+  return named ? Number(named[1]) : null;
+}
+
 /** Peak draw of one part, or null when it draws power we have no figure for. */
 export function partPower(slotId: string, p: Product): number | null {
   switch (slotId) {
@@ -177,7 +185,7 @@ export function partPower(slotId: string, p: Product): number | null {
     case "motherboard":
       return BOARD_W;
     case "memory":
-      return MODULE_W * (spec(p, "module_count") ?? 1);
+      return MODULE_W * (memoryModules(p) ?? 1);
     case "storage":
       if (p.specs?.type === "HDD" || spec(p, "rpm")) return HDD_W;
       return /^M\.2/i.test(String(p.specs?.form_factor ?? "")) || p.specs?.nvme === true ? M2_W : SATA_SSD_W;

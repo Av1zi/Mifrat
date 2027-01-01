@@ -141,6 +141,11 @@ export function syncPickContext(route: Route): void {
   else if (openSharedBuild) history.replaceState({ pickBase: openSharedBuild }, "", location.href);
 }
 
+/** False when nothing was ever stored, or the browser's site data was cleared. */
+export function hasStoredBuild(): boolean {
+  return readItem(BUILD_KEY) !== null;
+}
+
 export function setStoredBuild(build: BuildMap): void {
   writeItem(BUILD_KEY, JSON.stringify(build));
   openSharedBuild = null;
