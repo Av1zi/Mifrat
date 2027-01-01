@@ -3825,7 +3825,7 @@
 "ivory:64026":"model:case:elite-h9-white",
 "ivory:64482":"model:case:500fx-base-pure-black",
 "ivory:65778":"model:case:cs-cw-ivharw-white",
-"ivory:66126":"mpn:case:ivharwcsc1",
+"ivory:66126":"model:case:25-5-c1-mini-tower-black",
 "ivory:67493":"model:motherboard:b760m-d4-k-prime-microatx",
 "ivory:67841":"model:motherboard:fi-p-pro-wi-z790-atx",
 "ivory:67856":"model:motherboard:b760m-ddr4-p-pro-microatx",
@@ -13219,6 +13219,10 @@
 ],
 "model:case:24x3-4u-5-hot-superchassis-swap":[
 "Supermicro 4U 24X3.5 HOT-Swap 1200W",
+"case"
+],
+"model:case:25-5-c1-mini-tower-black":[
+"ivory hardware C1 5.25 Black",
 "case"
 ],
 "model:case:25-5-drive-flux-mid-optional-p10-silent-tower-black":[
@@ -29454,7 +29458,7 @@
 "storage"
 ],
 "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280":[
-"WD Green SN3000 NVMe SSD 2TB (WDS200T4G0E)",
+"WD Green SN3000 NVMe SSD 2TB",
 "storage"
 ],
 "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280-2":[
@@ -29762,7 +29766,7 @@
 "storage"
 ],
 "model:storage:wd40efpx-4000gb-sata":[
-"Western Digital WD Red Plus 4TB 3.5\" (WD40EFPX)",
+"Western Digital WD Red Plus 4TB 3.5\"",
 "storage"
 ],
 "model:storage:wd40efzz-4000gb-sata":[
@@ -31247,10 +31251,6 @@
 ],
 "mpn:case:i3neoargbblacknps":[
 "I3 NEO",
-"case"
-],
-"mpn:case:ivharwcsc1":[
-"ivory hardware C1 Ivharw Black",
 "case"
 ],
 "mpn:case:lan207rx":[
