@@ -91,6 +91,25 @@ class DecisionMemory(unittest.TestCase):
                         catalog(product("x"), decision_memory=memory, source_listing_keys=["yahav:b"])):
             self.assertEqual(check_ledgers.dormant_pids(present), set())
 
+    def test_a_pin_added_after_its_product_sold_out_is_remembered(self):
+        keys = {"model:case:old": ["tms:a"], "psu:msi:p1": ["ivory:b"], "mpn:case:1": ["tms:a"]}
+        memory = decision_memory.load(None, {}, keys)
+        self.assertEqual(memory["products"], {"model:case:old": {"category": "case", "listing_keys": ["tms:a"]},
+                                              "psu:msi:p1": {"category": "psu", "listing_keys": ["ivory:b"]}})
+        self.assertEqual(decision_memory.reattach(memory, [product("new", "tms:a")], {}), {"model:case:old": "new"})
+        # What a build saw on sale is newer than what the pin was written for.
+        carried = {"decision_memory": {"products": {"model:case:old": {"category": "case", "listing_keys": ["tms:z"]}}}}
+        self.assertEqual(decision_memory.load(carried, {}, keys)["products"]["model:case:old"]["listing_keys"], ["tms:z"])
+
+    def test_a_grouping_rests_only_when_its_listings_were_published_and_are_gone(self):
+        groups = [{"product_id": pid, "listing_keys": keys} for pid, keys in (
+            ("sold-out", ["tms:a", "ivory:b"]), ("mistyped", ["tms:a", "tms:typo"]),
+            ("still-listed", ["tms:c"]), ("empty", []))]
+        split = check_ledgers.split_resting_manual(
+            catalog(product("x", "ivory:z"), source_listing_keys=["tms:c"]), [g["product_id"] for g in groups],
+            groups, {"tms:a", "ivory:b", "tms:c"})
+        self.assertEqual(split, (["mistyped", "still-listed", "empty"], ["sold-out"]))
+
     def test_a_pin_its_sources_confirm_is_not_a_ledger_failure(self):
         def findings(**details):
             return check_ledgers.check_override_effect(
