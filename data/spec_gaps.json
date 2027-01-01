@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:01:52.318248+00:00",
+  "generated_at": "2027-01-01T23:31:57.936901+00:00",
   "gaps": [
     {
       "category": "case",
@@ -14,7 +14,7 @@
     {
       "category": "cpu",
       "label": "מעבד",
-      "count": 97,
+      "count": 98,
       "products": [
         "cpu:amd:ryzen-9-9950x3d",
         "cpu:amd:ryzen-9-9950x3d-tray",
@@ -662,6 +662,16 @@
       ]
     },
     {
+      "category": "cpu",
+      "label": "סוג זכרון",
+      "count": 12,
+      "products": [
+        "manual:cpu:1pc-189657-tms-c265kt",
+        "model:cpu:14900ks-tray",
+        "model:cpu:245k-tray"
+      ]
+    },
+    {
       "category": "cooler_air",
       "label": "גודל מאורר",
       "count": 12,
@@ -819,16 +829,6 @@
         "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
         "model:storage:1tb-2-5-iii-sata-ssd-x8-1000gb-sata-25",
         "model:storage:2280-5-t710-2000gb-m2pcie-m22280"
-      ]
-    },
-    {
-      "category": "cpu",
-      "label": "סוג זכרון",
-      "count": 11,
-      "products": [
-        "manual:cpu:1pc-189657-tms-c265kt",
-        "model:cpu:14900ks-tray",
-        "model:cpu:245k-tray"
       ]
     },
     {
@@ -3663,26 +3663,6 @@
     },
     {
       "category": "storage",
-      "label": "פנימי / חיצוני",
-      "count": 3,
-      "products": [
-        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
-        "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
-        "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
-      "label": "מהירות קריאה/כתיבה",
-      "count": 3,
-      "products": [
-        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
-        "model:storage:lite-vp4300-vp4300l2tbm28h-x4-2000gb-gen4x4-m22280",
-        "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280"
-      ]
-    },
-    {
-      "category": "storage",
       "label": "תצורה",
       "count": 3,
       "products": [
@@ -5859,6 +5839,24 @@
       "products": [
         "model:storage:1000gqn-sd250-sd250-1000gb-sata-25",
         "model:storage:512gqn-sd250-sd250-500gb-sata-25"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "פנימי / חיצוני",
+      "count": 2,
+      "products": [
+        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
+        "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280"
+      ]
+    },
+    {
+      "category": "storage",
+      "label": "מהירות קריאה/כתיבה",
+      "count": 2,
+      "products": [
+        "model:storage:2230-vp4000-2000gb-gen4x4-m22230",
+        "model:storage:lite-vp4300-x4-1000gb-gen4x4-m22280"
       ]
     },
     {
