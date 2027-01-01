@@ -21,7 +21,7 @@
 
 import { activityStats, liveNow, pruneActivity } from "./activity-worker";
 import { listReports, markReport, openReports, pruneReports } from "./report-worker";
-import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
+import { edgeTally, isWorkersDev, readBodyCapped, siteKey } from "./shared";
 import { visitorStats } from "./stats-worker";
 import { dailyReport, type PushMessage } from "./src/ops/report";
 import { evaluate, israelParts, runFinding, type Finding, type LiveFacts, type NanoRun, type PipelineRun } from "./src/ops/rules";
@@ -470,9 +470,8 @@ export async function handleEvent(request: Request, env: OpsEnv, now: Date): Pro
 const REALM = 'Basic realm="Mifrat scrape console", charset="UTF-8"';
 const MAX_FAILS_PER_10_MIN = 10;
 const FAIL_WINDOW_MS = 600_000;
-// Keyed by rateLimitKey (IPv6 by /64) like the lists limiter: keying on the
-// raw address let one host rotate through 2^64 sources in a /64 and never
-// trip the limit. Counted per data centre (edgeTally in shared.ts).
+// Keyed by siteKey (IPv6 by /48): one customer can hold a whole /48 and rotate
+// through it. Counted per data centre (edgeTally in shared.ts).
 
 /** null = authorized; otherwise the refusal to send. */
 export async function adminAuth(request: Request, env: OpsEnv, now = Date.now()): Promise<Response | null> {
@@ -482,7 +481,7 @@ export async function adminAuth(request: Request, env: OpsEnv, now = Date.now())
     return new Response(null, { status: 302, headers: { location: `${origin(env)}/admin/`, "cache-control": "no-store" } });
   }
   const password = env.ADMIN_PASSWORD || "";
-  const ip = rateLimitKey(request.headers.get("cf-connecting-ip") ?? "unknown");
+  const ip = siteKey(request.headers.get("cf-connecting-ip") ?? "unknown");
   if (!password) return new Response("Admin is locked: set the ADMIN_PASSWORD Worker secret.", { status: 403, headers: { "cache-control": "no-store" } });
   const failures = await edgeTally(`admin:${ip}`, FAIL_WINDOW_MS, now);
   if (failures.count() >= MAX_FAILS_PER_10_MIN) return new Response("Too many attempts, try again in 10 minutes.", { status: 429, headers: { "cache-control": "no-store", "retry-after": "600" } });
