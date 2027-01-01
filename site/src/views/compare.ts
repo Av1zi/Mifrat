@@ -204,6 +204,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
     mount(container, html`${hero()}${errorState(lang, err)}`);
     return;
   }
+  if (!container.isConnected) return;
   if (products.length === 0) {
     mount(container, empty());
     return;

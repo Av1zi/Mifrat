@@ -1,5 +1,5 @@
 import { boardSize, listedBoardSizes, supportedBoardSizes } from "./formFactors";
-import { cpuPower, gpuPower, intelCore, partPower } from "./power";
+import { cpuPower, gpuPower, intelCore, memoryModules, partPower } from "./power";
 import type { Product } from "./types";
 
 export interface BuildSlot {
@@ -532,6 +532,9 @@ export type CompatCode =
   | "sataPorts"
   | "driveInterface"
   | "driveBays"
+  | "driveBays25"
+  | "psuSata"
+  | "gpuSlots"
   | "rearConnectors"
   | "coolerPower"
   | "runsHot"
@@ -560,7 +563,7 @@ export function canConfirmFit(code: CompatCode, parts: Record<string, Product>, 
     case "socket": return hasCommonValue(cpuSocketsForProduct(cpu), motherboardSocketsForProduct(motherboard));
     case "memoryType": {
       // A kit that doesn't say how many modules it has is two at most.
-      const modules = kits.reduce((sum, p) => sum + (numSpec(p, ["module_count"]) ?? 2), 0);
+      const modules = kits.reduce((sum, p) => sum + (memoryModules(p) ?? 2), 0);
       return !!memoryTypeForProduct(motherboard) && boardMemoryMaxGb(motherboard) !== null &&
         modules <= (numSpec(motherboard, ["memory_slots"]) ?? 2) &&
         kits.every((p) => memoryTypeForProduct(p) && memoryCapacityGb(p) !== null);
@@ -573,6 +576,12 @@ export function canConfirmFit(code: CompatCode, parts: Record<string, Product>, 
       const radiator = numSpec(cooler, ["radiator_size_mm"]);
       if (radiator !== null) return caseRadiatorSizes(enclosure).length > 0 && aioFitsCase(cooler, enclosure);
       return numSpec(cooler, ["height_mm"]) !== null && numSpec(enclosure, ["max_cooler_height_mm"]) !== null;
+    }
+    case "m2Slots": {
+      const drives = lists.get("storage") ?? [];
+      return drives.every((p) => isM2(p) || (!!specText(p, "form_factor") && isSata(p))) &&
+        (!drives.some(isM2) || boardM2Slots(motherboard) !== null) &&
+        (drives.every(isM2) || numSpec(motherboard, ["sata_ports"]) !== null);
     }
     case "psuGpu": return numSpec(psu, ["wattage_w"]) !== null && cards.every((p) => numSpec(p, ["recommended_psu_w"]) !== null);
     case "psuLow": return numSpec(psu, ["wattage_w"]) !== null && !!cpu && partPower("cpu", cpu) !== null &&
@@ -719,7 +728,7 @@ function boardM2Slots(board: Product): number | null {
   return match ? Number(match[0]) : null;
 }
 
-function storageFindings(drives: Product[], board?: Product, case_?: Product): CompatIssue[] {
+function storageFindings(drives: Product[], board?: Product, case_?: Product, psu?: Product): CompatIssue[] {
   const out: CompatIssue[] = [];
   const m2 = drives.filter(isM2);
   const sata = drives.filter((p) => !isM2(p) && isSata(p));
@@ -733,9 +742,18 @@ function storageFindings(drives: Product[], board?: Product, case_?: Product): C
   if (drives.some((p) => /\b(SAS|U\.[23]|IDE)\b/i.test(`${specText(p, "interface")} ${p.name}`))) {
     out.push({ level: "warn", code: "driveInterface", params: {} });
   }
+  const plugs = psu ? numSpec(psu, ["sata_connectors"]) : null;
+  if (plugs !== null && sata.length > plugs) out.push({ level: "warn", code: "psuSata", params: { drives: sata.length, plugs } });
   const bays = case_ ? numSpec(case_, ["drive_bays_35"]) : null;
   const large = drives.filter((p) => /3\.5/.test(specText(p, "form_factor"))).length;
   if (bays !== null && large > bays) out.push({ level: "warn", code: "driveBays", params: { drives: large, bays } });
+  // A 2.5" drive can also sit in a free 3.5" bay.
+  const smallBays = case_ ? numSpec(case_, ["drive_bays_25"]) : null;
+  const small = drives.filter((p) => /2\.5/.test(specText(p, "form_factor"))).length;
+  if (bays !== null && smallBays !== null) {
+    const room = smallBays + Math.max(0, bays - large);
+    if (small > room) out.push({ level: "warn", code: "driveBays25", params: { drives: small, bays: room } });
+  }
   return out;
 }
 
@@ -764,9 +782,13 @@ function plugFinding(cards: Product[], psu: Product): CompatIssue | null {
   const eight = listed.length ? Math.max(...listed) : null;
   const plugs = cards.map(gpuPlugs);
   if (sixteen === 0 && plugs.some((p) => p.sixteen)) return { level: "note", code: "gpuAdapter", params: {} };
-  // An NVIDIA sheet may count the plugs of the bundled adapter.
-  const need = cards.reduce((sum, card, i) =>
-    sum + (sixteen && /GEFORCE/i.test(specText(card, "chipset")) ? 0 : plugs[i].eight), 0);
+  // An RTX 40 or 50 sheet may count the plugs of the bundled adapter, which a
+  // 16-pin cable replaces. Each such cable feeds one card; older cards have real 8-pin sockets.
+  const adapters = cards
+    .map((card, i) => (/GEFORCE RTX [45]0\d0/i.test(specText(card, "chipset")) ? plugs[i].eight : 0))
+    .sort((a, b) => b - a)
+    .slice(0, Math.max(0, (sixteen ?? 0) - plugs.filter((p) => p.sixteen).length));
+  const need = [...plugs.map((p) => p.eight), ...adapters.map((n) => -n)].reduce((sum, n) => sum + n, 0);
   if (eight !== null && need > eight) return { level: "warn", code: "gpuPlugs", params: { need, have: eight } };
   return null;
 }
@@ -845,7 +867,9 @@ export function checkCompatibility(
     const max = boardMemoryMaxGb(motherboard);
     const slots = numSpec(motherboard, ["memory_slots"]);
     if (max !== null && sumSpec(kits, "total_gb") > max) add("err", "memoryMax");
-    if (slots !== null && sumSpec(kits, "module_count") > slots) add("err", "memorySlots");
+    // A kit that doesn't say how many modules it has is one at least.
+    const modules = kits.reduce((sum, p) => sum + (memoryModules(p) ?? 1), 0);
+    if (slots !== null && modules > slots) add("err", "memorySlots");
   }
   // With a board picked, the board's own memory type decides.
   const cpuMemory = cpu && !motherboard ? memoryTypeForCpu(cpu) : null;
@@ -869,9 +893,12 @@ export function checkCompatibility(
     if (needs) add("err", "memoryRegistered", { needs });
   }
 
-  issues.push(...storageFindings(selected(selections, "storage", parts.storage), motherboard, case_));
+  issues.push(...storageFindings(selected(selections, "storage", parts.storage), motherboard, case_, psu));
 
   const cards = selected(selections, "gpu", gpu);
+  const x16 = motherboard ? numSpec(motherboard, ["pcie_x16_slots"]) : null;
+  const inX16 = cards.filter((card) => !/THUNDERBOLT|X1$/i.test(specText(card, "interface"))).length;
+  if (x16 !== null && inX16 > x16) add("warn", "gpuSlots", { cards: inX16, slots: x16 });
   if (case_ && cards.some((card) => !gpuFitsCase(card, case_))) add("err", "gpuLength");
 
   if (motherboard && case_ && !boardFitsCase(motherboard, case_)) {

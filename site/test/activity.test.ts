@@ -113,6 +113,10 @@ describe("activity counts", () => {
     await countActivity(db, report({ parts: ["cpu:a"] }), NOW);
     expect(names()).toEqual(["live:2026-12-30T18:05", "views:2026-12-30:t:"]);
     expect((await activityStats(db, NOW)).capped).toBe(true);
+    const total = () => sqlite.prepare("SELECT value FROM ops_meta WHERE name LIKE 'views:%'").get();
+    const before = total();
+    await countActivity(db, report({ live: false, parts: ["cpu:a"] }), NOW);
+    expect(total()).toEqual(before);
   });
 
   it("deletes old rows and nothing else", async () => {
@@ -186,7 +190,7 @@ describe("activity in the browser", () => {
   function browser(status = 204) {
     const data = new Map<string, string>();
     const sent: ActivityReport[] = [];
-    const env = { at: NOW, status };
+    const env = { at: NOW, status, retryAfter: "" };
     const open = () =>
       createTracker({
         storage: {
@@ -196,7 +200,10 @@ describe("activity in the browser", () => {
         },
         fetch: (async (_url, init) => {
           sent.push(JSON.parse(String(init?.body)));
-          return new Response(null, { status: env.status });
+          return new Response(null, {
+            status: env.status,
+            headers: env.retryAfter ? { "retry-after": env.retryAfter } : {},
+          });
         }) as typeof fetch,
         now: () => env.at,
       });
@@ -241,8 +248,32 @@ describe("activity in the browser", () => {
     await page.report(false);
     expect(b.data.has(ACTIVITY_KEY)).toBe(false);
     b.env.status = 204;
+    b.env.at = minutes(5);
     await page.report(false);
     expect(b.sent[1]).toEqual(b.sent[0]);
+  });
+
+  it("waits longer after each failure, and as long as the server asks", async () => {
+    const b = browser(503);
+    const page = b.open();
+    page.view("p", "cpu:a");
+    const sentBy = async (minute: number) => {
+      b.env.at = minutes(minute);
+      await page.report(false);
+      await page.report(true);
+      return b.sent.length;
+    };
+    expect(await sentBy(0)).toBe(1);
+    expect(await sentBy(4)).toBe(1);
+    expect(await sentBy(5)).toBe(2);
+    expect(await sentBy(14)).toBe(2);
+    b.env.retryAfter = "7200";
+    expect(await sentBy(15)).toBe(3);
+    expect(await sentBy(134)).toBe(3);
+    b.env.status = 204;
+    expect(await sentBy(135)).toBe(4);
+    expect(b.sent[3].parts).toEqual(["cpu:a"]);
+    expect(await sentBy(140)).toBe(5);
   });
 });
 

@@ -73,6 +73,7 @@ const CHECKS: Array<{ codes: CompatCode[]; needs: string[]; key: Parameters<type
   { codes: ["socket"], needs: ["cpu", "motherboard"], key: "socket" },
   { codes: ["memoryType", "memoryMax", "memorySlots"], needs: ["memory", "motherboard"], key: "memoryType" },
   { codes: ["memorySpeed"], needs: ["memory", "motherboard"], key: "memorySpeed" },
+  { codes: ["m2Slots", "sataPorts", "m2Sata", "driveInterface"], needs: ["storage", "motherboard"], key: "storage" },
   { codes: ["coolerSocket"], needs: ["cpu", "cooler"], key: "coolerSocket" },
   { codes: ["boardForm"], needs: ["motherboard", "case"], key: "boardForm" },
   { codes: ["gpuLength"], needs: ["gpu", "case"], key: "gpuLength" },

@@ -2,7 +2,7 @@ import { BUILD_SLOTS } from "../../build";
 import { t } from "../../i18n";
 import { icon } from "../../icons";
 import { canonicalizeListBuild, createListLink, LinkLimitError, listUrl } from "../../lists";
-import { findSavedBuild, saveBuild } from "../../savedBuilds";
+import { isBuildSaved, saveBuild } from "../../savedBuilds";
 import { appUrl, buildHash, buildItemCount, type BuildMap } from "../../state";
 import type { Lang } from "../../types";
 import { button } from "../../ui/button";
@@ -68,7 +68,7 @@ export function shareCard(ctx: BuilderCtx): Html {
   const { lang, build } = ctx;
   const empty = buildItemCount(build) === 0;
   const shortUrl = empty ? "" : knownLinks.get(shareKey(build)) ?? "";
-  const saved = !empty && findSavedBuild(build) !== undefined;
+  const saved = !empty && isBuildSaved(build);
   // The link is Latin text: its row reads left to right in both languages.
   return html`<div class="build-share">
       <div class="build-share__link" dir="ltr">
@@ -268,7 +268,10 @@ export function bindShare(ctx: BuilderCtx): void {
   on("export-text", (btn) => void copyText(exported("text"), btn, t(lang, "markupTextCopied")));
   on("save-build", (btn) => {
     if (buildItemCount(ctx.build) === 0) return;
-    saveBuild(ctx.build);
+    if (!saveBuild(ctx.build)) {
+      note(t(lang, "buildSaveFailed"));
+      return;
+    }
     btn.disabled = true;
     btn.classList.add("is-done");
     btn.innerHTML = html`${icon("check", 16)}<span>${t(lang, "buildSaved")}</span>`.value;

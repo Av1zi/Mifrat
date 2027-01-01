@@ -3,7 +3,7 @@ import { newBuildBody, t } from "../../i18n";
 import { fetchListBuild, isValidListId, ListNotFoundError } from "../../lists";
 import { icon } from "../../icons";
 import { getStoredBuild, removeFromBuild, savedHash, setOpenSharedBuild, type BuildMap } from "../../state";
-import { findSavedBuild } from "../../savedBuilds";
+import { isBuildSaved } from "../../savedBuilds";
 import { setPageTitle } from "../../titles";
 import type { Currency, Lang } from "../../types";
 import { confirmDialog } from "../../ui/confirm";
@@ -11,7 +11,7 @@ import { html, mount, type Html } from "../../ui/html";
 import { errorState, loadingState } from "../../ui/state";
 import { bindThumbs } from "../../ui/thumb";
 import { bindPageTabs, pageHero } from "../../ui/pageHero";
-import { cleanBuild, persist, refreshParts, type BuilderCtx } from "./parts";
+import { cleanBuild, persist, refreshParts, takeNewerDraft, type BuilderCtx } from "./parts";
 import { bindShare, rememberShortLink, shareCard } from "./share";
 import { slotsMarkup } from "./slots";
 import { checksMarkup, splitMarkup, statusMarkup, summarize } from "./summary";
@@ -63,7 +63,7 @@ function render(ctx: BuilderCtx): void {
     if (itemCount === 0) return;
     const sure = await confirmDialog({
       title: t(lang, "newBuildAsk"),
-      body: newBuildBody(lang, itemCount, findSavedBuild(ctx.build) !== undefined),
+      body: newBuildBody(lang, itemCount, isBuildSaved(ctx.build)),
       confirm: t(lang, "newBuildConfirm"),
       cancel: t(lang, "cancel"),
     });
@@ -77,6 +77,8 @@ function render(ctx: BuilderCtx): void {
     el.addEventListener("click", () => {
       const { slot, id } = el.dataset;
       if (!slot || !id) return;
+      // Another tab may have changed the draft since this page was drawn.
+      takeNewerDraft(ctx);
       removeFromBuild(ctx.build, slot, id);
       persist(ctx);
       void refreshParts(ctx).then(() => render(ctx));
@@ -111,6 +113,7 @@ export async function renderBuilder(
 
   mount(container, html`${hero(lang)}${loadingState(lang)}`);
   await refreshParts(ctx);
+  if (!container.isConnected) return;
   render(ctx);
 }
 
@@ -169,6 +172,7 @@ export async function renderListRoute(
     else mount(container, errorState(lang, err));
     return;
   }
+  if (!container.isConnected) return;
   noteBuildView(listId);
   await renderBuilder(container, lang, currency, shared, listId);
 }

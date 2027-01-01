@@ -96,7 +96,13 @@ function routeError(main: HTMLElement, err: unknown): void {
 }
 
 function renderRoute(): void {
-  const main = document.getElementById("main-content")!;
+  // Each page gets its own container. One that finishes loading after the
+  // visitor moved on then draws into a detached element, not over the new page.
+  const previous = document.getElementById("main-content")!;
+  const main = previous.cloneNode(false) as HTMLElement;
+  const focused = document.activeElement === previous;
+  previous.replaceWith(main);
+  if (focused) main.focus({ preventScroll: true });
   const route = parseRoute();
   syncPickContext(route);
   syncNav();

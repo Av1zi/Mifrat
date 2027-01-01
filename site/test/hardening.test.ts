@@ -250,6 +250,41 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     });
   });
 
+  it("keeps a part another tab added while this one was loading", async () => {
+    const env = install({ storage: memStorage({ "mifrat:build": DRAFT }), files: CATALOG });
+    const { cleanBuild, refreshParts } = await import("../src/views/builder/parts");
+    const { getStoredBuild } = await import("../src/state");
+    const ctx = builderCtx(cleanBuild(getStoredBuild()));
+    const loading = refreshParts(ctx);
+    const both = { cpu: ["cpu:mine"], gpu: ["gpu:theirs"] };
+    env.storage.setItem("mifrat:build", JSON.stringify(both));
+    await loading;
+    expect(JSON.parse(env.storage.getItem("mifrat:build") ?? "null")).toEqual(both);
+    expect(ctx.parts.get("gpu")?.[0]?.id).toBe("gpu:theirs");
+  });
+
+  it("removes a part from the newest draft, not from the one it was drawn with", async () => {
+    const env = install({ storage: memStorage({ "mifrat:build": DRAFT }), files: CATALOG });
+    const { refreshParts, takeNewerDraft } = await import("../src/views/builder/parts");
+    const ctx = builderCtx({ cpu: ["cpu:mine"] });
+    await refreshParts(ctx);
+    expect(takeNewerDraft(ctx)).toBe(false);
+    env.storage.setItem("mifrat:build", JSON.stringify({ gpu: ["gpu:theirs"] }));
+    expect(takeNewerDraft(ctx)).toBe(true);
+    expect(ctx.build).toEqual({ gpu: ["gpu:theirs"] });
+  });
+
+  it("a builder the visitor already left writes nothing", async () => {
+    const env = install({ storage: memStorage({ "mifrat:build": DRAFT }), files: CATALOG });
+    const { renderBuilder } = await import("../src/views/builder");
+    const container = fakeEl();
+    const loading = renderBuilder(container as unknown as HTMLElement, "en", "ILS", null, null);
+    container.isConnected = false;
+    await loading;
+    expect(env.replaced).toEqual([]);
+    expect(container.innerHTML).not.toContain("Mine");
+  });
+
   it("preserves the draft when the category download fails", async () => {
     const env = install({ storage: memStorage({ "mifrat:build": DRAFT }), files: {} });
     const { refreshParts } = await import("../src/views/builder/parts");
@@ -513,6 +548,40 @@ describe("B-3: blocked or full site storage", () => {
     // Another tab writes: this tab must see it, not a stale memory copy.
     backing.setItem("mifrat:view", "cards");
     expect(storage.readItem("mifrat:view")).toBe("cards");
+  });
+});
+
+describe("a build is called saved only when the browser kept it", () => {
+  it("reports a full storage, and saves once there is room", async () => {
+    const backing = memStorage();
+    let full = true;
+    install({
+      storage: {
+        ...backing,
+        getItem: (k: string) => backing.getItem(k),
+        setItem: (k: string, v: string) => {
+          if (full) throw new DOMException("full", "QuotaExceededError");
+          backing.setItem(k, v);
+        },
+      } as Storage,
+    });
+    const { isBuildSaved, saveBuild } = await import("../src/savedBuilds");
+    const { bindShare, shareCard } = await import("../src/views/builder/share");
+    const root = fakeEl(true);
+    const ctx = builderCtx({ cpu: ["cpu:a"] }, { container: root as unknown as HTMLElement });
+    bindShare(ctx);
+    const press = root.querySelector('[data-role="save-build"]')!;
+    press.click();
+    const noted = root.querySelector('[data-role="share-note"]') as unknown as { textContent?: string };
+    expect(noted.textContent).toContain("was not saved");
+    expect(press.innerHTML).not.toContain("Saved");
+    expect(shareCard(ctx).value).not.toContain("is-done");
+    expect(saveBuild(ctx.build)).toBe(false);
+    full = false;
+    press.click();
+    expect(press.innerHTML).toContain("Saved");
+    expect(isBuildSaved(ctx.build)).toBe(true);
+    expect(JSON.parse(backing.getItem("mifrat:builds") ?? "[]")).toHaveLength(1);
   });
 });
 

@@ -5,7 +5,7 @@ import {
   isProductCompatibleWithBuild,
   knownPartWattage,
 } from "../src/build";
-import { cpuPower, gpuPower } from "../src/power";
+import { cpuPower, gpuPower, memoryModules } from "../src/power";
 import type { Product, ProductSpecs } from "../src/types";
 import { product } from "./fixtures";
 
@@ -240,6 +240,52 @@ describe("drives", () => {
   });
 });
 
+describe("counts that used to go unchecked", () => {
+  const ssd = p("ssd", { form_factor: '2.5"', interface: "SATA 6.0 Gb/s" });
+  const disk = p("disk", { form_factor: '3.5"', interface: "SATA 6.0 Gb/s" });
+  const nvme = p("nvme", { form_factor: "M.2-2280", interface: "M.2 PCIe 4.0 x4" });
+  it("counts graphics cards against the x16 slots", () => {
+    const card = p("card", { interface: "PCIe 5.0 x16 (uses x8)" });
+    const motherboard = p("board", { pcie_x16_slots: 2 });
+    expect(found({ motherboard, gpu: card }, [["gpu", card]])).toEqual([]);
+    expect(found({ motherboard, gpu: card }, [["gpu", card], ["gpu", card]])).toEqual(["warn:gpuSlots"]);
+    expect(found({ motherboard, gpu: card }, [["gpu", card], ["gpu", p("x1", { interface: "PCI-Ex1" })]])).toEqual([]);
+  });
+  it("counts SATA drives against the supply's SATA plugs", () => {
+    const psu = p("psu", { sata_connectors: 2 });
+    expect(found({ psu, storage: ssd }, [["storage", ssd], ["storage", nvme]])).toEqual([]);
+    expect(found({ psu, storage: ssd }, [["storage", ssd], ["storage", disk]])).toEqual(["warn:psuSata"]);
+  });
+  it('lets a 2.5" drive use a free 3.5" bay, and no more', () => {
+    const case_ = p("case", { drive_bays_25: 2, drive_bays_35: 1 });
+    const two: Array<[string, Product]> = [["storage", ssd], ["storage", ssd]];
+    expect(found({ case: case_, storage: ssd }, two)).toEqual([]);
+    expect(found({ case: case_, storage: ssd }, [...two, ["storage", ssd]])).toEqual(["warn:driveBays25"]);
+    expect(found({ case: case_, storage: disk }, [...two, ["storage", ssd]])).toEqual(["warn:driveBays25"]);
+    expect(found({ case: p("case", { drive_bays_25: 1 }), storage: ssd }, two)).toEqual([]);
+  });
+  it("confirms the drives only when the board's counts are known", () => {
+    const ok = (specs: ProductSpecs, ...drives: Product[]) =>
+      canConfirmFit("m2Slots", { motherboard: p("board", specs) }, new Map([["storage", drives]]));
+    expect(ok({ sata_ports: 4 }, nvme)).toBe(false);
+    expect(ok({ m2_slots: ["2"] }, nvme)).toBe(true);
+    expect(ok({ m2_slots: ["2"] }, nvme, ssd)).toBe(false);
+    expect(ok({ sata_ports: 4 }, ssd)).toBe(true);
+    expect(ok({ m2_slots: ["2"], sata_ports: 4 }, p("mystery"))).toBe(false);
+  });
+  it("counts the modules of a kit that only names them", () => {
+    const kit = p("kit", { model: "Shadow III 2× 3200 CL16" });
+    const plain = p("kit", { model: "Premier SO-DIMM" });
+    expect([kit, plain, p("kit", { module_count: 4 })].map(memoryModules)).toEqual([2, null, 4]);
+    expect(knownPartWattage("memory", kit)).toBe(10);
+    const motherboard = p("board", { memory_slots: 2 });
+    expect(found({ motherboard, memory: kit })).toEqual([]);
+    expect(found({ motherboard, memory: kit }, [["memory", kit]])).toEqual(["err:memorySlots"]);
+    expect(found({ motherboard, memory: plain }, [["memory", plain]])).toEqual([]);
+    expect(found({ motherboard, memory: plain }, [["memory", plain], ["memory", plain]])).toEqual(["err:memorySlots"]);
+  });
+});
+
 describe("power supply", () => {
   const card = (plug: string, tdp: number, chipset = "Radeon RX 9070 XT") =>
     p("card", { external_power: [plug], tdp_w: tdp, chipset });
@@ -265,6 +311,14 @@ describe("power supply", () => {
         psu: psu({ pcie16_connectors: 1, pcie8_connectors: 2 }),
       })
     ).toEqual([]);
+  });
+  it("lets one 16-pin cable stand in for one adapter, and never for an older card's sockets", () => {
+    const supply = psu({ pcie16_connectors: 1, pcie8_connectors: 2 });
+    const old = card("2x8-pin", 220, "GeForce RTX 3070");
+    expect(found({ gpu: old, psu: supply })).toEqual([]);
+    expect(found({ gpu: old, psu: supply }, [["gpu", old]])).toEqual(["warn:gpuPlugs"]);
+    const adapted = card("3x8-pin", 300, "GeForce RTX 5070 Ti");
+    expect(found({ gpu: adapted, psu: supply }, [["gpu", adapted]])).toEqual(["warn:gpuPlugs"]);
   });
   it("says when a part's draw is unknown and refuses to confirm the supply", () => {
     const gpu = p("Quadro", { chipset: "Quadro NVS" });
