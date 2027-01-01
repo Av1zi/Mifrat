@@ -5,7 +5,7 @@ import { allVendorHealth, dueAt, evaluate, nightStart, SEVERITY_RANK, type Findi
 import type { OpsAbsent, OpsChanges, OpsChecks, OpsCrawl, OpsEvent, OpsStatus } from "../ops/types";
 import { HIDDEN_CATEGORY } from "../i18n";
 import type { StoredReport } from "../report";
-import { productHash } from "../state";
+import { productPath } from "../state";
 import type { Product } from "../types";
 import { html, type Html } from "../ui/html";
 import { safeUrl } from "../utils";
@@ -59,7 +59,7 @@ function link(url: string | undefined, text: string): Html {
 function productLink(e: { pid?: string | null; product?: string; category?: string }): Html {
   if (!e.pid || !e.product) return html`<span class="text-dim">–</span>`;
   const site = e.category === "aio" || e.category === "cooler_air" ? "cpu_cooler" : e.category;
-  const href = `/#/p/${encodeURIComponent(site ?? "")}/${encodeURIComponent(e.pid)}`;
+  const href = productPath(site ?? "", e.pid);
   return html`<a href="${href}" target="_blank" rel="noopener">${e.product}</a>`;
 }
 
@@ -656,7 +656,7 @@ export function catalogView(d: Data): Html {
   });
 
   const hiddenRows = (d.hidden ?? []).map((p) => html`<li>
-    <a href="${`/${productHash(p.category, p.id)}`}" target="_blank" rel="noopener noreferrer">${p.name}</a>
+    <a href="${`/${productPath(p.category, p.id)}`}" target="_blank" rel="noopener noreferrer">${p.name}</a>
     · ${p.offers.map((o, i) => html`${i ? ", " : ""}${link(o.url, vendorLabel(d.status, o.vendor))}`)}
     · ${p.min_price != null ? ils(p.min_price) : "no price"}</li>`);
 

@@ -37,8 +37,16 @@ Do not regenerate a production catalog just to start the frontend.
   show a highlighted Eilat line. Only observed prices are displayed; regular
   sorts, filters and build totals are unchanged.
 - Opening a shared build is view-only until the visitor edits it; it must not
-  overwrite their draft. Old product ids resolve through aliases and legacy
-  `#/build?...` links remain valid.
+  overwrite their draft. Old product ids resolve through aliases.
+- Every page has a real address (`/c/cpu`, `/p/cpu/mpn~cpu~x`, with `~` for the
+  `:` of an id), because search engines ignore anything after `#`. After the
+  Vite build, `scripts/build-pages.mjs` writes an HTML file for each one with its
+  own title, prices and specs (`src/staticPages.ts`), and the sitemap. `app.html`
+  is the empty app: the Worker serves it for `/list/<id>` and, as a 404, for
+  addresses with no file. It also sends retired product ids on to their new
+  address. Links from before 2027 (`/#/p/...`, `/#/build?...`) are converted in
+  the browser (`adoptLegacyHash` in `src/state.ts`) and must keep working.
+- A deploy may hold 20,000 files on the free plan. The build prints the count.
 - Compatibility uses known product facts in `src/build.ts`; unknowns are not
   conflicts. Currency conversion in `src/format.ts` is best-effort and cached;
   failure falls back to ILS.

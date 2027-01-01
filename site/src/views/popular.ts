@@ -5,7 +5,7 @@ import { popularBasis, popularShare, t } from "../i18n";
 import { icon } from "../icons";
 import { regionPrice } from "../offers";
 import { loadPopular, mergeAliases, MIN_BUILDS_TO_RANK, type PopularData } from "../popular";
-import { getRegion, privacyHash, productHash } from "../state";
+import { getRegion, privacyPath, productPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, Lang, Product } from "../types";
 import { emptyBox } from "../ui/emptyBox";
@@ -54,7 +54,7 @@ function row(item: Ranked, position: number, total: number, lang: Lang, currency
     <span class="pop-row__rank" aria-hidden="true">${position}</span>
     ${thumb(product.thumb ?? product.image, initialsOf(product.brand, product.name), "md")}
     <div class="pop-row__main">
-      <a class="pop-row__name" href="${productHash(product.category, product.id)}" dir="auto"
+      <a class="pop-row__name" href="${productPath(product.category, product.id)}" dir="auto"
         >${name}</a
       >
       <span class="pop-row__bar" aria-hidden="true"><span style="width: ${share}%"></span></span>
@@ -64,7 +64,7 @@ function row(item: Ranked, position: number, total: number, lang: Lang, currency
   </li>`;
 }
 
-/** #/popular: the parts used in the most shared builds, by builder slot. */
+/** /popular: the parts used in the most shared builds, by builder slot. */
 export async function renderPopular(
   container: HTMLElement,
   lang: Lang,
@@ -107,7 +107,7 @@ export async function renderPopular(
               icon: "chart",
               title: t(lang, "popularEmpty"),
               body: t(lang, "popularEmptyBody"),
-              actions: html`<a class="btn btn--primary" href="#/build"
+              actions: html`<a class="btn btn--primary" href="/build"
                 >${icon("wrench", 15)}${t(lang, "builderNav")}</a
               >`,
             });
@@ -134,7 +134,7 @@ export async function renderPopular(
         </div>
         ${body}
         <p class="pop-note">
-          ${t(lang, "popularNote")} <a href="${privacyHash()}">${t(lang, "privacyTitle")}</a>
+          ${t(lang, "popularNote")} <a href="${privacyPath()}">${t(lang, "privacyTitle")}</a>
         </p>`
     );
     bindThumbs(root);

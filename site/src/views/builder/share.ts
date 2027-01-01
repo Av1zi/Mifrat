@@ -3,7 +3,7 @@ import { t } from "../../i18n";
 import { icon } from "../../icons";
 import { canonicalizeListBuild, createListLink, LinkLimitError, listUrl } from "../../lists";
 import { isBuildSaved, saveBuild } from "../../savedBuilds";
-import { appUrl, buildHash, buildItemCount, type BuildMap } from "../../state";
+import { buildPath, buildItemCount, type BuildMap } from "../../state";
 import type { Lang } from "../../types";
 import { button } from "../../ui/button";
 import { html, type Html } from "../../ui/html";
@@ -52,7 +52,7 @@ const DOTS_MS = 400;
 let limitedUntil = 0;
 
 function fullLink(build: BuildMap): string {
-  return `${appUrl()}${buildHash(build)}`;
+  return `${location.origin}${buildPath(build)}`;
 }
 
 /** The box's button: it offers to create the link until the build has one, then to copy it. */

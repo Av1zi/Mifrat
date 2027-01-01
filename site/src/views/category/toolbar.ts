@@ -2,7 +2,7 @@ import { knownPartWattage } from "../../build";
 import { formatPrice } from "../../format";
 import { categoryLabel, inStockCount, showResultsCount, storesCount, t } from "../../i18n";
 import { icon } from "../../icons";
-import { buildHash, buildItemCount, getRegion, setListView, type ListView } from "../../state";
+import { buildPath, buildItemCount, getRegion, setListView, type ListView } from "../../state";
 import type { Product, SortKey } from "../../types";
 import { html, mount, type Html } from "../../ui/html";
 import { regionInStock, regionOffers, regionPrice } from "../../offers";
@@ -39,7 +39,7 @@ export function buildCardMarkup(ctx: CategoryCtx): Html {
   const watts = build.items.reduce((sum, { slotId, product }) => sum + knownPartWattage(slotId, product), 0);
   const showCompat = ctx.targetSlotId !== null;
   return html`<section class="card rail-build" aria-label="${t(lang, "yourBuildTitle")}">
-    <header class="rail-build__head"><span>${t(lang, "yourBuildTitle")}</span><a href="${buildHash(ctx.storedBuild)}">${t(lang, "toBuild")}</a></header>
+    <header class="rail-build__head"><span>${t(lang, "yourBuildTitle")}</span><a href="${buildPath(ctx.storedBuild)}">${t(lang, "toBuild")}</a></header>
     <dl class="rail-build__stats">
       <div><dt>${t(lang, "partsShort")}</dt><dd>${build.items.length}</dd></div>
       <div><dt>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</dt><dd>${incomplete && total === 0 ? "—" : formatPrice(total, currency, lang)}</dd></div>

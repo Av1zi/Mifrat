@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { privacyHash } from "../state";
+import { privacyPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Lang } from "../types";
 import { renderLegalPage } from "./legal";
@@ -32,7 +32,7 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
       <p>אפשר לנקות את נתוני האתר דרך הגדרות הדפדפן. הניקוי מסיר העדפות, טיוטות, סימוני השוואה ורשימות שמורות במכשיר.</p>
 
       <h2>עוגיות תשתית</h2>
-      <p>ממשק האתר אינו מגדיר עוגיות ואינו כולל סקריפטים למעקב פרסומי או כלי מדידה של צד שלישי. הסטטיסטיקה האנונימית שלנו אינה משתמשת בעוגיות. Cloudflare, ספקית האירוח והאבטחה, עשויה להציב עוגיות אבטחה כמו <code>__cf_bm</code> כאשר מופעלת הגנה מפני בוטים. מידע על בקשות רשת ויומני תפעול מופיע ב<a href="${privacyHash()}">מדיניות הפרטיות</a>.</p>`
+      <p>ממשק האתר אינו מגדיר עוגיות ואינו כולל סקריפטים למעקב פרסומי או כלי מדידה של צד שלישי. הסטטיסטיקה האנונימית שלנו אינה משתמשת בעוגיות. Cloudflare, ספקית האירוח והאבטחה, עשויה להציב עוגיות אבטחה כמו <code>__cf_bm</code> כאשר מופעלת הגנה מפני בוטים. מידע על בקשות רשת ויומני תפעול מופיע ב<a href="${privacyPath()}">מדיניות הפרטיות</a>.</p>`
     : `
       <h2>Browser storage</h2>
       <p>Mifrat uses your browser's local storage to remember preferences and work between visits.</p>
@@ -55,7 +55,7 @@ export function renderCookies(container: HTMLElement, lang: Lang): void {
       <p>You can clear site data in your browser settings. This removes preferences, drafts, comparison selections and saved lists from this device.</p>
 
       <h2>Infrastructure cookies</h2>
-      <p>The site interface sets no cookies and includes no advertising scripts or third-party analytics. Our anonymous statistics do not use cookies. Cloudflare, our hosting and security provider, may set security cookies such as <code>__cf_bm</code> when bot protection is enabled. See the <a href="${privacyHash()}">Privacy Policy</a> for details on network requests and operational logs.</p>`;
+      <p>The site interface sets no cookies and includes no advertising scripts or third-party analytics. Our anonymous statistics do not use cookies. Cloudflare, our hosting and security provider, may set security cookies such as <code>__cf_bm</code> when bot protection is enabled. See the <a href="${privacyPath()}">Privacy Policy</a> for details on network requests and operational logs.</p>`;
 
   renderLegalPage(container, lang, title, he ? "אחסון בדפדפן ועוגיות אבטחה" : "Browser storage and security cookies", body);
 }

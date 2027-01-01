@@ -66,30 +66,39 @@ def seed_parts(category: str, count: int) -> list[dict]:
     ]
 
 ROUTES = {
-    "home": ("#/", None),
-    "categories": ("#/categories", None),
-    "category-cpu": ("#/c/cpu", None),
-    "category-gpu": ("#/c/gpu?q=rtx", None),
-    "category-filtered": ("#/c/motherboard?f.socket=AM5&sort=price_desc", None),
-    "category-pick": ("#/c/cpu?pick=cpu", BUILD),
-    "product-gpu": ("#/p/gpu/mpn%3Agpu%3An506taerooc8gd", None),
-    "product-cpu": ("#/p/cpu/model%3Acpu%3Aryzen79800x3d-tray", None),
-    "category-cpu-tray": ("#/c/cpu", None),
-    "compare-cpu": ("#/compare", None),
-    "compare-empty": ("#/compare", None),
-    "saved": ("#/saved", None),
-    "saved-empty": ("#/saved", None),
-    "builder-empty": ("#/build", None),
-    "builder-full": ("#/build", BUILD),
-    "privacy": ("#/privacy", None),
-    "terms": ("#/terms", None),
-    "cookies": ("#/cookies", None),
-    "accessibility": ("#/accessibility", None),
-    "notfound": ("#/nope/nothing", None),
+    "home": ("", None),
+    "categories": ("categories", None),
+    "category-cpu": ("c/cpu", None),
+    "category-gpu": ("c/gpu?q=rtx", None),
+    "category-filtered": ("c/motherboard?f.socket=AM5&sort=price_desc", None),
+    "category-pick": ("c/cpu?pick=cpu", BUILD),
+    "product-gpu": ("p/gpu/mpn~gpu~n506taerooc8gd", None),
+    "product-cpu": ("p/cpu/model~cpu~ryzen79800x3d-tray", None),
+    "category-cpu-tray": ("c/cpu", None),
+    "compare-cpu": ("compare", None),
+    "compare-empty": ("compare", None),
+    "saved": ("saved", None),
+    "saved-empty": ("saved", None),
+    "builder-empty": ("build", None),
+    "builder-full": ("build", BUILD),
+    "privacy": ("privacy", None),
+    "terms": ("terms", None),
+    "cookies": ("cookies", None),
+    "accessibility": ("accessibility", None),
+    "notfound": ("nope/nothing", None),
 }
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
+    """Like Cloudflare: /c/cpu serves c/cpu.html, and an address with no file the app."""
+
+    def translate_path(self, path: str) -> str:
+        file = Path(super().translate_path(path))
+        if file.is_file() or file == DIST or file.suffix:
+            return str(file)
+        page = file.with_name(file.name + ".html")
+        return str(page if page.is_file() else DIST / "app.html")
+
     def log_message(self, format: str, *args: object) -> None:  # noqa: A002 - silence request log
         pass
 
@@ -251,7 +260,7 @@ def main() -> int:
 
     cpus = seed_parts("cpu", 4)
     gpus = seed_parts("gpu", 1)
-    routes = {**ROUTES, "compare-cpu": ("#/compare?ids=" + ",".join(quote(p["id"], safe="") for p in cpus), None)}
+    routes = {**ROUTES, "compare-cpu": ("compare?ids=" + ",".join(quote(p["id"], safe="") for p in cpus), None)}
     seeds = {
         "category-cpu-tray": {"mifrat:compare": {"category": "cpu", "items": cpus[:3]}},
         "saved": {"mifrat:saved": [{**p, "savedAt": 1_000 + i} for i, p in enumerate(cpus[:3] + gpus)]},
@@ -284,7 +293,7 @@ def main() -> int:
                             Literal["dark", "light", "no-preference"], theme),
                     )
                     for name in args.routes.split(","):
-                        hash_, seed = routes[name]
+                        route, seed = routes[name]
                         errors: list[str] = []
                         page = ctx.new_page()
                         # The Worker answers this one; the static server has no API.
@@ -310,7 +319,7 @@ def main() -> int:
                             else:
                                 init += f"localStorage.removeItem('{key}');"
                         page.add_init_script(init)
-                        page.goto(base + hash_, wait_until="networkidle")
+                        page.goto(base + route, wait_until="networkidle")
                         page.evaluate("document.fonts.ready")
                         page.wait_for_timeout(500)
                         overflow = page.evaluate(
