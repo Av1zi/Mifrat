@@ -45,7 +45,7 @@ _MEASURED_OVER: dict[str, frozenset] = {
     "cooler_air": frozenset({'fan_rpm_max', 'height_mm', 'sockets'}),
     "gpu": frozenset({'boost_clock_mhz', 'max_resolution'}),
     "memory": frozenset({'cas_latency', 'color', 'voltage_v'}),
-    "motherboard": frozenset({'m2_slots', 'memory_speeds'}),
+    "motherboard": frozenset({'m2_slots'}),
     "psu": frozenset({'molex4_connectors', 'sata_connectors'}),
     "storage": frozenset({'capacity_gb', 'form_factor', 'interface', 'pcie_gen', 'read_speed_mbs', 'write_speed_mbs'}),
 }
@@ -59,6 +59,21 @@ _MEASURED_OVER["memory"] = _MEASURED_OVER.get("memory", frozenset()) | {"ecc"}
 _MEASURED_OVER["cooling_other"] = _MEASURED_OVER.get("cooling_other", frozenset()) | {"color"}
 for _category, _fields in _MEASURED_OVER.items():
     DISABLED[_category] = DISABLED.get(_category, frozenset()) | _fields
+
+# Fields that only fill a blank: any shop, maker or title value wins.
+# - Kit size: the sheet for the single 16GB module KD5AGU880-60A300K says 2x16GB,
+#   against the shop's own title and table (Jan 2027). The same goes for the
+#   module shape: a laptop SO-DIMM (AD4S320038G22-SGN) is a "DIMM" there.
+# - Board memory speeds: over the limit as a list, because BIOS updates add
+#   speeds, but Gigabyte's top speed matches its own sheet title on 74 of 76.
+#   ASUS sheets run up to 1600 MT/s behind asus.com, so they stay out.
+FILL_ONLY: dict[str, frozenset] = {
+    "memory": frozenset({"form_factor", "module_count", "module_size_gb", "total_gb"}),
+    "motherboard": frozenset({"memory_speeds"}),
+}
+FILL_ONLY_BRANDS: dict[tuple[str, str], frozenset] = {
+    ("motherboard", "memory_speeds"): frozenset({"gigabyte"}),
+}
 
 # Fields over the limit where the review found the SOURCED side wrong, so they
 # stay enabled (and outrank the retailer). Re-check after a vendor parser fix.

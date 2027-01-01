@@ -564,6 +564,10 @@ def _infer_storage(specs: dict, sources: dict, context: dict | None = None) -> l
                 and specs.get("capacity_gb") is None)
     if heatsink:
         return filled
+    # Hebrew titles often say only "hard disk". Derived late on purpose: as a
+    # title fact it changed which reference drive was matched.
+    if re.search("(?:כונן|דיסק) קשיח", title) and not re.search(r"ssd|nvme", title, re.I):
+        filled += _fill(specs, sources, "type", "HDD", "storage.hebrew_hard_disk")
     # A spinning disk is never NVMe, and neither is a drive whose only bus is
     # SATA (NVMe is a PCIe protocol). USB enclosures stay unknown: the drive
     # inside may be either.

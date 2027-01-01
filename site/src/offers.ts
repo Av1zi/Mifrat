@@ -95,6 +95,19 @@ export function bestRegionOffer(product: Product, region: Region): Offer | null 
   return bestOffer({ ...product, offers: regionOffers(product, region) });
 }
 
+/**
+ * A part whose shop publishes no price ("Contact us"): the offer to send the
+ * visitor to, in stock first. Null when the part has a price anywhere.
+ */
+export function unpricedOffer(product: Product, region: Region): Offer | null {
+  const priced = (["main", "eilat"] as const).some((r) =>
+    regionOffers(product, r).some((o) => positivePrice(o.price) !== null)
+  );
+  if (priced) return null;
+  const asks = regionOffers(product, region).filter((o) => o.url);
+  return asks.find((o) => o.in_stock) ?? asks[0] ?? null;
+}
+
 /** The product's price in the active region (sort, filter, totals); null = none there. */
 export function regionPrice(product: Product, region: Region): number | null {
   if (region === "main") return effectivePrice(product);

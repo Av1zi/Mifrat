@@ -2,7 +2,7 @@
  "brand": "Klevv",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "117549528": {
    "url": "https://icecat.biz/p/product/117549528",
@@ -75,6 +75,28 @@
     "voltage_v": 1.35,
     "form_factor": "DIMM",
     "ecc": false,
+    "registered": false
+   }
+  },
+  "131034843": {
+   "url": "https://icecat.biz/p/product/131034843",
+   "fetched": "2027-01-01",
+   "category": "memory",
+   "brand": "Klevv",
+   "title": "Klevv 8GB PC RAM MODULE DDR4 3200MHZ PC4-25600 UNBUFFERED NON-ECC DIMM 1.2V 1GX8 CL22",
+   "keys": [
+    "48880322200",
+    "4895194966364",
+    "KD48GU88032N2200"
+   ],
+   "names": [],
+   "specs": {
+    "total_gb": 8,
+    "module_count": 1,
+    "module_size_gb": 8,
+    "memory_type": "DDR4",
+    "speed_mhz": 3200,
+    "form_factor": "DIMM",
     "registered": false
    }
   },

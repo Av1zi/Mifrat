@@ -2282,6 +2282,100 @@
     "model:case:sg13-sugo-white": [
       "1pc:106303",
       "tms:SST-SG13WB-Q"
+    ],
+    "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb": [
+      "1pc:165126"
+    ],
+    "model:gpu:2x-3050-8g-oc-rtx-ventus-xs-8gb": [
+      "1pc:142807"
+    ],
+    "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb": [
+      "1pc:223030"
+    ],
+    "model:gpu:16g-5080-gaming-oc-rtx-trio-16gb": [
+      "1pc:204149"
+    ],
+    "model:psu:aura-gp550-400w-black": [
+      "1pc:223137"
+    ],
+    "model:psu:500-e1-helios-pro-black": [
+      "1pc:222989"
+    ],
+    "model:psu:600-e1-helios-pro-black": [
+      "1pc:222991"
+    ],
+    "model:cooler_air:225pk-3dhp-ace-intel-mam-rb-t6hp-v8-black": [
+      "1pc:223611"
+    ],
+    "model:cooler_air:225pk-3dhp-ace-intel-mam-rw-t6hp-v8-white": [
+      "1pc:223613"
+    ],
+    "model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black": [
+      "1pc:223847"
+    ],
+    "model:cooler_air:225pk-3dhp-ace-amd-mam-rw-t6ha-v8-white": [
+      "1pc:223612"
+    ],
+    "model:cooler_air:ak620-ak620-bkadmn-digital-gjd-r-se-black": [
+      "1pc:223406"
+    ],
+    "model:cooler_air:ak620-g-r-whadmn": [
+      "1pc:222816"
+    ],
+    "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black": [
+      "1pc:223647"
+    ],
+    "model:cooler_air:aa13-corefrozr-mag-white": [
+      "1pc:222984"
+    ],
+    "model:case:3500x-mid-tower": [
+      "1pc:221784"
+    ],
+    "model:case:480t-black": [
+      "tms:CC-9011272-WW"
+    ],
+    "model:case:5000x-icue-ql-black": [
+      "1pc:108584",
+      "tms:CC-9011233-WW"
+    ],
+    "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx": [
+      "1pc:216408",
+      "tms:90MB1NX0-M0EAY0"
+    ],
+    "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx": [
+      "1pc:221397",
+      "tms:90MB1NT0-M0EAY0"
+    ],
+    "model:motherboard:a-b850-gaming-rog-strix-wifi-atx": [
+      "1pc:179736",
+      "tms:90MB1J50-M0EAY0"
+    ],
+    "model:motherboard:a-b850m-prime-wifi-microatx": [
+      "1pc:205313",
+      "tms:90MB1LN0-M0EAY0"
+    ],
+    "model:motherboard:a-b860-gaming-rog-strix-wifi-atx": [
+      "1pc:178614",
+      "tms:90MB1JI0-M0EAY0"
+    ],
+    "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx": [
+      "tms:90MB1P20-M0EAY0"
+    ],
+    "model:motherboard:f-gaming-rog-strix-wifi-z890-atx": [
+      "1pc:173291",
+      "tms:90MB1I40-M0EAY0"
+    ],
+    "model:motherboard:gaming-h-rog-strix-wifi-z890-atx": [
+      "1pc:207773",
+      "tms:90MB1K20-M0EAY0"
+    ],
+    "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx": [
+      "1pc:216549",
+      "tms:90MB1M90-M0EAY0"
+    ],
+    "model:motherboard:btf-hero-maximus-rog-wifi-z890-atx": [
+      "1pc:205330",
+      "tms:90MB1KG0-M0EAY0"
     ]
   },
   "products": {
@@ -2327,7 +2421,8 @@
       "interface": "PCIe 4.0 x4"
     },
     "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb": {
-      "chipset": "GeForce GT 1030"
+      "chipset": "GeForce GT 1030",
+      "tdp_w": 20
     },
     "model:motherboard:el-h81m-vs-microatx": {
       "chipset": "H81",
@@ -2343,10 +2438,12 @@
       "wattage_w": 550
     },
     "model:psu:500-e1-helios-pro-black": {
-      "wattage_w": 500
+      "wattage_w": 500,
+      "pcie62_connectors": 2
     },
     "model:psu:600-e1-helios-pro-black": {
-      "wattage_w": 600
+      "wattage_w": 600,
+      "pcie62_connectors": 2
     },
     "model:psu:85f4-afg-c3b0cnp-mpm": {
       "wattage_w": 850
@@ -2776,10 +2873,20 @@
     },
     "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx": {
       "memory_max_gb": 256,
-      "ethernet": "LAN 5 Gb/s"
+      "ethernet": "LAN 5 Gb/s",
+      "memory_speeds": [
+        "8000",
+        "8400",
+        "9000"
+      ]
     },
     "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "memory_speeds": [
+        "8000",
+        "8600",
+        "9600"
+      ]
     },
     "model:motherboard:ax-b650-gaming-v2-x-atx": {
       "memory_max_gb": 256
@@ -2986,7 +3093,10 @@
       "m2_slots": [
         "3"
       ],
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "memory_speeds": [
+        "8000"
+      ]
     },
     "model:motherboard:gaming-wifi6-x870-atx": {
       "part_numbers": [
@@ -3009,7 +3119,10 @@
       "memory_max_gb": 256
     },
     "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx": {
-      "pcie_x16_slots": 2
+      "pcie_x16_slots": 2,
+      "memory_speeds": [
+        "8000"
+      ]
     },
     "model:motherboard:p-prime-wifi-x870-atx": {
       "pcie_x16_slots": 4,
@@ -3220,11 +3333,14 @@
       "model": "A4"
     },
     "model:case:5000x-icue-ql-black": {
-      "color": "White"
+      "color": "White",
+      "max_gpu_length_mm": 400
     },
     "model:psu:a1000gl-mag-pcie5-white": {
       "color": "White",
-      "wattage_w": 1000
+      "wattage_w": 1000,
+      "pcie16_connectors": 1,
+      "pcie62_connectors": 4
     },
     "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white": {
       "color": "White"
@@ -3256,7 +3372,8 @@
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
       "wireless": "Wi-Fi 6E",
-      "color": "Silver / White"
+      "color": "Silver / White",
+      "ethernet": "Realtek® 8125D 2.5G LAN"
     },
     "model:cooler_air:77-l12sx77-nh-77mm-120mm": {
       "height_mm": 77
@@ -3334,7 +3451,10 @@
     "model:gpu:8gd-gv-n506twf2max-oc-8gb": {
       "chipset": "GeForce RTX 5060 Ti",
       "length_mm": 208,
-      "boost_clock_mhz": 2587
+      "boost_clock_mhz": 2587,
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:motherboard:f-mb-x14sae": {
       "socket": "LGA1851",
@@ -3426,7 +3546,11 @@
       "memory_max_gb": 256
     },
     "model:motherboard:e-gaming-rog-strix-wifi-x870e-atx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "memory_speeds": [
+        "8000",
+        "8400"
+      ]
     },
     "model:cpu:2535-tray": {
       "tdp_w": 185
@@ -3952,7 +4076,12 @@
       "memory_max_gb": 256
     },
     "model:motherboard:crosshair-extreme-rog-wifi-x870e-eatx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "memory_speeds": [
+        "8000",
+        "8200",
+        "9000"
+      ]
     },
     "model:motherboard:b860m-gaming-plus-wifi6e-microatx": {
       "memory_max_gb": 256
@@ -3964,7 +4093,12 @@
       "memory_max_gb": 256
     },
     "model:motherboard:b850m-gaming-wifi-microatx": {
-      "memory_max_gb": 128
+      "memory_max_gb": 128,
+      "memory_speeds": [
+        "4800",
+        "5600",
+        "8200"
+      ]
     },
     "model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb": {
       "length_mm": 360
@@ -4006,16 +4140,28 @@
       "length_mm": 163
     },
     "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb": {
-      "length_mm": 262
+      "length_mm": 262,
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb": {
-      "length_mm": 221
+      "length_mm": 221,
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb": {
-      "length_mm": 221
+      "length_mm": 221,
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb": {
-      "length_mm": 221
+      "length_mm": 221,
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:gpu:32g-5090-aorus-geforce-rtx-waterforce-xtreme-32gb": {
       "length_mm": 245
@@ -4027,7 +4173,10 @@
       "length_mm": 359
     },
     "model:gpu:12g-2x-3060-4719072793814-geforce-oc-rtx-ventus-12gb": {
-      "length_mm": 235
+      "length_mm": 235,
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:gpu:4gd3v2-n730-4gb": {
       "length_mm": 145
@@ -4071,7 +4220,8 @@
       ]
     },
     "model:case:2500x-atx-bamboo-chamber-dual-finish-micro": {
-      "max_gpu_length_mm": 400
+      "max_gpu_length_mm": 400,
+      "max_cooler_height_mm": 180
     },
     "model:case:1fc7-2fc7r-bk-uv6-uv6-black": {
       "max_gpu_length_mm": 400
@@ -4539,7 +4689,10 @@
       "memory_max_gb": 192
     },
     "model:motherboard:b850-g-gaming-rog-strix-wifi-microatx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "memory_speeds": [
+        "8000"
+      ]
     },
     "model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx": {
       "memory_max_gb": 128
@@ -4551,7 +4704,10 @@
       "memory_max_gb": 256
     },
     "model:motherboard:apex-maximus-rog-z890-atx": {
-      "memory_max_gb": 128
+      "memory_max_gb": 128,
+      "memory_speeds": [
+        "9600"
+      ]
     },
     "model:motherboard:b550m-k-prime-microatx-2": {
       "memory_max_gb": 128
@@ -4780,7 +4936,9 @@
     },
     "model:psu:a750bn-iii-mag-pcie5-750w": {
       "length_mm": 140,
-      "modular": "no"
+      "modular": "no",
+      "pcie16_connectors": 1,
+      "pcie62_connectors": 3
     },
     "model:psu:sfx-sp750-v2-750w-black": {
       "length_mm": 100
@@ -5201,6 +5359,150 @@
       "psu_support": [
         "Flex ATX"
       ]
+    },
+    "model:gpu:2x-3050-8g-oc-rtx-ventus-xs-8gb": {
+      "tdp_w": 115
+    },
+    "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb": {
+      "external_power": [
+        "1x16-pin"
+      ]
+    },
+    "model:gpu:16g-5080-gaming-oc-rtx-trio-16gb": {
+      "external_power": [
+        "1x16-pin"
+      ]
+    },
+    "model:psu:aura-gp550-400w-black": {
+      "pcie16_connectors": 0
+    },
+    "model:cooler_air:225pk-3dhp-ace-intel-mam-rb-t6hp-v8-black": {
+      "height_mm": 168,
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "LGA1150",
+        "LGA1155",
+        "LGA1156"
+      ]
+    },
+    "model:cooler_air:225pk-3dhp-ace-intel-mam-rw-t6hp-v8-white": {
+      "height_mm": 168,
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "LGA1150",
+        "LGA1155",
+        "LGA1156"
+      ]
+    },
+    "model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black": {
+      "height_mm": 168,
+      "sockets": [
+        "AM5",
+        "AM4"
+      ]
+    },
+    "model:cooler_air:225pk-3dhp-ace-amd-mam-rw-t6ha-v8-white": {
+      "height_mm": 168,
+      "sockets": [
+        "AM5",
+        "AM4"
+      ]
+    },
+    "model:cooler_air:ak620-ak620-bkadmn-digital-gjd-r-se-black": {
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "LGA1150",
+        "LGA1155",
+        "AM5",
+        "AM4"
+      ],
+      "height_mm": 161
+    },
+    "model:cooler_air:ak620-g-r-whadmn": {
+      "height_mm": 162,
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA115X",
+        "LGA2011",
+        "LGA2066",
+        "AM5",
+        "AM4"
+      ]
+    },
+    "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black": {
+      "height_mm": 172,
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA115X",
+        "LGA2011",
+        "LGA2066",
+        "AM5",
+        "AM4"
+      ]
+    },
+    "model:cooler_air:aa13-corefrozr-mag-white": {
+      "height_mm": 152,
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "AM5",
+        "AM4"
+      ]
+    },
+    "model:case:3500x-mid-tower": {
+      "max_gpu_length_mm": 410,
+      "max_cooler_height_mm": 170
+    },
+    "model:case:480t-black": {
+      "max_gpu_length_mm": 400
+    },
+    "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx": {
+      "memory_speeds": [
+        "8000",
+        "8600",
+        "9600"
+      ]
+    },
+    "model:motherboard:a-b850-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": [
+        "8000"
+      ]
+    },
+    "model:motherboard:a-b850m-prime-wifi-microatx": {
+      "memory_speeds": [
+        "8000"
+      ]
+    },
+    "model:motherboard:a-b860-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": [
+        "8600"
+      ]
+    },
+    "model:motherboard:f-gaming-rog-strix-wifi-z890-atx": {
+      "memory_speeds": [
+        "8600"
+      ]
+    },
+    "model:motherboard:gaming-h-rog-strix-wifi-z890-atx": {
+      "memory_speeds": [
+        "9066"
+      ]
+    },
+    "model:motherboard:btf-hero-maximus-rog-wifi-z890-atx": {
+      "ethernet": "LAN 5 Gb/s"
     }
   },
   "field_evidence": {
@@ -5302,6 +5604,14 @@
         "unit": "text",
         "conditions": "Product photo viewed 2026-12-30: silver and white heatsinks on a light board. Visual check, not a manufacturer statement.",
         "reason": "1PC says Black. No manufacturer source found states the colour."
+      },
+      "ethernet": {
+        "source": "https://1pc.co.il/web/product/205755",
+        "variant": "לוח אם MSI B850M GAMING PLUS WIFI6E בצבע שחור",
+        "label": "LAN",
+        "unit": "text",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The Icecat sheet says 5 Gb/s; the shop names the 2.5G controller."
       }
     },
     "model:cooler_air:d15-g2-nh-170mm-140mm-brown": {
@@ -5496,6 +5806,22 @@
         "unit": "W",
         "conditions": "MSI official specifications checked 2026-12-27: Power Watt 1000W.",
         "reason": "Core gap: wattage_w missing. Official 1000W."
+      },
+      "pcie16_connectors": {
+        "source": "https://1pc.co.il/web/product/222983",
+        "variant": "ספק כוח MSI MAG A1000GL PCIE5 לבן",
+        "label": "1 x 16-pin, up to 600W; 4 x 6+2-pin",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      },
+      "pcie62_connectors": {
+        "source": "https://1pc.co.il/web/product/222983",
+        "variant": "ספק כוח MSI MAG A1000GL PCIE5 לבן",
+        "label": "1 x 16-pin, up to 600W; 4 x 6+2-pin",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:storage:4tb-purple-4000gb": {
@@ -5608,6 +5934,14 @@
         "unit": "mm / MHz",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "295 belongs to another card."
+      },
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/222805",
+        "variant": "כרטיס מסך GIGABYTE GV-N506TWF2MAX OC-8GD",
+        "label": "power connectors",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:motherboard:f-mb-x14sae": {
@@ -6000,6 +6334,14 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "Catalog said 192. The board takes 64GB modules in all four slots."
+      },
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=113403",
+        "variant": "90MB1IB0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
       }
     },
     "model:motherboard:b760m-e-pro-microatx": {
@@ -7874,6 +8216,14 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "The shop page copies the maker specification and matches the slot count (64 GB each)."
+      },
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=140660",
+        "variant": "90MB1LB0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
       }
     },
     "model:motherboard:b860m-gaming-plus-wifi6e-microatx": {
@@ -7914,6 +8264,14 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "The shop page copies the maker specification and matches the slot count (64 GB each)."
+      },
+      "memory_speeds": {
+        "source": "https://1pc.co.il/web/product/222512",
+        "variant": "לוח אם MSI B850M GAMING WIFI",
+        "label": "זיכרון – תמיכה בזיכרון",
+        "unit": "MT/s",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb": {
@@ -8054,6 +8412,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/223694",
+        "variant": "כרטיס מסך Palit GeForce RTX 5060 Infinity 2 OC V1 8GB NE75060V19P1-GB2051L שחור",
+        "label": "power connectors",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:gpu:10m-16gb-5060-b50620h-edge-gaming-geforce-oc-rtx-ti-twin-zt-16gb": {
@@ -8064,6 +8430,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/223695",
+        "variant": "כרטיס מסך ZOTAC GAMING GeForce RTX 5060 Ti Twin Edge OC 16GB ZT-B50620H-10M שחור",
+        "label": "power connectors",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:gpu:10m-5060-8gb-amp-b50610f-gaming-geforce-rtx-ti-zt-8gb": {
@@ -8074,6 +8448,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/223783",
+        "variant": "כרטיס מסך ZOTAC GAMING GeForce RTX 5060 Ti 8GB AMP ZT-B50610F-10M, שחור",
+        "label": "power connectors",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:gpu:10m-5060-8gb-b50610q-edge-gaming-geforce-oc-rtx-ti-twin-white-zt-8gb": {
@@ -8084,6 +8466,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/223784",
+        "variant": "כרטיס מסך ZOTAC GAMING GeForce RTX 5060 Ti 8GB Twin Edge OC White Edition ZT-B50610Q-10M, לבן",
+        "label": "power connectors",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:gpu:32g-5090-aorus-geforce-rtx-waterforce-xtreme-32gb": {
@@ -8124,6 +8514,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/127964",
+        "variant": "כרטיס מסך MSI GeForce RTX 3060 VENTUS 2X 12G OC 4719072793814",
+        "label": "8-pin connectors: 1",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:gpu:4gd3v2-n730-4gb": {
@@ -8280,6 +8678,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "max_cooler_height_mm": {
+        "source": "https://www.corsair.com/explorer/diy-builder/cases/corsair-2500-series/",
+        "variant": "Corsair 2500X",
+        "label": "Maximum CPU cooler height",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
       }
     },
     "model:case:1fc7-2fc7r-bk-uv6-uv6-black": {
@@ -9884,6 +10290,14 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=153949",
+        "variant": "90MB1M30-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
       }
     },
     "model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx": {
@@ -9924,6 +10338,14 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=113331",
+        "variant": "90MB1IP0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
       }
     },
     "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760": {
@@ -9934,6 +10356,14 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=153946",
+        "variant": "90MB1MU0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
       }
     },
     "model:motherboard:b550m-k-prime-microatx-2": {
@@ -10798,6 +11228,22 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://1pc.co.il/web/product/214404",
+        "variant": "ספק כוח MSI MAG A750BN PCIE5 III בצבע שחור",
+        "label": "PCI-E 5.1 (16 pin): 1 (450W)",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      },
+      "pcie62_connectors": {
+        "source": "https://1pc.co.il/web/product/214404",
+        "variant": "ספק כוח MSI MAG A750BN PCIE5 III בצבע שחור",
+        "label": "PCI-E (6+2 pin): 3",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
       }
     },
     "model:psu:sfx-sp750-v2-750w-black": {
@@ -11814,6 +12260,358 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      }
+    },
+    "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb": {
+      "tdp_w": {
+        "source": "https://1pc.co.il/web/product/165126",
+        "variant": "כרטיס מסך MSI GeForce® GT 1030 4GD4 LP OC",
+        "label": "board power",
+        "unit": "W",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:gpu:2x-3050-8g-oc-rtx-ventus-xs-8gb": {
+      "tdp_w": {
+        "source": "https://1pc.co.il/web/product/142807",
+        "variant": "כרטיס מסך MSI GeForce RTX 3050 VENTUS 2X XS 8G OC בצבע שחור",
+        "label": "board power",
+        "unit": "W",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:gpu:16g-3x-5080-geforce-oc-rtx-ventus-16gb": {
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/223030",
+        "variant": "כרטיס מסך MSI GeForce RTX 5080 16G VENTUS 3X OC אפור",
+        "label": "power connectors",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:gpu:16g-5080-gaming-oc-rtx-trio-16gb": {
+      "external_power": {
+        "source": "https://1pc.co.il/web/product/204149",
+        "variant": "כרטיס מסך MSI RTX 5080 16G GAMING TRIO OC בצבע RGB שחור",
+        "label": "16-pin x 1",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:psu:aura-gp550-400w-black": {
+      "pcie16_connectors": {
+        "source": "https://1pc.co.il/web/product/223137",
+        "variant": "ספק כוח Gamdias AURA GP550 שחור",
+        "label": "PCI-E 5.0 16 PIN: no",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:psu:500-e1-helios-pro-black": {
+      "pcie62_connectors": {
+        "source": "https://1pc.co.il/web/product/222989",
+        "variant": "ספק כוח GAMDIAS HELIOS E1-500 PRO שחור",
+        "label": "PCIe connectors: 2 x 6+2-pin",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:psu:600-e1-helios-pro-black": {
+      "pcie62_connectors": {
+        "source": "https://1pc.co.il/web/product/222991",
+        "variant": "ספק כוח GAMDIAS HELIOS E1-600 PRO שחור",
+        "label": "PCIe connectors: 2 x 6+2-pin",
+        "unit": "connectors",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states it in a row the parser does not read into this field."
+      }
+    },
+    "model:cooler_air:225pk-3dhp-ace-intel-mam-rb-t6hp-v8-black": {
+      "height_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP Intel MAM-T6HP-225PK-RB",
+        "label": "Dimensions 137 x 139 x 168 mm (height)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP Intel MAM-T6HP-225PK-RB",
+        "label": "CPU socket, Intel version",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:225pk-3dhp-ace-intel-mam-rw-t6hp-v8-white": {
+      "height_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP Intel MAM-T6HP-225PK-RW",
+        "label": "Dimensions 137 x 139 x 168 mm (height)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP Intel MAM-T6HP-225PK-RW",
+        "label": "CPU socket, Intel version",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:225pk-3dhp-ace-amd-mam-rb-t6ha-v8-black": {
+      "height_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP AMD MAM-T6HA-225PK-RB",
+        "label": "Dimensions 137 x 139 x 168 mm (height)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP AMD MAM-T6HA-225PK-RB",
+        "label": "CPU socket, AMD version",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:225pk-3dhp-ace-amd-mam-rw-t6ha-v8-white": {
+      "height_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP AMD MAM-T6HA-225PK-RW",
+        "label": "Dimensions 137 x 139 x 168 mm (height)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://www.coolermaster.com/en-global/products/v8-ace-3dhp",
+        "variant": "V8 ACE 3DHP AMD MAM-T6HA-225PK-RW",
+        "label": "CPU socket, AMD version",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:ak620-ak620-bkadmn-digital-gjd-r-se-black": {
+      "sockets": {
+        "source": "https://deepcool.com/products/Cooling/cpuaircoolers/AK620-DIGITAL-SE-Performance-CPU-Cooler-With-A-Status-Display/2025/21605.shtml",
+        "variant": "AK620 DIGITAL SE",
+        "label": "Application",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "height_mm": {
+        "source": "https://www.jbhifi.com.au/products/deepcool-ak620-digital-se-cpu-cooler-black-r-ak620-bkadmn-gjd",
+        "variant": "R-AK620-BKADMN-GJD",
+        "label": "Product size 129 x 138 x 161 mm (L x W x H)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:ak620-g-r-whadmn": {
+      "height_mm": {
+        "source": "https://ldlc.com/en/product/PB00579282.html",
+        "variant": "DeepCool AK620 DIGITAL White (R-AK620-WHADMN-G)",
+        "label": "Height with fan",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://ldlc.com/en/product/PB00579282.html",
+        "variant": "DeepCool AK620 DIGITAL White (R-AK620-WHADMN-G)",
+        "label": "Socket",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:asn4-assassin-bknvmd-g-iv-r-vc-vision-black": {
+      "height_mm": {
+        "source": "https://uk.deepcool.com/products/Cooling/cpuaircoolers/ASSASSIN-IV-VC-VISION-Digital-Air-Cooler-1851-1700-AM5/2024/18992.shtml",
+        "variant": "ASSASSIN IV VC VISION",
+        "label": "Height",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://uk.deepcool.com/products/Cooling/cpuaircoolers/ASSASSIN-IV-VC-VISION-Digital-Air-Cooler-1851-1700-AM5/2024/18992.shtml",
+        "variant": "ASSASSIN IV VC VISION",
+        "label": "Intel LGA20XX/1851/1700/1200/115X; AMD AM5/AM4",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:cooler_air:aa13-corefrozr-mag-white": {
+      "height_mm": {
+        "source": "https://us-store.msi.com/PC-Components/MAG-COREFROZR-AA13-WHITE",
+        "variant": "MAG COREFROZR AA13 WHITE",
+        "label": "Dimensions 152 x 121 x 94.5 mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://us-store.msi.com/PC-Components/MAG-COREFROZR-AA13-WHITE",
+        "variant": "MAG COREFROZR AA13 WHITE",
+        "label": "Socket",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:case:3500x-mid-tower": {
+      "max_gpu_length_mm": {
+        "source": "https://www.corsair.com/br/en/explorer/diy-builder/cases/3500x-mid-tower-case/",
+        "variant": "Corsair 3500X",
+        "label": "Maximum GPU length",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "max_cooler_height_mm": {
+        "source": "https://www.corsair.com/br/en/explorer/diy-builder/cases/3500x-mid-tower-case/",
+        "variant": "Corsair 3500X",
+        "label": "Maximum CPU cooler height",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:case:480t-black": {
+      "max_gpu_length_mm": {
+        "source": "https://corsair.com/explorer/diy-builder/cases/480t-rgb-mid-tower-case",
+        "variant": "Corsair 480T RGB",
+        "label": "Maximum GPU length",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:case:5000x-icue-ql-black": {
+      "max_gpu_length_mm": {
+        "source": "https://www.computeralliance.com.au/parts?id=33440",
+        "variant": "Corsair iCUE 5000X RGB QL White CC-9011233-WW",
+        "label": "Maximum GPU length",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page.",
+        "reason": "No shop row or sheet filled this compatibility field."
+      }
+    },
+    "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=173293",
+        "variant": "90MB1NX0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:90mb1nt0-crosshair-dark-hero-m0eay0-rog-x870e-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=173311",
+        "variant": "90MB1NT0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:a-b850-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=125160",
+        "variant": "90MB1J50-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:a-b850m-prime-wifi-microatx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=135096",
+        "variant": "90MB1LN0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:a-b860-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=130776",
+        "variant": "90MB1JI0-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:e-gaming-neo-rog-strix-wifi7-x870e-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=173299",
+        "variant": "90MB1P20-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:f-gaming-rog-strix-wifi-z890-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=113329",
+        "variant": "90MB1I40-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:gaming-h-rog-strix-wifi-z890-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=173281",
+        "variant": "90MB1K20-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:gaming-h-rog-strix-wifi7-x870e-atx": {
+      "memory_speeds": {
+        "source": "https://www.ivory.co.il/catalog.php?id=147094",
+        "variant": "90MB1M90-M0EAY0",
+        "label": "תמיכה בזכרון (RAM)",
+        "unit": "MT/s",
+        "conditions": "Read from the saved Ivory page for the same maker part number.",
+        "reason": "Only TMS sells this board now and its page states no speeds."
+      }
+    },
+    "model:motherboard:btf-hero-maximus-rog-wifi-z890-atx": {
+      "ethernet": {
+        "source": "https://1pc.co.il/web/product/205330",
+        "variant": "לוח אם ASUS ROG MAXIMUS Z890 HERO BTF WIFI צבע שחור",
+        "label": "LAN",
+        "unit": "text",
+        "conditions": "Read from the saved copy of the shop page for this exact listing.",
+        "reason": "The shop states a 5 Gb/s port; the Icecat sheet names only a 2.5 Gb/s one."
       }
     }
   }

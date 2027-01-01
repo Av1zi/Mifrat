@@ -2,7 +2,7 @@
  "brand": "Gigabyte",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "101890274": {
    "url": "https://icecat.biz/p/product/101890274",
@@ -100,6 +100,50 @@
     "ethernet": "LAN 2.5 Gb/s",
     "wireless": "Wi-Fi 6E",
     "bluetooth": "Bluetooth 5.3",
+    "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
+  "104083953": {
+   "url": "https://icecat.biz/p/product/104083953",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE B650 AERO G Motherboard - AMD Ryzen 9000 Series CPUs, up to 8000MHz DDR5 (OC), 1xPCIe 5.0 + 2xPCIe 4.0 M.2, 2.5GbE LAN, WIFI 6E, USB 3.2 Gen 2",
+   "keys": [
+    "0889523033708",
+    "4719331848972",
+    "889523033708",
+    "B650AEROG",
+    "GB650AEROG"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B650",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8000",
+     "7800",
+     "7600",
+     "7200",
+     "7000",
+     "6800",
+     "6666",
+     "6600",
+     "6400",
+     "6200",
+     "6000",
+     "5600",
+     "5200",
+     "4800",
+     "4400"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 6E",
     "raid_support": true,
     "bios": "UEFI AMI"
    }
@@ -592,6 +636,29 @@
     "bios": "UEFI AMI"
    }
   },
+  "109417775": {
+   "url": "https://icecat.biz/p/product/109417775",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE UD1300GM PG5 power supply unit 1300 W 20+4 pin ATX ATX Black",
+   "keys": [
+    "GPUD1300GMPG5"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "wattage_w": 1300,
+    "efficiency": "80+ Gold",
+    "type": "ATX",
+    "modular": "full",
+    "fan_size_mm": 120,
+    "pcie16_connectors": 1,
+    "pcie62_connectors": 4,
+    "atx4_connectors": 1,
+    "length_mm": 160
+   }
+  },
   "109794534": {
    "url": "https://icecat.biz/p/product/109794534",
    "fetched": "2026-10-22",
@@ -634,6 +701,40 @@
     "ethernet": "LAN 1 Gb/s",
     "wireless": "No",
     "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
+  "109803238": {
+   "url": "https://icecat.biz/p/product/109803238",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE B760M H DDR4 Motherboard - Supports Intel Core 14th Gen CPUs, 6+1+1 Phases Digital VRM, up to 3200MHz DDR4 (OC), 2xPCIe 4.0 M.2, GbE LAN, USB 3.2 Gen1",
+   "keys": [
+    "4719331854645",
+    "B760MHDDR4",
+    "GB760MHDDR4"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "LGA1700",
+    "chipset": "B760",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR4",
+    "memory_slots": 2,
+    "memory_speeds": [
+     "3200",
+     "3000",
+     "2933",
+     "2666",
+     "2400",
+     "2133"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 1 Gb/s",
+    "wireless": "No",
+    "raid_support": true,
+    "audio": "Realtek ALC897",
     "bios": "UEFI AMI"
    }
   },
@@ -1154,6 +1255,51 @@
     "ethernet": "LAN 2.5 Gb/s",
     "wireless": "Wi-Fi 6E",
     "bluetooth": "Bluetooth 5.3",
+    "raid_support": true,
+    "audio": "Realtek ALC897",
+    "bios": "UEFI AMI"
+   }
+  },
+  "117495924": {
+   "url": "https://icecat.biz/p/product/117495924",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE B650 AORUS ELITE AX ICE Motherboard - Supports AMD Ryzen 9000 CPUs, 12+2+2 Phases Digital VRM, up to 8000MHz DDR5 (OC), 1xPCIe 5.0 + 2xPCIe 4.0 M.2, Wi-Fi 6E, 2.5GbE LAN, USB 3.2 Gen 2x2",
+   "keys": [
+    "0889523040362",
+    "4719331859374",
+    "889523040362",
+    "B650AORUSELITEAXICE",
+    "GB650AORUSELITEAXICE"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B650",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8000",
+     "7800",
+     "7600",
+     "7200",
+     "7000",
+     "6800",
+     "6666",
+     "6600",
+     "6400",
+     "6200",
+     "6000",
+     "5600",
+     "5200",
+     "4800",
+     "4400"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 6E",
     "raid_support": true,
     "audio": "Realtek ALC897",
     "bios": "UEFI AMI"
@@ -4721,6 +4867,30 @@
     "bios": "UEFI AMI"
    }
   },
+  "128640786": {
+   "url": "https://icecat.biz/p/product/128640786",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE P750BS Power Supply - PCI-E 6+2 Pin x 4, 80 PLUS Bronze, 120mm Fan, ATX compatible, EU Plug",
+   "keys": [
+    "4719331555238",
+    "GPP750BS",
+    "GPP750BSEU"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "wattage_w": 750,
+    "efficiency": "80+ Bronze",
+    "type": "ATX",
+    "modular": "no",
+    "fan_size_mm": 120,
+    "pcie62_connectors": 4,
+    "atx4_connectors": 1,
+    "length_mm": 140
+   }
+  },
   "128775823": {
    "url": "https://icecat.biz/p/product/128775823",
    "fetched": "2026-10-22",
@@ -5778,6 +5948,29 @@
     "bios": "UEFI AMI"
    }
   },
+  "132425192": {
+   "url": "https://icecat.biz/p/product/132425192",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE UD1000GM PG5 V2 ICE Power Supply Unit",
+   "keys": [
+    "4719331556594",
+    "GPUD1000GMPG5ICE",
+    "GPUD1000GMPG5ICEEU"
+   ],
+   "names": [],
+   "specs": {
+    "color": "White",
+    "wattage_w": 1000,
+    "efficiency": "80+ Gold",
+    "type": "ATX",
+    "modular": "full",
+    "fan_size_mm": 120,
+    "pcie62_connectors": 4,
+    "length_mm": 140
+   }
+  },
   "132451904": {
    "url": "https://icecat.biz/p/product/132451904",
    "fetched": "2026-10-22",
@@ -5850,6 +6043,36 @@
     ],
     "length_mm": 199,
     "boost_clock_mhz": 2512
+   }
+  },
+  "132551345": {
+   "url": "https://icecat.biz/p/product/132551345",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE GeForce RTX 5060 Ti WINDFORCE MAX OC 8G Graphics Card",
+   "keys": [
+    "0889523052358",
+    "4719331356682",
+    "889523052358",
+    "GVN506TWF2MAXOC8GD"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 2,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 128,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "max_displays": 4,
+    "external_power": [
+     "1x8-pin"
+    ]
    }
   },
   "132684738": {
@@ -6695,6 +6918,31 @@
     "bios": "UEFI AMI"
    }
   },
+  "146036051": {
+   "url": "https://icecat.biz/p/product/146036051",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE GAMING 750GM PG5 Power Supply Unit - PCIe 5.1, 80 PLUS Gold, Fully Modular Design, 135mm Fan, ATX 3.1 compatible, EU Plug",
+   "keys": [
+    "4719331557140",
+    "GPGME750GMPG5",
+    "GPGME750GMPG5EU"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "wattage_w": 750,
+    "efficiency": "80+ Gold",
+    "type": "ATX",
+    "modular": "full",
+    "fan_size_mm": 135,
+    "pcie16_connectors": 1,
+    "pcie62_connectors": 4,
+    "atx4_connectors": 1,
+    "length_mm": 150
+   }
+  },
   "146391904": {
    "url": "https://icecat.biz/p/product/146391904",
    "fetched": "2026-10-22",
@@ -7086,6 +7334,36 @@
     ],
     "pcie_x1_slots": 2,
     "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "No",
+    "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
+  "152002200": {
+   "url": "https://icecat.biz/p/product/152002200",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE B450M D3HP Motherboard",
+   "keys": [
+    "4719331884246",
+    "B450MD3HP",
+    "GB450MD3HP"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM4",
+    "chipset": "B450",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR4",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "2667",
+     "2400",
+     "2133"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 1 Gb/s",
     "wireless": "No",
     "raid_support": true,
     "bios": "UEFI AMI"
@@ -7571,6 +7849,31 @@
     "read_speed_mbs": 2000,
     "write_speed_mbs": 2000,
     "mtbf_hours": 1770000
+   }
+  },
+  "88009388": {
+   "url": "https://icecat.biz/p/product/88009388",
+   "fetched": "2027-01-01",
+   "category": "case",
+   "brand": "Gigabyte",
+   "title": "GIGABYTE AORUS C700 GLASS PC Case - Full Tower, supports up to E-ATX & 420mm radiators, pre-installed 120mm*5 fans, USB 3.1 Type-C, RGB Fusion",
+   "keys": [
+    "4719331552008",
+    "GBAC700G"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "mb_form_factors": [
+     "Mini ITX",
+     "Micro ATX",
+     "ATX",
+     "E-ATX"
+    ],
+    "max_cooler_height_mm": 198,
+    "side_panel": "Windowed",
+    "psu_included": "Not included",
+    "lighting": "RGB"
    }
   },
   "88009389": {

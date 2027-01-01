@@ -512,6 +512,9 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "זיכרון מקסימלי": "memory_max_gb",
         "מהירות זכרון": "memory_speeds",
         "מהירויות זכרון": "memory_speeds",
+        "מהירות זיכרון": MEMORY_SPEEDS,
+        "מהירויות זיכרון": MEMORY_SPEEDS,
+        "מהירות זיכרון נתמכת": MEMORY_SPEEDS,
         # Long-tail support-list spellings ("1866,2133,…,4133",
         # "Dual Channel DDR5-7000MHz OC"). Bare 4-digit numbers are only
         # read inside these explicitly speeds-labeled cells — never prose.

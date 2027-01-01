@@ -2,7 +2,7 @@
  "brand": "Lenovo",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "101706523": {
    "url": "https://icecat.biz/p/product/101706523",
@@ -97,6 +97,53 @@
      "1x16-pin"
     ],
     "length_mm": 164
+   }
+  },
+  "133981087": {
+   "url": "https://icecat.biz/p/product/133981087",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Lenovo",
+   "title": "Lenovo 4X61T95636 graphics card NVIDIA RTX PRO 4000 24 GB GDDR7",
+   "keys": [
+    "0195892133506",
+    "195892133506",
+    "4573681261368",
+    "46195636",
+    "4X61T95636"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 1,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 192,
+    "interface": "PCIe 5.0 x16",
+    "dp_outputs": {
+     "DisplayPort": 4
+    },
+    "max_displays": 4
+   }
+  },
+  "138607850": {
+   "url": "https://icecat.biz/p/product/138607850",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Lenovo",
+   "title": "Lenovo NVIDIA RTX PRO 2000 Blackwell 16 GB GDDR7",
+   "keys": [
+    "0195892141112",
+    "195892141112",
+    "4573681692087",
+    "46195638",
+    "4X61T95638"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 1,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 128,
+    "interface": "PCIe 5.0 x16",
+    "max_displays": 4
    }
   },
   "87943591": {

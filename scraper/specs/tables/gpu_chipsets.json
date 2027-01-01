@@ -217,7 +217,15 @@
       "recommended_psu_w": 450,
       "interface": "PCIe 5.0 x16",
       "max_resolution": "7680x4320",
-      "_boost_mhz": 3130
+      "_boost_mhz": 3130,
+      "_by_memory_gb": {
+        "16": {
+          "tdp_w": 160
+        },
+        "8": {
+          "tdp_w": 150
+        }
+      }
     },
     "Radeon RX 9060": {
       "_board_w": 132,
@@ -278,21 +286,25 @@
       }
     },
     "RTX Pro 2000": {
+      "tdp_w": 70,
       "_board_w": 70,
       "_not_clock_mhz": [
         545
       ]
     },
     "RTX Pro 4000": {
+      "tdp_w": 145,
       "_board_w": 145,
       "_not_clock_mhz": [
         1178
       ]
     },
     "RTX Pro 4500": {
+      "tdp_w": 200,
       "_board_w": 200
     },
     "RTX Pro 5000": {
+      "tdp_w": 300,
       "_board_w": 300,
       "_not_clock_mhz": [
         2064
@@ -308,25 +320,46 @@
       "_board_w": 285
     },
     "RTX 2000 ADA": {
+      "tdp_w": 70,
       "_board_w": 70,
       "_not_clock_mhz": [
         2816
       ]
     },
     "RTX 5000 ADA": {
+      "tdp_w": 250,
       "_board_w": 250
     },
     "RTX 6000 ADA": {
+      "tdp_w": 300,
       "_board_w": 300
     },
     "RTX A4500": {
+      "tdp_w": 200,
       "_board_w": 200
     },
     "RTX A6000": {
+      "tdp_w": 300,
       "_board_w": 300
     },
     "Quadro GP 100": {
+      "tdp_w": 235,
       "_board_w": 235
+    },
+    "Radeon RX 9070 GRE": {
+      "tdp_w": 220,
+      "recommended_psu_w": 650
+    },
+    "Radeon AI Pro R9700": {
+      "tdp_w": 300,
+      "recommended_psu_w": 750
+    },
+    "RTX A400": {
+      "tdp_w": 50
+    },
+    "ARC Pro B50": {
+      "tdp_w": 70,
+      "recommended_psu_w": 280
     }
   }
 }

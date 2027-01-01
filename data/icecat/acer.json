@@ -2,7 +2,7 @@
  "brand": "Acer",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "124839868": {
    "url": "https://icecat.biz/p/product/124839868",
@@ -32,6 +32,84 @@
     "boost_clock_mhz": 2690
    }
   },
+  "125251435": {
+   "url": "https://icecat.biz/p/product/125251435",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Acer",
+   "title": "Acer Nitro Radeon RX 9070 OC 16GB AMD GDDR6",
+   "keys": [
+    "4711474226624",
+    "DPZ4EWWP01"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR6",
+    "memory_bus_bit": 256,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "core_clock_mhz": 1440
+   }
+  },
+  "125356095": {
+   "url": "https://icecat.biz/p/product/125356095",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Acer",
+   "title": "Acer Nitro Radeon RX 9070 XT OC 16GB AMD GDDR6",
+   "keys": [
+    "0195133268530",
+    "195133268530",
+    "4711474226617",
+    "DPZ4DWWP01"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR6",
+    "memory_bus_bit": 256,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "core_clock_mhz": 1870
+   }
+  },
+  "125356097": {
+   "url": "https://icecat.biz/p/product/125356097",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Acer",
+   "title": "Acer Bifrost Radeon RX 9070 OC Graphic Card",
+   "keys": [
+    "0195133268554",
+    "195133268554",
+    "4711474226631",
+    "DPZ4GWWP01"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR6",
+    "memory_bus_bit": 256,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    }
+   }
+  },
   "125356099": {
    "url": "https://icecat.biz/p/product/125356099",
    "fetched": "2026-10-22",
@@ -59,6 +137,34 @@
     "length_mm": 297,
     "boost_clock_mhz": 3100,
     "core_clock_mhz": 1870
+   }
+  },
+  "133656399": {
+   "url": "https://icecat.biz/p/product/133656399",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "Acer",
+   "title": "Acer Predator BiFrost Radeon RX 9070 OC 16GB White edition AMD GDDR6",
+   "keys": [
+    "4711474726476",
+    "DPZ4GWWP02"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR6",
+    "memory_bus_bit": 256,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "external_power": [
+     "2x8-pin"
+    ],
+    "core_clock_mhz": 1440
    }
   },
   "89639196": {
