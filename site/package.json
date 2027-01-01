@@ -20,7 +20,7 @@
     "smoke": "python scripts/screenshots.py --smoke"
   },
   "dependencies": {
-    "@fontsource/ibm-plex-sans-hebrew": "^5.2.5",
+    "@fontsource/ibm-plex-sans-hebrew": "^6.0.0",
     "@fontsource/jetbrains-mono": "^5.2.5"
   },
   "devDependencies": {
