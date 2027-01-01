@@ -5,7 +5,7 @@ scrapy-curl-cffi==0.4.4
 curl-cffi==0.17.0
 scrapy-playwright==0.0.48
 playwright==1.65.2
-rapidfuzz==3.14.6
+rapidfuzz==4.0.1
 Pillow==13.0.0
 requests==2.34.2
 anthropic==2.14.0
