@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:18:11.263476+00:00",
+  "generated_at": "2027-01-01T01:51:52.300493+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1292950,7 +1292950,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "5619c1ddb62f4ca2fdfab453726cd4b21b78458b",
+  "source_revision": "ef9066368a377c338427bff2169e12f1c351718c",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1297705,6 +1297705,12 @@
           "yahav:6533"
         ]
       },
+      "model:cpu:12400-tray": {
+        "category": "cpu",
+        "listing_keys": [
+          "1pc:109018"
+        ]
+      },
       "model:cpu:12600kf-tray": {
         "category": "cpu",
         "listing_keys": [
@@ -1299859,6 +1299865,12 @@
         "listing_keys": [
           "1pc:144667",
           "tms:GA620MH"
+        ]
+      },
+      "model:motherboard:ac-aorus-b550-pro": {
+        "category": "motherboard",
+        "listing_keys": [
+          "1pc:77750"
         ]
       },
       "model:motherboard:aero-d-trx50-eatx": {
@@ -1303645,6 +1303657,12 @@
         "category": "storage",
         "listing_keys": [
           "ivory:159769"
+        ]
+      },
+      "model:storage:ironwolf-st12000vn0008-12000gb-sata": {
+        "category": "storage",
+        "listing_keys": [
+          "ivory:159754"
         ]
       },
       "model:storage:m461-spatium-1000gb-pciexpress40": {
@@ -1321167,7 +1321185,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2027-01-01T00:04:40.225259+00:00",
+      "previous_generated_at": "2027-01-01T00:18:11.263476+00:00",
       "families": [
         {
           "category": "aio",
