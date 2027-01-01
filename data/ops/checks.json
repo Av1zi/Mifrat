@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generated_at": "2027-01-01T01:53:52+00:00",
+ "generated_at": "2027-01-01T03:07:19+00:00",
  "night": "2027-01-01",
  "suite": "publish",
  "escalate_nights": 3,
@@ -12,7 +12,7 @@
    "title": "Every scraper module loads on its own",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.1,
+   "seconds": 2.7,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -89,7 +89,7 @@
    "title": "Active regressions and quarantined rule diagnostics",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -100,7 +100,7 @@
    "title": "QA enrichment identity and workbench rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.5,
+   "seconds": 2.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -111,7 +111,7 @@
    "title": "Evidence-backed QA automation (offline pipeline corpus)",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.2,
+   "seconds": 5.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -133,7 +133,7 @@
    "title": "Category assignment fixtures",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.5,
+   "seconds": 0.4,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -232,7 +232,7 @@
    "title": "KSP stream transport offline integration",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -254,7 +254,7 @@
    "title": "Scrape block stops and runner outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 5.5,
+   "seconds": 5.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -265,7 +265,7 @@
    "title": "Listing pagination and category completeness",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -331,7 +331,7 @@
    "title": "Cloud listing schedule and attempt guard",
    "status": "pass",
    "exit": 0,
-   "seconds": 4.5,
+   "seconds": 4.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -342,7 +342,7 @@
    "title": "Cloud detail runner isolation and outcomes",
    "status": "pass",
    "exit": 0,
-   "seconds": 14.0,
+   "seconds": 12.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -375,7 +375,7 @@
    "title": "Ledger rules self-test",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -419,7 +419,7 @@
    "title": "Ops report rules",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.7,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -474,7 +474,7 @@
    "title": "Catalog not empty, no category collapsed",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.4,
+   "seconds": 1.2,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -485,7 +485,7 @@
    "title": "Shipped text hygiene",
    "status": "pass",
    "exit": 0,
-   "seconds": 2.6,
+   "seconds": 2.5,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -496,7 +496,7 @@
    "title": "Cover corpus (format, size, borders)",
    "status": "pass",
    "exit": 0,
-   "seconds": 24.1,
+   "seconds": 23.6,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -540,7 +540,7 @@
    "title": "Publish set coherence",
    "status": "pass",
    "exit": 0,
-   "seconds": 0.9,
+   "seconds": 0.8,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -573,7 +573,7 @@
    "title": "Identity-merge invariants",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.2,
+   "seconds": 1.1,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -584,7 +584,7 @@
    "title": "One maker PN per category, is-a words",
    "status": "pass",
    "exit": 0,
-   "seconds": 1.0,
+   "seconds": 0.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -606,7 +606,7 @@
    "title": "Repeated snapshot rows",
    "status": "pass",
    "exit": 0,
-   "seconds": 16.4,
+   "seconds": 15.9,
    "since": null,
    "nights": 0,
    "detail": ""
@@ -628,7 +628,7 @@
    "title": "Ledgers point at live data",
    "status": "pass",
    "exit": 0,
-   "seconds": 40.2,
+   "seconds": 37.9,
    "since": null,
    "nights": 0,
    "detail": "",
@@ -652,7 +652,8 @@
     {
      "reason": "Manual products at rest",
      "count": 8,
-     "trend": "new",
+     "previous_count": 8,
+     "trend": "persistent",
      "since": "2027-01-01T01:53:52+00:00",
      "nights": 1
     },
@@ -675,8 +676,8 @@
     {
      "reason": "Overrides at rest",
      "count": 24,
-     "previous_count": 21,
-     "trend": "changed",
+     "previous_count": 24,
+     "trend": "persistent",
      "since": "2026-12-29T23:03:50+00:00",
      "nights": 3
     },
@@ -715,8 +716,8 @@
     {
      "reason": "Unreachable overrides",
      "count": 0,
-     "previous_count": 3,
-     "trend": "resolved",
+     "previous_count": 0,
+     "trend": "clear",
      "since": null,
      "nights": 0
     },
@@ -731,9 +732,9 @@
     },
     {
      "reason": "cover files no listing uses",
-     "count": 720,
+     "count": 721,
      "previous_count": 720,
-     "trend": "persistent",
+     "trend": "changed",
      "since": "2026-12-12T20:53:31+00:00",
      "nights": 21,
      "budget": 900
@@ -768,8 +769,8 @@
     {
      "reason": "manual products with no live listing",
      "count": 0,
-     "previous_count": 8,
-     "trend": "resolved",
+     "previous_count": 0,
+     "trend": "clear",
      "since": null,
      "nights": 0,
      "budget": 6
@@ -791,7 +792,7 @@
    "title": "Inference-rule backtest",
    "status": "pass",
    "exit": 0,
-   "seconds": 6.4,
+   "seconds": 6.3,
    "since": null,
    "nights": 0,
    "detail": ""

@@ -580,7 +580,7 @@
 "1pc:164066":"model:memory:32g-jm3200hle-udimm-32gb-3200mhz-cl22-dimm",
 "1pc:164067":"model:memory:udimm-jm3200hle-16g-16gb-3200mhz-cl22",
 "1pc:164070":"model:memory:16g-jm4800ale-udimm-16gb-4800mhz-cl40-dimm",
-"1pc:164071":"model:memory:8g-jm3200hlg-transcend-udimm-8gb",
+"1pc:164071":"model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22",
 "1pc:164594":"model:psu:1-atx3-leadex-pro-vii-1200w",
 "1pc:164597":"model:motherboard:d-z790-atx",
 "1pc:164603":"model:case:800dx-base-shadow-white",
@@ -23281,8 +23281,8 @@
 "Synology DDR4 8GB D4ES03 8G",
 "memory"
 ],
-"model:memory:8g-jm3200hlg-transcend-udimm-8gb":[
-"DDR4 UDIMM 8GB Transcend JM3200HLG 8G",
+"model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22":[
+"Transcend 8GB DDR4 3200MHz CL22",
 "memory"
 ],
 "model:memory:8g-jm4800alg-udimm-8gb-4800mhz-cl40-dimm":[
