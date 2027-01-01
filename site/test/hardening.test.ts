@@ -133,7 +133,7 @@ interface FakeEl {
   id: string;
   clientWidth: number;
   style: Record<string, string>;
-  classList: { add(): void; remove(): void };
+  classList: { add(): void; remove(): void; contains(): boolean };
   parentElement: { clientWidth: number };
   contains(): boolean;
   querySelector(selector: string): FakeEl | null;
@@ -156,7 +156,7 @@ function fakeEl(children = false): FakeEl {
     id: "",
     clientWidth: 900,
     style: {},
-    classList: { add() {}, remove() {} },
+    classList: { add() {}, remove() {}, contains: () => false },
     parentElement: { clientWidth: 940 },
     contains: () => false,
     querySelector(selector: string) {
@@ -539,7 +539,7 @@ describe("B-4: stored part refs are fully typed", () => {
   });
 });
 
-describe("B-6: every build gets a short link, stored once and only after it settles", () => {
+describe("B-6: a build gets a short link only when asked, stored once", () => {
   const posts = (env: Env): Sent[] => env.requests.filter((r) => r.method === "POST");
   const load = () => import("../src/views/builder/share");
   const shareCtx = (build: BuildMap) => {
@@ -549,43 +549,61 @@ describe("B-6: every build gets a short link, stored once and only after it sett
       field: () => root.querySelector('[data-role="share-link"]') as unknown as { value?: string },
       leave: () => (root.querySelector('[data-role="share-link"]')!.isConnected = false),
       copy: () => root.querySelector('[data-role="copy-link"]')!.click(),
+      label: () => root.querySelector('[data-role="copy-link"]')!.innerHTML,
+      exportText: () => root.querySelector('[data-role="export-text"]')!.click(),
     };
   };
 
-  it("sends nothing for the steps in between, then one POST for the settled build", async () => {
+  it("sends nothing until asked, then one POST for the build on the page", async () => {
     const env = install();
+    setGlobal("navigator", { clipboard: { writeText: vi.fn(async (_text: string) => {}) } });
     vi.useFakeTimers();
-    const { bindShare, LINK_SETTLE_MS } = await load();
-    const step = shareCtx({ cpu: ["cpu:a"] });
-    bindShare(step.ctx);
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS - 1);
+    const { bindShare, shareCard } = await load();
+    const build = shareCtx({ cpu: ["cpu:a"], gpu: ["gpu:b"] });
+    expect(shareCard(build.ctx).value).toContain("Create link");
+    bindShare(build.ctx);
+    await vi.advanceTimersByTimeAsync(60_000);
     expect(posts(env)).toEqual([]);
-    step.leave();
-    const last = shareCtx({ cpu: ["cpu:a"], gpu: ["gpu:b"] });
-    bindShare(last.ctx);
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS);
+    build.copy();
+    await vi.advanceTimersByTimeAsync(2000);
     expect(posts(env)).toHaveLength(1);
     expect(posts(env)[0]).toMatchObject({
       url: "/api/lists",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ cpu: ["cpu:a"], gpu: ["gpu:b"] }),
     });
-    expect(last.field().value).toContain("/list/");
+    expect(build.field().value).toContain("/list/");
+    expect(build.label()).toContain("Copy link");
   });
 
-  it("copying makes the link at once, and the same build is never POSTed twice", async () => {
+  it("exporting the build makes its link and puts it in the text", async () => {
     const env = install();
     const writeText = vi.fn(async (_text: string) => {});
     setGlobal("navigator", { clipboard: { writeText } });
     vi.useFakeTimers();
-    const { bindShare, LINK_SETTLE_MS } = await load();
+    const { bindShare } = await load();
+    const build = shareCtx({ cpu: ["cpu:a"] });
+    bindShare(build.ctx);
+    build.exportText();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(posts(env)).toHaveLength(1);
+    expect(writeText.mock.calls[0][0]).toContain("/list/");
+    expect(build.label()).toContain("Copy link");
+  });
+
+  it("the same build is never POSTed twice", async () => {
+    const env = install();
+    const writeText = vi.fn(async (_text: string) => {});
+    setGlobal("navigator", { clipboard: { writeText } });
+    vi.useFakeTimers();
+    const { bindShare } = await load();
     const first = shareCtx({ cpu: ["cpu:a"], gpu: ["gpu:b"] });
     const again = shareCtx({ gpu: ["gpu:b"], cpu: ["cpu:a"] });
     bindShare(first.ctx);
     first.copy();
     bindShare(again.ctx);
     again.copy();
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS * 2);
+    await vi.advanceTimersByTimeAsync(5000);
     expect(posts(env)).toHaveLength(1);
     expect(writeText).toHaveBeenCalledTimes(2);
     expect(writeText.mock.calls[0][0]).toContain("/list/");
@@ -593,6 +611,8 @@ describe("B-6: every build gets a short link, stored once and only after it sett
 
   it("falls back to the full link when the server cannot store the build", async () => {
     install();
+    const writeText = vi.fn(async (_text: string) => {});
+    setGlobal("navigator", { clipboard: { writeText } });
     setGlobal("fetch", async () => ({
       ok: false,
       status: 429,
@@ -600,11 +620,13 @@ describe("B-6: every build gets a short link, stored once and only after it sett
       json: async () => ({}),
     }));
     vi.useFakeTimers();
-    const { bindShare, LINK_SETTLE_MS } = await load();
+    const { bindShare } = await load();
     const ctx = shareCtx({ cpu: ["cpu:a"] });
     bindShare(ctx.ctx);
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS);
+    ctx.copy();
+    await vi.advanceTimersByTimeAsync(0);
     expect(ctx.field().value).toContain("#/build?");
+    expect(writeText.mock.calls[0][0]).toContain("#/build?");
   });
 
   it("shows Loading at the limit, copies the long link meanwhile, then gets the short one", async () => {
@@ -621,11 +643,12 @@ describe("B-6: every build gets a short link, stored once and only after it sett
     const writeText = vi.fn(async (_text: string) => {});
     setGlobal("navigator", { clipboard: { writeText } });
     vi.useFakeTimers();
-    const { bindShare, LINK_SETTLE_MS } = await load();
+    const { bindShare } = await load();
     const ctx = shareCtx({ cpu: ["cpu:a"] });
     const field = ctx.field() as { value?: string; placeholder?: string };
     bindShare(ctx.ctx);
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS);
+    ctx.copy();
+    await vi.advanceTimersByTimeAsync(0);
     const seen: (string | undefined)[] = [];
     for (let i = 0; i < 6; i++) {
       seen.push(field.placeholder);
@@ -633,8 +656,6 @@ describe("B-6: every build gets a short link, stored once and only after it sett
     }
     const word = seen[0]!;
     expect(seen).toEqual([word, `${word}.`, `${word}..`, `${word}...`, `${word}....`, word]);
-    ctx.copy();
-    await vi.advanceTimersByTimeAsync(0);
     expect(writeText.mock.calls[0][0]).toContain("#/build?");
     expect(field.value ?? "").toBe("");
     expect(posts).toBe(1);
@@ -647,23 +668,23 @@ describe("B-6: every build gets a short link, stored once and only after it sett
   it("an empty build never POSTs", async () => {
     const env = install();
     vi.useFakeTimers();
-    const { bindShare, LINK_SETTLE_MS, shareCard } = await load();
+    const { bindShare, shareCard } = await load();
     const empty = shareCtx({}).ctx;
     expect(shareCard(empty).value).toMatch(/data-role="copy-link"[^>]* disabled/);
     bindShare(empty);
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS * 2);
+    await vi.advanceTimersByTimeAsync(5000);
     expect(posts(env)).toEqual([]);
   });
 
   it("a build opened from its short link is not POSTed again", async () => {
     const env = install();
     vi.useFakeTimers();
-    const { bindShare, LINK_SETTLE_MS, rememberShortLink, shareCard } = await load();
+    const { bindShare, rememberShortLink, shareCard } = await load();
     rememberShortLink({ cpu: ["cpu:a"] }, "aB3xQ9");
     const shared = shareCtx({ cpu: ["cpu:a", "cpu:a"] }).ctx;
     expect(shareCard(shared).value).toContain("/list/aB3xQ9");
     bindShare(shared);
-    await vi.advanceTimersByTimeAsync(LINK_SETTLE_MS * 2);
+    await vi.advanceTimersByTimeAsync(5000);
     expect(posts(env)).toEqual([]);
   });
 });

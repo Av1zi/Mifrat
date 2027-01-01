@@ -4,6 +4,7 @@ import { icon } from "../../icons";
 import { canonicalizeListBuild, createListLink, LinkLimitError, listUrl } from "../../lists";
 import { findSavedBuild, saveBuild } from "../../savedBuilds";
 import { appUrl, buildHash, buildItemCount, type BuildMap } from "../../state";
+import type { Lang } from "../../types";
 import { button } from "../../ui/button";
 import { html, type Html } from "../../ui/html";
 import { exportLines, type BuilderCtx } from "./parts";
@@ -43,12 +44,6 @@ function shortLinkFor(key: string, build: BuildMap): Promise<string> {
   return request;
 }
 
-/**
- * A build gets its short link by itself once it stops changing for this long,
- * so picking part after part does not store every step in between.
- */
-export const LINK_SETTLE_MS = 2500;
-
 /** A longer wait than this (a daily limit) shows the full link instead of an animation. */
 const MAX_WAIT_MS = 2 * 60_000;
 const MAX_RETRIES = 5;
@@ -60,6 +55,15 @@ function fullLink(build: BuildMap): string {
   return `${appUrl()}${buildHash(build)}`;
 }
 
+/** The box's button: it offers to create the link until the build has one, then to copy it. */
+function linkLabel(lang: Lang, hasLink: boolean): Html {
+  return hasLink ? html`${icon("copy", 16)}<span>${t(lang, "copyLink")}</span>` : html`${icon("link", 16)}<span>${t(lang, "createLink")}</span>`;
+}
+
+/**
+ * The short link is stored only when the visitor asks for it: with the box's
+ * button, or by exporting the build. Until then the box says how to get one.
+ */
 export function shareCard(ctx: BuilderCtx): Html {
   const { lang, build } = ctx;
   const empty = buildItemCount(build) === 0;
@@ -69,8 +73,8 @@ export function shareCard(ctx: BuilderCtx): Html {
   return html`<div class="build-share">
       <div class="build-share__link" dir="ltr">
         ${icon("link", 16)}
-        <input data-role="share-link" type="text" readonly value="${shortUrl}" placeholder="${t(lang, empty ? "shareLinkEmpty" : "shareLinkPending")}" aria-label="${t(lang, "shareLinkAria")}" aria-describedby="share-note">
-        ${button({ label: t(lang, "copyLink"), icon: icon("copy", 16), variant: "primary", data: { role: "copy-link" }, disabled: empty })}
+        <input data-role="share-link" type="text" readonly value="${shortUrl}" placeholder="${t(lang, empty ? "shareLinkEmpty" : "shareLinkIdle")}" aria-label="${t(lang, "shareLinkAria")}" aria-describedby="share-note">
+        <button type="button" class="btn btn--primary btn--md" data-role="copy-link"${empty ? html` disabled` : ""}>${linkLabel(lang, shortUrl !== "")}</button>
       </div>
       <div class="build-share__actions">
         ${button({ label: saved ? t(lang, "buildSaved") : t(lang, "saveBuild"), icon: icon(saved ? "check" : "save", 16), data: { role: "save-build" }, disabled: empty || saved, className: saved ? "is-done" : "" })}
@@ -125,11 +129,13 @@ async function writeClipboard(text: string | Promise<string>): Promise<boolean> 
 }
 
 async function copyText(text: string | Promise<string>, btn: HTMLButtonElement, doneLabel: string): Promise<void> {
-  const original = btn.innerHTML;
+  if (btn.classList.contains("is-done")) return;
   btn.disabled = true;
   const copied = await writeClipboard(text);
   btn.disabled = false;
   if (!copied) return;
+  // Read after the wait: making the link turns "Create link" into "Copy link".
+  const original = btn.innerHTML;
   btn.classList.add("is-done");
   btn.innerHTML = html`${icon("check", 15)}<span>${doneLabel}</span>`.value;
   window.setTimeout(() => {
@@ -180,6 +186,10 @@ export function bindShare(ctx: BuilderCtx): void {
     const el = root.querySelector('[data-role="share-note"]');
     if (el) el.textContent = text;
   };
+  const offerCopy = (): void => {
+    const btn = root.querySelector<HTMLButtonElement>('[data-role="copy-link"]');
+    if (btn && !btn.classList.contains("is-done")) btn.innerHTML = linkLabel(lang, true).value;
+  };
   let dots = 0;
   let retries = 0;
   const stopWaiting = (): void => {
@@ -203,6 +213,7 @@ export function bindShare(ctx: BuilderCtx): void {
     input.dir = lang === "he" ? "rtl" : "ltr";
     if (input.parentElement) input.parentElement.title = t(lang, "shareLinkWaiting");
     note(t(lang, "shareLinkWaiting"));
+    offerCopy();
     draw();
     dots = window.setInterval(draw, DOTS_MS);
     const retry = (): void => {
@@ -222,6 +233,7 @@ export function bindShare(ctx: BuilderCtx): void {
       if (!input || !current()) return url;
       stopWaiting();
       input.value = url;
+      offerCopy();
       note(t(lang, failed ? "shortLinkFailed" : "shortLinkNotice"));
       return url;
     };
@@ -229,6 +241,7 @@ export function bindShare(ctx: BuilderCtx): void {
       wait();
       return Promise.resolve(full);
     }
+    if (input) input.placeholder = t(lang, "shareLinkPending");
     return shortLinkFor(key, build).then(
       (url) => show(url, false),
       (err: unknown) => {
@@ -240,11 +253,6 @@ export function bindShare(ctx: BuilderCtx): void {
       }
     );
   };
-  if (buildItemCount(ctx.build) > 0 && !knownLinks.has(key)) {
-    window.setTimeout(() => {
-      if (current()) void link();
-    }, LINK_SETTLE_MS);
-  }
   input?.addEventListener("click", () => input.select());
   on("copy-link", (btn) => {
     if (buildItemCount(ctx.build) === 0) return;

@@ -107,8 +107,8 @@ credentials/session state are not.
 
 Permanent six-character `/list/<id>` links need a server-side lookup; the codec
 in `src/lists.ts` validates/canonicalizes builds and D1 stores insert-only
-snapshots. The builder page makes the link by itself once a build stops changing
-for a few seconds, or at once when the visitor copies it; the full URL is the
+snapshots. The builder page makes the link only when the visitor asks for it, with
+Create link or an export, so unshared builds are never stored; the full URL is the
 fallback when the API fails. API security covers same-origin JSON, body/id
 bounds, rate limiting, dedupe and daily/lifetime growth caps. Fixed short ids do not replace legacy
 long links or shorten product ids.

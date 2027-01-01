@@ -18,7 +18,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
       <p>העדפות התצוגה, טיוטת הבנייה, רשימות החלקים השמורות והמוצרים ששמרתם או סימנתם להשוואה נשמרים באחסון המקומי של הדפדפן. הפרטים והוראות הניקוי מופיעים ב<a href="${cookiesHash()}">מדיניות העוגיות</a>.</p>
 
       <h2>קישורים לשיתוף</h2>
-      <p>עמוד הבנייה יוצר קישור קצר באופן אוטומטי לכל מפרט שמוצג בו ויש בו לפחות חלק אחד. לשם כך הדפדפן שולח את מזהי המוצרים ואת שיבוצם במפרט, כמה שניות אחרי השינוי האחרון או בלחיצה על העתקת הקישור. אנחנו שומרים ב-Cloudflare D1 את הרשימה, מזהה הקישור, מועד היצירה וערך גיבוב לזיהוי רשימות זהות. כל מי שיש לו את הקישור יכול לפתוח אותו. הרשומה נשמרת ללא מועד תפוגה ואין באתר אפשרות למחוק קישור קצר. איננו שומרים עם הרשימה מידע על מי שיצר אותה.</p>
+      <p>קישור קצר נוצר רק כשמבקשים אותו בעמוד הבנייה: בלחיצה על יצירת קישור או בייצוא של המפרט. לשם כך הדפדפן שולח את מזהי המוצרים ואת שיבוצם במפרט. אנחנו שומרים ב-Cloudflare D1 את הרשימה, מזהה הקישור, מועד היצירה וערך גיבוב לזיהוי רשימות זהות. כל מי שיש לו את הקישור יכול לפתוח אותו. הרשומה נשמרת ללא מועד תפוגה ואין באתר אפשרות למחוק קישור קצר. איננו שומרים עם הרשימה מידע על מי שיצר אותה.</p>
 
       <h2>סטטיסטיקה אנונימית</h2>
       <p>אנחנו סופרים כמה דפדפנים מבקרים באתר ביום, בחודש ובסך הכל, וכמה מהם חדשים, כדי לדעת אם האתר בשימוש ולשפר אותו. הדפדפן שומר את תאריך היום האחרון שבו נספר, ושולח לשרת רק אם זה הביקור הראשון בחודש ואם זה הביקור הראשון בכלל. </p>
@@ -51,7 +51,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
       <p>Display preferences, build drafts, saved builds, saved parts and parts marked for comparison are held in your browser's local storage. The <a href="${cookiesHash()}">Cookie Policy</a> explains what is stored and how to clear it.</p>
 
       <h2>Share links</h2>
-      <p>The builder page makes a short link automatically for any build shown on it that has at least one part. To do that, your browser sends the product IDs and their slots a few seconds after your last change, or when you copy the link. We store the parts list, link ID, creation time and a hash used to recognize identical lists in Cloudflare D1. Anyone with the link can open it. The record has no expiry and the site has no option to delete a short link. We store nothing with the list about who made it.</p>
+      <p>A short link is made only when you ask for one on the builder page: when you press Create link or export the build. To do that, your browser sends the product IDs and their slots. We store the parts list, link ID, creation time and a hash used to recognize identical lists in Cloudflare D1. Anyone with the link can open it. The record has no expiry and the site has no option to delete a short link. We store nothing with the list about who made it.</p>
 
       <h2>Anonymous statistics</h2>
       <p>We count how many browsers visit the site per day, per month and overall, and how many of them are new, to know whether it is used and to improve it. Your browser keeps the date of the last day it was counted, and tells our server only whether this is its first visit of the month and its first visit ever.</p>
