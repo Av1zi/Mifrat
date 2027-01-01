@@ -513,7 +513,8 @@ describe("B-3: blocked or full site storage", () => {
     const env = install({ files: { [endpoint]: { rates: { USD: 0.25 } } } });
     blockStorage();
     const fx = await import("../src/format");
-    await fx.ensureFxRate();
+    expect(await fx.ensureFxRate()).toBe(true);
+    expect(await fx.ensureFxRate()).toBe(false);
     expect(fx.formatPrice(400, "USD", "en")).toBe("$100");
 
     vi.resetModules();

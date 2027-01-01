@@ -1,5 +1,6 @@
 import { CONTACT_EMAIL, CONTACT_MAILTO } from "../contact";
 import { attributeLabel, specGroupLabel, t } from "../i18n";
+import { API_TIMEOUT_MS } from "../lists";
 import { icon } from "../icons";
 import { OTHER_FIELDS, REPORT_LIMITS, type OtherField, type ReportInput } from "../report";
 import { displaySpecFields, formatSpecValue, specApplies, specUnit, specValue } from "../specs";
@@ -97,6 +98,8 @@ async function sendReport(report: ReportInput): Promise<boolean> {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(report),
+      // A stalled connection ends as a failure, so the form can be sent again.
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
     return res.ok;
   } catch {

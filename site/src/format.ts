@@ -23,10 +23,11 @@ function isRate(value: unknown): value is number {
  * Fetches the ILS->USD rate at most once per day, cached in localStorage.
  * Best-effort only: if this fails (offline, API down), the app just stays
  * on ILS-only display — currency conversion is a convenience, never a
- * dependency for the site to function.
+ * dependency for the site to function. True when the rate came over the
+ * network, so prices drawn before it arrived need drawing again.
  */
-export async function ensureFxRate(): Promise<void> {
-  if (fxRate !== null) return;
+export async function ensureFxRate(): Promise<boolean> {
+  if (fxRate !== null) return false;
 
   try {
     const cachedRaw = readItem(FX_CACHE_KEY);
@@ -34,7 +35,7 @@ export async function ensureFxRate(): Promise<void> {
       const cached = JSON.parse(cachedRaw) as Partial<FxCache> | null;
       if (cached?.date === todayStr() && isRate(cached.rate)) {
         fxRate = cached.rate;
-        return;
+        return false;
       }
     }
   } catch {
@@ -43,16 +44,18 @@ export async function ensureFxRate(): Promise<void> {
 
   try {
     const res = await fetch(FX_ENDPOINT);
-    if (!res.ok) return;
+    if (!res.ok) return false;
     const data = await res.json();
     const rate: unknown = data?.rates?.USD;
     if (isRate(rate)) {
       fxRate = rate;
       writeItem(FX_CACHE_KEY, JSON.stringify({ date: todayStr(), rate }));
+      return true;
     }
   } catch {
     // Offline or blocked — silently skip, ILS display still works fine.
   }
+  return false;
 }
 
 export function formatPrice(priceIls: number | null, currency: Currency, lang: Lang): string {
