@@ -871,7 +871,7 @@
         "listing_key": "1pc:198620",
         "vendor_sku": "198620",
         "title": "כונן  WD Purple Pro 12TB מבית Western Digital דגם WD122PURP",
-        "price": 3174,
+        "price": 3185,
         "alias_of": "1pc:216257"
       }
     ]
@@ -893,7 +893,7 @@
         "listing_key": "1pc:222329",
         "vendor_sku": "222329",
         "title": "כונן SSD SanDisk Optimus 5100 NVMe 500GB",
-        "price": 508,
+        "price": 509,
         "alias_of": "1pc:222538"
       }
     ]
@@ -915,7 +915,7 @@
         "listing_key": "1pc:200417",
         "vendor_sku": "200417",
         "title": "כונן WD Purple Pro בנפח 10TB מבית Western Digital דגם WD102PURP",
-        "price": 2697,
+        "price": 2706,
         "alias_of": "1pc:216274"
       }
     ]
@@ -5186,35 +5186,6 @@
       }
     ],
     "model_code": "10400",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "same_part",
-      "reason": "exact_processor_and_packaging"
-    }
-  },
-  {
-    "kind": "identity_merge",
-    "category": "cpu",
-    "product_id": "model:cpu:10400f-tray",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:77482",
-        "vendor": "1pc",
-        "vendor_sku": "C10400FT",
-        "title": "מעבד Intel Core i5 10400F / 1200 Tray",
-        "price": 544
-      },
-      {
-        "listing_key": "tms:C10400FT",
-        "vendor": "tms",
-        "vendor_sku": "C10400FT",
-        "title": "Intel Core i5 10400F / 1200 Tray",
-        "price": 413
-      }
-    ],
-    "model_code": "10400f",
     "auto_resolved": true,
     "resolution": {
       "state": "auto_resolved",
@@ -9993,7 +9964,7 @@
         "vendor": "1pc",
         "vendor_sku": "222329",
         "title": "כונן SSD SanDisk Optimus 5100 NVMe 500GB",
-        "price": 508
+        "price": 509
       },
       {
         "listing_key": "1pc:222538",
@@ -13263,109 +13234,6 @@
   },
   {
     "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:fan-pwm-rs120-120mm-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:172719",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9050180-WW",
-        "title": "מאוורר Corsair RS120 ARGB PWM 120mm בצבע שחור",
-        "price": 143
-      },
-      {
-        "listing_key": "tms:CO-9050180-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050180-WW",
-        "title": "Corsair RS120 ARGB PWM 120mm Fan",
-        "price": 71
-      }
-    ],
-    "model_code": "fan-pwm-rs120",
-    "manufacturer_pn": [
-      "CO9050180WW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:pwm-rs120-triple-120mm-3-rgb-black",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:172716",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9050181-WW",
-        "title": "ערכת מאווררים Corsair RS120 ARGB 120mm PWM - Triple Pack",
-        "price": 251
-      },
-      {
-        "listing_key": "tms:CO-9050181-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050181-WW",
-        "title": "Corsair RS120 ARGB 120mm PWM 3x Fans - Triple Pack",
-        "price": 155
-      }
-    ],
-    "model_code": "3x-fans-pwm-rs120-triple",
-    "manufacturer_pn": [
-      "CO9050181WW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "case_fan",
-    "product_id": "model:case_fan:pwm-rs120-triple-120mm-3-rgb-white",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:172717",
-        "vendor": "1pc",
-        "vendor_sku": "CO-9050185-WW",
-        "title": "ערכת מאווררים Corsair RS120 ARGB 120mm PWM - Triple Pack בצבע לבן",
-        "price": 245
-      },
-      {
-        "listing_key": "ivory:126567",
-        "vendor": "ivory",
-        "vendor_sku": "CO-9050185-WW",
-        "title": "3 מאווררים למארז 12 ס\"מ Corsair RS120 ARGB PWM בצבע לבן",
-        "price": 219
-      },
-      {
-        "listing_key": "tms:CO-9050185-WW",
-        "vendor": "tms",
-        "vendor_sku": "CO-9050185-WW",
-        "title": "Corsair RS120 ARGB 120mm PWM Fans - Triple Pack - White",
-        "price": 168
-      }
-    ],
-    "model_code": "argb-rs120",
-    "manufacturer_pn": [
-      "CO9050185WW"
-    ],
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "rule": "distinct_products",
-      "reason": "one_shop_sells_both_part_numbers"
-    }
-  },
-  {
-    "kind": "variant_conflict",
     "category": "gpu",
     "product_id": "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070xtgaming-rx-xt-16gb",
     "vendor": "",
@@ -14035,6 +13903,70 @@
   {
     "kind": "variant_conflict",
     "category": "motherboard",
+    "product_id": "model:motherboard:b550m-gaming-ice-wifi-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207699",
+        "vendor": "1pc",
+        "vendor_sku": "MS-B550MGAMINGWIFIICE",
+        "title": "לוח אם MAXSUN B550M GAMING WIFI ICE",
+        "price": 414
+      },
+      {
+        "listing_key": "tms:MS-B550MGAMINGWIFIICE",
+        "vendor": "tms",
+        "vendor_sku": "MS-B550MGAMINGWIFIICE",
+        "title": "MAXSUN B550M GAMING WiFi ICE",
+        "price": 390
+      }
+    ],
+    "model_code": "b550m-gaming-ice-wifi",
+    "manufacturer_pn": [
+      "MSB550MGAMINGWIFIICE"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
+    "product_id": "model:motherboard:b550m-gaming-wifi-microatx",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:207700",
+        "vendor": "1pc",
+        "vendor_sku": "MS-B550MGAMINGWIFI",
+        "title": "לוח אם MAXSUN B550M GAMING WIFI",
+        "price": 414
+      },
+      {
+        "listing_key": "tms:MS-B550MGAMINGWIFI",
+        "vendor": "tms",
+        "vendor_sku": "MS-B550MGAMINGWIFI",
+        "title": "MAXSUN B550M GAMING WIFI",
+        "price": 390
+      }
+    ],
+    "model_code": "b550m-gaming-wifi",
+    "manufacturer_pn": [
+      "MSB550MGAMINGWIFI"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "motherboard",
     "product_id": "model:motherboard:b650m-challenger-ice-v2-wifi-microatx",
     "vendor": "",
     "offers": [
@@ -14157,6 +14089,13 @@
     "product_id": "model:motherboard:b760m-gaming-wifi-microatx-ddr4",
     "vendor": "",
     "offers": [
+      {
+        "listing_key": "1pc:197611",
+        "vendor": "1pc",
+        "vendor_sku": "GB760MGPWIFIDDR4",
+        "title": "לוח אם Gigabyte B760M GAMING PLUS WiFi DDR4",
+        "price": 733
+      },
       {
         "listing_key": "tms:GB760MGPWIFIDDR4",
         "vendor": "tms",

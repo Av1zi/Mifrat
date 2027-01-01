@@ -453,7 +453,7 @@
 "1pc:157389":"model:cpu:14100-tray",
 "1pc:157391":"model:cpu:14400-tray",
 "1pc:157392":"model:cpu:14400f-tray",
-"1pc:157397":"model:psu:gp-p650g-p650g-650w",
+"1pc:157397":"model:psu:p650g-650w",
 "1pc:157399":"model:aio:360-aorus-aoruswxii360i-cooler-gp-gp-ice-ii-liquid-waterforce-x-360mm",
 "1pc:157400":"model:aio:360-aorus-cooler-gp-ii-liquid-waterforce-x-360mm",
 "1pc:157672":"model:aio:aio-cooler-cpu-h100i-icue-link-liquid-240mm",
@@ -8845,7 +8845,7 @@
 "tms:GP-GME1000GMPG5":"model:psu:1-1000gm-atx3-gaming-pg5-1000w",
 "tms:GP-GME850GMPG5":"model:psu:1-850gm-atx3-gaming-pg5-850w",
 "tms:GP-P1000GM":"model:psu:1000w-80-gold-modular-pfc-psu-1000w",
-"tms:GP-P650G":"model:psu:gp-p650g-p650g-650w",
+"tms:GP-P650G":"model:psu:p650g-650w",
 "tms:GP-P650G-PG5":"model:psu:1-1-3-5-p650g-pg5-650w",
 "tms:GP-P650SS-ICE":"model:psu:ice-p650ss-650w-white",
 "tms:GP-P750GM":"mpn:psu:gpp750gm",
@@ -16930,7 +16930,7 @@
 "case_fan"
 ],
 "model:case_fan:3000-f12ippc-fan-industrial-nf-pwm-120mm-blackbrown":[
-"Noctua NF-F12IPPC-3000 120mm PWM Black",
+"Noctua NF-F12IPPC-3000 Industrial 120mm PWM Black",
 "case_fan"
 ],
 "model:case_fan:3400rpm-80mm-ball-bearing-coolserver-double-80mm-black":[
@@ -25418,7 +25418,7 @@
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-wifi-microatx-ddr4":[
-"Gigabyte B760M Gaming Plus WiFi DDR4",
+"Gigabyte B760M Gaming Plus WIFI6 DDR4",
 "motherboard"
 ],
 "model:motherboard:b760m-gaming-wifi6e-x-microatx":[
@@ -27885,10 +27885,6 @@
 "Gigabyte UD1000GM PG5 V2 ICE 1000W White",
 "psu"
 ],
-"model:psu:gp-p650g-p650g-650w":[
-"Gigabyte PSU 650W Gold 80+ P650G",
-"psu"
-],
 "model:psu:gp-p750bs-750w":[
 "Gigabyte GP-P750BS 750W",
 "psu"
@@ -27923,6 +27919,10 @@
 ],
 "model:psu:ne750-750w":[
 "ANTEC PSU 750W NE750 Platinum",
+"psu"
+],
+"model:psu:p650g-650w":[
+"Gigabyte P650G 650W 80 PLUS Gold",
 "psu"
 ],
 "model:psu:rm1000e-1000w-full-black":[
