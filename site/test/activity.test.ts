@@ -113,7 +113,8 @@ describe("activity counts", () => {
     await countActivity(db, report({ parts: ["cpu:a"] }), NOW);
     expect(names()).toEqual(["live:2026-12-30T18:05", "views:2026-12-30:t:"]);
     expect((await activityStats(db, NOW)).capped).toBe(true);
-    const total = () => sqlite.prepare("SELECT value FROM ops_meta WHERE name LIKE 'views:%'").get();
+    const total = () =>
+      sqlite.prepare("SELECT value FROM ops_meta WHERE name LIKE 'views:%'").get();
     const before = total();
     await countActivity(db, report({ live: false, parts: ["cpu:a"] }), NOW);
     expect(total()).toEqual(before);

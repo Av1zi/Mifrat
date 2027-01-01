@@ -572,7 +572,9 @@ describe("a build is called saved only when the browser kept it", () => {
     bindShare(ctx);
     const press = root.querySelector('[data-role="save-build"]')!;
     press.click();
-    const noted = root.querySelector('[data-role="share-note"]') as unknown as { textContent?: string };
+    const noted = root.querySelector('[data-role="share-note"]') as unknown as {
+      textContent?: string;
+    };
     expect(noted.textContent).toContain("was not saved");
     expect(press.innerHTML).not.toContain("Saved");
     expect(shareCard(ctx).value).not.toContain("is-done");

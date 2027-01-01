@@ -248,20 +248,47 @@ describe("counts that used to go unchecked", () => {
     const card = p("card", { interface: "PCIe 5.0 x16 (uses x8)" });
     const motherboard = p("board", { pcie_x16_slots: 2 });
     expect(found({ motherboard, gpu: card }, [["gpu", card]])).toEqual([]);
-    expect(found({ motherboard, gpu: card }, [["gpu", card], ["gpu", card]])).toEqual(["warn:gpuSlots"]);
-    expect(found({ motherboard, gpu: card }, [["gpu", card], ["gpu", p("x1", { interface: "PCI-Ex1" })]])).toEqual([]);
+    expect(
+      found({ motherboard, gpu: card }, [
+        ["gpu", card],
+        ["gpu", card],
+      ])
+    ).toEqual(["warn:gpuSlots"]);
+    expect(
+      found({ motherboard, gpu: card }, [
+        ["gpu", card],
+        ["gpu", p("x1", { interface: "PCI-Ex1" })],
+      ])
+    ).toEqual([]);
   });
   it("counts SATA drives against the supply's SATA plugs", () => {
     const psu = p("psu", { sata_connectors: 2 });
-    expect(found({ psu, storage: ssd }, [["storage", ssd], ["storage", nvme]])).toEqual([]);
-    expect(found({ psu, storage: ssd }, [["storage", ssd], ["storage", disk]])).toEqual(["warn:psuSata"]);
+    expect(
+      found({ psu, storage: ssd }, [
+        ["storage", ssd],
+        ["storage", nvme],
+      ])
+    ).toEqual([]);
+    expect(
+      found({ psu, storage: ssd }, [
+        ["storage", ssd],
+        ["storage", disk],
+      ])
+    ).toEqual(["warn:psuSata"]);
   });
   it('lets a 2.5" drive use a free 3.5" bay, and no more', () => {
     const case_ = p("case", { drive_bays_25: 2, drive_bays_35: 1 });
-    const two: Array<[string, Product]> = [["storage", ssd], ["storage", ssd]];
+    const two: Array<[string, Product]> = [
+      ["storage", ssd],
+      ["storage", ssd],
+    ];
     expect(found({ case: case_, storage: ssd }, two)).toEqual([]);
-    expect(found({ case: case_, storage: ssd }, [...two, ["storage", ssd]])).toEqual(["warn:driveBays25"]);
-    expect(found({ case: case_, storage: disk }, [...two, ["storage", ssd]])).toEqual(["warn:driveBays25"]);
+    expect(found({ case: case_, storage: ssd }, [...two, ["storage", ssd]])).toEqual([
+      "warn:driveBays25",
+    ]);
+    expect(found({ case: case_, storage: disk }, [...two, ["storage", ssd]])).toEqual([
+      "warn:driveBays25",
+    ]);
     expect(found({ case: p("case", { drive_bays_25: 1 }), storage: ssd }, two)).toEqual([]);
   });
   it("confirms the drives only when the board's counts are known", () => {
@@ -282,7 +309,12 @@ describe("counts that used to go unchecked", () => {
     expect(found({ motherboard, memory: kit })).toEqual([]);
     expect(found({ motherboard, memory: kit }, [["memory", kit]])).toEqual(["err:memorySlots"]);
     expect(found({ motherboard, memory: plain }, [["memory", plain]])).toEqual([]);
-    expect(found({ motherboard, memory: plain }, [["memory", plain], ["memory", plain]])).toEqual(["err:memorySlots"]);
+    expect(
+      found({ motherboard, memory: plain }, [
+        ["memory", plain],
+        ["memory", plain],
+      ])
+    ).toEqual(["err:memorySlots"]);
   });
 });
 
