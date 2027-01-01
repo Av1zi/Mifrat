@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T00:04:40.225259+00:00",
+  "generated_at": "2027-01-01T00:18:11.263476+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1292950,7 +1292950,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "97879d9b0ef3031d52efd3e06426c005fec65839",
+  "source_revision": "5619c1ddb62f4ca2fdfab453726cd4b21b78458b",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1321167,7 +1321167,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2026-12-31T22:56:06.295238+00:00",
+      "previous_generated_at": "2027-01-01T00:04:40.225259+00:00",
       "families": [
         {
           "category": "aio",
@@ -1321791,26 +1321791,6 @@
         },
         {
           "category": "motherboard",
-          "field": "color",
-          "applicable": 509,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.96
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "ethernet",
           "applicable": 509,
           "audited": 0,
@@ -1321827,26 +1321807,6 @@
             "recurring": 1.96,
             "reopened": 0.0,
             "newly_unknown": 0.0
-          }
-        },
-        {
-          "category": "motherboard",
-          "field": "memory_max_gb",
-          "applicable": 509,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.96
           }
         },
         {
@@ -1322012,7 +1321972,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 2,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
