@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T23:31:57.936901+00:00",
+  "generated_at": "2027-01-01T23:43:22.432796+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -1292039,7 +1292039,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "8f7aa78e82bb42f81557447ff3df41e901fd124c",
+  "source_revision": "01945f833b22e07e0c3b40606fe4a49ab767b759",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1320234,7 +1320234,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2027-01-01T23:01:52.318248+00:00",
+      "previous_generated_at": "2027-01-01T23:31:57.936901+00:00",
       "families": [
         {
           "category": "aio",
@@ -1320858,26 +1320858,6 @@
         },
         {
           "category": "motherboard",
-          "field": "color",
-          "applicable": 510,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 1
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 1.96
-          }
-        },
-        {
-          "category": "motherboard",
           "field": "ethernet",
           "applicable": 510,
           "audited": 0,
@@ -1321039,7 +1321019,7 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 1,
+      "changed_evidence": 0,
       "new_overrides_without_shipped_change": 0
     },
     "critical": [
