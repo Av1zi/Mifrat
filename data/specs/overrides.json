@@ -2492,7 +2492,10 @@
     },
     "model:gpu:1030-4gd4-geforce-gt-lp-oc-4gb": {
       "chipset": "GeForce GT 1030",
-      "tdp_w": 20
+      "tdp_w": 20,
+      "external_power": [
+        "no"
+      ]
     },
     "model:motherboard:el-h81m-vs-microatx": {
       "chipset": "H81",
@@ -2767,7 +2770,8 @@
     },
     "model:cpu:250k": {
       "max_memory_gb": 256,
-      "ecc_support": true
+      "ecc_support": true,
+      "tdp_w": 125
     },
     "model:cpu:250k-tray": {
       "max_memory_gb": 256,
@@ -3433,7 +3437,10 @@
       "color": "Black"
     },
     "model:gpu:64bit-gddr5-gt1030-2gb": {
-      "interface": "PCIe 3.0 x16"
+      "interface": "PCIe 3.0 x16",
+      "external_power": [
+        "no"
+      ]
     },
     "model:memory:64-kf432c16bbk2-64gb-x2-3200mhz-cl17-black-dimm": {
       "cas_latency": 16
@@ -4335,16 +4342,28 @@
       "length_mm": 235
     },
     "model:gpu:0-32gb-4500-blackwell-ecc-gddr7-pcie5-pro-rtx-x16-32gb": {
-      "length_mm": 267
+      "length_mm": 267,
+      "external_power": [
+        "1x16-pin"
+      ]
     },
     "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb": {
-      "length_mm": 168
+      "length_mm": 168,
+      "external_power": [
+        "no"
+      ]
     },
     "model:gpu:2000-blackwell-pro-rtx-16gb": {
-      "length_mm": 168
+      "length_mm": 168,
+      "external_power": [
+        "no"
+      ]
     },
     "model:gpu:24g-4000-blackwell-pro-rtx-24gb": {
-      "length_mm": 241
+      "length_mm": 241,
+      "external_power": [
+        "1x16-pin"
+      ]
     },
     "model:gpu:5000-blackwell-pro-rtx-48gb": {
       "length_mm": 267
@@ -4356,13 +4375,19 @@
       "length_mm": 267
     },
     "model:gpu:2000-ada-card-gddr6-graphic-rtx-16gb": {
-      "length_mm": 168
+      "length_mm": 168,
+      "external_power": [
+        "no"
+      ]
     },
     "model:gpu:sb-vcnrtx2000ada-16gb": {
       "length_mm": 168
     },
     "model:gpu:a400-gddr6-rtx-4gb": {
-      "length_mm": 163
+      "length_mm": 163,
+      "external_power": [
+        "no"
+      ]
     },
     "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb": {
       "length_mm": 262,
@@ -4809,7 +4834,8 @@
       "length_mm": 140
     },
     "model:psu:230v-mwe-v3-750w": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 0
     },
     "model:psu:1-atx3-leadex-pro-viii-1200w-black": {
       "length_mm": 125
@@ -4842,7 +4868,8 @@
       "length_mm": 140
     },
     "model:psu:230v-mwe-v3-650w": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 0
     },
     "model:psu:1-atx3-hcg1200-hcg1200prop-pro-1200w": {
       "length_mm": 160,
@@ -5095,13 +5122,16 @@
       "length_mm": 125
     },
     "model:psu:650w-g12-gm-650w-semi-black": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 0
     },
     "model:psu:750w-g12-gm-750w-semi-black": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 0
     },
     "model:psu:850w-g12-gm-850w-semi-black": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 0
     },
     "model:psu:1-atx3-leadex-pro-vii-850w": {
       "length_mm": 150
@@ -6210,6 +6240,78 @@
         "8200",
         "8000"
       ]
+    },
+    "model:psu:s12iii-500w-no-black": {
+      "length_mm": 140
+    },
+    "model:psu:s12iii-550w-black": {
+      "length_mm": 140
+    },
+    "model:psu:s12iii-650w-no-black": {
+      "length_mm": 140
+    },
+    "model:psu:700-700w-fanless-fully-modular-prime-titanium-tx-700w-full": {
+      "length_mm": 170,
+      "pcie16_connectors": 0
+    },
+    "model:psu:0-3wo-8501-850w-afaag-atx3-full-gold-modular-mpe-mwe-v2-850w-full": {
+      "length_mm": 160
+    },
+    "model:psu:1250w-fully-gold-modular-mwe-1250w-full": {
+      "length_mm": 180,
+      "pcie16_connectors": 1
+    },
+    "model:psu:1-1000w-atx3-g-hydro-pro-white-1000w-full-white": {
+      "length_mm": 150
+    },
+    "model:psu:750-hd2-750w-no-black": {
+      "length_mm": 140
+    },
+    "model:psu:450-h3-450w-no-black": {
+      "length_mm": 140
+    },
+    "model:psu:750w-bd-vita-750w-no-black": {
+      "length_mm": 140
+    },
+    "model:psu:850w-bd-vita-850w-no-black": {
+      "length_mm": 140
+    },
+    "model:psu:1200w-gm-mega-1200w-full-black": {
+      "length_mm": 150
+    },
+    "model:gpu:4000-blackwell-pro-rtx-24gb": {
+      "external_power": [
+        "1x16-pin"
+      ]
+    },
+    "model:gpu:16g-2000-blackwell-gddr7-pro-rtx-16gb": {
+      "external_power": [
+        "no"
+      ]
+    },
+    "model:gpu:1030-2g-2gl-d4-gt-gv-low-n1030d4-profile-2gb": {
+      "external_power": [
+        "no"
+      ]
+    },
+    "model:gpu:64bit-gt1030-4gb": {
+      "external_power": [
+        "no"
+      ]
+    },
+    "model:cpu:250kfplus": {
+      "tdp_w": 125,
+      "integrated_graphics": "No"
+    },
+    "model:cpu:ryzen99950x3d2": {
+      "tdp_w": 200
+    },
+    "model:memory:ct32g4sfd832a-32gb-sodimm": {
+      "module_count": 1,
+      "speed_mhz": 3200
+    },
+    "model:storage:nas-wd80efpx-8000gb-35": {
+      "interface": "SATA 6.0 Gb/s"
     }
   },
   "field_evidence": {
@@ -9131,6 +9233,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/rtx-pro-blackwell-online-qsg-210x148mm-20250718-r14.pdf",
+        "variant": "RTX PRO 4000 / 4500 Blackwell",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: 16-pin connector fed by the included adapter."
       }
     },
     "model:gpu:2000-4x61t95638-lenovo-pro-rtx-16gb": {
@@ -9141,6 +9251,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/rtx-pro-blackwell-online-qsg-210x148mm-20250718-r14.pdf",
+        "variant": "RTX PRO 2000 Blackwell",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: no power cable."
       }
     },
     "model:gpu:2000-blackwell-pro-rtx-16gb": {
@@ -9151,6 +9269,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/rtx-pro-blackwell-online-qsg-210x148mm-20250718-r14.pdf",
+        "variant": "RTX PRO 2000 Blackwell",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: no power cable."
       }
     },
     "model:gpu:24g-4000-blackwell-pro-rtx-24gb": {
@@ -9161,6 +9287,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/rtx-pro-blackwell-online-qsg-210x148mm-20250718-r14.pdf",
+        "variant": "RTX PRO 4000 / 4500 Blackwell",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: 16-pin connector fed by the included adapter."
       }
     },
     "model:gpu:5000-blackwell-pro-rtx-48gb": {
@@ -9201,6 +9335,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/proviz-rtx-ada-gen-online-qsg.pdf",
+        "variant": "RTX 2000 Ada",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: no power cable."
       }
     },
     "model:gpu:sb-vcnrtx2000ada-16gb": {
@@ -9221,6 +9363,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "external_power": {
+        "source": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/NVIDIA%20RTX/English/nvidia-rtx-a400-datasheet.pdf",
+        "variant": "RTX A400",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Datasheet: 50 W total board power, slot powered."
       }
     },
     "model:gpu:2-5060-8gb-gb2051l-geforce-infinity-ne75060v19p1-oc-rtx-v1-8gb": {
@@ -10716,6 +10866,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-bronze-750-v3-230v.html",
+        "variant": "MPE-7501-ACABW-3B",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The full connector table lists none."
       }
     },
     "model:psu:1-atx3-leadex-pro-viii-1200w-black": {
@@ -10826,6 +10983,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-bronze-650-v3-230v.html",
+        "variant": "MPE-6501-ACABW-3B",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The full connector table lists none."
       }
     },
     "model:psu:1-atx3-hcg1200-hcg1200prop-pro-1200w": {
@@ -11603,6 +11767,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://seasonic.com/g12-gm/",
+        "variant": "G12 GM",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The full cable list has none."
       }
     },
     "model:psu:750w-g12-gm-750w-semi-black": {
@@ -11613,6 +11784,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://seasonic.com/g12-gm/",
+        "variant": "G12 GM",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The full cable list has none."
       }
     },
     "model:psu:850w-g12-gm-850w-semi-black": {
@@ -11623,6 +11801,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://seasonic.com/g12-gm/",
+        "variant": "G12 GM",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The full cable list has none."
       }
     },
     "model:psu:1-atx3-leadex-pro-vii-850w": {
@@ -13278,6 +13463,14 @@
         "unit": "W",
         "conditions": "Read from the saved copy of the shop page for this exact listing.",
         "reason": "The shop states it in a row the parser does not read into this field."
+      },
+      "external_power": {
+        "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/",
+        "variant": "GeForce GT 1030",
+        "label": "Supplementary power connectors",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA lists none."
       }
     },
     "model:gpu:2x-3050-8g-oc-rtx-ventus-xs-8gb": {
@@ -14258,6 +14451,255 @@
         "label": "Memory speeds",
         "conditions": "Checked 2027-01-02.",
         "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:psu:s12iii-500w-no-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/s12iii/",
+        "variant": "S12III",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Seasonic: 140 mm (L) x 150 mm (W) x 86 mm (H)."
+      }
+    },
+    "model:psu:s12iii-550w-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/s12iii/",
+        "variant": "S12III",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Seasonic: 140 mm (L) x 150 mm (W) x 86 mm (H)."
+      }
+    },
+    "model:psu:s12iii-650w-no-black": {
+      "length_mm": {
+        "source": "https://seasonic.com/s12iii/",
+        "variant": "S12III",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Seasonic: 140 mm (L) x 150 mm (W) x 86 mm (H)."
+      }
+    },
+    "model:psu:700-700w-fanless-fully-modular-prime-titanium-tx-700w-full": {
+      "length_mm": {
+        "source": "https://seasonic.com/prime-fanless-tx/",
+        "variant": "PRIME Fanless TX-700",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Seasonic: 170 mm (L) x 150 mm (W) x 86 mm (H)."
+      },
+      "pcie16_connectors": {
+        "source": "https://seasonic.com/prime-fanless-tx/",
+        "variant": "PRIME Fanless TX-700",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Seasonic: standard PCIe 6+2-pin GPU connections rather than a native 12V-2x6."
+      }
+    },
+    "model:psu:0-3wo-8501-850w-afaag-atx3-full-gold-modular-mpe-mwe-v2-850w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-850-v2-full-modular.html",
+        "variant": "MPE-8501-AFAAG",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Cooler Master: 160 x 150 x 86 mm."
+      }
+    },
+    "model:psu:1250w-fully-gold-modular-mwe-1250w-full": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-1250-v2-atx-3-0.html",
+        "variant": "MPE-C501-AFCAG",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Cooler Master: 180 x 150 x 86 mm."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.coolermaster.com/en-global/products/mwe-gold-1250-v2-atx-3-0.html",
+        "variant": "MPE-C501-AFCAG",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Cooler Master connector table."
+      }
+    },
+    "model:psu:1-1000w-atx3-g-hydro-pro-white-1000w-full-white": {
+      "length_mm": {
+        "source": "https://www.fsplifestyle.com/en/product/HYDROGPRO1000W_12V2X6_WHITE.html",
+        "variant": "HG2-1000 White",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "FSP specification table."
+      }
+    },
+    "model:psu:750-hd2-750w-no-black": {
+      "length_mm": {
+        "source": "https://www.fsplifestyle.com/en/product/HydroKPRO750W.html",
+        "variant": "HD2-750",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "FSP specification table."
+      }
+    },
+    "model:psu:450-h3-450w-no-black": {
+      "length_mm": {
+        "source": "https://www.fsplifestyle.com/en/product/HYPER80plusPRO450W.html",
+        "variant": "H3-450",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "FSP specification table."
+      }
+    },
+    "model:psu:750w-bd-vita-750w-no-black": {
+      "length_mm": {
+        "source": "https://www.fsplifestyle.com/en/product/VITABD750W.html",
+        "variant": "VITA-750BD",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "FSP specification table."
+      }
+    },
+    "model:psu:850w-bd-vita-850w-no-black": {
+      "length_mm": {
+        "source": "https://www.fsplifestyle.com/en/product/VITABD850W.html",
+        "variant": "VITA-850BD",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "FSP specification table."
+      }
+    },
+    "model:psu:1200w-gm-mega-1200w-full-black": {
+      "length_mm": {
+        "source": "https://www.fsplifestyle.com/en/product/MEGAGM1200W.html",
+        "variant": "MEGA-1200GM",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "FSP specification table."
+      }
+    },
+    "model:gpu:4000-blackwell-pro-rtx-24gb": {
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/rtx-pro-blackwell-online-qsg-210x148mm-20250718-r14.pdf",
+        "variant": "RTX PRO 4000 / 4500 Blackwell",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: 16-pin connector fed by the included adapter."
+      }
+    },
+    "model:gpu:16g-2000-blackwell-gddr7-pro-rtx-16gb": {
+      "external_power": {
+        "source": "https://images.nvidia.com/aem-dam/Solutions/design-visualization/quadro-product-literature/rtx-pro-blackwell-online-qsg-210x148mm-20250718-r14.pdf",
+        "variant": "RTX PRO 2000 Blackwell",
+        "label": "Power connector",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA quick start guide: no power cable."
+      }
+    },
+    "model:gpu:1030-2g-2gl-d4-gt-gv-low-n1030d4-profile-2gb": {
+      "external_power": {
+        "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/",
+        "variant": "GeForce GT 1030",
+        "label": "Supplementary power connectors",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA lists none."
+      }
+    },
+    "model:gpu:64bit-gddr5-gt1030-2gb": {
+      "external_power": {
+        "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/",
+        "variant": "GeForce GT 1030",
+        "label": "Supplementary power connectors",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA lists none."
+      }
+    },
+    "model:gpu:64bit-gt1030-4gb": {
+      "external_power": {
+        "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/gt-1030/specifications/",
+        "variant": "GeForce GT 1030",
+        "label": "Supplementary power connectors",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NVIDIA lists none."
+      }
+    },
+    "model:cpu:250kfplus": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/245689/specifications.html",
+        "variant": "Core Ultra 5 250KF Plus",
+        "label": "Processor Base Power",
+        "unit": "W",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Intel specification page."
+      },
+      "integrated_graphics": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/245689/specifications.html",
+        "variant": "Core Ultra 5 250KF Plus",
+        "label": "Processor graphics",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Intel page: graphics output n/a."
+      }
+    },
+    "model:cpu:ryzen99950x3d2": {
+      "tdp_w": {
+        "source": "https://www.amd.com/en/products/processors/desktops/ryzen/9000-series/amd-ryzen-9-9950x3d2-dual-edition.html",
+        "variant": "Ryzen 9 9950X3D2",
+        "label": "Default TDP",
+        "unit": "W",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "AMD product page."
+      }
+    },
+    "model:memory:ct32g4sfd832a-32gb-sodimm": {
+      "module_count": {
+        "source": "https://www.coolblue.de/en/product/874277/crucial-32gb-3200mhz-ddr4-sodimm-1x32gb.html",
+        "variant": "CT32G4SFD832A",
+        "label": "Modules",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Listed as 1x32GB."
+      },
+      "speed_mhz": {
+        "source": "https://www.coolblue.de/en/product/874277/crucial-32gb-3200mhz-ddr4-sodimm-1x32gb.html",
+        "variant": "CT32G4SFD832A",
+        "label": "Speed",
+        "unit": "MHz",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Listed as DDR4-3200."
+      }
+    },
+    "model:storage:nas-wd80efpx-8000gb-35": {
+      "interface": {
+        "source": "https://www.pbtech.co.nz/product/HDDWD22804/WD-Red-Plus-8TB-35-NAS-Internal-HDD-SATA3---256MB",
+        "variant": "WD80EFPX",
+        "label": "Interface",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Listed as SATA3 (6 Gb/s)."
+      }
+    },
+    "model:cpu:250k": {
+      "tdp_w": {
+        "source": "https://www.intel.com/content/www/us/en/products/sku/245694/specifications.html",
+        "variant": "Core Ultra 5 250K Plus",
+        "label": "Processor Base Power",
+        "unit": "W",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Intel specification page."
       }
     }
   }
