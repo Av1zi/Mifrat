@@ -2810,7 +2810,12 @@
       ],
       "front_usb": [
         "2 x USB 3.0 Type-A"
-      ]
+      ],
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1
+      },
+      "max_gpu_length_mm": 340
     },
     "model:case:1x120mm-2x200mm-500-haf-mid-tower-black": {
       "front_usb": [
@@ -2998,7 +3003,10 @@
       ]
     },
     "model:motherboard:hero-maximus-rog-z890-atx": {
-      "ethernet": "LAN 2.5 Gb/s + LAN 5 Gb/s"
+      "ethernet": "LAN 2.5 Gb/s + LAN 5 Gb/s",
+      "memory_speeds": [
+        "9200"
+      ]
     },
     "model:motherboard:b760itx-challenger-d5-wifi-miniitx": {
       "ethernet": "LAN 1 Gb/s + LAN 2.5 Gb/s"
@@ -3119,7 +3127,14 @@
       }
     },
     "model:case:01-7-c-compact-def7c-define-fd-black": {
-      "max_gpu_length_mm": 341
+      "max_gpu_length_mm": 341,
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:storage:990-evo-1000gb-pcie4-m22280": {
       "interface": "M.2 PCIe 5.0 x2"
@@ -3396,7 +3411,23 @@
       ]
     },
     "model:motherboard:b760-gaming-i-rog-strix-wifi-miniitx": {
-      "memory_type": "DDR5"
+      "memory_type": "DDR5",
+      "memory_speeds": [
+        "7600",
+        "7466",
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000"
+      ]
     },
     "model:motherboard:b550m-k-microatx": {
       "color": "Black"
@@ -3471,7 +3502,31 @@
     "model:motherboard:b550-f-gaming-ii-rog-strix-wifi-atx": {
       "pcie_x16_slots": 2,
       "expansion_slots": "PCIe 4.0 x16 | PCIe 3.0 x16 (x4 mode) | PCIe 3.0 x1",
-      "memory_max_gb": 128
+      "memory_max_gb": 128,
+      "memory_speeds": [
+        "5100",
+        "4866",
+        "4800",
+        "4666",
+        "4600",
+        "4466",
+        "4400",
+        "4266",
+        "4133",
+        "4000",
+        "3866",
+        "3733",
+        "3600",
+        "3466",
+        "3400",
+        "3200",
+        "3000",
+        "2933",
+        "2800",
+        "2666",
+        "2400",
+        "2133"
+      ]
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
       "wireless": "Wi-Fi 6E",
@@ -3811,10 +3866,18 @@
       }
     },
     "model:case:360-bf-flow-black": {
-      "max_gpu_length_mm": 410
+      "max_gpu_length_mm": 410,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:360-bf-flow-white": {
-      "max_gpu_length_mm": 410
+      "max_gpu_length_mm": 410,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:flow-h5-white": {
       "max_gpu_length_mm": 365
@@ -3835,7 +3898,14 @@
       }
     },
     "model:case:04-c-def7c-fd-white": {
-      "max_gpu_length_mm": 341
+      "max_gpu_length_mm": 341,
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:masterbox-nr600p-black": {
       "max_gpu_length_mm": 410
@@ -4179,10 +4249,20 @@
       "length_mm": 262
     },
     "model:case:420-hs-vgpu-black": {
-      "max_gpu_length_mm": 470
+      "max_gpu_length_mm": 470,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1
+      }
     },
     "model:case:420-hs-vgpu-white": {
-      "max_gpu_length_mm": 470
+      "max_gpu_length_mm": 470,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1
+      }
     },
     "model:case:4x-gm7-black": {
       "max_gpu_length_mm": 420
@@ -4889,13 +4969,24 @@
       ]
     },
     "model:motherboard:b850-gaming-i-rog-strix-wifi-miniitx": {
-      "memory_max_gb": 128
+      "memory_max_gb": 128,
+      "memory_speeds": [
+        "9600",
+        "8200",
+        "8000"
+      ]
     },
     "model:motherboard:b860-gaming-i-rog-strix-wifi-miniitx": {
-      "memory_max_gb": 128
+      "memory_max_gb": 128,
+      "memory_speeds": [
+        "9066"
+      ]
     },
     "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "memory_speeds": [
+        "9066"
+      ]
     },
     "model:motherboard:apex-maximus-rog-z890-atx": {
       "memory_max_gb": 128,
@@ -4904,7 +4995,32 @@
       ]
     },
     "model:motherboard:b550m-k-prime-microatx-2": {
-      "memory_max_gb": 128
+      "memory_max_gb": 128,
+      "memory_speeds": [
+        "4866",
+        "4800",
+        "4600",
+        "4466",
+        "4400",
+        "4333",
+        "4266",
+        "4200",
+        "4133",
+        "4000",
+        "3866",
+        "3733",
+        "3600",
+        "3466",
+        "3400",
+        "3333",
+        "3200",
+        "3000",
+        "2933",
+        "2800",
+        "2666",
+        "2400",
+        "2133"
+      ]
     },
     "model:motherboard:b550-gaming-x-atx": {
       "memory_max_gb": 128
@@ -5160,10 +5276,20 @@
       "memory_max_gb": 128
     },
     "model:case:420-base-hs-black": {
-      "max_gpu_length_mm": 480
+      "max_gpu_length_mm": 480,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1
+      }
     },
     "model:case:420-base-hs-white": {
-      "max_gpu_length_mm": 480
+      "max_gpu_length_mm": 480,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1
+      }
     },
     "model:storage:256mb-3-5-7200-8tb-enterprise-gold-hdd-sata3-wd-8000gb-sata-35": {
       "read_speed_mbs": 267
@@ -5715,7 +5841,10 @@
       ]
     },
     "model:motherboard:btf-hero-maximus-rog-wifi-z890-atx": {
-      "ethernet": "LAN 5 Gb/s"
+      "ethernet": "LAN 5 Gb/s",
+      "memory_speeds": [
+        "9200"
+      ]
     },
     "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm": {
       "form_factor": "SO-DIMM"
@@ -5926,6 +6055,161 @@
         "5000",
         "4800"
       ]
+    },
+    "model:case:2-air-pop-tg-black-2": {
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:cc-flow-h6-h61fw-r1-white": {
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:elite-h9-white": {
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:motherboard:a-b550-gaming-rog-strix-atx": {
+      "memory_speeds": [
+        "5100",
+        "4800",
+        "4600",
+        "4400",
+        "4133",
+        "4000",
+        "3866",
+        "3600",
+        "3466",
+        "3200",
+        "3000",
+        "2800",
+        "2666",
+        "2400",
+        "2133"
+      ]
+    },
+    "model:motherboard:a-b650-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": [
+        "7600",
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000"
+      ]
+    },
+    "model:motherboard:b550-f-gaming-rog-strix-atx": {
+      "memory_speeds": [
+        "4400",
+        "4266",
+        "4133",
+        "4000",
+        "3866",
+        "3600",
+        "3466",
+        "3200",
+        "3000",
+        "2800",
+        "2666",
+        "2400",
+        "2133"
+      ]
+    },
+    "model:motherboard:b650e-e-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": [
+        "8000",
+        "7800",
+        "7600",
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000"
+      ]
+    },
+    "model:motherboard:b650e-f-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": [
+        "8000",
+        "7800",
+        "7600",
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000"
+      ]
+    },
+    "model:motherboard:b860-f-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": [
+        "9066"
+      ]
+    },
+    "model:motherboard:f-gaming-rog-strix-wifi-x870-atx": {
+      "memory_speeds": [
+        "8000"
+      ]
+    },
+    "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx": {
+      "memory_speeds": [
+        "8000",
+        "7800",
+        "7600",
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000"
+      ]
+    },
+    "model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx": {
+      "memory_speeds": [
+        "8600",
+        "8400",
+        "8000"
+      ]
+    },
+    "model:motherboard:crosshair-hero-rog-x870e-atx": {
+      "memory_speeds": [
+        "8600",
+        "8200",
+        "8000"
+      ]
     }
   },
   "field_evidence": {
@@ -6009,6 +6293,13 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-wifi-ii-model/spec/",
+        "variant": "ROG STRIX B550-F GAMING WIFI II",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
       }
     },
     "model:motherboard:b850m-gaming-wifi6e-microatx": {
@@ -7297,6 +7588,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://havn.global/products/bf-360-flow",
+        "variant": "BF 360 Flow",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN page gives RAM clearance rows for 280 and 360 mm radiators."
       }
     },
     "model:case:360-bf-flow-white": {
@@ -7307,6 +7605,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://havn.global/products/bf-360-flow",
+        "variant": "BF 360 Flow",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN page gives RAM clearance rows for 280 and 360 mm radiators."
       }
     },
     "model:case:flow-h5-white": {
@@ -7373,6 +7678,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.fractal-design.com/products/cases/define-series/define-7-compact/define-7-compact-black-solid/",
+        "variant": "Define 7 Compact",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Fractal page for the Define 7 Compact chassis."
       }
     },
     "model:case:masterbox-nr600p-black": {
@@ -8569,6 +8881,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://havn.global/products/hs-420-vgpu",
+        "variant": "HS 420 VGPU",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN: radiators up to 420 mm on top and side."
       }
     },
     "model:case:420-hs-vgpu-white": {
@@ -8579,6 +8898,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://havn.global/products/hs-420-vgpu",
+        "variant": "HS 420 VGPU",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN: radiators up to 420 mm on top and side."
       }
     },
     "model:case:4x-gm7-black": {
@@ -10893,6 +11219,13 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b850-i-gaming-wifi/spec/",
+        "variant": "ROG STRIX B850-I GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
       }
     },
     "model:motherboard:b860-gaming-i-rog-strix-wifi-miniitx": {
@@ -10903,6 +11236,13 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-i-gaming-wifi/spec/",
+        "variant": "ROG STRIX B860-I GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
       }
     },
     "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx": {
@@ -10913,6 +11253,13 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-g-gaming-wifi/spec/",
+        "variant": "ROG STRIX B860-G GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
       }
     },
     "model:motherboard:apex-maximus-rog-z890-atx": {
@@ -10959,6 +11306,13 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-k/techspec/",
+        "variant": "PRIME B550M-K",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS specification page for this model."
       }
     },
     "model:motherboard:b550-gaming-x-atx": {
@@ -11976,6 +12330,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://havn.global/products/hs-420",
+        "variant": "HS 420",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN: radiators up to 420 mm on top, side and bottom."
       }
     },
     "model:case:420-base-hs-white": {
@@ -11986,6 +12347,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://havn.global/products/hs-420",
+        "variant": "HS 420",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN: radiators up to 420 mm on top, side and bottom."
       }
     },
     "model:storage:ironwolf-st10000vn000-10000gb-sata": {
@@ -13260,6 +13628,13 @@
         "unit": "text",
         "conditions": "Read from the saved copy of the shop page for this exact listing.",
         "reason": "The shop states a 5 Gb/s port; the Icecat sheet names only a 2.5 Gb/s one."
+      },
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z890-hero-btf/spec/",
+        "variant": "ROG MAXIMUS Z890 HERO BTF",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
       }
     },
     "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm": {
@@ -13722,6 +14097,167 @@
         "label": "Memory speeds",
         "conditions": "Checked 2027-01-02.",
         "reason": "ASUS specification page for this model."
+      }
+    },
+    "model:case:01-7-c-compact-def7c-define-fd-black": {
+      "radiator_support": {
+        "source": "https://www.fractal-design.com/products/cases/define-series/define-7-compact/define-7-compact-black-solid/",
+        "variant": "Define 7 Compact",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Fractal page for the Define 7 Compact chassis."
+      }
+    },
+    "model:case:01-c-fd-pop-pos1m-silent-black": {
+      "radiator_support": {
+        "source": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-silent/pop-mini-silent-black-solid/",
+        "variant": "Pop Mini Silent",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Fractal specification page."
+      },
+      "max_gpu_length_mm": {
+        "source": "https://www.fractal-design.com/products/cases/pop-series/pop-mini-silent/pop-mini-silent-black-solid/",
+        "variant": "Pop Mini Silent",
+        "label": "Max GPU length",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Fractal specification page."
+      }
+    },
+    "model:case:2-air-pop-tg-black-2": {
+      "radiator_support": {
+        "source": "https://www.fractal-design.com/products/cases/pop-series/pop-2-air/pop-2-air-black-tg/",
+        "variant": "Pop 2 Air Black TG",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Fractal specification page."
+      }
+    },
+    "model:case:cc-flow-h6-h61fw-r1-white": {
+      "radiator_support": {
+        "source": "https://nzxt.com/products/h6-flow-rgb",
+        "variant": "H6 Flow RGB CC-H61FW-R1",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NZXT: top up to 360 mm, rear up to 120 mm."
+      }
+    },
+    "model:case:elite-h9-white": {
+      "radiator_support": {
+        "source": "https://nzxt.com/products/h9-elite",
+        "variant": "H9 Elite",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "NZXT: side, top and bottom up to 360 mm, rear up to 120 mm."
+      }
+    },
+    "model:motherboard:a-b550-gaming-rog-strix-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-a-gaming-model/spec/",
+        "variant": "ROG STRIX B550-A GAMING",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:a-b650-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650-a-gaming-wifi-model/spec/",
+        "variant": "ROG STRIX B650-A GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:b550-f-gaming-rog-strix-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b550-f-gaming-model/spec/",
+        "variant": "ROG STRIX B550-F GAMING",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:b650e-e-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-e-gaming-wifi-model/spec/",
+        "variant": "ROG STRIX B650E-E GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:b650e-f-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b650e-f-gaming-wifi-model/spec/",
+        "variant": "ROG STRIX B650E-F GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:b760-gaming-i-rog-strix-wifi-miniitx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b760-i-gaming-wifi-model/spec/",
+        "variant": "ROG STRIX B760-I GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:b860-f-gaming-rog-strix-wifi-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-b860-f-gaming-wifi/spec/",
+        "variant": "ROG STRIX B860-F GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:f-gaming-rog-strix-wifi-x870-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-f-gaming-wifi/spec/",
+        "variant": "ROG STRIX X870-F GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:gaming-i-rog-strix-wifi-x670e-miniitx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x670e-i-gaming-wifi-model/spec/",
+        "variant": "ROG STRIX X670E-I GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:gaming-i-rog-strix-wifi-x870-miniitx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-strix/rog-strix-x870-i-gaming-wifi/spec/",
+        "variant": "ROG STRIX X870-I GAMING WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:hero-maximus-rog-z890-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-maximus/rog-maximus-z890-hero/spec/",
+        "variant": "ROG MAXIMUS Z890 HERO",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
+      }
+    },
+    "model:motherboard:crosshair-hero-rog-x870e-atx": {
+      "memory_speeds": {
+        "source": "https://rog.asus.com/motherboards/rog-crosshair/rog-crosshair-x870e-hero/spec/",
+        "variant": "ROG CROSSHAIR X870E HERO",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS ROG specification page for this model."
       }
     }
   }
