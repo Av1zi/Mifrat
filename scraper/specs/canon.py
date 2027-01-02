@@ -694,7 +694,8 @@ def canon_lighting(value) -> str:
     low = str(value).strip().lower()
     if low in ("yes", "y", "true", "1"):
         return "Yes"
-    if low in ("argb", "addressable rgb"):
+    # 1PC appends the plug: "ARGB 5 V, 3 פינים".
+    if low in ("argb", "addressable rgb") or re.fullmatch(r"argb\s*5\s*v[\s,]*(?:3\D*)?", low):
         return "ARGB"
     if low in ("no", "n", "false", "0", "none", "without", "non-rgb"):
         return "No"
@@ -899,6 +900,8 @@ def canonicalize(field, value, category: str | None = None):
         return [canon_power_plug(item) for item in value]
     if isinstance(value, (list, tuple, dict, int, float, bool)):
         return value
+    if field.name == "external_power":
+        return canon_power_plug(value)
     if field.name == "form_factor":
         rule = FIELD_FORM_FACTOR.get(category or "")
         return rule(value) if rule else value

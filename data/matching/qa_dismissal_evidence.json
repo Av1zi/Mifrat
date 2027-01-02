@@ -20374,6 +20374,503 @@
         "source": "https://katalog.atcomp.cz/katalog/1930704007/HYPER_80_PRO_Bulk_Version_EDM_2020-07-21.pdf",
         "reason": "FSP brochure, hosted by a distributor: H3-650 has 2 CPU 4+4 pin connectors."
       }
+    },
+    {
+      "scope": "identity",
+      "case_id": "identity_merge|model:aio:360-aio-icue-ii-link-rx-titan-360mm-black|",
+      "listing_keys": [
+        "1pc:221523",
+        "tms:CW-9061037-WW"
+      ],
+      "fingerprint": "e2960d80bac9934c2daf360c9e43e81d3870b97bde4148b1e85226c7aa6b2fbb",
+      "facts": {
+        "category": "aio",
+        "kind": "identity_merge",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "360 aio icue ii link rx titan",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:221523",
+            "mpn": null,
+            "model": "icue link titan ii 360 rx aio",
+            "model_code": null,
+            "axes": {
+              "radiator_size_mm": "360",
+              "color": "black",
+              "lighting": "yes"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CW-9061037-WW",
+            "mpn": "cw-9061037-ww",
+            "model": "icue link titan ii 360 rx aio",
+            "model_code": null,
+            "axes": {
+              "radiator_size_mm": "360",
+              "color": "black",
+              "lighting": "yes"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/cpu-coolers/cw-9061037-ww/icue-link-titan-ii-360-rx-rgb-aio-liquid-cpu-cooler-cw-9061037-ww",
+        "reason": "Both shops print the name of CW-9061037-WW."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|manual:case:1pc-222407-ksp-448641|1pc",
+      "listing_keys": [
+        "1pc:214253",
+        "1pc:222407"
+      ],
+      "fingerprint": "a14b1a5b1bebfe7db0cf5623d3d35cb6fea2ab362e4a3da97eb0da32c0db90ae",
+      "facts": {
+        "category": "case",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:214253",
+            "mpn": "cc-9011326-ww",
+            "model": "frame 4000d lcd rs premium",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222407",
+            "mpn": null,
+            "model": "corsair frame 4000d lcd rs argb",
+            "model_code": null,
+            "axes": {
+              "type": null,
+              "color": "black",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011326-ww/frame-4000d-lcd-rs-argb-premium-mid-tower-pc-case-cc-9011326-ww",
+        "reason": "One black FRAME 4000D LCD RS ARGB (CC-9011326-WW); 1PC lists it twice."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "split_candidate|model:case:3500x-black|",
+      "listing_keys": [
+        "1pc:188425",
+        "1pc:222387",
+        "ivory:126546",
+        "tms:CC-9011277-WW"
+      ],
+      "fingerprint": "6e7d34f76591b0830392dde79f3f68801ea4ba70e64bf4c75906a88d1c600783",
+      "facts": {
+        "category": "case",
+        "kind": "split_candidate",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "3500x",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:188425",
+            "mpn": "cc-9011277-ww",
+            "model": "3500x",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222387",
+            "mpn": null,
+            "model": "corsair 3500x mid tower",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "ivory:126546",
+            "mpn": "cc-9011277-ww",
+            "model": "3500x",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:CC-9011277-WW",
+            "mpn": "cc-9011277-ww",
+            "model": "3500x",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-cc-9011276-ww",
+        "reason": "The black 3500X is CC-9011276-WW; the white listings are CC-9011277-WW and stay apart."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:case:3500x-white|1pc",
+      "listing_keys": [
+        "1pc:188425",
+        "1pc:222387"
+      ],
+      "fingerprint": "f8fe9d6bb4dde0f71d0f6eb2e8503f9291e4fccb2aa0e40472f98ba6ca291206",
+      "facts": {
+        "category": "case",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:188425",
+            "mpn": "cc-9011277-ww",
+            "model": "3500x",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222387",
+            "mpn": null,
+            "model": "corsair 3500x mid tower",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011277-ww/3500x-mid-tower-pc-case-white-cc-9011277-ww",
+        "reason": "One white 3500X (CC-9011277-WW); 1PC lists it twice."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:case:4000d-frame-modular-rs-white|1pc",
+      "listing_keys": [
+        "1pc:188426",
+        "1pc:222419"
+      ],
+      "fingerprint": "b23de55437416f2b26b21037101c9f07b91f451d16e49e79504e1b1e2d531457",
+      "facts": {
+        "category": "case",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:188426",
+            "mpn": "cc-9011297-ww",
+            "model": "frame 4000d rs",
+            "model_code": null,
+            "axes": {
+              "type": "midtower",
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222419",
+            "mpn": null,
+            "model": "corsair frame 4000d rs argb",
+            "model_code": null,
+            "axes": {
+              "type": null,
+              "color": "white",
+              "rackmount": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/us/en/p/pc-cases/cc-9011297-ww/frame-4000d-rs-argb-modular-mid-tower-pc-case-white-cc-9011297-ww",
+        "reason": "One white FRAME 4000D RS ARGB (CC-9011297-WW); 1PC lists it twice."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:cooler_air:bk-black-chromax-cpu-d15-d15ch-nh-nh-170mm-140mm-black|1pc",
+      "listing_keys": [
+        "1pc:102394",
+        "1pc:75977"
+      ],
+      "fingerprint": "93bfdad16a033342dd69bdc2ec98e330b4772600d7f245d8d06ac1d4b5932b4a",
+      "facts": {
+        "category": "cooler_air",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:102394",
+            "mpn": "nh-ch-d15",
+            "model": null,
+            "model_code": null,
+            "axes": {
+              "height_mm": null,
+              "fan_size_mm": null,
+              "color": "black",
+              "lighting": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:75977",
+            "mpn": "nh-d15ch-bk",
+            "model": "cpu nh d15 chromax.black nh d15ch bk",
+            "model_code": null,
+            "axes": {
+              "height_mm": "170",
+              "fan_size_mm": "140",
+              "color": "black",
+              "lighting": "no"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://noctua.at/en/products/cpu-cooler-retail/nh-d15/specification",
+        "reason": "One NH-D15 chromax.black; 1PC lists it twice, once typed NH-CH-D15."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:motherboard:b760m-k-prime-microatx|",
+      "listing_keys": [
+        "1pc:146084",
+        "tms:90MB1FI0-M0EAY0"
+      ],
+      "fingerprint": "a88f39efda11a80154a1afec709d67636907fca1e026ca64d03ebe099ce9f500",
+      "facts": {
+        "category": "motherboard",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "b760m k prime",
+        "manufacturer_pn": [
+          "90mb1fi0m0eay0"
+        ],
+        "members": [
+          {
+            "key": "1pc:146084",
+            "mpn": "90mb1fi0-m0eay0",
+            "model": "prime b760m k",
+            "model_code": null,
+            "axes": {
+              "chipset": "b760",
+              "form_factor": "microatx",
+              "wireless": null,
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:90MB1FI0-M0EAY0",
+            "mpn": "90mb1fi0-m0eay0",
+            "model": "prime b760m k",
+            "model_code": null,
+            "axes": {
+              "chipset": "b760",
+              "form_factor": "microatx",
+              "wireless": null,
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://webshop.asus.com/se-se/90MB1FI0-M0EAY0/PRIME-B760M-K",
+        "reason": "ASUS sells 90MB1FI0-M0EAY0 as PRIME B760M-K; a second ASUS number, M1EAY0, stays its own product."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "variant_conflict|model:motherboard:b760m-k-prime-microatx-2|",
+      "listing_keys": [
+        "ivory:88467"
+      ],
+      "fingerprint": "c95c0813413f476e6726627b7445ddc355384eba3edca2fa54323f6219f33399",
+      "facts": {
+        "category": "motherboard",
+        "kind": "variant_conflict",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "b760m k prime",
+        "manufacturer_pn": [
+          "90mb1fi0m1eay0"
+        ],
+        "members": [
+          {
+            "key": "ivory:88467",
+            "mpn": "90mb1fi0-m1eay0",
+            "model": "prime b760m k",
+            "model_code": null,
+            "axes": {
+              "chipset": "b760",
+              "form_factor": "microatx",
+              "wireless": null,
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://webshop.asus.com/dk-en/90MB1FI0-M1EAY0/PRIME-B760M-K",
+        "reason": "ASUS sells 90MB1FI0-M1EAY0 as PRIME B760M-K; it stays apart from M0EAY0."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "duplicate_vendor|model:storage:5100-optimus-500gb-pcie4-m22280|1pc",
+      "listing_keys": [
+        "1pc:222329",
+        "1pc:222538"
+      ],
+      "fingerprint": "7c7d570f6bd896cf1efc3a9f5e0095473eb801ee75f8df86468c783603ac2c6a",
+      "facts": {
+        "category": "storage",
+        "kind": "duplicate_vendor",
+        "vendor": "1pc",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": null,
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:222329",
+            "mpn": null,
+            "model": "sandisk optimus 5100 nvme 500gb",
+            "model_code": null,
+            "axes": {
+              "capacity_gb": "500",
+              "type": "ssd",
+              "interface": "nvme",
+              "form_factor": null,
+              "pcie_gen": null,
+              "rpm": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "1pc:222538",
+            "mpn": "sdsp51500gan-000e0",
+            "model": "optimus 5100",
+            "model_code": null,
+            "axes": {
+              "capacity_gb": "500",
+              "type": "ssd",
+              "interface": "pcie4",
+              "form_factor": "m22280",
+              "pcie_gen": null,
+              "rpm": null
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:10:21.146213+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.sandisk.com/en-gb/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd.sku=SDSP51500GAN-000E0",
+        "reason": "The 500 GB Optimus 5100 has one model number, SDSP51500GAN-000E0; 1PC lists it twice."
+      }
     }
   ]
 }

@@ -17,6 +17,7 @@ import json
 import re
 
 from . import schema
+from .schema import CHIPSET_INFO
 from .merge import (TIER_CATALOG, TIER_MANUFACTURER, TIER_REFERENCE, TIER_TITLE,
                     TIER_VENDOR, same_value)
 from .ports import (board_storage_subset, compatible_board_storage,
@@ -698,6 +699,24 @@ def _pn_variant_word(first: str, second: str, specs: dict) -> bool:
                and re.search(r"\d", short) for word in words)
 
 
+# An EAN/UPC barcode, or Noctua's article number (FNT1-FN1-0116).
+_SHOP_ARTICLE_RE = re.compile(r"\d{12,14}|fnt1[a-z]{2}\d{5}(?:\d{2})?")
+_PCIE_LANES_RE = re.compile(r"(?:m\.2\s*)?(?:pcie\s*)?(?:gen\s*)?(\d)(?:\.0)?\s*x\s*(\d+)", re.I)
+
+
+def _model_padding(final_value, dropped, category) -> bool:
+    """Two names that differ only by words that name no other model."""
+    if category == "cpu":
+        # The importer's B / T ordering letter is packaging, not the model.
+        return str(dropped) == f"{final_value}B" or str(dropped) == f"{final_value}T"
+    if category not in {"cooler_air", "case", "case_fan"}:
+        return False
+    padding = {"120", "140", "ram", "mid", "tower", "noctua", "corsair"}
+    words = [set(re.findall(r"[a-z0-9]+", str(value).casefold())) - padding
+             for value in (final_value, dropped)]
+    return bool(words[0]) and words[0] == words[1]
+
+
 def _part_number_key(value: str) -> str:
     compact = re.sub(r"[^A-Z0-9]", "", value).upper()
     if compact.startswith("GV") and len(compact) > 5:
@@ -1080,11 +1099,11 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
                 any(_pn_variant_word(dropped_key, final_key, specs or {}) for final_key in final_keys)
                 for dropped_key in dropped_keys):
             return "part_number_spelling"
-        if dropped_keys and final_keys and all(
-                re.fullmatch(r"\d{12,14}", key) for key in dropped_keys) and not any(
-                re.fullmatch(r"\d{12,14}", key) for key in final_keys):
-            # A barcode and the maker's ordering code are two identifier
-            # systems; two different barcodes still conflict.
+        articles = [{bool(_SHOP_ARTICLE_RE.fullmatch(key)) for key in keys}
+                    for keys in (dropped_keys, final_keys)]
+        if sorted(map(sorted, articles)) == [[False], [True]]:
+            # A barcode or Noctua article number and the maker's model code are
+            # two identifier systems; two different barcodes still conflict.
             return "listing_identifiers"
         if (category == "cpu" and kept.get("source") == "matching:computed"
                 and dropped.get("source") == "matching:computed"
@@ -1139,6 +1158,55 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             # Either side may win the merge; the published brand is
             # resolved downstream from the product's grouped listings.
             return "compatible_manufacturer"
+    if not review_required and not identity_uncertain and final_value is not None:
+        seen = (kept.get("value"), dropped.get("value"))
+        if (final_source == "part_number" and field in {"color", "ecc", "form_factor", "total_gb", "lighting"}
+                and not str(dropped.get("source") or "").startswith(("manufacturer:", "override"))):
+            # The maker spells it in this kit's own part number.
+            return "maker_part_code"
+        if field == "part_numbers" and isinstance(final_value, list) and isinstance(dropped.get("value"), list):
+            # Gigabyte ends some shop copies of a card code with the "GD" of GDDR.
+            final_keys = {_part_number_key(part).removesuffix("gd") for part in final_value}
+            if dropped["value"] and all(_part_number_key(part).removesuffix("gd") in final_keys
+                                        for part in dropped["value"]):
+                return "part_number_spelling"
+        if field == "model" and _model_padding(final_value, dropped.get("value"), category):
+            return "compatible_model"
+        if (field == "series" and dropped.get("source") == "title"
+                and set(re.findall(r"\d{3,}", str(dropped.get("value")))) <= set(re.findall(r"\d{3,}", str(final_value)))
+                and re.search(r"\d{3,}", str(dropped.get("value")))):
+            return "compatible_series"
+        if field == "speed" and re.sub(r"^DDR\d-", "", str(final_value)) == str(dropped.get("value")):
+            return "compatible_speed"
+        if field == "length_mm" and category == "gpu" and all(isinstance(v, (int, float)) for v in seen) \
+                and abs(seen[0] - seen[1]) <= 1:
+            return "compatible_dimensions"
+        if (field == "chipset_support" and isinstance(final_value, list)
+                and all(isinstance(value, list) and set(value) <= set(final_value) for value in seen)):
+            # Shops list some of the chipsets the socket table already holds.
+            return "compatible_chipset_support"
+        if category == "gpu" and field == "interface":
+            # The chip table states the link; shops name its generation.
+            gens = {m[1] if (m := re.search(r"pcie\s*(\d)", str(value), re.I)) else None
+                    for value in (final_value, *seen)}
+            if len(gens) == 1 and None not in gens:
+                return "compatible_interface"
+        if category == "gpu" and field == "directx":
+            if all(re.fullmatch(r"12(?:\.0)?(?: ultimate)?", str(value).strip(), re.I) for value in seen):
+                return "compatible_directx"
+        if category == "storage" and field == "interface":
+            lanes = [_PCIE_LANES_RE.fullmatch(str(value).strip()) for value in (final_value, dropped.get("value"))]
+            if all(lanes) and lanes[0].groups() == lanes[1].groups():
+                return "compatible_storage"
+        if category == "motherboard" and field == "socket":
+            chipset = str((specs or {}).get("chipset") or "").upper()
+            socket = CHIPSET_INFO.get(chipset, (None, None))[0]
+            if socket and final_value == socket and dropped.get("value") != socket:
+                return "contradicts_chipset"
+        if (category == "cooler_air" and field == "tdp_w"
+                and str((specs or {}).get("manufacturer") or "").casefold() == "noctua"):
+            # Noctua rates no TDP (NSPR instead), so no shop figure can be checked.
+            return "maker_publishes_no_rating"
     if (review_required or final_value is None or final_source != kept.get("tier")
             or not same_value(final_value, kept.get("value"), field=field)):
         return None
@@ -1609,6 +1677,9 @@ def qa_cases(report_dict: dict, limit: int | None = 200,
             "offers": [],
             **({"fixed": True} if issue.get("fixed") else {}),
             **({"rule": issue["rule"]} if issue.get("rule") else {}),
+            # The rule already threw out the SPD default; nothing is left to ask.
+            **({"audit_only": "rejected_memory_default"}
+               if " is the default, not the DDR" in str(issue.get("detail")) else {}),
             **({"kept_field": issue["kept_field"], "kept_value": issue.get("kept_value")}
                if issue.get("kept_field") else {}),
         }
