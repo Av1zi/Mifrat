@@ -99,6 +99,42 @@ class GpuLengthCandidateTests(unittest.TestCase):
         self.assertNotIn("length_mm", parse_detail_specs("gpu", {"length_mm": "24.4 cm"}))
 
 
+class ProductLineNameTests(unittest.TestCase):
+    """Names keep the line that tells two products apart."""
+
+    def test_lines_survive(self):
+        from scraper import matching
+
+        for title, expected in (
+            ("G.Skill Trident Z5 Royal Neo DDR5 32GB (2x16GB) 6000 CL28", "Trident Z5 Royal Neo"),
+            ("Corsair DDR5 32GB (2x16GB) 6000 CL36 Vengeance White", "Vengeance"),
+            ("Corsair Vengeance RGB PRO SL DDR4 16GB (8GBx2) 3200", "Vengeance PRO SL"),
+            ("Corsair Vengeance DDR5 32GB", "Vengeance"),
+        ):
+            self.assertEqual(matching._memory_series(title), expected, title)
+        for brand, category, title, expected in (
+            ("Fractal Design", "case", "Fractal Design Meshify 3 XL Black Solid", "Meshify 3 XL Solid"),
+            ("Fractal Design", "case", "Fractal Design North Black TG Light Tint", "North"),
+            ("Corsair", "case", "Corsair AIR 5400 RS-R ARGB Triple Chamber", "AIR 5400 RS-R ARGB"),
+            ("NZXT", "aio", "NZXT Kraken Elite 360 RGB 360mm", "Kraken Elite"),
+            ("Corsair", "case", "Corsair 6500X Dual Chamber", ""),
+        ):
+            self.assertEqual(" ".join(matching._line_name([{"title_raw": title}], brand, category)),
+                             expected, title)
+
+    def test_plain_board_is_not_matched_to_its_wifi_sibling(self):
+        from scraper.mfr import asus
+
+        core, _ = asus._signature("tuf-gaming-b850m-plus")
+        key = "|".join(core)
+        pages = {key: {"slug": "plain", "key": key}, key + "#wifi": {"slug": "wifi", "key": key + "#wifi"}}
+        board = {"canonical_name": "ASUS TUF Gaming B850M-Plus WIFI6E"}
+        self.assertEqual(asus.match(pages, {**board, "offers": [
+            {"title_raw": "Asus TUF GAMING B850M-PLUS"}]})["slug"], "plain")
+        self.assertEqual(asus.match(pages, {**board, "offers": [
+            {"title_raw": "Asus TUF GAMING B850M-PLUS WIFI"}]})["slug"], "wifi")
+
+
 class ShopSheetRowTests(unittest.TestCase):
     """Rows on 1PC spec sheets that the site did not read before January 2027."""
 

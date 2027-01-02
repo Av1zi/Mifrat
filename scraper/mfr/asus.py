@@ -72,6 +72,14 @@ def match(entries_by_key: dict[str, dict], product: dict) -> dict | None:
     name, wifi = _signature(product.get("canonical_name") or "")
     if not name:
         return None
+    # The catalog name can carry a Wi-Fi claim one shop got wrong, and the
+    # sibling's page then "confirms" it (six boards, January 2027). When no shop
+    # title says Wi-Fi and ASUS sells the plain board, that page is the one.
+    titles = [str(offer.get("title_raw") or "") for offer in product.get("offers") or []]
+    if wifi and titles and not any(re.search(r"wi-?fi", title, re.I) for title in titles):
+        plain = entries_by_key.get("|".join(name))
+        if plain:
+            return plain
     suffix = "#wifi" if wifi else ""
     exact = entries_by_key.get("|".join(name) + suffix)
     if exact:

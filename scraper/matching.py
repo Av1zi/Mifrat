@@ -3069,6 +3069,13 @@ def _memory_canonical_name(group: list[dict], attributes: dict) -> str | None:
     # The matched brand key itself can be the series ("VENGEANCE" titles
     # match brand "Corsair" via the vengeance key) — hunt it too.
     series = _memory_series(f"{brand_key} {series_region}", brand)
+    # Shops often print the line after the specs ("Corsair DDR5 32GB 6000 CL36
+    # Vengeance"), and one shop's title may be fuller than another's.
+    for title in re.split(r"\s\|\s", clean):
+        fuller = _memory_series(title, brand)
+        if len(fuller.split()) > len(series.split()) and (
+                not series or fuller.lower().startswith(series.lower())):
+            series = fuller
     # Overlap join: brand "Kingston Fury" + series "Fury Beast" must become
     # "Kingston Fury Beast", not "Kingston Fury Fury Beast"; a series fully
     # inside the brand adds nothing.
@@ -3112,13 +3119,19 @@ def _memory_canonical_name(group: list[dict], attributes: dict) -> str | None:
 MEMORY_SERIES_WORDS = (
     "ripjaws", "trident", "flare", "vengeance", "predator", "viper",
     "beast", "ballistix", "dominator", "aegis", "spectrix", "delta",
-    "fury", "t-force", "tforce",
+    "fury", "t-force", "tforce", "orion", "lancer", "manta", "cras", "gemini",
+    "spear", "bolt",
 )
 
 # Bare suffix tokens that belong to the series ("Ripjaws S5", "Trident Z5",
 # "Vengeance LPX"). RGB/ARGB/DDR/DIMM/CL are lighting/specs, never suffixes.
 _MEMORY_SERIES_SUFFIX_RE = re.compile(
-    r"^(?:[A-Z]{1,4}\d{1,2}[A-Z]{0,2}|LPX|RS|SL|PRO|GT|XT)$")
+    r"^(?!DDR|CL\d|PC\d|XMP)(?:[A-Z]{1,4}\d{1,2}[A-Z]{0,2}|LPX|RS|SL|PRO|GT|XT|V)$")
+# Words that split one line into products at different prices.
+_MEMORY_SUBLINES = frozenset({
+    "royal", "neo", "platinum", "titanium", "blade", "xsky", "xfinity",
+    "venom", "xtreme", "renegade",
+})
 
 
 def _memory_series(region: str, brand: str = "") -> str:
@@ -3140,13 +3153,21 @@ def _memory_series(region: str, brand: str = "") -> str:
         series = toks[i].title()
         if norm == "t-force":
             series = "T-Force"
-        # Optional second word: a short model suffix ("S5", "LPX") or a
-        # second series word ("T-Force Delta", "Kingston Fury Beast").
-        if i + 1 < len(lows):
-            nxt, nxt_low = toks[i + 1], lows[i + 1]
-            if (nxt_low in MEMORY_SERIES_WORDS
-                    or _MEMORY_SERIES_SUFFIX_RE.match(nxt.upper())):
-                series += f" {nxt.upper() if _MEMORY_SERIES_SUFFIX_RE.match(nxt.upper()) else nxt.title()}"
+        # Up to three more words: a short model suffix ("S5", "LPX"), a second
+        # series word ("T-Force Delta", "Kingston Fury Beast") or a sub-line
+        # ("Trident Z5 Royal Neo"). Lighting inside the line is skipped
+        # ("Vengeance RGB PRO SL"); the name prints it on its own.
+        for nxt in toks[i + 1:i + 6]:
+            if nxt.upper() in ("RGB", "ARGB"):
+                continue
+            if len(series.split()) >= 4:
+                break
+            if _MEMORY_SERIES_SUFFIX_RE.match(nxt.upper()):
+                series += f" {nxt.upper()}"
+            elif nxt.lower() in MEMORY_SERIES_WORDS or nxt.lower() in _MEMORY_SUBLINES:
+                series += "" if nxt.title() in series else f" {nxt.title()}"
+            else:
+                break
         return series
     return ""
 
@@ -3292,6 +3313,11 @@ _GPU_SERIES: dict[str, tuple[tuple[str, str], ...]] = {
         (r"\bMech\b", "Mech"),
     ),
     "gigabyte": (
+        (r"\bXtreme\s+Waterforce\b", "Aorus Xtreme Waterforce"),
+        (r"\bAorus\b[^|]*\bMaster\b", "Aorus Master"),
+        (r"\bInfinity\b", "Aorus Infinity"),
+        (r"\bAorus\b[^|]*\bStealth\b", "Aorus Stealth"),
+        (r"\bAorus\b[^|]*\bElite\b", "Aorus Elite"),
         (r"\bAorus\b", "Aorus"),
         (r"\bWindforce\b", "Windforce"),
         (r"\bEagle\b", "Eagle"),
@@ -3300,11 +3326,19 @@ _GPU_SERIES: dict[str, tuple[tuple[str, str], ...]] = {
     "palit": (
         (r"\bGameRock\b", "GameRock"),
         (r"\bInfinity\b", "Infinity"),
+        (r"\bGamingPro-S\b", "GamingPro-S"),
+        (r"\bGamingPro\b", "GamingPro"),
         (r"\bStormX\b", "StormX"),
         (r"\bDual\b", "Dual"),
     ),
-    "gainward": ((r"\bPhoenix\b", "Phoenix"), (r"\bGhost\b", "Ghost")),
+    "gainward": ((r"\bPhoenix\b", "Phoenix"), (r"\bGhost\b", "Ghost"),
+                 (r"\bPython\s+III\b", "Python III"), (r"\bPython\s+II\b", "Python II"),
+                 (r"\bPegasus\b", "Pegasus")),
+    "acer": ((r"\bPredator\s+BiFrost\b", "Predator BiFrost"), (r"\bNitro\b", "Nitro")),
     "sapphire": (
+        (r"\bNitro\+?[^|]*\bPhantomLink\s+Polar\b", "Nitro+ PhantomLink Polar"),
+        (r"\bNitro\+?[^|]*\bPhantomLink\b", "Nitro+ PhantomLink"),
+        (r"\bNitro\+?[^|]*\bCrimson\s+Desert\b", "Nitro+ Crimson Desert"),
         (r"\bNitro\+?", "Nitro+"),
         (r"\bPulse\b", "Pulse"),
         (r"\bPure\b", "Pure"),
@@ -3316,6 +3350,9 @@ _GPU_SERIES: dict[str, tuple[tuple[str, str], ...]] = {
         (r"\bQuicksilver\b", "Quicksilver"),
     ),
     "powercolor": (
+        (r"\bRed\s+Devil\s+Spectral\b", "Red Devil Spectral"),
+        (r"\bHellhound\s+Spectral\b", "Hellhound Spectral"),
+        (r"\bHellhound\b[^|]*\bResonance\b", "Hellhound Resonance"),
         (r"\bRed\s+Devil\b", "Red Devil"),
         (r"\bHellhound\b", "Hellhound"),
         (r"\bReaper\b", "Reaper"),
@@ -3332,7 +3369,7 @@ _GPU_SERIES: dict[str, tuple[tuple[str, str], ...]] = {
         (r"\bSolid\b", "Solid"),
         (r"\bAMP\b", "AMP"),
     ),
-    "pny": ((r"\bVerto\b", "Verto"), (r"\bXLR8\b", "XLR8")),
+    "pny": ((r"\bEPIC-X\b", "Epic-X"), (r"\bVerto\b", "Verto"), (r"\bXLR8\b", "XLR8")),
     "inno3d": ((r"\bTwin\s?X2\b", "Twin X2"), (r"\biChill\b", "iChill")),
 }
 
@@ -4089,6 +4126,10 @@ _STORAGE_LINES = (
     (re.compile(r"\b(Optimus)\s+(?:(GX(?:\s+PRO)?)\s+)?(\d{4}M?)\b", re.I), "SanDisk"),
     (re.compile(r"\b(N[MQS]\d{3,4})\s*(PRO)\b", re.I), "Lexar"),
     (re.compile(r"\b(NV\d)\b", re.I), "Kingston"),
+    (re.compile(r"\b(Exceria)(?:\s+(Plus|Pro))?(?:\s+(G\d))?\b", re.I), "KIOXIA"),
+    (re.compile(r"\b(Exos)(?:\s+(7E\d+|X\d+|M))?\b", re.I), "Seagate"),
+    (re.compile(r"\b(IronWolf|BarraCuda|SkyHawk)(?:\s+(Pro|AI))?\b", re.I), "Seagate"),
+    (re.compile(r"\bWD\s+(Blue)\s+[\u2013-]", re.I), "Western Digital"),
 )
 
 
@@ -4101,7 +4142,7 @@ def _storage_line(group: list, brand: str | None) -> list[str]:
         if len(found) != 1:  # titles that disagree prove nothing
             continue
         words = [w for m in found.values() for w in m.groups() if w]
-        words = [w.upper() if w.upper() in ("PRO", "EVO", "QVO", "MAX", "GX", "GX PRO") or re.search(r"\d", w)
+        words = [w.upper() if w.upper() in ("PRO", "EVO", "QVO", "MAX", "GX", "GX PRO", "M", "AI") or re.search(r"\d", w)
                  else " ".join(part.capitalize() for part in w.split()) for w in words]
         words = [w.replace("EVO PLUS", "EVO Plus").replace("Evo Plus", "EVO Plus") for w in words]
         return (["WD"] if line_brand == "Western Digital" else []) + words
@@ -4234,6 +4275,53 @@ def _storage_canonical_name(group: list, attributes: dict) -> str | None:
 _CASE_SKU_BRANDS = (
     ("cc-901", "Corsair"), ("cs-hyte", "HYTE"),
 )
+
+
+# Lines the word-by-word builders break: a lone digit ("Meshify 3"), a size
+# word they drop ("North XL", "Define 7 Compact") or a name that loses to the
+# part number. Letters and digits after the line name that belong to it.
+_LINE_NAMES = {
+    "case": (
+        ("Fractal Design", re.compile(
+            r"\b(?:Define|Meshify|Torrent|North|Pop|Epoch|Mood|Ridge|Terra|Era)\b", re.I),
+         {"2", "3", "7", "S", "S2", "R5", "R6", "XL", "RC", "Cobalt", "Mini", "Nano", "Compact", "Air", "Silent",
+          "Vision", "Ambience", "Pro", "Momentum", "RGB", "ARGB", "Solid"}),
+        ("Corsair", re.compile(r"\bAIR(?=\s+5400\b)", re.I),
+         {"5400", "RS-R", "LX-R", "RGB", "ARGB"}),
+    ),
+    "aio": (
+        ("NZXT", re.compile(r"\bKraken\b", re.I), {"Elite", "Plus", "Core"}),
+        ("Coolleo", re.compile(r"\bICE(?=\s+(?:Apex|Monarch)\b)", re.I),
+         {"Apex", "Monarch", "Vision", "Pro"}),
+    ),
+}
+
+
+def _line_name(group: list, brand: str | None, category: str) -> list[str]:
+    """The fullest line name the shops print, e.g. ["Meshify", "3", "XL"]."""
+    best: list[str] = []
+    for line_brand, start, words in _LINE_NAMES.get(category, ()):
+        if str(brand or "").lower() != line_brand.lower():
+            continue
+        known = {w.lower(): w for w in words}
+        for entry in group:
+            title = str(entry.get("title_raw") or "")
+            m = start.search(title)
+            if not m:
+                continue
+            head = m.group(0)
+            found = [head.upper() if len(head) == 3 and head.isupper() else head.capitalize()]
+            for tok in re.findall(r"[A-Za-z0-9-]+", title[m.end():]):
+                low = tok.lower()
+                if low in known:
+                    word = known[low]
+                    if word not in found:
+                        found.append(word)
+                elif low not in ("tg", "itx", "black", "white", "charcoal", "chalk"):
+                    break
+            if len(found) > len(best):
+                best = found
+    return best
 
 
 def _case_canonical_name(group: list, attributes: dict) -> str | None:
@@ -4393,6 +4481,7 @@ def _case_canonical_name(group: list, attributes: dict) -> str | None:
             model = (model + extra)[:4]
         else:
             model = (extra + model)[:4]
+    model = _line_name(group, brand, "case") or model
     if not model:
         return None
 
@@ -4625,6 +4714,7 @@ def _cooler_canonical_name(
                 continue
             seen.add(key)
             model.append(_display_token(t))
+    model = _line_name(group, brand, category) or model
     if not model:
         return None
 

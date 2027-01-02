@@ -2865,14 +2865,16 @@
       "rpm_max": 2000
     },
     "model:storage:ironwolf-nas-st6000vn006-6000gb-sata": {
-      "form_factor": "3.5\""
+      "form_factor": "3.5\"",
+      "cache_mb": 256
     },
     "model:storage:ironwolf-st10000vn000-10000gb-sata": {
       "form_factor": "3.5\"",
       "read_speed_mbs": 210
     },
     "model:storage:wd20earz-2000gb-sata": {
-      "form_factor": "3.5\""
+      "form_factor": "3.5\"",
+      "cache_mb": 64
     },
     "model:storage:wd40efpx-4000gb-sata": {
       "form_factor": "3.5\""
@@ -2881,7 +2883,10 @@
       "interface": "PCIe 5.0 x16 (uses x8)"
     },
     "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb": {
-      "interface": "PCIe 5.0 x16 (uses x8)"
+      "interface": "PCIe 5.0 x16 (uses x8)",
+      "external_power": [
+        "1x8-pin"
+      ]
     },
     "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black": {
       "model": "iCUE LINK TITAN 360 RX LCD"
@@ -2917,7 +2922,9 @@
       "memory_max_gb": 256
     },
     "model:motherboard:b850m-gaming-tuf-microatx": {
-      "memory_max_gb": 256
+      "memory_max_gb": 256,
+      "wireless": "No",
+      "bluetooth": "No"
     },
     "model:motherboard:gaming-pro-tuf-wifi-z890-atx": {
       "memory_max_gb": 256
@@ -5774,6 +5781,39 @@
     },
     "model:aio:240mm-light-loop-240mm-white": {
       "fan_rpm_max": 2100
+    },
+    "model:motherboard:b860m-gaming-tuf-wifi-microatx-2": {
+      "wireless": "No",
+      "bluetooth": "No"
+    },
+    "model:motherboard:b860-csm-prime-atx": {
+      "wireless": "No",
+      "bluetooth": "No"
+    },
+    "model:motherboard:a-csm-h810m-prime-microatx": {
+      "wireless": "No",
+      "bluetooth": "No"
+    },
+    "model:motherboard:a-b850m-csm-prime-microatx": {
+      "wireless": "No",
+      "bluetooth": "No"
+    },
+    "model:motherboard:a-b860m-csm-prime-atx": {
+      "wireless": "No",
+      "bluetooth": "No"
+    },
+    "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb": {
+      "external_power": [
+        "1x8-pin"
+      ]
+    },
+    "model:aio:360-elite-kraken-360mm-black": {
+      "fan_rpm_max": 2400,
+      "noise_db": 30.0
+    },
+    "model:aio:360-elite-kraken-360mm-white": {
+      "fan_rpm_max": 2400,
+      "noise_db": 30.0
     }
   },
   "field_evidence": {
@@ -13247,6 +13287,190 @@
         "unit": "rpm",
         "conditions": "Read from the saved be quiet! page for this exact part number.",
         "reason": "The reference row said 2900, which is not the fan speed."
+      }
+    },
+    "model:motherboard:b850m-gaming-tuf-microatx": {
+      "wireless": {
+        "source": "https://www.asus.com/me-en/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850m-plus/techspec/",
+        "variant": "ASUS TUF GAMING B850M-PLUS, part 90MB1IX0-M0EAY0",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. The page has no Wireless & Bluetooth section; the Wi-Fi board is a separate product (90MB1IY0)."
+      },
+      "bluetooth": {
+        "source": "https://www.asus.com/me-en/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850m-plus/techspec/",
+        "variant": "ASUS TUF GAMING B850M-PLUS, part 90MB1IX0-M0EAY0",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. The page has no Wireless & Bluetooth section; the Wi-Fi board is a separate product (90MB1IY0)."
+      }
+    },
+    "model:motherboard:b860m-gaming-tuf-wifi-microatx-2": {
+      "wireless": {
+        "source": "https://webshop.asus.com/ch-en/90MB1JW0-M0EAY0/TUF-GAMING-B860M-PLUS",
+        "variant": "ASUS TUF GAMING B860M-PLUS, part 90MB1JW0-M0EAY0",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. ASUS sells 90MB1JW0 as the plain B860M-PLUS; the Wi-Fi board is 90MB1JV0."
+      },
+      "bluetooth": {
+        "source": "https://webshop.asus.com/ch-en/90MB1JW0-M0EAY0/TUF-GAMING-B860M-PLUS",
+        "variant": "ASUS TUF GAMING B860M-PLUS, part 90MB1JW0-M0EAY0",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. ASUS sells 90MB1JW0 as the plain B860M-PLUS; the Wi-Fi board is 90MB1JV0."
+      }
+    },
+    "model:motherboard:b860-csm-prime-atx": {
+      "wireless": {
+        "source": "https://www.asus.com/product-compare?ProductID=30964,30955&LevelId=Motherboards-Components-Motherboards",
+        "variant": "ASUS PRIME B860-PLUS-CSM, part 90MB1KA0-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. ASUS: \"V-M.2 slot only (Key E, CNVi & PCIe)\", Wi-Fi module sold separately."
+      },
+      "bluetooth": {
+        "source": "https://www.asus.com/product-compare?ProductID=30964,30955&LevelId=Motherboards-Components-Motherboards",
+        "variant": "ASUS PRIME B860-PLUS-CSM, part 90MB1KA0-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. ASUS: \"V-M.2 slot only (Key E, CNVi & PCIe)\", Wi-Fi module sold separately."
+      }
+    },
+    "model:motherboard:a-csm-h810m-prime-microatx": {
+      "wireless": {
+        "source": "https://www.asus.com/product-compare?ProductID=30964,30955&LevelId=Motherboards-Components-Motherboards",
+        "variant": "ASUS PRIME H810M-A-CSM, part 90MB1KK0-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. ASUS: \"V-M.2 slot only (Key E, CNVi & PCIe)\", Wi-Fi module sold separately."
+      },
+      "bluetooth": {
+        "source": "https://www.asus.com/product-compare?ProductID=30964,30955&LevelId=Motherboards-Components-Motherboards",
+        "variant": "ASUS PRIME H810M-A-CSM, part 90MB1KK0-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. ASUS: \"V-M.2 slot only (Key E, CNVi & PCIe)\", Wi-Fi module sold separately."
+      }
+    },
+    "model:motherboard:a-b850m-csm-prime-microatx": {
+      "wireless": {
+        "source": "https://www.asus.com/us/motherboards-components/motherboards/csm/prime-b850m-a-csm/",
+        "variant": "ASUS PRIME B850M-A-CSM, part 90MB1LQ0-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. The Wi-Fi 6E board is a separate product, PRIME B850M-A WIFI-CSM."
+      },
+      "bluetooth": {
+        "source": "https://www.asus.com/us/motherboards-components/motherboards/csm/prime-b850m-a-csm/",
+        "variant": "ASUS PRIME B850M-A-CSM, part 90MB1LQ0-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. The Wi-Fi 6E board is a separate product, PRIME B850M-A WIFI-CSM."
+      }
+    },
+    "model:motherboard:a-b860m-csm-prime-atx": {
+      "wireless": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/csm/prime-b860m-a-wifi-csm/",
+        "variant": "ASUS PRIME B860M-A-CSM, part 90MB1K00-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. The Wi-Fi 6E board is a separate product, PRIME B860M-A WIFI-CSM; the shops list the plain one."
+      },
+      "bluetooth": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/csm/prime-b860m-a-wifi-csm/",
+        "variant": "ASUS PRIME B860M-A-CSM, part 90MB1K00-M0EAYC",
+        "label": "Wireless & Bluetooth",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed the Wi-Fi sibling's radio. The Wi-Fi 6E board is a separate product, PRIME B860M-A WIFI-CSM; the shops list the plain one."
+      }
+    },
+    "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb": {
+      "external_power": {
+        "source": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-16G-VENTUS-2X-OC-PLUS/Specification",
+        "variant": "GeForce RTX 5060 Ti 16G VENTUS 2X OC PLUS",
+        "label": "Power connectors",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed 1x16-pin. MSI lists 8-pin x1, as the shops do."
+      }
+    },
+    "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb": {
+      "external_power": {
+        "source": "https://www.msi.com/Graphics-Card/GeForce-RTX-5060-Ti-8G-VENTUS-2X-OC-PLUS/Specification",
+        "variant": "GeForce RTX 5060 Ti 8G VENTUS 2X OC PLUS",
+        "label": "Power connectors",
+        "unit": null,
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The site showed 1x16-pin. MSI lists 8-pin x1, as the shops do."
+      }
+    },
+    "model:aio:360-elite-kraken-360mm-black": {
+      "fan_rpm_max": {
+        "source": "https://nzxt.com/products/kraken-360-elite-rgb-1",
+        "variant": "Kraken Elite 360 RGB, part RL-KR36E-B2",
+        "label": "Fan speed",
+        "unit": "RPM",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The reference row of the same name is the 2023 model (1800 RPM)."
+      },
+      "noise_db": {
+        "source": "https://nzxt.com/products/kraken-360-elite-rgb-1",
+        "variant": "Kraken Elite 360 RGB, part RL-KR36E-B2",
+        "label": "Noise level",
+        "unit": "dB",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The reference row of the same name is the 2023 model (1800 RPM)."
+      }
+    },
+    "model:aio:360-elite-kraken-360mm-white": {
+      "fan_rpm_max": {
+        "source": "https://nzxt.com/products/kraken-360-elite-rgb-1",
+        "variant": "Kraken Elite 360 RGB, part RL-KR36E-W2",
+        "label": "Fan speed",
+        "unit": "RPM",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The reference row of the same name is the 2023 model (1800 RPM)."
+      },
+      "noise_db": {
+        "source": "https://nzxt.com/products/kraken-360-elite-rgb-1",
+        "variant": "Kraken Elite 360 RGB, part RL-KR36E-W2",
+        "label": "Noise level",
+        "unit": "dB",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The reference row of the same name is the 2023 model (1800 RPM)."
+      }
+    },
+    "model:storage:ironwolf-nas-st6000vn006-6000gb-sata": {
+      "cache_mb": {
+        "source": "https://www.microcenter.com/quickView/675073/seagate-ironwolf-6tb-5400-rpm-sata-iii-6gb-s-35-internal-nas-cmr-hard-drive",
+        "variant": "IronWolf 6TB, part ST6000VN006",
+        "label": "Cache",
+        "unit": "MB",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The reference row of the same name is an older 6TB IronWolf (128MB)."
+      }
+    },
+    "model:storage:wd20earz-2000gb-sata": {
+      "cache_mb": {
+        "source": "https://cpc.farnell.com/wd/wd20earz/drive-blue-3-5-sata-6gb-s-cmr/dp/CS36537",
+        "variant": "WD Blue 2TB, part WD20EARZ",
+        "label": "Cache",
+        "unit": "MB",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The reference row of the same name is WD20EZBX (256MB); the shop title also says 64MB."
       }
     }
   }
