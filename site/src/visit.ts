@@ -56,8 +56,8 @@ export async function countVisit({ storage, fetch, skip, now }: VisitEnv): Promi
 
 /** Set from the admin console's Metrics tab, to leave the owner's browser out. */
 export const IGNORE_KEY = "mifrat:not-counted";
-/** Claude's desktop browser pane and headless browsers, used to check the site. */
-const TEST_BROWSER_RE = /\bClaude\b|Electron\/|Headless/i;
+/** Claude's desktop browser pane, headless browsers, and search engines that run the page. */
+const TEST_BROWSER_RE = /\bClaude\b|Electron\/|Headless|(?:google|bing|yandex|apple|duckduck|petal)bot|Google-InspectionTool|GoogleOther/i;
 
 export function isTestBrowser(userAgent: string): boolean {
   return TEST_BROWSER_RE.test(userAgent);

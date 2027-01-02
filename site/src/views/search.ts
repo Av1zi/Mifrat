@@ -4,7 +4,7 @@ import { categoryLabel, CATEGORY_ORDER, searchResultsCount, t } from "../i18n";
 import { icon } from "../icons";
 import { bestRegionOffer, effectivePrice, eilatPrice, isEilatOnly, regionPrice } from "../offers";
 import { searchIndex } from "../search";
-import { categoriesHash, categoryHash, getRegion, productHash, searchHash } from "../state";
+import { categoriesPath, categoryPath, getRegion, productPath, searchPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, IndexRow, Lang, Product } from "../types";
 import { emptyBox, fillQuickCats, quickCats } from "../ui/emptyBox";
@@ -41,7 +41,7 @@ async function suggestions(lang: Lang, query: string): Promise<string[]> {
 
 function resultRow(row: IndexRow, product: Product | undefined, lang: Lang, currency: Currency): Html {
   const [id, category, minPrice, brand, name, eilatMin] = row;
-  const href = productHash(category, id);
+  const href = productPath(category, id);
   const label = product ? displayName(product) : name ?? id;
   const region = getRegion();
   const rowPrice = region === "eilat" ? eilatMin : minPrice;
@@ -63,7 +63,7 @@ function resultRow(row: IndexRow, product: Product | undefined, lang: Lang, curr
   </article>`;
 }
 
-/** #/search?q=: every catalog match, grouped counts per category, or the designed empty state. */
+/** /search?q=: every catalog match, grouped counts per category, or the designed empty state. */
 export async function renderSearch(container: HTMLElement, lang: Lang, currency: Currency, query: string): Promise<void> {
   const q = query.trim();
   setPageTitle(lang, q ? `${t(lang, "searchTitle")}: ${q}` : t(lang, "searchTitle"));
@@ -97,10 +97,10 @@ export async function renderSearch(container: HTMLElement, lang: Lang, currency:
           extra:
             ideas.length > 0
               ? html`<div class="suggest"><span class="suggest__label">${t(lang, "didYouMean")}</span><div class="pills">${ideas.map(
-                  (idea) => html`<a class="pill" href="${searchHash(idea)}" dir="auto">${idea}</a>`
+                  (idea) => html`<a class="pill" href="${searchPath(idea)}" dir="auto">${idea}</a>`
                 )}</div></div>`
               : undefined,
-          actions: html`<a class="btn btn--primary" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>
+          actions: html`<a class="btn btn--primary" href="${categoriesPath()}">${t(lang, "homeBrowseCta")}</a>
             <button type="button" class="btn btn--ghost" data-role="clear-search">${t(lang, "clearSearch")}</button>`,
         })}
         ${quickCats(lang, t(lang, "browseByCategory"))}
@@ -141,7 +141,7 @@ export async function renderSearch(container: HTMLElement, lang: Lang, currency:
     <nav class="sr-cats" aria-label="${t(lang, "filterByCategory")}">
       <span class="sr-cats__label">${t(lang, "searchInCategoryLabel")}</span>
       <div class="pills">${cats.map(
-        ([id, n]) => html`<a class="pill" href="${categoryHash(id, { q })}">${categoryLabel(id, lang)}<span class="pill__n">${n}</span></a>`
+        ([id, n]) => html`<a class="pill" href="${categoryPath(id, { q })}">${categoryLabel(id, lang)}<span class="pill__n">${n}</span></a>`
       )}</div>
     </nav>
     <div class="sr-list">${shown.map((r) => resultRow(r, products.get(r[0]), lang, currency))}</div>

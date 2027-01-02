@@ -4,7 +4,7 @@ import { buildFootNote, pricedOf, t, vendorLabel } from "../../i18n";
 import { icon } from "../../icons";
 import { bestRegionOffer, effectivePrice, eilatMissingPriceLabel, eilatPrice, eilatStock, regionPrice, unpricedOffer } from "../../offers";
 import { partNumberOf } from "../../partNames";
-import { categoryHash, getRegion, MULTI_SLOTS, productHash } from "../../state";
+import { categoryPath, getRegion, MULTI_SLOTS, productPath } from "../../state";
 import type { Product, Region } from "../../types";
 import { dealChip } from "../../ui/deal";
 import { emptyValue } from "../../ui/empty";
@@ -15,7 +15,7 @@ import { displayName, safeUrl } from "../../utils";
 import { chipText, pickColumns } from "../category/columns";
 import { buildPricing, type BuilderCtx } from "./parts";
 
-const chooseHref = (slot: BuildSlot): string => categoryHash(slot.categories[0], { pick: slot.id });
+const chooseHref = (slot: BuildSlot): string => categoryPath(slot.categories[0], { pick: slot.id });
 
 /** Why a price is missing: spelled out in the active region, a dash with a tooltip in the other. */
 function missingPrice(reason: string, active: boolean): Html {
@@ -83,7 +83,7 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
   const buy = offer ? safeUrl(offer.url) : null;
   const ask = unpricedOffer(product, region);
   const askUrl = ask ? safeUrl(ask.url) : null;
-  const href = productHash(product.category, product.id) + "?pick=" + slot.id;
+  const href = productPath(product.category, product.id) + "?pick=" + slot.id;
   const name = displayName(product);
   const specs = partSpecs(product, lang);
   return html`<tr class="bt-row${first ? "" : " bt-row--extra"}">

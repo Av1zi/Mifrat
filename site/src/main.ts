@@ -7,14 +7,17 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/500.css";
 import { startActivity } from "./activity";
 import { ensureFxRate } from "./format";
-import { categoryLabel, t } from "./i18n";
+import { categoryLabel, categoryTitle, t } from "./i18n";
 import { bindGlobalMenuClose, closeMenus, renderShell, syncNav } from "./shell";
 import {
+  adoptLegacyHash,
   applyStoredTheme,
   getCurrency,
   getLang,
   getRegion,
+  navigate,
   parseRoute,
+  ROUTE_CHANGE,
   setCurrency,
   setLang,
   setRegion,
@@ -22,7 +25,7 @@ import {
   syncPickContext,
   type Theme,
 } from "./state";
-import { setPageTitle } from "./titles";
+import { setPageTitle, syncCanonical } from "./titles";
 import type { Currency, Lang } from "./types";
 import { mount } from "./ui/html";
 import { countThisVisit } from "./visit";
@@ -48,6 +51,8 @@ let lang: Lang = getLang();
 let currency: Currency = getCurrency();
 let theme: Theme = applyStoredTheme();
 const app = document.getElementById("app")!;
+/** The address last drawn: moving to a "#" on the same page is not a new page. */
+let drawn = "";
 
 function applyDocumentLang(): void {
   document.documentElement.lang = lang;
@@ -115,6 +120,8 @@ function renderRoute(): void {
   previous.replaceWith(main);
   if (focused) main.focus({ preventScroll: true });
   const route = parseRoute();
+  drawn = location.pathname + location.search;
+  syncCanonical(route);
   syncPickContext(route);
   syncNav();
   const guard = (task: Promise<void> | void): void => {
@@ -174,7 +181,7 @@ function renderRoute(): void {
         guard(renderProduct(main, lang, currency, route.category, route.productId));
         break;
       case "category":
-        setPageTitle(lang, categoryLabel(route.category, lang));
+        setPageTitle(lang, categoryTitle(lang, categoryLabel(route.category, lang)));
         guard(renderCategory(main, lang, currency, route.category, route.params));
         break;
     }
@@ -188,7 +195,24 @@ bindPickControls();
 document.addEventListener("click", (e) => {
   if ((e.target as HTMLElement).closest('[data-action="reload"]')) location.reload();
 });
-window.addEventListener("hashchange", () => {
+// Links to our own pages change the address without loading the site again.
+// Ctrl-click, middle-click, target and download keep the browser's behaviour.
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="/"]');
+  const href = link?.getAttribute("href") ?? "";
+  if (!link || href.startsWith("//") || href.startsWith("/admin") || link.target || link.hasAttribute("download")) return;
+  e.preventDefault();
+  navigate(href);
+});
+const followHistory = (): void => {
+  adoptLegacyHash();
+  if (location.pathname + location.search !== drawn) window.dispatchEvent(new Event(ROUTE_CHANGE));
+};
+window.addEventListener("popstate", followHistory);
+// An old "#/" link pasted into an open tab.
+window.addEventListener("hashchange", followHistory);
+window.addEventListener(ROUTE_CHANGE, () => {
   closeMenus();
   renderRoute();
   // A new page starts at the top (in-page anchors are handled by the views).
@@ -197,6 +221,7 @@ window.addEventListener("hashchange", () => {
 
 // FX is opt-in: only USD display needs the frankfurter rate, so ILS-default
 // visitors make zero third-party requests on load.
+adoptLegacyHash();
 loadFxRate();
 startActivity();
 renderApp();

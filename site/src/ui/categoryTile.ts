@@ -1,7 +1,7 @@
 import { formatPrice } from "../format";
 import { categoryLabel, t } from "../i18n";
 import { CATEGORY_ICONS, icon } from "../icons";
-import { categoryHash } from "../state";
+import { categoryPath } from "../state";
 import type { CategoryMeta, Currency, Lang } from "../types";
 import { safeImageUrl } from "../utils";
 import { html, type Html } from "./html";
@@ -15,7 +15,7 @@ export function categoryTile(cat: CategoryMeta, currency: Currency, lang: Lang, 
   const min = cat.min_price !== null && cat.min_price > 0 ? cat.min_price : null;
   const cover = safeImageUrl(cat.cover);
   const count = `${cat.count.toLocaleString(lang === "he" ? "he-IL" : "en-US")} ${t(lang, "homeTileProducts")}`;
-  return html`<a class="card ccard" href="${categoryHash(cat.id, { compare })}">
+  return html`<a class="card ccard" href="${categoryPath(cat.id, { compare })}">
     <span class="ccard__img">${cover
       ? html`<img src="${cover}" alt="" loading="lazy" decoding="async" width="256" height="256">`
       : icon(CATEGORY_ICONS[cat.id] ?? "grid", 44)}</span>

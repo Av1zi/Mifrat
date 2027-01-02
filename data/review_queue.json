@@ -3256,7 +3256,7 @@
         "vendor": "ivory",
         "vendor_sku": "CC-H52FW-01",
         "title": "מארז מחשב NZXT H5 Flow בצבע לבן",
-        "price": 355
+        "price": 460
       }
     ],
     "model_code": "flow-h5",
@@ -9390,44 +9390,6 @@
       "rule": "distinct_products",
       "reason": "one_shop_sells_both_part_numbers"
     }
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "storage",
-    "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:129492",
-        "vendor": "ivory",
-        "vendor_sku": "WDS200T4G0E",
-        "title": "כונן WD Green SN3000 NVMe SSD 2TB",
-        "price": 1045
-      }
-    ],
-    "model_code": "green-sn3000-wd",
-    "manufacturer_pn": [
-      "WDS200T4G0E"
-    ]
-  },
-  {
-    "kind": "variant_conflict",
-    "category": "storage",
-    "product_id": "model:storage:green-sn3000-wd-2000gb-pciegen4x4-m22280-2",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "ivory:181746",
-        "vendor": "ivory",
-        "vendor_sku": "WDS200T4G0EP",
-        "title": "מציאון - כונן WD Green SN3000 NVMe SSD 2TB - מוחדש",
-        "price": 834
-      }
-    ],
-    "model_code": "green-sn3000-wd",
-    "manufacturer_pn": [
-      "WDS200T4G0EP"
-    ]
   },
   {
     "kind": "identity_merge",

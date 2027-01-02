@@ -34,7 +34,7 @@ def main() -> int:
             for lang in ("he", "en"):
                 for theme in ("light", "dark"):
                     for width in (320, 360, 375, 390, 414, 639, 640, 768, 900, 1280):
-                        for route in ("#/", "#/c/cpu"):
+                        for route in ("", "c/cpu"):
                             total += 1
                             tag = f"{route}/{lang}/{theme}/{width}"
                             context = browser.new_context(viewport={"width": width, "height": 812})
@@ -100,7 +100,7 @@ def main() -> int:
                                         assert abs(glyph["height"] - expected_height) < 0.1, "distorted SVG height"
                                         assert glyph["left"] >= rect["left"] and glyph["right"] <= rect["right"], "glyph outside button"
 
-                                if args.out and width == 375 and route == "#/":
+                                if args.out and width == 375 and route == "":
                                     page.screenshot(path=str(args.out / f"after-{lang}-{theme}.png"))
                                 if width < 640:
                                     page.locator("#prefs-btn").click()
@@ -117,7 +117,7 @@ def main() -> int:
                                     assert menu_rect and menu_rect["x"] >= 0 and menu_rect["x"] + menu_rect["width"] <= width, "menu outside viewport"
                                     if width < 640:  # the open list covers the next row of the panel
                                         button.press("Escape")
-                                if args.out and width == 375 and route == "#/":
+                                if args.out and width == 375 and route == "":
                                     page.screenshot(path=str(args.out / f"after-{lang}-{theme}-open.png"))
                                 page.keyboard.press("Escape")
                                 if width < 640:
@@ -135,7 +135,7 @@ def main() -> int:
                                 assert page.locator(f'[data-dropdown="lang"] [data-value="{expected_lang}"]').get_attribute("aria-selected") == "true"
                                 expected_name = "Language: English" if expected_lang == "en" else "שפה: עברית"
                                 assert page.locator("#lang-btn").get_attribute("aria-label") == expected_name, "language button name"
-                                if route == "#/c/cpu":
+                                if route == "c/cpu":
                                     page.keyboard.press("Tab")
                                     assert page.evaluate(
                                         "document.activeElement === document.querySelector('a.skip-link[href=\"#main-content\"]')"

@@ -1,3 +1,4 @@
+import { ROUTE_CHANGE } from "../state";
 import { button } from "./button";
 import { html } from "./html";
 
@@ -25,7 +26,7 @@ export function confirmDialog(text: ConfirmText): Promise<boolean> {
   document.body.append(dialog);
   const opener = document.activeElement as HTMLElement | null;
   const leave = (): void => dialog.close();
-  window.addEventListener("hashchange", leave);
+  window.addEventListener(ROUTE_CHANGE, leave);
   return new Promise((resolve) => {
     dialog.addEventListener("click", (e) => {
       const target = e.target as HTMLElement;
@@ -34,7 +35,7 @@ export function confirmDialog(text: ConfirmText): Promise<boolean> {
       else if (target === dialog || target.closest('[data-role="confirm-no"]')) dialog.close();
     });
     dialog.addEventListener("close", () => {
-      window.removeEventListener("hashchange", leave);
+      window.removeEventListener(ROUTE_CHANGE, leave);
       dialog.remove();
       if (opener?.isConnected) opener.focus();
       resolve(dialog.returnValue === "yes");

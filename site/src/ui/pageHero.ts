@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { homeHash } from "../state";
+import { homePath } from "../state";
 import type { Lang } from "../types";
 import { html, type Html } from "./html";
 
@@ -31,7 +31,7 @@ interface HeroOptions {
  */
 export function pageHero(options: HeroOptions): Html {
   const { lang, crumbs = [], title, titleDir, sub, meta, tabs, aside } = options;
-  const trail: Crumb[] = [{ label: t(lang, "homeCrumb"), href: homeHash() }, ...crumbs];
+  const trail: Crumb[] = [{ label: t(lang, "homeCrumb"), href: homePath() }, ...crumbs];
   return html`<section class="bleed page-hero${tabs ? " page-hero--tabs" : ""}">
     <div class="bleed__inner page-hero__inner">
       <nav class="crumbs" aria-label="${t(lang, "breadcrumbs")}">
@@ -61,8 +61,8 @@ export function pageHero(options: HeroOptions): Html {
 }
 
 /**
- * In-page anchor tabs: hash routing owns location.hash, so clicks scroll
- * instead of navigating, and the active tab follows the scroll position.
+ * In-page anchor tabs: clicks scroll instead of adding
+ * a "#" to the address, and the active tab follows the scroll position.
  */
 export function bindPageTabs(root: ParentNode): void {
   const tabs = Array.from(root.querySelectorAll<HTMLAnchorElement>(".page-tab[data-tab-target]"));

@@ -1,17 +1,18 @@
 import { loadCategory } from "../../api";
 import { BUILD_SLOTS, isProductCompatibleWithBuild, slotForCategory } from "../../build";
-import { categoryLabel, categoryMetaDesc, HIDDEN_CATEGORY, t } from "../../i18n";
+import { categoryLabel, categoryMetaDesc, categoryTitle, HIDDEN_CATEGORY, t } from "../../i18n";
 import { pageHero } from "../../ui/pageHero";
 import { icon } from "../../icons";
 import {
-  categoriesHash,
-  categoryHash,
+  categoriesPath,
+  categoryPath,
   getListView,
   getPickBaseBuild,
   getStoredBuild,
-  navigate,
-  productHash,
+  productPath,
+  redirect,
   replaceRoute,
+  ROUTE_CHANGE,
   type CategoryParams,
 } from "../../state";
 import { loadSignals } from "../../signals";
@@ -52,7 +53,7 @@ export async function renderCategory(
 ): Promise<void> {
   // Old links to the hidden review bucket land on the category list.
   if (category === HIDDEN_CATEGORY) {
-    location.replace(categoriesHash());
+    redirect(categoriesPath());
     return;
   }
   mount(container, loadingState(lang));
@@ -71,12 +72,12 @@ export async function renderCategory(
   if (!params.pick && params.productId) {
     const product = all.find((p) => p.id === params.productId);
     if (product) {
-      navigate(productHash(category, product.id));
+      redirect(productPath(category, product.id));
       return;
     }
   }
 
-  setPageTitle(lang, categoryLabel(category, lang), categoryMetaDesc(lang, categoryLabel(category, lang), all.length));
+  setPageTitle(lang, categoryTitle(lang, categoryLabel(category, lang)), categoryMetaDesc(lang, categoryLabel(category, lang), all.length));
 
   const pickSlot = params.pick ? BUILD_SLOTS.find((s) => s.id === params.pick) ?? null : null;
   const storedBuild = pickSlot ? getPickBaseBuild() : getStoredBuild();
@@ -126,14 +127,14 @@ export async function renderCategory(
     ${pageHero({
       lang,
       crumbs: [
-        { label: t(lang, "allCategoriesTitle"), href: categoriesHash(params.compare) },
-        { label, href: pickSlot ? categoryHash(category) : undefined },
+        { label: t(lang, "allCategoriesTitle"), href: categoriesPath(params.compare) },
+        { label, href: pickSlot ? categoryPath(category) : undefined },
       ],
       title: pickSlot ? pickSlot.choose[lang] : label,
       sub: pickSlot ? t(lang, "pickHeroSub") : categoryMetaDesc(lang, label, all.length),
     })}
     ${pickBannerMarkup(ctx)}
-    ${params.compare ? compareBanner(lang, t(lang, "comparePickHint"), categoryHash(category)) : ""}
+    ${params.compare ? compareBanner(lang, t(lang, "comparePickHint"), categoryPath(category)) : ""}
     <div class="catalog">
       <div class="sheet-backdrop" data-role="backdrop" hidden></div>
       <aside class="sheet rail" id="filter-rail" aria-label="${t(lang, "filtersHeading")}">
@@ -186,7 +187,7 @@ export async function renderCategory(
       // the current build so turning compatibility off also works on reload.
       const filters = { ...ctx.params.filters };
       for (const key of ctx.compatAutoKeys) delete filters[key];
-      replaceRoute(categoryHash(category, { ...ctx.params, q: ctx.query, filters }));
+      replaceRoute(categoryPath(category, { ...ctx.params, q: ctx.query, filters }));
       refreshRailStates(ctx);
       actions.redrawList();
     },
@@ -263,7 +264,7 @@ export async function renderCategory(
 
   // Leaving the route releases the listeners and the scroll lock.
   window.addEventListener(
-    "hashchange",
+    ROUTE_CHANGE,
     () => {
       resize.disconnect();
       observer.disconnect();

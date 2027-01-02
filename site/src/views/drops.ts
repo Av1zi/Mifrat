@@ -4,7 +4,7 @@ import { categoryLabel, CATEGORY_ORDER, dropsCount, savingText, t } from "../i18
 import { icon } from "../icons";
 import { bestOffer, eilatPrice } from "../offers";
 import { MIN_DROP_PCT, SIGNAL_WINDOW_DAYS, loadSignals, type PriceSignal } from "../signals";
-import { categoriesHash, dropsHash, productHash } from "../state";
+import { categoriesPath, dropsPath, productPath } from "../state";
 import { partRef } from "../storage";
 import { setPageTitle } from "../titles";
 import type { CategoryMeta, Currency, Lang, Product } from "../types";
@@ -84,7 +84,7 @@ export async function findDrops(
  */
 export function dropCard(pick: DropPick, lang: Lang, currency: Currency, decorative = false): Html {
   const { product, signal, category } = pick;
-  const href = productHash(category, product.id);
+  const href = productPath(category, product.id);
   const name = displayName(product);
   const now = positivePrice(product.min_price) ?? signal.current;
   const offer = bestOffer(product);
@@ -137,7 +137,7 @@ export async function fillDropsStrip(
       <h2>${t(lang, "dropsTitle")}</h2>
       <p>${t(lang, "dropsHomeSub")}</p>
     </div>
-    <a class="sec-head__link" href="${dropsHash()}">${t(lang, "allDrops")}${icon("forward", 14)}</a>
+    <a class="sec-head__link" href="${dropsPath()}">${t(lang, "allDrops")}${icon("forward", 14)}</a>
   </header>`;
 
   if (picks.length < MARQUEE_MIN) {
@@ -176,7 +176,7 @@ export async function fillDropsStrip(
 
 type DropSort = "pct" | "amount" | "price";
 
-/** #/drops: every recorded drop, filterable by window and category. */
+/** /drops: every recorded drop, filterable by window and category. */
 export async function renderDrops(
   container: HTMLElement,
   lang: Lang,
@@ -283,7 +283,7 @@ export async function renderDrops(
                 icon: "trend-down",
                 title: t(lang, "dropsEmpty"),
                 body: t(lang, "dropsEmptyBody"),
-                actions: html`${days === 7 ? html`<button type="button" class="btn btn--primary" data-days="30">${t(lang, "dropsTry30")}</button>` : ""}<a class="btn btn--ghost" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>`,
+                actions: html`${days === 7 ? html`<button type="button" class="btn btn--primary" data-days="30">${t(lang, "dropsTry30")}</button>` : ""}<a class="btn btn--ghost" href="${categoriesPath()}">${t(lang, "homeBrowseCta")}</a>`,
               })
         }
       </div>`

@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { cookiesHash } from "../state";
+import { cookiesPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Lang } from "../types";
 import { legalContact, renderLegalPage } from "./legal";
@@ -15,7 +15,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
       <p>מפרט הוא פרויקט עצמאי להשוואת מחירי רכיבי מחשב בישראל. לפניות בנושא פרטיות אפשר לפנות למפעיל האתר בכתובת ${legalContact}. הגלישה והשוואת המחירים פתוחות ללא חשבון.</p>
 
       <h2>אחסון בדפדפן</h2>
-      <p>העדפות התצוגה, טיוטת הבנייה, רשימות החלקים השמורות והמוצרים ששמרתם או סימנתם להשוואה נשמרים באחסון המקומי של הדפדפן. הפרטים והוראות הניקוי מופיעים ב<a href="${cookiesHash()}">מדיניות העוגיות</a>.</p>
+      <p>העדפות התצוגה, טיוטת הבנייה, רשימות החלקים השמורות והמוצרים ששמרתם או סימנתם להשוואה נשמרים באחסון המקומי של הדפדפן. הפרטים והוראות הניקוי מופיעים ב<a href="${cookiesPath()}">מדיניות העוגיות</a>.</p>
 
       <h2>קישורים לשיתוף</h2>
       <p>קישור קצר נוצר רק כשמבקשים אותו בעמוד הבנייה: בלחיצה על יצירת קישור או בייצוא של המפרט. לשם כך הדפדפן שולח את מזהי המוצרים ואת שיבוצם במפרט. אנחנו שומרים ב-Cloudflare D1 את הרשימה, מזהה הקישור, מועד היצירה וערך גיבוב לזיהוי רשימות זהות. כל מי שיש לו את הקישור יכול לפתוח אותו. הרשומה נשמרת ללא מועד תפוגה ואין באתר אפשרות למחוק קישור קצר. איננו שומרים עם הרשימה מידע על מי שיצר אותה.</p>
@@ -35,7 +35,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
 
       <h2>אירוח וספקי שירות</h2>
       <ul>
-        <li><b>Cloudflare.</b> מספקת אירוח ואבטחה ומעבדת את כתובת ה-IP ונתוני הבקשה לצורך מסירת האתר, הגנה משימוש לרעה ואבחון תקלות. השרת משתמש בכתובת ה-IP כדי להגביל יצירת קישורים קצרים, את הסטטיסטיקה האנונימית, דיווחים מהאתר וניסיונות סיסמה שגויים בעמוד הניהול. לשם כך נשמר מונה תחת ערך גיבוב של הכתובת במטמון הזמני של Cloudflare, למשך יום לכל היותר. בקשות שמגיעות לשרת עשויות להירשם ביומני תפעול, לרבות כתובת העמוד ונתוני הבקשה.</li>
+        <li><b>Cloudflare.</b> מספקת אירוח ואבטחה ומעבדת את כתובת ה-IP ונתוני הבקשה לצורך מסירת האתר, הגנה משימוש לרעה ואבחון תקלות. כתובת העמוד היא חלק מהבקשה, ובעמודי החיפוש, ההשוואה והבנייה היא כוללת את החיפוש או את רשימת החלקים. השרת משתמש בכתובת ה-IP כדי להגביל יצירת קישורים קצרים, את הסטטיסטיקה האנונימית, דיווחים מהאתר וניסיונות סיסמה שגויים בעמוד הניהול. לשם כך נשמר מונה תחת ערך גיבוב של הכתובת במטמון הזמני של Cloudflare, למשך יום לכל היותר. בקשות שמגיעות לשרת עשויות להירשם ביומני תפעול, לרבות כתובת העמוד ונתוני הבקשה.</li>
         <li><b>שער חליפין.</b> בתצוגת דולר הדפדפן מבקש שער מ-<code>api.frankfurter.dev</code>. הספק מקבל את כתובת ה-IP ונתוני החיבור הדרושים למענה, והשער נשמר בדפדפן לשימוש חוזר.</li>
         <li><b>קישורים לאתרים אחרים.</b> כפתורי הקנייה מעבירים לאתרי הספקים. כשפותחים אתר חיצוני, הטיפול במידע שם כפוף למדיניות שלו.</li>
       </ul>
@@ -48,7 +48,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
       <p>Mifrat is an independent project for comparing PC part prices in Israel. For privacy matters, you can reach the site operator at ${legalContact}. Browsing and comparing prices are open without an account.</p>
 
       <h2>Browser storage</h2>
-      <p>Display preferences, build drafts, saved builds, saved parts and parts marked for comparison are held in your browser's local storage. The <a href="${cookiesHash()}">Cookie Policy</a> explains what is stored and how to clear it.</p>
+      <p>Display preferences, build drafts, saved builds, saved parts and parts marked for comparison are held in your browser's local storage. The <a href="${cookiesPath()}">Cookie Policy</a> explains what is stored and how to clear it.</p>
 
       <h2>Share links</h2>
       <p>A short link is made only when you ask for one on the builder page: when you press Create link or export the build. To do that, your browser sends the product IDs and their slots. We store the parts list, link ID, creation time and a hash used to recognize identical lists in Cloudflare D1. Anyone with the link can open it. The record has no expiry and the site has no option to delete a short link. We store nothing with the list about who made it.</p>
@@ -68,7 +68,7 @@ export function renderPrivacy(container: HTMLElement, lang: Lang): void {
 
       <h2>Hosting and service providers</h2>
       <ul>
-        <li><b>Cloudflare.</b> Cloudflare provides hosting and security and processes your IP address and request data to deliver the site, prevent abuse and diagnose issues. Our server uses your IP address to limit short-link creation, the anonymous statistics, reports from the site and wrong passwords on the admin page. For that it keeps a counter under a hashed form of the address in Cloudflare's temporary cache for up to a day. Requests that reach the server can appear in operational logs, including the page address and request data.</li>
+        <li><b>Cloudflare.</b> Cloudflare provides hosting and security and processes your IP address and request data to deliver the site, prevent abuse and diagnose issues. The page address is part of the request, and on the search, compare and builder pages it includes your search or parts list. Our server uses your IP address to limit short-link creation, the anonymous statistics, reports from the site and wrong passwords on the admin page. For that it keeps a counter under a hashed form of the address in Cloudflare's temporary cache for up to a day. Requests that reach the server can appear in operational logs, including the page address and request data.</li>
         <li><b>Exchange rate.</b> In USD mode, your browser requests an exchange rate from <code>api.frankfurter.dev</code>. The provider receives your IP address and the connection data needed to respond. The rate is kept in the browser for reuse.</li>
         <li><b>External links.</b> Buy buttons open vendor sites. When you open an external site, its own privacy policy applies there.</li>
       </ul>

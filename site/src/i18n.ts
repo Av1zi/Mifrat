@@ -367,7 +367,7 @@ const STRINGS = {
     shortLinkFailed: "לא הצלחנו ליצור קישור קצר כרגע, אז זה הקישור המלא. הוא עובד באותה צורה.",
     buyHeaderLabel: "קנייה",
     quickAddStatus: "נוסף לבנייה",
-    homePageTitle: "השוואת מחירי רכיבי מחשב",
+    homePageTitle: "השוואת מחירי רכיבי מחשב בישראל",
     pickMismatch: "לא ניתן להוסיף לחריץ זה",
     navMain: "ניווט ראשי",
     metaDescription: "השוואת מחירים לרכיבי מחשב מספקים בישראל ותכנון מפרט מחשב.",
@@ -1067,6 +1067,16 @@ export function compareCount(lang: Lang, n: number, max: number): string {
 
 export function signalDown(lang: Lang, pct: number): string {
   return lang === "he" ? `ירידה של ${pct}%` : `Down ${pct}%`;
+}
+
+/** Tab and search-result title of a category page. */
+export function categoryTitle(lang: Lang, label: string): string {
+  return lang === "he" ? `${label} - השוואת מחירים` : `${label} - Compare Prices`;
+}
+
+/** Tab and search-result title of a product page. */
+export function productTitle(lang: Lang, name: string): string {
+  return lang === "he" ? `${name} - השוואת מחירים` : `${name} - Compare Prices`;
 }
 
 /** Meta description for a category page. */

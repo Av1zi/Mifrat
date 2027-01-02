@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadQa } from "../src/api";
 import { openQaCases } from "../src/qaCases";
-import { categoryHash, productHash } from "../src/state";
+import { categoryPath, productPath } from "../src/state";
 import type { QaCase } from "../src/types";
 import { renderQa } from "../src/views/qa";
 
@@ -111,8 +111,8 @@ describe("admin quality review", () => {
     expect(container.innerHTML).toContain('href="#quality"');
     expect(container.innerHTML).toContain('href="#quality?kind=naming_conflict"');
     expect(container.innerHTML).toContain('href="#quality?kind=spec_conflict"');
-    expect(container.innerHTML).toContain(`href="/${productHash("aio", "named")}"`);
-    expect(container.innerHTML).toContain(`href="/${categoryHash("aio")}"`);
+    expect(container.innerHTML).toContain(`href="${productPath("aio", "named")}"`);
+    expect(container.innerHTML).toContain(`href="${categoryPath("aio")}"`);
     expect(container.innerHTML).not.toContain('href="#/');
     expect(container.innerHTML).toContain("Second name");
     expect(container.innerHTML).not.toContain("Mini ITX");
