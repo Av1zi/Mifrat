@@ -460,6 +460,28 @@ describe("POST /api/lists: rate limiting", () => {
     }
   });
 
+  it("stops a whole IPv6 /48 after four addresses' worth of links a day", async () => {
+    vi.useFakeTimers({ now: Date.parse("2027-01-04T00:00:00Z") });
+    try {
+      const { db, send } = setup();
+      // A new /64 for every link, so no single one reaches its own limit.
+      for (let i = 0; i < 2_010; i++) {
+        vi.advanceTimersByTime(1_000);
+        await send(
+          postBuild(newBuild(), { "cf-connecting-ip": `2001:db8:77:${i.toString(16)}::1` })
+        );
+      }
+      expect(db.rows).toHaveLength(2_000);
+      const refused = await send(
+        postBuild(newBuild(), { "cf-connecting-ip": "2001:db8:77:ffff::1" })
+      );
+      expect(refused.status).toBe(429);
+      await created(await send(postBuild(newBuild(), { "cf-connecting-ip": "2001:db8:78::1" })));
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it("shares the daily count between isolates through the edge cache", async () => {
     const store = new Map<string, Response>();
     vi.stubGlobal("caches", {

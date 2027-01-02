@@ -884,16 +884,16 @@ describe("admin password", () => {
     expect(refused.status).toBe(404);
   });
 
-  it("rate-limits a whole IPv6 /64, not just one address (2026-12-10 audit)", async () => {
+  it("rate-limits a whole IPv6 /48, not just one address", async () => {
     const t = withPassword();
     const wrong = async (ip: string) =>
       (await adminAuth(req("/api/admin/runs", basic("nope"), ip), t.env))?.status;
     for (let i = 1; i <= 10; i++) {
-      expect(await wrong(`2001:db8:abcd:12::${i}`)).toBe(401);
+      expect(await wrong(`2001:db8:abcd:${i}::1`)).toBe(401);
     }
-    // One more host inside the same /64 is locked out; a neighbouring /64 is not.
-    expect(await wrong("2001:db8:abcd:12::99")).toBe(429);
-    expect(await wrong("2001:db8:abcd:13::1")).toBe(401);
+    // Any other /64 of the same /48 is locked out; a neighbouring /48 is not.
+    expect(await wrong("2001:db8:abcd:99::1")).toBe(429);
+    expect(await wrong("2001:db8:abce:1::1")).toBe(401);
   });
 
   it("a flood of headerless requests cannot wipe the failure counters", async () => {

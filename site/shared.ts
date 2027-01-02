@@ -34,6 +34,18 @@ export function ipv6Groups(ip: string): string[] | null {
  * rotate through 2^64 source addresses inside a single /64.
  */
 export function rateLimitKey(ip: string): string {
+  return networkKey(ip, 64);
+}
+
+/**
+ * IPv4 in full; IPv6 on its /48, the largest block providers commonly hand one
+ * customer: 65,536 /64s, each with its own rateLimitKey.
+ */
+export function siteKey(ip: string): string {
+  return networkKey(ip, 48);
+}
+
+function networkKey(ip: string, prefix: 48 | 64): string {
   if (!ip.includes(":")) return ip;
   const groups = ipv6Groups(ip);
   if (!groups) return ip.toLowerCase();
@@ -43,7 +55,7 @@ export function rateLimitKey(ip: string): string {
     const lo = parseInt(groups[7], 16);
     return [hi >> 8, hi & 255, lo >> 8, lo & 255].join(".");
   }
-  return `${groups.slice(0, 4).join(":")}::/64`;
+  return `${groups.slice(0, prefix / 16).join(":")}::/${prefix}`;
 }
 
 /** The body as text, or null once it exceeds `maxBytes` (never buffered whole). */

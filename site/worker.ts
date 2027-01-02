@@ -30,7 +30,7 @@ import { findRow } from "./scripts/preview-layout.mjs";
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
-import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped } from "./shared";
+import { edgeTally, isWorkersDev, rateLimitKey, readBodyCapped, siteKey } from "./shared";
 import { buildFacts, findParts, listPage, pictureVersion, previewImage } from "./preview-worker";
 import { parseReport, saveReport } from "./report-worker";
 import { countVisit, parseVisit, popularParts, type StatsDb } from "./stats-worker";
@@ -115,6 +115,9 @@ const MAX_POSTS_PER_IP_PER_MIN = 20;
 // Per address and UTC day, so one address cannot spend the site-wide caps above
 // or D1's daily writes. Generous, because phones often share an address.
 const MAX_PER_IP_PER_DAY = { lists: 500, visit: 500, activity: 600, report: 30 };
+// An IPv6 /48 holds 65,536 address keys, so it has a limit of its own. Wider,
+// because phones of one mobile provider can share a /48.
+const SITE_LIMIT_FACTOR = 4;
 const ipHits = new Map<string, number[]>();
 
 // Insert-only rowid table: MAX(rowid) is the row count, and the row
@@ -182,9 +185,16 @@ async function isOverRateLimit(key: string, env: Env): Promise<boolean> {
 }
 
 async function isOverDailyLimit(kind: keyof typeof MAX_PER_IP_PER_DAY, request: Request): Promise<boolean> {
-  const tally = await edgeTally(`${kind}:${rateLimitKey(clientIp(request))}`, DAY_MS, Date.now());
-  if (tally.count() >= MAX_PER_IP_PER_DAY[kind]) return true;
-  await tally.add();
+  const ip = clientIp(request);
+  const now = Date.now();
+  const limit = MAX_PER_IP_PER_DAY[kind];
+  const [address, site] = [rateLimitKey(ip), siteKey(ip)];
+  const [own, shared] = await Promise.all([
+    edgeTally(`${kind}:${address}`, DAY_MS, now),
+    site === address ? null : edgeTally(`${kind}:${site}`, DAY_MS, now),
+  ]);
+  if (own.count() >= limit || (shared && shared.count() >= limit * SITE_LIMIT_FACTOR)) return true;
+  await Promise.all([own.add(), shared?.add()]);
   return false;
 }
 
