@@ -324,6 +324,9 @@ def parse_gpu(text_input: str) -> list[tuple]:
         else:
             kind, generation = "HBM", (gmem.group(3) or "2")
         pairs.append(("memory_type", f"{kind}{generation}", 0.9))
+    elif code := re.search(r"(?<![A-Za-z])\d+G(D[35])H?\b", text_value):
+        # MSI/ASUS model codes: "2GD3H" is 2GB DDR3, "2GD5" GDDR5.
+        pairs.append(("memory_type", {"D3": "DDR3", "D5": "GDDR5"}[code[1]], 0.8))
 
     clocks = [int(re.sub(r"\D", "", c)) for c in text.CORE_CLOCK_RE.findall(text_value)]
     clocks = [c for c in clocks if 500 <= c <= 3500]
@@ -407,14 +410,16 @@ def parse_psu(text_input: str) -> list[tuple]:
             if 100 <= value <= 3000 and value not in (100, 120):
                 pairs.append(("wattage_w", value, 0.8))
 
-    cert = text.EFF_RE.search(text_value)
+    # "Cybenetics Gold" is another lab's scale, never an 80 PLUS grade.
+    rated = re.sub(r"\b(?:cybenetics(?:\s+(?:eta|lambda))?|eta|lambda)[\s-]+[a-z]+\+*", " ", text_value, flags=re.I)
+    cert = text.EFF_RE.search(rated)
     if cert:
         pairs.append(("efficiency", f"80+ {cert.group(1).title()}", 0.9))
     else:
         shorthand = re.search(r"\b80\s?\+?\s?(GOLD|SILVER|BRONZE|PLATINUM|TITANIUM)\b",
-                              text_value, re.I)
+                              rated, re.I)
         metal = shorthand or re.search(
-            r"\b(GOLD|SILVER|BRONZE|PLATINUM|TITANIUM)\b", text_value, re.I)
+            r"\b(GOLD|SILVER|BRONZE|PLATINUM|TITANIUM)\b", rated, re.I)
         if metal:
             pairs.append(("efficiency", f"80+ {metal.group(1).title()}", 0.7))
 

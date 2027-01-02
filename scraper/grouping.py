@@ -21,6 +21,7 @@ from scraper import identity
 from scraper.image_score import pick_image
 from scraper.image_urls import candidate_urls
 from scraper.matching import (
+    offer_condition,
     _MODEL_CODE_BRANDS,
     ACCESSORY_CATEGORIES,
     DEAL_PHRASE_RE,
@@ -447,12 +448,17 @@ class _Grouping:
             # Two different manufacturer part numbers inside one axis subgroup
             # are two variants of the model: they stay apart, publicly.
             if len(made) > 1:
+                # A refurbished copy beside the new part is meant to stay apart.
+                used = [{bool(offer_condition(e.get("title_raw"))) for e in accepted} for _, accepted in made]
+                refurb = (_auto_resolution("distinct_products", "refurbished_copy_kept_apart")
+                          if sorted(map(sorted, used)) == [[False], [True]] else {})
                 for pid, accepted in made:
                     self.identity_cases.append(_identity_qr_case(
                         category, accepted, kind="variant_conflict", pid=pid,
                         extra={
                             "model_code": code,
                             "manufacturer_pn": sorted(self.identity_info[pid]["manufacturer_pns"]),
+                            **refurb,
                         },
                     ))
 
@@ -697,8 +703,16 @@ class _Grouping:
         # Same code, evidence that can't be reconciled: both products stay,
         # and the pair is worth a human look.
         extra: dict[str, object] = {"model_code": min(codes)}
-        if all(identity.variant_conflict(category, a, b)
-               for target in targets for b in members.of(target) for a in group):
+        def apart(a, b):
+            if identity.variant_conflict(category, a, b):
+                return True
+            # A Wi-Fi board and its plain twin print their own part numbers.
+            numbers = self.maker_part_numbers(category, [a, b])
+            wifi = [bool(identity.variant_values(category, e).get("wireless")) for e in (a, b)]
+            return (category == "motherboard" and None not in numbers and numbers[0] != numbers[1]
+                    and wifi[0] != wifi[1])
+
+        if all(apart(a, b) for target in targets for b in members.of(target) for a in group):
             # A 500GB and a 1TB drive of one series share the series code and
             # nothing else to reconcile.
             extra.update(_auto_resolution("distinct_products", "every_listing_states_another_variant"))
@@ -824,6 +838,10 @@ class _Grouping:
         left_pn, right_pn = self.maker_part_numbers("cpu", (left, right))
         both_known = left_pn is not None and right_pn is not None
         shared_pn = both_known and left_pn == right_pn
+        codes = sorted(identity.part_number_key(e.get("mpn")) for e in (left, right))
+        if codes[0][:-1] == codes[1][:-1] and [c[-1:] for c in codes] == ["B", "T"]:
+            # The importer's codes spell it (owner, 2026-12-31): two packages.
+            return
         same_price = (left.get("price_ils") is not None
                       and left.get("price_ils") == right.get("price_ils"))
         tags = _tags_without_packaging(left)
@@ -866,7 +884,16 @@ class _Grouping:
         # "not stated". The guess matters only when another listing of the
         # processor does state Box or Tray and this one could belong there.
         stated_codes = {identity.model_code("cpu", e) for e in cpus if identity.stated_packaging(e)}
+        stated = {(identity.part_number_key(e.get("mpn")), identity.stated_packaging(e)) for e in cpus}
+
+        def confirmed_box(listing):
+            """Another shop sells this very importer code as Box."""
+            code = identity.part_number_key(listing.get("mpn"))
+            return (listing["packaging_basis"] == "default" and code.endswith("B")
+                    and (code, "box") in stated and (code, "tray") not in stated)
+
         for pid, weak in sorted(weak_by_pid.items()):
+            weak = [e for e in weak if not confirmed_box(e)]
             if all(e["packaging_basis"] == "default" and not e.get("packaging_retailer_code")
                    and identity.model_code("cpu", e) not in stated_codes for e in weak):
                 continue
