@@ -155,6 +155,7 @@ describe("counting in the browser", () => {
     expect(isTestBrowser(chrome.replace("Chrome/", "Claude/1.2 Chrome/"))).toBe(true);
     expect(isTestBrowser(`${chrome} Electron/39.1.0`)).toBe(true);
     expect(isTestBrowser(chrome.replace("Chrome/", "HeadlessChrome/"))).toBe(true);
+    expect(isTestBrowser(`${chrome} (compatible; Googlebot/2.1)`)).toBe(true);
   });
 
   function browser(stored: string | null, status = 204) {

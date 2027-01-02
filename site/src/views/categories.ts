@@ -1,6 +1,6 @@
 import { loadMeta } from "../api";
 import { CATEGORY_ORDER, homeCatsSub, t } from "../i18n";
-import { categoriesHash } from "../state";
+import { categoriesPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, Lang } from "../types";
 import { categoryTile } from "../ui/categoryTile";
@@ -43,7 +43,7 @@ export async function renderCategories(
       title: t(lang, "allCategoriesTitle"),
       sub: homeCatsSub(lang, cats.length, cats.reduce((n, c) => n + c.count, 0).toLocaleString(lang === "he" ? "he-IL" : "en-US"), Object.keys(meta.vendor_updated_at ?? {}).length || undefined),
     })}
-    ${compare ? compareBanner(lang, t(lang, "comparePickCategory"), categoriesHash()) : ""}
+    ${compare ? compareBanner(lang, t(lang, "comparePickCategory"), categoriesPath()) : ""}
     <div class="cat-grid">${cats.map((c) => categoryTile(c, currency, lang, compare))}</div>`
   );
 }

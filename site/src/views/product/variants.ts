@@ -1,6 +1,6 @@
 import { attributeLabel, t } from "../../i18n";
 import { formatSpecValue, specValue, VARIANT_IDENTITY_KEYS, VARIANT_KEY_PRIORITY } from "../../specs";
-import { productHash } from "../../state";
+import { productPath } from "../../state";
 import type { Lang, Product } from "../../types";
 import { html, type Html } from "../../ui/html";
 import { NOISE_KEYS, rawText } from "./text";
@@ -96,7 +96,7 @@ export function variantsMarkup(product: Product, products: Product[], lang: Lang
           ${g.values.map((v) =>
             v.active
               ? html`<span class="pill is-active" aria-current="true">${v.value}</span>`
-              : html`<a class="pill" href="${productHash(product.category, v.productId)}">${v.value}</a>`
+              : html`<a class="pill" href="${productPath(product.category, v.productId)}">${v.value}</a>`
           )}
         </div>
       </div>`

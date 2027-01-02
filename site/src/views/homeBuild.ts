@@ -5,7 +5,7 @@ import { formatPrice } from "../format";
 import { t } from "../i18n";
 import { icon } from "../icons";
 import { bestRegionOffer, regionInStock, regionPrice } from "../offers";
-import { buildHash, buildItemCount, categoryHash, getRegion, getStoredBuild, productHash, type BuildMap } from "../state";
+import { buildPath, buildItemCount, categoryPath, getRegion, getStoredBuild, productPath, type BuildMap } from "../state";
 import type { Currency, Lang, Product } from "../types";
 import { html, mount, type Html } from "../ui/html";
 import { bindThumbs, initialsOf, thumb } from "../ui/thumb";
@@ -94,9 +94,9 @@ function rowMarkup(row: Row, lang: Lang, currency: Currency): Html {
   const region = getRegion();
   const price = regionPrice(product, region);
   const offer = bestRegionOffer(product, region);
-  const href = productHash(product.category, product.id);
+  const href = productPath(product.category, product.id);
   return html`<li class="hb__row">
-    <a class="hb__slot" href="${categoryHash(product.category)}">${slot ? slot.label[lang] : product.category}</a>
+    <a class="hb__slot" href="${categoryPath(product.category)}">${slot ? slot.label[lang] : product.category}</a>
     <a class="hb__part" href="${href}">${thumb(product.thumb ?? product.image, initialsOf(product.brand, product.name), "sm")}<span class="hb__name" dir="auto">${displayName(product)}</span></a>
     <span class="hb__price"><b>${price !== null ? formatPrice(price, currency, lang) : ""}</b>${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}</span>
   </li>`;
@@ -145,7 +145,7 @@ export async function fillHomeBuild(host: HTMLElement, lang: Lang, currency: Cur
     <ul class="hb__rows">${rows.slice(0, MAX_ROWS).map((row) => rowMarkup(row, lang, currency))}</ul>
     ${extra > 0 ? html`<p class="hb__more">${t(lang, "andMoreParts").replace("{n}", String(extra))}</p>` : ""}
     <footer class="hb__foot">
-      <a class="btn btn--primary" href="${own ? "#/build" : buildHash(map)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>
+      <a class="btn btn--primary" href="${own ? "/build" : buildPath(map)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>
       <span class="hb__total"><span>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}${vendors > 1 ? html` · ${t(lang, "fromStores").replace("{n}", String(vendors))}` : ""}</span><b>${incomplete && total === 0 ? "—" : formatPrice(total, currency, lang)}</b></span>
     </footer>`
   );

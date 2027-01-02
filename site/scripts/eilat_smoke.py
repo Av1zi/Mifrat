@@ -13,8 +13,8 @@ def main() -> int:
     rows = json.loads((DIST / "data/site/cpu.json").read_text(encoding="utf-8"))
     part = next(p for p in rows if p.get("min_price") and p.get("eilat_min_price")
                 and len(p.get("offers") or []) > 1)
-    part_route = f"#/p/cpu/{quote(part['id'], safe='')}"
-    category_route = f"#/c/cpu?q={quote(part['name'], safe='')}"
+    part_route = f"p/cpu/{part['id'].replace(':', '~')}"
+    category_route = f"c/cpu?q={quote(part['name'], safe='')}"
     server, port = serve()
     total = 0
     try:
@@ -80,8 +80,8 @@ def main() -> int:
                             assert row.locator(".price-alt--eilat").count() == 0
                         else:
                             assert table.locator(".col-eilat-price").count() == 0
-                        page.goto(f"http://127.0.0.1:{port}/#/c/cpu")
-                        page.wait_for_url("**/#/c/cpu")
+                        page.goto(f"http://127.0.0.1:{port}/c/cpu")
+                        page.locator('[data-view="table"]').click()
                         assert table.evaluate("""(table) => {
                             const wrap = table.closest('.table-wrap').getBoundingClientRect();
                             return [...table.querySelectorAll('thead .col-price')].every((cell) => {

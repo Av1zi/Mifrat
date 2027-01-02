@@ -13,8 +13,8 @@ Proposed rollout. Verify each item before launch. This checklist does not assert
 - [ ] Record the rollback before enforcing. Remove only the requirement and keep the workflow and push triggers intact.
 
 ## Origin, indexing and metadata
-- [x] Canonical and social metadata use `https://mifrat.me`. Hash routes such as `#/p/...` are not sent to servers and generally are not indexed as separate pages.
-- [x] The public domain is `mifrat.me`. If it changes, update canonical, `og:url`, `og:image`, `twitter:image`, the `robots.txt` sitemap URL and the sitemap generator default or `SITE_ORIGIN` together.
+- [x] Canonical and social metadata use `https://mifrat.me`. Every page has its own address and HTML file (`site/README.md`), so search engines can index it.
+- [x] The public domain is `mifrat.me`. If it changes, update `SITE_ORIGIN` in `site/src/staticPages.ts`, canonical, `og:url`, `og:image`, `twitter:image`, the `robots.txt` sitemap URL and `DEFAULT_ORIGIN` in the Worker together.
 - [x] Check that generated sitemap, robots and page metadata agree on one origin.
 
 ## Product facts and policy pages

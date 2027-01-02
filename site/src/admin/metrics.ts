@@ -3,7 +3,7 @@
 import { weekStart, type ActivityStats, type HotItems } from "../activity";
 import { BUILD_SLOTS } from "../build";
 import { mergeAliases, type VisitorStats } from "../popular";
-import { productHash } from "../state";
+import { productPath } from "../state";
 import type { IndexRow } from "../types";
 import { html, type Html } from "../ui/html";
 import { ilDateKey, ilDay, ilTime, ils, n, pct } from "./format";
@@ -184,7 +184,7 @@ function hotParts(items: HotItems, d: MetricsData): Html {
   return html`<div class="table-wrap"><table class="table">
     <thead><tr><th>Part</th><th class="num">Views</th><th>Category</th><th class="num">From</th></tr></thead>
     <tbody>${rows.map(({ row: [id, category, price, , name], views }) => html`<tr>
-      <td class="title"><a href="${`/${productHash(category, id)}`}" target="_blank" rel="noopener">${name ?? id}</a></td>
+      <td class="title"><a href="${`/${productPath(category, id)}`}" target="_blank" rel="noopener">${name ?? id}</a></td>
       <td class="num">${n(views)}</td><td>${category.replace(/_/g, " ")}</td><td class="num">${ils(price)}</td>
     </tr>`)}</tbody>
   </table></div>`;

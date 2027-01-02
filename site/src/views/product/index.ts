@@ -2,9 +2,9 @@ import { loadCategory, loadIndex, loadMeta, resolveProductAlias } from "../../ap
 import { notePartView } from "../../activity";
 import { regionPrice } from "../../offers";
 import { slotForCategory } from "../../build";
-import { categoryLabel, productMetaDesc, t } from "../../i18n";
+import { categoryLabel, productMetaDesc, productTitle, t } from "../../i18n";
 import { icon } from "../../icons";
-import { addToBuild, buildHash, categoriesHash, categoryHash, getRegion, getPickBaseBuild, getStoredBuild, navigate, productHash, setStoredBuild } from "../../state";
+import { addToBuild, buildPath, categoriesPath, categoryPath, getRegion, getPickBaseBuild, getStoredBuild, navigate, pickParam, productPath, redirect, ROUTE_CHANGE, setStoredBuild } from "../../state";
 import type { Currency, Lang } from "../../types";
 import { formatPrice } from "../../format";
 import { loadSignals } from "../../signals";
@@ -50,8 +50,8 @@ export async function renderProduct(
         : (await loadIndex().catch(() => [])).find(([id]) => id === successor)?.[1];
       if (!container.isConnected) return;
       if (destination) {
-        const pick = new URLSearchParams(location.hash.split("?")[1]).get("pick");
-        navigate(productHash(destination, successor) + (pick ? "?pick=" + encodeURIComponent(pick) : ""));
+        const pick = pickParam();
+        redirect(productPath(destination, successor) + (pick ? "?pick=" + encodeURIComponent(pick) : ""));
         return;
       }
     }
@@ -61,13 +61,13 @@ export async function renderProduct(
     }
     mount(
       container,
-      html`${pageHero({ lang, crumbs: [{ label: t(lang, "allCategoriesTitle"), href: categoriesHash() }, { label: categoryLabel(category, lang), href: categoryHash(category) }], title: t(lang, "productNotFound") })}
+      html`${pageHero({ lang, crumbs: [{ label: t(lang, "allCategoriesTitle"), href: categoriesPath() }, { label: categoryLabel(category, lang), href: categoryPath(category) }], title: t(lang, "productNotFound") })}
         ${emptyBox({
           icon: "search",
           title: t(lang, "productGoneTitle"),
           body: t(lang, "productGoneBody"),
-          actions: html`<a class="btn btn--primary" href="${categoryHash(category)}">${t(lang, "backToCategory").replace("{c}", categoryLabel(category, lang))}</a>
-            <a class="btn btn--ghost" href="#/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a>`,
+          actions: html`<a class="btn btn--primary" href="${categoryPath(category)}">${t(lang, "backToCategory").replace("{c}", categoryLabel(category, lang))}</a>
+            <a class="btn btn--ghost" href="/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a>`,
         })}`
     );
     return;
@@ -85,7 +85,7 @@ export async function renderProduct(
   const bestPrice = regionPrice(product, region);
   setPageTitle(
     lang,
-    name,
+    productTitle(lang, name),
     productMetaDesc(lang, name, product.vendor_count, bestPrice !== null ? formatPrice(bestPrice, currency, lang) : null)
   );
   const echoOf = makeEchoOf(name);
@@ -118,8 +118,8 @@ export async function renderProduct(
     ${pageHero({
       lang,
       crumbs: [
-        { label: t(lang, "allCategoriesTitle"), href: categoriesHash() },
-        { label: categoryLabel(category, lang), href: categoryHash(category) },
+        { label: t(lang, "allCategoriesTitle"), href: categoriesPath() },
+        { label: categoryLabel(category, lang), href: categoryPath(category) },
       ],
       title: name,
       titleDir: "auto",
@@ -155,11 +155,11 @@ export async function renderProduct(
   const add = container.querySelector<HTMLButtonElement>("#pdp-add");
   if (add && slot) {
     add.addEventListener("click", () => {
-      const picking = new URLSearchParams(location.hash.split("?")[1]).get("pick") === slot.id;
+      const picking = pickParam() === slot.id;
       const build = picking ? getPickBaseBuild() : getStoredBuild();
       addToBuild(build, slot.id, product.id);
       setStoredBuild(build);
-      navigate(buildHash(build));
+      navigate(buildPath(build));
     });
   }
 
@@ -224,7 +224,7 @@ function bindBuyBar(container: HTMLElement): void {
   observer.observe(anchor);
   if (offers) observer.observe(offers);
   window.addEventListener(
-    "hashchange",
+    ROUTE_CHANGE,
     () => {
       observer.disconnect();
       resize.disconnect();

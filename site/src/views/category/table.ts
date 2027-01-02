@@ -2,7 +2,7 @@ import { isProductCompatibleWithBuild, slotForCategory } from "../../build";
 import { attributeLabel, showingText, t, vendorLabel, vendorsCount } from "../../i18n";
 import { icon } from "../../icons";
 import { bestRegionOffer, eilatMissingPriceLabel, eilatPrice, eilatStock, isEilatOnly, regionMinPrice, regionOffers, sortOffers } from "../../offers";
-import { addToBuild, buildHash, categoriesHash, getRegion, getStoredBuild, productHash, setStoredBuild, type ListView } from "../../state";
+import { addToBuild, buildPath, categoriesPath, getRegion, getStoredBuild, productPath, setStoredBuild, type ListView } from "../../state";
 import { clearAllFilters } from "./filters";
 import type { Product, Region, SortKey } from "../../types";
 import { displayName, safeUrl } from "../../utils";
@@ -111,7 +111,7 @@ function priceBlock(ctx: CategoryCtx, p: Product, region: Region, view: ListView
 
 function cardRow(ctx: CategoryCtx, p: Product): Html {
   const { lang } = ctx;
-  const href = productHash(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
+  const href = productPath(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
   const name = displayName(p);
   const chips = ctx.columns.map((f) => chipText(p, f, lang)).filter(Boolean);
   return html`<article class="row${p.in_stock ? "" : " is-out"}" data-id="${p.id}">
@@ -138,7 +138,7 @@ function sortHeader(ctx: CategoryCtx, label: string, asc: SortKey, desc: SortKey
 
 function tableRow(ctx: CategoryCtx, p: Product, region: Region): Html {
   const { lang, currency } = ctx;
-  const href = productHash(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
+  const href = productPath(ctx.category, p.id) + (ctx.pickSlot ? "?pick=" + ctx.pickSlot.id : "");
   const eilatOffer = region === "main" ? bestRegionOffer(p, "eilat") : null;
   return html`<tr class="list-row${p.in_stock ? "" : " is-out"}" data-id="${p.id}">
     ${ctx.pickSlot ? "" : html`<td class="col-cmp">${compareCell(ctx, p)}</td>`}
@@ -197,14 +197,14 @@ export function renderList(ctx: CategoryCtx, listEl: HTMLElement, filtered: Prod
             title: t(lang, "noneFitBuild"),
             body: t(lang, "noneFitBuildBody"),
             actions: html`${clear(t(lang, "showAllParts"))}
-              <a class="btn btn--ghost" href="${buildHash(ctx.storedBuild)}">${t(lang, "builderNav")}</a>`,
+              <a class="btn btn--ghost" href="${buildPath(ctx.storedBuild)}">${t(lang, "builderNav")}</a>`,
           })
         : emptyBox({
             icon: "search",
             title: ctx.query.trim() ? html`${t(lang, "noMatchFor")} „<bdi>${ctx.query.trim()}</bdi>”` : t(lang, "noMatchFilters"),
             body: t(lang, "noMatchBody"),
             actions: html`${clear(t(lang, "clearSearchFilters"))}
-              <a class="btn btn--ghost" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>`,
+              <a class="btn btn--ghost" href="${categoriesPath()}">${t(lang, "homeBrowseCta")}</a>`,
           })
     );
     return;

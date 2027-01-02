@@ -292,3 +292,17 @@
   flex-wrap: wrap;
   gap: var(--sp-2);
 }
+
+/* The content search engines read in the HTML file (staticPages.ts). The app
+   replaces it within a moment; it shows only when the app is slow or blocked,
+   so nobody sees it flash past. */
+.static-page {
+  visibility: hidden;
+  animation: static-page-in 0s 2.5s forwards;
+}
+
+@keyframes static-page-in {
+  to {
+    visibility: visible;
+  }
+}

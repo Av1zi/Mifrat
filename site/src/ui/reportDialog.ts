@@ -4,7 +4,7 @@ import { API_TIMEOUT_MS } from "../lists";
 import { icon } from "../icons";
 import { OTHER_FIELDS, REPORT_LIMITS, type OtherField, type ReportInput } from "../report";
 import { displaySpecFields, formatSpecValue, specApplies, specUnit, specValue } from "../specs";
-import { getRegion, privacyHash } from "../state";
+import { getRegion, privacyPath, ROUTE_CHANGE } from "../state";
 import type { Lang, Product } from "../types";
 import { displayName } from "../utils";
 import { button } from "./button";
@@ -29,7 +29,7 @@ function noteField(lang: Lang, label: string, hint: string, required: boolean): 
   return html`<label class="report__field"><span>${label}</span>
     <textarea class="input report__note" name="note" rows="4" maxlength="${REPORT_LIMITS.note}" placeholder="${hint}"${required ? html` required` : ""}></textarea>
   </label>
-  <p class="report__hint">${t(lang, "reportPrivate")} <a href="${privacyHash()}">${t(lang, "privacyTitle")}</a></p>`;
+  <p class="report__hint">${t(lang, "reportPrivate")} <a href="${privacyPath()}">${t(lang, "privacyTitle")}</a></p>`;
 }
 
 /**
@@ -51,13 +51,13 @@ function openReport(lang: Lang, title: string, body: Html, read: (form: FormData
   const error = dialog.querySelector<HTMLElement>('[data-role="report-error"]')!;
   const send = dialog.querySelector<HTMLButtonElement>('[type="submit"]')!;
   const leave = (): void => dialog.close();
-  window.addEventListener("hashchange", leave);
+  window.addEventListener(ROUTE_CHANGE, leave);
   dialog.addEventListener("click", (e) => {
     // A click outside does not close it: that would throw away typed text.
     if ((e.target as HTMLElement).closest('[data-role="report-close"]')) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    window.removeEventListener("hashchange", leave);
+    window.removeEventListener(ROUTE_CHANGE, leave);
     dialog.remove();
     if (opener?.isConnected) opener.focus();
   });
@@ -168,7 +168,7 @@ export function reportSpec(product: Product, lang: Lang, field = ""): void {
 
 /** Something on the site does not work. The form names the details sent with it. */
 export function reportBug(lang: Lang): void {
-  const page = `${location.pathname}${location.hash}`.slice(0, REPORT_LIMITS.page);
+  const page = `${location.pathname}${location.search}`.slice(0, REPORT_LIMITS.page);
   const device = [
     `${window.innerWidth}x${window.innerHeight}`,
     lang,

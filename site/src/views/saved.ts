@@ -12,7 +12,7 @@ import {
   renameSavedBuild,
   type SavedBuild,
 } from "../savedBuilds";
-import { addToBuild, buildHash, categoriesHash, compareHash, getRegion, getStoredBuild, navigate, parseRoute, productHash, setStoredBuild } from "../state";
+import { addToBuild, buildPath, categoriesPath, comparePath, getRegion, getStoredBuild, navigate, parseRoute, productPath, setStoredBuild } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, Lang, Product } from "../types";
 import { html, mount, type Html } from "../ui/html";
@@ -55,7 +55,7 @@ async function resolve(ids: string[]): Promise<Map<string, Product>> {
 }
 
 function productCard(ref: SavedPart, product: Product | undefined, lang: Lang, currency: Currency): Html {
-  const href = productHash(ref.category, ref.id);
+  const href = productPath(ref.category, ref.id);
   const region = getRegion();
   const price = product ? regionPrice(product, region) : null;
   const offer = product ? bestRegionOffer(product, region) : null;
@@ -136,7 +136,7 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
       </div>
       <button type="button" class="x-btn" data-remove-build="${saved.id}" aria-label="${t(lang, "deleteBuild")}: ${title}" title="${t(lang, "deleteBuild")}">${icon("trash", 17)}</button>
     </header>
-    <div class="bcard__thumbs">${rows.map((r) => html`<a class="bcard__thumb" href="${productHash(r.product.category, r.product.id)}" title="${displayName(r.product)}">${thumb(r.product.thumb ?? r.product.image, initialsOf(r.product.brand, r.product.name), "sm")}</a>`)}</div>
+    <div class="bcard__thumbs">${rows.map((r) => html`<a class="bcard__thumb" href="${productPath(r.product.category, r.product.id)}" title="${displayName(r.product)}">${thumb(r.product.thumb ?? r.product.image, initialsOf(r.product.brand, r.product.name), "sm")}</a>`)}</div>
     <ul class="bcard__parts">${key.map((r) => {
       const price = regionPrice(r.product, region);
       return html`<li><span class="bcard__k">${label(r.slot)}</span><span class="bcard__v" dir="auto">${displayName(r.product)}</span><span class="bcard__pr">${price !== null ? formatPrice(price, currency, lang) : ""}${bestRegionOffer(r.product, region)?.bundle_only ? " " + t(lang, "bundleOnlyCta") : ""}</span></li>`;
@@ -146,7 +146,7 @@ function buildCard(b: ResolvedBuild, lang: Lang, currency: Currency): Html {
       <span class="bcard__total"><span>${t(lang, incomplete ? (region === "eilat" ? "eilatSubtotal" : "subtotal") : "totalShort")}</span><b>${incomplete && total === 0 ? "—" : formatPrice(total, currency, lang)}</b></span>
       <span class="bcard__actions">
         <button type="button" class="btn btn--ghost btn--sm" data-duplicate="${saved.id}" data-name="${title}">${icon("copy", 15)}<span>${t(lang, "duplicateBuild")}</span></button>
-        <a class="btn btn--primary btn--sm" href="${buildHash(saved.build)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>
+        <a class="btn btn--primary btn--sm" href="${buildPath(saved.build)}">${t(lang, "openBuild")}${icon("forward", 15)}</a>
       </span>
     </footer>
   </article>`;
@@ -188,7 +188,7 @@ export async function renderSaved(container: HTMLElement, lang: Lang, currency: 
             ${tabBtn("builds", t(lang, "savedBuilds"), builds.length)}
           </div>
           ${group.length >= 2
-            ? html`<a class="btn btn--ghost btn--sm" href="${compareHash(group.slice(0, 4))}">${icon("compare", 15)}<span>${t(lang, "compareSaved")}</span></a>`
+            ? html`<a class="btn btn--ghost btn--sm" href="${comparePath(group.slice(0, 4))}">${icon("compare", 15)}<span>${t(lang, "compareSaved")}</span></a>`
             : ""}
         </div>
         ${saved.length + builds.length === 0
@@ -200,8 +200,8 @@ export async function renderSaved(container: HTMLElement, lang: Lang, currency: 
                 { title: t(lang, "savedStepPart"), body: t(lang, "savedStepPartBody"), glyph: "heart" },
                 { title: t(lang, "savedStepList"), body: t(lang, "savedStepListBody"), glyph: "wrench" },
               ],
-              actions: html`<a class="btn btn--primary" href="${categoriesHash()}">${t(lang, "savedBrowse")}</a>
-                <a class="btn btn--ghost" href="#/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a>`,
+              actions: html`<a class="btn btn--primary" href="${categoriesPath()}">${t(lang, "savedBrowse")}</a>
+                <a class="btn btn--ghost" href="/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a>`,
             })
           : html`<p class="notice" role="note">${icon("info", 18)}<span><b>${t(lang, "localOnlyTitle")}</b> ${t(lang, "localOnlyBody")}</span></p>
 
@@ -213,14 +213,14 @@ export async function renderSaved(container: HTMLElement, lang: Lang, currency: 
                 icon: "heart",
                 title: t(lang, "savedEmptyTitle"),
                 body: t(lang, "savedEmpty"),
-                actions: html`<a class="btn btn--primary" href="${categoriesHash()}">${t(lang, "savedBrowse")}</a>`,
+                actions: html`<a class="btn btn--primary" href="${categoriesPath()}">${t(lang, "savedBrowse")}</a>`,
               })}
         </section>
 
         <section class="saved-sec"${tab === "products" ? html` hidden` : ""} aria-labelledby="saved-builds">
           <header class="sec-head">
             <div><h2 id="saved-builds">${t(lang, "savedBuilds")}</h2><p>${t(lang, "savedBuildsSub")}</p></div>
-            <a class="btn btn--primary btn--sm" href="#/build">${icon("plus", 15)}<span>${t(lang, "startNew")}</span></a>
+            <a class="btn btn--primary btn--sm" href="/build">${icon("plus", 15)}<span>${t(lang, "startNew")}</span></a>
           </header>
           ${resolved.length > 0
             ? html`<div class="bgrid">${resolved.map((b) => buildCard(b, lang, currency))}</div>`
@@ -228,7 +228,7 @@ export async function renderSaved(container: HTMLElement, lang: Lang, currency: 
                 icon: "wrench",
                 title: t(lang, "savedBuildsEmptyTitle"),
                 body: t(lang, "savedBuildsEmpty"),
-                actions: html`<a class="btn btn--primary" href="#/build">${t(lang, "builderNav")}</a>`,
+                actions: html`<a class="btn btn--primary" href="/build">${t(lang, "builderNav")}</a>`,
               })}
         </section>`}
       </div>`
@@ -297,7 +297,7 @@ export async function renderSaved(container: HTMLElement, lang: Lang, currency: 
         const build = getStoredBuild();
         addToBuild(build, slot.id, add.dataset.addBuild ?? "");
         setStoredBuild(build);
-        navigate(buildHash(build));
+        navigate(buildPath(build));
       }
     });
   };

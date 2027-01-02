@@ -5,7 +5,7 @@ import { attributeLabel, categoryLabel, specGroupLabel, t, vendorsCount } from "
 import { icon } from "../icons";
 import { bestRegionOffer, eilatMissingPriceLabel, eilatStock, isEilatOnly, regionMinPrice, regionOffers } from "../offers";
 import { displaySpecFields, formatSpecValue, specApplies, specFieldMap, specValue } from "../specs";
-import { categoriesHash, categoryHash, compareHash, getRegion, productHash, replaceRoute, savedHash } from "../state";
+import { categoriesPath, categoryPath, comparePath, getRegion, productPath, replaceRoute, savedPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, Lang, Product } from "../types";
 import { button } from "../ui/button";
@@ -59,7 +59,7 @@ function specRows(items: Product[], category: string, lang: Lang): SpecRow[] {
 
 function headCell(p: Product, category: string, lang: Lang): Html {
   const name = displayName(p);
-  const href = productHash(category, p.id);
+  const href = productPath(category, p.id);
   return html`<th scope="col" class="cmp-head">
     ${button({ label: `${t(lang, "compareRemoveItem")}: ${name}`, icon: icon("close", 14), size: "sm", iconOnly: true, className: "cmp-head__x", data: { remove: p.id } })}
     <a class="cmp-head__img" href="${href}" tabindex="-1" aria-hidden="true">${thumb(p.image ?? p.thumb, initialsOf(p.brand, p.name), "lg")}</a>
@@ -73,13 +73,13 @@ function buyCell(p: Product, category: string, lang: Lang, currency: Currency): 
   const offer = bestRegionOffer(p, region);
   return html`<td class="cmp-buy">
     <span class="cmp-buy__price">${priceCell(regionMinPrice(p, region), currency, lang)}${offer?.bundle_only ? t(lang, "bundleOnlyCta") : ""}${offer ? vendorTag(offer.vendor) : ""}${altPriceLine(p.min_price, p.eilat_min_price, isEilatOnly(p), region, currency, lang)}</span>
-    <a class="btn btn--primary btn--sm btn--block" href="${productHash(category, p.id)}">${t(lang, "allPrices")}</a>
+    <a class="btn btn--primary btn--sm btn--block" href="${productPath(category, p.id)}">${t(lang, "allPrices")}</a>
   </td>`;
 }
 
 function addCell(category: string, lang: Lang): Html {
   return html`<th scope="col" rowspan="2" class="cmp-head cmp-head--add">
-    <a class="cmp-add" href="${categoryHash(category, { compare: true })}" aria-label="${t(lang, "compareAddProduct")}">${icon("plus", 22)}</a>
+    <a class="cmp-add" href="${categoryPath(category, { compare: true })}" aria-label="${t(lang, "compareAddProduct")}">${icon("plus", 22)}</a>
     <span class="cmp-add__label">${t(lang, "compareAddProduct")}</span>
     <span class="cmp-add__hint">${t(lang, "compareUpTo")}</span>
   </th>`;
@@ -142,7 +142,7 @@ function tableMarkup(items: Product[], category: string, lang: Lang, currency: C
 }
 
 /**
- * #/compare?ids=a,b,c,d. Ids come from the URL (shareable); with none, the
+ * /compare?ids=a,b,c,d. Ids come from the URL (shareable); with none, the
  * stored compare list is used and written back into the address bar. Parts
  * of other categories than the first are dropped, never mixed.
  */
@@ -152,7 +152,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
     pageHero({
       lang,
       crumbs: category
-        ? [{ label: categoryLabel(category, lang), href: categoryHash(category) }, { label: t(lang, "compareTitle") }]
+        ? [{ label: categoryLabel(category, lang), href: categoryPath(category) }, { label: t(lang, "compareTitle") }]
         : [{ label: t(lang, "compareTitle") }],
       title: t(lang, "compareTitle"),
       sub: t(lang, "compareHeroSub"),
@@ -170,8 +170,8 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
           { title: t(lang, "compareStep2"), body: t(lang, "compareStep2Body") },
           { title: t(lang, "compareStep3"), body: t(lang, "compareStep3Body") },
         ],
-        actions: html`<a class="btn btn--primary" href="${categoriesHash(true)}">${t(lang, "compareEmptyCta")}</a>
-          <a class="btn btn--ghost" href="${savedHash()}">${icon("heart", 16)}${t(lang, "compareFromSaved")}</a>`,
+        actions: html`<a class="btn btn--primary" href="${categoriesPath(true)}">${t(lang, "compareEmptyCta")}</a>
+          <a class="btn btn--ghost" href="${savedPath()}">${icon("heart", 16)}${t(lang, "compareFromSaved")}</a>`,
       })}`;
 
   let ids = (urlIds.length > 0 ? urlIds : getCompare().items.map((p) => p.id)).slice(0, COMPARE_MAX);
@@ -209,7 +209,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
     mount(container, empty());
     return;
   }
-  if (urlIds.length === 0) replaceRoute(compareHash(products.map((p) => p.id)));
+  if (urlIds.length === 0) replaceRoute(comparePath(products.map((p) => p.id)));
 
   let items = products;
   let onlyDiffs = false;
@@ -241,7 +241,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
       const target = e.target as HTMLElement;
       const copy = target.closest<HTMLButtonElement>('[data-role="copy-compare"]');
       if (copy) {
-        const url = `${location.origin}${location.pathname}${compareHash(items.map((p) => p.id))}`;
+        const url = `${location.origin}${comparePath(items.map((p) => p.id))}`;
         void navigator.clipboard?.writeText(url).then(() => {
           copy.classList.add("is-done");
           copy.querySelector("span")!.textContent = t(lang, "linkCopied");
@@ -253,7 +253,7 @@ export async function renderCompare(container: HTMLElement, lang: Lang, currency
       const id = removeEl.dataset.remove ?? "";
       items = items.filter((p) => p.id !== id);
       removeCompare(id);
-      replaceRoute(items.length > 0 ? compareHash(items.map((p) => p.id)) : "#/compare");
+      replaceRoute(items.length > 0 ? comparePath(items.map((p) => p.id)) : "/compare");
       draw();
     });
     root.addEventListener("change", (e) => {

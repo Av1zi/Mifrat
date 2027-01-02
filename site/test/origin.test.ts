@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { DEFAULT_ORIGIN } from "../ops-worker";
+import { SITE_ORIGIN } from "../src/staticPages";
 
 const read = (file: string) => readFileSync(path.resolve(import.meta.dirname, "..", file), "utf8");
 
@@ -14,7 +15,7 @@ describe("public origin", () => {
       html.match(/property="og:image" content="([^"]+)"/)?.[1],
       html.match(/name="twitter:image" content="([^"]+)"/)?.[1],
       read("public/robots.txt").match(/^Sitemap: (\S+)/m)?.[1],
-      read("scripts/copy-data.mjs").match(/SITE_ORIGIN \?\? "([^"]+)"/)?.[1],
+      SITE_ORIGIN,
     ];
     for (const url of urls) expect(new URL(url ?? "").origin).toBe(DEFAULT_ORIGIN);
   });

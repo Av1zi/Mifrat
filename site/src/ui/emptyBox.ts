@@ -1,7 +1,7 @@
 import { loadMeta } from "../api";
 import { categoryLabel, t } from "../i18n";
 import { CATEGORY_ICONS, icon, type IconName } from "../icons";
-import { categoryHash } from "../state";
+import { categoryPath } from "../state";
 import type { Lang } from "../types";
 import { safeImageUrl } from "../utils";
 import { html, mount, type Html } from "./html";
@@ -52,7 +52,7 @@ export function quickCats(lang: Lang, heading: string, link?: Html): Html {
   return html`<section class="quick-cats">
     <header class="sec-head"><div><h2 class="quick-cats__title">${heading}</h2></div>${link ?? ""}</header>
     <div class="qgrid">${QUICK_CATS.map(
-      (id) => html`<a class="qtile" href="${categoryHash(id)}"><span class="qtile__img" data-qcat="${id}">${icon(CATEGORY_ICONS[id] ?? "grid", 24)}</span><span class="qtile__text">${categoryLabel(id, lang)}<small data-qcount="${id}"></small></span></a>`
+      (id) => html`<a class="qtile" href="${categoryPath(id)}"><span class="qtile__img" data-qcat="${id}">${icon(CATEGORY_ICONS[id] ?? "grid", 24)}</span><span class="qtile__text">${categoryLabel(id, lang)}<small data-qcount="${id}"></small></span></a>`
     )}</div>
   </section>`;
 }

@@ -62,7 +62,7 @@ function install(
   opts: {
     storage?: Storage;
     pathname?: string;
-    hash?: string;
+    search?: string;
     files?: Record<string, unknown>;
   } = {}
 ): Env {
@@ -70,11 +70,11 @@ function install(
   const env: Env = {
     storage: opts.storage ?? memStorage(),
     location: {
-      hash: opts.hash ?? "",
+      hash: "",
       pathname: opts.pathname ?? "/",
       origin: ORIGIN,
       host: "mifrat.test",
-      search: "",
+      search: opts.search ?? "",
     },
     replaced: [],
     requests: [],
@@ -97,7 +97,13 @@ function install(
       env.replaced.push(url);
       const next = new URL(url, `${ORIGIN}${env.location.pathname}`);
       env.location.pathname = next.pathname;
+      env.location.search = next.search;
       env.location.hash = next.hash;
+    },
+    pushState: (_state: unknown, _title: string, url: string) => {
+      const next = new URL(url, ORIGIN);
+      env.location.pathname = next.pathname;
+      env.location.search = next.search;
     },
   });
   setGlobal("document", {
@@ -238,8 +244,8 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     expect(JSON.parse(env.storage.getItem("mifrat:build") ?? "null")).toEqual({
       cpu: ["cpu:theirs"],
     });
-    expect(env.replaced).toEqual(["/#/build?cpu=cpu%3Atheirs"]);
-    expect(env.location.pathname).toBe("/");
+    expect(env.replaced).toEqual(["/build?cpu=cpu%3Atheirs"]);
+    expect(env.location.pathname).toBe("/build");
     expect(ctx.ownDraft).toBe(true);
     expect(ctx.activeListId).toBeNull();
 
@@ -348,10 +354,11 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
     expect(env.replaced).toEqual([]);
   });
 
-  it("legacy #/build? links are view-only too", async () => {
+  it("/build? links are view-only too", async () => {
     const env = install({
       storage: memStorage({ "mifrat:build": DRAFT }),
-      hash: "#/build?cpu=cpu:theirs",
+      pathname: "/build",
+      search: "?cpu=cpu:theirs",
       files: CATALOG,
     });
     vi.useFakeTimers();
@@ -433,7 +440,9 @@ describe("B-1: opening a shared build never writes the visitor's draft", () => {
       cpu: ["cpu:theirs"],
       gpu: ["gpu:theirs"],
     });
-    expect(env.location.hash).toBe("#/build?cpu=cpu%3Atheirs&gpu=gpu%3Atheirs");
+    expect(env.location.pathname + env.location.search).toBe(
+      "/build?cpu=cpu%3Atheirs&gpu=gpu%3Atheirs"
+    );
     // Once the draft is written, picks are based on it again.
     expect(state.getPickBaseBuild()).toEqual({ cpu: ["cpu:theirs"], gpu: ["gpu:theirs"] });
   });
@@ -697,8 +706,8 @@ describe("B-6: a build gets a short link only when asked, stored once", () => {
     bindShare(ctx.ctx);
     ctx.copy();
     await vi.advanceTimersByTimeAsync(0);
-    expect(ctx.field().value).toContain("#/build?");
-    expect(writeText.mock.calls[0][0]).toContain("#/build?");
+    expect(ctx.field().value).toContain("/build?");
+    expect(writeText.mock.calls[0][0]).toContain("/build?");
   });
 
   it("shows Loading at the limit, copies the long link meanwhile, then gets the short one", async () => {
@@ -728,7 +737,7 @@ describe("B-6: a build gets a short link only when asked, stored once", () => {
     }
     const word = seen[0]!;
     expect(seen).toEqual([word, `${word}.`, `${word}..`, `${word}...`, `${word}....`, word]);
-    expect(writeText.mock.calls[0][0]).toContain("#/build?");
+    expect(writeText.mock.calls[0][0]).toContain("/build?");
     expect(field.value ?? "").toBe("");
     expect(posts).toBe(1);
     limited = false;
@@ -836,7 +845,8 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
     "redirects a reclassified product link with its old category present=%s",
     async (hasCategory) => {
       const env = install({
-        hash: "#/p/other/retired?pick=cooler",
+        pathname: "/p/other/retired",
+        search: "?pick=cooler",
         files: {
           "/data/site/aliases.json": { retired: "successor" },
           "/data/site/index.json": [["successor", "cpu_cooler"]],
@@ -845,7 +855,9 @@ describe("2026-12-10 edge audit: transient failures must not poison session cach
       });
       const { renderProduct } = await import("../src/views/product");
       await renderProduct(fakeEl() as unknown as HTMLElement, "en", "ILS", "other", "retired");
-      expect(env.location.hash).toBe("#/p/cpu_cooler/successor?pick=cooler");
+      expect(env.location.pathname + env.location.search).toBe(
+        "/p/cpu_cooler/successor?pick=cooler"
+      );
     }
   );
 

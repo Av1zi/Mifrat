@@ -1,5 +1,5 @@
 import { t } from "../i18n";
-import { accessibilityHash, cookiesHash, privacyHash } from "../state";
+import { accessibilityPath, cookiesPath, privacyPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Lang } from "../types";
 import { legalContact, renderLegalPage } from "./legal";
@@ -27,7 +27,7 @@ export function renderTerms(container: HTMLElement, lang: Lang): void {
       <p>האתר והמידע בו מוצעים כפי שהם לצורך השוואה ותכנון. למעט אחריות שחלה לפי דין, אין התחייבות לדיוק הנתונים, לתאימות מלאה או לזמינות רציפה של השירות. על השימוש באתר חלים דיני מדינת ישראל. תנאים אלה אינם גורעים מזכויות שהדין אינו מאפשר להתנות עליהן.</p>
 
       <h2>יצירת קשר</h2>
-      <p>לשאלות או לדיווח על מידע שגוי, כתבו לכתובת ${legalContact}. ראו גם את <a href="${privacyHash()}">מדיניות הפרטיות</a>, <a href="${cookiesHash()}">מדיניות העוגיות</a> ו<a href="${accessibilityHash()}">הצהרת הנגישות</a>.</p>`
+      <p>לשאלות או לדיווח על מידע שגוי, כתבו לכתובת ${legalContact}. ראו גם את <a href="${privacyPath()}">מדיניות הפרטיות</a>, <a href="${cookiesPath()}">מדיניות העוגיות</a> ו<a href="${accessibilityPath()}">הצהרת הנגישות</a>.</p>`
     : `
       <h2>Comparing and buying</h2>
       <p>Mifrat is a free, independent tool for comparing PC part prices in Israel. Vendor and brand names identify the sources of offers and the products. The vendor you buy from handles purchases, payments, delivery, warranties and cancellations under its terms and applicable law.</p>
@@ -45,7 +45,7 @@ export function renderTerms(container: HTMLElement, lang: Lang): void {
       <p>The site and its information are provided as is for comparison and planning. Subject to applicable law, we give no warranty of data accuracy, complete compatibility or uninterrupted service. The laws of the State of Israel govern use of the site. These terms preserve rights that cannot be waived under applicable law.</p>
 
       <h2>Contact</h2>
-      <p>For questions or to report inaccurate information, email ${legalContact}. See also our <a href="${privacyHash()}">Privacy Policy</a>, <a href="${cookiesHash()}">Cookie Policy</a> and <a href="${accessibilityHash()}">Accessibility Statement</a>.</p>`;
+      <p>For questions or to report inaccurate information, email ${legalContact}. See also our <a href="${privacyPath()}">Privacy Policy</a>, <a href="${cookiesPath()}">Cookie Policy</a> and <a href="${accessibilityPath()}">Accessibility Statement</a>.</p>`;
 
   renderLegalPage(container, lang, title, he ? "השוואת מחירים ושימוש באתר מפרט" : "Comparing prices and using Mifrat", body);
 }

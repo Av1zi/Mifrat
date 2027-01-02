@@ -3,7 +3,7 @@
 
 import { attributeLabel, categoryLabel } from "../i18n";
 import { type OtherField, type SpecReportInput, type StoredReport } from "../report";
-import { productHash } from "../state";
+import { productPath } from "../state";
 import { html, type Html } from "../ui/html";
 import { ago, n } from "./format";
 import type { Data } from "./views";
@@ -26,7 +26,7 @@ function specReport(r: SpecReportInput, d: Data): Html {
   const row = d.index?.find(([known]) => known === id);
   const field = OTHER_LABELS[r.field as OtherField] ?? attributeLabel(r.field, "en", r.category);
   const isSpec = !(r.field in OTHER_LABELS);
-  return html`<strong><a href="/${productHash(row?.[1] ?? r.category, id)}" target="_blank" rel="noopener noreferrer">${row?.[4] ?? r.product}</a></strong>
+  return html`<strong><a href="/${productPath(row?.[1] ?? r.category, id)}" target="_blank" rel="noopener noreferrer">${row?.[4] ?? r.product}</a></strong>
     <span class="text-dim">${categoryLabel(r.category, "en")}</span>
     <dl class="report-facts">
       <dt>${field}</dt><dd>${isSpec ? html`<span class="text-dim">${r.shown || "Not listed"}</span>` : ""}${isSpec && r.fix ? " → " : ""}${r.fix ? html`<strong dir="auto">${r.fix}</strong>` : ""}</dd>
