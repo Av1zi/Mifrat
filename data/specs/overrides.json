@@ -3789,10 +3789,20 @@
       }
     },
     "model:case:217-infinity-lancool-black": {
-      "max_gpu_length_mm": 380
+      "max_gpu_length_mm": 380,
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:217-infinity-lancool-white": {
-      "max_gpu_length_mm": 380
+      "max_gpu_length_mm": 380,
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:207-digital-lan207dx-lancool-black": {
       "max_gpu_length_mm": 375,
@@ -4333,13 +4343,31 @@
       "max_gpu_length_mm": 350
     },
     "model:case:nx280-black": {
-      "max_gpu_length_mm": 290
+      "max_gpu_length_mm": 290,
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:nx240-black": {
-      "max_gpu_length_mm": 340
+      "max_gpu_length_mm": 340,
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1
+      }
     },
     "model:case:0-3-761345-80100-flux-p10": {
-      "max_gpu_length_mm": 405
+      "max_gpu_length_mm": 405,
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      },
+      "max_cooler_height_mm": 175
     },
     "sku:case:0761345100885": {
       "max_gpu_length_mm": 400
@@ -4837,7 +4865,22 @@
       "length_mm": 160
     },
     "model:motherboard:b760m-prime-microatx": {
-      "memory_max_gb": 192
+      "memory_max_gb": 192,
+      "memory_speeds": [
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000",
+        "4800"
+      ]
     },
     "model:motherboard:b850-g-gaming-rog-strix-wifi-microatx": {
       "memory_max_gb": 256,
@@ -5036,7 +5079,8 @@
       "modular": "no"
     },
     "manual:psu:1pc-221402-tms-ne1000p": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 1
     },
     "manual:psu:1pc-221403-tms-ne1200p": {
       "length_mm": 140
@@ -5820,6 +5864,68 @@
     },
     "model:motherboard:2-5g-challenger-h610itx-miniitx": {
       "memory_max_gb": 64
+    },
+    "model:case:900-case-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1
+      }
+    },
+    "model:case:crystal-p120-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:dynamic-o11-razer-black": {
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:psu:650w-80-bronze-csk-psu-650w": {
+      "length_mm": 140,
+      "pcie16_connectors": 0
+    },
+    "model:motherboard:gaming-tuf-wifi-z790-atx": {
+      "memory_speeds": [
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000",
+        "4800"
+      ]
+    },
+    "model:motherboard:prime-z790m-microatx": {
+      "memory_speeds": [
+        "7200",
+        "7000",
+        "6800",
+        "6600",
+        "6400",
+        "6200",
+        "6000",
+        "5800",
+        "5600",
+        "5400",
+        "5200",
+        "5000",
+        "4800"
+      ]
     }
   },
   "field_evidence": {
@@ -7139,6 +7245,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/lancool-217-inf/",
+        "variant": "Lancool 217 Infinity",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Top 360 / 280 / 240 mm."
       }
     },
     "model:case:217-infinity-lancool-white": {
@@ -7149,6 +7262,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/lancool-217-inf/",
+        "variant": "Lancool 217 Infinity",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Top 360 / 280 / 240 mm."
       }
     },
     "model:case:207-digital-lan207dx-lancool-black": {
@@ -8987,6 +9107,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.antec.com/product/case/nx280.php",
+        "variant": "nx280",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: Front 120/140/240/280/360 mm, rear 120 mm."
       }
     },
     "model:case:nx240-black": {
@@ -8997,6 +9124,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.antec.com/product/case/nx240.php",
+        "variant": "nx240",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: Front up to 240 mm, rear up to 120 mm."
       }
     },
     "model:case:0-3-761345-80100-flux-p10": {
@@ -9007,6 +9141,21 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.antec.com/product/case/p10-flux.php",
+        "variant": "p10-flux",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: Front 120/240/280/360mm, rear 120mm."
+      },
+      "max_cooler_height_mm": {
+        "source": "https://www.antec.com/product/case/p10-flux.php",
+        "variant": "p10-flux",
+        "label": "Max CPU cooler height",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec specification table."
       }
     },
     "sku:case:0761345100885": {
@@ -10709,6 +10858,13 @@
         "unit": "GB",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "memory_speeds": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-plus/techspec/",
+        "variant": "PRIME B760M-PLUS",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS specification page for this model."
       }
     },
     "model:motherboard:b850-g-gaming-rog-strix-wifi-microatx": {
@@ -11459,6 +11615,13 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.antec.com/product/power/ne1000-platinum-atx3-1.php",
+        "variant": "NE1000 Platinum ATX3.1",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec specification table."
       }
     },
     "manual:psu:1pc-221403-tms-ne1200p": {
@@ -13497,6 +13660,68 @@
         "unit": "GB",
         "conditions": "Checked 2027-01-02.",
         "reason": "The shop's memory slot row reads '2x Up to 64Gb'."
+      }
+    },
+    "model:case:900-case-black": {
+      "radiator_support": {
+        "source": "https://www.antec.com/product/case/900.php",
+        "variant": "900",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: Front up to 420 mm, top up to 360 mm."
+      }
+    },
+    "model:case:crystal-p120-black": {
+      "radiator_support": {
+        "source": "https://www.antec.com/product/case/p120-crystal.php",
+        "variant": "p120-crystal",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: Motherboard side and bottom up to 360mm, rear 120mm."
+      }
+    },
+    "model:case:dynamic-o11-razer-black": {
+      "radiator_support": {
+        "source": "https://lian-li.com/product/pc-o11-dynamic-razer-edition/",
+        "variant": "O11 Dynamic Razer Edition",
+        "label": "Radiator",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: 360mm / 240mm / 280mm."
+      }
+    },
+    "model:psu:650w-80-bronze-csk-psu-650w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/csk-650-bronze.php",
+        "variant": "CSK 650W Bronze",
+        "label": "Dimension",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec: 140(L) x 150(W) x 86(H)."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.antec.com/product/power/csk-650-bronze.php",
+        "variant": "CSK 650W Bronze",
+        "label": "12V-2x6 connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The full connector table lists none."
+      }
+    },
+    "model:motherboard:gaming-tuf-wifi-z790-atx": {
+      "memory_speeds": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-z790-plus-wifi/techspec/",
+        "variant": "TUF GAMING Z790-PLUS WIFI",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS specification page for this model."
+      }
+    },
+    "model:motherboard:prime-z790m-microatx": {
+      "memory_speeds": {
+        "source": "https://www.asus.com/motherboards-components/motherboards/prime/prime-z790m-plus/techspec/",
+        "variant": "PRIME Z790M-PLUS",
+        "label": "Memory speeds",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ASUS specification page for this model."
       }
     }
   }
