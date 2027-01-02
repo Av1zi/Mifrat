@@ -2,7 +2,7 @@
  "brand": "FSP",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "104794975": {
    "url": "https://icecat.biz/p/product/104794975",
@@ -20,6 +20,27 @@
     "wattage_w": 450,
     "modular": "no",
     "fan_size_mm": 120,
+    "length_mm": 140
+   }
+  },
+  "120268251": {
+   "url": "https://icecat.biz/p/product/120268251",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "FSP",
+   "title": "FSP H3-550 power supply unit 550 W 24-pin ATX ATX Black",
+   "keys": [
+    "4713224522154",
+    "H3550"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "wattage_w": 550,
+    "efficiency": "80+ White",
+    "type": "ATX",
+    "modular": "no",
+    "pcie62_connectors": 2,
     "length_mm": 140
    }
   },
@@ -42,6 +63,26 @@
     "pcie62_connectors": 2,
     "sata_connectors": 5,
     "molex4_connectors": 2,
+    "length_mm": 140
+   }
+  },
+  "130124781": {
+   "url": "https://icecat.biz/p/product/130124781",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "FSP",
+   "title": "FSP VITA GD 850W power supply unit 20+4 pin ATX ATX Black",
+   "keys": [
+    "VITA850GD"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "wattage_w": 850,
+    "efficiency": "80+ Gold",
+    "type": "ATX",
+    "fan_size_mm": 120,
+    "pcie62_connectors": 4,
     "length_mm": 140
    }
   },

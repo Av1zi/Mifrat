@@ -3656,6 +3656,9 @@ def _sku_display_tokens(group: list) -> list[str]:
             continue
         if not re.search(r"[A-Za-z]", " ".join(toks)):
             continue
+        # be quiet! article numbers ("BW021", "BGW21") name nothing.
+        if len(toks) == 1 and re.fullmatch(r"B(?:W|GW|K|L|N|P)\d{2,3}[A-Z]*", toks[0], re.I):
+            continue
         if len(" ".join(toks)) > len(" ".join(best)):
             best = toks
     return best
@@ -4037,6 +4040,16 @@ def _psu_canonical_name(group: list, attributes: dict) -> str | None:
         if len(kept) >= 4:
             break
 
+    if not kept:
+        # Ivory's wordy titles lead with the wattage and name the model later
+        # ("ספק כוח 850W – CORSAIR RM850e ATX 3.1"): read it right after the
+        # brand, before the shop code ("CP-9020336-EU") stands in for it.
+        for title in sorted({str(e.get("title_raw") or "") for e in group}, key=lambda t: (-len(t), t)):
+            m = re.search(rf"\b{re.escape(str(brand or ''))}\s+([A-Z]{{2,3}}\d{{3,4}}[a-z]?)\b(\s+SHIFT\b)?",
+                          title, re.I) if brand else None
+            if m:
+                kept = [m.group(1)] + (["Shift"] if m.group(2) else [])
+                break
     if not kept:
         # Spec-only title ("550W 80 Plus Bronze"): the SKU is the series
         # ("ATLAS-550" -> "ATLAS 550").
@@ -4761,11 +4774,19 @@ def _fan_canonical_name(group: list, attributes: dict) -> str | None:
     seen: set[str] = set()
 
     def _take(clause: str) -> None:
+        previous = ""
         for tok in _clause_tokens(clause):
-            if len(model) >= 3:
+            if len(model) >= 3 + any(re.fullmatch(r"[2-9]", m) for m in model):
                 return
             up = tok.upper()
             low = tok.lower()
+            # be quiet! sells three generations of each line side by side:
+            # "Silent Wings 3" and "Silent Wings 4" are different fans.
+            generation = previous == "wings" and re.fullmatch(r"[2-9]", tok)
+            previous = low
+            if generation:
+                model.append(tok)
+                continue
             if _tok_drop(low, drop) or low in _COLOR_WORDS_NAME:
                 continue
             if low in ("mm", "cm"):
@@ -4978,7 +4999,7 @@ def _shorter_than_fallback(built: str | None, group: list, slack: int = 0) -> st
     if not built:
         return None
     fallback = best_name(group)
-    if len(built) <= len(fallback) + slack:
+    if len(built) <= len(fallback) + slack or " " not in fallback:
         return built
     if (_gate_toks(fallback) <= _gate_toks(built)
             and len(built) <= len(fallback) + 25):

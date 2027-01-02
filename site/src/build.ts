@@ -457,6 +457,8 @@ function aioFitsCase(aio: Product, case_: Product): boolean {
   const radiator = numSpec(aio, ["radiator_size_mm"]);
   // One listing writes 278 for 280.
   const sizes = caseRadiatorSizes(case_).map((size) => (size === 278 ? 280 : size));
+  // {"None": 1}: the shop page says the case takes no radiator at all.
+  if (radiator !== null && Object.keys(case_.specs?.radiator_support ?? {}).some((key) => /^none$/i.test(key))) return false;
   if (radiator === null || sizes.length === 0) return true;
   const wide = (size: number): boolean => size % 140 === 0;
   return sizes.some((size) => size >= radiator && (wide(size) || !wide(radiator)));

@@ -2,7 +2,7 @@
  "brand": "ADATA",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "100405981": {
    "url": "https://icecat.biz/p/product/100405981",
@@ -740,6 +740,27 @@
     "write_speed_mbs": 450,
     "mtbf_hours": 1500000,
     "weight_g": 48
+   }
+  },
+  "80134360": {
+   "url": "https://icecat.biz/p/product/80134360",
+   "fetched": "2027-01-01",
+   "category": "memory",
+   "brand": "ADATA",
+   "title": "ADATA AD4S320038G22-SGN memory module 8 GB 1 x 8 GB DDR4 260-pin SO-DIMM",
+   "keys": [
+    "432003822",
+    "4710273776606",
+    "AD4S320038G22SGN"
+   ],
+   "names": [],
+   "specs": {
+    "total_gb": 8,
+    "module_count": 1,
+    "module_size_gb": 8,
+    "memory_type": "DDR4",
+    "speed_mhz": 3200,
+    "form_factor": "DIMM"
    }
   },
   "89144962": {

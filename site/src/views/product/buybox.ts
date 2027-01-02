@@ -13,6 +13,7 @@ import {
   regionOffers,
   regionPrice,
   sortOffers,
+  unpricedOffer,
 } from "../../offers";
 import { getRegion } from "../../state";
 import type { Currency, Lang, Offer, Product } from "../../types";
@@ -52,6 +53,8 @@ export function buyBoxMarkup(
   // Every priced offer needs a whole-PC purchase: the part cannot be bought
   // alone, so the buy button is shown muted and says so.
   const bundle = isBundleOffer(offer);
+  const ask = unpricedOffer(product, region);
+  const askUrl = ask ? safeUrl(ask.url) : null;
   const inStock = region === "main" ? product.in_stock : eilatStock(product);
   const vendors = new Set(regionOffers(product, region).map((o) => o.vendor)).size;
   return html`<aside class="card card--flush buybox">
@@ -60,7 +63,7 @@ export function buyBoxMarkup(
       <div>
         <p class="buybox__label">${t(lang, "cheapest")}${region === "eilat" ? html` · ${t(lang, "regionEilat")}` : ""}</p>
         <div class="buybox__price">
-          ${wasPrice(offer, currency, lang)}${priceCell(price, currency, lang, "lg")}
+          ${wasPrice(offer, currency, lang)}${ask ? html`<span class="empty-val">${t(lang, "askShopPrice")}</span>` : priceCell(price, currency, lang, "lg")}
           ${offer && price !== null ? html`<span class="buybox__where">${t(lang, "atVendor")} ${vendorLabel(offer.vendor)}${vendorLogo(offer.vendor)}</span>` : ""}
           ${stalePriceTag(offer?.stale, lang)}
           ${price !== null ? dealChip(offer, currency, lang) : ""}
@@ -77,7 +80,12 @@ export function buyBoxMarkup(
             <span class="buy-cta__text"><span>${t(lang, bundle ? "bundleOnlyCta" : "buyLabel")}</span><small>${t(lang, "atVendor")} ${vendorLabel(offer.vendor)}</small></span>
             <span class="buy-cta__price">${formatPrice(price, currency, lang)}</span>
           </a>`
-        : ""}
+        : ask && askUrl
+          ? html`<a class="buy-cta buy-cta--bundle" href="${askUrl}" target="_blank" rel="noopener noreferrer">
+            ${icon("external", 20)}
+            <span class="buy-cta__text"><span>${t(lang, "askShopCta")}</span><small>${t(lang, "atVendor")} ${vendorLabel(ask.vendor)}${ask.bundle_only ? html` · ${t(lang, "bundleOnlyCta")}` : ""}</small></span>
+          </a>`
+          : ""}
       ${canAdd ? button({ label: t(lang, "addToPartList"), icon: icon("plus", 16), variant: "primary", id: "pdp-add", className: "btn--block" }) : ""}
       <div class="buybox__tools">${saveButton(product, lang, true)}${compareButton(product, lang)}</div>
       ${variants}
@@ -159,7 +167,7 @@ export function offersCard(product: Product, lang: Lang, currency: Currency, noS
       <td>${showEilatColumn ? html`<span class="offer-mobile-label" aria-hidden="true">${t(lang, "regularStockHeading")}: </span>` : ""}${stockLine(showEilatColumn ? offer.in_stock : (offer.eilat_in_stock ?? null), lang)}</td>
       ${showTotal ? html`<td>${price !== null ? formatPrice(total, currency, lang) : emptyValue(lang)}</td>` : ""}
       <td class="offer-seen">${seen}${offer.stale ? html`<span class="offer-stale" title="${t(lang, "staleData")}">${icon("clock", 14)}<span class="visually-hidden">${t(lang, "staleData")}</span></span>` : ""}</td>
-      <td class="col-action">${url && (price !== null || (!showEilatColumn && offer.eilat_presence === true))
+      <td class="col-action">${url && (price !== null || !showEilatColumn || !(offer.eilat_only || positivePrice(offer.eilat_price) !== null))
         ? button({ label: t(lang, "toStore"), icon: icon("external", 14), variant: price === null || isBundleOffer(offer) ? "outline" : "buy", size: "sm", href: url, external: true, ariaLabel: `${t(lang, "toStore")}: ${vendorLabel(offer.vendor)}` })
         : emptyValue(lang)}</td>
     </tr>`;

@@ -2,7 +2,7 @@
  "brand": "MSI",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "101435846": {
    "url": "https://icecat.biz/p/product/101435846",
@@ -1139,6 +1139,66 @@
     "bios": "UEFI AMI"
    }
   },
+  "125097828": {
+   "url": "https://icecat.biz/p/product/125097828",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "MSI",
+   "title": "MSI GAMING GEFORCE RTX 5080 16G TRIO OC graphics card NVIDIA 16 GB GDDR7",
+   "keys": [
+    "0824142395721",
+    "4711377292160",
+    "824142395721",
+    "GEFORCERTX508016GGAMINGTRIOOC"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 256,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "max_displays": 4,
+    "external_power": [
+     "1x16-pin"
+    ]
+   }
+  },
+  "125115104": {
+   "url": "https://icecat.biz/p/product/125115104",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "MSI",
+   "title": "MSI GAMING GeForce RTX5090 TRIO OC 32GB NVIDIA GeForce RTX 5090 GDDR7",
+   "keys": [
+    "0824142403266",
+    "4711377302456",
+    "824142403266",
+    "GEFORCERTX509032GGAMINGTRIOOC"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 512,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "max_displays": 4,
+    "external_power": [
+     "1x16-pin"
+    ]
+   }
+  },
   "125122867": {
    "url": "https://icecat.biz/p/product/125122867",
    "fetched": "2026-10-22",
@@ -1177,6 +1237,36 @@
     "boost_clock_mhz": 2640
    }
   },
+  "125141053": {
+   "url": "https://icecat.biz/p/product/125141053",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "MSI",
+   "title": "MSI VENTUS GeForce RTX 5080 16G 3X OC NVIDIA 16 GB GDDR7",
+   "keys": [
+    "0824142406380",
+    "4711377309219",
+    "824142406380",
+    "GEFORCERTX508016GVENTUS3XOC"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 256,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "max_displays": 4,
+    "external_power": [
+     "1x16-pin"
+    ]
+   }
+  },
   "128520184": {
    "url": "https://icecat.biz/p/product/128520184",
    "fetched": "2026-10-22",
@@ -1212,6 +1302,34 @@
     "length_mm": 303,
     "boost_clock_mhz": 2482,
     "core_clock_mhz": 2497
+   }
+  },
+  "128777443": {
+   "url": "https://icecat.biz/p/product/128777443",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "MSI",
+   "title": "MSI GAMING GeForce RTX 5070 12G TRIO OC NVIDIA 12 GB GDDR7",
+   "keys": [
+    "4711377303927",
+    "GEFORCERTX507012GGAMINGTRIOOC"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 3,
+    "memory_type": "GDDR7",
+    "memory_bus_bit": 192,
+    "interface": "PCIe 5.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "max_displays": 4,
+    "external_power": [
+     "1x16-pin"
+    ]
    }
   },
   "128777446": {
@@ -1719,6 +1837,37 @@
     "bios": "UEFI AMI"
    }
   },
+  "132551897": {
+   "url": "https://icecat.biz/p/product/132551897",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "MSI",
+   "title": "MSI B850M GAMING PLUS WIFI6E motherboard AMD B850 Socket AM5 micro ATX",
+   "keys": [
+    "4711377365345",
+    "B850MGAMINGPLUSWIFI6E"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B850",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8200",
+     "6400",
+     "6000",
+     "4800"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "audio": "Realtek ALC897",
+    "bios": "UEFI AMI"
+   }
+  },
   "132585256": {
    "url": "https://icecat.biz/p/product/132585256",
    "fetched": "2026-10-22",
@@ -1889,6 +2038,48 @@
     "boost_clock_mhz": 2632
    }
   },
+  "132954097": {
+   "url": "https://icecat.biz/p/product/132954097",
+   "fetched": "2027-01-01",
+   "category": "cooler_air",
+   "brand": "MSI",
+   "title": "MSI MAG COREFROZR AA13 WHITE computer cooling system Processor Air cooler 12 cm 1 pc(s)",
+   "keys": [
+    "4711377345750",
+    "MAGCOREFROZRAA13WHITE"
+   ],
+   "names": [],
+   "specs": {
+    "color": "White",
+    "fan_size_mm": 120,
+    "airflow_cfm": 62.6,
+    "tdp_w": 240,
+    "lighting": "RGB"
+   }
+  },
+  "134687948": {
+   "url": "https://icecat.biz/p/product/134687948",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "MSI",
+   "title": "MSI MAG A1000GL PCIE5 WHITE power supply unit 1000 W 24-pin ATX ATX",
+   "keys": [
+    "4711377357104",
+    "MAGA1000GLPCIE5WHITE"
+   ],
+   "names": [],
+   "specs": {
+    "color": "White",
+    "wattage_w": 1000,
+    "efficiency": "80+ Gold",
+    "type": "ATX",
+    "modular": "full",
+    "fan_size_mm": 135,
+    "pcie16_connectors": 1,
+    "pcie62_connectors": 4,
+    "length_mm": 150
+   }
+  },
   "134865730": {
    "url": "https://icecat.biz/p/product/134865730",
    "fetched": "2026-10-22",
@@ -1959,6 +2150,69 @@
     },
     "weight_kg": 8.4,
     "dimensions_mm": "W=232 H=490 D=460mm"
+   }
+  },
+  "139454751": {
+   "url": "https://icecat.biz/p/product/139454751",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "MSI",
+   "title": "MSI MAG X870E TOMAHAWK MAX WIFI motherboard AMD X870E Socket AM5 ATX",
+   "keys": [
+    "4711377409063",
+    "MAGX870ETOMAHAWKMAXWIFI"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "X870E",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8400",
+     "6400",
+     "5600",
+     "4800"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
+  "140237146": {
+   "url": "https://icecat.biz/p/product/140237146",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "MSI",
+   "title": "MSI MAG X870E GAMING PLUS MAX WIFI motherboard AMD X870E Socket AM5 ATX",
+   "keys": [
+    "0824142448571",
+    "4711377406727",
+    "824142448571",
+    "MAGX870EGAMINGPLUSMAXWIFI"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "X870E",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8200",
+     "6400",
+     "6000",
+     "5600",
+     "4800"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "bios": "UEFI AMI"
    }
   },
   "140377123": {
@@ -2039,6 +2293,38 @@
     "lighting": "RGB"
    }
   },
+  "140578111": {
+   "url": "https://icecat.biz/p/product/140578111",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "MSI",
+   "title": "MSI MAG B850 TOMAHAWK MAX WIFI II motherboard AMD B850 Socket AM5 ATX",
+   "keys": [
+    "0824142453995",
+    "4711377424011",
+    "824142453995",
+    "MAGB850TOMAHAWKMAXWIFIII"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B850",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8400",
+     "5600",
+     "4800"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "audio": "Realtek ALC4080",
+    "bios": "UEFI AMI"
+   }
+  },
   "140595851": {
    "url": "https://icecat.biz/p/product/140595851",
    "fetched": "2026-10-22",
@@ -2075,6 +2361,28 @@
     "bios": "UEFI AMI"
    }
   },
+  "143760234": {
+   "url": "https://icecat.biz/p/product/143760234",
+   "fetched": "2027-01-01",
+   "category": "psu",
+   "brand": "MSI",
+   "title": "MSI MAG A750BN PCIE5 III power supply unit 750 W 24-pin ATX ATX Black",
+   "keys": [
+    "4711377364317",
+    "MAGA750BNPCIE5III"
+   ],
+   "names": [],
+   "specs": {
+    "color": "Black",
+    "wattage_w": 750,
+    "efficiency": "80+ Bronze",
+    "type": "ATX",
+    "modular": "no",
+    "fan_size_mm": 120,
+    "pcie62_connectors": 3,
+    "length_mm": 140
+   }
+  },
   "149620842": {
    "url": "https://icecat.biz/p/product/149620842",
    "fetched": "2026-10-22",
@@ -2107,6 +2415,56 @@
     "length_mm": 197,
     "boost_clock_mhz": 2527,
     "core_clock_mhz": 2535
+   }
+  },
+  "29633703": {
+   "url": "https://icecat.biz/p/product/29633703",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "MSI",
+   "title": "MSI N730-4GD3V2 NVIDIA GeForce GT 730 4 GB GDDR3",
+   "keys": [
+    "4719072407230",
+    "V8091684R"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 1,
+    "memory_type": "GDDR3",
+    "memory_bus_bit": 128,
+    "interface": "PCIe 2.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "max_displays": 2
+   }
+  },
+  "89169348": {
+   "url": "https://icecat.biz/p/product/89169348",
+   "fetched": "2027-01-01",
+   "category": "gpu",
+   "brand": "MSI",
+   "title": "MSI VENTUS GeForce RTX 3060 2X 12G OC NVIDIA 12 GB GDDR6",
+   "keys": [
+    "4719072793814",
+    "GEFORCERTX3060VENTUS2X12GOC"
+   ],
+   "names": [],
+   "specs": {
+    "fan_count": 2,
+    "memory_type": "GDDR6",
+    "memory_bus_bit": 192,
+    "interface": "PCIe 4.0 x16",
+    "hdmi_outputs": {
+     "HDMI": 1
+    },
+    "dp_outputs": {
+     "DisplayPort": 3
+    },
+    "max_displays": 4,
+    "external_power": [
+     "1x8-pin"
+    ]
    }
   }
  }

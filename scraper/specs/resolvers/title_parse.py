@@ -727,7 +727,11 @@ def parse_storage(text_input: str) -> list[tuple]:
     if form and not external:
         pairs.append(("form_factor", form.group(1), 0.9))
 
-    nvme = not external and bool(re.search(r"\bNVME\b|\bM\.2\b", text_value, re.I))
+    # M.2 is a shape: a title that says M.2 and SATA is a SATA drive.
+    nvme = not external and bool(
+        re.search(r"\bNVME\b", text_value, re.I)
+        or (re.search(r"\bM\.2\b", text_value, re.I)
+            and not re.search(r"\bSATA\b", text_value, re.I)))
     if nvme:
         pairs.append(("nvme", True, 0.9))
 
@@ -878,7 +882,7 @@ def _fan_pack_quantity(text_value: str, raw: str) -> int | None:
         return 3
     if re.search(r"\bSINGLE\b", text_value, re.I):
         return 1
-    hebrew = re.search(r"(?:מארז|סט|קיט)\s+([2-6])\s+מאווררים", raw)
+    hebrew = re.search(r"(?:מארז|סט|קיט|ערכת)\s+([2-6])\s+מאווררים", raw)
     if hebrew:
         return int(hebrew.group(1))
     if "שלישייה" in raw:

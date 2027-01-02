@@ -43,6 +43,10 @@ same product (`--trust`). A field disagreeing more than 3% on 10+ products is
 either disabled, or, when a review shows the retailer side is the one that is
 wrong, listed in `REVIEWED_OVER` with the evidence.
 
+Fields in `FILL_ONLY` never outrank another source, they only fill a blank: kit
+size and module shape (a sheet called a single 16GB module 2x16GB), and board
+memory speeds, which are read for Gigabyte only.
+
 | Field | Verdict | Why |
 | :--- | :--- | :--- |
 | storage `nand` | disabled | the 990 PRO sheet says MLC; Samsung says TLC |

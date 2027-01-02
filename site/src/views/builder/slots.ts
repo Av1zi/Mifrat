@@ -2,7 +2,7 @@ import { BUILD_SLOTS, type BuildSlot } from "../../build";
 import { formatPrice } from "../../format";
 import { buildFootNote, pricedOf, t, vendorLabel } from "../../i18n";
 import { icon } from "../../icons";
-import { bestRegionOffer, effectivePrice, eilatMissingPriceLabel, eilatPrice, eilatStock, regionPrice } from "../../offers";
+import { bestRegionOffer, effectivePrice, eilatMissingPriceLabel, eilatPrice, eilatStock, regionPrice, unpricedOffer } from "../../offers";
 import { partNumberOf } from "../../partNames";
 import { categoryPath, getRegion, MULTI_SLOTS, productPath } from "../../state";
 import type { Product, Region } from "../../types";
@@ -81,6 +81,8 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
   const price = regionPrice(product, region);
   const inStock = region === "main" ? product.in_stock : eilatStock(product);
   const buy = offer ? safeUrl(offer.url) : null;
+  const ask = unpricedOffer(product, region);
+  const askUrl = ask ? safeUrl(ask.url) : null;
   const href = productPath(product.category, product.id) + "?pick=" + slot.id;
   const name = displayName(product);
   const specs = partSpecs(product, lang);
@@ -96,10 +98,12 @@ function partRow(ctx: BuilderCtx, slot: BuildSlot, product: Product, first: bool
     </div></td>
     ${priceTd(ctx, product, "main")}
     ${priceTd(ctx, product, "eilat")}
-    <td class="bt-store">${offer ? vendorTag(offer.vendor) : ""}</td>
+    <td class="bt-store">${offer ? vendorTag(offer.vendor) : ask ? vendorTag(ask.vendor) : ""}</td>
     <td class="bt-buy">${buy && price !== null && offer
       ? html`<a class="btn btn--buy btn--sm" href="${buy}" target="_blank" rel="noopener noreferrer" aria-label="${t(lang, "toStore")}: ${vendorLabel(offer.vendor)}">${t(lang, "toStore")}</a>`
-      : ""}</td>
+      : ask && askUrl
+        ? html`<a class="btn btn--subtle btn--sm" href="${askUrl}" target="_blank" rel="noopener noreferrer" aria-label="${t(lang, "askShopCta")}: ${vendorLabel(ask.vendor)}">${t(lang, "toStore")}</a>`
+        : ""}</td>
     <td class="bt-x"><button type="button" class="x-btn" data-action="remove" data-slot="${slot.id}" data-id="${product.id}" aria-label="${t(lang, "removePart")}: ${name}" title="${t(lang, "removePart")}">${icon("trash", 16)}</button></td>
   </tr>`;
 }

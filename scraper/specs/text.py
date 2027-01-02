@@ -37,6 +37,10 @@ def clean_text(value) -> str:
     text = unicodedata.normalize("NFKC", text)
     text = text.replace("\ufffd", " ")
     text = HEBREW.sub(" ", text)
+    # "(2×8GB)": the multiplication sign is the kit and pack separator too.
+    text = re.sub(r"(?<=\d)\s?×\s?(?=\d)", "x", text)
+    # "SO‑DIMM" typed with a non-breaking hyphen is still an SO-DIMM.
+    text = re.sub("[\u2010\u2011]", "-", text)
     text = re.sub(r"[^A-Za-z0-9#+/.&()-]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 

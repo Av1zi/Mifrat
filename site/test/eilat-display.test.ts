@@ -103,6 +103,27 @@ describe("Eilat price display", () => {
     expect(cells[2]).toContain(t("en", "eilatOnlyLine"));
   });
 
+  it("links to the shop when it publishes no price", () => {
+    const { eilat_price: _price, ...plain } = offer;
+    const asks = product(
+      "cpu:ask",
+      "Xeon",
+      {},
+      { category: "cpu", min_price: null, offers: [{ ...plain, price: null, bundle_only: true }] }
+    );
+    for (const lang of ["en", "he"] as const) {
+      const box = buyBoxMarkup(asks, lang, "ILS", true, html``, asks.name).value;
+      expect(box).toContain(t(lang, "askShopPrice"));
+      expect(box).toContain(t(lang, "askShopCta"));
+      expect(box).toContain(t(lang, "bundleOnlyCta"));
+      expect(box).toContain(`href="${offer.url}"`);
+      expect(offersCard(asks, lang, "ILS").value).toContain(`href="${offer.url}"`);
+    }
+    // A part with a price keeps its buy button.
+    const priced = buyBoxMarkup(p, "en", "ILS", true, html``, p.name).value;
+    expect(priced).not.toContain(t("en", "askShopPrice"));
+  });
+
   it("shows the regular secondary price after switching to Eilat", () => {
     region.value = "eilat";
     const markup = buyBarMarkup(p, "en", "ILS").value;

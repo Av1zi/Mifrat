@@ -2,7 +2,7 @@
  "brand": "ASUS",
  "schema_version": 3,
  "source": "icecat",
- "generated": "2026-10-22",
+ "generated": "2027-01-01",
  "entries": {
   "101257982": {
    "url": "https://icecat.biz/p/product/101257982",
@@ -639,6 +639,47 @@
     "bios": "UEFI AMI"
    }
   },
+  "107738078": {
+   "url": "https://icecat.biz/p/product/107738078",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS PRIME Z790M-PLUS Intel Z790 LGA 1700 micro ATX",
+   "keys": [
+    "0197105025745",
+    "197105025745",
+    "4711387025741",
+    "90MB1E70M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "LGA1700",
+    "chipset": "Z790",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "7200",
+     "7000",
+     "6800",
+     "6600",
+     "6400",
+     "6200",
+     "6000",
+     "5800",
+     "5600",
+     "5400",
+     "5200",
+     "5000",
+     "4800"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 1 Gb/s",
+    "wireless": "No",
+    "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
   "108765057": {
    "url": "https://icecat.biz/p/product/108765057",
    "fetched": "2026-10-22",
@@ -1130,6 +1171,45 @@
     "ethernet": "LAN 2.5 Gb/s",
     "wireless": "No",
     "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
+  "114406512": {
+   "url": "https://icecat.biz/p/product/114406512",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS TUF GAMING Z790-PLUS WIFI Intel Z790 LGA 1700 ATX",
+   "keys": [
+    "90MB1D80M1EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "LGA1700",
+    "chipset": "Z790",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "7200",
+     "7000",
+     "6800",
+     "6600",
+     "6400",
+     "6200",
+     "6000",
+     "5800",
+     "5600",
+     "5400",
+     "5200",
+     "5000",
+     "4800"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 6",
+    "raid_support": true,
+    "audio": "Realtek S1220A",
     "bios": "UEFI AMI"
    }
   },
@@ -3705,6 +3785,31 @@
     "bios": "UEFI AMI"
    }
   },
+  "126420371": {
+   "url": "https://icecat.biz/p/product/126420371",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS ROG MAXIMUS Z890 HERO BTF Intel Z890 LGA 1851 (Socket V1) ATX",
+   "keys": [
+    "4711387847602",
+    "90MB1KG0M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "LGA1851",
+    "chipset": "Z890",
+    "form_factor": "ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "sata_ports": 4,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "audio": "Realtek ALC4082",
+    "bios": "UEFI AMI"
+   }
+  },
   "128787586": {
    "url": "https://icecat.biz/p/product/128787586",
    "fetched": "2026-10-22",
@@ -3740,6 +3845,33 @@
     ],
     "length_mm": 304,
     "boost_clock_mhz": 2557
+   }
+  },
+  "129615336": {
+   "url": "https://icecat.biz/p/product/129615336",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS ROG CROSSHAIR X870E EXTREME AMD X870E Socket AM5 Extended ATX",
+   "keys": [
+    "0197105984967",
+    "197105984967",
+    "4711387984963",
+    "90MB1LB0M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "X870E",
+    "form_factor": "EATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "sata_ports": 4,
+    "ethernet": "LAN 5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "audio": "Realtek ALC4082",
+    "bios": "UEFI AMI"
    }
   },
   "130073522": {
@@ -4119,6 +4251,33 @@
     "bios": "UEFI AMI"
    }
   },
+  "130583820": {
+   "url": "https://icecat.biz/p/product/130583820",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS PRIME B850M-A WIFI AMD B850 Socket AM5 micro ATX",
+   "keys": [
+    "4711636051125",
+    "90MB1LN0M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B850",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8000"
+    ],
+    "sata_ports": 4,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 6E",
+    "raid_support": true,
+    "bios": "UEFI AMI"
+   }
+  },
   "130587741": {
    "url": "https://icecat.biz/p/product/130587741",
    "fetched": "2026-10-22",
@@ -4330,6 +4489,35 @@
     ],
     "length_mm": 249,
     "boost_clock_mhz": 2542
+   }
+  },
+  "131201599": {
+   "url": "https://icecat.biz/p/product/131201599",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS ROG STRIX B850-G GAMING WIFI AMD B850 Socket AM5 micro ATX",
+   "keys": [
+    "0199291092266",
+    "199291092266",
+    "4711636092265",
+    "90MB1M30M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B850",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "8000"
+    ],
+    "sata_ports": 2,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "bios": "UEFI AMI"
    }
   },
   "131239099": {
@@ -4609,6 +4797,31 @@
     "max_displays": 3,
     "recommended_psu_w": 550,
     "length_mm": 202
+   }
+  },
+  "133558891": {
+   "url": "https://icecat.biz/p/product/133558891",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS TUF GAMING B850M-PLUS WIFI7 AMD B850 Socket AM5 micro ATX",
+   "keys": [
+    "4711636179027",
+    "90MB1MU0M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM5",
+    "chipset": "B850",
+    "form_factor": "Micro-ATX",
+    "memory_type": "DDR5",
+    "memory_slots": 4,
+    "sata_ports": 4,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 7",
+    "raid_support": true,
+    "audio": "Realtek ALC1220P",
+    "bios": "UEFI AMI"
    }
   },
   "134070851": {
@@ -5636,6 +5849,48 @@
     "bios": "UEFI AMI"
    }
   },
+  "85936613": {
+   "url": "https://icecat.biz/p/product/85936613",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS ROG STRIX B550-A GAMING AMD B550 Socket AM4 ATX",
+   "keys": [
+    "0192876826591",
+    "192876826591",
+    "4718017826594",
+    "4718017826600",
+    "90MB15J0M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM4",
+    "chipset": "B550",
+    "form_factor": "ATX",
+    "memory_type": "DDR4",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "4600",
+     "4400",
+     "4133",
+     "4000",
+     "3866",
+     "3600",
+     "3466",
+     "3200",
+     "3000",
+     "2800",
+     "2666",
+     "2400",
+     "2133"
+    ],
+    "sata_ports": 6,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "No",
+    "raid_support": true,
+    "bios": "UEFI"
+   }
+  },
   "90112040": {
    "url": "https://icecat.biz/p/product/90112040",
    "fetched": "2026-10-22",
@@ -5763,6 +6018,48 @@
     "length_mm": 148,
     "boost_clock_mhz": 902,
     "cooling": "Passive"
+   }
+  },
+  "95261385": {
+   "url": "https://icecat.biz/p/product/95261385",
+   "fetched": "2027-01-01",
+   "category": "motherboard",
+   "brand": "ASUS",
+   "title": "ASUS ROG STRIX B550-F GAMING WIFI II AMD B550 Socket AM4 ATX",
+   "keys": [
+    "0195553453318",
+    "195553453318",
+    "4711081453314",
+    "4711081453321",
+    "90MB19V0M0EAY0"
+   ],
+   "names": [],
+   "specs": {
+    "socket": "AM4",
+    "chipset": "B550",
+    "form_factor": "ATX",
+    "memory_type": "DDR4",
+    "memory_slots": 4,
+    "memory_speeds": [
+     "4600",
+     "4400",
+     "4133",
+     "4000",
+     "3866",
+     "3600",
+     "3466",
+     "3200",
+     "3000",
+     "2800",
+     "2666",
+     "2400",
+     "2133"
+    ],
+    "sata_ports": 6,
+    "ethernet": "LAN 2.5 Gb/s",
+    "wireless": "Wi-Fi 6",
+    "raid_support": true,
+    "bios": "UEFI AMI"
    }
   },
   "95460440": {

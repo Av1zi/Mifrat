@@ -111,6 +111,10 @@ GENERATION_CELL = "__generation__"            # "דור 14" / "Series 2" -> Gen 
 STORAGE_TYPE_CELL = "__storage_type_cell__"   # 1PC "Storage / Storage Type", per category
 M2_SPEC_CELL = "__m2_spec_cell__"             # 1PC board "מפרט": "חיבורי M.2 PCIe: 2"
 PSU_PCIE_CELL = "__psu_pcie_cell__"           # "1x 12VHPWR" / "2x PCIe 6+2" -> counts
+MEMORY_SLOT_CELL = "__memory_slot_cell__"       # "2 חריצי DDR5 UDIMM" / "4" -> 2 / 4
+BOARD_MEMORY_CELL = "__board_memory__"         # "2x DDR5 UDIMM, Max 128GB" -> slots + max
+PSU_DIMS = "__psu_dims__"                      # "182 x 86 x 150mm" -> length_mm 182
+CASE_CLEARANCES = "__case_clearances__"        # cooler / GPU limits in one Hebrew cell
 MEMORY_MODULE_CELL = "__memory_module__"      # "UDIMM עם 288 פינים" -> DIMM
 
 SPECIAL_TOKENS = frozenset({
@@ -129,6 +133,7 @@ SPECIAL_TOKENS = frozenset({
     CONNECTORS_CELL, PACKAGING_CELL, DISPLAY_COUNT,
     GENERATION_CELL, STORAGE_TYPE_CELL, COMBINED_SPEED, MTBF_CELL,
     M2_SPEC_CELL, PSU_PCIE_CELL, MEMORY_MODULE_CELL,
+    MEMORY_SLOT_CELL, BOARD_MEMORY_CELL, PSU_DIMS, CASE_CLEARANCES,
 })
 
 # --------------------------------------------------------------------------
@@ -302,6 +307,10 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "מספר תהליכונים": "thread_count",
     },
     "gpu": {
+        # 1PC rows that no entry here read until Jan 2027.
+        "חיבור לספק כח": "external_power",
+        "ספק כח מומלץ": "recommended_psu_w",
+        "מידות הכרטיס": GPU_DIMENSIONS,
         "spec / specifications / core speed": "core_clock_mhz",
         "spec / specifications / memory speed": "memory_speed_gbps",
         "אריזה": PACKAGING_CELL,
@@ -409,6 +418,14 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "length": "length_mm",
     },
     "motherboard": {
+        # 1PC rows that no entry here read until Jan 2027.
+        "חריצים פנויים": MEMORY_SLOT_CELL,
+        "זכרון – חריצים פנויים": MEMORY_SLOT_CELL,
+        "כמות חריצי זכרון": "memory_slots",
+        "זכרון": BOARD_MEMORY_CELL,
+        "תמיכה במקסימום תדר שעון": MEMORY_SPEEDS,
+        "אחסון": STORAGE_SUPPORT,
+        "sata iii": CONNECTOR_COUNT_PREFIX + "sata_ports",
         # 1PC's catch-all "מפרט" (spec) row on boards holds the M.2 count
         # ("חיבורי M.2 PCIe: 2", "m.2: 4"); nothing else in it is read.
         "מפרט": M2_SPEC_CELL,
@@ -512,6 +529,9 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "זיכרון מקסימלי": "memory_max_gb",
         "מהירות זכרון": "memory_speeds",
         "מהירויות זכרון": "memory_speeds",
+        "מהירות זיכרון": MEMORY_SPEEDS,
+        "מהירויות זיכרון": MEMORY_SPEEDS,
+        "מהירות זיכרון נתמכת": MEMORY_SPEEDS,
         # Long-tail support-list spellings ("1866,2133,…,4133",
         # "Dual Channel DDR5-7000MHz OC"). Bare 4-digit numbers are only
         # read inside these explicitly speeds-labeled cells — never prose.
@@ -695,6 +715,11 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "משקל המוצר": "weight_g",
     },
     "psu": {
+        # 1PC rows that no entry here read until Jan 2027.
+        "חיבור לכרטיס מסך": PSU_PCIE_CELL,
+        "מחברי pcie": PSU_PCIE_CELL,
+        "מחברי pci-e 8 פינים": "pcie8_connectors",
+        "מידות": PSU_DIMS,
         "הספק": "wattage_w",
         "הספק (w)": "wattage_w",
         "יעילות": "efficiency",
@@ -768,6 +793,18 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "מודולרי / modular": "modular",
     },
     "case": {
+        # 1PC rows that no entry here read until Jan 2027.
+        "מקום לקירור נוזלי": RADIATOR_SUPPORT,
+        "תמיכה ברדיאטור mm": RADIATOR_SUPPORT,
+        "גודל לוח נתמך": MB_FORM_FACTORS,
+        "תאימות לוח אם": MB_FORM_FACTORS,
+        "גודל מקסימלי לכרטיס מסך במ״מ": "max_gpu_length_mm",
+        "אורך מקסימלי לכרטיס מסך": LENGTH_MM_PREFIX + "max_gpu_length_mm",
+        "האורך המרבי של כרטיס גרפי": LENGTH_MM_PREFIX + "max_gpu_length_mm",
+        "גובה מקסימלי לקירור מעבד במ״מ": "max_cooler_height_mm",
+        "גובה מקסימלי לקירור מעבד": LENGTH_MM_PREFIX + "max_cooler_height_mm",
+        "מגבלות מרחב": CASE_CLEARANCES,
+        "מרווחים מקסימליים": CASE_CLEARANCES,
         "סוג": "type",
         "תצורה": "type",
         "סוג מארז": "type",
@@ -846,6 +883,16 @@ _CATEGORY_RAW: dict[str, dict[str, str]] = {
         "תמיכה ברדיאטורים": RADIATOR_SUPPORT,
     },
     "cooler_air": {
+        # 1PC rows that no entry here read until Jan 2027.
+        "גובה clearance במ״מ": LENGTH_MM_PREFIX + "height_mm",
+        "גובה הקירור": LENGTH_MM_PREFIX + "height_mm",
+        "תאימות למעבדי intel": SOCKETS_CELL,
+        "תאימות למעבדי amd": SOCKETS_CELL,
+        "תאימות מעבדים intel": SOCKETS_CELL,
+        "תאימות מעבדי amd": SOCKETS_CELL,
+        "תאימות שקעי מעבד": SOCKETS_CELL,
+        "תושבות מעבד": SOCKETS_CELL,
+        "תושבות מעבד תואמות": SOCKETS_CELL,
         "גודל מאוורר": "fan_size_mm",
         "גודל מאוורר כ-": FAN_SIZE,
         # YahavPC prints the cooler's fan as a bare "size" ("120MM").

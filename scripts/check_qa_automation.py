@@ -18,7 +18,7 @@ sys.path.insert(0, str(ROOT))
 from scraper.specs.merge import Fact, TIER_MANUFACTURER, TIER_TITLE, TIER_VENDOR, merge_facts, same_value
 from scraper.specs.report import CoverageReport, _same_model_without_brand, _wording_only, case_id, qa_cases
 from scraper.specs.derive import cpu_generation, infer_specs
-from scraper.specs import build, labels, schema
+from scraper.specs import build, canon, labels, schema
 from scraper.specs import resolution
 from scraper.specs.resolvers.vendor_struct import parse_detail_specs
 from scraper.specs.merge import TIER_OVERRIDE
@@ -97,6 +97,48 @@ class GpuLengthCandidateTests(unittest.TestCase):
         self.assertEqual([claim.value for claim in facts["length_mm"]], [244])
         self.assertNotIn("length_mm", parse_detail_specs("gpu", {"Length": 244}))
         self.assertNotIn("length_mm", parse_detail_specs("gpu", {"length_mm": "24.4 cm"}))
+
+
+class ShopSheetRowTests(unittest.TestCase):
+    """Rows on 1PC spec sheets that the site did not read before January 2027."""
+
+    def test_shop_rows_keep_their_facts(self):
+        for category, rows, expected in (
+            ("motherboard", {"חריצים פנויים": "4 חריצי DDR5 UDIMM"}, {"memory_slots": 4}),
+            ("motherboard", {"זיכרון": "2x DDR5 UDIMM, Maximum 128GB"},
+             {"memory_slots": 2, "memory_max_gb": 128}),
+            ("motherboard", {"SATA III": "4× SATA 6G"}, {"sata_ports": 4}),
+            ("psu", {"חיבור לכרטיס מסך": "4X8 PIN", "מידות": "182 x 86 x 150mm"},
+             {"pcie8_connectors": 4, "length_mm": 182}),
+            ("psu", {"מחברי PCIe": "4x 8-Pin (6+2)"}, {"pcie62_connectors": 4}),
+            ("case", {"מגבלות מרחב": "גובה קירור CPU: 165 מ״מ אורך כרטיס גרפי (VGA): 400 מ״מ"},
+             {"max_cooler_height_mm": 165, "max_gpu_length_mm": 400}),
+            ("case", {"מקום לקירור נוזלי": "אין"}, {"radiator_support": {"None": 1}}),
+            ("case", {"מקום לקירור נוזלי": 'עד 360 מ"מ'}, {"radiator_support": {"360 mm": 1}}),
+            ("cooler_air", {"תאימות למעבדי INTEL": "1700 ,1851", "תאימות למעבדי AMD": "AM4/AM5"},
+             {"sockets": ["LGA1700", "LGA1851", "AM4", "AM5"]}),
+        ):
+            with self.subTest(rows=rows):
+                facts = parse_detail_specs(category, rows)
+                self.assertEqual({k: v[0].value for k, v in facts.items()}, expected)
+
+    def test_a_size_that_could_be_two_things_stays_empty(self):
+        self.assertNotIn("length_mm", parse_detail_specs("psu", {"מידות": "160x140x86"}))
+        self.assertNotIn("length_mm", parse_detail_specs("psu", {"מידות": "125 x 64 x 100mm"}))
+
+    def test_decimal_card_length_is_rounded_up(self):
+        facts = parse_detail_specs("gpu", {"מידות הכרטיס": "220.5 × 120.25 × 41.6 mm"})
+        self.assertEqual(facts["length_mm"][0].value, 221)
+
+    def test_title_facts(self):
+        from scraper.specs.resolvers.title_parse import parse_title
+        self.assertEqual(canon.canon_power_plug("8PINx1"), "1x8-pin")
+        for category, title, field, value in (
+                ("memory", "Lexar 16GB DDR5 5600 SO\u2011DIMM", "form_factor", "SO-DIMM"),
+                ("storage", "Lenovo VA 480GB M.2 SATA SSD", "interface", "SATA 6.0 Gb/s"),
+                ("case_fan", "Antec Neon ערכת 3 מאווררים 120mm", "quantity", 3)):
+            with self.subTest(title=title):
+                self.assertEqual(parse_title(category, title)[field][0].value, value)
 
 
 class ComparisonTests(unittest.TestCase):

@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from scraper.specs.merge import (  # noqa: E402
+    TIER_CATALOG,
     TIER_MANUFACTURER,
     TIER_OVERRIDE,
     TIER_REFERENCE,
@@ -727,6 +728,56 @@ def check_manufacturer_name_join(c: Checks) -> None:
          None, "another fan does not match (near miss)")
 
 
+def check_catalog_only_fills_blanks(c: Checks) -> None:
+    """A single 16GB module was sold as a 32GB kit because the Icecat sheet
+    outranked the shop (Jan 2027)."""
+    from unittest.mock import patch
+
+    from scraper.icecat import store
+    from scraper.specs.derive import infer_specs
+    from scraper.specs.resolvers.title_parse import parse_title
+
+    def sheet(category: str, brand: str, **values):
+        facts = {k: [Fact(value=v, tier=TIER_CATALOG, source="catalog:icecat", confidence=0.85)]
+                 for k, v in values.items()}
+        with patch.object(store, "facts_from", return_value=facts), \
+                patch.object(store, "load_index", return_value={}):
+            return store.facts_for(category, brand, ["X"])
+
+    def merged(category: str, *sources):
+        facts: dict[str, list[Fact]] = {}
+        for source in sources:
+            for field, items in source.items():
+                facts.setdefault(field, []).extend(items)
+        return merge_facts(category, facts).specs
+
+    kit = sheet("memory", "Klevv", module_count=2, module_size_gb=16, total_gb=32, cas_latency=30)
+    shop = parse_title("memory", "KLEVV BOLT V DDR5 16GB (1x16GB) 6000 CL30 KD5AGU880-60A300K")
+    sized = merged("memory", kit, shop)
+    c.eq([sized["module_count"], sized["module_size_gb"], sized["total_gb"]], [1, 16, 16],
+         "the shop's kit size beats the catalog sheet")
+    blank = merged("memory", kit)
+    c.eq([blank["module_count"], blank["total_gb"]], [2, 32], "a blank kit size is still filled")
+
+    c.eq(parse_title("memory", "DDR4 16GB (2\u00d78GB) 3200")["module_count"][0].value, 2,
+         "a multiplication sign is a kit size")
+
+    def drive(title: str):
+        specs: dict = {"capacity_gb": 2000}
+        infer_specs("storage", specs, {}, {"title": title})
+        return specs.get("type")
+
+    c.eq(drive("דיסק קשיח Toshiba S300 2TB"), "HDD", "a Hebrew hard disk title names the type")
+    c.ok(not drive("כונן פנימי Kingston 1TB"),
+         "a drive of unstated type stays blank (near miss)")
+
+    speeds = ["DDR5-8600", "DDR5-5600"]
+    c.ok(merged("motherboard", sheet("motherboard", "Gigabyte", memory_speeds=speeds))["memory_speeds"],
+         "Gigabyte's sheet fills blank board speeds")
+    c.ok("memory_speeds" not in sheet("motherboard", "ASUS", memory_speeds=speeds),
+         "another brand's sheet does not (near miss)")
+
+
 def main() -> int:
     checks = Checks()
     for group in (check_part_number_shape, check_model_prefers_a_name,
@@ -736,7 +787,7 @@ def main() -> int:
                   check_model_codes, check_yahav_bundle_title, check_psu_atx_revision,
                   check_storage_detail_note, check_values_coercion, check_derive_guards,
                   check_reference_score_guards, check_reference_pool,
-                  check_manufacturer_name_join):
+                  check_manufacturer_name_join, check_catalog_only_fills_blanks):
         group(checks)
 
     if checks.failures:
