@@ -77,7 +77,10 @@ def _flag(raw) -> bool | None:
 
 
 def _num(raw) -> float | None:
-    match = re.match(r"\s*(\d+(?:\.\d+)?)", str(raw or "").replace(",", ""))
+    # Some pages print "76,7": a comma before one or two last digits is a decimal
+    # point, before three it groups thousands.
+    text = re.sub(r"(?<=\d),(?=\d{1,2}(?!\d))", ".", str(raw or "")).replace(",", "")
+    match = re.match(r"\s*(\d+(?:\.\d+)?)", text)
     return float(match.group(1)) if match else None
 
 

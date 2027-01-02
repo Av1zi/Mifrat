@@ -121,6 +121,7 @@ export function formatSpecValue(value: SpecValue | undefined, lang: Lang): strin
   if (typeof value === "boolean") return value ? t(lang, "yesLabel") : t(lang, "noLabel");
   if (Array.isArray(value)) return value.map((item) => String(item)).join(", ");
   if (typeof value === "object") {
+    if (Object.keys(value).some((name) => /^none$/i.test(name))) return t(lang, "noLabel");
     return Object.entries(value)
       .map(([name, count]) => `${count}\u00d7 ${name}`)
       .join(", ");

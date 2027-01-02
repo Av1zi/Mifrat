@@ -2376,6 +2376,73 @@
     "model:motherboard:btf-hero-maximus-rog-wifi-z890-atx": [
       "1pc:205330",
       "tms:90MB1KG0-M0EAY0"
+    ],
+    "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm": [
+      "1pc:218548"
+    ],
+    "model:storage:0x4-pcie3-256gb-nvme-m22280": [
+      "tms:MS256GBNM300A-2280"
+    ],
+    "model:aio:3-loop-silent-360mm": [
+      "tms:BW025"
+    ],
+    "model:aio:360-omni-240mm": [
+      "tms:OMNI360ARGB"
+    ],
+    "model:cooler_air:ak620-gjd-r-whadmn": [
+      "1pc:222814"
+    ],
+    "model:case:217-lancool-black": [
+      "1pc:200047",
+      "tms:LAN217X"
+    ],
+    "model:case:02-black-c-compact-fd-light-rgb-tg-tint-tor1c-torrent-black": [
+      "1pc:111369",
+      "tms:FD-C-TOR1C-02"
+    ],
+    "model:case:04-c-compact-fd-solid-tor1c-torrent-black": [
+      "1pc:111372",
+      "tms:FD-C-TOR1C-04"
+    ],
+    "model:case:5000x-icue-smart-tg-black": [
+      "1pc:96947",
+      "tms:CC-9011212-WW"
+    ],
+    "model:case:4000x-icue-tg-black": [
+      "1pc:93776",
+      "tms:CC-9011204-WW"
+    ],
+    "model:case:c301g-v2-black": [
+      "1pc:162831",
+      "tms:GB-C301G-V2"
+    ],
+    "model:case:c301g-v2-white": [
+      "1pc:163357",
+      "tms:GB-C301GW-V2"
+    ],
+    "model:case:c500-panoramic-stealth-black": [
+      "1pc:207720",
+      "tms:GB-C500P-ST"
+    ],
+    "model:case:c500-ice-panoramic-stealth-white": [
+      "1pc:207719",
+      "tms:GB-C500PI-ST"
+    ],
+    "model:case:011-011d-black-case-dynamic-full-pc-pc-tower-black": [
+      "1pc:67325",
+      "tms:PC-011D"
+    ],
+    "model:case:011-case-dynamic-full-pc-tower-white": [
+      "1pc:206331",
+      "tms:PC-011DW"
+    ],
+    "model:case:h500m-mastercase-black": [
+      "1pc:78099",
+      "tms:MCM-H500M-IHNN-S00"
+    ],
+    "model:aio:240mm-light-loop-240mm-white": [
+      "1pc:171788",
+      "tms:BW021"
     ]
   },
   "products": {
@@ -2388,7 +2455,10 @@
       "psu_support": [
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1
+      }
     },
     "model:case:0-10232-2-761345-black": {
       "model": "VX310"
@@ -3012,7 +3082,12 @@
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:a3-case-white": {
       "type": "Micro ATX",
@@ -3020,11 +3095,21 @@
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:nx200m-black": {
       "fan_rear": "1 x 120 mm",
-      "max_gpu_length_mm": 275
+      "max_gpu_length_mm": 275,
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1
+      }
     },
     "model:case:01-7-c-compact-def7c-define-fd-black": {
       "max_gpu_length_mm": 341
@@ -3160,7 +3245,10 @@
     },
     "model:case:206-case-lancool-black": {
       "side_panel": "Tempered Glass",
-      "max_gpu_length_mm": 386
+      "max_gpu_length_mm": 386,
+      "radiator_support": {
+        "360 mm": 1
+      }
     },
     "model:case:216-case-mesh-mid-tower-black": {
       "side_panel": "Tempered Glass"
@@ -3233,7 +3321,8 @@
       "fan_rpm_max": 2400
     },
     "model:aio:360-omni-240mm": {
-      "radiator_size_mm": 360
+      "radiator_size_mm": 360,
+      "fan_count": 3
     },
     "model:aio:360l-core-masterliquid-360mm-white": {
       "fan_rpm_min": 650
@@ -3334,7 +3423,14 @@
     },
     "model:case:5000x-icue-ql-black": {
       "color": "White",
-      "max_gpu_length_mm": 400
+      "max_gpu_length_mm": 400,
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:psu:a1000gl-mag-pcie5-white": {
       "color": "White",
@@ -3401,7 +3497,13 @@
       "base_clock_ghz": 2.1
     },
     "model:case:3x120mm-5000t-fans-icue-mid-series-tower-white": {
-      "max_gpu_length_mm": 420
+      "max_gpu_length_mm": 420,
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:gpu:5070-geforce-ichill-rtx-x3-16gb": {
       "model": "GeForce RTX 5070 Ti iCHILL X3",
@@ -3672,7 +3774,12 @@
       "height_mm": 158
     },
     "model:case:215-lancool-black": {
-      "max_gpu_length_mm": 370
+      "max_gpu_length_mm": 370,
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:217-infinity-lancool-black": {
       "max_gpu_length_mm": 380
@@ -3681,7 +3788,10 @@
       "max_gpu_length_mm": 380
     },
     "model:case:207-digital-lan207dx-lancool-black": {
-      "max_gpu_length_mm": 375
+      "max_gpu_length_mm": 375,
+      "radiator_support": {
+        "360 mm": 1
+      }
     },
     "model:case:360-bf-flow-black": {
       "max_gpu_length_mm": 410
@@ -3696,10 +3806,16 @@
       "max_gpu_length_mm": 320
     },
     "model:case:c2m-case-black": {
-      "max_gpu_length_mm": 415
+      "max_gpu_length_mm": 415,
+      "radiator_support": {
+        "360 mm": 1
+      }
     },
     "model:case:c2m-white": {
-      "max_gpu_length_mm": 415
+      "max_gpu_length_mm": 415,
+      "radiator_support": {
+        "360 mm": 1
+      }
     },
     "model:case:04-c-def7c-fd-white": {
       "max_gpu_length_mm": 341
@@ -3734,10 +3850,22 @@
       "max_gpu_length_mm": 360
     },
     "model:case:01-black-c-compact-dark-fd-tg-tint-tor1c-torrent-black": {
-      "max_gpu_length_mm": 330
+      "max_gpu_length_mm": 330,
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "case:fractal-design:torrent-compact-white-tg-clear-tint": {
-      "max_gpu_length_mm": 330
+      "max_gpu_length_mm": 330,
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:360-hs-black": {
       "max_gpu_length_mm": 453
@@ -4187,7 +4315,12 @@
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:205-lancool-white": {
       "max_gpu_length_mm": 350
@@ -4208,10 +4341,18 @@
       "max_gpu_length_mm": 320
     },
     "model:case:h500-mastercase-grey": {
-      "max_gpu_length_mm": 410
+      "max_gpu_length_mm": 410,
+      "radiator_support": {
+        "240 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:h500p-mastercase-mesh-black": {
-      "max_gpu_length_mm": 412
+      "max_gpu_length_mm": 412,
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:h100-mastercase-grey": {
       "max_gpu_length_mm": 210,
@@ -4234,7 +4375,10 @@
       "psu_support": [
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1
+      }
     },
     "model:case:205m-lancool-mesh-oe744ms-snow-white": {
       "max_gpu_length_mm": 350
@@ -5153,7 +5297,10 @@
       "psu_support": [
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1
+      }
     },
     "model:case:a3-matx-wood-white": {
       "psu_support": [
@@ -5167,21 +5314,36 @@
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:a3-wood-white": {
       "psu_support": [
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:a3-wood-white-midtower": {
       "psu_support": [
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:b4-case-mesh-black": {
       "psu_support": [
@@ -5503,6 +5665,115 @@
     },
     "model:motherboard:btf-hero-maximus-rog-wifi-z890-atx": {
       "ethernet": "LAN 5 Gb/s"
+    },
+    "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm": {
+      "form_factor": "SO-DIMM"
+    },
+    "model:storage:0x4-pcie3-256gb-nvme-m22280": {
+      "pcie_gen": 3,
+      "interface": "M.2 PCIe 3.0 x4"
+    },
+    "model:aio:3-loop-silent-360mm": {
+      "airflow_cfm": 76.7
+    },
+    "model:cooler_air:ak620-gjd-r-whadmn": {
+      "height_mm": 161,
+      "sockets": [
+        "LGA1851",
+        "LGA1700",
+        "LGA1200",
+        "LGA1151",
+        "LGA1150",
+        "LGA1155",
+        "AM5",
+        "AM4"
+      ]
+    },
+    "model:case:217-lancool-black": {
+      "radiator_support": {
+        "360 mm": 1
+      }
+    },
+    "model:case:02-black-c-compact-fd-light-rgb-tg-tint-tor1c-torrent-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:04-c-compact-fd-solid-tor1c-torrent-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:5000x-icue-smart-tg-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:4000x-icue-tg-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:c301g-v2-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:c301g-v2-white": {
+      "radiator_support": {
+        "120 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:c500-panoramic-stealth-black": {
+      "radiator_support": {
+        "140 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:c500-ice-panoramic-stealth-white": {
+      "radiator_support": {
+        "140 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:011-011d-black-case-dynamic-full-pc-pc-tower-black": {
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:011-case-dynamic-full-pc-tower-white": {
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:h500m-mastercase-black": {
+      "radiator_support": {
+        "120 mm": 1,
+        "140 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:aio:240mm-light-loop-240mm-white": {
+      "fan_rpm_max": 2100
     }
   },
   "field_evidence": {
@@ -5728,6 +5999,14 @@
         "unit": "mm",
         "conditions": "Corsair Tech Specs checked 2026-12-27. Maximum GPU Length listed as 420mm.",
         "reason": "Catalog kept 400 vs rival 420. Corsair Tech Specs for CC-9011231-WW state 420mm. (Same correction as draft #91.)"
+      },
+      "radiator_support": {
+        "source": "https://www.corsair.com/tw/en/explorer/diy-builder/cases/corsair-5000t-5000t-lx-rgb/",
+        "variant": "CC-9011231-WW",
+        "label": "Radiator Support: front/top 360/280/240, side 360/240, rear 120",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:gpu:5070-geforce-ichill-rtx-x3-16gb": {
@@ -6796,6 +7075,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/lancool-215/",
+        "variant": "PC-215X",
+        "label": "Radiator Front: 1 x 280/360mm, Top: 1 x 240/280 mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:217-infinity-lancool-black": {
@@ -6826,6 +7113,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/lancool-207-digital/",
+        "variant": "LAN207DX",
+        "label": "360mm Radiator Support",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:360-bf-flow-black": {
@@ -6876,6 +7171,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.evetech.co.za/antec-c2m-argb-micro-atx-case-black/best-deal/27078",
+        "variant": "C2MARGB",
+        "label": "360mm radiator on top",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:c2m-white": {
@@ -6886,6 +7189,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.evetech.co.za/antec-c2m-argb-micro-atx-case-black/best-deal/27078",
+        "variant": "C2MARGB-W",
+        "label": "360mm radiator on top",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:04-c-def7c-fd-white": {
@@ -6992,6 +7303,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000180220-torrent-compact-radiator-compatibility",
+        "variant": "FD-C-TOR1C-01",
+        "label": "Front up to 360x120/280x140, bottom up to 240x120/280x140, rear 120",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "case:fractal-design:torrent-compact-white-tg-clear-tint": {
@@ -7002,6 +7321,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states the graphics card limit. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000180220-torrent-compact-radiator-compatibility",
+        "variant": "FD-C-TOR1C-03",
+        "label": "Front up to 360x120/280x140, bottom up to 240x120/280x140, rear 120",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:360-hs-black": {
@@ -8542,6 +8869,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/?p=129470",
+        "variant": "LAN206RX",
+        "label": "Supports 360 radiator at the top, front",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:a3-wood-black": {
@@ -8560,6 +8895,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
+        "variant": "A3X-WD",
+        "label": "Radiator: top 360/240, side 360/280/240, bottom 240",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:205-lancool-white": {
@@ -8580,6 +8923,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.newegg.ca/p/N82E16811129337",
+        "variant": "0-761345-81027-2",
+        "label": "Front radiator: 120 / 140 / 240mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:nx280-black": {
@@ -8640,6 +8991,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.coolermaster.com/en-in/products/mastercase-h500/",
+        "variant": "MCM-H500-IGNN-S01",
+        "label": "Radiator Support - Front 360mm, Top 240mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:h500p-mastercase-mesh-black": {
@@ -8650,6 +9009,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://www.coolermaster.com/en-global/products/mastercase-h500p-mesh-argb/",
+        "variant": "MCM-H500P-MGNN-S11",
+        "label": "Front 280mm, Top 360mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:h100-mastercase-grey": {
@@ -8724,6 +9091,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "PC-A4H2OA4",
+        "label": "Top: 1x 240mm (55mm max total thickness with fans)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:0-4-a4h2ox4-a4h2ox4-case-pc-black": {
@@ -8742,6 +9117,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "PC-A4H2OX4",
+        "label": "Top: 1x 240mm (55mm max total thickness with fans)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:205m-lancool-mesh-oe744ms-snow-white": {
@@ -11870,6 +12253,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/a4h2o/",
+        "variant": "A4H2OA5",
+        "label": "Top: 1x 240mm (55mm max total thickness with fans)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:0-4-case-q58-black": {
@@ -11890,6 +12281,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
+        "variant": "A3W",
+        "label": "Radiator: top 360/240, side 360/280/240, bottom 240",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:a3-case-black": {
@@ -11900,6 +12299,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
+        "variant": "A3X",
+        "label": "Radiator: top 360/240, side 360/280/240, bottom 240",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:a3-matx-wood-white": {
@@ -11920,6 +12327,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
+        "variant": "A3X-WDG",
+        "label": "Radiator: top 360/240, side 360/280/240, bottom 240",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:a3-wood-white": {
@@ -11930,6 +12345,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
+        "variant": "A3W-WD",
+        "label": "Radiator: top 360/240, side 360/280/240, bottom 240",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:a3-wood-white-midtower": {
@@ -11940,6 +12363,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://www.adorama.com/lian-li-a3-matx-micro-tower-computer-case/p/lia3matxbk",
+        "variant": "A3W-WDG",
+        "label": "Radiator: top 360/240, side 360/280/240, bottom 240",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:case:b4-case-mesh-black": {
@@ -12512,6 +12943,14 @@
         "unit": "mm",
         "conditions": "Checked 2027-01-01 against the source page.",
         "reason": "No shop row or sheet filled this compatibility field."
+      },
+      "radiator_support": {
+        "source": "https://www.corsair.com/ww/en/p/pc-cases/cc-9011212-ww/icue-5000x-rgb-tempered-glass-mid-tower-atx-pc-smart-case-black-cc-9011212-ww",
+        "variant": "CC-9011233-WW",
+        "label": "Radiator compatibility: 120, 140, 240, 280, 360 mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
       }
     },
     "model:motherboard:b850-f-gaming-neo-rog-strix-wifi7-atx": {
@@ -12612,6 +13051,202 @@
         "unit": "text",
         "conditions": "Read from the saved copy of the shop page for this exact listing.",
         "reason": "The shop states a 5 Gb/s port; the Icecat sheet names only a 2.5 Gb/s one."
+      }
+    },
+    "model:memory:16g21-3200-cl22-dimm-es-psh-so-16gb-3200mhz-cl22-dimm": {
+      "form_factor": {
+        "source": "https://www.pccomponentes.com/memoria-ram-apacer-es-16g21-psh-16gb-ddr4-3200mhz-cl22-sodimm-1-2v",
+        "variant": "ES.16G21.PSH",
+        "label": "SO-DIMM, 260 pins",
+        "unit": "type",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "The shop title says SO-DIMM for laptops, its spec table says desktop UDIMM."
+      }
+    },
+    "model:storage:0x4-pcie3-256gb-nvme-m22280": {
+      "pcie_gen": {
+        "source": "https://tms.co.il/ssd-drives/maxsun-ms256gbnm300a-2280",
+        "variant": "MS256GBNM300A-2280",
+        "label": "PCIe3.0x4",
+        "unit": "generation",
+        "conditions": "Read from the saved shop title for this exact listing.",
+        "reason": "The shop title and the other NM300A sizes say PCIe 3.0, its spec table says Gen4."
+      },
+      "interface": {
+        "source": "https://tms.co.il/ssd-drives/maxsun-ms256gbnm300a-2280",
+        "variant": "MS256GBNM300A-2280",
+        "label": "PCIe3.0x4 NVMe M.2",
+        "unit": "interface",
+        "conditions": "Read from the saved shop title for this exact listing.",
+        "reason": "The shop title and the other NM300A sizes say PCIe 3.0, its spec table says Gen4."
+      }
+    },
+    "model:aio:3-loop-silent-360mm": {
+      "airflow_cfm": {
+        "source": "https://www.bequiet.com/en/watercooler/5398",
+        "variant": "BW025",
+        "label": "Airflow at 100% PWM / 12V: 76,7 cfm",
+        "unit": "CFM",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "The decimal comma was read as 767."
+      }
+    },
+    "model:aio:360-omni-240mm": {
+      "fan_count": {
+        "source": "https://tms.co.il/cpu-cooling/antec-omni360argb",
+        "variant": "OMNI360ARGB",
+        "label": "360 mm radiator with 120 mm fans",
+        "unit": "fans",
+        "conditions": "Read from the saved shop page for this exact listing.",
+        "reason": "The shop row counts 2 radiators on a 360 mm cooler, and it was read as 2 fans."
+      }
+    },
+    "model:cooler_air:ak620-gjd-r-whadmn": {
+      "height_mm": {
+        "source": "https://deepcool.com/products/Cooling/cpuaircoolers/AK620-DIGITAL-SE-Performance-CPU-Cooler-With-A-Status-Display/2025/21605.shtml",
+        "variant": "AK620 DIGITAL SE white (R-AK620-WHADMN-GJD)",
+        "label": "Product size 129 x 138 x 161 mm (L x W x H)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-01 against the source page; the white and black versions share one page.",
+        "reason": "No shop row filled this compatibility field."
+      },
+      "sockets": {
+        "source": "https://deepcool.com/products/Cooling/cpuaircoolers/AK620-DIGITAL-SE-Performance-CPU-Cooler-With-A-Status-Display/2025/21605.shtml",
+        "variant": "AK620 DIGITAL SE white (R-AK620-WHADMN-GJD)",
+        "label": "Application",
+        "unit": "sockets",
+        "conditions": "Checked 2027-01-01 against the source page; the white and black versions share one page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:217-lancool-black": {
+      "radiator_support": {
+        "source": "https://techpowerup.com/review/lian-li-lancool-217",
+        "variant": "LAN217X",
+        "label": "Top radiator up to 360 mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:02-black-c-compact-fd-light-rgb-tg-tint-tor1c-torrent-black": {
+      "radiator_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000180220-torrent-compact-radiator-compatibility",
+        "variant": "FD-C-TOR1C-02",
+        "label": "Front up to 360x120/280x140, bottom up to 240x120/280x140, rear 120",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:04-c-compact-fd-solid-tor1c-torrent-black": {
+      "radiator_support": {
+        "source": "https://support.fractal-design.com/support/solutions/articles/4000180220-torrent-compact-radiator-compatibility",
+        "variant": "FD-C-TOR1C-04",
+        "label": "Front up to 360x120/280x140, bottom up to 240x120/280x140, rear 120",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:5000x-icue-smart-tg-black": {
+      "radiator_support": {
+        "source": "https://www.corsair.com/ww/en/p/pc-cases/cc-9011212-ww/icue-5000x-rgb-tempered-glass-mid-tower-atx-pc-smart-case-black-cc-9011212-ww",
+        "variant": "CC-9011212-WW",
+        "label": "Radiator compatibility: 120, 140, 240, 280, 360 mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:4000x-icue-tg-black": {
+      "radiator_support": {
+        "source": "https://cdwg.com/product/corsair-icue-4000x-rgb-tower-atx/7393397",
+        "variant": "CC-9011204-WW",
+        "label": "Radiator: front 120/140/240/280/360, top 120/140/240/280",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:c301g-v2-black": {
+      "radiator_support": {
+        "source": "https://www.gigabyte.com/in/PC-Case/GB-C301G-TYPE-C-V2/sp",
+        "variant": "GB-C301G-V2",
+        "label": "Radiator Support - Front: Max 360mm, Top: Max 360mm, Rear: Max 120mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:c301g-v2-white": {
+      "radiator_support": {
+        "source": "https://www.gigabyte.com/in/PC-Case/GB-C301G-TYPE-C-V2/sp",
+        "variant": "GB-C301GW-V2",
+        "label": "Radiator Support - Front: Max 360mm, Top: Max 360mm, Rear: Max 120mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:c500-panoramic-stealth-black": {
+      "radiator_support": {
+        "source": "https://www.gigabyte.com/PC-Case/GB-C500P-ST/sp",
+        "variant": "GB-C500P-ST",
+        "label": "Top: Max 360mm, Side: Max 360mm, Rear: Max 140mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:c500-ice-panoramic-stealth-white": {
+      "radiator_support": {
+        "source": "https://www.gigabyte.com/PC-Case/GB-C500P-ST/sp",
+        "variant": "GB-C500PI-ST",
+        "label": "Top: Max 360mm, Side: Max 360mm, Rear: Max 140mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:011-011d-black-case-dynamic-full-pc-pc-tower-black": {
+      "radiator_support": {
+        "source": "https://lian-li.com/product/pc-o11-dynamic/",
+        "variant": "PC-011D",
+        "label": "Top 360/280, side 360, bottom 360",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:011-case-dynamic-full-pc-tower-white": {
+      "radiator_support": {
+        "source": "https://lian-li.com/product/pc-o11-dynamic/",
+        "variant": "PC-011DW",
+        "label": "Top 360/280, side 360, bottom 360",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:case:h500m-mastercase-black": {
+      "radiator_support": {
+        "source": "https://www.coolermaster.com/en-global/products/mastercase-h500m/",
+        "variant": "MCM-H500M-IHNN-S00",
+        "label": "Front 360mm, Top 360mm, Rear 120mm/140mm",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02 against the source page.",
+        "reason": "No shop row filled this compatibility field."
+      }
+    },
+    "model:aio:240mm-light-loop-240mm-white": {
+      "fan_rpm_max": {
+        "source": "https://www.bequiet.com/en/watercooler/5185",
+        "variant": "BW021",
+        "label": "Fan speed at 100% PWM",
+        "unit": "rpm",
+        "conditions": "Read from the saved be quiet! page for this exact part number.",
+        "reason": "The reference row said 2900, which is not the fan speed."
       }
     }
   }

@@ -277,6 +277,14 @@ describe("case fit: form factor, GPU length, cooler height, radiator", () => {
     expect(codes({ cooler: exact, case: case_ })).toEqual([]);
   });
 
+  it("warns on any radiator when the shop says the case takes none", () => {
+    const none = product("c", "Case", { radiator_support: { None: 1 } });
+    const aio = product("k", "AIO", { radiator_size_mm: 240 });
+    const air = product("k", "Tower", { height_mm: 120 });
+    expect(codes({ case: none, cooler: aio })).toEqual(["radiator"]);
+    expect(codes({ case: none, cooler: air })).toEqual([]);
+  });
+
   it("warns when the AIO radiator is larger than every size the case lists", () => {
     const case_ = product("c", "Case", {
       radiator_support: { "240 mm": 1, "280 mm": 1 },

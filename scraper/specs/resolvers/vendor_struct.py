@@ -249,8 +249,8 @@ _LENGTH_RE = re.compile(r"(?i)\bL\s*=\s*(\d+(?:[.,]\d+)?)")
 # The count always LEADS the word 'SATA' — 'SATA 6Gb/s' has the number after
 # it and a junk-drawer cell prints 'PCIe 4.0 x4 / SATA mode', so neither is
 # guessed. Both patterns are searched in order of specificity.
-_SATA_PORTS_RE = re.compile(r"(?<![\d.])(\d{1,2})\s*x\s*SATA", re.I)
-_SATA_PORTS_HE_RE = re.compile(r"(?<![\d.])(\d{1,2})\s*(?:x\s*)?חיבורי\s*SATA")
+_SATA_PORTS_RE = re.compile(r"(?<![\d.])(\d{1,2})\s*[x×]\s*SATA", re.I)
+_SATA_PORTS_HE_RE = re.compile(r"(?<![\d.])(\d{1,2})\s*(?:x\s*)?(?:חיבורי|יציאות)\s*SATA")
 # (display label, regex the vendor spelling must match, field). The regex
 # form lets "DisplayPort"/"Display Port"/"Mini DisplayPort" all resolve to
 # the one port type (see _emit_gpu_outputs).
@@ -539,7 +539,9 @@ def _gpu_length_mm(text: str) -> float | None:
 def _emit_gpu_dimensions(facts: dict, category: str, value, source: str) -> None:
     number = _gpu_length_mm(str(value or ""))
     if number is not None:
-        _emit(facts, category, "length_mm", number, source, 0.8)
+        # Whole millimetres, rounded up: "262.1" used to be dropped as not an
+        # integer, and a card must never look shorter than it is.
+        _emit(facts, category, "length_mm", math.ceil(number), source, 0.8)
 
 
 def _emit_scoped_gpu_length(facts: dict, label, raw, *, scalar: bool, gaps) -> None:
@@ -880,6 +882,11 @@ def _emit_fan_mount_cell(facts: dict, category: str, field: str, value, source: 
 def _emit_radiator_support(facts: dict, category: str, value, source: str) -> None:
     """'עליון: 120 / 240 מ\"מ' -> {'120 mm': 1, '240 mm': 1} (sizes only)."""
     text = str(value or "")
+    if re.fullmatch(r"\s*(?:ללא|אין|לא נתמך|none|אינו תומך קירור נוזלי)\s*\.?\s*", text, re.I):
+        # The page says no radiator fits. That is a fact the builder can warn
+        # on, unlike an empty field.
+        _emit(facts, category, "radiator_support", {"None": 1}, source, 0.7)
+        return
     if re.search(r"לא נתמך|none", text, re.I):
         return
     sizes = []
@@ -1218,7 +1225,7 @@ def _emit_storage_support(facts: dict, category: str, value, source: str) -> Non
     """Ivory storage cell -> M.2 count / SATA ports / RAID."""
     text = str(value or "")
     m2 = 0
-    match = re.search(r"(?<![\d.])(\d{1,2})\s*x\s*M\.2", text, re.I)
+    match = re.search(r"(?<![\d.])(\d{1,2})\s*(?:[x×]|חיבורי|חריצי)\s*M\.2", text, re.I)
     if match:
         m2 = int(match.group(1))
     slots = {slot for slot in re.findall(r"M\.2_(\d{1,2})\b", text)}
@@ -1632,7 +1639,7 @@ def _emit_mtbf(facts: dict, category: str, value, source: str) -> None:
 # \u200f: 1PC pastes right-to-left marks between the colon and the digit.
 _PSU_PCIE_PART_RE = re.compile(
     r"(?<![\d.])(\d{1,2})\s*[x×]\s*(12\s*VHPWR|12\s*V[\s-]*2\s*[x×]\s*6|16[\s-]*pin|"
-    r"PCI-?e\s*6\s*\+\s*2|6\s*\+\s*2|PCI-?e\s*8(?:[\s-]*pin)?|PCI-?e\s*6(?:[\s-]*pin)?)", re.I)
+    r"PCI-?e\s*6\s*\+\s*2|\(?6\s*\+\s*2|8[\s-]*pin(?:\s*\(6\s*\+\s*2\))?|PCI-?e\s*8(?:[\s-]*pin)?|PCI-?e\s*6(?:[\s-]*pin)?)", re.I)
 
 
 def _emit_psu_pcie_cell(facts: dict, category: str, value, source: str) -> None:
@@ -1666,6 +1673,48 @@ def _emit_m2_spec_cell(facts: dict, category: str, value, source: str) -> None:
         count = m2_slot_count(matches)
         _emit(facts, category, "m2_slots", matches if count is None else count, source, 0.8,
               evidence={"label": "מפרט", "raw": value})
+
+
+def _emit_memory_slot_cell(facts: dict, category: str, value, source: str) -> None:
+    """'4' / '2 חריצי DDR5 UDIMM' / '2× DDR5 DIMM' -> memory_slots."""
+    match = re.match(r"\s*(\d{1,2})\s*(?:$|[x×*]?\s*(?:חריצי\s+)?DDR\d)", str(value or ""), re.I)
+    if match and 1 <= int(match[1]) <= 32:
+        _emit(facts, category, "memory_slots", int(match[1]), source, 0.8)
+
+
+def _emit_board_memory(facts: dict, category: str, value, source: str) -> None:
+    """'2x DDR5 UDIMM, Maximum 128GB' -> slots and the board's maximum."""
+    text = str(value or "")
+    _emit_memory_slot_cell(facts, category, text, source)
+    match = re.search(r"(?:max(?:imum)?(?:\s+memory)?(?:\s+capacity)?|מרבי|מקסימום|עד)\s*:?\s*(\d{2,4})\s*GB",
+                      text, re.I)
+    if match:
+        _emit(facts, category, "memory_max_gb", int(match[1]), source, 0.75)
+
+
+def _emit_psu_dims(facts: dict, category: str, value, source: str) -> None:
+    """'182 x 86 x 150mm' -> length 182.
+
+    Shops print the three sides in any order. An ATX unit is always 150 mm
+    wide and 86 mm high, so the third side is the length; any other size
+    (SFX, or a side that is neither) is left empty rather than guessed."""
+    sides = re.findall(r"\d+(?:\.\d+)?", str(value or ""))[:3]
+    if len(sides) == 3 and "150" in sides and "86" in sides:
+        sides.remove("150")
+        sides.remove("86")
+        length = float(sides[0])
+        if 120 <= length <= 250:
+            _emit(facts, category, "length_mm", int(round(length)), source, 0.8)
+
+
+def _emit_case_clearances(facts: dict, category: str, value, source: str) -> None:
+    """'גובה קירור CPU: 165 מ״מ אורך כרטיס גרפי (VGA): 400 מ״מ …'."""
+    for field, pattern in (
+            ("max_cooler_height_mm", r"גובה קירור[^:\d]*:\s*(?:עד\s*)?(\d{2,3})(?!\d)"),
+            ("max_gpu_length_mm", r"אורך כרטיס[^:\d]*:\s*(?:עד\s*)?(\d{3})(?!\d)")):
+        match = re.search(pattern, str(value or ""))
+        if match:
+            _emit(facts, category, field, int(match[1]), source, 0.8)
 
 
 _DISPLAY_COUNT_RE = re.compile(r"(?<![\d.])(\d{1,2})(?![.\d])")
@@ -1819,6 +1868,13 @@ def _apply_special(facts: dict, category: str, token: str, value, source: str,
     if token == labels.PSU_PCIE_CELL:
         _emit_psu_pcie_cell(facts, category, value, source)
         return True
+    for cell, emit in ((labels.MEMORY_SLOT_CELL, _emit_memory_slot_cell),
+                       (labels.BOARD_MEMORY_CELL, _emit_board_memory),
+                       (labels.PSU_DIMS, _emit_psu_dims),
+                       (labels.CASE_CLEARANCES, _emit_case_clearances)):
+        if token == cell:
+            emit(facts, category, value, source)
+            return
     if token == labels.M2_SPEC_CELL:
         _emit_m2_spec_cell(facts, category, value, source)
         return True

@@ -359,6 +359,19 @@ def _disambiguate_duplicate_names(products: list[dict]) -> None:
             if part and part.lower() not in name.lower():
                 product["canonical_name"] = f"{name} ({part})"
                 changed += 1
+        # No part number to tell them apart: say what the shop's title says.
+        if len({p["canonical_name"] for p in group}) == 1:
+            colors = {str((p.get("specs") or {}).get("color") or "") for p in group}
+            for product in group:
+                titles = [str(o.get("title_raw") or "") for o in product.get("offers") or []]
+                color = str((product.get("specs") or {}).get("color") or "")
+                if len(colors) > 1 and "/" in color:
+                    product["canonical_name"] += f" ({color})"
+                    changed += 1
+                elif product.get("category") == "case" and titles and all(
+                        "ומאווררים" in title for title in titles):
+                    product["canonical_name"] += " (with fans)"
+                    changed += 1
     if changed:
         print(f"  disambiguated {changed} duplicate canonical names")
 

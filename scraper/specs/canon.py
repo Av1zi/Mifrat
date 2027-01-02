@@ -876,9 +876,12 @@ _POWER_PLUG_RE = re.compile(r"^(\d{1,2}) ?[x×] ?(\d{1,2}) ?-? ?pin$", re.I)
 def canon_power_plug(value):
     """GPU power plug: '1x 8-pin' / '3 x 8-pin' / '1 x 16-pin' -> '1x8-pin', the
     spelling the direct rows ship, so one plug kind is one filter value."""
-    match = _POWER_PLUG_RE.match(" ".join(str(value).split()))
+    text = " ".join(str(value).split())
+    match = _POWER_PLUG_RE.match(text)
     if not match:
-        return value
+        # "8PINx1" / "16-pin x 1": the count after the plug.
+        swapped = re.match(r"^(\d{1,2}) ?-? ?pin ?[x×] ?(\d)$", text, re.I)
+        return f"{int(swapped[2])}x{int(swapped[1])}-pin" if swapped else value
     return f"{int(match.group(1))}x{int(match.group(2))}-pin"
 
 

@@ -77,7 +77,7 @@ def main() -> int:
                                     };
                                 }""")
                                 assert layout["overflow"] <= 1, f"horizontal overflow: {layout['overflow']}px"
-                                assert len(layout["controls"]) == (2 if width < 640 else 5), "missing header control"
+                                assert len(layout["controls"]) == (2 if width < 640 else 6), "missing header control"
                                 if width < 640:
                                     header = page.locator(".site-header").bounding_box()
                                     assert header and header["height"] <= 104, f"phone header is {header['height']}px tall"
