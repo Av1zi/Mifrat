@@ -704,6 +704,15 @@ _SHOP_ARTICLE_RE = re.compile(r"\d{12,14}|fnt1[a-z]{2}\d{5}(?:\d{2})?")
 _PCIE_LANES_RE = re.compile(r"(?:m\.2\s*)?(?:pcie\s*)?(?:gen\s*)?(\d)(?:\.0)?\s*x\s*(\d+)", re.I)
 
 
+def _code_spells_it(field, value, specs) -> bool:
+    """A letter the code states outright, which beats a maker's family page."""
+    if field == "lighting":
+        return value == "No"
+    letter = {"White": "W", "Black": "K"}.get(value) if field == "color" else None
+    return bool(letter) and any(str(code).upper().endswith(letter)
+                                for code in specs.get("part_numbers") or [])
+
+
 def _model_padding(final_value, dropped, category) -> bool:
     """Two names that differ only by words that name no other model."""
     if category == "cpu":
@@ -1160,8 +1169,10 @@ def _audit_reason(category: str, field: str | None, conflict: dict, field_confli
             return "compatible_manufacturer"
     if not review_required and not identity_uncertain and final_value is not None:
         seen = (kept.get("value"), dropped.get("value"))
-        if (final_source == "part_number" and field in {"color", "ecc", "form_factor", "total_gb", "lighting"}
-                and not str(dropped.get("source") or "").startswith(("manufacturer:", "override"))):
+        if (final_source == "part_number"
+                and field in {"color", "ecc", "form_factor", "total_gb", "lighting", "speed_mhz"}
+                and (not str(dropped.get("source") or "").startswith(("manufacturer:", "override"))
+                     or _code_spells_it(field, final_value, specs or {}))):
             # The maker spells it in this kit's own part number.
             return "maker_part_code"
         if field == "part_numbers" and isinstance(final_value, list) and isinstance(dropped.get("value"), list):

@@ -20871,6 +20871,669 @@
         "source": "https://www.sandisk.com/en-gb/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd.sku=SDSP51500GAN-000E0",
         "reason": "The 500 GB Optimus 5100 has one model number, SDSP51500GAN-000E0; 1PC lists it twice."
       }
+    },
+    {
+      "case_id": "spec_conflict|model:case:m-o11-vision-white|type",
+      "values": {
+        "kept": "minitower",
+        "dropped": "midtower",
+        "detail": null,
+        "rule": null
+      },
+      "category": "case",
+      "metric": "type",
+      "listing_keys": [
+        "1pc:218346",
+        "ivory:162142",
+        "tms:O11VMW"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "minitower",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:218346"
+        },
+        {
+          "value": "midtower",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "ivory:162142"
+        }
+      ],
+      "published": {
+        "value": "minitower",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://lian-li.com/product/o11-vision-m/",
+        "reason": "A compact M-ATX / Mini-ITX case."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:2-cmh32gx5m2b6000c30-32gb-x2-cl30-rgb-black|color",
+      "values": {
+        "kept": "black",
+        "dropped": "white",
+        "detail": null,
+        "rule": null
+      },
+      "category": "memory",
+      "metric": "color",
+      "listing_keys": [
+        "1pc:222839"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "white",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:corsair",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "3252600030",
+            "source_url": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "fingerprint": "93c35dcaf8bbaed36fdab69168522406e59a0edc4acdc96b683e196eb524f1d1",
+            "sku_keys": [
+              "3252600030",
+              "CMH32GX5M2B6000C30W"
+            ],
+            "meaning": "color",
+            "unit": null,
+            "origin": "manufacturer:https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "complete": true
+          }
+        },
+        {
+          "value": "black",
+          "tier": "part_number",
+          "rank": -0.5,
+          "source": "part_number",
+          "evidence": {
+            "origin": "part_number:CMH32GX5M2B6000C30",
+            "raw": "CMH32GX5M2B6000C30"
+          }
+        }
+      ],
+      "published": {
+        "value": "black",
+        "source": "part_number"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.memoryexpress.com/Products/MX00128483",
+        "reason": "The Intel (C30) Vengeance RGB kit without a W suffix is black."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black|color",
+      "values": {
+        "kept": "white",
+        "dropped": "black",
+        "detail": null,
+        "rule": null
+      },
+      "category": "memory",
+      "metric": "color",
+      "listing_keys": [
+        "1pc:222836",
+        "tms:CMP32GX5M2B6000Z30"
+      ],
+      "reviewed_scope": [
+        {
+          "consistency": {
+            "category": "memory",
+            "kind": "spec_conflict",
+            "rule": "title_witness",
+            "field": "color",
+            "kept": "Gray",
+            "dropped": "White",
+            "detail": "title witness: 1pc, tms state Gray against the manufacturer value White"
+          }
+        },
+        {
+          "value": "white",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:corsair",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "3252600030",
+            "source_url": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "fingerprint": "93c35dcaf8bbaed36fdab69168522406e59a0edc4acdc96b683e196eb524f1d1",
+            "sku_keys": [
+              "3252600030",
+              "CMH32GX5M2B6000C30W"
+            ],
+            "meaning": "color",
+            "unit": null,
+            "origin": "manufacturer:https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "complete": true
+          }
+        },
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Black",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:222836"
+              }
+            ]
+          }
+        },
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:222836"
+        },
+        {
+          "value": "gray",
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "1pc:222836"
+        },
+        {
+          "value": "gray",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CMP32GX5M2B6000Z30"
+        },
+        {
+          "value": "gray",
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "tms:CMP32GX5M2B6000Z30"
+        }
+      ],
+      "published": {
+        "value": "gray",
+        "source": "witness"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/ww/en/p/memory/cmp32gx5m2b6000z30/dominator-titanium-rgb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-memory-kit-white-cmp32gx5m2b6000z30",
+        "reason": "Corsair names CMP32GX5M2B6000Z30 Grey; the white kit is Z30W."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black|color",
+      "values": {
+        "kept": "white",
+        "dropped": "gray",
+        "detail": null,
+        "rule": null
+      },
+      "category": "memory",
+      "metric": "color",
+      "listing_keys": [
+        "1pc:222836",
+        "tms:CMP32GX5M2B6000Z30"
+      ],
+      "reviewed_scope": [
+        {
+          "consistency": {
+            "category": "memory",
+            "kind": "spec_conflict",
+            "rule": "title_witness",
+            "field": "color",
+            "kept": "Gray",
+            "dropped": "White",
+            "detail": "title witness: 1pc, tms state Gray against the manufacturer value White"
+          }
+        },
+        {
+          "value": "white",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:corsair",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "3252600030",
+            "source_url": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "fingerprint": "93c35dcaf8bbaed36fdab69168522406e59a0edc4acdc96b683e196eb524f1d1",
+            "sku_keys": [
+              "3252600030",
+              "CMH32GX5M2B6000C30W"
+            ],
+            "meaning": "color",
+            "unit": null,
+            "origin": "manufacturer:https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "complete": true
+          }
+        },
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Black",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:222836"
+              }
+            ]
+          }
+        },
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:222836"
+        },
+        {
+          "value": "gray",
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "1pc:222836"
+        },
+        {
+          "value": "gray",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CMP32GX5M2B6000Z30"
+        },
+        {
+          "value": "gray",
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "tms:CMP32GX5M2B6000Z30"
+        }
+      ],
+      "published": {
+        "value": "gray",
+        "source": "witness"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/ww/en/p/memory/cmp32gx5m2b6000z30/dominator-titanium-rgb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-memory-kit-white-cmp32gx5m2b6000z30",
+        "reason": "Corsair names CMP32GX5M2B6000Z30 Grey; the white kit is Z30W."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black|color",
+      "values": {
+        "kept": "gray",
+        "dropped": "white",
+        "detail": "titlewitness:1pc,tmsstategrayagainstthemanufacturervaluewhite",
+        "rule": "title_witness"
+      },
+      "category": "memory",
+      "metric": "color",
+      "listing_keys": [
+        "1pc:222836",
+        "tms:CMP32GX5M2B6000Z30"
+      ],
+      "reviewed_scope": [
+        {
+          "consistency": {
+            "category": "memory",
+            "kind": "spec_conflict",
+            "rule": "title_witness",
+            "field": "color",
+            "kept": "Gray",
+            "dropped": "White",
+            "detail": "title witness: 1pc, tms state Gray against the manufacturer value White"
+          }
+        },
+        {
+          "value": "white",
+          "tier": "manufacturer",
+          "rank": 0.5,
+          "source": "manufacturer:corsair",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "3252600030",
+            "source_url": "https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "fingerprint": "93c35dcaf8bbaed36fdab69168522406e59a0edc4acdc96b683e196eb524f1d1",
+            "sku_keys": [
+              "3252600030",
+              "CMH32GX5M2B6000C30W"
+            ],
+            "meaning": "color",
+            "unit": null,
+            "origin": "manufacturer:https://www.corsair.com/us/en/p/memory/cmh32gx5m2b6000c30w/vengeance-rgb-32gb-2x16gb-ddr5-dram-6000mt-s-cl30-memory-kit-white-cmh32gx5m2b6000c30w",
+            "complete": true
+          }
+        },
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "Black",
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "1pc:222836"
+              }
+            ]
+          }
+        },
+        {
+          "value": "black",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "1pc:222836"
+        },
+        {
+          "value": "gray",
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "1pc:222836"
+        },
+        {
+          "value": "gray",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:CMP32GX5M2B6000Z30"
+        },
+        {
+          "value": "gray",
+          "tier": "title",
+          "rank": 2,
+          "source": "title",
+          "listing_key": "tms:CMP32GX5M2B6000Z30"
+        }
+      ],
+      "published": {
+        "value": "gray",
+        "source": "witness"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.corsair.com/ww/en/p/memory/cmp32gx5m2b6000z30/dominator-titanium-rgb-2x16gb-ddr5-dram-6000mt-s-cl30-amd-memory-kit-white-cmp32gx5m2b6000z30",
+        "reason": "Corsair names CMP32GX5M2B6000Z30 Grey; the white kit is Z30W."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:6000-cl30-fit-v-16gb-x1-6000mhz-cl30-black|module_count",
+      "values": {
+        "kept": 1,
+        "dropped": 2,
+        "detail": null,
+        "rule": null
+      },
+      "category": "memory",
+      "metric": "module_count",
+      "listing_keys": [
+        "tms:KD5AGU880-60A300K"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 2,
+          "tier": "weak",
+          "rank": 3,
+          "source": "catalog:icecat:klevv",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "588060300",
+            "source_url": "https://icecat.biz/p/product/131545922",
+            "fingerprint": "0541456289dc4105c9343f9499a7e2b48b25554c59a66926b16c6ef609c83352",
+            "sku_keys": [
+              "4895194968160",
+              "588060300",
+              "KD5AGU88060A300F"
+            ],
+            "meaning": "module_count",
+            "unit": null,
+            "origin": "catalog:icecat:https://icecat.biz/p/product/131545922",
+            "complete": true
+          }
+        },
+        {
+          "value": 1,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": 1,
+                "tier": "vendor",
+                "rank": 1,
+                "source": "vendor:detail",
+                "listing_key": "tms:KD5AGU880-60A300K"
+              }
+            ]
+          }
+        }
+      ],
+      "published": {
+        "value": 1,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.canadacomputers.com/en/desktop-memory/298140/klevv-fit-v-16gb-1x16gb-ddr5-6000mhz-cl30-udimm-kd5agu880-60a300k.html",
+        "reason": "KD5AGU880-60A300K is one 16 GB module."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:6000-cl30-fit-v-16gb-x1-6000mhz-cl30-black|total_gb",
+      "values": {
+        "kept": 16,
+        "dropped": 32,
+        "detail": null,
+        "rule": null
+      },
+      "category": "memory",
+      "metric": "total_gb",
+      "listing_keys": [
+        "tms:KD5AGU880-60A300K"
+      ],
+      "reviewed_scope": [
+        {
+          "value": 32,
+          "tier": "weak",
+          "rank": 3,
+          "source": "catalog:icecat:klevv",
+          "evidence": {
+            "match_method": "barcode",
+            "matched_key": "588060300",
+            "source_url": "https://icecat.biz/p/product/131545922",
+            "fingerprint": "0541456289dc4105c9343f9499a7e2b48b25554c59a66926b16c6ef609c83352",
+            "sku_keys": [
+              "4895194968160",
+              "588060300",
+              "KD5AGU88060A300F"
+            ],
+            "meaning": "total_gb",
+            "unit": null,
+            "origin": "catalog:icecat:https://icecat.biz/p/product/131545922",
+            "complete": true
+          }
+        },
+        {
+          "value": 16,
+          "tier": "vendor",
+          "rank": 1,
+          "source": "vendor:detail",
+          "listing_key": "tms:KD5AGU880-60A300K"
+        }
+      ],
+      "published": {
+        "value": 16,
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.canadacomputers.com/en/desktop-memory/298140/klevv-fit-v-16gb-1x16gb-ddr5-6000mhz-cl30-udimm-kd5agu880-60a300k.html",
+        "reason": "KD5AGU880-60A300K is one 16 GB module."
+      }
+    },
+    {
+      "case_id": "spec_conflict|model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm|form_factor",
+      "values": {
+        "kept": "so-dimm",
+        "dropped": "dimm",
+        "detail": null,
+        "rule": null
+      },
+      "category": "memory",
+      "metric": "form_factor",
+      "listing_keys": [
+        "1pc:223096"
+      ],
+      "reviewed_scope": [
+        {
+          "value": "dimm",
+          "tier": "weak",
+          "rank": 3,
+          "source": "catalog:icecat:adata",
+          "evidence": {
+            "match_method": "exact_key",
+            "matched_key": "AD4S320038G22SGN",
+            "source_url": "https://icecat.biz/p/product/80134360",
+            "fingerprint": "35084018edacc9d06df72e3366022020e94f5e625eb5ffe4e5e774c23f34b803",
+            "sku_keys": [
+              "432003822",
+              "4710273776606",
+              "AD4S320038G22SGN"
+            ],
+            "meaning": "form_factor",
+            "unit": null,
+            "origin": "catalog:icecat:https://icecat.biz/p/product/80134360",
+            "complete": true
+          }
+        },
+        {
+          "value": "so-dimm",
+          "tier": "vendor",
+          "rank": 1,
+          "source": "matching:computed",
+          "evidence": {
+            "match_method": "projection",
+            "inputs": [
+              {
+                "value": "SO-DIMM",
+                "tier": "title",
+                "rank": 2,
+                "source": "title",
+                "listing_key": "1pc:223096"
+              }
+            ]
+          }
+        }
+      ],
+      "published": {
+        "value": "so-dimm",
+        "source": "vendor"
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://ecommerce.datablitz.com.ph/products/adata-8gb-ddr4-3200mhz-pc4-25600-so-dimm-memory-ad4s320038g22-sgn",
+        "reason": "AD4S320038G22-SGN is an SO-DIMM."
+      }
+    },
+    {
+      "scope": "identity",
+      "case_id": "split_candidate|model:motherboard:challenger-h810m-k-microatx|",
+      "listing_keys": [
+        "1pc:207679",
+        "ivory:140963",
+        "tms:MS-CHA-H810M-K-WIFI"
+      ],
+      "fingerprint": "364120cd10fce3a609f8bf6187ffb5fd013d1a32e24476ddc902c21af990e94a",
+      "facts": {
+        "category": "motherboard",
+        "kind": "split_candidate",
+        "vendor": "",
+        "relation": null,
+        "packaging_basis": null,
+        "model_code": "cha challenger h810m h810m k k ms wifi wifi",
+        "manufacturer_pn": null,
+        "members": [
+          {
+            "key": "1pc:207679",
+            "mpn": "ms-cha-h810m-k-wifi",
+            "model": null,
+            "model_code": null,
+            "axes": {
+              "chipset": "h810",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "ivory:140963",
+            "mpn": "ms-cl-h810mk-wf",
+            "model": "challenger h810m k",
+            "model_code": null,
+            "axes": {
+              "chipset": "h810",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          },
+          {
+            "key": "tms:MS-CHA-H810M-K-WIFI",
+            "mpn": "ms-cha-h810m-k-wifi",
+            "model": "challenger h810m k wifi",
+            "model_code": null,
+            "axes": {
+              "chipset": "h810",
+              "form_factor": "microatx",
+              "wireless": "yes",
+              "memory_type": "ddr5"
+            },
+            "listed_packaging": null,
+            "packaging_basis": null
+          }
+        ]
+      },
+      "reviewed_at_build": "2027-01-02T04:34:55.670240+00:00",
+      "source_revision": "7db7ca6be9b0821f62147b93f81244b8779f3ec3",
+      "citation": {
+        "source": "https://www.maxsun.com/products/ms-challenger-h810m-k",
+        "reason": "MS-Challenger H810M-K has no built-in Wi-Fi; the WIFI board is another product."
+      }
     }
   ]
 }

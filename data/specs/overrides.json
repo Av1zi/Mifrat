@@ -2639,6 +2639,33 @@
     "model:aio:360-matrix-omni-360mm-white": [
       "1pc:223475",
       "tms:OMNI360MATRIXARGB-W"
+    ],
+    "model:case:011-011dmini-atx-case-dynamic-mini-pc-pc-s-snow-white": [
+      "1pc:98831",
+      "tms:PC-011DMINI-S"
+    ],
+    "model:case:01a-odyssey-tr-x-silver": [
+      "1pc:107636",
+      "tms:PC-TR01A"
+    ],
+    "model:psu:signature-sp1300-1300w": [
+      "1pc:85307",
+      "tms:SP1300"
+    ],
+    "model:psu:m-modular-ne850g-neoeco-850w": [
+      "1pc:104191",
+      "tms:NE850GM"
+    ],
+    "model:psu:1-atx3-full-modular-ne850-neoeco-850w-full": [
+      "1pc:105384",
+      "tms:NE850PLATINUM"
+    ],
+    "model:psu:1-atx3-leadex-titanium-2200w": [
+      "tms:SF-2200F14HP"
+    ],
+    "model:psu:1-atx3-db-zillion-650w": [
+      "1pc:216588",
+      "tms:SF-650Z12DB-D"
     ]
   },
   "products": {
@@ -2822,7 +2849,12 @@
         "ATX",
         "SFX",
         "SFX-L"
-      ]
+      ],
+      "radiator_support": {
+        "120 mm": 1,
+        "240 mm": 1,
+        "280 mm": 1
+      }
     },
     "model:cooler_air:2000rpm-250w-2x120mm-3-61-8cfm-argb-bk043-black-lx-pro-pure-rock-tdp-155mm-120mm-black": {
       "lighting": "ARGB"
@@ -4128,14 +4160,24 @@
       "psu_support": [
         "ATX",
         "SFX"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:b4-case-wood-white": {
       "max_gpu_length_mm": 358,
       "psu_support": [
         "ATX",
         "SFX"
-      ]
+      ],
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:case:c200-mid-tower-black": {
       "max_gpu_length_mm": 330
@@ -4648,7 +4690,11 @@
       }
     },
     "model:case:205-lancool-white": {
-      "max_gpu_length_mm": 350
+      "max_gpu_length_mm": 350,
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1
+      }
     },
     "model:case:nx280-black": {
       "max_gpu_length_mm": 290,
@@ -4724,7 +4770,10 @@
       }
     },
     "model:case:205m-lancool-mesh-oe744ms-snow-white": {
-      "max_gpu_length_mm": 350
+      "max_gpu_length_mm": 350,
+      "radiator_support": {
+        "240 mm": 1
+      }
     },
     "model:gpu:5070-rtx-12gb": {
       "length_mm": 338
@@ -5292,7 +5341,11 @@
       "memory_max_gb": 2048
     },
     "model:case:v100r-vector-mini-black": {
-      "max_gpu_length_mm": 415
+      "max_gpu_length_mm": 415,
+      "radiator_support": {
+        "240 mm": 1,
+        "360 mm": 1
+      }
     },
     "model:psu:650w-80-bronze-rb-650w": {
       "length_mm": 150
@@ -5368,7 +5421,8 @@
       "length_mm": 100
     },
     "model:psu:1-atx3-combat-fg-850w": {
-      "length_mm": 140
+      "length_mm": 140,
+      "pcie16_connectors": 1
     },
     "model:psu:1-3-fully-modular-ws3000-3000w-full": {
       "length_mm": 175
@@ -5488,7 +5542,8 @@
       "pcie62_connectors": 3
     },
     "model:psu:sfx-sp750-v2-750w-black": {
-      "length_mm": 100
+      "length_mm": 100,
+      "pcie16_connectors": 1
     },
     "model:psu:sfx-sp750-v2-750w-white": {
       "length_mm": 100
@@ -6557,6 +6612,37 @@
         "LGA1700",
         "LGA1851"
       ]
+    },
+    "model:case:011-011dmini-atx-case-dynamic-mini-pc-pc-s-snow-white": {
+      "radiator_support": {
+        "240 mm": 1,
+        "280 mm": 1,
+        "360 mm": 1
+      }
+    },
+    "model:case:01a-odyssey-tr-x-silver": {
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1,
+        "480 mm": 1
+      }
+    },
+    "model:psu:signature-sp1300-1300w": {
+      "length_mm": 170
+    },
+    "model:psu:m-modular-ne850g-neoeco-850w": {
+      "length_mm": 150,
+      "pcie16_connectors": 1
+    },
+    "model:psu:1-atx3-full-modular-ne850-neoeco-850w-full": {
+      "length_mm": 140
+    },
+    "model:psu:1-atx3-leadex-titanium-2200w": {
+      "length_mm": 200
+    },
+    "model:psu:1-atx3-db-zillion-650w": {
+      "length_mm": 140
     }
   },
   "field_evidence": {
@@ -8088,6 +8174,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "B4X-WD",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Side 360/280/240 mm with SFX, 240 mm with ATX.",
+        "unit": "text"
       }
     },
     "model:case:b4-case-wood-white": {
@@ -8106,6 +8200,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/b4-matx/",
+        "variant": "B4-mATX Wood White",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Side 360/280/240 mm with SFX, 240 mm with ATX.",
+        "unit": "text"
       }
     },
     "model:case:c200-mid-tower-black": {
@@ -9816,6 +9918,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/lancool-205/",
+        "variant": "LANCOOL 205",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: LANCOOL 205 column: top and front 280 mm; a 280 mm mount takes 240 mm.",
+        "unit": "text"
       }
     },
     "model:case:nx200m-black": {
@@ -10067,6 +10177,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/lancool-205/",
+        "variant": "LANCOOL 205M MESH",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: LANCOOL 205M column: top and front 240 mm.",
+        "unit": "text"
       }
     },
     "model:gpu:5070-rtx-12gb": {
@@ -11888,6 +12006,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/vector-v100-mini/",
+        "variant": "V100R Mini",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Top 360 or 240 mm.",
+        "unit": "text"
       }
     },
     "model:storage:0gbps-256mb-3-5-5400rpm-6-6tb-cache-sata-skyhawk-st6000vx009-6000gb-sata-35": {
@@ -12201,6 +12327,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.super-flower.com.tw/products-detail/COMBAT-FG/",
+        "variant": "SF-850C12FG",
+        "label": "8+8 PIN to 16 PIN cable",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Super Flower cable table: one 8+8 to 16-pin cable.",
+        "unit": "text"
       }
     },
     "model:psu:1-3-fully-modular-ws3000-3000w-full": {
@@ -12670,6 +12804,14 @@
         "unit": "mm",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states it. Fills a blank."
+      },
+      "pcie16_connectors": {
+        "source": "https://lian-li.com/product/sp-v2/",
+        "variant": "SP750 V2 Gold",
+        "label": "12V-2x6",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: native 12V-2x6 GPU support.",
+        "unit": "text"
       }
     },
     "model:psu:sfx-sp750-v2-750w-white": {
@@ -13318,6 +13460,14 @@
         "unit": "text",
         "conditions": "Checked 2026-12-31 against the source page.",
         "reason": "No shop states which power supply size the case takes, so the builder could only guess from the case volume."
+      },
+      "radiator_support": {
+        "source": "https://lian-li.com/product/q58/",
+        "variant": "Q58",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Top 240 or 280 mm with SFX, 120 mm with ATX, bottom 120 mm.",
+        "unit": "text"
       }
     },
     "model:case:a3-case-white": {
@@ -15087,6 +15237,84 @@
         "unit": "text",
         "conditions": "Checked 2027-01-02.",
         "reason": "TMS leaves out AMD and 1PC leaves out the older Intel sockets."
+      }
+    },
+    "model:case:011-011dmini-atx-case-dynamic-mini-pc-pc-s-snow-white": {
+      "radiator_support": {
+        "source": "https://lian-li.com/product/o11-dynamic-mini/",
+        "variant": "PC-O11DMINI-S",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Top 360/280/240, side 240/280, bottom 360/280/240 mm.",
+        "unit": "text"
+      }
+    },
+    "model:case:01a-odyssey-tr-x-silver": {
+      "radiator_support": {
+        "source": "https://lian-li.com/product/odyssey-x/",
+        "variant": "TR-01A",
+        "label": "Radiator support",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Lian Li page: Top 360/280 mm, front 480/420 mm.",
+        "unit": "text"
+      }
+    },
+    "model:psu:signature-sp1300-1300w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/signature-platinum-1300.php",
+        "variant": "SP1300",
+        "label": "Dimension",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: 150 x 170 x 86mm."
+      }
+    },
+    "model:psu:m-modular-ne850g-neoeco-850w": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/neg850-modular.php",
+        "variant": "NE850G M",
+        "label": "Dimension",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: 150(L) x 140(W) x 86(H)."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.antec.com/product/power/neg850-modular.php",
+        "variant": "NE850G M",
+        "label": "12VHPWR connectors",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page: 1 x 16(12+4) pin 12VHPWR.",
+        "unit": "text"
+      }
+    },
+    "model:psu:1-atx3-full-modular-ne850-neoeco-850w-full": {
+      "length_mm": {
+        "source": "https://www.antec.com/product/power/ne850-platinum-atx3-1.php",
+        "variant": "NE850 Platinum",
+        "label": "Dimension",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Antec page; both NE850 Platinum versions are 140 mm."
+      }
+    },
+    "model:psu:1-atx3-leadex-titanium-2200w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/products-detail/LEADEX-TI/",
+        "variant": "SF-2200F14HP",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Super Flower table: 200mm(L) for 2200W."
+      }
+    },
+    "model:psu:1-atx3-db-zillion-650w": {
+      "length_mm": {
+        "source": "https://www.super-flower.com.tw/products-detail/ZILLIONDB/",
+        "variant": "ZILLION DB Silver 650W ATX3.1",
+        "label": "Dimensions",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Super Flower table: 140mm(L)."
       }
     }
   }
