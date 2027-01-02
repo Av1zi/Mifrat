@@ -4173,7 +4173,13 @@
       }
     ],
     "model_code": "140-a14-black-chromax-nf-pwm-swap",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "refurbished_copy_kept_apart"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -4190,7 +4196,13 @@
       }
     ],
     "model_code": "140-a14-black-chromax-nf-pwm-swap",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "refurbished_copy_kept_apart"
+    }
   },
   {
     "kind": "identity_merge",
@@ -5015,7 +5027,13 @@
       }
     ],
     "model_code": "b-ivg-x150",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "refurbished_copy_kept_apart"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -5032,7 +5050,13 @@
       }
     ],
     "model_code": "b-ivg-x150",
-    "manufacturer_pn": []
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "refurbished_copy_kept_apart"
+    }
   },
   {
     "kind": "variant_conflict",
@@ -8923,6 +8947,146 @@
     "model_code": "ne750"
   },
   {
+    "kind": "variant_conflict",
+    "category": "psu",
+    "product_id": "model:psu:rm1000e-1000w-full-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "ivory:133209",
+        "vendor": "ivory",
+        "vendor_sku": "CP-9020297-EU",
+        "title": "ספק כוח למחשב מודולרי Corsair RM1000e 80 PLUS Gold 1000W",
+        "price": 740
+      }
+    ],
+    "model_code": "rm1000e",
+    "manufacturer_pn": [],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "psu",
+    "product_id": "model:psu:rm1000e-1000w-full-black-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221409",
+        "vendor": "1pc",
+        "vendor_sku": "221409",
+        "title": "ספק כוח Corsair RM1000e 1000W ATX 3.1 Cybenetics Platinum מודולרי מלא CP-9020337-EU",
+        "price": 871
+      },
+      {
+        "listing_key": "ivory:180644",
+        "vendor": "ivory",
+        "vendor_sku": "CP-9020337-EU",
+        "title": "ספק כוח מודולרי 1000W בצבע שחור – CORSAIR RM1000e ATX 3.1 – נצילות Cybenetics Platinum",
+        "price": 755
+      },
+      {
+        "listing_key": "tms:CP-9020337-EU",
+        "vendor": "tms",
+        "vendor_sku": "CP-9020337-EU",
+        "title": "ספק כוח Corsair RM1000e 1000W ATX 3.1 Cybenetics Platinum מודולרי מלא",
+        "price": 803
+      }
+    ],
+    "model_code": "rm1000e",
+    "manufacturer_pn": [
+      "CP9020337EU"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "psu",
+    "product_id": "model:psu:rm850e-850w-full-black",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:188434",
+        "vendor": "1pc",
+        "vendor_sku": "CP-9020296-EU",
+        "title": "ספק כוח Corsair RM850e 850W ATX 3.1 Gold מודולרי",
+        "price": 755
+      },
+      {
+        "listing_key": "ivory:130938",
+        "vendor": "ivory",
+        "vendor_sku": "CP-9020296-EU",
+        "title": "ספק כוח למחשב מודולרי Corsair RM850e 80 PLUS Gold 850W",
+        "price": 545
+      },
+      {
+        "listing_key": "tms:CP-9020296-EU",
+        "vendor": "tms",
+        "vendor_sku": "CP-9020296-EU",
+        "title": "ספק כוח Corsair RM850e 850W ATX 3.1 Gold Modular",
+        "price": 611
+      }
+    ],
+    "model_code": "rm850e",
+    "manufacturer_pn": [
+      "CP9020296EU"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
+    "kind": "variant_conflict",
+    "category": "psu",
+    "product_id": "model:psu:rm850e-850w-full-black-2",
+    "vendor": "",
+    "offers": [
+      {
+        "listing_key": "1pc:221408",
+        "vendor": "1pc",
+        "vendor_sku": "221408",
+        "title": "ספק כוח Corsair RM850e 850W ATX 3.1 Cybenetics Platinum מודולרי מלא CP-9020336-EU",
+        "price": 708
+      },
+      {
+        "listing_key": "ivory:180650",
+        "vendor": "ivory",
+        "vendor_sku": "CP-9020336-EU",
+        "title": "ספק כוח מודולרי 850W בצבע שחור – CORSAIR RM850e ATX 3.1 – נצילות Cybenetics Platinum",
+        "price": 640
+      },
+      {
+        "listing_key": "tms:CP-9020336-EU",
+        "vendor": "tms",
+        "vendor_sku": "CP-9020336-EU",
+        "title": "ספק כוח Corsair RM850e 850W ATX 3.1 Cybenetics Platinum מודולרי מלא",
+        "price": 650
+      }
+    ],
+    "model_code": "rm850e",
+    "manufacturer_pn": [
+      "CP9020336EU"
+    ],
+    "auto_resolved": true,
+    "resolution": {
+      "state": "auto_resolved",
+      "rule": "distinct_products",
+      "reason": "one_shop_sells_both_part_numbers"
+    }
+  },
+  {
     "kind": "identity_merge",
     "category": "psu",
     "product_id": "model:psu:signature-sp1300-1300w",
@@ -10365,155 +10529,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:corei712700f",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:109579",
-        "vendor": "1pc",
-        "vendor_sku": "C12700FB",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1316
-      },
-      {
-        "listing_key": "1pc:116096",
-        "vendor": "1pc",
-        "vendor_sku": "C12700FT",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1293
-      }
-    ],
-    "model_code": "12700f",
-    "resolved": false,
-    "reason": "price/spec tags disagree"
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:13900k",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:126901",
-        "vendor": "1pc",
-        "vendor_sku": "C13900KB",
-        "title": "Intel Core i9 13900K / 1700 Box",
-        "price": 2166
-      },
-      {
-        "listing_key": "1pc:126902",
-        "vendor": "1pc",
-        "vendor_sku": "C13900KT",
-        "title": "Intel Core i9 13900K / 1700 Tray",
-        "price": 2260
-      }
-    ],
-    "model_code": "13900k",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14900ks-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:160800",
-        "vendor": "1pc",
-        "vendor_sku": "C14900KST",
-        "title": "מעבד Intel Core i9 14900KS / 1700 Tray",
-        "price": 3822
-      },
-      {
-        "listing_key": "1pc:164635",
-        "vendor": "1pc",
-        "vendor_sku": "C14900KSB",
-        "title": "מעבד Intel Core i9 14900KS / 1700 Box",
-        "price": 3654
-      }
-    ],
-    "model_code": "14900ks",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:270kplus-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:215051",
-        "vendor": "1pc",
-        "vendor_sku": "C270KPLUST",
-        "title": "מעבד Intel Core Ultra 7 270K Plus Tray, LGA1851",
-        "price": 1469
-      },
-      {
-        "listing_key": "1pc:216288",
-        "vendor": "1pc",
-        "vendor_sku": "C270KPLUSB",
-        "title": "מעבד Intel® Core™ Ultra 7 270K Plus תושבת FCLGA1851 - BOX",
-        "price": 1615
-      }
-    ],
-    "model_code": "270kplus",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:285-tray",
-    "vendor": "1pc",
-    "offers": [
-      {
-        "listing_key": "1pc:189659",
-        "vendor": "1pc",
-        "vendor_sku": "C285T",
-        "title": "מעבד Intel Core Ultra 9 285 1851 Tray",
-        "price": 2712
-      },
-      {
-        "listing_key": "1pc:197601",
-        "vendor": "1pc",
-        "vendor_sku": "C285B",
-        "title": "מעבד Intel® Core™ Ultra 9 285 דור 15 תושבת 1851 BOX",
-        "price": 2712
-      }
-    ],
-    "model_code": "285",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:ryzen75800x3d-tray",
     "vendor": "1pc",
     "offers": [
@@ -11035,161 +11050,6 @@
   {
     "kind": "packaging_conflict",
     "category": "cpu",
-    "product_id": "model:cpu:corei712700f",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C12700FB",
-        "vendor": "tms",
-        "vendor_sku": "C12700FB",
-        "title": "Intel Core i7 12700F / 1700 Box",
-        "price": 1243
-      },
-      {
-        "listing_key": "tms:C12700FT",
-        "vendor": "tms",
-        "vendor_sku": "C12700FT",
-        "title": "Intel Core i7 12700F / 1700 Tray",
-        "price": 1211
-      }
-    ],
-    "model_code": "12700f",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:13900k",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C13900KB",
-        "vendor": "tms",
-        "vendor_sku": "C13900KB",
-        "title": "Intel Core i9 13900K / 1700 Box",
-        "price": 1897
-      },
-      {
-        "listing_key": "tms:C13900KT",
-        "vendor": "tms",
-        "vendor_sku": "C13900KT",
-        "title": "Intel Core i9 13900K / 1700 Tray",
-        "price": 2050
-      }
-    ],
-    "model_code": "13900k",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:14900ks",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C14900KSB",
-        "vendor": "tms",
-        "vendor_sku": "C14900KSB",
-        "title": "Intel Core i9 14900KS / 1700 Box",
-        "price": 3412
-      },
-      {
-        "listing_key": "tms:C14900KST",
-        "vendor": "tms",
-        "vendor_sku": "C14900KST",
-        "title": "Intel Core i9 14900KS / 1700 Tray",
-        "price": 3349
-      }
-    ],
-    "model_code": "14900ks",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:270kplus",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C270KPLUSB",
-        "vendor": "tms",
-        "vendor_sku": "C270KPLUSB",
-        "title": "Intel Core Ultra 7 270K Plus / 1851 Box",
-        "price": 1541
-      },
-      {
-        "listing_key": "tms:C270KPLUST",
-        "vendor": "tms",
-        "vendor_sku": "C270KPLUST",
-        "title": "Intel Core Ultra 7 270K Plus / 1851 Tray",
-        "price": 1519
-      }
-    ],
-    "model_code": "270kplus",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:285",
-    "vendor": "tms",
-    "offers": [
-      {
-        "listing_key": "tms:C285B",
-        "vendor": "tms",
-        "vendor_sku": "C285B",
-        "title": "Intel Core Ultra 9 285 / 1851 Box",
-        "price": 2622
-      },
-      {
-        "listing_key": "tms:C285T",
-        "vendor": "tms",
-        "vendor_sku": "C285T",
-        "title": "Intel Core Ultra 9 285 / 1851 Tray",
-        "price": 2622
-      }
-    ],
-    "model_code": "285",
-    "resolved": false,
-    "reason": "price/spec tags disagree",
-    "auto_resolved": true,
-    "resolution": {
-      "state": "auto_resolved",
-      "reason": "explicit_box_and_tray_titles",
-      "rule": "distinct_cpu_packages"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
     "product_id": "model:cpu:ryzen75800x3d-tray",
     "vendor": "tms",
     "offers": [
@@ -11430,27 +11290,6 @@
     "reason": "1pc:199721: the title beats its own vendor attribute",
     "packaging_basis": {
       "1pc:199721": "title_over_attribute"
-    }
-  },
-  {
-    "kind": "packaging_conflict",
-    "category": "cpu",
-    "product_id": "model:cpu:corei712700f",
-    "vendor": "",
-    "offers": [
-      {
-        "listing_key": "1pc:109579",
-        "vendor": "1pc",
-        "vendor_sku": "C12700FB",
-        "title": "מעבד Intel Core i7 12700F צבע שחור",
-        "price": 1316
-      }
-    ],
-    "model_code": "12700f",
-    "resolved": false,
-    "reason": "1pc:109579: no packaging stated: Box by default (retailer code C12700FB not read as packaging)",
-    "packaging_basis": {
-      "1pc:109579": "default"
     }
   },
   {
