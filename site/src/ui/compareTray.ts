@@ -1,7 +1,7 @@
 import { COMPARE_MAX, getCompare } from "../compare";
 import { compareCount, t } from "../i18n";
 import { icon } from "../icons";
-import { compareHash, parseRoute } from "../state";
+import { comparePath, parseRoute } from "../state";
 import type { Lang } from "../types";
 import { button } from "./button";
 import { html, mount } from "./html";
@@ -54,7 +54,7 @@ export function syncCompareTray(): void {
       <div class="compare-tray__actions">
         ${button({ label: t(lang, "compareClear"), size: "sm", data: { "tray-clear": "1" } })}
         ${ready
-          ? button({ label: t(lang, "compareNow"), icon: icon("compare", 16), variant: "primary", size: "sm", href: compareHash(items.map((p) => p.id)) })
+          ? button({ label: t(lang, "compareNow"), icon: icon("compare", 16), variant: "primary", size: "sm", href: comparePath(items.map((p) => p.id)) })
           : button({ label: t(lang, "compareNeedMore"), variant: "primary", size: "sm", disabled: true })}
       </div>
     </div>`

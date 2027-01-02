@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { writeTable } from "../scripts/preview-layout.mjs";
 import headersFile from "../public/_headers?raw";
 import { isValidListId } from "../src/lists";
 import worker from "../worker";
@@ -659,8 +660,55 @@ describe("security headers", () => {
     const { assetUrls, send } = setup();
     const res = await send(get("/list/AbC123"));
     expect(res.status).toBe(200);
-    expect(assetUrls).toEqual([`${ORIGIN}/`]);
+    expect(assetUrls).toEqual([`${ORIGIN}/app`]);
     expect(res.headers.get("content-type")).toBe("text/html");
     expectSecurityHeaders(res);
+  });
+});
+
+describe("addresses with no file", () => {
+  function site(files: Record<string, string>) {
+    const { env, send } = setup();
+    env.ASSETS = {
+      async fetch(request: Request) {
+        const body = files[new URL(request.url).pathname];
+        return body === undefined ? new Response("", { status: 404 }) : new Response(body);
+      },
+    };
+    return (path: string) => send(get(path));
+  }
+  const moved = writeTable({ "mpn:cpu:old": "/p/cpu/mpn~cpu~new" });
+  const files = { "/app": "<!doctype html>app", "/data/moved.txt": moved };
+
+  it("sends a retired product to its new address for good", async () => {
+    for (const id of ["mpn~cpu~old", "mpn:cpu:old", "mpn%3Acpu%3Aold"]) {
+      const res = await site(files)(`/p/other/${id}?pick=cpu`);
+      expect(res.status).toBe(301);
+      expect(res.headers.get("location")).toBe("/p/cpu/mpn~cpu~new?pick=cpu");
+      expect(res.headers.get("x-frame-options")).toBe("DENY");
+    }
+  });
+
+  it("sends an id written with colons to the address that has the file", async () => {
+    const res = await site(files)("/p/cpu/mpn%3Acpu%3Alive");
+    expect(res.status).toBe(301);
+    expect(res.headers.get("location")).toBe("/p/cpu/mpn~cpu~live");
+  });
+
+  it.each(["/nope", "/p/cpu/mpn~cpu~gone", "/p/cpu/%E0%A4%A", "/c/nope"])(
+    "answers %s with the app and a real 404",
+    async (path) => {
+      const res = await site(files)(path);
+      expect(res.status).toBe(404);
+      expect(res.headers.get("content-type")).toContain("text/html");
+      expect(await res.text()).toContain("app");
+      expect(res.headers.get("x-frame-options")).toBe("DENY");
+    }
+  );
+
+  it("does not answer a missing file with a page", async () => {
+    const res = await site(files)("/images/tms/gone.webp");
+    expect(res.status).toBe(404);
+    expect(await res.text()).toBe("Not found");
   });
 });

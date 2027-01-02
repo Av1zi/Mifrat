@@ -69,7 +69,7 @@ REPORTS = [
      "product": LONG_PRODUCT_ID, "category": "memory", "field": "cas_latency", "shown": "", "fix": "30",
      "source": "https://example.com/" + "long-address/" * 12, "note": "On the box"},
     {"id": "2026-11-18T10:00:00.000Z:0a1b2c3e", "at": "2026-11-18T10:00:00.000Z", "kind": "bug",
-     "note": "The menu does not open", "page": "/#/build", "device": "390x844 · he", "done": NOW},
+     "note": "The menu does not open", "page": "/build", "device": "390x844 · he", "done": NOW},
 ]
 
 
@@ -235,15 +235,15 @@ def main() -> int:
             assert cpu_category_link.count() == 1, "cpu category link missing"
             cpu_href = cpu_link.get_attribute("href") or ""
             cpu_category_href = cpu_category_link.first.get_attribute("href") or ""
-            assert cpu_href.startswith("/#/") and "cpu" in cpu_href, f"cpu product link broken: {cpu_href}"
-            assert cpu_category_href.startswith("/#/") and "cpu" in cpu_category_href and cpu_category_href != cpu_href, f"cpu category link broken: {cpu_category_href}"
+            assert cpu_href.startswith("/") and "cpu" in cpu_href, f"cpu product link broken: {cpu_href}"
+            assert cpu_category_href.startswith("/") and "cpu" in cpu_category_href and cpu_category_href != cpu_href, f"cpu category link broken: {cpu_category_href}"
             row = long_link.locator("xpath=ancestor::article[contains(concat(' ', normalize-space(@class), ' '), ' qa-case ')]")
             category_link = row.locator(".qa-meta a")
             assert category_link.count() == 1, "category link missing"
             product_href = long_link.get_attribute("href") or ""
             category_href = category_link.first.get_attribute("href") or ""
-            assert product_href.startswith("/#/") and "memory" in product_href, f"product link broken: {product_href}"
-            assert category_href.startswith("/#/") and "memory" in category_href and category_href != product_href, f"category link broken: {category_href}"
+            assert product_href.startswith("/") and "memory" in product_href, f"product link broken: {product_href}"
+            assert category_href.startswith("/") and "memory" in category_href and category_href != product_href, f"category link broken: {category_href}"
             filters = page.locator('#main a[href^="#quality?kind="]')
             assert filters.count() == 2, f"expected 2 kind filter links, found {filters.count()}"
             filter_hrefs = filters.evaluate_all("els => els.map((el) => el.getAttribute('href'))")

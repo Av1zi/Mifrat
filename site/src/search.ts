@@ -1,7 +1,7 @@
 import { loadCategory, loadIndex } from "./api";
 import { categoryLabel, t } from "./i18n";
 import { bestRegionOffer, eilatPrice, isEilatOnly, regionMinPrice } from "./offers";
-import { getRegion, navigate, productHash, searchHash } from "./state";
+import { getRegion, navigate, productPath, searchPath } from "./state";
 import type { Currency, IndexRow, Lang, Product } from "./types";
 import { displayName, fixTypos, normSearch, searchScore, searchTokens } from "./utils";
 import { html, mount, type Html } from "./ui/html";
@@ -63,7 +63,7 @@ function hitMarkup(
   alternate: Html,
   bundle = false
 ): Html {
-  return html`<a class="search-hit" role="option" aria-selected="false" href="${productHash(category, id)}">
+  return html`<a class="search-hit" role="option" aria-selected="false" href="${productPath(category, id)}">
     ${thumb(imageSrc, initialsOf(brand, name), "sm")}
     <span class="search-hit__name">${name}<span class="search-hit__cat">${categoryLabel(category, box.lang)}</span></span>
     <span class="search-hit__prices">${priceCell(price, box.currency, box.lang)}${bundle ? html`<span class="search-hit__bundle">${t(box.lang, "bundleOnlyCta")}</span>` : ""}${alternate}</span>
@@ -132,7 +132,7 @@ function rankHits(index: IndexHit[], tokens: string[]): IndexHit[] {
 
 /** "See all results" row at the foot of the dropdown. */
 function allResultsLink(box: SearchBox, query: string, found: boolean): Html {
-  return html`<a class="search-all" href="${searchHash(query)}">${found ? t(box.lang, "searchAllResults") : t(box.lang, "searchOpenPage")}<span dir="auto">„${query}”</span></a>`;
+  return html`<a class="search-all" href="${searchPath(query)}">${found ? t(box.lang, "searchAllResults") : t(box.lang, "searchOpenPage")}<span dir="auto">„${query}”</span></a>`;
 }
 
 async function run(box: SearchBox, query: string, seq: number): Promise<void> {
@@ -223,7 +223,7 @@ export function bindSearch(root: HTMLElement, lang: Lang, currency: Currency): v
       if (idx >= 0) hits[idx].click();
       else if (input.value.trim().length > 0) {
         setOpen(box, false);
-        navigate(searchHash(input.value.trim()));
+        navigate(searchPath(input.value.trim()));
       }
       return;
     }

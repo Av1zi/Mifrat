@@ -4,15 +4,12 @@ import { formatPrice } from "../../format";
 import { t, vendorLabel } from "../../i18n";
 import { bestRegionOffer, eilatMissingPriceLabel, regionPrice } from "../../offers";
 import {
-  appUrl,
-  buildHash,
-  exitListRoute,
+  buildPath,
   getRegion,
   getStoredBuild,
   hasStoredBuild,
   MULTI_SLOTS,
-  onListPath,
-  productHash,
+  productPath,
   replaceRoute,
   setStoredBuild,
   type BuildMap,
@@ -35,7 +32,7 @@ export interface BuilderCtx {
   activeListId: string | null;
   /**
    * True when `build` is the visitor's stored draft. A shared build (list
-   * link, #/build? URL) is only viewed: storage stays untouched until the
+   * link, /build? URL) is only viewed: storage stays untouched until the
    * first edit, which makes it theirs.
    */
   ownDraft: boolean;
@@ -131,12 +128,8 @@ export async function refreshParts(ctx: BuilderCtx): Promise<void> {
 export function persist(ctx: BuilderCtx): void {
   setStoredBuild(ctx.build);
   ctx.ownDraft = true;
-  if (ctx.activeListId || onListPath()) {
-    exitListRoute(buildHash(ctx.build));
-    ctx.activeListId = null;
-  } else {
-    replaceRoute(buildHash(ctx.build));
-  }
+  ctx.activeListId = null;
+  replaceRoute(buildPath(ctx.build));
 }
 
 /** Representative per slot for labels and single-part checks. */
@@ -175,7 +168,7 @@ export function buildPricing(ctx: BuilderCtx, region: Region = getRegion()) {
 /** Plain-text / markdown export of the current parts list, ending with the build's `link` when there is one. */
 export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text", link = ""): string {
   const { lang, currency } = ctx;
-  const origin = appUrl();
+  const origin = location.origin;
   const region = getRegion();
   const pricing = buildPricing(ctx);
   const total = pricing.incomplete && pricing.priced === 0 ? "—" : formatPrice(pricing.total, currency, lang);
@@ -200,7 +193,7 @@ export function exportLines(ctx: BuilderCtx, mode: "markdown" | "text", link = "
       const condition = offer?.bundle_only ? " (" + t(lang, "bundleOnlyCta") + ")" : "";
       const where = offer ? ` @ ${vendorLabel(offer.vendor)}` : "";
       if (mode === "markdown") {
-        const url = origin + productHash(product.category, product.id);
+        const url = origin + productPath(product.category, product.id);
         lines.push(`**${slot.label[lang]}** | [${displayName(product)}](${url}) | ${priceText}${condition}${where}`);
       } else {
         lines.push(`${slot.label[lang]}: ${displayName(product)} - ${priceText}${condition}${where}`);

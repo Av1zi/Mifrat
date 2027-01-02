@@ -191,38 +191,3 @@ if (totalRefs > 0 && ratio < 0.9) {
   );
   process.exit(1);
 }
-
-// ---- sitemap.xml -----------------------------------------------------------
-// Generated from the same JSON, so it always matches the deployed catalog.
-// Routes are hash routes (#/c/<category>, #/p/<category>/<id>), the only
-// route form the site serves; see decisions.md for what that means for
-// crawlers. Gitignored (site/.gitignore), rebuilt on every dev/build run.
-// Default = the public domain; keep
-// it in step with the canonical/og tags in index.html and public/robots.txt.
-const origin = (process.env.SITE_ORIGIN ?? "https://mifrat.me").replace(/\/+$/, "");
-const xmlEscape = (text) =>
-  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
-const lastmod = typeof meta.generated_at === "string" ? meta.generated_at.slice(0, 10) : null;
-
-const routes = ["/", "/#/categories", "/#/build"];
-let products = 0;
-for (const cat of meta.categories ?? []) {
-  if (!cat.count) continue;
-  routes.push(`/#/c/${encodeURIComponent(cat.id)}`);
-  const file = path.join(dest, `${cat.id}.json`);
-  if (!existsSync(file)) continue;
-  for (const product of JSON.parse(readFileSync(file, "utf8"))) {
-    routes.push(`/#/p/${encodeURIComponent(cat.id)}/${encodeURIComponent(product.id)}`);
-    products++;
-  }
-}
-
-const urls = routes
-  .map((route) => `  <url><loc>${xmlEscape(origin + route)}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`)
-  .join("\n");
-writeFileSync(
-  path.resolve(here, "..", "public", "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
-);
-console.log(`[copy-data] wrote sitemap.xml (${routes.length} urls, ${products} products)`);

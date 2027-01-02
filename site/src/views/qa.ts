@@ -2,7 +2,7 @@ import { loadQa, loadSpecReport } from "../api";
 import { formatPrice } from "../format";
 import { attributeLabel, categoryLabel, t, vendorLabel } from "../i18n";
 import { openQaCases } from "../qaCases";
-import { categoryHash, productHash } from "../state";
+import { categoryPath, productPath } from "../state";
 import type { Currency, Lang, QaCase, QaFile, SpecReport } from "../types";
 import { card } from "../ui/card";
 import { chip } from "../ui/chip";
@@ -34,7 +34,6 @@ export async function renderQa(
 
   const he = lang === "he";
   const kindBase = "#quality";
-  const publicHref = (hash: string) => `/${hash}`;
   const kindParam =
     new URLSearchParams((globalThis.location?.hash ?? "").split("?")[1] ?? "").get("kind") ?? "";
   const allKinds = [...new Set(cases.map((c) => c.kind))].sort();
@@ -96,11 +95,11 @@ export async function renderQa(
 
   const rows = shown.map((c) =>
     card(
-      html`<h2><a href="${publicHref(productHash(c.category, c.product_id))}">${c.product_id}</a></h2>
+      html`<h2><a href="${productPath(c.category, c.product_id)}">${c.product_id}</a></h2>
         <p class="qa-meta">
           ${chip(t(lang, kindKey(c.kind)), { tone: c.kind === "core_gap" ? "warn" : "brand" })}
           ${c.collapsed ? html`${chip(t(lang, "qaCollapsed"))} ` : ""}
-          <a href="${publicHref(categoryHash(c.category))}">${categoryLabel(c.category, lang)}</a>${c.vendor ? ` · ${vendorLabel(c.vendor)}` : ""}
+          <a href="${categoryPath(c.category)}">${categoryLabel(c.category, lang)}</a>${c.vendor ? ` · ${vendorLabel(c.vendor)}` : ""}
         </p>
         ${c.kind === "naming_conflict" && c.titles && c.titles.length > 0 ? html`<p class="qa-note">${c.titles.map((x) => html`${x}<br>`)}</p>` : ""}
         ${c.kind === "spec_conflict"

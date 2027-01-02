@@ -1,7 +1,7 @@
 import { t } from "../i18n";
 import { icon } from "../icons";
 import { bindSearch } from "../search";
-import { categoriesHash } from "../state";
+import { categoriesPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { Currency, Lang } from "../types";
 import { html, mount } from "../ui/html";
@@ -28,9 +28,9 @@ export function renderNotFound(container: HTMLElement, lang: Lang, currency: Cur
           </label>
           <div class="search-results" data-search-results role="listbox" aria-live="polite" hidden></div>
         </div>
-        <div class="empty-box__actions"><a class="btn btn--primary btn--lg" href="#/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a></div>
+        <div class="empty-box__actions"><a class="btn btn--primary btn--lg" href="/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a></div>
       </div>
-      ${quickCats(lang, t(lang, "popularCats"), html`<a class="sec-head__link" href="${categoriesHash()}">${t(lang, "browseAllCategories")}</a>`)}
+      ${quickCats(lang, t(lang, "popularCats"), html`<a class="sec-head__link" href="${categoriesPath()}">${t(lang, "browseAllCategories")}</a>`)}
     </div>`
   );
   const search = container.querySelector<HTMLElement>("[data-search]");

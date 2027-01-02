@@ -9,8 +9,10 @@
  * - GET  /api/popular    parts used in the most shared builds (off, src/popular.ts)
  * - GET  /list/:id        the app, with the build's own link preview (preview-worker.ts)
  * - GET  /api/preview/:id.jpg  the picture of that preview
- * - everything else       never reaches us (run_worker_first, see
+ * - every page and file    never reaches us (run_worker_first, see
  *                         wrangler.jsonc) — static assets serve directly.
+ * - any other address      no such file: a retired product moves to its new page,
+ *                         the rest is the app's own "not found" page
  *
  * Storage: D1 table `lists` (site/migrations/0001_lists.sql). Rows are
  * insert-only - never updated or deleted - so links stay permanent and a
@@ -24,6 +26,7 @@
  */
 
 import { countActivity, parseActivity } from "./activity-worker";
+import { findRow } from "./scripts/preview-layout.mjs";
 import { BUILD_SLOTS } from "./src/build";
 import { DEFAULT_ORIGIN, handleAdmin, handleAdminPage, handleEvent, recordAbuse, runCron, type OpsEnv } from "./ops-worker";
 import { POPULAR_ENABLED } from "./src/popular";
@@ -455,7 +458,7 @@ async function storedBuild(rawId: string, url: URL, env: Env, ctx: WorkerContext
  */
 async function handleListPage(rawId: string, url: URL, env: Env, ctx: WorkerContext): Promise<Response> {
   const [shell, stored] = await Promise.all([
-    env.ASSETS.fetch(new Request(`${url.origin}/`)),
+    env.ASSETS.fetch(new Request(`${url.origin}/app`)),
     storedBuild(rawId, url, env, ctx),
   ]);
   if (!stored || !shell.ok) return withSecurityHeaders(shell);
@@ -547,6 +550,33 @@ async function handleCount<T>(
   return new Response(null, { status: 204, headers: SECURITY_HEADERS });
 }
 
+/**
+ * An address with no file behind it. Product ids change when a shop joins or
+ * leaves a product, so old addresses in search results and chats move on for
+ * good; an id written with ":" goes to the address that has the file. Anything
+ * else is the app with a real 404, which search engines drop.
+ */
+async function handleMissing(url: URL, env: Env): Promise<Response> {
+  // A missing picture or script is not a page.
+  if (/\.\w+$/.test(url.pathname) && !url.pathname.startsWith("/p/")) return plain("Not found", 404);
+  const product = /^\/p\/[^/]+\/([^/]+)\/?$/.exec(url.pathname);
+  if (product) {
+    try {
+      const segment = decodeURIComponent(product[1]!);
+      const id = segment.replaceAll("~", ":");
+      const moved = await env.ASSETS.fetch(new Request(`${url.origin}/data/moved.txt`));
+      const target = moved.ok ? findRow<string>(await moved.text(), id) : null;
+      const path = target ?? (segment.includes(":") ? url.pathname.replace(/%3A|:/gi, "~") : null);
+      if (path) return new Response(null, { status: 301, headers: { ...SECURITY_HEADERS, location: path + url.search } });
+    } catch {
+      // Malformed escapes: no such page.
+    }
+  }
+  const shell = await env.ASSETS.fetch(new Request(`${url.origin}/app`));
+  if (!shell.ok) return plain("Not found", 404);
+  return withSecurityHeaders(new Response(shell.body, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } }));
+}
+
 /** The query reads every shared build, so the answer is cached for an hour. */
 async function handlePopular(url: URL, env: Env, ctx: WorkerContext): Promise<Response> {
   const cache = edgeCache();
@@ -636,6 +666,7 @@ export default {
       return handleListPage(path.slice("/list/".length), url, env, ctx);
     }
 
+    if (isRead(request) && path !== "/api" && !path.startsWith("/api/")) return handleMissing(url, env);
     return plain("Not found", 404);
   },
 

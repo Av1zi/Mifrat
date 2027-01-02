@@ -26,17 +26,17 @@ def main():
                 page.set_default_timeout(5000)
                 page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(base) else r.abort())
                 page.add_init_script(f"localStorage.setItem('mifrat:lang', '{lang}')")
-                page.goto(base + "#/privacy")
+                page.goto(base + "privacy")
                 draft = {"cpu": [other["id"]]}
                 page.evaluate("d => localStorage.setItem('mifrat:build', JSON.stringify(d))", draft)
                 stored = "JSON.parse(localStorage.getItem('mifrat:build'))"
                 missing = urlencode({"cpu": drive["id"]})
-                page.goto(base + "#/build?" + missing)
+                page.goto(base + "build?" + missing)
                 page.reload()
                 expect(page.locator(".bt-part__text b")).to_be_visible()
                 expect(page.locator(".build-table")).not_to_contain_text(drive["id"])
                 assert page.evaluate(stored) == draft
-                page.goto(base + "#/build?" + urlencode({"cpu": cpu["id"]}))
+                page.goto(base + "build?" + urlencode({"cpu": cpu["id"]}))
                 page.locator('.bt-choose a[href*="pick=motherboard"]').click()
                 title = page.locator(".row__title").first
                 expect(title).to_be_visible()
@@ -51,11 +51,11 @@ def main():
                 assert page.evaluate(stored)["cpu"] == [cpu["id"]]
 
                 twins = urlencode({"storage": [drive["id"]] * 2}, doseq=True)
-                page.goto(base + "#/build?" + twins)
+                page.goto(base + "build?" + twins)
                 expect(page.locator(".bt-part__name")).to_have_count(2)
                 page.locator('[data-role="save-build"]').click()
-                page.goto(base + "#/saved")
-                page.locator('.bcard a[href*="#/build"]').click()
+                page.goto(base + "saved")
+                page.locator('.bcard a[href*="/build"]').click()
                 expect(page.locator(".bt-part__name")).to_have_count(2)
                 page.locator('[data-action="remove"]').first.click()
                 expect(page.locator(".bt-part__name")).to_have_count(1)

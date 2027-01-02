@@ -1,7 +1,7 @@
 import { attributeLabel } from "../../i18n";
 import { formatSpecValue, specPriority, specValue } from "../../specs";
 import { eilatPrice, isEilatOnly, regionMinPrice } from "../../offers";
-import { getRegion, productHash } from "../../state";
+import { getRegion, productPath } from "../../state";
 import type { Currency, Lang, Product } from "../../types";
 import { html, type Html } from "../../ui/html";
 import { altPriceLine, priceCell } from "../../ui/price";
@@ -68,7 +68,7 @@ export function similarMarkup(
   }
 
   return html`<div class="similar">${cards.map(
-    ({ p, name, disc }) => html`<a class="similar__card" href="${productHash(p.category, p.id)}">
+    ({ p, name, disc }) => html`<a class="similar__card" href="${productPath(p.category, p.id)}">
       ${thumb(p.thumb ?? p.image, initialsOf(p.brand, p.name), "lg", name)}
       <span class="similar__name" dir="auto">${name}</span>
       ${disc ? html`<span class="similar__disc">${disc}</span>` : ""}

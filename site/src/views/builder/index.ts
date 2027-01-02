@@ -2,7 +2,7 @@ import { noteBuildView } from "../../activity";
 import { newBuildBody, t } from "../../i18n";
 import { fetchListBuild, isValidListId, ListNotFoundError } from "../../lists";
 import { icon } from "../../icons";
-import { getStoredBuild, removeFromBuild, savedHash, setOpenSharedBuild, type BuildMap } from "../../state";
+import { getStoredBuild, removeFromBuild, savedPath, setOpenSharedBuild, type BuildMap } from "../../state";
 import { isBuildSaved } from "../../savedBuilds";
 import { setPageTitle } from "../../titles";
 import type { Currency, Lang } from "../../types";
@@ -142,8 +142,8 @@ export async function renderListRoute(
           <p>${t(lang, "brokenBody")}</p>
           <span class="code-chip" title="${t(lang, "brokenOpened")}">${opened}</span>
           <div class="empty-box__actions">
-            <a class="btn btn--primary" href="${savedHash()}">${icon("heart", 16)}${t(lang, "brokenToSaved")}</a>
-            <a class="btn btn--ghost" href="#/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a>
+            <a class="btn btn--primary" href="${savedPath()}">${icon("heart", 16)}${t(lang, "brokenToSaved")}</a>
+            <a class="btn btn--ghost" href="/build">${icon("wrench", 16)}${t(lang, "builderNav")}</a>
           </div>
         </div>
         <div class="broken__help">

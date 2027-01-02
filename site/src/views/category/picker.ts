@@ -1,8 +1,8 @@
 import { categoryLabel, HIDDEN_CATEGORY, t } from "../../i18n";
 import {
   addToBuild,
-  buildHash,
-  categoryHash,
+  buildPath,
+  categoryPath,
   getPickBaseBuild,
   navigate,
   setStoredBuild,
@@ -22,13 +22,13 @@ export function pickBannerMarkup(ctx: CategoryCtx): Html {
     <span class="pick-banner__label">${slot.label[lang]}</span>
     ${slot.categories.length > 1
       ? html`<nav class="pick-banner__tabs">${slot.categories.filter((id) => id !== HIDDEN_CATEGORY).map(
-          (id) => html`<a class="${id === ctx.category ? "is-active" : ""}" href="${categoryHash(id, { pick: slot.id })}">${categoryLabel(id, lang)}</a>`
+          (id) => html`<a class="${id === ctx.category ? "is-active" : ""}" href="${categoryPath(id, { pick: slot.id })}">${categoryLabel(id, lang)}</a>`
         )}</nav>`
       : ""}
     ${ctx.hiddenIncompatible > 0
       ? chip(`${ctx.hiddenIncompatible} ${t(lang, "hiddenIncompatible")}`, { tone: "warn" })
       : ""}
-    <a class="pick-banner__cancel" href="${buildHash(ctx.storedBuild)}">${t(lang, "cancel")}</a>
+    <a class="pick-banner__cancel" href="${buildPath(ctx.storedBuild)}">${t(lang, "cancel")}</a>
   </div>`;
 }
 
@@ -44,5 +44,5 @@ export function addPickedPart(ctx: CategoryCtx, product: Product): void {
   const build = getPickBaseBuild();
   addToBuild(build, slot.id, product.id);
   setStoredBuild(build);
-  navigate(buildHash(build));
+  navigate(buildPath(build));
 }

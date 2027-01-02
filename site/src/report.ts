@@ -20,7 +20,7 @@ export interface SpecReportInput {
 export interface BugReportInput {
   kind: "bug";
   note: string;
-  /** Path and hash of the page the visitor was on. */
+  /** Path and query of the page the visitor was on. */
   page: string;
   /** Browser, window size and display settings, as the form tells the visitor. */
   device: string;

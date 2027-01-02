@@ -121,7 +121,7 @@ export function getStoredBuild(): BuildMap {
 }
 
 /**
- * A shared build (/list link or #/build? URL) open in the builder. Viewing
+ * A shared build (/list link or /build? URL) open in the builder. Viewing
  * it never writes the stored draft, so a slot pick started from it must
  * apply to it rather than to the draft. Cleared once a draft is written.
  */
@@ -131,7 +131,7 @@ let openSharedBuild: BuildMap | null = null;
  * a visitor's draft in a category URL or changing localStorage. */
 export function syncPickContext(route: Route): void {
   const picking = route.view === "category" ? route.params.pick
-    : route.view === "product" && new URLSearchParams(location.hash.split("?")[1]).get("pick");
+    : route.view === "product" && pickParam();
   if (!picking) {
     openSharedBuild = null;
     return;
@@ -207,7 +207,7 @@ export interface CategoryParams {
 
   /**
    * Builder slot id when this category page is being used as a part picker.
-   * Example: #/c/motherboard?pick=motherboard
+   * Example: /c/motherboard?pick=motherboard
    */
   pick: string | null;
 
@@ -215,7 +215,7 @@ export interface CategoryParams {
   compare: boolean;
 }
 
-type Route =
+export type Route =
   | { view: "home" }
   | { view: "categories"; compare: boolean }
   | { view: "notfound" }
@@ -254,8 +254,8 @@ const VALID_SORTS: SortKey[] = [
 ];
 
 export function parseRoute(): Route {
-  const raw = location.hash.replace(/^#/, "");
-  const [path, queryStr] = raw.split("?");
+  const path = location.pathname;
+  const queryStr = location.search.replace(/^\?/, "");
 
   if (path === "/privacy" || path === "/privacy/") {
     return { view: "privacy" };
@@ -286,13 +286,13 @@ export function parseRoute(): Route {
   }
 
   if (path === "/search" || path === "/search/") {
-    return { view: "search", q: new URLSearchParams(queryStr ?? "").get("q") ?? "" };
+    return { view: "search", q: new URLSearchParams(queryStr).get("q") ?? "" };
   }
 
   if (path === "/compare" || path === "/compare/") {
     // Product ids contain ":" and may contain anything else, so split on the
     // literal comma first and decode each id after.
-    const raw = (queryStr ?? "").split("&").find((part) => part.startsWith("ids=")) ?? "";
+    const raw = (queryStr).split("&").find((part) => part.startsWith("ids=")) ?? "";
     const ids = raw
       .slice(4)
       .split(",")
@@ -308,11 +308,11 @@ export function parseRoute(): Route {
   }
 
   if (path === "/categories" || path === "/categories/") {
-    return { view: "categories", compare: new URLSearchParams(queryStr ?? "").get("for") === "compare" };
+    return { view: "categories", compare: new URLSearchParams(queryStr).get("for") === "compare" };
   }
 
   if (path === "/build" || path === "/build/") {
-    const search = new URLSearchParams(queryStr ?? "");
+    const search = new URLSearchParams(queryStr);
     const shared: BuildMap = {};
 
     // getAll keeps repeated params (?memory=a&memory=b) as multi picks.
@@ -328,10 +328,10 @@ export function parseRoute(): Route {
     };
   }
 
-  const productMatch = /^\/p\/([^/]+)\/([^/]+)/.exec(path ?? "");
+  const productMatch = /^\/p\/([^/]+)\/([^/]+)/.exec(path);
   if (productMatch) {
     const rawCategory = safeDecode(productMatch[1]!);
-    const productId = safeDecode(productMatch[2]!);
+    const productId = safeDecode(productMatch[2]!)?.replaceAll("~", ":") ?? null;
     if (rawCategory === null || productId === null) {
       return { view: "notfound" };
     }
@@ -342,15 +342,10 @@ export function parseRoute(): Route {
     };
   }
 
-  const match = /^\/c\/([^/]+)/.exec(path ?? "");
+  const match = /^\/c\/([^/]+)/.exec(path);
   if (!match) {
-    // No hash route — maybe a clean short-link path (/list/<id>), served
-    // by the Worker's SPA fallback. Hash wins over path on purpose: once a
-    // /list page gains a hash (in-app navigation, draft persistence), the
-    // hash is the live route and the path is just where we landed.
-    // "#/" is the logo and Home link, so there it means home, not the list.
-    const listMatch = /^\/list\/([^/]+)\/?$/.exec(location.pathname);
-    if (listMatch && path !== "/") {
+    const listMatch = /^\/list\/([^/]+)\/?$/.exec(path);
+    if (listMatch) {
       let listId = listMatch[1];
       try {
         listId = decodeURIComponent(listId);
@@ -359,10 +354,9 @@ export function parseRoute(): Route {
       }
       return { view: "build", shared: null, listId };
     }
-    // Empty hash is the home page. Anything else we do not recognize
-    // gets the custom 404 page instead of silently showing home.
-    const clean = (path ?? "").replace(/\/+$/, "");
-    if (clean === "" || clean === "/") return { view: "home" };
+    // Anything we do not recognize gets the custom 404 page instead of
+    // silently showing home.
+    if (/^\/*$/.test(path) || path === "/index.html") return { view: "home" };
     return { view: "notfound" };
   }
 
@@ -376,7 +370,7 @@ export function parseRoute(): Route {
   const category = legacyType ? "cpu_cooler" : rawCategory;
   const params = defaultCategoryParams();
   if (legacyType) params.filters.cooler_type = [legacyType];
-  const search = new URLSearchParams(queryStr ?? "");
+  const search = new URLSearchParams(queryStr);
 
   params.q = search.get("q") ?? "";
 
@@ -417,13 +411,13 @@ export function parseRoute(): Route {
   return { view: "category", category, params };
 }
 
-export function categoriesHash(compare = false): string {
-  return `#/categories${compare ? "?for=compare" : ""}`;
+export function categoriesPath(compare = false): string {
+  return `/categories${compare ? "?for=compare" : ""}`;
 }
 
 const LEGACY_COOLER_TYPE: Record<string, string> = { aio: "Water", cooler_air: "Air" };
 
-export function categoryHash(
+export function categoryPath(
   category: string,
   params: Partial<CategoryParams> = {}
 ): string {
@@ -452,19 +446,23 @@ export function categoryHash(
   }
 
   const query = search.toString();
-  return `#/c/${encodeURIComponent(category)}${query ? `?${query}` : ""}`;
-}
-
-/** Shareable per-product page: #/p/<category>/<productId>. */
-export function productHash(category: string, productId: string): string {
-  return `#/p/${encodeURIComponent(category)}/${encodeURIComponent(productId)}`;
+  return `/c/${encodeURIComponent(category)}${query ? `?${query}` : ""}`;
 }
 
 /**
- * Full shareable build URL (#/build?...), generated in the browser. Existing
+ * Shareable per-product page: /p/<category>/<productId>, with "~" for the ":"
+ * of an id. Ids never contain "~", and a ":" would need escaping in the address
+ * and cannot be in a file name on Windows (each page is a file, see staticPages.ts).
+ */
+export function productPath(category: string, productId: string): string {
+  return `/p/${encodeURIComponent(category)}/${encodeURIComponent(productId.replaceAll(":", "~"))}`;
+}
+
+/**
+ * Full shareable build URL (/build?...), generated in the browser. Existing
  * full links still work, and visitors can create a short /list/<id> link instead.
  */
-export function buildHash(build: BuildMap): string {
+export function buildPath(build: BuildMap): string {
   const search = new URLSearchParams();
 
   for (const [slot, ids] of Object.entries(build)) {
@@ -474,81 +472,91 @@ export function buildHash(build: BuildMap): string {
   }
 
   const query = search.toString();
-  return `#/build${query ? `?${query}` : ""}`;
+  return `/build${query ? `?${query}` : ""}`;
 }
 
-/** Side-by-side comparison: #/compare?ids=a,b,c (ids percent-encoded, comma-joined). */
-export function compareHash(ids: string[]): string {
-  return `#/compare?ids=${ids.map(encodeURIComponent).join(",")}`;
+/** Side-by-side comparison: /compare?ids=a,b,c (ids percent-encoded, comma-joined). */
+export function comparePath(ids: string[]): string {
+  return `/compare?ids=${ids.map(encodeURIComponent).join(",")}`;
 }
 
-export function savedHash(): string {
-  return "#/saved";
+export function savedPath(): string {
+  return "/saved";
 }
 
-export function dropsHash(): string {
-  return "#/drops";
+export function dropsPath(): string {
+  return "/drops";
 }
 
-export function popularHash(): string {
-  return "#/popular";
+export function popularPath(): string {
+  return "/popular";
 }
 
-/** Full search results: #/search?q=<query>. */
-export function searchHash(query: string): string {
-  return `#/search?q=${encodeURIComponent(query)}`;
+/** Full search results: /search?q=<query>. */
+export function searchPath(query: string): string {
+  return `/search?q=${encodeURIComponent(query)}`;
 }
 
-export function homeHash(): string {
-  return "#/";
+export function homePath(): string {
+  return "/";
 }
 
-export function privacyHash(): string {
-  return "#/privacy";
+export function privacyPath(): string {
+  return "/privacy";
 }
 
-export function termsHash(): string {
-  return "#/terms";
+export function termsPath(): string {
+  return "/terms";
 }
 
-export function cookiesHash(): string {
-  return "#/cookies";
+export function cookiesPath(): string {
+  return "/cookies";
 }
 
-export function accessibilityHash(): string {
-  return "#/accessibility";
+export function accessibilityPath(): string {
+  return "/accessibility";
 }
+
+/** Fired on `window` after every in-app navigation, including Back and Forward. */
+export const ROUTE_CHANGE = "mifrat:route";
 
 /** Real navigation: adds a history entry. */
-export function navigate(hash: string): void {
-  location.hash = hash;
+export function navigate(path: string): void {
+  if (path === location.pathname + location.search) return;
+  history.pushState(null, "", path);
+  window.dispatchEvent(new Event(ROUTE_CHANGE));
+}
+
+/** Navigation that replaces the current address, so Back does not return to it. */
+export function redirect(path: string): void {
+  history.replaceState(null, "", path);
+  window.dispatchEvent(new Event(ROUTE_CHANGE));
 }
 
 /**
 In-page state changes: updates address bar without adding history entry.
-Does NOT fire hashchange — callers re-render locally.
+Does NOT fire ROUTE_CHANGE — callers re-render locally.
 */
-export function replaceRoute(hash: string): void {
-  history.replaceState(hash.startsWith("#/c/") ? history.state : null, "", hash);
+export function replaceRoute(path: string): void {
+  history.replaceState(path.startsWith("/c/") ? history.state : null, "", path);
+}
+
+/** The builder slot a category or product page was opened for. */
+export function pickParam(): string | null {
+  return new URLSearchParams(location.search).get("pick");
 }
 
 /**
- * First draft change after opening a /list/<id> link: the opened snapshot
- * stays permanent server-side, but the address bar must leave the /list
- * path — otherwise every later in-app hash would pile onto it
- * (/list/<id>#/c/cpu) and reloads would keep refetching the stale snapshot
- * instead of the edited draft. Result: clean /#/build?... at root path.
+ * Until 2027-01 every page lived behind "#/", which search engines ignore.
+ * Those links are in shared builds, chats and bookmarks, so they keep working:
+ * "/#/p/cpu/mpn%3Acpu%3Ax" becomes "/p/cpu/mpn~cpu~x". The part before the "#"
+ * (a /list/<id> page) never counted and is dropped. Returns whether it changed.
  */
-export function exitListRoute(hash: string): void {
-  history.replaceState(null, "", `/${hash}`);
-}
-
-/** True while the address bar still shows the /list/<id> path a short link landed on. */
-export function onListPath(): boolean {
-  return location.pathname.startsWith("/list/");
-}
-
-/** Absolute app address that hashes are appended to (never the /list/<id> landing path). */
-export function appUrl(): string {
-  return location.origin + (onListPath() ? "/" : location.pathname);
+export function adoptLegacyHash(): boolean {
+  if (!location.hash.startsWith("#/")) return false;
+  const [path, ...query] = location.hash.slice(1).split("?");
+  const clean = path!.replace(/^\/+/, "/");
+  const page = clean.startsWith("/p/") ? clean.replace(/%3A|:/gi, "~") : clean;
+  history.replaceState(history.state, "", page + (query.length > 0 ? `?${query.join("?")}` : ""));
+  return true;
 }

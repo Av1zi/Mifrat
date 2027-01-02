@@ -2,7 +2,7 @@ import { loadMeta } from "../api";
 import { CATEGORY_ORDER, categoryLabel, homeCatsSub, homeHeroSub, t, vendorLabel } from "../i18n";
 import { CATEGORY_ICONS, icon } from "../icons";
 import { bindSearch } from "../search";
-import { buildItemCount, categoriesHash, categoryHash, getStoredBuild, navigate, searchHash } from "../state";
+import { buildItemCount, categoriesPath, categoryPath, getStoredBuild, navigate, searchPath } from "../state";
 import { setPageTitle } from "../titles";
 import type { CategoryMeta, Currency, Lang } from "../types";
 import { html, mount, type Html } from "../ui/html";
@@ -14,7 +14,7 @@ import { fillHomeBuild, homeBuildSkeleton } from "./homeBuild";
 
 function catCard(cat: CategoryMeta, lang: Lang): Html {
   const cover = safeImageUrl(cat.cover);
-  return html`<a class="card ccat" href="${categoryHash(cat.id)}">
+  return html`<a class="card ccat" href="${categoryPath(cat.id)}">
     <span class="ccat__img">${cover
       ? html`<img src="${cover}" alt="" loading="lazy" decoding="async" width="256" height="256">`
       : icon(CATEGORY_ICONS[cat.id] ?? "grid", 44)}</span>
@@ -93,8 +93,8 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
             <div class="search-results" data-search-results role="listbox" aria-live="polite" hidden></div>
           </div>
           <div class="home-hero__cta">
-            <a class="btn btn--primary btn--lg" href="#/build">${t(lang, buildItemCount(getStoredBuild()) > 0 ? "continueBuild" : "startBuild")}${icon("forward", 16)}</a>
-            <a class="btn btn--ghost btn--lg" href="${categoriesHash()}">${t(lang, "homeBrowseCta")}</a>
+            <a class="btn btn--primary btn--lg" href="/build">${t(lang, buildItemCount(getStoredBuild()) > 0 ? "continueBuild" : "startBuild")}${icon("forward", 16)}</a>
+            <a class="btn btn--ghost btn--lg" href="${categoriesPath()}">${t(lang, "homeBrowseCta")}</a>
           </div>
           ${stores > 0
             ? html`<div class="home-stores">
@@ -114,7 +114,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
           <p>${homeCatsSub(lang, cats.length, totalParts.toLocaleString(locale), stores)}</p>
         </div>
         <div class="sec-head__end">
-          <a class="sec-head__link" href="${categoriesHash()}">${t(lang, "browseAllCategories")}</a>
+          <a class="sec-head__link" href="${categoriesPath()}">${t(lang, "browseAllCategories")}</a>
           <button type="button" class="round-btn" data-role="rail-prev" aria-label="${t(lang, "prevLabel")}">${icon(lang === "he" ? "chevron-right" : "chevron-left", 16)}</button>
           <button type="button" class="round-btn" data-role="rail-next" aria-label="${t(lang, "nextLabel")}">${icon(lang === "he" ? "chevron-left" : "chevron-right", 16)}</button>
         </div>
@@ -132,7 +132,7 @@ export async function renderHome(container: HTMLElement, lang: Lang, currency: C
     search.querySelector('[data-role="hero-search"]')?.addEventListener("click", () => {
       if (!input) return;
       const query = input.value.trim();
-      if (query) navigate(searchHash(query));
+      if (query) navigate(searchPath(query));
       else input.focus();
     });
   }

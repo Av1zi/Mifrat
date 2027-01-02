@@ -4,17 +4,17 @@ import { categoryLabel, storesCount, t, updatedText } from "./i18n";
 import { CATEGORY_ICONS, icon } from "./icons";
 import { bindSearch, closeSearchResults } from "./search";
 import {
-  accessibilityHash,
-  categoriesHash,
-  categoryHash,
-  cookiesHash,
-  dropsHash,
-  homeHash,
+  accessibilityPath,
+  categoriesPath,
+  categoryPath,
+  cookiesPath,
+  dropsPath,
+  homePath,
   parseRoute,
-  popularHash,
-  privacyHash,
-  savedHash,
-  termsHash,
+  popularPath,
+  privacyPath,
+  savedPath,
+  termsPath,
   type Theme,
 } from "./state";
 import type { Currency, Lang, Region } from "./types";
@@ -83,7 +83,7 @@ function megaMarkup(lang: Lang): Html {
         <div class="mega__grid">
           ${MEGA_TILES.map((tile) => {
             const label = tile.id === "cooler" ? t(lang, "megaCooling") : categoryLabel(tile.id, lang);
-            return html`<a class="mtile" role="menuitem" href="${categoryHash(tile.cats[0])}">
+            return html`<a class="mtile" role="menuitem" href="${categoryPath(tile.cats[0])}">
               <span class="mtile__img" data-cover-cat="${tile.cats[0]}">${icon(CATEGORY_ICONS[tile.cats[0]] ?? "grid", 30)}</span>
               <span class="mtile__name">${label}</span>
               <span class="mtile__meta" data-count-cats="${tile.cats.join(",")}"${""}></span>
@@ -94,9 +94,9 @@ function megaMarkup(lang: Lang): Html {
       <div class="mega__side">
         <p class="mega__head">${t(lang, "megaMoreHead")}</p>
         ${MEGA_SIDE.map(
-          (id) => html`<a class="mega__link" role="menuitem" href="${categoryHash(id)}"><span>${categoryLabel(id, lang)}</span><span class="mega__count" data-count-cats="${id}" data-count-bare="1"></span></a>`
+          (id) => html`<a class="mega__link" role="menuitem" href="${categoryPath(id)}"><span>${categoryLabel(id, lang)}</span><span class="mega__count" data-count-cats="${id}" data-count-bare="1"></span></a>`
         )}
-        <a class="mega__all" role="menuitem" href="${categoriesHash()}">${t(lang, "browseAllCategories")}${icon("forward", 14)}</a>
+        <a class="mega__all" role="menuitem" href="${categoriesPath()}">${t(lang, "browseAllCategories")}${icon("forward", 14)}</a>
       </div>
     </div>
   </div>
@@ -114,7 +114,7 @@ function headerMarkup(state: ShellState): Html {
   return html`<header class="site-header">
     <div class="hdr-top">
       <div class="bleed__inner hdr-top__inner">
-        <a class="brand" href="${homeHash()}">
+        <a class="brand" href="${homePath()}">
           <span class="brand__mark">${icon("chip", 18)}</span>
           <span class="brand__text"><span class="brand__name">${t("he", "appName")}</span><span class="brand__alt">MIFRAT</span></span>
         </a>
@@ -131,7 +131,7 @@ function headerMarkup(state: ShellState): Html {
             label: t(lang, "savedNav"),
             icon: html`${icon("heart", 17)}<span class="saved-count" data-saved-count hidden>0</span>`,
             iconOnly: true,
-            href: savedHash(),
+            href: savedPath(),
             className: `hdr-ctl saved-link${route.view === "saved" ? " is-active" : ""}`,
             data: { nav: "saved" },
             title: t(lang, "savedNav"),
@@ -164,13 +164,13 @@ function headerMarkup(state: ShellState): Html {
     </div>
     <nav class="hdr-nav" aria-label="${t(lang, "navMain")}">
       <div class="bleed__inner hdr-nav__inner">
-        ${navLink("build", "#/build", icon("wrench", 16), t(lang, "builderNav"), isBuild)}
+        ${navLink("build", "/build", icon("wrench", 16), t(lang, "builderNav"), isBuild)}
         <button type="button" class="nav-link${isProducts ? " is-active" : ""}" data-nav="products" id="products-btn" aria-expanded="false" aria-haspopup="true" aria-controls="mega-menu">
           ${icon("chip", 16)}<span>${t(lang, "productsMenu")}</span><span class="nav-link__chev">${icon("chevron", 13)}</span>
         </button>
-        ${navLink("drops", dropsHash(), icon("trend-down", 16), t(lang, "dropsNav"), route.view === "drops")}
-        ${POPULAR_ENABLED ? navLink("popular", popularHash(), icon("chart", 16), t(lang, "popularNav"), route.view === "popular") : ""}
-        ${navLink("compare", "#/compare", icon("compare", 16), t(lang, "compareTitle"), route.view === "compare")}
+        ${navLink("drops", dropsPath(), icon("trend-down", 16), t(lang, "dropsNav"), route.view === "drops")}
+        ${POPULAR_ENABLED ? navLink("popular", popularPath(), icon("chart", 16), t(lang, "popularNav"), route.view === "popular") : ""}
+        ${navLink("compare", "/compare", icon("compare", 16), t(lang, "compareTitle"), route.view === "compare")}
         <span class="hdr-nav__status" data-updated hidden></span>
       </div>
     </nav>
@@ -182,7 +182,7 @@ function footerMarkup(lang: Lang): Html {
   return html`<footer class="site-footer">
     <div class="bleed__inner site-footer__inner">
       <div class="site-footer__brand">
-        <a class="brand" href="${homeHash()}"><span class="brand__mark">${icon("chip", 16)}</span><span class="brand__name">${t(lang, "appName")}</span></a>
+        <a class="brand" href="${homePath()}"><span class="brand__mark">${icon("chip", 16)}</span><span class="brand__name">${t(lang, "appName")}</span></a>
         <p>${t(lang, "footerDesc")}</p>
         <a class="site-footer__contact" href="${CONTACT_MAILTO}">${t(lang, "contactByEmail")} <bdi dir="ltr">${CONTACT_EMAIL}</bdi></a>
         <div class="site-footer__actions">
@@ -192,25 +192,25 @@ function footerMarkup(lang: Lang): Html {
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerProductsHead")}</h3>
-        <a href="${categoriesHash()}">${t(lang, "browseAllCategories")}</a>
-        <a href="${categoryHash("cpu")}">${categoryLabel("cpu", lang)}</a>
-        <a href="${categoryHash("gpu")}">${categoryLabel("gpu", lang)}</a>
-        <a href="${categoryHash("motherboard")}">${categoryLabel("motherboard", lang)}</a>
-        <a href="${dropsHash()}">${t(lang, "dropsNav")}</a>
-        ${POPULAR_ENABLED ? html`<a href="${popularHash()}">${t(lang, "popularNav")}</a>` : ""}
+        <a href="${categoriesPath()}">${t(lang, "browseAllCategories")}</a>
+        <a href="${categoryPath("cpu")}">${categoryLabel("cpu", lang)}</a>
+        <a href="${categoryPath("gpu")}">${categoryLabel("gpu", lang)}</a>
+        <a href="${categoryPath("motherboard")}">${categoryLabel("motherboard", lang)}</a>
+        <a href="${dropsPath()}">${t(lang, "dropsNav")}</a>
+        ${POPULAR_ENABLED ? html`<a href="${popularPath()}">${t(lang, "popularNav")}</a>` : ""}
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerBuildHead")}</h3>
-        <a href="#/build">${t(lang, "builderNav")}</a>
-        <a href="${savedHash()}">${t(lang, "savedNav")}</a>
-        <a href="#/compare">${t(lang, "compareTitle")}</a>
+        <a href="/build">${t(lang, "builderNav")}</a>
+        <a href="${savedPath()}">${t(lang, "savedNav")}</a>
+        <a href="/compare">${t(lang, "compareTitle")}</a>
       </div>
       <div class="site-footer__col">
         <h3>${t(lang, "footerLegalHead")}</h3>
-        <a href="${privacyHash()}">${t(lang, "privacyTitle")}</a>
-        <a href="${termsHash()}">${t(lang, "termsTitle")}</a>
-        <a href="${cookiesHash()}">${t(lang, "cookiesTitle")}</a>
-        <a href="${accessibilityHash()}">${t(lang, "accessibilityTitle")}</a>
+        <a href="${privacyPath()}">${t(lang, "privacyTitle")}</a>
+        <a href="${termsPath()}">${t(lang, "termsTitle")}</a>
+        <a href="${cookiesPath()}">${t(lang, "cookiesTitle")}</a>
+        <a href="${accessibilityPath()}">${t(lang, "accessibilityTitle")}</a>
         <a href="https://github.com/Av1zi/Mifrat" target="_blank" rel="noopener noreferrer">${t(lang, "sourceLinkLabel")}</a>
       </div>
     </div>
@@ -221,7 +221,7 @@ function footerMarkup(lang: Lang): Html {
 /** Header + empty <main> + footer. Returns after wiring the header controls. */
 export function renderShell(app: HTMLElement, state: ShellState, handlers: ShellHandlers): void {
   app.innerHTML = html`<a class="skip-link" href="#main-content">${t(state.lang, "skipToContent")}</a>${headerMarkup(state)}<div data-vendor-notice>${vendorNotices(state.lang)}</div><main id="main-content" tabindex="-1"></main>${footerMarkup(state.lang)}<aside class="compare-tray" id="compare-tray" aria-label="${t(state.lang, "compareTitle")}" hidden></aside>`.value;
-  // Keep the current hash route when moving keyboard focus to the content.
+  // Keep the address as it is when moving keyboard focus to the content.
   app.querySelector<HTMLAnchorElement>(".skip-link")?.addEventListener("click", (event) => {
     event.preventDefault();
     app.querySelector<HTMLElement>("#main-content")?.focus();

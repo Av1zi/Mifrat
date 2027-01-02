@@ -136,7 +136,7 @@ async function setup(build: Record<string, string[]> | null, broken: string[] = 
   vi.resetModules(); // the Worker keeps the catalog between requests
   const { default: worker } = await import("../worker");
   const files: Record<string, () => Response> = {
-    "/": () => new Response(indexHtml, { headers: { "content-type": "text/html" } }),
+    "/app": () => new Response(indexHtml, { headers: { "content-type": "text/html" } }),
     "/previews/products.txt": () => new Response(L.writeTable(CATALOG)),
     "/previews/retired.txt": () => new Response(L.writeTable({ "cpu:old": "cpu:a" })),
     "/previews/ui.bin": () => new Response(uiPack as BodyInit),
