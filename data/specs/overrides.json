@@ -2666,6 +2666,28 @@
     "model:psu:1-atx3-db-zillion-650w": [
       "1pc:216588",
       "tms:SF-650Z12DB-D"
+    ],
+    "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white": [
+      "1pc:163481",
+      "tms:MPW-7001-ACBW-BWO"
+    ],
+    "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm": [
+      "1pc:161183"
+    ],
+    "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm": [
+      "1pc:158401"
+    ],
+    "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm": [
+      "1pc:158399"
+    ],
+    "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22": [
+      "1pc:164071"
+    ],
+    "model:cpu:5900xt": [
+      "ivory:105820"
+    ],
+    "model:case:420-f1-hs-mercedes-black": [
+      "tms:HVN-CA-HS420-MAPF1"
     ]
   },
   "products": {
@@ -2735,11 +2757,13 @@
     },
     "model:psu:500-e1-helios-pro-black": {
       "wattage_w": 500,
-      "pcie62_connectors": 2
+      "pcie62_connectors": 2,
+      "pcie16_connectors": 0
     },
     "model:psu:600-e1-helios-pro-black": {
       "wattage_w": 600,
-      "pcie62_connectors": 2
+      "pcie62_connectors": 2,
+      "pcie16_connectors": 0
     },
     "model:psu:85f4-afg-c3b0cnp-mpm": {
       "wattage_w": 850
@@ -6643,6 +6667,33 @@
     },
     "model:psu:1-atx3-db-zillion-650w": {
       "length_mm": 140
+    },
+    "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white": {
+      "length_mm": 140,
+      "pcie16_connectors": 0
+    },
+    "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm": {
+      "module_count": 1
+    },
+    "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm": {
+      "module_count": 1
+    },
+    "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm": {
+      "module_count": 1
+    },
+    "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22": {
+      "module_count": 1
+    },
+    "model:cpu:5900xt": {
+      "integrated_graphics": "No"
+    },
+    "model:case:420-f1-hs-mercedes-black": {
+      "radiator_support": {
+        "280 mm": 1,
+        "360 mm": 1,
+        "420 mm": 1
+      },
+      "max_gpu_length_mm": 480
     }
   },
   "field_evidence": {
@@ -13956,6 +14007,14 @@
         "unit": "connectors",
         "conditions": "Read from the saved copy of the shop page for this exact listing.",
         "reason": "The shop states it in a row the parser does not read into this field."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.gamdias.com/en/component/power/HELIOS_E1-500",
+        "variant": "HELIOS E1-500",
+        "label": "12VHPWR / 12V 2x6",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "GAMDIAS table: both N/A."
       }
     },
     "model:psu:600-e1-helios-pro-black": {
@@ -13966,6 +14025,14 @@
         "unit": "connectors",
         "conditions": "Read from the saved copy of the shop page for this exact listing.",
         "reason": "The shop states it in a row the parser does not read into this field."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.gamdias.com/en/component/power/HELIOS_E1-600",
+        "variant": "HELIOS E1-600",
+        "label": "12VHPWR / 12V 2x6",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "GAMDIAS table: both N/A."
       }
     },
     "model:cooler_air:225pk-3dhp-ace-intel-mam-rb-t6hp-v8-black": {
@@ -15315,6 +15382,92 @@
         "unit": "mm",
         "conditions": "Checked 2027-01-02.",
         "reason": "Super Flower table: 140mm(L)."
+      }
+    },
+    "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white": {
+      "length_mm": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-nex-white-700.html",
+        "variant": "ELITE NEX White W700",
+        "label": "Dimensions (L x W x H)",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "Cooler Master: 140 x 150 x 86 mm."
+      },
+      "pcie16_connectors": {
+        "source": "https://www.coolermaster.com/en-global/products/elite-nex-white-700.html",
+        "variant": "ELITE NEX White W700",
+        "label": "PCI-e connectors",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The connector table lists only 6+2 pin plugs."
+      }
+    },
+    "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm": {
+      "module_count": {
+        "source": "https://inquirecontent2.ingrammicro.com/Additional-pdf1/1083574315.pdf",
+        "variant": "AX5U6000C3032G-CLARBK",
+        "label": "Single color box",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ADATA sheet lists this code as a single 32 GB module."
+      }
+    },
+    "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm": {
+      "module_count": {
+        "source": "https://inquirecontent2.ingrammicro.com/Additional-pdf1/1083574315.pdf",
+        "variant": "AX5U6000C3032G-CLARWH",
+        "label": "Single color box",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ADATA sheet lists this code as a single 32 GB module."
+      }
+    },
+    "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm": {
+      "module_count": {
+        "source": "https://inquirecontent2.ingrammicro.com/Additional-pdf1/1083574315.pdf",
+        "variant": "AX5U6400C3232G-CLARBK",
+        "label": "Single color box",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "ADATA sheet lists this code as a single 32 GB module."
+      }
+    },
+    "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22": {
+      "module_count": {
+        "source": "https://boxxe.com/shop/accessories/computers/jm3200hlg-8g-transcend-jetram-jm3200hlg-8g-memory-module-8-gb-1-x-8-gb-ddr4-3200-mhz",
+        "variant": "JM3200HLG-8G",
+        "label": "Memory layout",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "1 x 8 GB."
+      }
+    },
+    "model:cpu:5900xt": {
+      "integrated_graphics": {
+        "source": "https://amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-9-5900xt.html",
+        "variant": "Ryzen 9 5900XT",
+        "label": "Graphics Model",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "AMD: Discrete Graphics Card Required."
+      }
+    },
+    "model:case:420-f1-hs-mercedes-black": {
+      "radiator_support": {
+        "source": "https://havn.global/products/hs-420-mercedes-amg-petronas-f1-team-edition",
+        "variant": "HS 420 Mercedes-AMG PETRONAS F1 Team Edition",
+        "label": "Radiator support",
+        "unit": "text",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN page: top, right and bottom 280/360/420 mm."
+      },
+      "max_gpu_length_mm": {
+        "source": "https://havn.global/products/hs-420-mercedes-amg-petronas-f1-team-edition",
+        "variant": "HS 420 Mercedes-AMG PETRONAS F1 Team Edition",
+        "label": "Graphics card clearance",
+        "unit": "mm",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "HAVN page: up to 480 mm."
       }
     }
   }
