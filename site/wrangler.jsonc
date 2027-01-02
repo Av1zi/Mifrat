@@ -6,6 +6,9 @@
 	// OPS_EVENT_URL (~/.config/pc-parts-il/notify.env) points at mifrat.me:
 	// turning it off earlier silently drops the scrape run reports.
 	"name": "mifrat",
+	"workers_dev": true,
+	// Old versions must not stay reachable at addresses of their own.
+	"preview_urls": false,
 	"compatibility_date": "2026-08-25",
 	// The uptime probe must reach the public route of this same Worker.
 	"compatibility_flags": ["global_fetch_strictly_public"],
