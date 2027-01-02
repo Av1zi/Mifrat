@@ -5814,6 +5814,12 @@
     "model:aio:360-elite-kraken-360mm-white": {
       "fan_rpm_max": 2400,
       "noise_db": 30.0
+    },
+    "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx": {
+      "memory_max_gb": 64
+    },
+    "model:motherboard:2-5g-challenger-h610itx-miniitx": {
+      "memory_max_gb": 64
     }
   },
   "field_evidence": {
@@ -13471,6 +13477,26 @@
         "unit": "MB",
         "conditions": "Checked 2027-01-02.",
         "reason": "The reference row of the same name is WD20EZBX (256MB); the shop title also says 64MB."
+      }
+    },
+    "model:motherboard:12450h-aio-h45-sk-t2c-thin-miniitx": {
+      "memory_max_gb": {
+        "source": "https://tms.co.il/computer-hardware-components/motherboards/maxsun-sk-thin-mini-h45-aio-t2c-i5-12450h",
+        "variant": "maxsun-sk-thin-mini-h45-aio-t2c-i5-12450h",
+        "label": "Maximum memory",
+        "unit": "GB",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The shop's memory slot row reads '2xSODIMM Up 64Gb'."
+      }
+    },
+    "model:motherboard:2-5g-challenger-h610itx-miniitx": {
+      "memory_max_gb": {
+        "source": "https://tms.co.il/computer-hardware-components/motherboards/maxsun-ms-cha-h610itx2lan",
+        "variant": "maxsun-ms-cha-h610itx2lan",
+        "label": "Maximum memory",
+        "unit": "GB",
+        "conditions": "Checked 2027-01-02.",
+        "reason": "The shop's memory slot row reads '2x Up to 64Gb'."
       }
     }
   }
