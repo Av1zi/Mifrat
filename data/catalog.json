@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T11:52:48.053844+00:00",
+  "generated_at": "2027-01-02T12:19:31.419260+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -519245,6 +519245,9 @@
         "mb_form_factors": "ATX, Micro ATX, E-ATX, Mini ITX",
         "supported_mb_form_factors": "ATX, Micro ATX, E-ATX, Mini ITX",
         "motherboard_support": "ATX, Micro ATX, E-ATX, Mini ITX",
+        "max_gpu_length_mm": 480,
+        "maximum_video_card_length": "480mm",
+        "gpu_max_length_mm": 480,
         "max_cooler_height_mm": 185,
         "cooler_max_height_mm": 185,
         "drive_bays_35": 5,
@@ -519254,6 +519257,8 @@
         "front_usb": "Earphone/Mic, USB Type-C, USB 3.2",
         "front_io": "Earphone/Mic, USB Type-C, USB 3.2",
         "front_panel_usb": "Earphone/Mic, USB Type-C, USB 3.2",
+        "radiator_support": "1x 280 mm, 1x 360 mm, 1x 420 mm",
+        "supported_radiator_mm": 420,
         "dimensions_mm": "W=260 H=547 D=541mm",
         "dimensions": "W=260 H=547 D=541mm",
         "volume_l": 76.9,
@@ -519404,7 +519409,7 @@
           "Mini ITX"
         ],
         "psu_support": null,
-        "max_gpu_length_mm": null,
+        "max_gpu_length_mm": 480,
         "max_cooler_height_mm": 185,
         "drive_bays_35": 5,
         "drive_bays_25": 10,
@@ -519414,7 +519419,11 @@
           "USB Type-C",
           "USB 3.2"
         ],
-        "radiator_support": null,
+        "radiator_support": {
+          "280 mm": 1,
+          "360 mm": 1,
+          "420 mm": 1
+        },
         "dimensions_mm": "W=260 H=547 D=541mm",
         "volume_l": 76.9,
         "weight_kg": null,
@@ -519440,6 +519449,8 @@
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "radiator_support": "override",
+        "max_gpu_length_mm": "override",
         "rackmount": "derived:case.type_rack",
         "psu_included": "derived:case.no_psu_in_title"
       }
@@ -761216,6 +761227,8 @@
         "rated_power": 105,
         "total_power": 105,
         "watt": 105,
+        "integrated_graphics": "No",
+        "graphics": "No",
         "packaging": "Box",
         "box_type": "boxed",
         "pack": "boxed",
@@ -761380,7 +761393,7 @@
         "l2_cache_mb": 8.0,
         "l3_cache_mb": 64.0,
         "tdp_w": 105,
-        "integrated_graphics": null,
+        "integrated_graphics": "No",
         "max_memory_gb": null,
         "ecc_support": null,
         "includes_cooler": null,
@@ -761403,6 +761416,7 @@
         "generation": "vendor",
         "microarchitecture": "reference",
         "tdp_w": "reference",
+        "integrated_graphics": "override",
         "chipset_support": "derived:cpu.chipset_cpu_table",
         "series": "derived:cpu.model_series",
         "smt": "derived:cpu.lineup_smt",
@@ -922544,7 +922558,7 @@
     },
     {
       "product_id": "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22",
-      "canonical_name": "Transcend 8GB DDR4 3200MHz CL22",
+      "canonical_name": "Transcend 8GB DDR4 (1x8GB) 3200MHz CL22",
       "description": "זיכרון למחשב DDR4 UDIMM בנפח 8GB מבית Transcend דגם JM3200HLG-8G",
       "category": "memory",
       "brand": "Transcend",
@@ -922569,10 +922583,16 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
+        "module_count": 1,
+        "modules": "1x8GB",
+        "modules_count": 1,
+        "number_of_modules": 1,
+        "module_size_gb": 8,
+        "module_capacity_gb": 8,
         "total_gb": 8,
         "capacity_gb": 8,
         "capacity": "8GB",
-        "kit": 8,
+        "kit": "1x8GB",
         "first_word_latency_ns": 13.8,
         "first_word_latency": "13.8 ns",
         "cas_latency": 22,
@@ -922701,8 +922721,8 @@
         "speed": null,
         "speed_mhz": 3200,
         "form_factor": "DIMM",
-        "module_count": null,
-        "module_size_gb": null,
+        "module_count": 1,
+        "module_size_gb": 8,
         "total_gb": 8,
         "first_word_latency_ns": 13.8,
         "cas_latency": 22,
@@ -922722,6 +922742,8 @@
         "cas_latency": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
+        "module_count": "override",
+        "module_size_gb": "derived:memory.module_arithmetic",
         "first_word_latency_ns": "derived:memory.latency_math",
         "form_factor": "derived:memory.no_laptop_marker",
         "ecc": "derived:memory.no_ecc_marker",
@@ -927182,7 +927204,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm",
-      "canonical_name": "ADATA Lancer RGB DDR5 32GB 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB (1x32GB) 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6000MHz AX5U6000C3032G-CLARBK",
       "category": "memory",
       "brand": "XPG",
@@ -927209,10 +927231,16 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
+        "module_count": 1,
+        "modules": "1x32GB",
+        "modules_count": 1,
+        "number_of_modules": 1,
+        "module_size_gb": 32,
+        "module_capacity_gb": 32,
         "total_gb": 32,
         "capacity_gb": 32,
         "capacity": "32GB",
-        "kit": 32,
+        "kit": "1x32GB",
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 30,
@@ -927336,8 +927364,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": null,
-        "module_size_gb": null,
+        "module_count": 1,
+        "module_size_gb": 32,
         "total_gb": 32,
         "first_word_latency_ns": 10.0,
         "cas_latency": 30,
@@ -927360,6 +927388,8 @@
         "manufacturer": "vendor",
         "cas_latency": "part_number",
         "color": "part_number",
+        "module_count": "override",
+        "module_size_gb": "derived:memory.module_arithmetic",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
         "ecc": "derived:memory.no_ecc_marker",
@@ -927368,7 +927398,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm",
-      "canonical_name": "ADATA Lancer RGB DDR5 32GB 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB (1x32GB) 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6000MHz AX5U6000C3032G-CLARWH",
       "category": "memory",
       "brand": "XPG",
@@ -927395,10 +927425,16 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
+        "module_count": 1,
+        "modules": "1x32GB",
+        "modules_count": 1,
+        "number_of_modules": 1,
+        "module_size_gb": 32,
+        "module_capacity_gb": 32,
         "total_gb": 32,
         "capacity_gb": 32,
         "capacity": "32GB",
-        "kit": 32,
+        "kit": "1x32GB",
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 30,
@@ -927526,8 +927562,8 @@
         "speed": "DDR5-6000",
         "speed_mhz": 6000,
         "form_factor": "DIMM",
-        "module_count": null,
-        "module_size_gb": null,
+        "module_count": 1,
+        "module_size_gb": 32,
         "total_gb": 32,
         "first_word_latency_ns": 10.0,
         "cas_latency": 30,
@@ -927550,6 +927586,8 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cas_latency": "part_number",
+        "module_count": "override",
+        "module_size_gb": "derived:memory.module_arithmetic",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
         "ecc": "derived:memory.no_ecc_marker",
@@ -927952,7 +927990,7 @@
     },
     {
       "product_id": "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm",
-      "canonical_name": "ADATA Lancer RGB DDR5 32GB 6400MHz CL32",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB (1x32GB) 6400MHz CL32 (AX5U6400C3232G-CLARBK)",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6400MHz AX5U6400C3232G-CLARBK",
       "category": "memory",
       "brand": "XPG",
@@ -927979,10 +928017,16 @@
         "form_factor": "DIMM",
         "dimm_type": "DIMM",
         "memory_form_factor": "DIMM",
+        "module_count": 1,
+        "modules": "1x32GB",
+        "modules_count": 1,
+        "number_of_modules": 1,
+        "module_size_gb": 32,
+        "module_capacity_gb": 32,
         "total_gb": 32,
         "capacity_gb": 32,
         "capacity": "32GB",
-        "kit": 32,
+        "kit": "1x32GB",
         "first_word_latency_ns": 10.0,
         "first_word_latency": "10.0 ns",
         "cas_latency": 32,
@@ -928110,8 +928154,8 @@
         "speed": "DDR5-6400",
         "speed_mhz": 6400,
         "form_factor": "DIMM",
-        "module_count": null,
-        "module_size_gb": null,
+        "module_count": 1,
+        "module_size_gb": 32,
         "total_gb": 32,
         "first_word_latency_ns": 10.0,
         "cas_latency": 32,
@@ -928134,6 +928178,8 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "cas_latency": "part_number",
+        "module_count": "override",
+        "module_size_gb": "derived:memory.module_arithmetic",
         "first_word_latency_ns": "derived:memory.latency_math",
         "heat_spreader": "derived:memory.rgb_kit_has_spreader",
         "ecc": "derived:memory.no_ecc_marker",
@@ -928142,7 +928188,7 @@
     },
     {
       "product_id": "model:memory:ax5u6400c3232g-clarwh-dimm-lancer-u-32gb-6400mhz-rgb-white-dimm",
-      "canonical_name": "ADATA Lancer RGB DDR5 32GB (1x32GB) 6400MHz CL32",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB (1x32GB) 6400MHz CL32 (AX5U6400C3232G-CLARWH)",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6400MHz AX5U6400C3232G-CLARWH",
       "category": "memory",
       "brand": "XPG",
@@ -1191767,6 +1191813,11 @@
         "fanless": "No",
         "atx4_connectors": 1,
         "atx_24pin": 1,
+        "pcie16_connectors": 0,
+        "pcie16pin": 0,
+        "12v_2x6": 0,
+        "pcie12_connectors": 0,
+        "12vhpwr": 0,
         "pcie62_connectors": 2,
         "sata_connectors": 4,
         "sata_power_connectors": 4,
@@ -1191868,7 +1191919,7 @@
         "atx_version": null,
         "atx4_connectors": 1,
         "eps8_connectors": null,
-        "pcie16_connectors": null,
+        "pcie16_connectors": 0,
         "pcie8_connectors": null,
         "pcie62_connectors": 2,
         "pcie6_connectors": null,
@@ -1191885,6 +1191936,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "wattage_w": "override",
+        "pcie16_connectors": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
@@ -1193258,6 +1193310,11 @@
         "fanless": "No",
         "atx4_connectors": 1,
         "atx_24pin": 1,
+        "pcie16_connectors": 0,
+        "pcie16pin": 0,
+        "12v_2x6": 0,
+        "pcie12_connectors": 0,
+        "12vhpwr": 0,
         "pcie62_connectors": 2,
         "sata_connectors": 4,
         "sata_power_connectors": 4,
@@ -1193359,7 +1193416,7 @@
         "atx_version": null,
         "atx4_connectors": 1,
         "eps8_connectors": null,
-        "pcie16_connectors": null,
+        "pcie16_connectors": 0,
         "pcie8_connectors": null,
         "pcie62_connectors": 2,
         "pcie6_connectors": null,
@@ -1193376,6 +1193433,7 @@
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "wattage_w": "override",
+        "pcie16_connectors": "override",
         "type": "derived:psu.no_small_form_marker",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
@@ -1195953,18 +1196011,27 @@
         "efficiency": "80 PLUS White",
         "efficiency_rating": "80+ White",
         "80plus": "80+ White",
+        "length_mm": 140,
+        "psu_length_mm": 140,
+        "depth_mm": 140,
         "fanless": "No",
         "atx4_connectors": 1,
         "atx_24pin": 1,
         "eps8_connectors": 2,
         "cpu_power_connectors": 2,
+        "pcie16_connectors": 0,
+        "pcie16pin": 0,
+        "12v_2x6": 0,
+        "pcie12_connectors": 0,
+        "12vhpwr": 0,
         "pcie8_connectors": 2,
         "sata_connectors": 5,
         "sata_power_connectors": 5,
         "molex4_connectors": 3,
         "molex": 3,
         "color": "White",
-        "colour": "White"
+        "colour": "White",
+        "length": "140 mm"
       },
       "matched_by": "identity",
       "vendor_count": 2,
@@ -1196138,13 +1196205,13 @@
         "series_wattage_range": "650-1100W",
         "efficiency": "80+ White",
         "modular": null,
-        "length_mm": null,
+        "length_mm": 140,
         "fan_size_mm": null,
         "fanless": false,
         "atx_version": null,
         "atx4_connectors": 1,
         "eps8_connectors": 2,
-        "pcie16_connectors": null,
+        "pcie16_connectors": 0,
         "pcie8_connectors": 2,
         "pcie62_connectors": null,
         "pcie6_connectors": null,
@@ -1196161,9 +1196228,11 @@
         "molex4_connectors": "vendor",
         "pcie8_connectors": "vendor",
         "eps8_connectors": "vendor",
-        "color": "override",
+        "color": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
+        "length_mm": "override",
+        "pcie16_connectors": "override",
         "atx4_connectors": "derived:psu.single_24pin_main",
         "fanless": "derived:psu.no_fanless_marker"
       }
@@ -1298243,7 +1298312,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "be67cad54505c458a52c08e6d1bef3a2f8b74d48",
+  "source_revision": "75993ae373080f51fc20bfaf35ad894c66b61b37",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1300101,6 +1300170,12 @@
         "category": "case",
         "listing_keys": [
           "tms:PGW-CH-HVN-005"
+        ]
+      },
+      "model:case:420-f1-hs-mercedes-black": {
+        "category": "case",
+        "listing_keys": [
+          "tms:HVN-CA-HS420-MAPF1"
         ]
       },
       "model:case:420-hs-vgpu-black": {
@@ -1303709,6 +1303784,12 @@
           "ivory:168817"
         ]
       },
+      "model:cpu:5900xt": {
+        "category": "cpu",
+        "listing_keys": [
+          "ivory:105820"
+        ]
+      },
       "model:cpu:7500": {
         "category": "cpu",
         "listing_keys": [
@@ -1305023,6 +1305104,30 @@
         "category": "memory",
         "listing_keys": [
           "1pc:222274"
+        ]
+      },
+      "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22": {
+        "category": "memory",
+        "listing_keys": [
+          "1pc:164071"
+        ]
+      },
+      "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm": {
+        "category": "memory",
+        "listing_keys": [
+          "1pc:161183"
+        ]
+      },
+      "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm": {
+        "category": "memory",
+        "listing_keys": [
+          "1pc:158401"
+        ]
+      },
+      "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm": {
+        "category": "memory",
+        "listing_keys": [
+          "1pc:158399"
         ]
       },
       "model:memory:cl46-elite-tpbd532g5600hc4601-32gb-5600mhz-cl46-black": {
@@ -1308228,6 +1308333,13 @@
         "listing_keys": [
           "1pc:216846",
           "tms:SSR-700TL"
+        ]
+      },
+      "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white": {
+        "category": "psu",
+        "listing_keys": [
+          "1pc:163481",
+          "tms:MPW-7001-ACBW-BWO"
         ]
       },
       "model:psu:750-csk-dc-750w": {
@@ -1312189,6 +1312301,16 @@
       "b52acc31fe84be4b31d3b2e2b54ecdca821015960b52e4d26df0ea72993ba2a0"
     ],
     [
+      "model:case:420-f1-hs-mercedes-black",
+      "max_gpu_length_mm",
+      "fa71949692a4167eea29079e975cf16c3d47c74cfdfe00a896a37a3be5965d06"
+    ],
+    [
+      "model:case:420-f1-hs-mercedes-black",
+      "radiator_support",
+      "fa71949692a4167eea29079e975cf16c3d47c74cfdfe00a896a37a3be5965d06"
+    ],
+    [
       "model:case:420-hs-vgpu-black",
       "max_gpu_length_mm",
       "1b8f7d82cc0092b4c558af8f0691af8667fbfc265f7066c2e89594ff0e5913f6"
@@ -1315064,6 +1315186,11 @@
       "c6cab9c582c85639078c7f8ed06c17ec4f62e095e17422e8b82718ce8cab160d"
     ],
     [
+      "model:cpu:5900xt",
+      "integrated_graphics",
+      "7098bacf60eeba5793ba0ce3062374d1952fea3deebc55a748ecfa363fac5950"
+    ],
+    [
       "model:cpu:7500-tray",
       "integrated_graphics",
       "ba8ed41ed4b407f57c5c818f95072deccc343de6000a7bd2a928d75021b720ff"
@@ -1316199,9 +1316326,29 @@
       "5ec939ea76dedf42a92bc7eec7f706a42fae2f0a7da4ed11a7378158f49bcebf"
     ],
     [
+      "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22",
+      "module_count",
+      "f44cae50bc3188e0fb496fd1b038f7ac962584c2ba97897e3a3d48853b1cfb5e"
+    ],
+    [
       "model:memory:ad4s320038g22-dimm-premier-sgn-so-8gb-3200mhz-cl22-sodimm",
       "form_factor",
       "436d36403275c06a9360fc2cd6dc2ec5aa77c6d013de8d4044d67f18ebff7c4c"
+    ],
+    [
+      "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm",
+      "module_count",
+      "d9929f1ced8483201db75292ff34b7e0cb3688efef2113ef6d0ec463606a80e5"
+    ],
+    [
+      "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm",
+      "module_count",
+      "a413755b4e02b22607e223a3df05c7a0ab980f7a5eb5d29ea2b1962cb01ec983"
+    ],
+    [
+      "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm",
+      "module_count",
+      "0f5cbc0f09056e726d3cee9bbf637cf359064a7491293751f3690226b0011999"
     ],
     [
       "model:memory:ct32g4sfd832a-32gb-sodimm",
@@ -1318935,6 +1319082,11 @@
     ],
     [
       "model:psu:500-e1-helios-pro-black",
+      "pcie16_connectors",
+      "dca828efc2a40861e8db2886bd55daa1a6019367a8eb1c657d70e46666d5dffe"
+    ],
+    [
+      "model:psu:500-e1-helios-pro-black",
       "pcie62_connectors",
       "dca828efc2a40861e8db2886bd55daa1a6019367a8eb1c657d70e46666d5dffe"
     ],
@@ -1318952,6 +1319104,11 @@
       "model:psu:550-h3-550w-no-black",
       "model",
       "f4cea2f7168b6e578d3cd235b504b9c836aa53431da8da49f4ef53e0def05167"
+    ],
+    [
+      "model:psu:600-e1-helios-pro-black",
+      "pcie16_connectors",
+      "56e558c63297cbfb0af0c5f78ccb66aca00305df3633bdc7a1229a9fd3099a62"
     ],
     [
       "model:psu:600-e1-helios-pro-black",
@@ -1319030,7 +1319187,12 @@
     ],
     [
       "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white",
-      "color",
+      "length_mm",
+      "2288f4601a39e38bb557c2ffd81c018bbbf15a546e37892da49f9fbed0f764f2"
+    ],
+    [
+      "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white",
+      "pcie16_connectors",
       "2288f4601a39e38bb557c2ffd81c018bbbf15a546e37892da49f9fbed0f764f2"
     ],
     [
@@ -1320941,6 +1321103,16 @@
       "b6025fb03210d3e9cfd878ae267612373eef2456c93cd1b849cf681fd62266be"
     ],
     [
+      "model:case:420-f1-hs-mercedes-black",
+      "max_gpu_length_mm",
+      "ddfe0e8d462af661f81db36589c39882dc0f2330785b5d80cd34f2f520ad618f"
+    ],
+    [
+      "model:case:420-f1-hs-mercedes-black",
+      "radiator_support",
+      "b6025fb03210d3e9cfd878ae267612373eef2456c93cd1b849cf681fd62266be"
+    ],
+    [
       "model:case:420-hs-vgpu-black",
       "max_gpu_length_mm",
       "30eec89ddd9c342ef28a87f731d6e50ba977baf12d7caa7045a9d56b0e923f03"
@@ -1322291,6 +1322463,11 @@
       "b4944c6ff08dc6f43da2e9c824669b7d927dd1fa976fadc7b456881f51bf5ccc"
     ],
     [
+      "model:cpu:5900xt",
+      "integrated_graphics",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
       "model:cpu:7700",
       "base_clock_ghz",
       "0fa04adf7214e7f48f259079f7fae9332d5c37a43070769f3d052f1a98e2952f"
@@ -1322884,6 +1323061,26 @@
       "model:memory:8g-8gb-d4es03-ddr4-ram-8gb",
       "form_factor",
       "9749b072b4305f5c6bf0b7a2f1ef4f9b2dabda28cf16fa1f24aa55d3ebe2fece"
+    ],
+    [
+      "model:memory:8g-jm3200hlg-udimm-8gb-3200mhz-cl22",
+      "module_count",
+      "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    ],
+    [
+      "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm",
+      "module_count",
+      "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    ],
+    [
+      "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm",
+      "module_count",
+      "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    ],
+    [
+      "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm",
+      "module_count",
+      "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
     ],
     [
       "model:memory:ct32g4sfd832a-32gb-sodimm",
@@ -1324821,11 +1325018,6 @@
       "2397346b45823e070f6fc72ac94c0a999d234c472479f0e26b30cdf5942db854"
     ],
     [
-      "model:psu:120mm-700w-80-active-elite-fan-nex-pfc-plus-white-700w-no-white",
-      "color",
-      "44866e4d8a839726873d7d7240dda6d125c8de35f798c01edd42a70a233fb6c2"
-    ],
-    [
       "model:psu:1250w-fully-gold-modular-mwe-1250w-full",
       "length_mm",
       "7b69759630f869f2723875f873935fed29d2d12b10ef763c1c33b8e0004cb405"
@@ -1324867,6 +1325059,11 @@
     ],
     [
       "model:psu:500-e1-helios-pro-black",
+      "pcie16_connectors",
+      "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    ],
+    [
+      "model:psu:500-e1-helios-pro-black",
       "pcie62_connectors",
       "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
     ],
@@ -1324879,6 +1325076,11 @@
       "model:psu:550-h3-550w-no-black",
       "eps8_connectors",
       "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    ],
+    [
+      "model:psu:600-e1-helios-pro-black",
+      "pcie16_connectors",
+      "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     ],
     [
       "model:psu:600-e1-helios-pro-black",
@@ -1324932,6 +1325134,16 @@
     ],
     [
       "model:psu:700-700w-fanless-fully-modular-prime-titanium-tx-700w-full",
+      "pcie16_connectors",
+      "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    ],
+    [
+      "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white",
+      "length_mm",
+      "dbae772db29058a88f9bd830e957c695347c41b6162a7eb9a9ea13def34be56b"
+    ],
+    [
+      "model:psu:7001-80plus-acbw-bwo-elite-mpw-nex-w700-white-700w-white",
       "pcie16_connectors",
       "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
     ],
@@ -1328607,7 +1328819,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2027-01-02T01:09:28.748483+00:00",
+      "previous_generated_at": "2027-01-02T11:52:48.053844+00:00",
       "families": [
         {
           "category": "case",
@@ -1328768,32 +1328980,12 @@
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
-        },
-        {
-          "category": "psu",
-          "field": "efficiency",
-          "applicable": 279,
-          "audited": 0,
-          "counts": {
-            "open": 0,
-            "new": 0,
-            "recurring": 0,
-            "reopened": 0,
-            "newly_unknown": 3
-          },
-          "per_1000": {
-            "open": 0.0,
-            "new": 0.0,
-            "recurring": 0.0,
-            "reopened": 0.0,
-            "newly_unknown": 10.75
-          }
         }
       ]
     },
     "decision_changes": {
-      "changed_evidence": 5,
-      "new_overrides_without_shipped_change": 8
+      "changed_evidence": 0,
+      "new_overrides_without_shipped_change": 0
     },
     "critical": []
   }
