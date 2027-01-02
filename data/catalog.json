@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:38:12.747895+00:00",
+  "generated_at": "2027-01-02T01:09:28.748483+00:00",
   "listings": [
     {
       "vendor_id": "1pc",
@@ -446984,7 +446984,7 @@
     },
     {
       "product_id": "memory:1pc:1pc-222239",
-      "canonical_name": "GeIL 32GB DDR5 (2x16GB) 6000MHz CL36",
+      "canonical_name": "GeIL Orion V DDR5 32GB (2x16GB) 6000MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -447193,7 +447193,7 @@
     },
     {
       "product_id": "memory:1pc:1pc-222244",
-      "canonical_name": "GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16",
+      "canonical_name": "GeIL Orion ARGB DDR4 16GB (2x8GB) 3200MHz CL16",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -447409,7 +447409,7 @@
     },
     {
       "product_id": "memory:1pc:1pc-222245",
-      "canonical_name": "GeIL ARGB 32GB DDR4 (2x16GB) 3200MHz CL16",
+      "canonical_name": "GeIL Orion ARGB DDR4 32GB (2x16GB) 3200MHz CL16",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -450598,8 +450598,8 @@
     },
     {
       "product_id": "model:aio:240-aio-display-kraken-lcd-240mm",
-      "canonical_name": "NZXT Kraken RL-KN240-B1 240mm LCD",
-      "description": null,
+      "canonical_name": "NZXT Kraken 240mm LCD",
+      "description": "קירור נוזלי NZXT Kraken 240 AIO with LCD Display RL-KN240-B1",
       "category": "aio",
       "brand": "NZXT",
       "model": "Kraken 240 AIO with LCD Display",
@@ -450817,8 +450817,8 @@
     },
     {
       "product_id": "model:aio:240-aio-display-kraken-lcd-240mm-rgb",
-      "canonical_name": "NZXT Kraken RL-KR240-B1 240mm RGB LCD",
-      "description": null,
+      "canonical_name": "NZXT Kraken 240mm RGB LCD",
+      "description": "קירור נוזלי NZXT Kraken 240 RGB AIO with LCD Display RL-KR240-B1",
       "category": "aio",
       "brand": "NZXT",
       "model": "Kraken 240 AIO with LCD Display",
@@ -461091,7 +461091,7 @@
     },
     {
       "product_id": "model:aio:360-apex-bk-cooler-ice-pro-vision-water-360mm",
-      "canonical_name": "Coolleo ICE Realm VIS 360mm Black",
+      "canonical_name": "Coolleo ICE Apex Vision PRO 360 BK",
       "description": null,
       "category": "aio",
       "brand": "Coolleo",
@@ -461505,7 +461505,7 @@
     },
     {
       "product_id": "model:aio:360-apex-cooler-ice-pro-vision-water-wt-360mm",
-      "canonical_name": "Coolleo ICE Realm VIS 360mm WT",
+      "canonical_name": "Coolleo ICE Apex Vision Pro 360mm WT",
       "description": null,
       "category": "aio",
       "brand": "Coolleo",
@@ -465902,7 +465902,7 @@
     },
     {
       "product_id": "model:aio:360-elite-kraken-360mm-black",
-      "canonical_name": "NZXT RL KR36E B2 360mm RGB Black",
+      "canonical_name": "NZXT Kraken Elite 360mm RGB Black",
       "description": null,
       "category": "aio",
       "brand": "NZXT",
@@ -466146,22 +466146,22 @@
         "fan_size_mm": "vendor",
         "fan_count": "manufacturer",
         "sockets": "manufacturer",
-        "radiator_size_mm": "vendor",
+        "radiator_size_mm": "reference",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
         "color": "vendor",
-        "fan_rpm_min": "manufacturer",
-        "fan_rpm_max": "manufacturer",
+        "fan_rpm_min": "reference",
+        "fan_rpm_max": "override",
+        "noise_db": "override",
         "airflow_cfm": "manufacturer",
-        "noise_db": "manufacturer",
         "radiator_length_mm": "manufacturer",
         "radiator_thickness_mm": "manufacturer"
       }
     },
     {
       "product_id": "model:aio:360-elite-kraken-360mm-white",
-      "canonical_name": "NZXT RL KR36E W2 360mm RGB White",
+      "canonical_name": "NZXT Kraken Elite 360mm RGB White",
       "description": null,
       "category": "aio",
       "brand": "NZXT",
@@ -466408,14 +466408,14 @@
         "fan_size_mm": "vendor",
         "fan_count": "manufacturer",
         "sockets": "manufacturer",
-        "radiator_size_mm": "vendor",
+        "radiator_size_mm": "reference",
         "model": "vendor",
         "part_numbers": "vendor",
         "manufacturer": "vendor",
-        "fan_rpm_min": "manufacturer",
-        "fan_rpm_max": "manufacturer",
+        "fan_rpm_min": "reference",
+        "fan_rpm_max": "override",
+        "noise_db": "override",
         "airflow_cfm": "manufacturer",
-        "noise_db": "manufacturer",
         "radiator_length_mm": "manufacturer",
         "radiator_thickness_mm": "manufacturer"
       }
@@ -467843,7 +467843,7 @@
     },
     {
       "product_id": "model:aio:360-ice-monarch-vision-wt-360mm-white",
-      "canonical_name": "Coolleo ICE MON VIS 360mm White",
+      "canonical_name": "Coolleo ICE Monarch Vision 360 WT",
       "description": null,
       "category": "aio",
       "brand": "Coolleo",
@@ -469703,7 +469703,7 @@
     },
     {
       "product_id": "model:aio:360-kraken-360mm-black",
-      "canonical_name": "NZXT Kraken 360 RGB Black",
+      "canonical_name": "NZXT Kraken 360mm ARGB Black",
       "description": null,
       "category": "aio",
       "brand": "NZXT",
@@ -469726,6 +469726,15 @@
         "fan_size": 120,
         "fan_count": 3,
         "fans": 3,
+        "fan_rpm_min": 500,
+        "rpm_min": 500,
+        "fan_speed_min": 500,
+        "fan_rpm_max": 1800,
+        "rpm_max": 1800,
+        "rpm": 1800,
+        "fan_speed": 1800,
+        "noise_db": 30.6,
+        "noise_level": "30.6 dB",
         "sockets": "LGA1155, LGA1150, LGA1151, AM4, LGA1200, LGA1700, AM5, LGA1851",
         "socket_compat": "LGA1155, LGA1150, LGA1151, AM4, LGA1200, LGA1700, AM5, LGA1851",
         "socket": "LGA1155, LGA1150, LGA1151, AM4, LGA1200, LGA1700, AM5, LGA1851",
@@ -469911,9 +469920,9 @@
         "radiator_thickness_mm": null,
         "fan_size_mm": 120,
         "fan_count": 3,
-        "fan_rpm_min": null,
-        "fan_rpm_max": null,
-        "noise_db": null,
+        "fan_rpm_min": 500,
+        "fan_rpm_max": 1800,
+        "noise_db": 30.6,
         "airflow_cfm": null,
         "sockets": [
           "LGA1155",
@@ -469934,16 +469943,19 @@
         "fan_size_mm": "vendor",
         "fan_count": "vendor",
         "sockets": "vendor",
-        "radiator_size_mm": "vendor",
+        "radiator_size_mm": "reference",
         "color": "vendor",
         "model": "vendor",
         "part_numbers": "vendor",
-        "manufacturer": "vendor"
+        "manufacturer": "vendor",
+        "fan_rpm_min": "reference",
+        "fan_rpm_max": "reference",
+        "noise_db": "reference"
       }
     },
     {
       "product_id": "model:aio:360-kraken-360mm-black-2",
-      "canonical_name": "NZXT RL KR360 B2 360mm RGB Black",
+      "canonical_name": "NZXT Kraken Plus 360mm RGB Black",
       "description": null,
       "category": "aio",
       "brand": "NZXT",
@@ -470204,7 +470216,7 @@
     },
     {
       "product_id": "model:aio:360-kraken-360mm-white",
-      "canonical_name": "NZXT RL KR360 W2 360mm RGB White",
+      "canonical_name": "NZXT Kraken Plus 360mm RGB White",
       "description": null,
       "category": "aio",
       "brand": "NZXT",
@@ -489378,7 +489390,7 @@
     },
     {
       "product_id": "model:case:0-4-mitx-ridge-white",
-      "canonical_name": "Fractal Design Ridge White mITX PCIe 4.0",
+      "canonical_name": "Fractal Design Ridge White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -489957,7 +489969,7 @@
     },
     {
       "product_id": "model:case:01-7-c-compact-def7c-define-fd-black",
-      "canonical_name": "Fractal Design Define Compact FD-C-DEF7C-01 Black",
+      "canonical_name": "Fractal Design Define 7 Compact Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -491146,7 +491158,7 @@
     },
     {
       "product_id": "model:case:01-c-fd-pop-pos1m-silent-black",
-      "canonical_name": "Fractal Design POP FD-C-POS1M-01 Black",
+      "canonical_name": "Fractal Design Pop Mini Silent Solid Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -491457,7 +491469,7 @@
     },
     {
       "product_id": "model:case:01-c-fd-pop-pos1x-silent-xl-black",
-      "canonical_name": "Fractal Design Pop XL Silent Solid",
+      "canonical_name": "Fractal Design Pop XL Silent Solid Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -492944,7 +492956,7 @@
     },
     {
       "product_id": "model:case:02-black-c-compact-fd-light-rgb-tg-tint-tor1c-torrent-black",
-      "canonical_name": "Fractal Design C TOR1C 02 Torrent Black",
+      "canonical_name": "Fractal Design Torrent Compact RGB Black",
       "description": "מארז Fractal Design Torrent Compact RGB Black TG Light Tint FD-C-TOR1C-02",
       "category": "case",
       "brand": "Fractal Design",
@@ -493232,7 +493244,7 @@
     },
     {
       "product_id": "model:case:02-c-charcoal-fd-nor1c-north-black",
-      "canonical_name": "Fractal Design North Light",
+      "canonical_name": "Fractal Design North Black",
       "description": "מארז מחשב Fractal Design North FD-C-NOR1C-02 בצבע Charcoal Black",
       "category": "case",
       "brand": "Fractal Design",
@@ -493544,7 +493556,7 @@
     },
     {
       "product_id": "model:case:03-2-c-fd-pop-pov2a-vision-black",
-      "canonical_name": "Fractal Design POP Vision FD-C-POV2A-03 White",
+      "canonical_name": "Fractal Design Pop 2 Vision RGB White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -493870,7 +493882,7 @@
     },
     {
       "product_id": "model:case:03-c-fd-nor1c-north-white",
-      "canonical_name": "Fractal Design North Chalk White",
+      "canonical_name": "Fractal Design North White (FD-C-NOR1C-03)",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -494182,7 +494194,7 @@
     },
     {
       "product_id": "model:case:04-c-compact-fd-solid-tor1c-torrent-black",
-      "canonical_name": "Fractal Design Torrent Compact Solid FD-C-TOR1C-04 Black",
+      "canonical_name": "Fractal Design Torrent Compact Solid Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -494475,7 +494487,7 @@
     },
     {
       "product_id": "model:case:04-c-def7c-fd-white",
-      "canonical_name": "Fractal Design C DEF7C 04 Define White",
+      "canonical_name": "Fractal Design Define 7 Compact White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -494766,8 +494778,8 @@
     },
     {
       "product_id": "model:case:04-c-fd-nor1c-north-white",
-      "canonical_name": "Fractal Design North FD-C-NOR1C-04 White",
-      "description": null,
+      "canonical_name": "Fractal Design North White (FD-C-NOR1C-04)",
+      "description": "מארז מחשב Fractal Design North FD-C-NOR1C-04 בצבע לבן גיר",
       "category": "case",
       "brand": "Fractal Design",
       "model": "North FD-C-NOR1C-04",
@@ -499081,7 +499093,7 @@
     },
     {
       "product_id": "model:case:2-air-pop-tg-black",
-      "canonical_name": "Fractal Design C POA2A 03 POP Black",
+      "canonical_name": "Fractal Design Pop 2 Air RGB Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -499367,7 +499379,7 @@
     },
     {
       "product_id": "model:case:2-air-pop-tg-black-2",
-      "canonical_name": "Fractal Design Pop 2 Air Black TG",
+      "canonical_name": "Fractal Design Pop 2 Air Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -499622,7 +499634,7 @@
     },
     {
       "product_id": "model:case:2-air-pop-tg-white",
-      "canonical_name": "Fractal Design C POA2A 04 POP White",
+      "canonical_name": "Fractal Design Pop 2 Air White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -499923,7 +499935,7 @@
     },
     {
       "product_id": "model:case:2-era-grey",
-      "canonical_name": "Fractal Design C 02 ERA Gray",
+      "canonical_name": "Fractal Design Era 2 Gray",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -500235,7 +500247,7 @@
     },
     {
       "product_id": "model:case:2-era-midnight-blue",
-      "canonical_name": "Fractal Design C 03 ERA Midnight Blue",
+      "canonical_name": "Fractal Design Era 2 Blue",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -500540,7 +500552,7 @@
     },
     {
       "product_id": "model:case:2-era-white",
-      "canonical_name": "Fractal Design C 01 ERA Silver",
+      "canonical_name": "Fractal Design Era 2 Silver",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -507141,8 +507153,8 @@
     },
     {
       "product_id": "model:case:3-ambience-clear-meshify-pro-tg-tint-white",
-      "canonical_name": "Fractal Design C MES3A 05 Meshify White",
-      "description": "מארז מחשב Fractal Design Meshify 3 Ambience Pro RGB TG Clear Tint בצבע לבן",
+      "canonical_name": "Fractal Design Meshify 3 Ambience Pro RGB White",
+      "description": null,
       "category": "case",
       "brand": "Fractal Design",
       "model": "Meshify 3 Ambience Pro TG Clear Tint",
@@ -507454,8 +507466,8 @@
     },
     {
       "product_id": "model:case:3-ambience-light-meshify-pro-tg-tint-black",
-      "canonical_name": "Fractal Design C MES3A 03 Meshify Black",
-      "description": "מארז מחשב Fractal Design Meshify 3 Ambience Pro RGB Black TG Light Tint",
+      "canonical_name": "Fractal Design Meshify 3 Ambience Pro RGB Black",
+      "description": null,
       "category": "case",
       "brand": "Fractal Design",
       "model": "Meshify 3 Ambience Pro",
@@ -508018,7 +508030,7 @@
     },
     {
       "product_id": "model:case:3-clear-meshify-tg-tint-white",
-      "canonical_name": "Fractal Design C MES3A 07 Meshify White",
+      "canonical_name": "Fractal Design Meshify 3 RGB White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -508548,7 +508560,7 @@
     },
     {
       "product_id": "model:case:3-light-meshify-tg-tint-black",
-      "canonical_name": "Fractal Design C MES3A 06 Meshify Black",
+      "canonical_name": "Fractal Design Meshify 3 RGB Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -508861,7 +508873,7 @@
     },
     {
       "product_id": "model:case:3-meshify-solid-xl-black",
-      "canonical_name": "Fractal Design C MES3X 01 Meshify Black",
+      "canonical_name": "Fractal Design Meshify 3 XL Solid Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -532133,7 +532145,7 @@
     },
     {
       "product_id": "model:case:5400-air-argb-chamber-r-rs-triple-black",
-      "canonical_name": "Corsair AIR RS-R ARGB Triple Black",
+      "canonical_name": "Corsair AIR 5400 RS-R ARGB Black",
       "description": null,
       "category": "case",
       "brand": "Corsair",
@@ -532446,7 +532458,7 @@
     },
     {
       "product_id": "model:case:5400-air-argb-chamber-r-rs-triple-white",
-      "canonical_name": "Corsair AIR RS-R ARGB Triple White",
+      "canonical_name": "Corsair AIR 5400 RS-R ARGB White",
       "description": null,
       "category": "case",
       "brand": "Corsair",
@@ -532759,7 +532771,7 @@
     },
     {
       "product_id": "model:case:5400-air-chamber-icue-link-lx-r-rgb-triple-black",
-      "canonical_name": "Corsair AIR LX-R RGB Icue Black",
+      "canonical_name": "Corsair AIR 5400 LX-R RGB Black",
       "description": null,
       "category": "case",
       "brand": "Corsair",
@@ -533063,7 +533075,7 @@
     },
     {
       "product_id": "model:case:5400-air-chamber-icue-link-lx-r-rgb-triple-white",
-      "canonical_name": "Corsair AIR LX-R RGB Icue White",
+      "canonical_name": "Corsair AIR 5400 LX-R RGB White",
       "description": "מארז מחשב Corsair AIR 5400 LX-R RGB iCUE LINK Triple Chamber - White",
       "category": "case",
       "brand": "Corsair",
@@ -561292,7 +561304,7 @@
     },
     {
       "product_id": "model:case:black-charcoal-dark-north-rc-tg-xl-black",
-      "canonical_name": "Fractal Design C NOR1X 05 North Black",
+      "canonical_name": "Fractal Design North XL RC Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -561541,7 +561553,7 @@
     },
     {
       "product_id": "model:case:black-charcoal-dark-north-tg-xl-black",
-      "canonical_name": "Fractal Design C NOR1X 02 North Black",
+      "canonical_name": "Fractal Design North XL Black (FD-C-NOR1X-02)",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -561796,7 +561808,7 @@
     },
     {
       "product_id": "model:case:black-charcoal-north-xl-black",
-      "canonical_name": "Fractal Design C NOR1X 01 North Black",
+      "canonical_name": "Fractal Design North XL Black (FD-C-NOR1X-01)",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -563432,7 +563444,7 @@
     },
     {
       "product_id": "model:case:black-epoch-light-rgb-tg-tint-black",
-      "canonical_name": "Fractal Design C EPO1A 04 Epoch Black",
+      "canonical_name": "Fractal Design Epoch RGB Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -563738,7 +563750,7 @@
     },
     {
       "product_id": "model:case:black-epoch-light-rgb-tg-tint-xl-black",
-      "canonical_name": "Fractal Design C EPO1X 04 Epoch Black",
+      "canonical_name": "Fractal Design Epoch XL RGB Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -564302,7 +564314,7 @@
     },
     {
       "product_id": "model:case:black-mood-black",
-      "canonical_name": "Fractal Design C MOD1N 02 Mood Black",
+      "canonical_name": "Fractal Design Mood Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -564607,7 +564619,7 @@
     },
     {
       "product_id": "model:case:black-ridge-black",
-      "canonical_name": "Fractal Design C RID1N 11 Ridge Black",
+      "canonical_name": "Fractal Design Ridge Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -566241,7 +566253,7 @@
     },
     {
       "product_id": "model:case:bu-cobalt-era-era-itx-itx-tg",
-      "canonical_name": "Fractal Design ERA Cobalt TG",
+      "canonical_name": "Fractal Design Era Cobalt",
       "description": "מארז מחשב Fractal Design Era ITX Cobalt TG ERA-ITX-BU בצבע קובלט",
       "category": "case",
       "brand": "Fractal Design",
@@ -578603,7 +578615,7 @@
     },
     {
       "product_id": "model:case:chalk-clear-north-tg-white-xl-white",
-      "canonical_name": "Fractal Design C NOR1X 04 North White",
+      "canonical_name": "Fractal Design North XL White (FD-C-NOR1X-04)",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -578858,7 +578870,7 @@
     },
     {
       "product_id": "model:case:chalk-north-white-xl-white",
-      "canonical_name": "Fractal Design North XL Chalk White",
+      "canonical_name": "Fractal Design North XL White (FD-C-NOR1X-03)",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -579105,7 +579117,7 @@
     },
     {
       "product_id": "model:case:chp-era-era-gold-itx-itx-tg-gold",
-      "canonical_name": "Fractal Design ERA TG Gold",
+      "canonical_name": "Fractal Design Era Gold",
       "description": "מארז מחשב Fractal Design Era ITX Gold TG ERA-ITX-CHP בצבע שחור",
       "category": "case",
       "brand": "Fractal Design",
@@ -579361,7 +579373,7 @@
     },
     {
       "product_id": "model:case:clear-epoch-rgb-tg-tint-white-white",
-      "canonical_name": "Fractal Design C EPO1A 05 Epoch White",
+      "canonical_name": "Fractal Design Epoch RGB White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -579658,7 +579670,7 @@
     },
     {
       "product_id": "model:case:clear-epoch-rgb-tg-tint-white-xl-white",
-      "canonical_name": "Fractal Design C EPO1X 05 Epoch White",
+      "canonical_name": "Fractal Design Epoch XL RGB White",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -595868,7 +595880,7 @@
     },
     {
       "product_id": "model:case:gray-light-mood-grey",
-      "canonical_name": "Fractal Design Mood Light Gray",
+      "canonical_name": "Fractal Design Mood Gray",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -606921,7 +606933,7 @@
     },
     {
       "product_id": "model:case:momentum-north-black",
-      "canonical_name": "Fractal Design C NOR1C 05 North Black",
+      "canonical_name": "Fractal Design North Momentum Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -607218,7 +607230,7 @@
     },
     {
       "product_id": "model:case:momentum-north-xl-black",
-      "canonical_name": "Fractal Design C NOR1X 07 North Black",
+      "canonical_name": "Fractal Design North XL Momentum Black",
       "description": null,
       "category": "case",
       "brand": "Fractal Design",
@@ -784928,7 +784940,7 @@
     },
     {
       "product_id": "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb",
-      "canonical_name": "Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-01-20G)",
+      "canonical_name": "Sapphire Nitro+ Radeon RX 9070 XT 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Sapphire",
@@ -790058,7 +790070,7 @@
     },
     {
       "product_id": "model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5070 12GB",
+      "canonical_name": "Gigabyte Aorus Master GeForce RTX 5070 12GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -791075,7 +791087,7 @@
     },
     {
       "product_id": "model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb",
-      "canonical_name": "Gigabyte GeForce RTX 5070 12GB (N5070GAMINGOC12GD)",
+      "canonical_name": "Gigabyte GeForce RTX 5070 12GB",
       "description": "כרטיס מסך Gigabyte RTX 5070 GAMING OC 12G GV-N5070GAMING OC-12GD",
       "category": "gpu",
       "brand": "Gigabyte",
@@ -794215,7 +794227,7 @@
     },
     {
       "product_id": "model:gpu:12gd-5070-gv-if-infinity-n5070aorus-rtx-12gb",
-      "canonical_name": "Gigabyte GeForce RTX 5070 12GB (N5070AORUSIF12GD)",
+      "canonical_name": "Gigabyte Aorus Infinity GeForce RTX 5070 12GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -797019,7 +797031,7 @@
     },
     {
       "product_id": "model:gpu:16g-16gd-5070-aorus-geforce-gv-m-master-n507taorus-rtx-ti-16gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5070 Ti 16GB",
+      "canonical_name": "Gigabyte Aorus Master GeForce RTX 5070 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -797967,7 +797979,7 @@
     },
     {
       "product_id": "model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb",
-      "canonical_name": "Gigabyte GeForce RTX 5070 Ti 16GB (N507TGAMINGOC16GD)",
+      "canonical_name": "Gigabyte GeForce RTX 5070 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -798675,8 +798687,8 @@
     },
     {
       "product_id": "model:gpu:16g-16gd-5080-aorus-geforce-gv-ice-ice-master-n5080aorusm-rtx-16gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5080 16GB (N5080AORUSMICE16GD)",
-      "description": "Gigabyte AORUS GeForce RTX 5080 MASTER ICE 16G GV-N5080AORUSM ICE-16GD",
+      "canonical_name": "Gigabyte Aorus Master GeForce RTX 5080 16GB (N5080AORUSMICE16GD)",
+      "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
       "model": "N5080AORUSMICE16GD",
@@ -798955,7 +798967,7 @@
     },
     {
       "product_id": "model:gpu:16g-16gd-5080-aorus-geforce-gv-n5080aorusx-rtx-w-waterforce-xtreme-16gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5080 16GB (N5080AORUSXW16GD)",
+      "canonical_name": "Gigabyte Aorus Xtreme Waterforce GeForce RTX 5080 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -799655,7 +799667,7 @@
     },
     {
       "product_id": "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb",
-      "canonical_name": "Gigabyte GeForce RTX 5080 16GB (N5080GAMINGOC16GD)",
+      "canonical_name": "Gigabyte GeForce RTX 5080 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -800652,7 +800664,7 @@
     },
     {
       "product_id": "model:gpu:16g-16gd-9070-aorus-e-elite-gv-r9070xtaorus-radeon-rx-xt-16gb",
-      "canonical_name": "Gigabyte Aorus Radeon RX 9070 XT 16GB",
+      "canonical_name": "Gigabyte Aorus Elite Radeon RX 9070 XT 16GB",
       "description": "כרטיס מסך Gigabyte AORUS Radeon RX 9070 XT ELITE 16G GV-R9070XTAORUS E-16GD",
       "category": "gpu",
       "brand": "Gigabyte",
@@ -802379,9 +802391,9 @@
         "cooler_type": "Air",
         "fan_count": 2,
         "fans": 2,
-        "external_power": "1x16-pin",
-        "power_connections": "1x16-pin",
-        "power_connectors": "1x16-pin",
+        "external_power": "1x8-pin",
+        "power_connections": "1x8-pin",
+        "power_connectors": "1x8-pin",
         "dp_outputs": "3x DisplayPort",
         "displayport_ports": "3x DisplayPort",
         "dp_ports": "3x DisplayPort",
@@ -802631,7 +802643,7 @@
         "cooling": "Air",
         "fan_count": 2,
         "external_power": [
-          "1x16-pin"
+          "1x8-pin"
         ],
         "dp_outputs": {
           "DisplayPort": 3
@@ -802649,7 +802661,7 @@
         "length_mm": "vendor",
         "memory_gb": "title",
         "fan_count": "catalog",
-        "external_power": "catalog",
+        "external_power": "override",
         "recommended_psu_w": "vendor",
         "manufacturer": "vendor",
         "part_numbers": "vendor",
@@ -804231,7 +804243,7 @@
     },
     {
       "product_id": "model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5080 16GB (N5080AORUSM16GD)",
+      "canonical_name": "Gigabyte Aorus Master GeForce RTX 5080 16GB (N5080AORUSM16GD)",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -805760,7 +805772,7 @@
     },
     {
       "product_id": "model:gpu:16g-9070-oc-predator-rx-16gb",
-      "canonical_name": "Acer Radeon RX 9070 16GB OC (DP.Z4GWW.P01)",
+      "canonical_name": "Acer Predator BiFrost Radeon RX 9070 16GB OC",
       "description": "כרטיס מסך Radeon AMD RX 9070 OC Acer Predator BiFrost בצבע שחור DP.Z4GWW.P01",
       "category": "gpu",
       "brand": "Acer",
@@ -806051,7 +806063,7 @@
     },
     {
       "product_id": "model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb",
-      "canonical_name": "Acer Radeon RX 9070 16GB OC (DP.Z4EWW.P01)",
+      "canonical_name": "Acer Nitro Radeon RX 9070 16GB OC",
       "description": null,
       "category": "gpu",
       "brand": "Acer",
@@ -807458,7 +807470,7 @@
     },
     {
       "product_id": "model:gpu:16gb-9060-alphyn-am10-gddr6-hellhound-rx-spectral-white-xt-16gb",
-      "canonical_name": "PowerColor Hellhound Radeon RX 9060 XT 16GB (RX9060XT16G-LOCWHITE)",
+      "canonical_name": "PowerColor Hellhound Spectral Radeon RX 9060 XT 16GB",
       "description": "מארז - עכבר ALPHYN AM10 + כרטיס מסך PowerColor Hellhound Spectral White RX 9060 XT 16GB GDDR6 בצבע לבן",
       "category": "gpu",
       "brand": "PowerColor",
@@ -808683,7 +808695,7 @@
     },
     {
       "product_id": "model:gpu:16gb-9070-alphyn-am10-devil-gddr6-red-rx-spectral-white-xt-16gb",
-      "canonical_name": "PowerColor Red Devil Radeon RX 9070 XT 16GB",
+      "canonical_name": "PowerColor Red Devil Spectral Radeon RX 9070 XT 16GB",
       "description": "מארז - עכבר ALPHYN AM10 + כרטיס מסך PowerColor Red Devil Spectral White RX 9070 XT 16GB GDDR6 בצבע לבן",
       "category": "gpu",
       "brand": "PowerColor",
@@ -809053,8 +809065,8 @@
     },
     {
       "product_id": "model:gpu:16gb-9070-crimson-desert-gaming-nitro-oc-rx-xt-16gb",
-      "canonical_name": "Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-10-20G)",
-      "description": "כרטיס מסך Sapphire NITRO+ RX 9070 XT GAMING OC 16GB מהדורת Crimson Desert",
+      "canonical_name": "Sapphire Nitro+ Crimson Desert Radeon RX 9070 XT 16GB",
+      "description": null,
       "category": "gpu",
       "brand": "Sapphire",
       "model": "11348-10-20G",
@@ -809406,7 +809418,7 @@
     },
     {
       "product_id": "model:gpu:16gb-9070-gddr6-hellhound-resonance-rx-xt-16gb",
-      "canonical_name": "PowerColor Hellhound Radeon RX 9070 XT 16GB",
+      "canonical_name": "PowerColor Hellhound Resonance Radeon RX 9070 XT 16GB",
       "description": null,
       "category": "gpu",
       "brand": "PowerColor",
@@ -809682,8 +809694,8 @@
     },
     {
       "product_id": "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb",
-      "canonical_name": "Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-08-20G)",
-      "description": "כרטיס מסך Sapphire NITRO RX 9070 XT OC PhantomLink Edition 16GB GDDR6",
+      "canonical_name": "Sapphire Nitro+ PhantomLink Radeon RX 9070 XT 16GB",
+      "description": null,
       "category": "gpu",
       "brand": "Sapphire",
       "model": "11348-08-20G",
@@ -809959,7 +809971,7 @@
     },
     {
       "product_id": "model:gpu:16gd-5070-gv-if-infinity-n507taorus-rtx-ti-16gb",
-      "canonical_name": "Gigabyte GeForce RTX 5070 Ti 16GB (GV-N507TAORUS IF-16GD)",
+      "canonical_name": "Gigabyte Aorus Infinity GeForce RTX 5070 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -810228,7 +810240,7 @@
     },
     {
       "product_id": "model:gpu:16gd-5080-gv-if-infinity-n5080aorus-rtx-16gb",
-      "canonical_name": "Gigabyte GeForce RTX 5080 16GB (N5080AORUSIF16GD)",
+      "canonical_name": "Gigabyte Aorus Infinity GeForce RTX 5080 16GB (N5080AORUSIF16GD)",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -810528,7 +810540,7 @@
     },
     {
       "product_id": "model:gpu:16gd-5080-gv-infinity-n5080aorusif-rtx-wd-wood-16gb",
-      "canonical_name": "Gigabyte GeForce RTX 5080 16GB (N5080AORUSIFWD16GD)",
+      "canonical_name": "Gigabyte Aorus Infinity GeForce RTX 5080 16GB (N5080AORUSIFWD16GD)",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -816459,9 +816471,9 @@
         "cooler_type": "Air",
         "fan_count": 2,
         "fans": 2,
-        "external_power": "1x16-pin",
-        "power_connections": "1x16-pin",
-        "power_connectors": "1x16-pin",
+        "external_power": "1x8-pin",
+        "power_connections": "1x8-pin",
+        "power_connectors": "1x8-pin",
         "dp_outputs": "3x DisplayPort",
         "displayport_ports": "3x DisplayPort",
         "dp_ports": "3x DisplayPort",
@@ -816603,7 +816615,7 @@
         "cooling": "Air",
         "fan_count": 2,
         "external_power": [
-          "1x16-pin"
+          "1x8-pin"
         ],
         "dp_outputs": {
           "DisplayPort": 3
@@ -816620,7 +816632,7 @@
         "length_mm": "vendor",
         "memory_gb": "title",
         "fan_count": "catalog",
-        "external_power": "catalog",
+        "external_power": "override",
         "recommended_psu_w": "vendor",
         "manufacturer": "vendor",
         "part_numbers": "vendor",
@@ -818964,7 +818976,7 @@
     },
     {
       "product_id": "model:gpu:3050-geforce-pegasus-rtx-6gb",
-      "canonical_name": "Gainward GeForce RTX 3050 6GB",
+      "canonical_name": "Gainward Pegasus GeForce RTX 3050 6GB",
       "description": null,
       "category": "gpu",
       "brand": "Gainward",
@@ -819275,7 +819287,7 @@
     },
     {
       "product_id": "model:gpu:3060-geforce-ii-oc-python-rtx-12gb",
-      "canonical_name": "Gainward GeForce RTX 3060 12GB",
+      "canonical_name": "Gainward Python II GeForce RTX 3060 12GB",
       "description": null,
       "category": "gpu",
       "brand": "Gainward",
@@ -819586,7 +819598,7 @@
     },
     {
       "product_id": "model:gpu:32g-32gd-5090-aorus-geforce-gv-ice-ice-n5090aorusst-rtx-stealth-32gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSSTICE32GD)",
+      "canonical_name": "Gigabyte Aorus Stealth GeForce RTX 5090 32GB",
       "description": "כרטיס מסך Gigabyte AORUS GeForce RTX 5090 STEALTH ICE 32G GV-N5090AORUSST ICE-32GD",
       "category": "gpu",
       "brand": "Gigabyte",
@@ -819957,7 +819969,7 @@
     },
     {
       "product_id": "model:gpu:32g-32gd-5090-aorus-geforce-gv-if-infinity-n5090aorus-rtx-32gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSIF32GD)",
+      "canonical_name": "Gigabyte Aorus Infinity GeForce RTX 5090 32GB",
       "description": "כרטיס מסך Gigabyte AORUS GeForce RTX 5090 INFINITY 32G GV-N5090AORUS IF-32GD",
       "category": "gpu",
       "brand": "Gigabyte",
@@ -820335,8 +820347,8 @@
     },
     {
       "product_id": "model:gpu:32g-32gd-5090-aorus-geforce-gv-n5090aorusx-rtx-waterforce-wb-wb-xtreme-32gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSXWB32GD)",
-      "description": "Gigabyte AORUS GeForce RTX 5090 XTREME WATERFORCE WB 32G GV-N5090AORUSX WB-32GD",
+      "canonical_name": "Gigabyte Aorus Xtreme Waterforce GeForce RTX 5090 32GB (N5090AORUSXWB32GD)",
+      "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
       "model": "N5090AORUSXWB32GD",
@@ -821368,7 +821380,7 @@
     },
     {
       "product_id": "model:gpu:32g-32gd-5090-gv-ice-ice-master-n5090aorusm-rtx-32gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSMICE32GD)",
+      "canonical_name": "Gigabyte Aorus Master GeForce RTX 5090 32GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -821686,7 +821698,7 @@
     },
     {
       "product_id": "model:gpu:32g-5090-aorus-geforce-rtx-waterforce-xtreme-32gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSXW32GD)",
+      "canonical_name": "Gigabyte Aorus Xtreme Waterforce GeForce RTX 5090 32GB (N5090AORUSXW32GD)",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -822627,7 +822639,7 @@
     },
     {
       "product_id": "model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB (GV-N5090IXEB-32GD)",
+      "canonical_name": "Gigabyte Aorus GeForce RTX 5090 32GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -824975,7 +824987,7 @@
     },
     {
       "product_id": "model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb",
-      "canonical_name": "Gigabyte Aorus GeForce RTX 5060 8GB",
+      "canonical_name": "Gigabyte Aorus Elite GeForce RTX 5060 8GB",
       "description": null,
       "category": "gpu",
       "brand": "Gigabyte",
@@ -831539,7 +831551,7 @@
     },
     {
       "product_id": "model:gpu:5060-epic-fan-geforce-overclocked-rgb-rtx-ti-triple-x-8gb",
-      "canonical_name": "PNY GeForce RTX 5060 Ti 8GB",
+      "canonical_name": "PNY Epic-X GeForce RTX 5060 Ti 8GB",
       "description": "כרטיס מסך PNY GeForce RTX 5060 Ti EPIC-X RGB Overclocked Triple Fan 8GB GDDR7",
       "category": "gpu",
       "brand": "PNY",
@@ -832161,7 +832173,7 @@
     },
     {
       "product_id": "model:gpu:5060-geforce-iii-python-rtx-ti-16gb",
-      "canonical_name": "Gainward GeForce RTX 5060 Ti 16GB",
+      "canonical_name": "Gainward Python III GeForce RTX 5060 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gainward",
@@ -832760,7 +832772,7 @@
     },
     {
       "product_id": "model:gpu:5070-epic-oc-rtx-ti-x-16gb",
-      "canonical_name": "PNY GeForce RTX 5070 Ti 16GB (VCG5070T16TFXXPB1-O)",
+      "canonical_name": "PNY Epic-X GeForce RTX 5070 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "PNY",
@@ -833355,7 +833367,7 @@
     },
     {
       "product_id": "model:gpu:5070-gamingpro-geforce-rtx-s-ti-16gb",
-      "canonical_name": "Palit GeForce RTX 5070 Ti 16GB",
+      "canonical_name": "Palit GamingPro-S GeForce RTX 5070 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Palit",
@@ -833939,7 +833951,7 @@
     },
     {
       "product_id": "model:gpu:5070-geforce-iii-python-rtx-12gb",
-      "canonical_name": "Gainward GeForce RTX 5070 12GB",
+      "canonical_name": "Gainward Python III GeForce RTX 5070 12GB",
       "description": null,
       "category": "gpu",
       "brand": "Gainward",
@@ -835133,7 +835145,7 @@
     },
     {
       "product_id": "model:gpu:5070-oc-rtx-ti-16gb",
-      "canonical_name": "PNY GeForce RTX 5070 Ti 16GB (VCG5070T16TFXPB1-O)",
+      "canonical_name": "PNY GeForce RTX 5070 Ti 16GB",
       "description": null,
       "category": "gpu",
       "brand": "PNY",
@@ -835615,7 +835627,7 @@
     },
     {
       "product_id": "model:gpu:5080-gamingpro-geforce-oc-rtx-16gb",
-      "canonical_name": "Palit GeForce RTX 5080 16GB",
+      "canonical_name": "Palit GamingPro GeForce RTX 5080 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Palit",
@@ -836195,7 +836207,7 @@
     },
     {
       "product_id": "model:gpu:5080-geforce-iii-python-rtx-16gb",
-      "canonical_name": "Gainward GeForce RTX 5080 16GB",
+      "canonical_name": "Gainward Python III GeForce RTX 5080 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Gainward",
@@ -841845,7 +841857,7 @@
     },
     {
       "product_id": "model:gpu:9060-gddr6-hellhound-rx-xt-16gb",
-      "canonical_name": "PowerColor Hellhound Radeon RX 9060 XT 16GB (RX9060XT16G-LOC)",
+      "canonical_name": "PowerColor Hellhound Radeon RX 9060 XT 16GB",
       "description": null,
       "category": "gpu",
       "brand": "PowerColor",
@@ -845734,7 +845746,7 @@
     },
     {
       "product_id": "model:gpu:9070-bifrost-oc-predator-rx-16gb",
-      "canonical_name": "Acer Radeon RX 9070 16GB",
+      "canonical_name": "Acer Predator BiFrost Radeon RX 9070 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Acer",
@@ -847017,7 +847029,7 @@
     },
     {
       "product_id": "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb",
-      "canonical_name": "Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-09-20G)",
+      "canonical_name": "Sapphire Nitro+ PhantomLink Polar Radeon RX 9070 XT 16GB",
       "description": null,
       "category": "gpu",
       "brand": "Sapphire",
@@ -848980,7 +848992,7 @@
     },
     {
       "product_id": "model:gpu:dp-nitro-oc-p01-rx9070xt-z4dww-16gb",
-      "canonical_name": "Acer Radeon RX 9070 XT 16GB OC",
+      "canonical_name": "Acer Nitro Radeon RX 9070 XT 16GB OC",
       "description": null,
       "category": "gpu",
       "brand": "Acer",
@@ -849483,7 +849495,7 @@
     },
     {
       "product_id": "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white",
-      "canonical_name": "Corsair 32GB DDR5 (2x16GB) 6000MHz CL36",
+      "canonical_name": "Corsair Vengeance DDR5 32GB (2x16GB) 6000MHz CL36",
       "description": "Corsair DDR5 32GB (2x16GB) 6000 CL36 Vengeance White XMCorsair Vengeance DDR5 32GB (2x16GB) 6000 CL36 White XMP 3.0P 3.0",
       "category": "memory",
       "brand": "Corsair",
@@ -851890,7 +851902,7 @@
     },
     {
       "product_id": "model:memory:0-2x16gb-3-32gb-6000-cl28-ddr5-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl28-rgb-silver",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-TR5S)",
+      "canonical_name": "G.Skill Trident Z5 Royal ARGB DDR5 32GB (2x16GB) 6000MHz CL28",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -852196,7 +852208,7 @@
     },
     {
       "product_id": "model:memory:0-2x16gb-3-32gb-6400-cl32-ddr5-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl32-rgb-silver",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TR5S)",
+      "canonical_name": "G.Skill Trident Z5 Royal ARGB DDR5 32GB (2x16GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -859619,7 +859631,7 @@
     },
     {
       "product_id": "model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black",
-      "canonical_name": "Corsair Dominator ARGB DDR5 32GB (2x16GB) 6200MHz CL36",
+      "canonical_name": "Corsair Dominator Platinum ARGB DDR5 32GB (2x16GB) 6200MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -859929,7 +859941,7 @@
     },
     {
       "product_id": "model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black-2",
-      "canonical_name": "Corsair RGB 32GB DDR5 (2x16GB) 6200MHz CL36",
+      "canonical_name": "Corsair Dominator Platinum RGB DDR5 32GB (2x16GB) 6200MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -863738,8 +863750,8 @@
     },
     {
       "product_id": "model:memory:0-2x24gb-3-48gb-8000-cl38-ddr5-dominator-rgb-titanium-xmp-48gb-x2-8000mhz-cl38-rgb-black",
-      "canonical_name": "Corsair Dominator RGB DDR5 48GB (2x24GB) 8000MHz CL38",
-      "description": "זיכרון למחשב Corsair Dominator Titanium RGB DDR5 48GB (24GBx2) 8000 CL38 CMP48GX5M2X8000C38",
+      "canonical_name": "Corsair Dominator Titanium RGB DDR5 48GB (2x24GB) 8000MHz CL38",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "Dominator",
@@ -865620,7 +865632,7 @@
     },
     {
       "product_id": "model:memory:0-2x24gb-3-8800-cl42-manta-xfinity-xmp-48gb-x2-8800mhz-cl42-rgb-black",
-      "canonical_name": "V-Color ARGB 48GB DDR5 (2x24GB) 8800MHz CL42",
+      "canonical_name": "V-Color Manta Xfinity ARGB DDR5 48GB (2x24GB) 8800MHz CL42",
       "description": null,
       "category": "memory",
       "brand": "V-Color",
@@ -867294,7 +867306,7 @@
     },
     {
       "product_id": "model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-gold-royal-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-gold",
-      "canonical_name": "G.Skill ARGB 64GB DDR5 (2x32GB) 6000MHz CL28",
+      "canonical_name": "G.Skill Trident Z5 Royal ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-TR5G)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -867536,7 +867548,7 @@
     },
     {
       "product_id": "model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-royal-silver-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-silver",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 64GB (2x32GB) 6000MHz CL28",
+      "canonical_name": "G.Skill Trident Z5 Royal ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-TR5S)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -867778,7 +867790,7 @@
     },
     {
       "product_id": "model:memory:0-2x32gb-3-6000-64gb-cl30-ddr5-expo-manta-rgb-xfinity-xmp-64gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "V-Color ARGB 64GB DDR5 (2x32GB) 6000MHz CL30",
+      "canonical_name": "V-Color Manta Xfinity ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "V-Color",
@@ -868263,7 +868275,7 @@
     },
     {
       "product_id": "model:memory:0-2x32gb-3-6000-cl30-dominator-expo-xmp-64gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "Corsair Dominator RGB DDR5 64GB (2x32GB) 6000MHz CL30 (CMT64GX5M2B6000Z30)",
+      "canonical_name": "Corsair Dominator Platinum RGB DDR5 64GB (2x32GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -871808,7 +871820,7 @@
     },
     {
       "product_id": "model:memory:0-2x32gb-3-6400-64gb-cl32-ddr5-royal-silver-trident-xmp-z5-64gb-x2-6400mhz-cl32-rgb-silver",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 64GB (2x32GB) 6400MHz CL32",
+      "canonical_name": "G.Skill Trident Z5 Royal ARGB DDR5 64GB (2x32GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -873843,7 +873855,7 @@
     },
     {
       "product_id": "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm",
-      "canonical_name": "Corsair Dominator RGB 16X4 DDR5 64GB (4x16GB) 5600MHz CL36",
+      "canonical_name": "Corsair Dominator Platinum RGB 16X4 DDR5 64GB (4x16GB) 5600MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -875046,7 +875058,7 @@
     },
     {
       "product_id": "model:memory:0-3-4x16gb-6400-cl32-dominator-xmp-64gb-x4-6400mhz-cl32-rgb-black",
-      "canonical_name": "Corsair Dominator RGB DDR5 64GB (4x16GB) 6400MHz CL32",
+      "canonical_name": "Corsair Dominator Platinum RGB DDR5 64GB (4x16GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -881547,7 +881559,7 @@
     },
     {
       "product_id": "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6000MHz AX5U6000C3016G-SLABRBK",
       "category": "memory",
       "brand": "XPG",
@@ -881734,7 +881746,7 @@
     },
     {
       "product_id": "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6000MHz AX5U6000C3016G-SLABRWH",
       "category": "memory",
       "brand": "XPG",
@@ -881925,7 +881937,7 @@
     },
     {
       "product_id": "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL48",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL48",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6000MHz AX5U6000C4816G-SLABRWH",
       "category": "memory",
       "brand": "XPG",
@@ -882116,7 +882128,7 @@
     },
     {
       "product_id": "model:memory:16gb-6000mt-ax5u6000c4816g-blade-cl48-ddr5-lancer-rgb-s-slabrbk-xpg-16gb-6000mhz-cl48-rgb-black",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MT/s CL48",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MT/s CL48",
       "description": "זיכרון ADATA XPG LANCER BLADE RGB DDR5 16GB 6000MT/s CL48, שחור, AX5U6000C4816G-SLABRBK",
       "category": "memory",
       "brand": "ADATA",
@@ -882329,7 +882341,7 @@
     },
     {
       "product_id": "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SLABRBK)",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6400MHz CL32",
       "description": "זיכרון למחשב XPG LANCER Blade RGB DDR5 U-DIMM 16GB 6400MHz AX5U6400C3216G-SLABRBK",
       "category": "memory",
       "brand": "XPG",
@@ -884492,7 +884504,7 @@
     },
     {
       "product_id": "model:memory:1x16gb-5600-cl38-orion-v-16gb-x1-5600mhz-cl38-black-dimm",
-      "canonical_name": "GeIL 16GB DDR5 (1x16GB) 5600MHz CL38",
+      "canonical_name": "GeIL Orion V DDR5 16GB (1x16GB) 5600MHz CL38",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -884711,7 +884723,7 @@
     },
     {
       "product_id": "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-x2-8400mhz-rgb-silver-dimm",
-      "canonical_name": "ADATA RGB 48GB DDR5 (2x24GB) 9200MHz CL42",
+      "canonical_name": "ADATA Lancer RGB DDR5 48GB (2x24GB) 9200MHz CL42",
       "description": "זיכרון למחשב ADATA XPG LANCER CUDIMM RGB DDR5 48GB (2×24GB) AX5CU9200C4224G-DCLACRSG Silver Grey",
       "category": "memory",
       "brand": "ADATA",
@@ -885549,7 +885561,7 @@
     },
     {
       "product_id": "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6400MHz CL30",
+      "canonical_name": "Klevv Cras V ARGB DDR5 32GB (2x16GB) 6400MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -885844,7 +885856,7 @@
     },
     {
       "product_id": "model:memory:2-cmh32gx5m2b6000c30-32gb-x2-cl30-rgb-black",
-      "canonical_name": "Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (CMH32GX5M2B6000C30)",
+      "canonical_name": "Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30",
       "description": "זיכרון למחשב Corsair DDR5 32GB (2×16GB) CMH32GX5M2B6000C30 RGB/BLACK",
       "category": "memory",
       "brand": "Corsair",
@@ -889214,8 +889226,8 @@
     },
     {
       "product_id": "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey",
-      "canonical_name": "GeIL 32GB DDR4 (2x16GB) 3200MHz CL16",
-      "description": "זיכרון למחשב GeIL ORION AMD Edition DDR4 32GB (2x16GB) 3200 CL16 אפור",
+      "canonical_name": "GeIL Orion DDR4 32GB (2x16GB) 3200MHz CL16",
+      "description": null,
       "category": "memory",
       "brand": "GeIL",
       "model": "ORION AMD Edition 2x16GB 3200 CL16",
@@ -889512,7 +889524,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-rgb-grey",
-      "canonical_name": "GeIL ARGB 32GB DDR4 (2x16GB) 3200MHz CL16 (GAOSG432GB3200C16BDC)",
+      "canonical_name": "GeIL Orion ARGB DDR4 32GB (2x16GB) 3200MHz CL16 (GAOSG432GB3200C16BDC)",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -890070,7 +890082,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-32gb-6000-cl28-ddr5-expo-neo-royal-silver-trident-z5-32gb-x2-6000mhz-cl28-rgb-silver",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-TR5NS)",
+      "canonical_name": "G.Skill Trident Z5 Royal Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL28",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -890850,7 +890862,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-32gb-6400-cl30-ddr5-expo-gold-neo-royal-trident-z5-32gb-x2-6400mhz-cl30-rgb-gold",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL30 (6400J3039G16GX2-TR5NG)",
+      "canonical_name": "G.Skill Trident Z5 Royal Neo ARGB DDR5 32GB (2x16GB) 6400MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -891458,7 +891470,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black",
-      "canonical_name": "G.Skill Ripjaws 3600MT DDR4 32GB (2x16GB) 3600MT/s CL16",
+      "canonical_name": "G.Skill Ripjaws V 3600MT DDR4 32GB (2x16GB) 3600MT/s CL16",
       "description": "זכרון למחשב G.Skill Ripjaws V DDR4 – מהירות 3600MT/s – נפח 2x16GB – זמן אחזור CL16 – צבע שחור",
       "category": "memory",
       "brand": "G.Skill",
@@ -891695,7 +891707,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black",
-      "canonical_name": "G.Skill Ripjaws 3600MT DDR4 32GB (2x16GB) 3600MT/s CL18",
+      "canonical_name": "G.Skill Ripjaws V 3600MT DDR4 32GB (2x16GB) 3600MT/s CL18",
       "description": "זכרון למחשב G.Skill Ripjaws V DDR4 – מהירות 3600MT/s – נפח 2x16GB – זמן אחזור CL18 – צבע שחור",
       "category": "memory",
       "brand": "G.Skill",
@@ -891932,7 +891944,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2",
-      "canonical_name": "Patriot Viper DDR5 32GB (2x16GB) 8200MHz CL38",
+      "canonical_name": "Patriot Viper Xtreme DDR5 32GB (2x16GB) 8200MHz CL38",
       "description": "זיכרון למחשב PATRIOT VIPER XTREME 5 DDR5 (2X16GB) בנפח 32GB מבית PATRIOT דגם PVX532G82C38K",
       "category": "memory",
       "brand": "Patriot",
@@ -892110,7 +892122,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey",
-      "canonical_name": "GeIL ARGB 32GB DDR5 (2x16GB) 5600MHz CL38 (GAMSG532GB5600C38ADC)",
+      "canonical_name": "GeIL Gemini ARGB DDR5 32GB (2x16GB) 5600MHz CL38",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -892417,7 +892429,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey",
-      "canonical_name": "GeIL ARGB 32GB DDR5 (2x16GB) 5600MHz CL38 (GAVSG532GB5600C38ADC)",
+      "canonical_name": "GeIL Orion V ARGB DDR5 32GB (2x16GB) 5600MHz CL38",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -892734,7 +892746,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white",
-      "canonical_name": "V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
+      "canonical_name": "V-Color Manta Xsky ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
       "description": null,
       "category": "memory",
       "brand": "V-Color",
@@ -892982,8 +892994,8 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-grey",
-      "canonical_name": "GeIL 32GB DDR5 (2x16GB) 6000MHz CL36 (GAVG532GB6000C36CDC)",
-      "description": "זיכרון GEIL DDR5 32GB (2x16GB) 6000 CL36 ORION V מהדורת AMD בצבע אפור",
+      "canonical_name": "GeIL Orion V DDR5 32GB (2x16GB) 6000MHz CL36 (GAVG532GB6000C36CDC)",
+      "description": null,
       "category": "memory",
       "brand": "GeIL",
       "model": "2x16GB 6000 CL36 ORION V AMD",
@@ -893213,7 +893225,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey",
-      "canonical_name": "GeIL RGB 32GB DDR5 (2x16GB) 6000MHz CL36 (GAVSG532GB6000C36CDC)",
+      "canonical_name": "GeIL Orion V RGB DDR5 32GB (2x16GB) 6000MHz CL36 (GAVSG532GB6000C36CDC)",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -893699,7 +893711,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300H)",
+      "canonical_name": "Klevv Bolt V ARGB DDR5 32GB (2x16GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -893992,7 +894004,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-black",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NR)",
+      "canonical_name": "G.Skill Trident Z5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NR)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -894312,7 +894324,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-blackwhite",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NRW)",
+      "canonical_name": "G.Skill Trident Z5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NRW)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -894632,7 +894644,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28 (KD5AGU880-60B280G)",
+      "canonical_name": "Klevv Cras V ARGB DDR5 32GB (2x16GB) 6000MHz CL28",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -895504,7 +895516,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl28-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl28-rgb-black",
-      "canonical_name": "G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRK)",
+      "canonical_name": "G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRK)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -895824,7 +895836,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl28-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl28-rgb-white",
-      "canonical_name": "G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRW)",
+      "canonical_name": "G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRW)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -896449,7 +896461,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28 (KD5AGUA80-60B280M)",
+      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -896744,7 +896756,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-cras-expo-v-32gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGU880-60A300G)",
+      "canonical_name": "Klevv Cras V ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (KD5AGU880-60A300G)",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -896994,7 +897006,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300J)",
+      "canonical_name": "Klevv Cras V ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300J)",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -897289,8 +897301,8 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30)",
-      "description": "ערכת זיכרון Corsair DDR5 32GB (2x16GB) 6000 CL30 Dominator Titanium RGB אפור",
+      "canonical_name": "Corsair Dominator Titanium RGB DDR5 32GB (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30)",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "2× CMP32GX5M2B6000Z30",
@@ -897620,8 +897632,8 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-white",
-      "canonical_name": "Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30W)",
-      "description": "ערכת זיכרון Corsair DDR5 32GB (2x16GB) 6000 CL30 Dominator Titanium RGB לבן",
+      "canonical_name": "Corsair Dominator Titanium RGB DDR5 32GB (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30W)",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "2x16GB 6000 CL30 Dominator Titanium",
@@ -898179,7 +898191,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRK)",
+      "canonical_name": "G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRK)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -898499,7 +898511,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl30-rgb-white",
-      "canonical_name": "G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRW)",
+      "canonical_name": "G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRW)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -898819,7 +898831,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830KWK)",
+      "canonical_name": "V-Color Manta Xsky ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (TMXSAL1660830KWK)",
       "description": null,
       "category": "memory",
       "brand": "V-Color",
@@ -899139,7 +899151,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black",
-      "canonical_name": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5N)",
+      "canonical_name": "G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5N)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -899450,7 +899462,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3036F16GX2-TZ5NRW)",
+      "canonical_name": "G.Skill Trident Z5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -900294,7 +900306,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl30-urbane-v-32gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300V)",
+      "canonical_name": "Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -900544,7 +900556,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm",
-      "canonical_name": "GeIL RGB 32GB DDR5 (2x16GB) 6000MHz CL36",
+      "canonical_name": "GeIL Orion V RGB DDR5 32GB (2x16GB) 6000MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -900760,7 +900772,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6000-cl36-spear-v-32gb-x2-6000mhz-cl36-grey",
-      "canonical_name": "GeIL 32GB DDR5 (2x16GB) 6000MHz CL36 (GASG532GB6000C36CDC)",
+      "canonical_name": "GeIL Spear V DDR5 32GB (2x16GB) 6000MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -901045,7 +901057,7 @@
     },
     {
       "product_id": "model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black",
-      "canonical_name": "V-Color ARGB 32GB DDR5 (2x16GB) 6400MHz CL32",
+      "canonical_name": "V-Color Manta Xsky ARGB DDR5 32GB (2x16GB) 6400MHz CL32",
       "description": "זיכרון מחשב V-color Manta XSky DDR5 32GB (2x16GB) 6400MHz CL32 RGB לגיימינג תואם AMD EXPO בצבע שחור",
       "category": "memory",
       "brand": "V-Color",
@@ -901676,7 +901688,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-rgb-grey",
-      "canonical_name": "Corsair ARGB 64GB DDR5 (2x32GB) 5600MHz CL40",
+      "canonical_name": "Corsair Vengeance ARGB DDR5 64GB (2x32GB) 5600MHz CL40",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -901925,7 +901937,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-64gb-cl30-ddr5-expo-neo-royal-silver-trident-z5-64gb-x2-6000mhz-cl30-rgb-silver",
-      "canonical_name": "G.Skill Trident Z5 ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
+      "canonical_name": "G.Skill Trident Z5 Royal Neo ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -902167,7 +902179,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-bolt-cl30-v-64gb-x2-6000mhz-cl30-white",
-      "canonical_name": "Klevv 64GB DDR5 (2x32GB) 6000MHz CL30",
+      "canonical_name": "Klevv Bolt V DDR5 64GB (2x32GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -902410,7 +902422,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-cl28-expo-m5-neo-ripjaws-64gb-x2-6000mhz-cl28-rgb-black",
-      "canonical_name": "G.Skill Ripjaws M5 ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRK)",
+      "canonical_name": "G.Skill Ripjaws M5 Neo ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRK)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -902730,7 +902742,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-cl28-expo-m5-neo-ripjaws-64gb-x2-6000mhz-cl28-rgb-white",
-      "canonical_name": "G.Skill Ripjaws M5 ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRW)",
+      "canonical_name": "G.Skill Ripjaws M5 Neo ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRW)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -902979,7 +902991,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "Klevv ARGB 64GB DDR5 (2x32GB) 6000MT/s CL30",
+      "canonical_name": "Klevv Cras V ARGB DDR5 64GB (2x32GB) 6000MT/s CL30",
       "description": "זכרון למחשב KLEVV CRAS V RGB DDR5 | מהירות 6000MT/s | נפח 2x32GB | זמן אחזור CL30 | צבע שחור",
       "category": "memory",
       "brand": "Klevv",
@@ -903360,8 +903372,8 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-cl30-dominator-titanium-64gb-x2-6000mhz-cl30-rgb-white",
-      "canonical_name": "Corsair ARGB 64GB DDR5 (2x32GB) 6000MHz CL30",
-      "description": "ערכת זיכרון Corsair DDR5 64GB (2x32GB) 6000 CL30 Dominator Titanium RGB לבן",
+      "canonical_name": "Corsair Dominator Titanium ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "2x32GB 6000 CL30 Dominator Titanium",
@@ -903608,7 +903620,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-cl30-expo-neo-trident-z5-64gb-x2-6000mhz-cl30-black",
-      "canonical_name": "G.Skill Trident Z5 DDR5 64GB (2x32GB) 6000MHz CL30",
+      "canonical_name": "G.Skill Trident Z5 Neo DDR5 64GB (2x32GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -903919,7 +903931,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-rgb-black",
-      "canonical_name": "Corsair ARGB 64GB DDR5 (2x32GB) 6000MHz CL40",
+      "canonical_name": "Corsair Vengeance ARGB DDR5 64GB (2x32GB) 6000MHz CL40",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -904386,7 +904398,7 @@
     },
     {
       "product_id": "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black",
-      "canonical_name": "Klevv ARGB 64GB DDR5 (2x32GB) 6400MHz CL32",
+      "canonical_name": "Klevv Cras V ARGB DDR5 64GB (2x32GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "Klevv",
@@ -904681,7 +904693,7 @@
     },
     {
       "product_id": "model:memory:2x8gb-3000mt-aegis-cl16-s-16gb-x2-3000mhz-cl16-black",
-      "canonical_name": "G.Skill Aegis DDR4 3000MT DDR4 16GB (2x8GB) 3000MT/s CL16",
+      "canonical_name": "G.Skill Aegis 3000MT DDR4 16GB (2x8GB) 3000MT/s CL16",
       "description": "זכרון למחשב G.Skill Aegis DDR4 – מהירות 3000MT/s – נפח 2x8GB – זמן אחזור CL16 – צבע שחור",
       "category": "memory",
       "brand": "G.Skill",
@@ -904918,7 +904930,7 @@
     },
     {
       "product_id": "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-grey-dimm",
-      "canonical_name": "GeIL 16GB DDR4 (2x8GB) 3200MHz CL16",
+      "canonical_name": "GeIL Orion DDR4 16GB (2x8GB) 3200MHz CL16",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -905216,7 +905228,7 @@
     },
     {
       "product_id": "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey",
-      "canonical_name": "GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16 (GAOSG416GB3200C16BDC)",
+      "canonical_name": "GeIL Orion ARGB DDR4 16GB (2x8GB) 3200MHz CL16 (GAOSG416GB3200C16BDC)",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -914212,7 +914224,7 @@
     },
     {
       "product_id": "model:memory:5600-amd-cl38-orion-v-16gb-x1-5600mhz-cl38-black",
-      "canonical_name": "GeIL 16GB DDR5 (1x16GB) 5600MHz CL38 (GAVG516GB5600C38ASC)",
+      "canonical_name": "GeIL Orion V DDR5 16GB (1x16GB) 5600MHz CL38 (GAVG516GB5600C38ASC)",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -917389,7 +917401,7 @@
     },
     {
       "product_id": "model:memory:6000-amd-cl36-orion-v-16gb-x1-6000mhz-cl36-grey",
-      "canonical_name": "GeIL 16GB DDR5 (1x16GB) 6000MHz CL36",
+      "canonical_name": "GeIL Orion V DDR5 16GB (1x16GB) 6000MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -918416,7 +918428,7 @@
     },
     {
       "product_id": "model:memory:6000-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm",
-      "canonical_name": "GeIL ARGB 16GB DDR5 (1x16GB) 6000MHz CL36",
+      "canonical_name": "GeIL Orion V ARGB DDR5 16GB (1x16GB) 6000MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "GeIL",
@@ -918669,7 +918681,7 @@
     },
     {
       "product_id": "model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-black",
-      "canonical_name": "Corsair 16GB DDR5 (1x16GB) 6000MHz CL36",
+      "canonical_name": "Corsair Vengeance DDR5 16GB (1x16GB) 6000MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -919220,7 +919232,7 @@
     },
     {
       "product_id": "model:memory:6000-cl38-vengeance-16gb-x1-6000mhz-cl38-rgb-white-dimm",
-      "canonical_name": "Corsair RGB 16GB DDR5 (1x16GB) 6000MHz CL38",
+      "canonical_name": "Corsair Vengeance RGB DDR5 16GB (1x16GB) 6000MHz CL38",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -919474,7 +919486,7 @@
     },
     {
       "product_id": "model:memory:6000j3038f16gx2-f5-tz5-32gb-x2-6000mhz-cl30-black",
-      "canonical_name": "G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000MHz CL30 (F5-6000J3038F16GX2-TZ5)",
+      "canonical_name": "G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000MHz CL30 (F5-6000J3038F16GX2-TZ5)",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -919707,7 +919719,7 @@
     },
     {
       "product_id": "model:memory:6000j3038f16gx2-f5-tzr-32gb-x2-6000mhz-cl30-rgb-black",
-      "canonical_name": "G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+      "canonical_name": "G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "G.Skill",
@@ -926042,7 +926054,7 @@
     },
     {
       "product_id": "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SAMRBK)",
+      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "ADATA",
@@ -927027,7 +927039,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6000MHz AX5U6000C3032G-CLARBK",
       "category": "memory",
       "brand": "XPG",
@@ -927213,7 +927225,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6000MHz AX5U6000C3032G-CLARWH",
       "category": "memory",
       "brand": "XPG",
@@ -927403,7 +927415,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3616g-blade-lancer-slabrbk-xpg-16gb-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRBK)",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRBK)",
       "description": null,
       "category": "memory",
       "brand": "ADATA",
@@ -927600,7 +927612,7 @@
     },
     {
       "product_id": "model:memory:ax5u6000c3616g-blade-lancer-slabrwh-xpg-16gb-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRWH)",
+      "canonical_name": "ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRWH)",
       "description": null,
       "category": "memory",
       "brand": "ADATA",
@@ -927797,7 +927809,7 @@
     },
     {
       "product_id": "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 6400MHz CL32",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB 6400MHz CL32",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6400MHz AX5U6400C3232G-CLARBK",
       "category": "memory",
       "brand": "XPG",
@@ -927987,7 +927999,7 @@
     },
     {
       "product_id": "model:memory:ax5u6400c3232g-clarwh-dimm-lancer-u-32gb-6400mhz-rgb-white-dimm",
-      "canonical_name": "ADATA RGB 32GB DDR5 (1x32GB) 6400MHz CL32",
+      "canonical_name": "ADATA Lancer RGB DDR5 32GB (1x32GB) 6400MHz CL32",
       "description": "זיכרון למחשב XPG LANCER RGB DDR5 U-DIMM 32GB 6400MHz AX5U6400C3232G-CLARWH",
       "category": "memory",
       "brand": "XPG",
@@ -930923,8 +930935,8 @@
     },
     {
       "product_id": "model:memory:dominator-rgb-titanium-32gb-x2-7200mhz-cl34-rgb-black",
-      "canonical_name": "Corsair Dominator RGB 2X16G DDR5 32GB (2x16GB) 7200MHz CL34",
-      "description": "זיכרון למחשב Corsair DDR5 32G (2x16G) 7200 CL34 Dominator Titanium RGB Black CMP32GX5M2X7200C34",
+      "canonical_name": "Corsair Dominator Titanium RGB 2X16G DDR5 32GB (2x16GB) 7200MHz CL34",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "Dominator Titanium RGB",
@@ -931233,7 +931245,7 @@
     },
     {
       "product_id": "model:memory:dominator-rgb-titanium-48gb-x2-7200mhz-cl36-rgb-black",
-      "canonical_name": "Corsair Dominator RGB 2X24G DDR5 48GB (2x24GB) 7200MHz CL36",
+      "canonical_name": "Corsair Dominator Titanium RGB 2X24G DDR5 48GB (2x24GB) 7200MHz CL36",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -931543,8 +931555,8 @@
     },
     {
       "product_id": "model:memory:dominator-rgb-titanium-64gb-x2-6000mhz-cl30-rgb-grey",
-      "canonical_name": "Corsair Dominator RGB 2X32G DDR5 64GB (2x32GB) 6000MHz CL30",
-      "description": "זיכרון למחשב Corsair DDR5 64G (2x32G) 6000 CL30 Dominator Titanium RGB Grey CMP64GX5M2B6000Z30",
+      "canonical_name": "Corsair Dominator Titanium RGB 2X32G DDR5 64GB (2x32GB) 6000MHz CL30",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "Dominator Titanium RGB",
@@ -931861,7 +931873,7 @@
     },
     {
       "product_id": "model:memory:dominator-rgb-titanium-64gb-x2-6000mhz-cl30-rgb-white",
-      "canonical_name": "Corsair Dominator RGB DDR5 64GB (2x32GB) 6000MHz CL30 (CMP64GX5M2B6000C30W)",
+      "canonical_name": "Corsair Dominator Titanium RGB DDR5 64GB (2x32GB) 6000MHz CL30",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -932110,8 +932122,8 @@
     },
     {
       "product_id": "model:memory:dominator-rgb-titanium-64gb-x2-6600mhz-cl32-rgb-black",
-      "canonical_name": "Corsair Dominator RGB 2X32G DDR5 64GB (2x32GB) 6600MHz CL32",
-      "description": "זיכרון למחשב Corsair DDR5 64G (2x32G) 6600 CL32 Dominator Titanium RGB black CMP64GX5M2X6600C32",
+      "canonical_name": "Corsair Dominator Titanium RGB 2X32G DDR5 64GB (2x32GB) 6600MHz CL32",
+      "description": null,
       "category": "memory",
       "brand": "Corsair",
       "model": "Dominator Titanium RGB",
@@ -932420,7 +932432,7 @@
     },
     {
       "product_id": "model:memory:dominator-rgb-titanium-96gb-x2-7000mhz-cl40-rgb-black",
-      "canonical_name": "Corsair Dominator RGB DDR5 96GB (2x48GB) 7000MHz CL40",
+      "canonical_name": "Corsair Dominator Titanium RGB DDR5 96GB (2x48GB) 7000MHz CL40",
       "description": null,
       "category": "memory",
       "brand": "Corsair",
@@ -935908,7 +935920,7 @@
     },
     {
       "product_id": "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm",
-      "canonical_name": "Patriot Viper RGB PVVR532G640C32K DDR5 32GB (2x16GB) 6400MHz CL32",
+      "canonical_name": "Patriot Viper Venom RGB PVVR532G640C32K DDR5 32GB (2x16GB) 6400MHz CL32",
       "description": null,
       "category": "memory",
       "brand": "Patriot",
@@ -951800,7 +951812,7 @@
     },
     {
       "product_id": "model:motherboard:a-b850m-csm-prime-microatx",
-      "canonical_name": "ASUS Prime B850M-A-CSM WIFI6E",
+      "canonical_name": "ASUS Prime B850M-A-CSM",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -951863,13 +951875,13 @@
         "video_outputs": "DisplayPort | HDMI",
         "display_outputs": "DisplayPort | HDMI",
         "graphics_output": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 6E",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI6E",
-        "wireless_std": "Wi-Fi 6E",
-        "spec_wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
-        "bluetooth_version": "Bluetooth 5.3",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 0,
         "thunderbolt": 0,
         "ecc_support": "Yes",
@@ -952100,8 +952112,8 @@
         "storage_interface": null,
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 0,
         "ecc_support": true,
         "raid_support": true,
@@ -952133,8 +952145,8 @@
         "part_numbers": "vendor",
         "pcie_x16_slots": "manufacturer",
         "ecc_support": "manufacturer",
-        "wireless": "manufacturer",
-        "bluetooth": "manufacturer",
+        "wireless": "override",
+        "bluetooth": "override",
         "bios": "manufacturer",
         "thunderbolt_ports": "derived:motherboard.no_thunderbolt_in_rich_table"
       }
@@ -953104,7 +953116,7 @@
     },
     {
       "product_id": "model:motherboard:a-b860m-csm-prime-atx",
-      "canonical_name": "ASUS Prime B860M-A-CSM WIFI6E",
+      "canonical_name": "ASUS Prime B860M-A-CSM",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -953171,13 +953183,13 @@
         "video_outputs": "HDMI | DisplayPort",
         "display_outputs": "HDMI | DisplayPort",
         "graphics_output": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 6E",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI6E",
-        "wireless_std": "Wi-Fi 6E",
-        "spec_wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
-        "bluetooth_version": "Bluetooth 5.3",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 1,
         "thunderbolt": 1,
         "ecc_support": "No",
@@ -953519,8 +953531,8 @@
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 1,
         "ecc_support": false,
         "raid_support": true,
@@ -953546,7 +953558,7 @@
         "memory_slots": "reference",
         "expansion_slots": "manufacturer",
         "thunderbolt_ports": "vendor",
-        "bluetooth": "manufacturer",
+        "bluetooth": "override",
         "pcie_x16_slots": "manufacturer",
         "pcie_x1_slots": "manufacturer",
         "model": "vendor",
@@ -953557,7 +953569,7 @@
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
         "sata_ports": "manufacturer",
-        "wireless": "manufacturer",
+        "wireless": "override",
         "bios": "manufacturer",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "lighting": "derived:motherboard.no_lighting_mention"
@@ -954249,7 +954261,7 @@
     },
     {
       "product_id": "model:motherboard:a-csm-h810m-prime-microatx",
-      "canonical_name": "ASUS Prime H810M-A-CSM WIFI6",
+      "canonical_name": "ASUS Prime H810M-A-CSM",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -954316,13 +954328,13 @@
         "video_outputs": "DisplayPort | HDMI",
         "display_outputs": "DisplayPort | HDMI",
         "graphics_output": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 6",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI6",
-        "wireless_std": "Wi-Fi 6",
-        "spec_wireless": "Wi-Fi 6",
-        "bluetooth": "Bluetooth 5.3",
-        "bluetooth_version": "Bluetooth 5.3",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 0,
         "thunderbolt": 0,
         "ecc_support": "No",
@@ -954764,8 +954776,8 @@
         ],
         "ethernet": "LAN 1 Gb/s",
         "onboard_video": "DisplayPort | HDMI",
-        "wireless": "Wi-Fi 6",
-        "bluetooth": "Bluetooth 5.3",
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 0,
         "ecc_support": false,
         "raid_support": null,
@@ -954801,8 +954813,8 @@
         "color": "reference",
         "ecc_support": "manufacturer",
         "thunderbolt_ports": "manufacturer",
-        "wireless": "manufacturer",
-        "bluetooth": "manufacturer",
+        "wireless": "override",
+        "bluetooth": "override",
         "bios": "manufacturer"
       }
     },
@@ -1084386,7 +1084398,7 @@
     },
     {
       "product_id": "model:motherboard:b850m-gaming-tuf-microatx",
-      "canonical_name": "ASUS TUF Gaming B850M-Plus WIFI6E (90MB1IX0-M0EAY0)",
+      "canonical_name": "ASUS TUF Gaming B850M-Plus",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1084453,13 +1084465,13 @@
         "video_outputs": "HDMI | DisplayPort",
         "display_outputs": "HDMI | DisplayPort",
         "graphics_output": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 6E",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI6E",
-        "wireless_std": "Wi-Fi 6E",
-        "spec_wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
-        "bluetooth_version": "Bluetooth 5.3",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 0,
         "thunderbolt": 0,
         "ecc_support": "Yes",
@@ -1084761,8 +1084773,8 @@
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 0,
         "ecc_support": true,
         "raid_support": true,
@@ -1084798,8 +1084810,8 @@
         "memory_speeds": "manufacturer",
         "ecc_support": "manufacturer",
         "thunderbolt_ports": "manufacturer",
-        "wireless": "manufacturer",
-        "bluetooth": "manufacturer",
+        "wireless": "override",
+        "bluetooth": "override",
         "bios": "manufacturer",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "lighting": "derived:motherboard.no_lighting_mention"
@@ -1084807,7 +1084819,7 @@
     },
     {
       "product_id": "model:motherboard:b850m-gaming-tuf-wifi-microatx",
-      "canonical_name": "ASUS TUF Gaming B850M-Plus WIFI6E (90MB1IY0-M0EAY0)",
+      "canonical_name": "ASUS TUF Gaming B850M-Plus WIFI6E",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1089384,7 +1089396,7 @@
     },
     {
       "product_id": "model:motherboard:b860-csm-prime-atx",
-      "canonical_name": "ASUS Prime B860-Plus-CSM WIFI6E",
+      "canonical_name": "ASUS Prime B860-Plus-CSM",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1089451,13 +1089463,13 @@
         "video_outputs": "HDMI | DisplayPort",
         "display_outputs": "HDMI | DisplayPort",
         "graphics_output": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 6E",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI6E",
-        "wireless_std": "Wi-Fi 6E",
-        "spec_wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
-        "bluetooth_version": "Bluetooth 5.3",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 1,
         "thunderbolt": 1,
         "ecc_support": "No",
@@ -1089807,8 +1089819,8 @@
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "HDMI | DisplayPort",
-        "wireless": "Wi-Fi 6E",
-        "bluetooth": "Bluetooth 5.3",
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 1,
         "ecc_support": false,
         "raid_support": true,
@@ -1089827,7 +1089839,7 @@
         "storage_interface": "manufacturer",
         "m2_slots": "manufacturer",
         "usb_ports": "manufacturer",
-        "wireless": "manufacturer",
+        "wireless": "override",
         "ethernet": "manufacturer",
         "onboard_video": "vendor",
         "audio": "manufacturer",
@@ -1089836,7 +1089848,7 @@
         "expansion_slots": "manufacturer",
         "sata_ports": "manufacturer",
         "thunderbolt_ports": "vendor",
-        "bluetooth": "manufacturer",
+        "bluetooth": "override",
         "pcie_x16_slots": "manufacturer",
         "model": "vendor",
         "part_numbers": "vendor",
@@ -1100719,7 +1100731,7 @@
     },
     {
       "product_id": "model:motherboard:b860m-gaming-tuf-wifi-microatx",
-      "canonical_name": "ASUS TUF Gaming B860M-Plus WIFI7 (90MB1JV0-M0EAY0)",
+      "canonical_name": "ASUS TUF Gaming B860M-Plus WIFI7",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1101208,7 +1101220,7 @@
     },
     {
       "product_id": "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
-      "canonical_name": "ASUS TUF Gaming B860M-Plus WIFI7 (90MB1JW0-M0EAY0)",
+      "canonical_name": "ASUS TUF Gaming B860M-Plus",
       "description": null,
       "category": "motherboard",
       "brand": "ASUS",
@@ -1101276,13 +1101288,13 @@
         "video_outputs": "1 x DisplayPort | 1 x HDMI",
         "display_outputs": "1 x DisplayPort | 1 x HDMI",
         "graphics_output": "1 x DisplayPort | 1 x HDMI",
-        "wireless": "Wi-Fi 7",
-        "wifi": "Yes",
-        "wifi_standard": "WIFI7",
-        "wireless_std": "Wi-Fi 7",
-        "spec_wireless": "Wi-Fi 7",
-        "bluetooth": "Bluetooth 5.4",
-        "bluetooth_version": "Bluetooth 5.4",
+        "wireless": "No",
+        "wifi": "No",
+        "wifi_standard": "No",
+        "wireless_std": "No",
+        "spec_wireless": "No",
+        "bluetooth": "No",
+        "bluetooth_version": "No",
         "thunderbolt_ports": 1,
         "thunderbolt": 1,
         "ecc_support": "No",
@@ -1101651,8 +1101663,8 @@
         ],
         "ethernet": "LAN 2.5 Gb/s",
         "onboard_video": "1 x DisplayPort | 1 x HDMI",
-        "wireless": "Wi-Fi 7",
-        "bluetooth": "Bluetooth 5.4",
+        "wireless": "No",
+        "bluetooth": "No",
         "thunderbolt_ports": 1,
         "ecc_support": false,
         "raid_support": true,
@@ -1101673,7 +1101685,7 @@
         "usb_ports": "manufacturer",
         "ethernet": "manufacturer",
         "onboard_video": "manufacturer",
-        "wireless": "manufacturer",
+        "wireless": "override",
         "audio": "manufacturer",
         "raid_support": "manufacturer",
         "memory_slots": "reference",
@@ -1101690,7 +1101702,7 @@
         "memory_speeds": "manufacturer",
         "pcie_x1_slots": "manufacturer",
         "ecc_support": "manufacturer",
-        "bluetooth": "manufacturer",
+        "bluetooth": "override",
         "bios": "manufacturer",
         "cpu_support": "derived:motherboard.chipset_cpu_table",
         "lighting": "derived:motherboard.no_lighting_mention"
@@ -1231766,7 +1231778,7 @@
     },
     {
       "product_id": "model:storage:10tb-iii-sata-10000gb-sata-35",
-      "canonical_name": "Seagate Exos 7E10 Enterprise 10TB 3.5\" Hdd",
+      "canonical_name": "Seagate Exos 7E10 10TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1232013,7 +1232025,7 @@
     },
     {
       "product_id": "model:storage:16tb-256mb-7200-enterprise-exos-sata3-16000gb-sata-35",
-      "canonical_name": "Seagate 16TB 3.5\" Hdd (ST16000NM000J)",
+      "canonical_name": "Seagate Exos 16TB 3.5\" Hdd",
       "description": "כונן קשיח פנימי Seagate 16TB SATA III 7200RPM 256MB Cache",
       "category": "storage",
       "brand": "Seagate",
@@ -1232250,8 +1232262,8 @@
     },
     {
       "product_id": "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35",
-      "canonical_name": "Seagate 16TB 3.5\" Hdd (ST16000DM001)",
-      "description": "כונן קשיח פנימי Seagate 16TB 3.5\" SATA III 512MB Cache",
+      "canonical_name": "Seagate Barracuda 16TB 3.5\" Hdd",
+      "description": null,
       "category": "storage",
       "brand": "Seagate",
       "model": "BarraCuda",
@@ -1239946,7 +1239958,7 @@
     },
     {
       "product_id": "model:storage:24-7-ironwolf-nas-12000gb-sata-35",
-      "canonical_name": "Seagate NAS Ironwolf PRO 12TB 3.5\" Hdd",
+      "canonical_name": "Seagate Ironwolf PRO 12TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1240197,7 +1240209,7 @@
     },
     {
       "product_id": "model:storage:24-7-ironwolf-nas-st2000vn003-2000gb-sata",
-      "canonical_name": "Seagate NAS Ironwolf 2TB 3.5\" Hdd",
+      "canonical_name": "Seagate Ironwolf 2TB 3.5\" Hdd",
       "description": "כונן קשיח לשרתי NAS מבית Seagate IronWolf | נפח 2TB | דגם ST2000VN003 | מותאם לעבודה רציפה 24/7",
       "category": "storage",
       "brand": "Seagate",
@@ -1240375,7 +1240387,7 @@
     },
     {
       "product_id": "model:storage:24-7-ironwolf-nas-st4000vn006-4000gb-sata",
-      "canonical_name": "Seagate Ironwolf NAS 4TB 3.5\" Hdd",
+      "canonical_name": "Seagate Ironwolf 4TB 3.5\" Hdd",
       "description": "כונן קשיח פנימי Seagate IronWolf לשרתי NAS | נפח 4TB | דגם ST4000VN006 | מותאם לעבודה 24/7",
       "category": "storage",
       "brand": "Seagate",
@@ -1242747,7 +1242759,7 @@
     },
     {
       "product_id": "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35",
-      "canonical_name": "Seagate 4TB 3.5\" Hdd",
+      "canonical_name": "Seagate Barracuda 4TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1243218,7 +1243230,7 @@
     },
     {
       "product_id": "model:storage:256mb-7200-7e10-8tb-enterprise-exos-sata3-8000gb-sata-35",
-      "canonical_name": "Seagate Exos 7E10 Enterprise 8TB 3.5\" Hdd",
+      "canonical_name": "Seagate Exos 7E10 8TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1243446,7 +1243458,7 @@
     },
     {
       "product_id": "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35",
-      "canonical_name": "Seagate 8TB 3.5\" Hdd",
+      "canonical_name": "Seagate Barracuda 8TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1255011,7 +1255023,7 @@
     },
     {
       "product_id": "model:storage:blue-wd-2000gb-sata-35",
-      "canonical_name": "Western Digital WD Blue 2TB 3.5\" Hdd",
+      "canonical_name": "Western Digital WD Blue 2TB 3.5\" Hdd (WD20EZBX)",
       "description": "כונן קשיח פנימי Western Digital WD Blue 2TB SATA III 7200RPM 256MB Cache",
       "category": "storage",
       "brand": "Western Digital",
@@ -1260227,7 +1260239,7 @@
     },
     {
       "product_id": "model:storage:enterprise-exos-28000gb-sata-35",
-      "canonical_name": "Seagate Exos M Enterprise 28TB 3.5\" Hdd",
+      "canonical_name": "Seagate Exos M 28TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1260478,8 +1260490,8 @@
     },
     {
       "product_id": "model:storage:enterprise-exos-x-16000gb-sata-35",
-      "canonical_name": "Seagate 16TB 3.5\" Hdd (ST16000NM002H)",
-      "description": "כונן קשיח פנימי Seagate 16TB SATA III 7200RPM 512MB Cache",
+      "canonical_name": "Seagate Exos X24 16TB 3.5\" Hdd",
+      "description": null,
       "category": "storage",
       "brand": "Seagate",
       "model": "Enterprise | Exos X",
@@ -1260719,7 +1260731,7 @@
     },
     {
       "product_id": "model:storage:enterprise-exos-x-20000gb-sata-35",
-      "canonical_name": "Seagate Exos X20 Enterprise 20TB 3.5\" Hdd",
+      "canonical_name": "Seagate Exos X20 20TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1260960,7 +1260972,7 @@
     },
     {
       "product_id": "model:storage:enterprise-exos-x-22000gb-sata-35",
-      "canonical_name": "Seagate Exos X22 Enterprise 22TB 3.5\" Hdd",
+      "canonical_name": "Seagate Exos X22 22TB 3.5\" Hdd",
       "description": null,
       "category": "storage",
       "brand": "Seagate",
@@ -1261645,7 +1261657,7 @@
     },
     {
       "product_id": "model:storage:exceria-g3-2000gb-pciegen50-m22280",
-      "canonical_name": "KIOXIA 2TB NVMe Gen5 M.2-2280",
+      "canonical_name": "KIOXIA Exceria G3 2TB NVMe Gen5 M.2-2280",
       "description": null,
       "category": "storage",
       "brand": "KIOXIA",
@@ -1261831,20 +1261843,20 @@
         "manufacturer": "vendor",
         "model": "vendor",
         "series": "vendor",
-        "capacity_gb": "vendor",
+        "capacity_gb": "reference",
         "interface": "override",
         "read_speed_mbs": "vendor",
         "write_speed_mbs": "vendor",
-        "form_factor": "vendor",
+        "form_factor": "reference",
         "pcie_gen": "vendor",
-        "type": "vendor",
-        "nvme": "vendor",
+        "type": "reference",
+        "nvme": "reference",
         "part_numbers": "vendor"
       }
     },
     {
       "product_id": "model:storage:exceria-g4-1000gb-pciegen50-m22280",
-      "canonical_name": "KIOXIA 1TB NVMe Gen5 M.2-2280",
+      "canonical_name": "KIOXIA Exceria Plus G4 1TB NVMe Gen5 M.2-2280",
       "description": null,
       "category": "storage",
       "brand": "KIOXIA",
@@ -1261868,8 +1261880,8 @@
         "form_factor": "M.2-2280",
         "drive_form_factor": "M.2-2280",
         "storage_form_factor": "M.2-2280",
-        "interface": "PCIe Gen 5.0",
-        "connection_interface": "PCIe Gen 5.0",
+        "interface": "M.2 PCIe 5.0 x4",
+        "connection_interface": "M.2 PCIe 5.0 x4",
         "nvme": "Yes",
         "nvme_flag": "Yes",
         "pcie_gen": "PCIe Gen 5.0",
@@ -1262012,7 +1262024,7 @@
         "capacity_gb": 1000,
         "type": "SSD",
         "form_factor": "M.2-2280",
-        "interface": "PCIe Gen 5.0",
+        "interface": "M.2 PCIe 5.0 x4",
         "nvme": true,
         "pcie_gen": 5,
         "cache_mb": null,
@@ -1262030,21 +1262042,21 @@
         "manufacturer": "vendor",
         "model": "vendor",
         "series": "vendor",
-        "capacity_gb": "vendor",
-        "interface": "vendor",
+        "capacity_gb": "reference",
+        "interface": "reference",
         "read_speed_mbs": "vendor",
         "write_speed_mbs": "vendor",
-        "form_factor": "vendor",
+        "form_factor": "reference",
         "pcie_gen": "vendor",
-        "type": "vendor",
-        "nvme": "vendor",
+        "type": "reference",
+        "nvme": "reference",
         "part_numbers": "vendor"
       }
     },
     {
       "product_id": "model:storage:exceria-ltc10z480gg8-480gb-sata-25inch",
-      "canonical_name": "KIOXIA 480GB SATA SSD 2.5-inch",
-      "description": "כונן KIOXIA EXCERIA SSD – נפח 480GB – ממשק SATA – דגם LTC10Z480GG8",
+      "canonical_name": "KIOXIA Exceria 480GB SATA SSD 2.5-inch",
+      "description": null,
       "category": "storage",
       "brand": "KIOXIA",
       "model": "KIOXIA EXCERIA LTC10Z480GG8",
@@ -1262234,8 +1262246,8 @@
     },
     {
       "product_id": "model:storage:exceria-ltc10z960gg8-960gb-sata-25inch",
-      "canonical_name": "KIOXIA 960GB SATA SSD 2.5-inch",
-      "description": "כונן KIOXIA EXCERIA SSD – נפח 960GB – ממשק SATA – דגם LTC10Z960GG8",
+      "canonical_name": "KIOXIA Exceria 960GB SATA SSD 2.5-inch",
+      "description": null,
       "category": "storage",
       "brand": "KIOXIA",
       "model": "KIOXIA EXCERIA LTC10Z960GG8",
@@ -1262425,7 +1262437,7 @@
     },
     {
       "product_id": "model:storage:exos-x-18000gb-sata-35",
-      "canonical_name": "Seagate 18TB 3.5\" Hdd",
+      "canonical_name": "Seagate Exos 18TB 3.5\" Hdd",
       "description": "כונן קשיח פנימי Seagate 18TB SATA III 7200RPM 256MB Cache",
       "category": "storage",
       "brand": "Seagate",
@@ -1264943,7 +1264955,7 @@
     },
     {
       "product_id": "model:storage:ironwolf-nas-st6000vn006-6000gb-sata",
-      "canonical_name": "Seagate Ironwolf NAS 6TB 3.5\" Hdd",
+      "canonical_name": "Seagate Ironwolf 6TB 3.5\" Hdd",
       "description": "דיסק קשיח פנימי Seagate IronWolf 6TB ל-NAS דגם ST6000VN006",
       "category": "storage",
       "brand": "Seagate",
@@ -1265125,22 +1265137,22 @@
         "model": "vendor",
         "series": "vendor",
         "read_speed_mbs": "vendor",
-        "cache_mb": "catalog",
-        "interface": "vendor",
+        "cache_mb": "override",
+        "interface": "reference",
         "rpm": "reference",
-        "capacity_gb": "vendor",
+        "capacity_gb": "reference",
         "part_numbers": "vendor",
+        "form_factor": "override",
         "type": "catalog",
         "mtbf_hours": "catalog",
         "weight_g": "catalog",
         "dimensions_mm": "catalog",
-        "form_factor": "override",
         "nvme": "derived:storage.sata_or_hdd_not_nvme"
       }
     },
     {
       "product_id": "model:storage:ironwolf-st10000vn000-10000gb-sata",
-      "canonical_name": "Seagate 10TB 3.5\" Hdd",
+      "canonical_name": "Seagate Ironwolf 10TB 3.5\" Hdd",
       "description": "דיסק קשיח Seagate Ironwolf – נפח 10TB – מטמון 256MB – סל''ד 7200RPM – דגם ST10000VN000",
       "category": "storage",
       "brand": "Seagate",
@@ -1269383,7 +1269395,7 @@
     },
     {
       "product_id": "model:storage:wd20earz-2000gb-sata",
-      "canonical_name": "Western Digital 2TB 3.5\" Hdd",
+      "canonical_name": "Western Digital WD Blue 2TB 3.5\" Hdd (WD20EARZ)",
       "description": "דיסק קשיח Western Digital WD Blue – נפח 2TB – מטמון 64MB – מהירות 5400 סל''ד – דגם WD20EARZ",
       "category": "storage",
       "brand": "Western Digital",
@@ -1269559,10 +1269571,10 @@
         "model": "vendor",
         "series": "vendor",
         "read_speed_mbs": "vendor",
-        "cache_mb": "vendor",
-        "interface": "vendor",
+        "cache_mb": "override",
+        "interface": "reference",
         "rpm": "vendor",
-        "capacity_gb": "vendor",
+        "capacity_gb": "reference",
         "part_numbers": "vendor",
         "form_factor": "override",
         "type": "derived:storage.hebrew_hard_disk",
@@ -1297924,7 +1297936,7 @@
     "tms:YD3000C6M2OFH",
     "tms:YD3200C5M4MFH"
   ],
-  "source_revision": "132ee3a7f3ddae7c798814455dd3c8516460db39",
+  "source_revision": "83651971d3847cacda0fe5567cc2051df5f0a8f8",
   "decision_memory": {
     "products": {
       "case:antec:df700-flux": {
@@ -1303975,6 +1303987,12 @@
           "1pc:142807"
         ]
       },
+      "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb": {
+        "category": "gpu",
+        "listing_keys": [
+          "1pc:203123"
+        ]
+      },
       "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb": {
         "category": "gpu",
         "listing_keys": [
@@ -1304942,6 +1304960,12 @@
           "tms:90MB1J50-M0EAY0"
         ]
       },
+      "model:motherboard:a-b850m-csm-prime-microatx": {
+        "category": "motherboard",
+        "listing_keys": [
+          "ivory:135099"
+        ]
+      },
       "model:motherboard:a-b850m-prime-wifi-microatx": {
         "category": "motherboard",
         "listing_keys": [
@@ -1304954,6 +1304978,21 @@
         "listing_keys": [
           "1pc:178614",
           "tms:90MB1JI0-M0EAY0"
+        ]
+      },
+      "model:motherboard:a-b860m-csm-prime-atx": {
+        "category": "motherboard",
+        "listing_keys": [
+          "1pc:178608",
+          "tms:90MB1K00-M0EAYC"
+        ]
+      },
+      "model:motherboard:a-csm-h810m-prime-microatx": {
+        "category": "motherboard",
+        "listing_keys": [
+          "1pc:178613",
+          "ivory:133248",
+          "tms:90MB1KK0-M0EAYC"
         ]
       },
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx": {
@@ -1306105,6 +1306144,13 @@
         "listing_keys": [
           "1pc:214166",
           "tms:MS-TER-B850M-PRO-WIFI"
+        ]
+      },
+      "model:motherboard:b860-csm-prime-atx": {
+        "category": "motherboard",
+        "listing_keys": [
+          "1pc:178611",
+          "tms:90MB1KA0-M0EAYC"
         ]
       },
       "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx": {
@@ -1311047,8 +1311093,28 @@
     ],
     [
       "model:aio:360-elite-kraken-360mm-black",
+      "fan_rpm_max",
+      "e1f8d442105a5a03560b2d4fb849f062f7e503e3d5cf04bd911ebf10b914118c"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-black",
+      "noise_db",
+      "a50ac97922611a4dfc136c6f344bdd8b8497b4c13b0fdde88ca213d65709d799"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-black",
       "sockets",
       "4166ae158c1a11e1a306d70d489c583a72608e7607118255b7e40ba37d4db4ec"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-white",
+      "fan_rpm_max",
+      "caefe43ef9f32931e8f8a62f32bc82e96c560c8d7e436ae75ef59deaa50139e0"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-white",
+      "noise_db",
+      "1c3af5ca98304b8744fbe2dc69f4031ec01fa02dcdff7eb92e7945148cd5e77f"
     ],
     [
       "model:aio:360-elite-kraken-360mm-white",
@@ -1314872,6 +1314938,11 @@
     ],
     [
       "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
+      "external_power",
+      "c632de8c3fdd62b44437c3605dc06c7540ea4f4f9edc471e00c8c0dca651a86f"
+    ],
+    [
+      "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
       "interface",
       "f1172fcedfe25329a5b2ed40a7add13e04feb0c063646ad7fa142d439da54b97"
     ],
@@ -1314964,6 +1315035,11 @@
       "model:gpu:2x-3050-8g-oc-rtx-ventus-xs-8gb",
       "tdp_w",
       "68796abd4a2c59da52c308ae0826fd7b3e7fe5147839c248069c2673ebca9eb8"
+    ],
+    [
+      "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb",
+      "external_power",
+      "e9498cd1f1d8fd7cdb3ecca0855428fd2c1da1973cec871b7f7b69e015f287ae"
     ],
     [
       "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
@@ -1315751,6 +1315827,16 @@
       "a036171df8b4ee1b6ba32cfbeed8598e031759aa810c779112a9c5faa498752b"
     ],
     [
+      "model:motherboard:a-b850m-csm-prime-microatx",
+      "bluetooth",
+      "69c0897c0c9f81d2ec51c5ec306bda9828394839549f549d7943a596727e5263"
+    ],
+    [
+      "model:motherboard:a-b850m-csm-prime-microatx",
+      "wireless",
+      "2e427aeee0c4f1867ba7ef5de325ee22e8f3e3d3929ef3575bfae0a286b7fe9d"
+    ],
+    [
       "model:motherboard:a-b850m-prime-wifi-microatx",
       "memory_speeds",
       "ddfdbcdc6612b1157cdc500a1104959c446c0ffe797d82e9993353d59a074fb0"
@@ -1315759,6 +1315845,26 @@
       "model:motherboard:a-b860-gaming-rog-strix-wifi-atx",
       "memory_speeds",
       "64636433512b0aa99a4cef1bf976b80eb46dfb2fa6d7f745fac9633c6c40e072"
+    ],
+    [
+      "model:motherboard:a-b860m-csm-prime-atx",
+      "bluetooth",
+      "e659526504795c150a2d05d1251bdf3c5723dd7b812c5963bb84f2c3776af92c"
+    ],
+    [
+      "model:motherboard:a-b860m-csm-prime-atx",
+      "wireless",
+      "7705b6c3cd32d994f4ecd5a107271d309dc6d5961d1e65195bb5da3f77fd51f2"
+    ],
+    [
+      "model:motherboard:a-csm-h810m-prime-microatx",
+      "bluetooth",
+      "c7148c5dad44b0f667d1fde4df4fe69db6e49a267fe2c4c07f605f75e43a4b28"
+    ],
+    [
+      "model:motherboard:a-csm-h810m-prime-microatx",
+      "wireless",
+      "2c7b3f3a2578eece701c3a52568fd165942520faff1a3e3882aa31ac84033de2"
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
@@ -1316672,8 +1316778,18 @@
     ],
     [
       "model:motherboard:b850m-gaming-tuf-microatx",
+      "bluetooth",
+      "f426a12df3e63b78e5ed7317ba5bc04ff94e56bf9922c9fb5b2f66679532843a"
+    ],
+    [
+      "model:motherboard:b850m-gaming-tuf-microatx",
       "memory_max_gb",
       "d5a3dc93a67414082ea0fb733ad6e6a8f66a2757541c1dbc3243d781372ed871"
+    ],
+    [
+      "model:motherboard:b850m-gaming-tuf-microatx",
+      "wireless",
+      "c8596a4d3fcc161fba47cd97c8271a11720f943e881b4cba478712f8df9347c4"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -1316741,6 +1316857,16 @@
       "57f983c9256d47aa222f579eb96557f1d7c83eb76b6b800f8e888e5e36015859"
     ],
     [
+      "model:motherboard:b860-csm-prime-atx",
+      "bluetooth",
+      "5d6256426f1975da17da10bc4e889f8f9a3ee1a560a71890c78f46e62db8c872"
+    ],
+    [
+      "model:motherboard:b860-csm-prime-atx",
+      "wireless",
+      "5e416f7a25e77dce3fb2631fc33d9174915b51c646e945dc57bab8e96d07a9cb"
+    ],
+    [
       "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx",
       "memory_max_gb",
       "24e3afbd55232380e4b5238710ffc31c520c8c5d61559b4cf35f042141869dea"
@@ -1316789,6 +1316915,16 @@
       "model:motherboard:b860m-gaming-plus-wifi6e-microatx",
       "memory_max_gb",
       "20a096265a86f81807123b799cd6e349f477bd0bd342ca5f90d2c5e63d44abcb"
+    ],
+    [
+      "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
+      "bluetooth",
+      "802079966d6bcb85900afb545f9256e481f0ed619770de21543feb3acc0ddf7a"
+    ],
+    [
+      "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
+      "wireless",
+      "9971ce8b85efa080da5a0c2edb95945a3aa885450f89323357b3dbf58a7e3ca9"
     ],
     [
       "model:motherboard:b860m-terminator-wifi-microatx",
@@ -1319223,7 +1319359,7 @@
     [
       "model:storage:exceria-g3-2000gb-pciegen50-m22280",
       "interface",
-      "91b848b42deb6689c5ca1e123b4d73c18d3d51f25544220ab04f9e92e7522673"
+      "175246d26da795e74395c2906ddde5d7432dd64201a391970c08566ac34d6707"
     ],
     [
       "model:storage:exos-x-18000gb-sata-35",
@@ -1319247,8 +1319383,13 @@
     ],
     [
       "model:storage:ironwolf-nas-st6000vn006-6000gb-sata",
+      "cache_mb",
+      "6fd8ea213c40054dfdc16d4f4b4afa757d3cec62b84d63c1d289a24b7e42773f"
+    ],
+    [
+      "model:storage:ironwolf-nas-st6000vn006-6000gb-sata",
       "form_factor",
-      "abc269389554113c9999bd6c6e3fb6a94c26d792a3ad04eb6f68f1160249b862"
+      "139f19211fa902b7372eaff3e5771d1d1d478bda918b74694a0a226e1a06d011"
     ],
     [
       "model:storage:ironwolf-st10000vn000-10000gb-sata",
@@ -1319277,8 +1319418,13 @@
     ],
     [
       "model:storage:wd20earz-2000gb-sata",
+      "cache_mb",
+      "b133c05e6c2791b89c0abed56c92c9244512db4ebbdf0f82b335bfb2795e842a"
+    ],
+    [
+      "model:storage:wd20earz-2000gb-sata",
       "form_factor",
-      "033f8c32b9333ac062fd5e3260a67945d01f8beeacbf123e667a501db60177be"
+      "11aebf5d00e741e1500a2acdba67b08cf5ff2888eee8929f664d93718f78246e"
     ],
     [
       "model:storage:wd23purz-2000gb-sata",
@@ -1319486,6 +1319632,26 @@
       "model:aio:360-aio-icue-lcd-link-rx-titan-360mm-black",
       "model",
       "70d8d508c86a58340cc361c2db2d11f0e162b2586e3017d510bf7f33e71eff8f"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-black",
+      "fan_rpm_max",
+      "8350242b2df439d296a664c7c59b117507d0b3c537fa293304c84d84eb85cc43"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-black",
+      "noise_db",
+      "26c9a96ce053a14dd88a71a4830c9cbed7e1fed7e3f3f8a0b0b6a58f3f0f02e6"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-white",
+      "fan_rpm_max",
+      "8350242b2df439d296a664c7c59b117507d0b3c537fa293304c84d84eb85cc43"
+    ],
+    [
+      "model:aio:360-elite-kraken-360mm-white",
+      "noise_db",
+      "26c9a96ce053a14dd88a71a4830c9cbed7e1fed7e3f3f8a0b0b6a58f3f0f02e6"
     ],
     [
       "model:aio:360-omni-240mm",
@@ -1321249,6 +1321415,11 @@
     ],
     [
       "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
+      "external_power",
+      "71e7df118c774b78318a0060cb37462768f2dee7186bced6047bb0120163a68a"
+    ],
+    [
+      "model:gpu:16g-2x-5060-oc-plus-rtx-ti-ventus-16gb",
       "interface",
       "e25b1bd6d8d45959fc42e4f598009ba4044504b05043f1f337c1888ae4a8c2b1"
     ],
@@ -1321336,6 +1321507,11 @@
       "model:gpu:2x-3050-8g-oc-rtx-ventus-xs-8gb",
       "tdp_w",
       "28dae7c8bde2f3ca608f86d0e16a214dee74c74bee011cdfdd46bc04b655bc14"
+    ],
+    [
+      "model:gpu:2x-5060-8g-geforce-oc-plus-rtx-ti-ventus-8gb",
+      "external_power",
+      "71e7df118c774b78318a0060cb37462768f2dee7186bced6047bb0120163a68a"
     ],
     [
       "model:gpu:2x-5060-8g-geforce-oc-rtx-v1-ventus-8gb",
@@ -1321668,6 +1321844,16 @@
       "b8b12d266c4691c115511d8729ef0d520c65812f3c5f0383d3b081672986cc70"
     ],
     [
+      "model:motherboard:a-b850m-csm-prime-microatx",
+      "bluetooth",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:a-b850m-csm-prime-microatx",
+      "wireless",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
       "model:motherboard:a-b850m-prime-wifi-microatx",
       "memory_speeds",
       "b8b12d266c4691c115511d8729ef0d520c65812f3c5f0383d3b081672986cc70"
@@ -1321676,6 +1321862,26 @@
       "model:motherboard:a-b860-gaming-rog-strix-wifi-atx",
       "memory_speeds",
       "58932b8f62a2cfaa979b6d04015bc9cd796b63d8c7e4e749657d558c359ca12e"
+    ],
+    [
+      "model:motherboard:a-b860m-csm-prime-atx",
+      "bluetooth",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:a-b860m-csm-prime-atx",
+      "wireless",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:a-csm-h810m-prime-microatx",
+      "bluetooth",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:a-csm-h810m-prime-microatx",
+      "wireless",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
     ],
     [
       "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx",
@@ -1322389,8 +1322595,18 @@
     ],
     [
       "model:motherboard:b850m-gaming-tuf-microatx",
+      "bluetooth",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:b850m-gaming-tuf-microatx",
       "memory_max_gb",
       "51e8ea280b44e16934d4d611901f3d3afc41789840acdff81942c2f65009cd52"
+    ],
+    [
+      "model:motherboard:b850m-gaming-tuf-microatx",
+      "wireless",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
     ],
     [
       "model:motherboard:b850m-gaming-tuf-wifi7-microatx-b760",
@@ -1322453,6 +1322669,16 @@
       "eb3be230bbd2844b1f5d8f2e4fab9ffba8ab22cfeeb69c4c1361993ba4f377b9"
     ],
     [
+      "model:motherboard:b860-csm-prime-atx",
+      "bluetooth",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:b860-csm-prime-atx",
+      "wireless",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
       "model:motherboard:b860-g-gaming-rog-strix-wifi-microatx",
       "memory_max_gb",
       "51e8ea280b44e16934d4d611901f3d3afc41789840acdff81942c2f65009cd52"
@@ -1322496,6 +1322722,16 @@
       "model:motherboard:b860m-gaming-plus-wifi6e-microatx",
       "memory_max_gb",
       "51e8ea280b44e16934d4d611901f3d3afc41789840acdff81942c2f65009cd52"
+    ],
+    [
+      "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
+      "bluetooth",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
+    ],
+    [
+      "model:motherboard:b860m-gaming-tuf-wifi-microatx-2",
+      "wireless",
+      "b2cbc4e2e5545a6c43f6f8cc8f0e4766773fa6c83d238076313b6fa1e349caf6"
     ],
     [
       "model:motherboard:b860m-terminator-wifi-microatx",
@@ -1324264,6 +1324500,11 @@
     ],
     [
       "model:storage:ironwolf-nas-st6000vn006-6000gb-sata",
+      "cache_mb",
+      "51e8ea280b44e16934d4d611901f3d3afc41789840acdff81942c2f65009cd52"
+    ],
+    [
+      "model:storage:ironwolf-nas-st6000vn006-6000gb-sata",
       "form_factor",
       "d96091a0569fc64c62dd36843c77792ffb40aca11da883b76b24f7193e4d236b"
     ],
@@ -1324291,6 +1324532,11 @@
       "model:storage:wd11purz-1000gb-sata",
       "form_factor",
       "d96091a0569fc64c62dd36843c77792ffb40aca11da883b76b24f7193e4d236b"
+    ],
+    [
+      "model:storage:wd20earz-2000gb-sata",
+      "cache_mb",
+      "a68b412c4282555f15546cf6e1fc42893b7e07f271557ceb021821098dd66c1b"
     ],
     [
       "model:storage:wd20earz-2000gb-sata",
@@ -1324345,14 +1324591,14 @@
   ],
   "qa_summary": {
     "raw_spec_observations": {
-      "conflicts": 14494,
+      "conflicts": 14518,
       "issues": 75,
       "invalid": 1258
     },
-    "distinct_disagreements": 5471,
-    "distinct_product_fields": 4563,
+    "distinct_disagreements": 5489,
+    "distinct_product_fields": 4578,
     "open_product_fields": 107,
-    "audit_only_spec_comparisons": 4007,
+    "audit_only_spec_comparisons": 3998,
     "audit_only_by_reason": {
       "calculated_volume": 6,
       "compatible_audio_scope": 4,
@@ -1324382,15 +1324628,15 @@
       "compatible_usb": 416,
       "compatible_video_scope": 68,
       "estimated_filter": 37,
-      "exact_primary_source": 91,
+      "exact_primary_source": 86,
       "inferred_model": 926,
       "listing_identifiers": 8,
-      "matching_projection": 707,
+      "matching_projection": 705,
       "model_repeats_kit_specs": 142,
       "model_repeats_specs": 33,
       "part_number_label": 85,
       "part_number_spelling": 36,
-      "ranked_source": 203,
+      "ranked_source": 201,
       "wrong_brand_filter": 23
     },
     "confirmed_wrong_shipped": 0,
@@ -1324659,7 +1324905,7 @@
         "category": "aio",
         "field": "fan_rpm_max",
         "disposition": "fixed",
-        "count": 3
+        "count": 5
       },
       {
         "kind": "spec_conflict",
@@ -1324702,6 +1324948,13 @@
         "field": "model",
         "disposition": "fixed",
         "count": 5
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "aio",
+        "field": "noise_db",
+        "disposition": "fixed",
+        "count": 2
       },
       {
         "kind": "spec_conflict",
@@ -1325709,7 +1325962,7 @@
         "category": "gpu",
         "field": "external_power",
         "disposition": "audit_only",
-        "count": 15
+        "count": 11
       },
       {
         "kind": "spec_conflict",
@@ -1325723,7 +1325976,7 @@
         "category": "gpu",
         "field": "external_power",
         "disposition": "fixed",
-        "count": 1
+        "count": 5
       },
       {
         "kind": "spec_conflict",
@@ -1326123,6 +1326376,13 @@
         "field": "bluetooth",
         "disposition": "dismissed",
         "count": 1
+      },
+      {
+        "kind": "spec_conflict",
+        "category": "motherboard",
+        "field": "bluetooth",
+        "disposition": "fixed",
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1326528,7 +1326788,7 @@
         "category": "motherboard",
         "field": "wireless",
         "disposition": "audit_only",
-        "count": 11
+        "count": 6
       },
       {
         "kind": "spec_conflict",
@@ -1326542,7 +1326802,7 @@
         "category": "motherboard",
         "field": "wireless",
         "disposition": "fixed",
-        "count": 2
+        "count": 10
       },
       {
         "kind": "spec_conflict",
@@ -1326738,7 +1326998,7 @@
         "category": "storage",
         "field": "cache_mb",
         "disposition": "fixed",
-        "count": 3
+        "count": 5
       },
       {
         "kind": "spec_conflict",
@@ -1326787,7 +1327047,7 @@
         "category": "storage",
         "field": "form_factor",
         "disposition": "fixed",
-        "count": 9
+        "count": 11
       },
       {
         "kind": "spec_conflict",
@@ -1326808,7 +1327068,7 @@
         "category": "storage",
         "field": "interface",
         "disposition": "fixed",
-        "count": 27
+        "count": 28
       },
       {
         "kind": "spec_conflict",
@@ -1327404,7 +1327664,7 @@
       "missed_merges": 0
     },
     "trends": {
-      "previous_generated_at": "2027-01-01T23:43:22.432796+00:00",
+      "previous_generated_at": "2027-01-02T00:38:12.747895+00:00",
       "families": [
         {
           "category": "aio",
@@ -1327453,15 +1327713,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 5.26,
-            "new": 5.26,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 5.26,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1327873,15 +1328133,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 4.59,
-            "new": 4.59,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 4.59,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1327953,15 +1328213,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 1,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 5.7,
-            "new": 2.85,
-            "recurring": 2.85,
+            "new": 0.0,
+            "recurring": 5.7,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1327993,15 +1328253,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 2.85,
-            "new": 2.85,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 2.85,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1328053,15 +1328313,15 @@
           "audited": 0,
           "counts": {
             "open": 2,
-            "new": 1,
-            "recurring": 1,
+            "new": 0,
+            "recurring": 2,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 5.7,
-            "new": 2.85,
-            "recurring": 2.85,
+            "new": 0.0,
+            "recurring": 5.7,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1328113,15 +1328373,15 @@
           "audited": 0,
           "counts": {
             "open": 1,
-            "new": 1,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 1,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 1.96,
-            "new": 1.96,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 1.96,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1328213,15 +1328473,15 @@
           "audited": 0,
           "counts": {
             "open": 3,
-            "new": 3,
-            "recurring": 0,
+            "new": 0,
+            "recurring": 3,
             "reopened": 0,
             "newly_unknown": 0
           },
           "per_1000": {
             "open": 10.75,
-            "new": 10.75,
-            "recurring": 0.0,
+            "new": 0.0,
+            "recurring": 10.75,
             "reopened": 0.0,
             "newly_unknown": 0.0
           }
@@ -1328289,8 +1328549,8 @@
       ]
     },
     "decision_changes": {
-      "changed_evidence": 9,
-      "new_overrides_without_shipped_change": 12
+      "changed_evidence": 3,
+      "new_overrides_without_shipped_change": 0
     },
     "critical": [
       {

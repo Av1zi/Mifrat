@@ -11586,15 +11586,15 @@
 "memory"
 ],
 "memory:1pc:1pc-222239":[
-"GeIL 32GB DDR5 (2x16GB) 6000MHz CL36",
+"GeIL Orion V DDR5 32GB (2x16GB) 6000MHz CL36",
 "memory"
 ],
 "memory:1pc:1pc-222244":[
-"GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16",
+"GeIL Orion ARGB DDR4 16GB (2x8GB) 3200MHz CL16",
 "memory"
 ],
 "memory:1pc:1pc-222245":[
-"GeIL ARGB 32GB DDR4 (2x16GB) 3200MHz CL16",
+"GeIL Orion ARGB DDR4 32GB (2x16GB) 3200MHz CL16",
 "memory"
 ],
 "memory:1pc:1pc-222788":[
@@ -11794,11 +11794,11 @@
 "aio"
 ],
 "model:aio:240-aio-display-kraken-lcd-240mm":[
-"NZXT Kraken RL-KN240-B1 240mm LCD",
+"NZXT Kraken 240mm LCD",
 "aio"
 ],
 "model:aio:240-aio-display-kraken-lcd-240mm-rgb":[
-"NZXT Kraken RL-KR240-B1 240mm RGB LCD",
+"NZXT Kraken 240mm RGB LCD",
 "aio"
 ],
 "model:aio:240-aio-iii-oled-rog-ryujin-240mm-black":[
@@ -12150,7 +12150,7 @@
 "aio"
 ],
 "model:aio:360-apex-bk-cooler-ice-pro-vision-water-360mm":[
-"Coolleo ICE Realm VIS 360mm Black",
+"Coolleo ICE Apex Vision PRO 360 BK",
 "aio"
 ],
 "model:aio:360-apex-bk-ice-vision-360mm-black":[
@@ -12158,7 +12158,7 @@
 "aio"
 ],
 "model:aio:360-apex-cooler-ice-pro-vision-water-wt-360mm":[
-"Coolleo ICE Realm VIS 360mm WT",
+"Coolleo ICE Apex Vision Pro 360mm WT",
 "aio"
 ],
 "model:aio:360-apex-ice-vision-wt-360mm-white":[
@@ -12266,11 +12266,11 @@
 "aio"
 ],
 "model:aio:360-elite-kraken-360mm-black":[
-"NZXT RL KR36E B2 360mm RGB Black",
+"NZXT Kraken Elite 360mm RGB Black",
 "aio"
 ],
 "model:aio:360-elite-kraken-360mm-white":[
-"NZXT RL KR36E W2 360mm RGB White",
+"NZXT Kraken Elite 360mm RGB White",
 "aio"
 ],
 "model:aio:360-freezer-iii-liquid-pro-360mm-black":[
@@ -12314,7 +12314,7 @@
 "aio"
 ],
 "model:aio:360-ice-monarch-vision-wt-360mm-white":[
-"Coolleo ICE MON VIS 360mm White",
+"Coolleo ICE Monarch Vision 360 WT",
 "aio"
 ],
 "model:aio:360-icue-lcd-link-rx-titan-360mm-black":[
@@ -12378,15 +12378,15 @@
 "aio"
 ],
 "model:aio:360-kraken-360mm-black":[
-"NZXT Kraken 360 RGB Black",
+"NZXT Kraken 360mm ARGB Black",
 "aio"
 ],
 "model:aio:360-kraken-360mm-black-2":[
-"NZXT RL KR360 B2 360mm RGB Black",
+"NZXT Kraken Plus 360mm RGB Black",
 "aio"
 ],
 "model:aio:360-kraken-360mm-white":[
-"NZXT RL KR360 W2 360mm RGB White",
+"NZXT Kraken Plus 360mm RGB White",
 "aio"
 ],
 "model:aio:360-luna-360mm-black":[
@@ -12858,7 +12858,7 @@
 "case"
 ],
 "model:case:0-4-mitx-ridge-white":[
-"Fractal Design Ridge White mITX PCIe 4.0",
+"Fractal Design Ridge White",
 "case"
 ],
 "model:case:0-htpc-milo-ml03-slim-usb3-black":[
@@ -12866,7 +12866,7 @@
 "case"
 ],
 "model:case:01-7-c-compact-def7c-define-fd-black":[
-"Fractal Design Define Compact FD-C-DEF7C-01 Black",
+"Fractal Design Define 7 Compact Black",
 "case"
 ],
 "model:case:01-black-c-compact-dark-fd-tg-tint-tor1c-torrent-black":[
@@ -12882,11 +12882,11 @@
 "case"
 ],
 "model:case:01-c-fd-pop-pos1m-silent-black":[
-"Fractal Design POP FD-C-POS1M-01 Black",
+"Fractal Design Pop Mini Silent Solid Black",
 "case"
 ],
 "model:case:01-c-fd-pop-pos1x-silent-xl-black":[
-"Fractal Design Pop XL Silent Solid",
+"Fractal Design Pop XL Silent Solid Black",
 "case"
 ],
 "model:case:011-011d-black-case-dynamic-full-pc-pc-tower-black":[
@@ -12910,31 +12910,31 @@
 "case"
 ],
 "model:case:02-black-c-compact-fd-light-rgb-tg-tint-tor1c-torrent-black":[
-"Fractal Design C TOR1C 02 Torrent Black",
+"Fractal Design Torrent Compact RGB Black",
 "case"
 ],
 "model:case:02-c-charcoal-fd-nor1c-north-black":[
-"Fractal Design North Light",
+"Fractal Design North Black",
 "case"
 ],
 "model:case:03-2-c-fd-pop-pov2a-vision-black":[
-"Fractal Design POP Vision FD-C-POV2A-03 White",
+"Fractal Design Pop 2 Vision RGB White",
 "case"
 ],
 "model:case:03-c-fd-nor1c-north-white":[
-"Fractal Design North Chalk White",
+"Fractal Design North White (FD-C-NOR1C-03)",
 "case"
 ],
 "model:case:04-c-compact-fd-solid-tor1c-torrent-black":[
-"Fractal Design Torrent Compact Solid FD-C-TOR1C-04 Black",
+"Fractal Design Torrent Compact Solid Black",
 "case"
 ],
 "model:case:04-c-def7c-fd-white":[
-"Fractal Design C DEF7C 04 Define White",
+"Fractal Design Define 7 Compact White",
 "case"
 ],
 "model:case:04-c-fd-nor1c-north-white":[
-"Fractal Design North FD-C-NOR1C-04 White",
+"Fractal Design North White (FD-C-NOR1C-04)",
 "case"
 ],
 "model:case:04-lucid-black":[
@@ -13126,15 +13126,15 @@
 "case"
 ],
 "model:case:2-air-pop-tg-black":[
-"Fractal Design C POA2A 03 POP Black",
+"Fractal Design Pop 2 Air RGB Black",
 "case"
 ],
 "model:case:2-air-pop-tg-black-2":[
-"Fractal Design Pop 2 Air Black TG",
+"Fractal Design Pop 2 Air Black",
 "case"
 ],
 "model:case:2-air-pop-tg-white":[
-"Fractal Design C POA2A 04 POP White",
+"Fractal Design Pop 2 Air White",
 "case"
 ],
 "model:case:2-case-conquer-gaming-ultimate-black":[
@@ -13142,15 +13142,15 @@
 "case"
 ],
 "model:case:2-era-grey":[
-"Fractal Design C 02 ERA Gray",
+"Fractal Design Era 2 Gray",
 "case"
 ],
 "model:case:2-era-midnight-blue":[
-"Fractal Design C 03 ERA Midnight Blue",
+"Fractal Design Era 2 Blue",
 "case"
 ],
 "model:case:2-era-white":[
-"Fractal Design C 01 ERA Silver",
+"Fractal Design Era 2 Silver",
 "case"
 ],
 "model:case:2-pop-vision-black":[
@@ -13318,11 +13318,11 @@
 "case"
 ],
 "model:case:3-ambience-clear-meshify-pro-tg-tint-white":[
-"Fractal Design C MES3A 05 Meshify White",
+"Fractal Design Meshify 3 Ambience Pro RGB White",
 "case"
 ],
 "model:case:3-ambience-light-meshify-pro-tg-tint-black":[
-"Fractal Design C MES3A 03 Meshify Black",
+"Fractal Design Meshify 3 Ambience Pro RGB Black",
 "case"
 ],
 "model:case:3-bifrost-rainbow-black":[
@@ -13330,7 +13330,7 @@
 "case"
 ],
 "model:case:3-clear-meshify-tg-tint-white":[
-"Fractal Design C MES3A 07 Meshify White",
+"Fractal Design Meshify 3 RGB White",
 "case"
 ],
 "model:case:3-e-m3-mesh-mid-talos-tower":[
@@ -13342,11 +13342,11 @@
 "case"
 ],
 "model:case:3-light-meshify-tg-tint-black":[
-"Fractal Design C MES3A 06 Meshify Black",
+"Fractal Design Meshify 3 RGB Black",
 "case"
 ],
 "model:case:3-meshify-solid-xl-black":[
-"Fractal Design C MES3X 01 Meshify Black",
+"Fractal Design Meshify 3 XL Solid Black",
 "case"
 ],
 "model:case:3000d-9011256-airflow-case-cc-mid-pc-rgb-tower-white-ww-white":[
@@ -13926,19 +13926,19 @@
 "case"
 ],
 "model:case:5400-air-argb-chamber-r-rs-triple-black":[
-"Corsair AIR RS-R ARGB Triple Black",
+"Corsair AIR 5400 RS-R ARGB Black",
 "case"
 ],
 "model:case:5400-air-argb-chamber-r-rs-triple-white":[
-"Corsair AIR RS-R ARGB Triple White",
+"Corsair AIR 5400 RS-R ARGB White",
 "case"
 ],
 "model:case:5400-air-chamber-icue-link-lx-r-rgb-triple-black":[
-"Corsair AIR LX-R RGB Icue Black",
+"Corsair AIR 5400 LX-R RGB Black",
 "case"
 ],
 "model:case:5400-air-chamber-icue-link-lx-r-rgb-triple-white":[
-"Corsair AIR LX-R RGB Icue White",
+"Corsair AIR 5400 LX-R RGB White",
 "case"
 ],
 "model:case:5u-chassis-rackmount-rm51-server-black":[
@@ -14622,15 +14622,15 @@
 "case"
 ],
 "model:case:black-charcoal-dark-north-rc-tg-xl-black":[
-"Fractal Design C NOR1X 05 North Black",
+"Fractal Design North XL RC Black",
 "case"
 ],
 "model:case:black-charcoal-dark-north-tg-xl-black":[
-"Fractal Design C NOR1X 02 North Black",
+"Fractal Design North XL Black (FD-C-NOR1X-02)",
 "case"
 ],
 "model:case:black-charcoal-north-xl-black":[
-"Fractal Design C NOR1X 01 North Black",
+"Fractal Design North XL Black (FD-C-NOR1X-01)",
 "case"
 ],
 "model:case:black-clear-glass-xtender-black":[
@@ -14654,11 +14654,11 @@
 "case"
 ],
 "model:case:black-epoch-light-rgb-tg-tint-black":[
-"Fractal Design C EPO1A 04 Epoch Black",
+"Fractal Design Epoch RGB Black",
 "case"
 ],
 "model:case:black-epoch-light-rgb-tg-tint-xl-black":[
-"Fractal Design C EPO1X 04 Epoch Black",
+"Fractal Design Epoch XL RGB Black",
 "case"
 ],
 "model:case:black-kgnn-masterbox-mesh-s00-td300-td300-black":[
@@ -14666,11 +14666,11 @@
 "case"
 ],
 "model:case:black-mood-black":[
-"Fractal Design C MOD1N 02 Mood Black",
+"Fractal Design Mood Black",
 "case"
 ],
 "model:case:black-ridge-black":[
-"Fractal Design C RID1N 11 Ridge Black",
+"Fractal Design Ridge Black",
 "case"
 ],
 "model:case:black-t7-black":[
@@ -14702,7 +14702,7 @@
 "case"
 ],
 "model:case:bu-cobalt-era-era-itx-itx-tg":[
-"Fractal Design ERA Cobalt TG",
+"Fractal Design Era Cobalt",
 "case"
 ],
 "model:case:bv5-black":[
@@ -14894,23 +14894,23 @@
 "case"
 ],
 "model:case:chalk-clear-north-tg-white-xl-white":[
-"Fractal Design C NOR1X 04 North White",
+"Fractal Design North XL White (FD-C-NOR1X-04)",
 "case"
 ],
 "model:case:chalk-north-white-xl-white":[
-"Fractal Design North XL Chalk White",
+"Fractal Design North XL White (FD-C-NOR1X-03)",
 "case"
 ],
 "model:case:chp-era-era-gold-itx-itx-tg-gold":[
-"Fractal Design ERA TG Gold",
+"Fractal Design Era Gold",
 "case"
 ],
 "model:case:clear-epoch-rgb-tg-tint-white-white":[
-"Fractal Design C EPO1A 05 Epoch White",
+"Fractal Design Epoch RGB White",
 "case"
 ],
 "model:case:clear-epoch-rgb-tg-tint-white-xl-white":[
-"Fractal Design C EPO1X 05 Epoch White",
+"Fractal Design Epoch XL RGB White",
 "case"
 ],
 "model:case:clear-glass-white-xtender-white":[
@@ -15182,7 +15182,7 @@
 "case"
 ],
 "model:case:gray-light-mood-grey":[
-"Fractal Design Mood Light Gray",
+"Fractal Design Mood Gray",
 "case"
 ],
 "model:case:gray-x400-grey":[
@@ -15414,11 +15414,11 @@
 "case"
 ],
 "model:case:momentum-north-black":[
-"Fractal Design C NOR1C 05 North Black",
+"Fractal Design North Momentum Black",
 "case"
 ],
 "model:case:momentum-north-xl-black":[
-"Fractal Design C NOR1X 07 North Black",
+"Fractal Design North XL Momentum Black",
 "case"
 ],
 "model:case:neso-p1-black":[
@@ -19978,7 +19978,7 @@
 "gpu"
 ],
 "model:gpu:01-11348-20g-9070-gaming-nitro-oc-rx-xt-16gb":[
-"Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-01-20G)",
+"Sapphire Nitro+ Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:02-11348-20g-9070-gaming-oc-pure-rx-xt-16gb":[
@@ -20066,7 +20066,7 @@
 "gpu"
 ],
 "model:gpu:12g-12gd-5070-aorus-gv-m-master-n5070aorus-rtx-12gb":[
-"Gigabyte Aorus GeForce RTX 5070 12GB",
+"Gigabyte Aorus Master GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:12g-12gd-5070-eagle-gv-ice-ice-n5070eagleoc-oc-rtx-sff-12gb":[
@@ -20078,7 +20078,7 @@
 "gpu"
 ],
 "model:gpu:12g-12gd-5070-gaming-gv-n5070gaming-oc-oc-rtx-12gb":[
-"Gigabyte GeForce RTX 5070 12GB (N5070GAMINGOC12GD)",
+"Gigabyte GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:12g-12gd-5070-geforce-gv-n5070wf3oc-oc-rtx-sff-windforce-12gb":[
@@ -20122,7 +20122,7 @@
 "gpu"
 ],
 "model:gpu:12gd-5070-gv-if-infinity-n5070aorus-rtx-12gb":[
-"Gigabyte GeForce RTX 5070 12GB (N5070AORUSIF12GD)",
+"Gigabyte Aorus Infinity GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:16-300-e-nvs-pci-quadro-x":[
@@ -20158,7 +20158,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-5070-aorus-geforce-gv-m-master-n507taorus-rtx-ti-16gb":[
-"Gigabyte Aorus GeForce RTX 5070 Ti 16GB",
+"Gigabyte Aorus Master GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:16g-16gd-5070-eagle-geforce-gv-ice-ice-n507teagleoc-oc-rtx-sff-ti-16gb":[
@@ -20170,7 +20170,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-5070-gaming-gv-n507tgaming-oc-oc-rtx-ti-16gb":[
-"Gigabyte GeForce RTX 5070 Ti 16GB (N507TGAMINGOC16GD)",
+"Gigabyte GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-aero-geforce-gv-n5080aero-oc-oc-rtx-sff-16gb":[
@@ -20178,11 +20178,11 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-aorus-geforce-gv-ice-ice-master-n5080aorusm-rtx-16gb":[
-"Gigabyte Aorus GeForce RTX 5080 16GB (N5080AORUSMICE16GD)",
+"Gigabyte Aorus Master GeForce RTX 5080 16GB (N5080AORUSMICE16GD)",
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-aorus-geforce-gv-n5080aorusx-rtx-w-waterforce-xtreme-16gb":[
-"Gigabyte Aorus GeForce RTX 5080 16GB (N5080AORUSXW16GD)",
+"Gigabyte Aorus Xtreme Waterforce GeForce RTX 5080 16GB",
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-black-geforce-gv-n5080wf3ocv2-oc-rtx-sff-v2-windforce-16gb":[
@@ -20190,7 +20190,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-gaming-geforce-gv-n5080gaming-oc-oc-rtx-16gb":[
-"Gigabyte GeForce RTX 5080 16GB (N5080GAMINGOC16GD)",
+"Gigabyte GeForce RTX 5080 16GB",
 "gpu"
 ],
 "model:gpu:16g-16gd-5080-geforce-gv-n5080wf3-rtx-sff-windforce-16gb":[
@@ -20202,7 +20202,7 @@
 "gpu"
 ],
 "model:gpu:16g-16gd-9070-aorus-e-elite-gv-r9070xtaorus-radeon-rx-xt-16gb":[
-"Gigabyte Aorus Radeon RX 9070 XT 16GB",
+"Gigabyte Aorus Elite Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:16g-16gd-9070-gaming-gv-oc-oc-r9070gaming-rx-16gb":[
@@ -20254,7 +20254,7 @@
 "gpu"
 ],
 "model:gpu:16g-5080-aorus-geforce-master-n5080aorusm16gd-rtx-16gb":[
-"Gigabyte Aorus GeForce RTX 5080 16GB (N5080AORUSM16GD)",
+"Gigabyte Aorus Master GeForce RTX 5080 16GB (N5080AORUSM16GD)",
 "gpu"
 ],
 "model:gpu:16g-5080-gaming-oc-rtx-trio-16gb":[
@@ -20278,11 +20278,11 @@
 "gpu"
 ],
 "model:gpu:16g-9070-oc-predator-rx-16gb":[
-"Acer Radeon RX 9070 16GB OC (DP.Z4GWW.P01)",
+"Acer Predator BiFrost Radeon RX 9070 16GB OC",
 "gpu"
 ],
 "model:gpu:16g-dp-nitro-oc-p01-rx9070-z4eww-16gb":[
-"Acer Radeon RX 9070 16GB OC (DP.Z4EWW.P01)",
+"Acer Nitro Radeon RX 9070 16GB OC",
 "gpu"
 ],
 "model:gpu:16gb-16gd-9070-gaming-gddr6-gv-r9070gaming-radeon-rx-16gb":[
@@ -20338,7 +20338,7 @@
 "gpu"
 ],
 "model:gpu:16gb-9060-alphyn-am10-gddr6-hellhound-rx-spectral-white-xt-16gb":[
-"PowerColor Hellhound Radeon RX 9060 XT 16GB (RX9060XT16G-LOCWHITE)",
+"PowerColor Hellhound Spectral Radeon RX 9060 XT 16GB",
 "gpu"
 ],
 "model:gpu:16gb-9060-amd-challenger-oc-radeon-rx-xt-16gb":[
@@ -20362,7 +20362,7 @@
 "gpu"
 ],
 "model:gpu:16gb-9070-alphyn-am10-devil-gddr6-red-rx-spectral-white-xt-16gb":[
-"PowerColor Red Devil Radeon RX 9070 XT 16GB",
+"PowerColor Red Devil Spectral Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:16gb-9070-alphyn-am10-gddr6-hellhound-rx-spectral-white-xt-16gb":[
@@ -20370,7 +20370,7 @@
 "gpu"
 ],
 "model:gpu:16gb-9070-crimson-desert-gaming-nitro-oc-rx-xt-16gb":[
-"Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-10-20G)",
+"Sapphire Nitro+ Crimson Desert Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:16gb-9070-gaming-gddr6-oc-radeon-rx-tuf-16gb":[
@@ -20386,7 +20386,7 @@
 "gpu"
 ],
 "model:gpu:16gb-9070-gddr6-hellhound-resonance-rx-xt-16gb":[
-"PowerColor Hellhound Radeon RX 9070 XT 16GB",
+"PowerColor Hellhound Resonance Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-polar-radeon-rx-xt-16gb":[
@@ -20398,19 +20398,19 @@
 "gpu"
 ],
 "model:gpu:16gb-9070-gddr6-nitro-oc-phantomlink-rx-xt-16gb":[
-"Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-08-20G)",
+"Sapphire Nitro+ PhantomLink Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:16gd-5070-gv-if-infinity-n507taorus-rtx-ti-16gb":[
-"Gigabyte GeForce RTX 5070 Ti 16GB (GV-N507TAORUS IF-16GD)",
+"Gigabyte Aorus Infinity GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:16gd-5080-gv-if-infinity-n5080aorus-rtx-16gb":[
-"Gigabyte GeForce RTX 5080 16GB (N5080AORUSIF16GD)",
+"Gigabyte Aorus Infinity GeForce RTX 5080 16GB (N5080AORUSIF16GD)",
 "gpu"
 ],
 "model:gpu:16gd-5080-gv-infinity-n5080aorusif-rtx-wd-wood-16gb":[
-"Gigabyte GeForce RTX 5080 16GB (N5080AORUSIFWD16GD)",
+"Gigabyte Aorus Infinity GeForce RTX 5080 16GB (N5080AORUSIFWD16GD)",
 "gpu"
 ],
 "model:gpu:16gd-gv-n506teaglemax-oc-16gb":[
@@ -20622,11 +20622,11 @@
 "gpu"
 ],
 "model:gpu:3050-geforce-pegasus-rtx-6gb":[
-"Gainward GeForce RTX 3050 6GB",
+"Gainward Pegasus GeForce RTX 3050 6GB",
 "gpu"
 ],
 "model:gpu:3060-geforce-ii-oc-python-rtx-12gb":[
-"Gainward GeForce RTX 3060 12GB",
+"Gainward Python II GeForce RTX 3060 12GB",
 "gpu"
 ],
 "model:gpu:3070-8gd-geforce-gv-n307tgaming-oc-rtx-ti-8gb":[
@@ -20634,15 +20634,15 @@
 "gpu"
 ],
 "model:gpu:32g-32gd-5090-aorus-geforce-gv-ice-ice-n5090aorusst-rtx-stealth-32gb":[
-"Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSSTICE32GD)",
+"Gigabyte Aorus Stealth GeForce RTX 5090 32GB",
 "gpu"
 ],
 "model:gpu:32g-32gd-5090-aorus-geforce-gv-if-infinity-n5090aorus-rtx-32gb":[
-"Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSIF32GD)",
+"Gigabyte Aorus Infinity GeForce RTX 5090 32GB",
 "gpu"
 ],
 "model:gpu:32g-32gd-5090-aorus-geforce-gv-n5090aorusx-rtx-waterforce-wb-wb-xtreme-32gb":[
-"Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSXWB32GD)",
+"Gigabyte Aorus Xtreme Waterforce GeForce RTX 5090 32GB (N5090AORUSXWB32GD)",
 "gpu"
 ],
 "model:gpu:32g-32gd-5090-gaming-geforce-gv-n5090gaming-oc-oc-rtx-32gb":[
@@ -20654,11 +20654,11 @@
 "gpu"
 ],
 "model:gpu:32g-32gd-5090-gv-ice-ice-master-n5090aorusm-rtx-32gb":[
-"Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSMICE32GD)",
+"Gigabyte Aorus Master GeForce RTX 5090 32GB",
 "gpu"
 ],
 "model:gpu:32g-5090-aorus-geforce-rtx-waterforce-xtreme-32gb":[
-"Gigabyte Aorus GeForce RTX 5090 32GB (N5090AORUSXW32GD)",
+"Gigabyte Aorus Xtreme Waterforce GeForce RTX 5090 32GB (N5090AORUSXW32GD)",
 "gpu"
 ],
 "model:gpu:32g-5090-geforce-rtx-soc-suprim-32gb":[
@@ -20686,7 +20686,7 @@
 "gpu"
 ],
 "model:gpu:32gd-5090-ai-aorus-box-gv-n5090ixeb-rtx-32gb":[
-"Gigabyte Aorus GeForce RTX 5090 32GB (GV-N5090IXEB-32GD)",
+"Gigabyte Aorus GeForce RTX 5090 32GB",
 "gpu"
 ],
 "model:gpu:384bit-5880-ada-bulk-gddr6-rtx-48gb":[
@@ -20766,7 +20766,7 @@
 "gpu"
 ],
 "model:gpu:5060-8g-8gd-aorus-e-elite-geforce-gv-n5060aorus-rtx-8gb":[
-"Gigabyte Aorus GeForce RTX 5060 8GB",
+"Gigabyte Aorus Elite GeForce RTX 5060 8GB",
 "gpu"
 ],
 "model:gpu:5060-8g-8gd-eagle-geforce-gv-max-n5060eaglemax-oc-oc-rtx-8gb":[
@@ -20918,7 +20918,7 @@
 "gpu"
 ],
 "model:gpu:5060-epic-fan-geforce-overclocked-rgb-rtx-ti-triple-x-8gb":[
-"PNY GeForce RTX 5060 Ti 8GB",
+"PNY Epic-X GeForce RTX 5060 Ti 8GB",
 "gpu"
 ],
 "model:gpu:5060-geforce-ghost-rtx-ti-8gb":[
@@ -20926,7 +20926,7 @@
 "gpu"
 ],
 "model:gpu:5060-geforce-iii-python-rtx-ti-16gb":[
-"Gainward GeForce RTX 5060 Ti 16GB",
+"Gainward Python III GeForce RTX 5060 Ti 16GB",
 "gpu"
 ],
 "model:gpu:5060-geforce-oc-rtx-8gb":[
@@ -20934,7 +20934,7 @@
 "gpu"
 ],
 "model:gpu:5070-epic-oc-rtx-ti-x-16gb":[
-"PNY GeForce RTX 5070 Ti 16GB (VCG5070T16TFXXPB1-O)",
+"PNY Epic-X GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:5070-fan-geforce-overclocked-rtx-triple-12gb":[
@@ -20950,7 +20950,7 @@
 "gpu"
 ],
 "model:gpu:5070-gamingpro-geforce-rtx-s-ti-16gb":[
-"Palit GeForce RTX 5070 Ti 16GB",
+"Palit GamingPro-S GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:5070-gddr7-geforce-oc-prime-rtx-12gb":[
@@ -20978,7 +20978,7 @@
 "gpu"
 ],
 "model:gpu:5070-geforce-iii-python-rtx-12gb":[
-"Gainward GeForce RTX 5070 12GB",
+"Gainward Python III GeForce RTX 5070 12GB",
 "gpu"
 ],
 "model:gpu:5070-geforce-oc-rtx-12gb":[
@@ -20994,7 +20994,7 @@
 "gpu"
 ],
 "model:gpu:5070-oc-rtx-ti-16gb":[
-"PNY GeForce RTX 5070 Ti 16GB (VCG5070T16TFXPB1-O)",
+"PNY GeForce RTX 5070 Ti 16GB",
 "gpu"
 ],
 "model:gpu:5070-rtx-12gb":[
@@ -21014,7 +21014,7 @@
 "gpu"
 ],
 "model:gpu:5080-gamingpro-geforce-oc-rtx-16gb":[
-"Palit GeForce RTX 5080 16GB",
+"Palit GamingPro GeForce RTX 5080 16GB",
 "gpu"
 ],
 "model:gpu:5080-gamingpro-geforce-rtx-16gb":[
@@ -21034,7 +21034,7 @@
 "gpu"
 ],
 "model:gpu:5080-geforce-iii-python-rtx-16gb":[
-"Gainward GeForce RTX 5080 16GB",
+"Gainward Python III GeForce RTX 5080 16GB",
 "gpu"
 ],
 "model:gpu:5080-geforce-phoenix-rtx-16gb":[
@@ -21130,7 +21130,7 @@
 "gpu"
 ],
 "model:gpu:9060-gddr6-hellhound-rx-xt-16gb":[
-"PowerColor Hellhound Radeon RX 9060 XT 16GB (RX9060XT16G-LOC)",
+"PowerColor Hellhound Radeon RX 9060 XT 16GB",
 "gpu"
 ],
 "model:gpu:9060-gddr6-reaper-rx-xt-16gb":[
@@ -21182,7 +21182,7 @@
 "gpu"
 ],
 "model:gpu:9070-bifrost-oc-predator-rx-16gb":[
-"Acer Radeon RX 9070 16GB",
+"Acer Predator BiFrost Radeon RX 9070 16GB",
 "gpu"
 ],
 "model:gpu:9070-bo7-cod-gaming-oc-rx-special-tuf-xt-16gb":[
@@ -21226,7 +21226,7 @@
 "gpu"
 ],
 "model:gpu:9070-nitro-oc-phantomlink-polar-rx-xt-16gb":[
-"Sapphire Nitro+ Radeon RX 9070 XT 16GB (11348-09-20G)",
+"Sapphire Nitro+ PhantomLink Polar Radeon RX 9070 XT 16GB",
 "gpu"
 ],
 "model:gpu:9070-quicksilver-rx-xt-16gb":[
@@ -21274,7 +21274,7 @@
 "gpu"
 ],
 "model:gpu:dp-nitro-oc-p01-rx9070xt-z4dww-16gb":[
-"Acer Radeon RX 9070 XT 16GB OC",
+"Acer Nitro Radeon RX 9070 XT 16GB OC",
 "gpu"
 ],
 "model:gpu:dual-o8g-rx7600-v2-8gb":[
@@ -21346,7 +21346,7 @@
 "gpu"
 ],
 "model:memory:0-0p-2x16gb-2x16gb-3-3-32gb-32gb-6000-6000-cl36-cl36-ddr5-ddr5-vengeance-vengeance-white-white-xmcorsair-xmp-32gb-x2-6000mhz-cl36-white":[
-"Corsair 32GB DDR5 (2x16GB) 6000MHz CL36",
+"Corsair Vengeance DDR5 32GB (2x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:0-1-3-5600-bulk-cl36-stick-vengeance-xmp-32gb-x1-5600mhz-cl36-black":[
@@ -21394,11 +21394,11 @@
 "memory"
 ],
 "model:memory:0-2x16gb-3-32gb-6000-cl28-ddr5-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl28-rgb-silver":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-TR5S)",
+"G.Skill Trident Z5 Royal ARGB DDR5 32GB (2x16GB) 6000MHz CL28",
 "memory"
 ],
 "model:memory:0-2x16gb-3-32gb-6400-cl32-ddr5-royal-silver-trident-xmp-z5-32gb-x2-6000mhz-cl32-rgb-silver":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL32 (6400J3239G16GX2-TR5S)",
+"G.Skill Trident Z5 Royal ARGB DDR5 32GB (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:0-2x16gb-3-5-6000-aegis-cl36-expo-xmp-32gb-x2-6000mhz-cl36-black":[
@@ -21506,11 +21506,11 @@
 "memory"
 ],
 "model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black":[
-"Corsair Dominator ARGB DDR5 32GB (2x16GB) 6200MHz CL36",
+"Corsair Dominator Platinum ARGB DDR5 32GB (2x16GB) 6200MHz CL36",
 "memory"
 ],
 "model:memory:0-2x16gb-3-6200-cl36-dominator-xmp-32gb-x2-6200mhz-cl36-rgb-black-2":[
-"Corsair RGB 32GB DDR5 (2x16GB) 6200MHz CL36",
+"Corsair Dominator Platinum RGB DDR5 32GB (2x16GB) 6200MHz CL36",
 "memory"
 ],
 "model:memory:0-2x16gb-3-6200-cl36-vengeance-xmp-32gb-x2-6200mhz-cl36-rgb-black":[
@@ -21570,7 +21570,7 @@
 "memory"
 ],
 "model:memory:0-2x24gb-3-48gb-8000-cl38-ddr5-dominator-rgb-titanium-xmp-48gb-x2-8000mhz-cl38-rgb-black":[
-"Corsair Dominator RGB DDR5 48GB (2x24GB) 8000MHz CL38",
+"Corsair Dominator Titanium RGB DDR5 48GB (2x24GB) 8000MHz CL38",
 "memory"
 ],
 "model:memory:0-2x24gb-3-6000-cl30-vengeance-xmp-48gb-x2-6000mhz-cl30-white":[
@@ -21594,7 +21594,7 @@
 "memory"
 ],
 "model:memory:0-2x24gb-3-8800-cl42-manta-xfinity-xmp-48gb-x2-8800mhz-cl42-rgb-black":[
-"V-Color ARGB 48GB DDR5 (2x24GB) 8800MHz CL42",
+"V-Color Manta Xfinity ARGB DDR5 48GB (2x24GB) 8800MHz CL42",
 "memory"
 ],
 "model:memory:0-2x32gb-3-5-5200-aegis-cl40-expo-xmp-64gb-x2-5200mhz-cl40-black":[
@@ -21630,15 +21630,15 @@
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-gold-royal-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-gold":[
-"G.Skill ARGB 64GB DDR5 (2x32GB) 6000MHz CL28",
+"G.Skill Trident Z5 Royal ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-TR5G)",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-64gb-cl28-ddr5-royal-silver-trident-xmp-z5-64gb-x2-6000mhz-cl28-rgb-silver":[
-"G.Skill Trident Z5 ARGB DDR5 64GB (2x32GB) 6000MHz CL28",
+"G.Skill Trident Z5 Royal ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-TR5S)",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-64gb-cl30-ddr5-expo-manta-rgb-xfinity-xmp-64gb-x2-6000mhz-cl30-rgb-black":[
-"V-Color ARGB 64GB DDR5 (2x32GB) 6000MHz CL30",
+"V-Color Manta Xfinity ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-cl28-expo-vengeance-xmp-64gb-x2-6000mhz-cl28-rgb-black":[
@@ -21646,7 +21646,7 @@
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-cl30-dominator-expo-xmp-64gb-x2-6000mhz-cl30-rgb-black":[
-"Corsair Dominator RGB DDR5 64GB (2x32GB) 6000MHz CL30 (CMT64GX5M2B6000Z30)",
+"Corsair Dominator Platinum RGB DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6000-cl30-expo-vengeance-xmp-64gb-x2-6000mhz-cl30-rgb-black":[
@@ -21698,7 +21698,7 @@
 "memory"
 ],
 "model:memory:0-2x32gb-3-6400-64gb-cl32-ddr5-royal-silver-trident-xmp-z5-64gb-x2-6400mhz-cl32-rgb-silver":[
-"G.Skill Trident Z5 ARGB DDR5 64GB (2x32GB) 6400MHz CL32",
+"G.Skill Trident Z5 Royal ARGB DDR5 64GB (2x32GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:0-2x32gb-3-6400-cl32-m5-ripjaws-xmp-64gb-x2-6400mhz-cl32-rgb-black":[
@@ -21746,7 +21746,7 @@
 "memory"
 ],
 "model:memory:0-3-4x16gb-5600-cl36-dominator-expo-xmp-64gb-x4-5600mhz-cl36-rgb-grey-dimm":[
-"Corsair Dominator RGB 16X4 DDR5 64GB (4x16GB) 5600MHz CL36",
+"Corsair Dominator Platinum RGB 16X4 DDR5 64GB (4x16GB) 5600MHz CL36",
 "memory"
 ],
 "model:memory:0-3-4x16gb-5600-cl36-expo-vengeance-xmp-64gb-x4-5600mhz-cl36-black":[
@@ -21762,7 +21762,7 @@
 "memory"
 ],
 "model:memory:0-3-4x16gb-6400-cl32-dominator-xmp-64gb-x4-6400mhz-cl32-rgb-black":[
-"Corsair Dominator RGB DDR5 64GB (4x16GB) 6400MHz CL32",
+"Corsair Dominator Platinum RGB DDR5 64GB (4x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:0-3-4x16gb-6400-cl32-vengeance-xmp-64gb-x4-6400mhz-cl32-black":[
@@ -21986,15 +21986,15 @@
 "memory"
 ],
 "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6000mhz-rgb-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRBK)",
 "memory"
 ],
 "model:memory:16gb-6000mhz-ax5u6000c3016g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL30 (AX5U6000C3016G-SLABRWH)",
 "memory"
 ],
 "model:memory:16gb-6000mhz-ax5u6000c4816g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6000mhz-rgb-white-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL48",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL48",
 "memory"
 ],
 "model:memory:16gb-6000mhz-cl38-ddr5-delta-force-rgb-t-16gb-6000mhz-cl38-rgb-black":[
@@ -22002,11 +22002,11 @@
 "memory"
 ],
 "model:memory:16gb-6000mt-ax5u6000c4816g-blade-cl48-ddr5-lancer-rgb-s-slabrbk-xpg-16gb-6000mhz-cl48-rgb-black":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6000MT/s CL48",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MT/s CL48",
 "memory"
 ],
 "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrbk-u-16gb-6400mhz-rgb-black-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SLABRBK)",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:16gb-6400mhz-ax5u6400c3216g-blade-ddr5-dimm-lancer-rgb-slabrwh-u-16gb-6400mhz-rgb-white-dimm":[
@@ -22078,7 +22078,7 @@
 "memory"
 ],
 "model:memory:1x16gb-5600-cl38-orion-v-16gb-x1-5600mhz-cl38-black-dimm":[
-"GeIL 16GB DDR5 (1x16GB) 5600MHz CL38",
+"GeIL Orion V DDR5 16GB (1x16GB) 5600MHz CL38",
 "memory"
 ],
 "model:memory:1x8gb-3200-cl22-pristine-8gb-x1-3200mhz-cl22-black-dimm":[
@@ -22086,7 +22086,7 @@
 "memory"
 ],
 "model:memory:2-24gb-48gb-ax5cu9200c4224g-cudimm-dclacrsg-ddr5-grey-lancer-rgb-silver-xpg-48gb-x2-8400mhz-rgb-silver-dimm":[
-"ADATA RGB 48GB DDR5 (2x24GB) 9200MHz CL42",
+"ADATA Lancer RGB DDR5 48GB (2x24GB) 9200MHz CL42",
 "memory"
 ],
 "model:memory:2-32-kf564c32bweak2-32gb-x2-cl32-rgb-black":[
@@ -22114,11 +22114,11 @@
 "memory"
 ],
 "model:memory:2-64b300g-kd5agua80-32gb-x2-6400mhz-cl30-rgb-black":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6400MHz CL30",
+"Klevv Cras V ARGB DDR5 32GB (2x16GB) 6400MHz CL30",
 "memory"
 ],
 "model:memory:2-cmh32gx5m2b6000c30-32gb-x2-cl30-rgb-black":[
-"Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (CMH32GX5M2B6000C30)",
+"Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2-cmh32gx5m2d6000z38-vengeance-32gb-x2-rgb-grey":[
@@ -22214,11 +22214,11 @@
 "memory"
 ],
 "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-grey":[
-"GeIL 32GB DDR4 (2x16GB) 3200MHz CL16",
+"GeIL Orion DDR4 32GB (2x16GB) 3200MHz CL16",
 "memory"
 ],
 "model:memory:2x16gb-3200-cl16-orion-32gb-x2-3200mhz-cl16-rgb-grey":[
-"GeIL ARGB 32GB DDR4 (2x16GB) 3200MHz CL16 (GAOSG432GB3200C16BDC)",
+"GeIL Orion ARGB DDR4 32GB (2x16GB) 3200MHz CL16 (GAOSG432GB3200C16BDC)",
 "memory"
 ],
 "model:memory:2x16gb-3200mt-cl16-ripjaws-s-v-32gb-x2-3200mhz-cl16-black":[
@@ -22238,7 +22238,7 @@
 "memory"
 ],
 "model:memory:2x16gb-32gb-6000-cl28-ddr5-expo-neo-royal-silver-trident-z5-32gb-x2-6000mhz-cl28-rgb-silver":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-TR5NS)",
+"G.Skill Trident Z5 Royal Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL28",
 "memory"
 ],
 "model:memory:2x16gb-32gb-6000mhz-amd-black-cl28-cras-ddr5-dram-expo-intel-kit-module-obsidian-retail-rgb-v-xmp-32gb-x2-6000mhz-cl28-rgb-black":[
@@ -22258,7 +22258,7 @@
 "memory"
 ],
 "model:memory:2x16gb-32gb-6400-cl30-ddr5-expo-gold-neo-royal-trident-z5-32gb-x2-6400mhz-cl30-rgb-gold":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6400MHz CL30 (6400J3039G16GX2-TR5NG)",
+"G.Skill Trident Z5 Royal Neo ARGB DDR5 32GB (2x16GB) 6400MHz CL30",
 "memory"
 ],
 "model:memory:2x16gb-3600-cl18-trident-z-32gb-x2-3600mhz-cl18-rgb-black":[
@@ -22274,23 +22274,23 @@
 "memory"
 ],
 "model:memory:2x16gb-3600mt-cl16-ripjaws-s-v-32gb-x2-3600mhz-cl16-black":[
-"G.Skill Ripjaws 3600MT DDR4 32GB (2x16GB) 3600MT/s CL16",
+"G.Skill Ripjaws V 3600MT DDR4 32GB (2x16GB) 3600MT/s CL16",
 "memory"
 ],
 "model:memory:2x16gb-3600mt-cl18-ripjaws-s-v-32gb-x2-3600mhz-cl18-black":[
-"G.Skill Ripjaws 3600MT DDR4 32GB (2x16GB) 3600MT/s CL18",
+"G.Skill Ripjaws V 3600MT DDR4 32GB (2x16GB) 3600MT/s CL18",
 "memory"
 ],
 "model:memory:2x16gb-5-pvx532g82c38k-viper-xtreme-32gb-x2":[
-"Patriot Viper DDR5 32GB (2x16GB) 8200MHz CL38",
+"Patriot Viper Xtreme DDR5 32GB (2x16GB) 8200MHz CL38",
 "memory"
 ],
 "model:memory:2x16gb-5600-amd-cl38-gemini-32gb-x2-5600mhz-cl38-rgb-grey":[
-"GeIL ARGB 32GB DDR5 (2x16GB) 5600MHz CL38 (GAMSG532GB5600C38ADC)",
+"GeIL Gemini ARGB DDR5 32GB (2x16GB) 5600MHz CL38",
 "memory"
 ],
 "model:memory:2x16gb-5600-amd-cl38-orion-v-32gb-x2-5600mhz-cl38-rgb-grey":[
-"GeIL ARGB 32GB DDR5 (2x16GB) 5600MHz CL38 (GAVSG532GB5600C38ADC)",
+"GeIL Orion V ARGB DDR5 32GB (2x16GB) 5600MHz CL38",
 "memory"
 ],
 "model:memory:2x16gb-5600mt-cl30-fit-s-v-32gb-x2-5600mhz-cl30-white":[
@@ -22302,15 +22302,15 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-amd-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-white":[
-"V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
+"V-Color Manta Xsky ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (TMXSAL1660830WWK)",
 "memory"
 ],
 "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-grey":[
-"GeIL 32GB DDR5 (2x16GB) 6000MHz CL36 (GAVG532GB6000C36CDC)",
+"GeIL Orion V DDR5 32GB (2x16GB) 6000MHz CL36 (GAVG532GB6000C36CDC)",
 "memory"
 ],
 "model:memory:2x16gb-6000-amd-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey":[
-"GeIL RGB 32GB DDR5 (2x16GB) 6000MHz CL36 (GAVSG532GB6000C36CDC)",
+"GeIL Orion V RGB DDR5 32GB (2x16GB) 6000MHz CL36 (GAVSG532GB6000C36CDC)",
 "memory"
 ],
 "model:memory:2x16gb-6000-beast-cl36-fury-32gb-x2-5600mhz-cl36-rgb-white":[
@@ -22318,19 +22318,19 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-bolt-cl30-v-32gb-x2-6000mhz-cl30-rgb-grey":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300H)",
+"Klevv Bolt V ARGB DDR5 32GB (2x16GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-black":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NR)",
+"G.Skill Trident Z5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NR)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl26-expo-neo-trident-z5-32gb-x2-6000mhz-cl26-rgb-blackwhite":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NRW)",
+"G.Skill Trident Z5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL26 (6000J2636H16GX2-TZ5NRW)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-cras-expo-v-32gb-x2-6000mhz-cl28-rgb-black":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28 (KD5AGU880-60B280G)",
+"Klevv Cras V ARGB DDR5 32GB (2x16GB) 6000MHz CL28",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-expo-flare-x5-32gb-x2-6000mhz-cl28-black":[
@@ -22342,11 +22342,11 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl28-rgb-black":[
-"G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRK)",
+"G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRK)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl28-rgb-white":[
-"G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRW)",
+"G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL28 (6000J2836G16GX2-RM5NRW)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-black":[
@@ -22354,23 +22354,23 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl28-urban-v-32gb-x2-6000mhz-cl28-rgb-white":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28 (KD5AGUA80-60B280M)",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL28",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-cras-expo-v-32gb-x2-6000mhz-cl30-rgb-black":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGU880-60A300G)",
+"Klevv Cras V ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (KD5AGU880-60A300G)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-cras-v-32gb-x2-6000mhz-cl30-rgb-white":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300J)",
+"Klevv Cras V ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300J)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-black":[
-"Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30)",
+"Corsair Dominator Titanium RGB DDR5 32GB (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-dominator-titanium-32gb-x2-6000mhz-cl30-rgb-white":[
-"Corsair RGB 32GB DDR5 (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30W)",
+"Corsair Dominator Titanium RGB DDR5 32GB (2x16GB) 6000MHz CL30 (CMP32GX5M2B6000Z30W)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-flare-x5-32gb-x2-6000mhz-cl30-black":[
@@ -22378,19 +22378,19 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl30-rgb-black":[
-"G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRK)",
+"G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRK)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-m5-neo-ripjaws-32gb-x2-6000mhz-cl30-rgb-white":[
-"G.Skill Ripjaws M5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRW)",
+"G.Skill Ripjaws M5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-RM5NRW)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-manta-xsky-32gb-x2-6000mhz-cl30-rgb-black":[
-"V-Color ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (TMXSAL1660830KWK)",
+"V-Color Manta Xsky ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (TMXSAL1660830KWK)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-black":[
-"G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5N)",
+"G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3038F16GX2-TZ5N)",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-black":[
@@ -22398,7 +22398,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-expo-neo-trident-z5-32gb-x2-6000mhz-cl30-rgb-blackwhite":[
-"G.Skill Trident Z5 ARGB DDR5 32GB (2x16GB) 6000MHz CL30 (6000J3036F16GX2-TZ5NRW)",
+"G.Skill Trident Z5 Neo ARGB DDR5 32GB (2x16GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-fit-v-32gb-x2-6000mhz-cl30-black":[
@@ -22410,15 +22410,15 @@
 "memory"
 ],
 "model:memory:2x16gb-6000-cl30-urbane-v-32gb-x2-6000mhz-cl30-rgb-black":[
-"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30 (KD5AGUA80-60A300V)",
+"Klevv ARGB 32GB DDR5 (2x16GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl36-orion-v-32gb-x2-6000mhz-cl36-rgb-grey-dimm":[
-"GeIL RGB 32GB DDR5 (2x16GB) 6000MHz CL36",
+"GeIL Orion V RGB DDR5 32GB (2x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:2x16gb-6000-cl36-spear-v-32gb-x2-6000mhz-cl36-grey":[
-"GeIL 32GB DDR5 (2x16GB) 6000MHz CL36 (GASG532GB6000C36CDC)",
+"GeIL Spear V DDR5 32GB (2x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:2x16gb-6000a2836g16gx2-6000mt-cl28-ddr5-f5-g-neo-rgb-s-trident-tz5nxrk-x-z5-32gb-x2-6000mhz-cl28-rgb-black-dimm":[
@@ -22454,7 +22454,7 @@
 "memory"
 ],
 "model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-black":[
-"V-Color ARGB 32GB DDR5 (2x16GB) 6400MHz CL32",
+"V-Color Manta Xsky ARGB DDR5 32GB (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:2x16gb-6400-cl32-expo-manta-xsky-32gb-x2-6400mhz-cl32-rgb-white":[
@@ -22558,7 +22558,7 @@
 "memory"
 ],
 "model:memory:2x32gb-5600-cl40-vengeance-32gb-x2-5600mhz-cl40-rgb-grey":[
-"Corsair ARGB 64GB DDR5 (2x32GB) 5600MHz CL40",
+"Corsair Vengeance ARGB DDR5 64GB (2x32GB) 5600MHz CL40",
 "memory"
 ],
 "model:memory:2x32gb-5600-cl40-vengeance-64gb-x2-5600mhz-cl40-grey":[
@@ -22574,31 +22574,31 @@
 "memory"
 ],
 "model:memory:2x32gb-6000-64gb-cl30-ddr5-expo-neo-royal-silver-trident-z5-64gb-x2-6000mhz-cl30-rgb-silver":[
-"G.Skill Trident Z5 ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
+"G.Skill Trident Z5 Royal Neo ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-bolt-cl30-v-64gb-x2-6000mhz-cl30-white":[
-"Klevv 64GB DDR5 (2x32GB) 6000MHz CL30",
+"Klevv Bolt V DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl28-expo-m5-neo-ripjaws-64gb-x2-6000mhz-cl28-rgb-black":[
-"G.Skill Ripjaws M5 ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRK)",
+"G.Skill Ripjaws M5 Neo ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRK)",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl28-expo-m5-neo-ripjaws-64gb-x2-6000mhz-cl28-rgb-white":[
-"G.Skill Ripjaws M5 ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRW)",
+"G.Skill Ripjaws M5 Neo ARGB DDR5 64GB (2x32GB) 6000MHz CL28 (6000J2836G32GX2-RM5NRW)",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-cras-v-64gb-x2-6000mhz-cl30-rgb-black":[
-"Klevv ARGB 64GB DDR5 (2x32GB) 6000MT/s CL30",
+"Klevv Cras V ARGB DDR5 64GB (2x32GB) 6000MT/s CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-dominator-titanium-64gb-x2-6000mhz-cl30-rgb-white":[
-"Corsair ARGB 64GB DDR5 (2x32GB) 6000MHz CL30",
+"Corsair Dominator Titanium ARGB DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-expo-neo-trident-z5-64gb-x2-6000mhz-cl30-black":[
-"G.Skill Trident Z5 DDR5 64GB (2x32GB) 6000MHz CL30",
+"G.Skill Trident Z5 Neo DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:2x32gb-6000-cl30-vengeance-64gb-x2-6000mhz-cl30-black":[
@@ -22610,7 +22610,7 @@
 "memory"
 ],
 "model:memory:2x32gb-6000-cl40-vengeance-64gb-x2-6000mhz-cl40-rgb-black":[
-"Corsair ARGB 64GB DDR5 (2x32GB) 6000MHz CL40",
+"Corsair Vengeance ARGB DDR5 64GB (2x32GB) 6000MHz CL40",
 "memory"
 ],
 "model:memory:2x32gb-6000mt-cl28-m5-ripjaws-s-64gb-x2-6000mhz-cl28-rgb-black-dimm":[
@@ -22630,7 +22630,7 @@
 "memory"
 ],
 "model:memory:2x32gb-6400-cl32-cras-v-64gb-x2-6400mhz-cl32-rgb-black":[
-"Klevv ARGB 64GB DDR5 (2x32GB) 6400MHz CL32",
+"Klevv Cras V ARGB DDR5 64GB (2x32GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:2x32gb-6800mt-cl34-m5-ripjaws-s-64gb-x2-6800mhz-cl34-rgb-white-dimm":[
@@ -22662,15 +22662,15 @@
 "memory"
 ],
 "model:memory:2x8gb-3000mt-aegis-cl16-s-16gb-x2-3000mhz-cl16-black":[
-"G.Skill Aegis DDR4 3000MT DDR4 16GB (2x8GB) 3000MT/s CL16",
+"G.Skill Aegis 3000MT DDR4 16GB (2x8GB) 3000MT/s CL16",
 "memory"
 ],
 "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-grey-dimm":[
-"GeIL 16GB DDR4 (2x8GB) 3200MHz CL16",
+"GeIL Orion DDR4 16GB (2x8GB) 3200MHz CL16",
 "memory"
 ],
 "model:memory:2x8gb-3200-cl16-orion-16gb-x2-3200mhz-cl16-rgb-grey":[
-"GeIL ARGB 16GB DDR4 (2x8GB) 3200MHz CL16 (GAOSG416GB3200C16BDC)",
+"GeIL Orion ARGB DDR4 16GB (2x8GB) 3200MHz CL16 (GAOSG416GB3200C16BDC)",
 "memory"
 ],
 "model:memory:2x8gb-5200mt-cl40-s-vengeance-16gb-x2-5200mhz-cl40-rgb-grey-dimm":[
@@ -23042,7 +23042,7 @@
 "memory"
 ],
 "model:memory:5600-amd-cl38-orion-v-16gb-x1-5600mhz-cl38-black":[
-"GeIL 16GB DDR5 (1x16GB) 5600MHz CL38 (GAVG516GB5600C38ASC)",
+"GeIL Orion V DDR5 16GB (1x16GB) 5600MHz CL38 (GAVG516GB5600C38ASC)",
 "memory"
 ],
 "model:memory:5600-bulk-cl40-cmk5x16g1b56z40a2-16gb-x1-5600mhz-cl40-grey-dimm":[
@@ -23110,7 +23110,7 @@
 "memory"
 ],
 "model:memory:6000-amd-cl36-orion-v-16gb-x1-6000mhz-cl36-grey":[
-"GeIL 16GB DDR5 (1x16GB) 6000MHz CL36",
+"GeIL Orion V DDR5 16GB (1x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:6000-beast-cl36-fury-16gb-x1-6000mhz-cl36-white":[
@@ -23130,11 +23130,11 @@
 "memory"
 ],
 "model:memory:6000-cl36-orion-v-16gb-x1-6000mhz-cl36-rgb-grey-dimm":[
-"GeIL ARGB 16GB DDR5 (1x16GB) 6000MHz CL36",
+"GeIL Orion V ARGB DDR5 16GB (1x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-black":[
-"Corsair 16GB DDR5 (1x16GB) 6000MHz CL36",
+"Corsair Vengeance DDR5 16GB (1x16GB) 6000MHz CL36",
 "memory"
 ],
 "model:memory:6000-cl36-vengeance-16gb-x1-6000mhz-cl36-grey":[
@@ -23142,15 +23142,15 @@
 "memory"
 ],
 "model:memory:6000-cl38-vengeance-16gb-x1-6000mhz-cl38-rgb-white-dimm":[
-"Corsair RGB 16GB DDR5 (1x16GB) 6000MHz CL38",
+"Corsair Vengeance RGB DDR5 16GB (1x16GB) 6000MHz CL38",
 "memory"
 ],
 "model:memory:6000j3038f16gx2-f5-tz5-32gb-x2-6000mhz-cl30-black":[
-"G.Skill Trident Z5 DDR5 32GB (2x16GB) 6000MHz CL30 (F5-6000J3038F16GX2-TZ5)",
+"G.Skill Trident Z5 Neo DDR5 32GB (2x16GB) 6000MHz CL30 (F5-6000J3038F16GX2-TZ5)",
 "memory"
 ],
 "model:memory:6000j3038f16gx2-f5-tzr-32gb-x2-6000mhz-cl30-rgb-black":[
-"G.Skill Trident Z5 RGB DDR5 32GB (2x16GB) 6000MHz CL30",
+"G.Skill Trident Z5 Neo RGB DDR5 32GB (2x16GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:6000j3038f8gh1-6000mt-8gb-cl30-ddr5-f5-flare-fx5-g-s-x5-8gb-6000mhz-cl30-black-dimm":[
@@ -23394,7 +23394,7 @@
 "memory"
 ],
 "model:memory:armax-ax5u6400c3216g-samrbk-xpg-16gb-rgb-black-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32 (AX5U6400C3216G-SAMRBK)",
+"ADATA RGB 16GB DDR5 (1x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:ax4u320016g16a-d35g-sbkd35g-spectrix-xpg-16gb-rgb-black-dimm":[
@@ -23414,27 +23414,27 @@
 "memory"
 ],
 "model:memory:ax5u6000c3032g-clarbk-dimm-lancer-u-32gb-6000mhz-rgb-dimm":[
-"ADATA RGB 32GB DDR5 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
+"ADATA Lancer RGB DDR5 32GB 6000MHz CL30 (AX5U6000C3032G-CLARBK)",
 "memory"
 ],
 "model:memory:ax5u6000c3032g-clarwh-dimm-lancer-u-32gb-6000mhz-rgb-white-dimm":[
-"ADATA RGB 32GB DDR5 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
+"ADATA Lancer RGB DDR5 32GB 6000MHz CL30 (AX5U6000C3032G-CLARWH)",
 "memory"
 ],
 "model:memory:ax5u6000c3616g-blade-lancer-slabrbk-xpg-16gb-rgb-black-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRBK)",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRBK)",
 "memory"
 ],
 "model:memory:ax5u6000c3616g-blade-lancer-slabrwh-xpg-16gb-rgb-white-dimm":[
-"ADATA RGB 16GB DDR5 (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRWH)",
+"ADATA Lancer Blade RGB DDR5 16GB (1x16GB) 6000MHz CL36 (AX5U6000C3616G-SLABRWH)",
 "memory"
 ],
 "model:memory:ax5u6400c3232g-clarbk-dimm-lancer-u-32gb-6400mhz-rgb-black-dimm":[
-"ADATA RGB 32GB DDR5 6400MHz CL32",
+"ADATA Lancer RGB DDR5 32GB 6400MHz CL32",
 "memory"
 ],
 "model:memory:ax5u6400c3232g-clarwh-dimm-lancer-u-32gb-6400mhz-rgb-white-dimm":[
-"ADATA RGB 32GB DDR5 (1x32GB) 6400MHz CL32",
+"ADATA Lancer RGB DDR5 32GB (1x32GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:b3200gsst-ld4as032g-32gb-3200mhz-sodimm":[
@@ -23546,27 +23546,27 @@
 "memory"
 ],
 "model:memory:dominator-rgb-titanium-32gb-x2-7200mhz-cl34-rgb-black":[
-"Corsair Dominator RGB 2X16G DDR5 32GB (2x16GB) 7200MHz CL34",
+"Corsair Dominator Titanium RGB 2X16G DDR5 32GB (2x16GB) 7200MHz CL34",
 "memory"
 ],
 "model:memory:dominator-rgb-titanium-48gb-x2-7200mhz-cl36-rgb-black":[
-"Corsair Dominator RGB 2X24G DDR5 48GB (2x24GB) 7200MHz CL36",
+"Corsair Dominator Titanium RGB 2X24G DDR5 48GB (2x24GB) 7200MHz CL36",
 "memory"
 ],
 "model:memory:dominator-rgb-titanium-64gb-x2-6000mhz-cl30-rgb-grey":[
-"Corsair Dominator RGB 2X32G DDR5 64GB (2x32GB) 6000MHz CL30",
+"Corsair Dominator Titanium RGB 2X32G DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:dominator-rgb-titanium-64gb-x2-6000mhz-cl30-rgb-white":[
-"Corsair Dominator RGB DDR5 64GB (2x32GB) 6000MHz CL30 (CMP64GX5M2B6000C30W)",
+"Corsair Dominator Titanium RGB DDR5 64GB (2x32GB) 6000MHz CL30",
 "memory"
 ],
 "model:memory:dominator-rgb-titanium-64gb-x2-6600mhz-cl32-rgb-black":[
-"Corsair Dominator RGB 2X32G DDR5 64GB (2x32GB) 6600MHz CL32",
+"Corsair Dominator Titanium RGB 2X32G DDR5 64GB (2x32GB) 6600MHz CL32",
 "memory"
 ],
 "model:memory:dominator-rgb-titanium-96gb-x2-7000mhz-cl40-rgb-black":[
-"Corsair Dominator RGB DDR5 96GB (2x48GB) 7000MHz CL40",
+"Corsair Dominator Titanium RGB DDR5 96GB (2x48GB) 7000MHz CL40",
 "memory"
 ],
 "model:memory:elite-gaming-pver532g60c36kt-ram-viper-32gb-rgb":[
@@ -23694,7 +23694,7 @@
 "memory"
 ],
 "model:memory:rgb-venom-viper-32gb-x2-6400mhz-cl32-rgb-dimm":[
-"Patriot Viper RGB PVVR532G640C32K DDR5 32GB (2x16GB) 6400MHz CL32",
+"Patriot Viper Venom RGB PVVR532G640C32K DDR5 32GB (2x16GB) 6400MHz CL32",
 "memory"
 ],
 "model:memory:ripjaws-v-16gb-x2-3200mhz-cl16-dimm":[
@@ -24214,7 +24214,7 @@
 "motherboard"
 ],
 "model:motherboard:a-b850m-csm-prime-microatx":[
-"ASUS Prime B850M-A-CSM WIFI6E",
+"ASUS Prime B850M-A-CSM",
 "motherboard"
 ],
 "model:motherboard:a-b850m-prime-wifi-microatx":[
@@ -24226,7 +24226,7 @@
 "motherboard"
 ],
 "model:motherboard:a-b860m-csm-prime-atx":[
-"ASUS Prime B860M-A-CSM WIFI6E",
+"ASUS Prime B860M-A-CSM",
 "motherboard"
 ],
 "model:motherboard:a-b860m-prime-wifi-microatx":[
@@ -24246,7 +24246,7 @@
 "motherboard"
 ],
 "model:motherboard:a-csm-h810m-prime-microatx":[
-"ASUS Prime H810M-A-CSM WIFI6",
+"ASUS Prime H810M-A-CSM",
 "motherboard"
 ],
 "model:motherboard:a-gaming-neo-rog-strix-wifi7-x870e-atx":[
@@ -25722,11 +25722,11 @@
 "motherboard"
 ],
 "model:motherboard:b850m-gaming-tuf-microatx":[
-"ASUS TUF Gaming B850M-Plus WIFI6E (90MB1IX0-M0EAY0)",
+"ASUS TUF Gaming B850M-Plus",
 "motherboard"
 ],
 "model:motherboard:b850m-gaming-tuf-wifi-microatx":[
-"ASUS TUF Gaming B850M-Plus WIFI6E (90MB1IY0-M0EAY0)",
+"ASUS TUF Gaming B850M-Plus WIFI6E",
 "motherboard"
 ],
 "model:motherboard:b850m-gaming-tuf-wifi7-microatx":[
@@ -25786,7 +25786,7 @@
 "motherboard"
 ],
 "model:motherboard:b860-csm-prime-atx":[
-"ASUS Prime B860-Plus-CSM WIFI6E",
+"ASUS Prime B860-Plus-CSM",
 "motherboard"
 ],
 "model:motherboard:b860-ds3h-atx":[
@@ -25910,11 +25910,11 @@
 "motherboard"
 ],
 "model:motherboard:b860m-gaming-tuf-wifi-microatx":[
-"ASUS TUF Gaming B860M-Plus WIFI7 (90MB1JV0-M0EAY0)",
+"ASUS TUF Gaming B860M-Plus WIFI7",
 "motherboard"
 ],
 "model:motherboard:b860m-gaming-tuf-wifi-microatx-2":[
-"ASUS TUF Gaming B860M-Plus WIFI7 (90MB1JW0-M0EAY0)",
+"ASUS TUF Gaming B860M-Plus",
 "motherboard"
 ],
 "model:motherboard:b860m-gaming-wifi6-microatx":[
@@ -28358,7 +28358,7 @@
 "storage"
 ],
 "model:storage:10tb-iii-sata-10000gb-sata-35":[
-"Seagate Exos 7E10 Enterprise 10TB 3.5\" Hdd",
+"Seagate Exos 7E10 10TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:124de-2-25-4x-5-5-6-bpu-gbps-hdd-hot-rack-sas-sata-ss-ssd-swap-to-sata-25":[
@@ -28390,11 +28390,11 @@
 "storage"
 ],
 "model:storage:16tb-256mb-7200-enterprise-exos-sata3-16000gb-sata-35":[
-"Seagate 16TB 3.5\" Hdd (ST16000NM000J)",
+"Seagate Exos 16TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:16tb-3-5-512mb-7200-barracuda-hdd-sata3-16000gb-sata-35":[
-"Seagate 16TB 3.5\" Hdd (ST16000DM001)",
+"Seagate Barracuda 16TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:1t-agammixs60-cs-gammix-s60-1000gb-pciegen4x4-m22280":[
@@ -28794,7 +28794,7 @@
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-12000gb-sata-35":[
-"Seagate NAS Ironwolf PRO 12TB 3.5\" Hdd",
+"Seagate Ironwolf PRO 12TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-28000gb-sata-35":[
@@ -28810,11 +28810,11 @@
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-st2000vn003-2000gb-sata":[
-"Seagate NAS Ironwolf 2TB 3.5\" Hdd",
+"Seagate Ironwolf 2TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-ironwolf-nas-st4000vn006-4000gb-sata":[
-"Seagate Ironwolf NAS 4TB 3.5\" Hdd",
+"Seagate Ironwolf 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:24-7-nas-purple-wd-12000gb-sata-35":[
@@ -28886,7 +28886,7 @@
 "storage"
 ],
 "model:storage:256mb-4tb-barracuda-hdd-sata3-4000gb-sata-35":[
-"Seagate 4TB 3.5\" Hdd",
+"Seagate Barracuda 4TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-6tb-cache-iii-sata-skyhawk-6000gb-sata-35":[
@@ -28902,11 +28902,11 @@
 "storage"
 ],
 "model:storage:256mb-7200-7e10-8tb-enterprise-exos-sata3-8000gb-sata-35":[
-"Seagate Exos 7E10 Enterprise 8TB 3.5\" Hdd",
+"Seagate Exos 7E10 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-8tb-barracuda-sata3-8000gb-sata-35":[
-"Seagate 8TB 3.5\" Hdd",
+"Seagate Barracuda 8TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:256mb-8tb-iii-purple-sata-surveillance-8000gb-sata-35":[
@@ -29238,7 +29238,7 @@
 "storage"
 ],
 "model:storage:blue-wd-2000gb-sata-35":[
-"Western Digital WD Blue 2TB 3.5\" Hdd",
+"Western Digital WD Blue 2TB 3.5\" Hdd (WD20EZBX)",
 "storage"
 ],
 "model:storage:blue-wd-4000gb-sata-35":[
@@ -29362,7 +29362,7 @@
 "storage"
 ],
 "model:storage:enterprise-exos-28000gb-sata-35":[
-"Seagate Exos M Enterprise 28TB 3.5\" Hdd",
+"Seagate Exos M 28TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-30000gb-sata-35":[
@@ -29374,15 +29374,15 @@
 "storage"
 ],
 "model:storage:enterprise-exos-x-16000gb-sata-35":[
-"Seagate 16TB 3.5\" Hdd (ST16000NM002H)",
+"Seagate Exos X24 16TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-x-20000gb-sata-35":[
-"Seagate Exos X20 Enterprise 20TB 3.5\" Hdd",
+"Seagate Exos X20 20TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-x-22000gb-sata-35":[
-"Seagate Exos X22 Enterprise 22TB 3.5\" Hdd",
+"Seagate Exos X22 22TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:enterprise-exos-x-24000gb-sata-35":[
@@ -29402,19 +29402,19 @@
 "storage"
 ],
 "model:storage:exceria-g3-2000gb-pciegen50-m22280":[
-"KIOXIA 2TB NVMe Gen5 M.2-2280",
+"KIOXIA Exceria G3 2TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:exceria-g4-1000gb-pciegen50-m22280":[
-"KIOXIA 1TB NVMe Gen5 M.2-2280",
+"KIOXIA Exceria Plus G4 1TB NVMe Gen5 M.2-2280",
 "storage"
 ],
 "model:storage:exceria-ltc10z480gg8-480gb-sata-25inch":[
-"KIOXIA 480GB SATA SSD 2.5-inch",
+"KIOXIA Exceria 480GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:exceria-ltc10z960gg8-960gb-sata-25inch":[
-"KIOXIA 960GB SATA SSD 2.5-inch",
+"KIOXIA Exceria 960GB SATA SSD 2.5-inch",
 "storage"
 ],
 "model:storage:exos-enterprise-st6000nm019b-seagate-6000gb":[
@@ -29422,7 +29422,7 @@
 "storage"
 ],
 "model:storage:exos-x-18000gb-sata-35":[
-"Seagate 18TB 3.5\" Hdd",
+"Seagate Exos 18TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:fury-renegade-g5-5-0-2000gb-pcie5-m22280":[
@@ -29498,11 +29498,11 @@
 "storage"
 ],
 "model:storage:ironwolf-nas-st6000vn006-6000gb-sata":[
-"Seagate Ironwolf NAS 6TB 3.5\" Hdd",
+"Seagate Ironwolf 6TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ironwolf-st10000vn000-10000gb-sata":[
-"Seagate 10TB 3.5\" Hdd",
+"Seagate Ironwolf 10TB 3.5\" Hdd",
 "storage"
 ],
 "model:storage:ironwolf-st12000vn0008-12000gb-sata":[
@@ -29754,7 +29754,7 @@
 "storage"
 ],
 "model:storage:wd20earz-2000gb-sata":[
-"Western Digital 2TB 3.5\" Hdd",
+"Western Digital WD Blue 2TB 3.5\" Hdd (WD20EARZ)",
 "storage"
 ],
 "model:storage:wd23purz-2000gb-sata":[
